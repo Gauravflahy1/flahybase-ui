@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 export default function LoginPage() {
+  const currentYear = new Date().getFullYear();
   return (
     <div className='flex h-screen'>
       <div className='flex-1 flex items-center justify-center bg-gray-100'>
@@ -37,7 +38,7 @@ export default function LoginPage() {
         </button>
       </div>
       <footer className='absolute bottom-4 w-full text-center text-gray-500 text-sm'>
-        2024 © Flahybase. All Rights Reserved
+        {currentYear} © Flahybase. All Rights Reserved
       </footer>
     </div>
   );

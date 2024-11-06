@@ -4,6 +4,7 @@ import { login } from "@/actions/login";
 import { toast } from "react-toastify";
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import { setEncryptedCookie } from "@/actions/setEncryptedCookie";
 
 const validationSchema = Yup.object({
   email: Yup.string()
@@ -15,7 +16,7 @@ const validationSchema = Yup.object({
 });
 
 export default function LoginPage() {
-  const cookieExpiryMinutes = process.env.NEXT_PUBLIC_COOKIE_EXPIRY_TIME;
+  const currentYear = new Date().getFullYear();
   const formik = useFormik({
     initialValues: {
       email: "",
@@ -26,16 +27,11 @@ export default function LoginPage() {
       try {
         const { email, password } = values;
         const data = await login(email, password, "admin");
+
         if (data.token) {
-          // Store the token in the browser's local storage
-          localStorage.setItem("auth_token", data.token.token);
-          document.cookie = `auth_token=${data.token.token}; path=/; max-age=${
-            60 * cookieExpiryMinutes
-          }`;
-          localStorage.setItem("user_type", "admin");
-          document.cookie = `user_type=admin; path=/; max-age=${
-            60 * cookieExpiryMinutes
-          }`;
+          // Store the token and role in the cookies
+          setEncryptedCookie("auth_token", data.token.token);
+          setEncryptedCookie("user_type", "admin");
           toast.success("Login successful");
           setTimeout(() => {
             window.location.href = "/admin/dashboard";
@@ -107,7 +103,7 @@ export default function LoginPage() {
         </form>
       </div>
       <footer className='absolute bottom-4 w-full text-center text-gray-500 text-sm'>
-        2024 © Flahybase. All Rights Reserved
+        {currentYear} © Flahybase. All Rights Reserved
       </footer>
     </div>
   );

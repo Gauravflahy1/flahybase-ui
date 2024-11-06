@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { decryptData } from "./utils/functions/encryption";
 
 export function middleware(req) {
     const { pathname } = req.nextUrl;
@@ -11,8 +12,12 @@ export function middleware(req) {
     };
 
     // Retrieve the token and user role from cookies
-    const token = req.cookies.get("auth_token")?.value;
-    const userRole = req.cookies.get("user_type")?.value;
+    const authTokenCookie = req.cookies.get("auth_token")?.value;
+    const token = authTokenCookie ? decryptData(authTokenCookie) : null;
+
+    const userTypeCookie = req.cookies.get('user_type')?.value;
+    const userRole = userTypeCookie ? decryptData(userTypeCookie) : null;
+
     const authRoutes = pathname.includes("/auth");
 
     // Handle unauthorized access based on missing token

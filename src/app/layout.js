@@ -4,6 +4,7 @@ import './globals.css';
 import { cookies } from 'next/headers'
 import "react-toastify/dist/ReactToastify.css"; // Import Toastify CSS
 import ToastProvider from "@/components/shared/ToastProvider";
+import { decryptData } from "@/utils/functions/encryption";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -22,9 +23,10 @@ export const metadata = {
 };
 
 export default async function RootLayout({ children }) {
-  // const cookieStore = await cookies()
-  const authToken = cookies().get('auth_token')?.value;
-  const userType = cookies().get('user_type')?.value;
+  const authTokenCookie = cookies().get("auth_token")?.value;
+  const authToken = authTokenCookie ? decryptData(authTokenCookie) : null;
+  const userTypeCookie = cookies().get('user_type')?.value;
+  const userType = userTypeCookie ? decryptData(userTypeCookie) : null;
 
   return (
     <html lang="en">
