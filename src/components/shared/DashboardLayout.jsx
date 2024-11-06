@@ -4,19 +4,19 @@ import Header from "./Header";
 export default function DashboardLayout({ userType, children }) {
   const menuOptions = {
     admin: [
-      { title: "Overview", path: "/overview" },
+      { title: "Dashboard", path: "/dashboard" },
       { title: "Reports", path: "/reports" },
       { title: "Patients", path: "/patients" },
       { title: "Commercial Partners", path: "/partners" },
       { title: "Admin", path: "/admin" },
     ],
     normal: [
-      { title: "Overview", path: "/overview" },
+      { title: "Dashboard", path: "/dashboard" },
       { title: "Reports", path: "/reports" },
       { title: "Patients", path: "/patients" },
     ],
     organization: [
-      { title: "Overview", path: "/overview" },
+      { title: "Dashboard", path: "/dashboard" },
       { title: "Reports", path: "/reports" },
       { title: "Patients", path: "/patients" },
       { title: "Commercial Partners", path: "/partners" },

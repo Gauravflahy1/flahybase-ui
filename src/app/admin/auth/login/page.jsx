@@ -15,6 +15,7 @@ const validationSchema = Yup.object({
 });
 
 export default function LoginPage() {
+  const cookieExpiryMinutes = process.env.NEXT_PUBLIC_COOKIE_EXPIRY_TIME;
   const formik = useFormik({
     initialValues: {
       email: "",
@@ -29,19 +30,19 @@ export default function LoginPage() {
           // Store the token in the browser's local storage
           localStorage.setItem("auth_token", data.token.token);
           document.cookie = `auth_token=${data.token.token}; path=/; max-age=${
-            60 * 60 * 24 * 7
-          }`; // Expires in 7 days
+            60 * cookieExpiryMinutes
+          }`;
           localStorage.setItem("user_type", "admin");
           document.cookie = `user_type=admin; path=/; max-age=${
-            60 * 60 * 24 * 7
-          }`; // Expires in 7 days
+            60 * cookieExpiryMinutes
+          }`;
           toast.success("Login successful");
           setTimeout(() => {
-            window.location.href = "/admin/overview";
+            window.location.href = "/admin/dashboard";
           }, 1500);
         }
       } catch (err) {
-        toast.error(err.message); // Show error message if login fails
+        toast.error(err.message);
       }
     },
   });

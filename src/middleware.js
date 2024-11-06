@@ -1,41 +1,54 @@
-// middleware.js
 import { NextResponse } from "next/server";
 
 export function middleware(req) {
     const { pathname } = req.nextUrl;
 
-    // Define role-based route access
-    const adminRoutes = pathname.startsWith("/admin");
-    const userRoutes = pathname.startsWith("/user");
-    const organizationRoutes = pathname.startsWith("/organization");
+    // Define route access based on role
+    const routeRoles = {
+        "/admin": "admin",
+        "/user": "user",
+        "/organization": "organization"
+    };
+
+    // Retrieve the token and user role from cookies
+    const token = req.cookies.get("auth_token")?.value;
+    const userRole = req.cookies.get("user_type")?.value;
     const authRoutes = pathname.includes("/auth");
 
-
-
-    // Retrieve the token from cookies
-    const token = req.cookies.get("auth_token")?.value; // Replace 'token' with the actual cookie name if different
-
-    // Redirect to login if no token
+    // Handle unauthorized access based on missing token
     if (!token && !authRoutes) {
-        return NextResponse.redirect(new URL("/", req.url));
+        const redirectRoute = Object.keys(routeRoles).find(route => pathname.startsWith(route));
+        if (redirectRoute) {
+            return NextResponse.redirect(new URL(`${redirectRoute === "/user" ? "/auth/login" : `${redirectRoute}/auth/login`}`, req.url));
+        }
     }
 
-    // Example of basic role checking logic (adjust as needed for your app)
-    // Assume that user roles can be stored in a cookie named "role"
-    const userRole = req.cookies.get("user_type")?.value; // Adjust if role information is stored elsewhere
+    // Handle redirects for role-based access when the user is logged in
+    if (token && !authRoutes) {
+        if (userRole) {
+            const roleRoute = Object.keys(routeRoles).find(route => pathname.startsWith(route));
+            const requiredRole = routeRoles[roleRoute];
 
-    // Check access based on user roles and route paths
-    if (adminRoutes && userRole !== "admin" && !authRoutes) {
-        return NextResponse.redirect(new URL("/unauthorized", req.url));
-    }
-    if (userRoutes && userRole !== "user" && !authRoutes) {
-        return NextResponse.redirect(new URL("/unauthorized", req.url));
-    }
-    if (organizationRoutes && userRole !== "organization" && !authRoutes) {
-        return NextResponse.redirect(new URL("/unauthorized", req.url));
+            // If the user doesn't match the required role, redirect to the appropriate login page
+            if (roleRoute && userRole !== requiredRole) {
+                return NextResponse.redirect(new URL(`${roleRoute === "/user" ? "/auth/login" : `${roleRoute}/auth/login`}`, req.url));
+            }
+        }
     }
 
-    // Allow access if the role matches
+    // Prevent logged-in users from accessing the login page
+    if (token && userRole && authRoutes) {
+        const redirectPath = {
+            admin: "/admin/dashboard",
+            user: "/user/dashboard",
+            organization: "/organization/dashboard",
+        };
+        if (redirectPath[userRole]) {
+            return NextResponse.redirect(new URL(redirectPath[userRole], req.url));
+        }
+    }
+
+    // Allow the request to proceed if all checks pass
     return NextResponse.next();
 }
 

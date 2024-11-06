@@ -27,7 +27,7 @@ const exampleData = [
     date: "2024-11-01",
     specimenId: "SP12345",
     customerId: "CU67890",
-    actions: <button>View</button>, // or any other JSX element for actions
+    actions: <button>View</button>,
   },
   {
     report: "Quarterly Report",
@@ -43,11 +43,9 @@ const exampleData = [
     customerId: "CU67892",
     actions: <button>View</button>,
   },
-  // Add more report objects as needed
 ];
 
 async function fetchReportsData() {
-  // Fetch data from your API or database on the server side
   const res = await fetch("https://your-api-endpoint.com/reports");
   const data = await res.json();
   return data;

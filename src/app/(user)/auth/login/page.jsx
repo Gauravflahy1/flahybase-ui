@@ -24,7 +24,7 @@ export default function LoginPage() {
         </div>
         <input
           type='email'
-          placeholder='Enter Admin Email'
+          placeholder='Enter User Email'
           className='border rounded mb-4 p-2 w-64'
         />
         <input
