@@ -5,6 +5,10 @@ import { toast } from "react-toastify";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { setEncryptedCookie } from "@/actions/setEncryptedCookie";
+import PrimaryButton from "@/ui/buttons/PrimaryButton";
+import { useState } from "react";
+import eyeClosedIcon from "@/ui/icons/eyeClosedIcon.svg";
+import eyeOpenIcon from "@/ui/icons/eyeOpenIcon.svg";
 
 const validationSchema = Yup.object({
   email: Yup.string()
@@ -16,6 +20,7 @@ const validationSchema = Yup.object({
 });
 
 export default function LoginPage() {
+  const [passwordVisible, setPasswordVisible] = useState(false);
   const currentYear = new Date().getFullYear();
   const formik = useFormik({
     initialValues: {
@@ -47,62 +52,85 @@ export default function LoginPage() {
     <div className='flex h-screen'>
       <div className='flex-1 flex items-center justify-center bg-gray-100'>
         <Image
-          src='/path-to-your-image.jpg'
+          src='/loginSideImg.png'
           alt='Login Illustration'
           width={600}
           height={600}
         />
       </div>
       <div className='flex-1 flex flex-col justify-center items-center'>
-        <h1 className='text-2xl font-bold mb-4'>Welcome to</h1>
-        <div className='flex items-center mb-8'>
-          <Image
-            src='/logo.svg'
-            alt='Logo'
-            width={50}
-            height={50}
-          />
-          <h2 className='ml-2 text-2xl font-bold'>FLAHYBASE</h2>
-        </div>
-
-        {/* Form with Formik */}
-        <form
-          onSubmit={formik.handleSubmit}
-          className='w-64'>
-          <div className='mb-4'>
-            <input
-              type='email'
-              placeholder='Enter Admin Email'
-              className='border rounded p-2 w-full'
-              {...formik.getFieldProps("email")}
+        <div className='flex-1 flex flex-col justify-center items-left'>
+          <div className='flex items-center mb-8'>
+            <Image
+              src='/flahybaseIcon.png'
+              alt='Logo'
+              width={50}
+              height={50}
+              className='mr-2'
             />
-            {formik.touched.email && formik.errors.email && (
-              <div className='text-red-500 text-sm'>{formik.errors.email}</div>
-            )}
+            <h1 className='text-2xl'>
+              <span>FLAHY</span>
+              <span className='font-extrabold'>BASE</span>
+            </h1>
           </div>
 
-          <div className='mb-4'>
-            <input
-              type='password'
-              placeholder='Enter Password'
-              className='border rounded p-2 w-full'
-              {...formik.getFieldProps("password")}
-            />
-            {formik.touched.password && formik.errors.password && (
-              <div className='text-red-500 text-sm'>
-                {formik.errors.password}
+          <div className='text-left'>
+            <h2 className='text-[30px]'>Welcome to</h2>
+            <h2 className='text-[30px]'>the Admin Dashboard</h2>
+            <p className='my-4 text-sm font-normal text-textGray'>
+              Please enter your login details to access the admin panel.
+            </p>
+          </div>
+
+          {/* Form with Formik */}
+          <form
+            onSubmit={formik.handleSubmit}
+            className='w-[330px] h[41px]'>
+            <div className='mb-4'>
+              <input
+                type='email'
+                placeholder='Email'
+                className='border rounded p-2 w-full'
+                {...formik.getFieldProps("email")}
+              />
+              {formik.touched.email && formik.errors.email && (
+                <div className='text-red-500 text-sm'>
+                  {formik.errors.email}
+                </div>
+              )}
+            </div>
+
+            <div className='mb-4'>
+              <div className='flex items-center'>
+                <input
+                  type={passwordVisible ? "text" : "password"}
+                  placeholder='Password'
+                  className='border rounded-l p-2 w-full'
+                  {...formik.getFieldProps("password")}
+                />
+                <span
+                  onClick={() => setPasswordVisible(!passwordVisible)}
+                  className='border-t border-r border-b p-3 cursor-pointer h-[41px]'>
+                  <Image
+                    src={passwordVisible ? eyeOpenIcon : eyeClosedIcon}
+                    alt='Toggle Password Visibility'
+                    width={18}
+                    height={18}
+                  />
+                </span>
               </div>
-            )}
-          </div>
+              {formik.touched.password && formik.errors.password && (
+                <div className='text-red-500 text-sm mt-1'>
+                  {formik.errors.password}
+                </div>
+              )}
+            </div>
 
-          <button
-            type='submit'
-            className='bg-black text-white py-2 px-8 rounded w-full'>
-            Login
-          </button>
-        </form>
+            <PrimaryButton>Login</PrimaryButton>
+          </form>
+        </div>
       </div>
-      <footer className='absolute bottom-4 w-full text-center text-gray-500 text-sm'>
+      <footer className='absolute bottom-4 w-full flex justify-end text-gray-500 text-sm pr-8'>
         {currentYear} © Flahybase. All Rights Reserved
       </footer>
     </div>
