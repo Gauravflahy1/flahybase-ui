@@ -1,0 +1,63 @@
+import { NextResponse } from "next/server";
+import { decryptData } from "./utils/functions/encryption";
+
+export function middleware(req) {
+    const { pathname } = req.nextUrl;
+
+    // Define route access based on role
+    const routeRoles = {
+        "/admin": "admin",
+        "/user": "user",
+        "/organization": "organization"
+    };
+
+    // Retrieve the token and user role from cookies
+    const authTokenCookie = req.cookies.get("auth_token")?.value;
+    const token = authTokenCookie ? decryptData(authTokenCookie) : null;
+
+    const userTypeCookie = req.cookies.get('user_type')?.value;
+    const userRole = userTypeCookie ? decryptData(userTypeCookie) : null;
+
+    const authRoutes = pathname.includes("/auth");
+
+    // Handle unauthorized access based on missing token
+    if (!token && !authRoutes) {
+        const redirectRoute = Object.keys(routeRoles).find(route => pathname.startsWith(route));
+        if (redirectRoute) {
+            return NextResponse.redirect(new URL(`${redirectRoute === "/user" ? "/auth/login" : `${redirectRoute}/auth/login`}`, req.url));
+        }
+    }
+
+    // Handle redirects for role-based access when the user is logged in
+    if (token && !authRoutes) {
+        if (userRole) {
+            const roleRoute = Object.keys(routeRoles).find(route => pathname.startsWith(route));
+            const requiredRole = routeRoles[roleRoute];
+
+            // If the user doesn't match the required role, redirect to the appropriate login page
+            if (roleRoute && userRole !== requiredRole) {
+                return NextResponse.redirect(new URL(`${roleRoute === "/user" ? "/auth/login" : `${roleRoute}/auth/login`}`, req.url));
+            }
+        }
+    }
+
+    // Prevent logged-in users from accessing the login page
+    if (token && userRole && authRoutes) {
+        const redirectPath = {
+            admin: "/admin/dashboard",
+            user: "/user/dashboard",
+            organization: "/organization/dashboard",
+        };
+        if (redirectPath[userRole]) {
+            return NextResponse.redirect(new URL(redirectPath[userRole], req.url));
+        }
+    }
+
+    // Allow the request to proceed if all checks pass
+    return NextResponse.next();
+}
+
+// Apply the middleware to protected paths
+export const config = {
+    matcher: ["/admin/:path*", "/user/:path*", "/organization/:path*"],
+};
