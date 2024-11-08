@@ -1,81 +1,100 @@
-import ReportsTable from "../../../components/admin/ReportsTable";
+"use client";
 
-const exampleData = [
-  {
-    report: "Monthly Report",
-    date: "2024-11-01",
-    specimenId: "SP12345",
-    customerId: "CU67890",
-    actions: <button>View</button>, // or any other JSX element for actions
-  },
-  {
-    report: "Quarterly Report",
-    date: "2024-10-15",
-    specimenId: "SP12346",
-    customerId: "CU67891",
-    actions: <button>View</button>,
-  },
-  {
-    report: "Annual Report",
-    date: "2024-09-30",
-    specimenId: "SP12347",
-    customerId: "CU67892",
-    actions: <button>View</button>,
-  },
-  {
-    report: "Monthly Report",
-    date: "2024-11-01",
-    specimenId: "SP12345",
-    customerId: "CU67890",
-    actions: <button>View</button>,
-  },
-  {
-    report: "Quarterly Report",
-    date: "2024-10-15",
-    specimenId: "SP12346",
-    customerId: "CU67891",
-    actions: <button>View</button>,
-  },
-  {
-    report: "Annual Report",
-    date: "2024-09-30",
-    specimenId: "SP12347",
-    customerId: "CU67892",
-    actions: <button>View</button>,
-  },
-];
+import { useEffect, useState } from "react";
+import TableComponent from "@/utils/Table"; // Update with the correct path
 
-async function fetchReportsData() {
-  const res = await fetch("https://your-api-endpoint.com/reports");
-  const data = await res.json();
-  return data;
-}
+export default function AllPatientsReport() {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedFilter, setSelectedFilter] = useState("Current Week");
+  const [isClient, setIsClient] = useState(false);
+  const [popupVisible, setPopupVisible] = useState(null); // Define the state for popup visibility
 
-export default async function ReportsPage() {
-  // const data = await fetchReportsData();
-  const data = exampleData;
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
   const columns = [
     { Header: "Reports", accessor: "report" },
     { Header: "Date", accessor: "date" },
     { Header: "Specimen ID", accessor: "specimenId" },
     { Header: "Customer/Flahy ID", accessor: "customerId" },
-    { Header: "Actions", accessor: "actions" },
+    {
+      Header: "Action",
+      accessor: "action",
+      Cell: ({ row }) => (
+        <div className='relative'>
+          <button
+            onClick={() =>
+              setPopupVisible((prev) => (prev === row.index ? null : row.index))
+            }
+            className='text-gray-500'>
+            ⋮
+          </button>
+          {popupVisible === row.index && (
+            <div className='absolute right-0 mt-2 w-32 bg-white border shadow rounded'>
+              <button className='block w-full px-4 py-2 text-left hover:bg-gray-100'>
+                Download
+              </button>
+              <button className='block w-full px-4 py-2 text-left hover:bg-gray-100'>
+                Share
+              </button>
+              <button className='block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100'>
+                Delete
+              </button>
+            </div>
+          )}
+        </div>
+      ),
+    },
   ];
 
+  // Sample data for the table
+  const rawData = Array(30)
+    .fill(null)
+    .map((_, index) => ({
+      report: `ReportID_${index + 1}.Pdf`,
+      date: "Jun 24, 2024",
+      specimenId: `Slsdp${index + 1}`,
+      customerId: `FRun${1425 + index}`,
+    }));
+
+  // Filtered data based on search term
+  const filteredData = rawData.filter((item) =>
+    item.specimenId.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
   return (
-    <div className='flex'>
-      <main className='flex-1 p-6'>
-        <div className='flex justify-between my-4 bg-gray-200 p-4'>
-          <p className='text-2xl'>All Patients Report</p>
-          <button className='bg-black text-white py-1 px-4 text-sm'>
-            +Upload New Report
-          </button>
+    <div className='p-6'>
+      <h1 className='text-xl font-bold mb-6'>All Patients Report</h1>
+      {isClient && (
+        <div className='flex justify-between items-center bg-white p-4 shadow-md rounded mb-4'>
+          <select
+            value={selectedFilter}
+            onChange={(e) => setSelectedFilter(e.target.value)}
+            className='border rounded px-3 py-2'>
+            <option value='Current Week'>Current Week</option>
+            <option value='Previous Week'>Previous Week</option>
+            <option value='Current Month'>Current Month</option>
+          </select>
+          <input
+            type='text'
+            placeholder='Search Specimen ID...'
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className='border rounded px-3 py-2'
+          />
         </div>
-        <ReportsTable
+      )}
+
+      <div className='bg-white rounded shadow-md p-4'>
+        <TableComponent
           columns={columns}
-          data={data}
+          data={filteredData}
+          searchTerm={searchTerm}
+          pageSize={10}
+          showPagination={true}
         />
-      </main>
+      </div>
     </div>
   );
 }

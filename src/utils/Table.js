@@ -1,48 +1,66 @@
-
 "use client";
 import { useTable, usePagination } from "react-table";
+import { useMemo } from "react";
 
 export default function TableComponent({
     columns,
     data,
-    rowCount,
     searchTerm,
-    onPageChange,
-    pageIndex,
+    pageSize = 5, // Default page size
+    showPagination = true, // Prop to conditionally show pagination
 }) {
-    const filteredData = data.filter((item) =>
-        Object.values(item).some((val) =>
-            String(val).toLowerCase().includes(searchTerm.toLowerCase())
-        )
-    );
+    // Apply search filter
+    const filteredData = useMemo(() => {
+        if (!searchTerm) return data;
+        return data.filter((item) =>
+            Object.values(item).some((val) =>
+                String(val).toLowerCase().includes(searchTerm.toLowerCase())
+            )
+        );
+    }, [data, searchTerm]);
 
     const {
         getTableProps,
         getTableBodyProps,
         headerGroups,
-        rows,
+        page, // Current page rows
+        rows, // All rows (used if pagination is disabled)
         prepareRow,
+        canPreviousPage,
+        canNextPage,
         pageOptions,
         gotoPage,
+        nextPage,
+        previousPage,
+        setPageSize,
+        state: { pageIndex },
     } = useTable(
         {
             columns,
             data: filteredData,
-            initialState: { pageIndex },
-            manualPagination: true,
-            pageCount: Math.ceil(filteredData.length / rowCount),
+            initialState: { pageIndex: 0, pageSize }, // Default page index and page size
         },
         usePagination
     );
 
+    const tableRows = showPagination ? page : rows;
+
     return (
         <>
-            <table {...getTableProps()} className='w-full text-left'>
+            <table {...getTableProps()} className="w-full text-left border">
                 <thead>
                     {headerGroups.map((headerGroup) => (
-                        <tr {...headerGroup.getHeaderGroupProps()} className='bg-gray-100' key={headerGroup.id}>
+                        <tr
+                            {...headerGroup.getHeaderGroupProps()}
+                            key={headerGroup.id}
+                            className="bg-gray-100"
+                        >
                             {headerGroup.headers.map((column) => (
-                                <th {...column.getHeaderProps()} className='p-2' key={column.id}>
+                                <th
+                                    {...column.getHeaderProps()}
+                                    key={column.id}
+                                    className="p-2"
+                                >
                                     {column.render("Header")}
                                 </th>
                             ))}
@@ -50,12 +68,20 @@ export default function TableComponent({
                     ))}
                 </thead>
                 <tbody {...getTableBodyProps()}>
-                    {rows.map((row) => {
+                    {tableRows.map((row) => {
                         prepareRow(row);
                         return (
-                            <tr {...row.getRowProps()} className='border-t' key={row.id}>
+                            <tr
+                                {...row.getRowProps()}
+                                key={row.id}
+                                className="border-t"
+                            >
                                 {row.cells.map((cell) => (
-                                    <td {...cell.getCellProps()} className='p-2' key={cell.column.id}>
+                                    <td
+                                        {...cell.getCellProps()}
+                                        key={cell.column.id}
+                                        className="p-2"
+                                    >
                                         {cell.render("Cell")}
                                     </td>
                                 ))}
@@ -64,22 +90,66 @@ export default function TableComponent({
                     })}
                 </tbody>
             </table>
-            <div className='flex items-center justify-between mt-4'>
-                <div className='flex space-x-2'>
-                    {pageOptions.map((page) => (
+
+            {showPagination && (
+                <>
+                    {/* Pagination Controls */}
+                    <div className="flex justify-end items-center mt-4">
+                        {/* Previous Page Button */}
                         <button
-                            key={page}
-                            onClick={() => {
-                                gotoPage(page);
-                                onPageChange(page);
-                            }}
-                            className={`border rounded p-1 ${pageIndex === page ? "bg-blue-500 text-white" : "bg-white text-blue-500"
-                                }`}>
-                            {page + 1}
+                            onClick={previousPage}
+                            disabled={!canPreviousPage}
+                            className="px-3 py-2 border rounded disabled:opacity-50"
+                        >
+                            {"<"}
                         </button>
-                    ))}
-                </div>
-            </div>
+
+                        {/* Numeric Pagination Buttons */}
+                        <div className="flex space-x-1 mx-4">
+                            {pageOptions.map((pageNumber) => (
+                                <button
+                                    key={pageNumber}
+                                    onClick={() => gotoPage(pageNumber)}
+                                    className={`px-3 py-1 border rounded ${pageIndex === pageNumber
+                                        ? "bg-green-600 text-white"
+                                        : "bg-white text-gray-700"
+                                        }`}
+                                >
+                                    {pageNumber + 1}
+                                </button>
+                            ))}
+                        </div>
+
+                        {/* Next Page Button */}
+                        <button
+                            onClick={nextPage}
+                            disabled={!canNextPage}
+                            className="px-3 py-2 border rounded disabled:opacity-50"
+                        >
+                            {">"}
+                        </button>
+                    </div>
+
+                    {/* Entries per page */}
+                    <div className="mt-2 flex justify-end">
+                        <label>
+                            Show{" "}
+                            <select
+                                value={pageSize}
+                                onChange={(e) => setPageSize(Number(e.target.value))}
+                                className="border rounded p-1"
+                            >
+                                {[5, 10, 20].map((size) => (
+                                    <option key={size} value={size}>
+                                        {size}
+                                    </option>
+                                ))}
+                            </select>{" "}
+                            entries
+                        </label>
+                    </div>
+                </>
+            )}
         </>
     );
 }

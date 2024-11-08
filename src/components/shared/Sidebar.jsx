@@ -12,7 +12,7 @@ export default function Sidebar({ menuOptions }) {
       <nav>
         {menuOptions.map((item, index) => (
           <Link
-            key={index}
+            key={item.title + index}
             href={item.path}
             className={`flex items-center p-2 mb-4 rounded transition-colors duration-200 
               ${

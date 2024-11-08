@@ -14,9 +14,11 @@ export function middleware(req) {
     // Retrieve the token and user role from cookies
     const authTokenCookie = req.cookies.get("auth_token")?.value;
     const token = authTokenCookie ? decryptData(authTokenCookie) : null;
+    // const token = authTokenCookie
 
     const userTypeCookie = req.cookies.get('user_type')?.value;
     const userRole = userTypeCookie ? decryptData(userTypeCookie) : null;
+    // const userRole = userTypeCookie
 
     const authRoutes = pathname.includes("/auth");
 

@@ -1,42 +1,86 @@
+"use client";
+import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import Image from "next/image";
+import { useFormik } from "formik";
+import * as Yup from "yup";
+import { checkLoginType } from "@/actions/userLogin/checkLoginType";
+
+const validationSchema = Yup.object({
+  reportIdOrPhone: Yup.string().required(
+    "Report ID or Phone Number is required"
+  ),
+});
 
 export default function LoginPage() {
   const currentYear = new Date().getFullYear();
+  const formik = useFormik({
+    initialValues: {
+      reportIdOrPhone: "",
+    },
+    validationSchema,
+    onSubmit: async (values) => {
+      try {
+        const { reportIdOrPhone } = values;
+        const data = await checkLoginType(reportIdOrPhone);
+        if (data.loginType === 2) {
+          toast.success("Login successful");
+          setTimeout(() => {
+            window.location.href = "/organization/dashboard";
+          }, 1500);
+        }
+      } catch (err) {
+        toast.error(err.message); // Show error message if login fails
+      }
+    },
+  });
+
   return (
-    <div className='flex h-screen'>
-      <div className='flex-1 flex items-center justify-center bg-gray-100'>
-        <Image
-          src='/path-to-your-image.jpg' // Replace with your actual image path
-          alt='Login Illustration'
-          width={600}
-          height={600}
-        />
-      </div>
-      <div className='flex-1 flex flex-col justify-center items-center'>
-        <h1 className='text-2xl font-bold mb-4'>Welcome to</h1>
-        <div className='flex items-center mb-8'>
+    <div className='flex h-screen items-center justify-center bg-[url("/bg_img.png")] bg-cover bg-center bg-no-repeat'>
+      <div className='border border-gray-200 rounded-lg shadow-lg p-8 w-full max-w-md text-center bg-white/90 backdrop-blur-md'>
+        <div className='flex flex-col items-center mb-6'>
           <Image
-            src='/logo.svg'
+            src='/flahybaseIcon.png'
             alt='Logo'
             width={50}
             height={50}
+            className='mb-2'
           />
-          <h2 className='ml-2 text-2xl font-bold'>FLAHYBASE</h2>
+          <h1 className='text-2xl font-bold'>
+            <span>FLAHY</span>
+            <span className='font-extrabold'>RECOVERY</span>
+          </h1>
         </div>
-        <input
-          type='email'
-          placeholder='Enter User Email'
-          className='border rounded mb-4 p-2 w-64'
-        />
-        <input
-          type='password'
-          placeholder='Enter Password'
-          className='border rounded mb-4 p-2 w-64'
-        />
-        <button className='bg-black text-white py-2 px-8 rounded w-64'>
-          Login
-        </button>
+
+        <h2 className='text-xl font-semibold mb-2'>Welcome to</h2>
+        <h2 className='text-xl font-semibold mb-4'>the Patient Dashboard</h2>
+        <p className='text-gray-500 mb-6'>
+          Please enter your Report ID / Phone Number
+        </p>
+
+        <form
+          onSubmit={formik.handleSubmit}
+          className='space-y-4'>
+          <div>
+            <input
+              type='text'
+              placeholder='Enter Report ID / Phone Number'
+              className='border border-gray-300 rounded-lg px-4 py-2 w-full'
+              {...formik.getFieldProps("reportIdOrPhone")}
+            />
+            {formik.touched.reportIdOrPhone &&
+              formik.errors.reportIdOrPhone && (
+                <div className='text-red-500 text-sm mt-1'>
+                  {formik.errors.reportIdOrPhone}
+                </div>
+              )}
+          </div>
+
+          <PrimaryButton className='w-full bg-green-600 text-white py-2 rounded-lg'>
+            Continue
+          </PrimaryButton>
+        </form>
       </div>
+
       <footer className='absolute bottom-4 w-full text-center text-gray-500 text-sm'>
         {currentYear} © Flahybase. All Rights Reserved
       </footer>

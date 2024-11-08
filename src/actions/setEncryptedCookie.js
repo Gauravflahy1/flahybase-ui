@@ -10,7 +10,7 @@ export async function setEncryptedCookie(name, value) {
         name: name,
         value: encryptedValue,
         path: "/",
-        httpOnly: true,
+        httpOnly: false,
         secure: true,
         maxAge: 60 * cookieExpiryMinutes,
     });

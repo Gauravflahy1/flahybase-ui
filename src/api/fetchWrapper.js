@@ -1,15 +1,24 @@
+import { decryptData } from '@/utils/functions/encryption';
+import { getCookieInClient } from '@/utils/functions/getCookieInClient';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
 const fetchWrapper = async (url, options = {}) => {
     const fullUrl = `${API_BASE_URL}${url}`;
 
+    // Get the authToken from cookies
+    const authTokenCookie = getCookieInClient("auth_token");
+    const decodedEncryptedToken = decodeURIComponent(authTokenCookie);
+    const authToken = decodedEncryptedToken ? decryptData(decodedEncryptedToken) : null;
+
+
     const defaultOptions = {
         method: 'GET', // Default method
         headers: {
             'Content-Type': 'application/json',
-            // Add any other headers here
-            ...options.headers,
+            // Add authToken if available
+            ...(authToken && { 'Authorization': `Bearer ${authToken}` }),
+            ...options.headers, // Include any additional headers passed in options
         },
     };
 
@@ -27,7 +36,7 @@ const fetchWrapper = async (url, options = {}) => {
 
         // If the response is not a void response (like a POST request), return the JSON
         if (response.status !== 204) {
-            return await response.json();
+            return response;
         }
 
         return null; // For responses like 204 No Content
