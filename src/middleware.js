@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { decryptData } from "./utils/functions/encryption";
 
 export function middleware(req) {
+    const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
     const { pathname } = req.nextUrl;
 
     // Define route access based on role
@@ -13,10 +14,12 @@ export function middleware(req) {
 
     // Retrieve the token and user role from cookies
     const authTokenCookie = req.cookies.get("auth_token")?.value;
-    const token = authTokenCookie ? decryptData(authTokenCookie) : null;
+    const token = authTokenCookie && applicationEnvironment === "production" ? decryptData(authTokenCookie) : (authTokenCookie || null);
+    // const token = authTokenCookie
 
     const userTypeCookie = req.cookies.get('user_type')?.value;
-    const userRole = userTypeCookie ? decryptData(userTypeCookie) : null;
+    const userRole = userTypeCookie && applicationEnvironment === "production" ? decryptData(userTypeCookie) : (userTypeCookie || null);
+    // const userRole = userTypeCookie
 
     const authRoutes = pathname.includes("/auth");
 

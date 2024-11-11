@@ -1,6 +1,9 @@
-export default function PrimaryButton({ children }) {
+export default function PrimaryButton({ children, onClick, bgColour }) {
+  const background = bgColour || "bg-btnPrimaryBg";
   return (
-    <button className='w-[333.8px] h-[45.8px] bg-btnPrimaryBg text-white'>
+    <button
+      onClick={onClick}
+      className={`h-[45.8px] ${background} text-white w-full rounded-md`}>
       {children}
     </button>
   );

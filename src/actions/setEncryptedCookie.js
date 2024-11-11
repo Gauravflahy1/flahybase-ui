@@ -5,12 +5,13 @@ import { encryptData } from "@/utils/functions/encryption";
 export async function setEncryptedCookie(name, value) {
     const encryptedValue = encryptData(value);
     const cookieExpiryMinutes = process.env.NEXT_PUBLIC_COOKIE_EXPIRY_TIME;
+    const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
 
     cookies().set({
         name: name,
-        value: encryptedValue,
+        value: applicationEnvironment === "production" ? encryptedValue : value,
         path: "/",
-        httpOnly: true,
+        httpOnly: false,
         secure: true,
         maxAge: 60 * cookieExpiryMinutes,
     });

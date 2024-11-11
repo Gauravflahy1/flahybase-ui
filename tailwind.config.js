@@ -13,7 +13,9 @@ module.exports = {
         foreground: "var(--foreground)",
         textGray: "#818995",
         btnPrimaryBg: "#3B8C27",
-        white: "#FFFFFF"
+        btnSecondaryBg: "#000000",
+        white: "#FFFFFF",
+        greenPrimary: '#1ba78f',
       },
     },
   },
