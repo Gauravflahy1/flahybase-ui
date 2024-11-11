@@ -74,7 +74,7 @@ export default function Header() {
           {userType !== userTypeObj.user && (
             <div className='w-[200px]'>
               <PrimaryButton
-                bgColour='bg-btnGreenBg'
+                bgColour='bg-greenPrimary'
                 onClick={handleModalToggle}>
                 {userType === "organization"
                   ? "+ Flahy Recovery Order"

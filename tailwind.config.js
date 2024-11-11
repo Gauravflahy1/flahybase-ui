@@ -15,7 +15,7 @@ module.exports = {
         btnPrimaryBg: "#3B8C27",
         btnSecondaryBg: "#000000",
         white: "#FFFFFF",
-        green: '#1ba78f',
+        greenPrimary: '#1ba78f',
       },
     },
   },
