@@ -1,3 +1,8 @@
+import React from "react";
+import InputField from "@/ui/form/InputField";
+import SecondaryButton from "@/ui/buttons/SecondaryButton";
+import Select from "@/ui/form/Select";
+
 export default function AddFlahyRecoveryOrder({ onClose }) {
   return (
     <div className='fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center p-4'>
@@ -20,69 +25,52 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
                   <input
                     type='text'
                     placeholder='Enter Patient Phone Number/Flahy ID'
-                    className='flex-1 border border-gray-300 p-2 rounded-l-md'
+                    className='flex-1 border border-gray-300 p-2 rounded-md mr-4'
                   />
-                  <button className='bg-black text-white px-4 py-2 rounded-r-md'>
-                    Look up
-                  </button>
+                  <div className='w-[200px]'>
+                    <SecondaryButton>Look up</SecondaryButton>
+                  </div>
                 </div>
-                <input
+                <InputField
+                  name='Source ID'
                   type='text'
-                  placeholder='Enter Source ID'
-                  className='border border-gray-300 p-2 rounded'
                 />
-                <select
-                  className='border border-gray-300 p-2 rounded'
-                  defaultValue=''>
-                  <option
-                    value=''
-                    disabled>
-                    Select Cancer Type
-                  </option>
-                  <option>Type 1</option>
-                  <option>Type 2</option>
-                </select>
-                <input
+                <Select
+                  label='Select Cancer Type'
+                  options={["Type 1", "Type 2"]}
+                />
+                <InputField
+                  name='First Name'
                   type='text'
-                  placeholder='Enter First Name'
-                  className='border border-gray-300 p-2 rounded'
                 />
-                <input
+                <InputField
+                  name='Middle Name'
                   type='text'
-                  placeholder='Enter Middle Name'
-                  className='border border-gray-300 p-2 rounded'
                 />
-                <input
+                <InputField
+                  name='Last Name'
                   type='text'
-                  placeholder='Enter Last Name'
-                  className='border border-gray-300 p-2 rounded'
                 />
-                <input
+                <InputField
+                  name='Email'
                   type='email'
-                  placeholder='Enter Email'
-                  className='border border-gray-300 p-2 rounded'
                 />
-                <select
-                  className='border border-gray-300 p-2 rounded'
-                  defaultValue=''>
-                  <option
-                    value=''
-                    disabled>
-                    Select Gender
-                  </option>
-                  <option>Male</option>
-                  <option>Female</option>
-                  <option>Other</option>
-                </select>
-                <input
+                <Select
+                  label='Select Gender'
+                  options={["Male", "Female", "Other"]}
+                />
+                <InputField
+                  name='Date of Birth'
                   type='date'
-                  className='border border-gray-300 p-2 rounded'
                 />
               </div>
-              <textarea
-                placeholder='Enter Description'
-                className='w-full border border-gray-300 p-2 rounded h-24'
-              />
+              <div>
+                <label className='block text-sm font-medium'>Description</label>
+                <textarea
+                  placeholder='Enter Description'
+                  className='w-full border border-gray-300 p-2 rounded h-24'
+                />
+              </div>
               <div className='flex justify-end mt-4'>
                 <button
                   type='submit'

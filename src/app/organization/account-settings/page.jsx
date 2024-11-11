@@ -1,27 +1,38 @@
-// src/app/account-settings/page.js
+"use client";
+import PrimaryButton from "@/ui/buttons/PrimaryButton";
+import Image from "next/image";
 import { useState } from "react";
+import InputField from "@/ui/form/InputField";
 
 export default function AccountSettings() {
   const [activeTab, setActiveTab] = useState("profile");
 
   return (
-    <div className='min-h-screen bg-gray-100 p-4 flex justify-center items-center'>
-      <div className='bg-white shadow-lg rounded-lg w-full max-w-4xl p-6'>
-        <div className='flex items-center mb-6'>
+    <div className='min-h-screen bg-gray-100 p-4 flex flex-col justify-start'>
+      <div className='bg-white shadow-lg rounded-lg w-full'>
+        <div className='flex items-center mb-6 p-4'>
           <button className='text-gray-500 hover:text-gray-700 mr-4 text-xl'>
             &#8592;
           </button>
-          <h2 className='text-2xl font-semibold'>Account Setting</h2>
+          <h2 className='text-2xl font-semibold'>Account Settings</h2>
         </div>
 
-        <div className='flex border-b mb-4'>
+        <div className='flex border-b mb-4 w-1/3'>
           <button
             onClick={() => setActiveTab("profile")}
             className={`flex-1 text-center p-2 ${
               activeTab === "profile" ? "border-green-500 border-b-2" : ""
             }`}>
             <span className='inline-flex items-center'>
-              <span className='mr-2'>👤</span> Profile
+              <span className='mr-2'>
+                <Image
+                  width={20}
+                  height={20}
+                  alt='profile-icon'
+                  src={"/profile.svg"}
+                />
+              </span>{" "}
+              Profile
             </span>
           </button>
           <button
@@ -32,69 +43,68 @@ export default function AccountSettings() {
                 : ""
             }`}>
             <span className='inline-flex items-center'>
-              <span className='mr-2'>🔒</span> Change Password
+              <span className='mr-2'>
+                <Image
+                  width={20}
+                  height={20}
+                  alt='password-icon'
+                  src={"/password.svg"}
+                />
+              </span>{" "}
+              Change Password
             </span>
           </button>
         </div>
 
-        {activeTab === "profile" && (
-          <form className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-            <input
-              type='text'
-              placeholder='Enter Name'
-              className='border p-2 rounded'
-            />
-            <input
-              type='text'
-              placeholder='Enter Phone Number'
-              className='border p-2 rounded'
-            />
-            <input
-              type='email'
-              placeholder='Enter Email'
-              className='border p-2 rounded'
-            />
-            <input
-              type='text'
-              placeholder='Enter Location'
-              className='border p-2 rounded'
-            />
-            <div className='md:col-span-2 flex justify-end'>
-              <button
-                type='submit'
-                className='bg-green-500 text-white px-6 py-2 rounded hover:bg-green-600'>
-                Save
-              </button>
-            </div>
-          </form>
-        )}
+        <div className='p-4 flex-1'>
+          {activeTab === "profile" && (
+            <form className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+              <InputField
+                name='Name'
+                type='text'
+              />
+              <InputField
+                name='Phone Number'
+                type='text'
+              />
+              <InputField
+                name='Email'
+                type='email'
+              />
+              <InputField
+                name='Location'
+                type='text'
+              />
+              <div className='md:col-span-2 flex justify-end'>
+                <div className='w-28'>
+                  <PrimaryButton>Save</PrimaryButton>
+                </div>
+              </div>
+            </form>
+          )}
 
-        {activeTab === "change-password" && (
-          <form className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-            <input
-              type='password'
-              placeholder='Current Password'
-              className='border p-2 rounded'
-            />
-            <input
-              type='password'
-              placeholder='New Password'
-              className='border p-2 rounded'
-            />
-            <input
-              type='password'
-              placeholder='Confirm Password'
-              className='border p-2 rounded'
-            />
-            <div className='md:col-span-2 flex justify-end'>
-              <button
-                type='submit'
-                className='bg-green-500 text-white px-6 py-2 rounded hover:bg-green-600'>
-                Change password
-              </button>
-            </div>
-          </form>
-        )}
+          {activeTab === "change-password" && (
+            <form className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+              <InputField
+                name='Current Password'
+                type='password'
+              />
+              <InputField
+                name='New Password'
+                type='password'
+              />
+              <InputField
+                name='Confirm Password'
+                type='password'
+              />
+              <div className='md:col-span-2 flex justify-end'>
+                <div className='w-40'>
+                  <PrimaryButton>Change password</PrimaryButton>
+                </div>
+              </div>
+            </form>
+          )}
+        </div>
       </div>
     </div>
   );

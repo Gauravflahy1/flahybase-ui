@@ -4,6 +4,7 @@ import InputField from "@/ui/form/InputField";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import SecondaryButton from "@/ui/buttons/SecondaryButton";
 import TertiaryButton from "@/ui/buttons/TertiaryButton";
+import Select from "@/ui/form/Select";
 
 export default function UploadTestReportForm({ onClose }) {
   return (
@@ -49,13 +50,11 @@ export default function UploadTestReportForm({ onClose }) {
           {/* Name and Phone Fields */}
           <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
             <div>
-              <label className='block text-sm font-medium'>Phone No.</label>
               <div className='flex'>
-                <select className='border rounded-l-md px-3 py-2'>
-                  <option>+01</option>
-                  <option>+91</option>
-                  <option>+44</option>
-                </select>
+                <Select
+                  label='Phone No.'
+                  options={["+91", "+1", "+44"]}
+                />
                 <input
                   type='text'
                   placeholder='Phone No.'
@@ -89,13 +88,10 @@ export default function UploadTestReportForm({ onClose }) {
           </div>
           <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
             <div>
-              <label className='block text-sm font-medium'>Gender</label>
-              <select className='w-full border rounded-md px-3 py-2'>
-                <option>Select Gender</option>
-                <option>Male</option>
-                <option>Female</option>
-                <option>Other</option>
-              </select>
+              <Select
+                label='Select Gender'
+                options={["Male", "Female", "Other"]}
+              />
             </div>
             <div>
               <label className='block text-sm font-medium'>DOB</label>
