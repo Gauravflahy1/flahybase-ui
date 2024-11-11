@@ -9,6 +9,7 @@ import UploadTestReportForm from "../admin/UploadReportForm";
 import { useRouter } from "next/navigation";
 import AddFlahyRecoveryOrder from "../organization/FlahyRecoveryOrderForm";
 import Image from "next/image";
+import ProfileMenu from "@/ui/miscelleneous/ProfileMenu";
 
 const userTypeObj = {
   admin: "admin",
@@ -59,6 +60,10 @@ export default function Header() {
     }
   };
 
+  const handleAccountSettings = () => {
+    router.push("/" + userType + "/account-settings");
+  };
+
   return (
     <>
       <Modal show={showUploadReportModal}>
@@ -95,20 +100,10 @@ export default function Header() {
             width={15}
             height={15}
           />
-          <div className='flex shadow-md justify-between w-14 rounded-xl p-1'>
-            <Image
-              src={"/profileIcon.png"}
-              alt='profile'
-              width={25}
-              height={25}
-            />
-            <Image
-              src={"/setting.svg"}
-              alt='settings'
-              width={15}
-              height={15}
-            />
-          </div>
+          <ProfileMenu
+            onLogout={handleLogout}
+            onAccountSettings={handleAccountSettings}
+          />
         </div>
       </header>
     </>
