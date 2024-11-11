@@ -6,10 +6,12 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { setEncryptedCookie } from "@/actions/setEncryptedCookie";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import eyeClosedIcon from "@/ui/icons/eyeClosedIcon.svg";
 import eyeOpenIcon from "@/ui/icons/eyeOpenIcon.svg";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
+import { useRouter } from "next/navigation";
+import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 
 const validationSchema = Yup.object({
   email: Yup.string()
@@ -23,6 +25,7 @@ const validationSchema = Yup.object({
 export default function LoginPage() {
   const [passwordVisible, setPasswordVisible] = useState(false);
   const currentYear = new Date().getFullYear();
+  const router = useRouter();
   const formik = useFormik({
     initialValues: {
       email: "",
@@ -40,13 +43,21 @@ export default function LoginPage() {
           toast.success("Login successful");
           setTimeout(() => {
             window.location.href = "/admin/dashboard";
-          }, 1500);
+          }, 500);
         }
       } catch (err) {
         toast.error(err.message);
       }
     },
   });
+
+  useEffect(() => {
+    if (!getCookieInClient("user_type")) {
+      router.replace("/admin/auth/login");
+    }
+  }, [router]);
+
+  if (getCookieInClient("user_type")) return null;
 
   return (
     <div className='flex h-screen items-center justify-center bg-[url("/bg_img.png")] bg-cover bg-center bg-no-repeat'>

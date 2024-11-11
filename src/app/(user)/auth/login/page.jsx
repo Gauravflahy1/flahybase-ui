@@ -1,89 +1,64 @@
 "use client";
-import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import Image from "next/image";
-import { useFormik } from "formik";
-import * as Yup from "yup";
-import { checkLoginType } from "@/actions/userLogin/checkLoginType";
+import { useSearchParams } from "next/navigation";
+import React from "react";
 
-const validationSchema = Yup.object({
-  reportIdOrPhone: Yup.string().required(
-    "Report ID or Phone Number is required"
-  ),
-});
-
-export default function LoginPage() {
-  const currentYear = new Date().getFullYear();
-  const formik = useFormik({
-    initialValues: {
-      reportIdOrPhone: "",
-    },
-    validationSchema,
-    onSubmit: async (values) => {
-      try {
-        const { reportIdOrPhone } = values;
-        const data = await checkLoginType(reportIdOrPhone);
-        if (data.loginType === 2) {
-          toast.success("Login successful");
-          setTimeout(() => {
-            window.location.href = "/organization/dashboard";
-          }, 1500);
-        }
-      } catch (err) {
-        toast.error(err.message); // Show error message if login fails
-      }
-    },
-  });
-
+export default function PatientDashboardLogin() {
+  const searchParams = useSearchParams();
+  const username = searchParams.get("username");
   return (
-    <div className='flex h-screen items-center justify-center bg-[url("/bg_img.png")] bg-cover bg-center bg-no-repeat'>
-      <div className='border border-gray-200 rounded-lg shadow-lg p-8 w-full max-w-md text-center bg-white/90 backdrop-blur-md'>
-        <div className='flex flex-col items-center mb-6'>
+    <div className='flex min-h-screen items-center justify-center bg-[url("/bg_img.png")] bg-cover bg-center bg-no-repeat'>
+      <div className='w-full max-w-md bg-white rounded-lg shadow-lg p-8 bg-white/90 backdrop-blur-md border border-green-400'>
+        <div className='text-center mb-6'>
           <Image
-            src='/flahybaseIcon.png'
-            alt='Logo'
             width={50}
             height={50}
-            className='mb-2'
+            src='/flahybaseIcon.png'
+            alt='Logo'
+            className='mx-auto w-20'
           />
-          <h1 className='text-2xl font-bold'>
-            <span>FLAHY</span>
-            <span className='font-extrabold'>RECOVERY</span>
-          </h1>
+          <h2 className='text-2xl font-bold text-gray-800'>FLAHYRECOVERY</h2>
+          <h3 className='text-lg font-semibold text-gray-600 mt-2'>
+            Welcome to the Patient Dashboard
+          </h3>
+          <p className='text-gray-500'>Please enter your Password</p>
         </div>
-
-        <h2 className='text-xl font-semibold mb-2'>Welcome to</h2>
-        <h2 className='text-xl font-semibold mb-4'>the Patient Dashboard</h2>
-        <p className='text-gray-500 mb-6'>
-          Please enter your Report ID / Phone Number
-        </p>
-
-        <form
-          onSubmit={formik.handleSubmit}
-          className='space-y-4'>
-          <div>
+        <form className='space-y-6'>
+          <div className='relative'>
             <input
-              type='text'
-              placeholder='Enter Report ID / Phone Number'
-              className='border border-gray-300 rounded-lg px-4 py-2 w-full'
-              {...formik.getFieldProps("reportIdOrPhone")}
+              type='password'
+              placeholder='Password'
+              className='w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500'
             />
-            {formik.touched.reportIdOrPhone &&
-              formik.errors.reportIdOrPhone && (
-                <div className='text-red-500 text-sm mt-1'>
-                  {formik.errors.reportIdOrPhone}
-                </div>
-              )}
+            <span className='absolute inset-y-0 right-3 flex items-center'>
+              <svg
+                xmlns='http://www.w3.org/2000/svg'
+                fill='none'
+                viewBox='0 0 24 24'
+                strokeWidth={1.5}
+                stroke='currentColor'
+                className='w-5 h-5 text-gray-500 cursor-pointer'>
+                <path
+                  strokeLinecap='round'
+                  strokeLinejoin='round'
+                  d='M15.75 9.75l-7.5 7.5m0-7.5l7.5 7.5'
+                />
+              </svg>
+            </span>
           </div>
-
-          <PrimaryButton className='w-full bg-green-600 text-white py-2 rounded-lg'>
-            Continue
-          </PrimaryButton>
+          <button className='w-full bg-green-600 text-white py-2 rounded-md font-semibold hover:bg-green-700 transition'>
+            Login
+          </button>
+          <div className='flex items-center justify-between'>
+            <hr className='w-1/3 border-gray-300' />
+            <span className='text-gray-500 text-sm'>OR</span>
+            <hr className='w-1/3 border-gray-300' />
+          </div>
+          <button className='w-full border border-green-600 text-green-600 py-2 rounded-md font-semibold hover:bg-green-50 transition'>
+            Login with OTP
+          </button>
         </form>
       </div>
-
-      <footer className='absolute bottom-4 w-full text-center text-gray-500 text-sm'>
-        {currentYear} © Flahybase. All Rights Reserved
-      </footer>
     </div>
   );
 }

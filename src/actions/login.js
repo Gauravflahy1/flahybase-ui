@@ -10,11 +10,5 @@ export async function login(email, password, userType = "admin") {
         body: JSON.stringify({ email, password }),
     });
 
-
-    if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.message || 'Login failed');
-    }
-
     return await response.json();
 }

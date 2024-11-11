@@ -16,10 +16,9 @@ export default function DashboardLayout({ userType, children }) {
       { title: "Patients", path: "/patients" },
     ],
     organization: [
-      { title: "Dashboard", path: "/dashboard" },
-      { title: "Reports", path: "/reports" },
-      { title: "Patients", path: "/patients" },
-      { title: "Commercial Partners", path: "/partners" },
+      { title: "Dashboard", path: "/organization/dashboard" },
+      { title: "Patients", path: "/organization/patients" },
+      { title: "Specimen Reports", path: "/organization/specimen-reports" },
     ],
   };
 

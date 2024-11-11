@@ -23,11 +23,13 @@ export const metadata = {
 };
 
 export default async function RootLayout({ children }) {
+  const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
+
   const authTokenCookie = cookies().get("auth_token")?.value;
-  const authToken = authTokenCookie ? decryptData(authTokenCookie) : null;
+  const authToken = authTokenCookie && applicationEnvironment === "production" ? decryptData(authTokenCookie) : (authTokenCookie || null);
   // const authToken = authTokenCookie;
   const userTypeCookie = cookies().get('user_type')?.value;
-  const userType = userTypeCookie ? decryptData(userTypeCookie) : null;
+  const userType = userTypeCookie && applicationEnvironment === "production" ? decryptData(userTypeCookie) : (userTypeCookie || null);
   // const userType = userTypeCookie;
 
   return (

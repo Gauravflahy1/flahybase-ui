@@ -7,6 +7,8 @@ import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { useState } from "react";
 import UploadTestReportForm from "../admin/UploadReportForm";
 import { useRouter } from "next/navigation";
+import AddFlahyRecoveryOrder from "../organization/FlahyRecoveryOrderForm";
+import Image from "next/image";
 
 const userTypeObj = {
   admin: "admin",
@@ -15,20 +17,28 @@ const userTypeObj = {
 };
 
 export default function Header() {
+  const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
   const [showUploadReportModal, setShowUploadReportModal] = useState(false);
+  const [showFlahyRecoveryModal, setShowFlahyRecoveryModal] = useState(false);
   const router = useRouter();
+  const getUserType = () => {
+    const userTypeCookie = getCookieInClient("user_type");
+    const decodedEncrypteduserType = decodeURIComponent(userTypeCookie);
+    return decodedEncrypteduserType && applicationEnvironment === "production"
+      ? decryptData(decodedEncrypteduserType)
+      : userTypeCookie || null;
+  };
+  const userType = getUserType();
 
   const handleModalToggle = () => {
-    setShowUploadReportModal((prev) => !prev);
+    if (userType === userTypeObj.admin) {
+      setShowUploadReportModal((prev) => !prev);
+    } else if (userType === "organization") {
+      setShowFlahyRecoveryModal((prev) => !prev);
+    }
   };
 
   const handleLogout = async () => {
-    const userTypeCookie = getCookieInClient("user_type");
-    const decodedEncrypteduserType = decodeURIComponent(userTypeCookie);
-    const userType = decodedEncrypteduserType
-      ? decryptData(decodedEncrypteduserType)
-      : null;
-
     try {
       const response = await fetchWrapper(
         `/api/auth/${userTypeObj[userType]}/logout`,
@@ -55,16 +65,50 @@ export default function Header() {
         {<UploadTestReportForm onClose={handleModalToggle} />}
       </Modal>
 
+      <Modal show={showFlahyRecoveryModal}>
+        {<AddFlahyRecoveryOrder onClose={handleModalToggle} />}
+      </Modal>
+
       <header className='flex justify-end items-center p-4 bg-white shadow'>
         <div className='flex items-center gap-4'>
-          <PrimaryButton onClick={handleModalToggle}>
-            +Upload test Report
-          </PrimaryButton>
+          {userType !== userTypeObj.user && (
+            <div className='w-[200px]'>
+              <PrimaryButton
+                bgColour='bg-btnGreenBg'
+                onClick={handleModalToggle}>
+                {userType === "organization"
+                  ? "+ Flahy Recovery Order"
+                  : "+ Upload test Report"}
+              </PrimaryButton>
+            </div>
+          )}
 
-          <button className='bg-gray-200 p-2 rounded-full'>En</button>
-          <button className='bg-gray-200 p-2 rounded-full'>🔔</button>
-          <span onClick={() => handleLogout()}>John</span>
-          <span>Settings</span>
+          <Image
+            src={"/multiLangIcon.svg"}
+            alt='multiLang'
+            width={20}
+            height={20}
+          />
+          <Image
+            src={"/bellIcon.svg"}
+            alt='bell'
+            width={15}
+            height={15}
+          />
+          <div className='flex shadow-md justify-between w-14 rounded-xl p-1'>
+            <Image
+              src={"/profileIcon.png"}
+              alt='profile'
+              width={25}
+              height={25}
+            />
+            <Image
+              src={"/setting.svg"}
+              alt='settings'
+              width={15}
+              height={15}
+            />
+          </div>
         </div>
       </header>
     </>

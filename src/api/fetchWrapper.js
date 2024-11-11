@@ -4,12 +4,13 @@ import { getCookieInClient } from '@/utils/functions/getCookieInClient';
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
 const fetchWrapper = async (url, options = {}) => {
+    const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
     const fullUrl = `${API_BASE_URL}${url}`;
 
     // Get the authToken from cookies
     const authTokenCookie = getCookieInClient("auth_token");
     const decodedEncryptedToken = decodeURIComponent(authTokenCookie);
-    const authToken = decodedEncryptedToken ? decryptData(decodedEncryptedToken) : null;
+    const authToken = decodedEncryptedToken && applicationEnvironment === "production" ? decryptData(decodedEncryptedToken) : (authTokenCookie || null);
 
 
     const defaultOptions = {
