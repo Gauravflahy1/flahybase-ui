@@ -5,6 +5,8 @@ import { cookies } from 'next/headers'
 import "react-toastify/dist/ReactToastify.css"; // Import Toastify CSS
 import ToastProvider from "@/components/shared/ToastProvider";
 import { decryptData } from "@/utils/functions/encryption";
+import { user_types } from "@/utils/constants";
+import UserDashboardLayout from "@/components/user/UserDashboardLayout";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -37,9 +39,11 @@ export default async function RootLayout({ children }) {
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <ToastProvider />
         {authToken && userType ? (
-          <DashboardLayout userType={userType}>{children}</DashboardLayout>
+          userType !== user_types.user ?
+            <DashboardLayout userType={userType}>{children}</DashboardLayout> :
+            <UserDashboardLayout>{children}</UserDashboardLayout>
         ) : (
-          children // Render children without layout if not logged in or user role not set
+          children
         )}
       </body>
     </html>
