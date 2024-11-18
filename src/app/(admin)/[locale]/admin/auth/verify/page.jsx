@@ -6,12 +6,12 @@ import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import { verify2fa } from "@/actions/userLogin/2faVerification";
 
 const validationSchema = Yup.object({
-    code: Yup.string().required(
-      "Code is required"
-    ),
-  });
+  code: Yup.string().required(
+    "Code is required"
+  ),
+});
 const Verift2fa = () => {
-    const router = useRouter();
+  const router = useRouter();
   const formik = useFormik({
     initialValues: {
       code: "",
@@ -20,35 +20,38 @@ const Verift2fa = () => {
     onSubmit: async (values) => {
       try {
         const { code } = values;
-        const data = await verify2fa(code);
+        const email = sessionStorage.getItem("email");
+        const data = await verify2fa(code, email);
         setEncryptedCookie("auth_token", data.token);
-          setEncryptedCookie("user_type", "admin");
-          toast.success("Login successful");
-          setTimeout(() => {
-            window.location.href = "/admin/dashboard";
-          }, 500);
-    
+        setEncryptedCookie("user_type", "admin");
+        toast.success("Verification successful");
+        setTimeout(() => {
+          window.location.href = "/admin/dashboard";
+        }, 500);
+
       } catch (err) {
         toast.error(err.message);
       }
     },
   });
-    const qrCodeDataUrl = sessionStorage.getItem("qrCodeDataUrl");
-    return (
-            <div className='flex h-screen items-center justify-center bg-[url("/bg_img.png")] bg-cover bg-center bg-no-repeat'>
+
+  const qrCodeDataUrl = sessionStorage.getItem("qrCodeDataUrl");
+  
+  return (
+    <div className='flex h-screen items-center justify-center bg-[url("/bg_img.png")] bg-cover bg-center bg-no-repeat'>
       <div className='border border-gray-200 rounded-lg shadow-lg p-8 w-full max-w-md text-center bg-white/90 backdrop-blur-md'>
         <h2 className='text-xl font-semibold mb-4'>Verify</h2>
         <div className="flex items-center justify-center">
-        {qrCodeDataUrl ? (
-                <img
-                    src={qrCodeDataUrl}
-                    alt="QR Code"
-                    style={{ width: "200px", height: "200px" }}
-                />
-            ) : (
-                <p>No QR Code available</p>
-            )}
-        
+          {qrCodeDataUrl ? (
+            <img
+              src={qrCodeDataUrl}
+              alt="QR Code"
+              style={{ width: "200px", height: "200px" }}
+            />
+          ) : (
+            <p>No QR Code available</p>
+          )}
+
         </div>
         <p className='text-gray-500 mb-6'>
           Please enter the code
@@ -77,9 +80,9 @@ const Verift2fa = () => {
         </form>
       </div>
 
-      
+
     </div>
-    )
+  )
 }
 
 export default Verift2fa
