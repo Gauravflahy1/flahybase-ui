@@ -6,3 +6,9 @@ export const login_type = {
     "otp": 1,
     "password": 2
 }
+
+export const user_types = {
+    admin: "admin",
+    lab: "organization",
+    user: "user"
+}

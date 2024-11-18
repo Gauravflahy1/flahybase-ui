@@ -10,7 +10,7 @@ export default function DashboardLayout({ userType, children }) {
       { title: "Commercial Partners", path: "/admin/partners" },
       { title: "Admin", path: "/admin/admin" },
     ],
-    normal: [
+    user: [
       { title: "Dashboard", path: "/dashboard" },
       { title: "Reports", path: "/reports" },
       { title: "Patients", path: "/patients" },
