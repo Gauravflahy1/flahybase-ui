@@ -2,10 +2,10 @@
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import Image from "next/image";
 import { useFormik } from "formik";
+import { useRouter } from "next/navigation";
 import * as Yup from "yup";
 import { checkLoginType } from "@/actions/userLogin/checkLoginType";
 import { login_type } from "@/utils/constants";
-import { useRouter } from "next/navigation";
 
 const validationSchema = Yup.object({
   reportIdOrPhone: Yup.string().required(
