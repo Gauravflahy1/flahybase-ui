@@ -144,7 +144,7 @@ export default function TableComponent({
                                         {size}
                                     </option>
                                 ))}
-                            </select>{" "}
+                            </select>
                             entries
                         </label>
                     </div>

@@ -3,16 +3,30 @@
 import { useEffect, useState } from "react";
 import TableComponent from "@/utils/Table"; // Update with the correct path
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
+import fetchWrapper from "@/api/fetchWrapper";
 
 export default function PatientsList() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedFilter, setSelectedFilter] = useState("Current Week");
   const [isClient, setIsClient] = useState(false);
+  const [data, setData] = useState([]);
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
 
   useEffect(() => {
     setIsClient(true);
+    fetchPartners()
   }, []);
+  const fetchPartners = async () => {
+    try {
+      const response = await fetchWrapper(
+        `/api/admin/all-partner?page=1&limit=10`
+      );
+      const data = await response.json();
+      setData(data?.data?.data)
+    } catch (error) {
+      console.error("Error during POST request:", error); // Handle any errors
+    }
+  };
 
   const columns = [
     { Header: "Partners", accessor: "name" },
@@ -62,8 +76,8 @@ export default function PatientsList() {
     }));
 
   // Filtered data based on search term
-  const filteredData = rawData.filter((item) =>
-    item.phoneNo.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredData = data.filter((item) =>
+    item?.phoneNo?.toLowerCase()?.includes(searchTerm.toLowerCase())
   );
 
   return (

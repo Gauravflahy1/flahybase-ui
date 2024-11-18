@@ -3,23 +3,39 @@
 import { useEffect, useState } from "react";
 import TableComponent from "@/utils/Table"; // Update with the correct path
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
+import fetchWrapper from "@/api/fetchWrapper";
 
 export default function PatientsList() {
   const [searchTerm, setSearchTerm] = useState("");
+  const [data, setData] = useState([]);
+
   const [selectedFilter, setSelectedFilter] = useState("Current Week");
   const [isClient, setIsClient] = useState(false);
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
-
   useEffect(() => {
     setIsClient(true);
+    fetchPatients();
   }, []);
 
+  const fetchPatients = async () => {
+    try {
+      const response = await fetchWrapper(
+        `/api/admin/all-patient?page=1&limit=100`
+      );
+      const data = await response.json();
+      setData(data?.data?.data)
+    } catch (error) {
+      console.error("Error during POST request:", error); // Handle any errors
+    }
+  };
+
+
   const columns = [
-    { Header: "Name", accessor: "name" },
+    { Header: "Name", accessor: "first_name" },
     { Header: "Joined Date", accessor: "joinedDate" },
-    { Header: "Customer/Flahy ID", accessor: "customerId" },
+    { Header: "Customer/Flahy ID", accessor: "flahybase_id" },
     { Header: "Phone No.", accessor: "phoneNo" },
-    { Header: "DOB", accessor: "dob" },
+    { Header: "DOB", accessor: "date_of_birth" },
     { Header: "Gender", accessor: "gender" },
     { Header: "Reports", accessor: "reports" },
     {
@@ -66,8 +82,8 @@ export default function PatientsList() {
     }));
 
   // Filtered data based on search term
-  const filteredData = rawData.filter((item) =>
-    item.name.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredData = data && (data ?? []).filter((item) =>
+    item?.first_name?.toLowerCase()?.includes(searchTerm.toLowerCase())
   );
 
   return (
