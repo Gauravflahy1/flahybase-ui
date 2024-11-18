@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { decryptData } from "./utils/functions/encryption";
+import createMiddleware from 'next-intl/middleware';
+import { routing } from './i18n/routing';
 
 export function middleware(req) {
     const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
@@ -56,11 +58,26 @@ export function middleware(req) {
         }
     }
 
+    // Handle internationalized paths using next-intl
+    const intlMiddleware = createMiddleware(routing);
+    const intlResponse = intlMiddleware(req);
+
+    if (intlResponse) {
+        return intlResponse;
+    }
+
     // Allow the request to proceed if all checks pass
     return NextResponse.next();
 }
 
+
 // Apply the middleware to protected paths
 export const config = {
-    matcher: ["/admin/:path*", "/user/:path*", "/organization/:path*"],
+    matcher: [
+        "/",
+        "/(fr|en)/:path*", // Intl paths
+        "/admin/:path*",
+        "/user/:path*",
+        "/organization/:path*"
+    ],
 };

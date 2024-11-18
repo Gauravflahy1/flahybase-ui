@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 import AddFlahyRecoveryOrder from "../organization/FlahyRecoveryOrderForm";
 import Image from "next/image";
 import ProfileMenu from "@/ui/miscelleneous/ProfileMenu";
+import LanguageSwitcher from "./LanguageSwitch";
 
 const userTypeObj = {
   admin: "admin",
@@ -88,12 +89,7 @@ export default function Header() {
             </div>
           )}
 
-          <Image
-            src={"/multiLangIcon.svg"}
-            alt='multiLang'
-            width={20}
-            height={20}
-          />
+          <LanguageSwitcher />
           <Image
             src={"/bellIcon.svg"}
             alt='bell'

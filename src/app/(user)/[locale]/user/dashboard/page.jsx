@@ -1,8 +1,12 @@
+"use client";
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 export default function Dashboard() {
+  const t = useTranslations("Blog");
+
   return (
     <div className='p-8'>
       <h1 className='text-lg font-semibold'>Dashboard</h1>
@@ -87,6 +91,8 @@ export default function Dashboard() {
           </div>
         </Link>
       </div>
+      <h1>{t("title")}</h1>
+      <p>{t("description")}</p>
     </div>
   );
 }
