@@ -36,7 +36,6 @@ export default function LoginPage() {
       try {
         const { email, password } = values;
         const data = await login(email, password, "admin");
-        console.log('data.is2FaEnableMissing', data.is2FaEnableMissing)
 
         if (data.is2FaEnableMissing) {
           sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
