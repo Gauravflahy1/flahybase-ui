@@ -3,23 +3,41 @@
 import { useEffect, useState } from "react";
 import TableComponent from "@/utils/Table"; // Update with the correct path
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
+import fetchWrapper from "@/api/fetchWrapper";
 
 export default function PatientsList() {
   const [searchTerm, setSearchTerm] = useState("");
+  const [data, setData] = useState([]);
+
   const [selectedFilter, setSelectedFilter] = useState("Current Week");
   const [isClient, setIsClient] = useState(false);
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
-
   useEffect(() => {
     setIsClient(true);
+    fetchPatients();
   }, []);
 
+  const fetchPatients = async () => {
+    try {
+      const response = await fetchWrapper(
+        `/api/admin/all-patient?page=1&limit=100`
+      );
+      const data = await response.json();
+      setData(data?.data?.data)
+    } catch (error) {
+      console.error("Error during POST request:", error); // Handle any errors
+    }
+  };
+
+
   const columns = [
-    { Header: "Partners", accessor: "name" },
-    { Header: "Patients", accessor: "patients" },
+    { Header: "Name", accessor: "first_name" },
+    { Header: "Joined Date", accessor: "joinedDate" },
+    { Header: "Customer/Flahy ID", accessor: "flahybase_id" },
     { Header: "Phone No.", accessor: "phoneNo" },
-    { Header: "Email", accessor: "email" },
-    { Header: "Location", accessor: "location" },
+    { Header: "DOB", accessor: "date_of_birth" },
+    { Header: "Gender", accessor: "gender" },
+    { Header: "Reports", accessor: "reports" },
     {
       Header: "Action",
       accessor: "action",
@@ -55,29 +73,30 @@ export default function PatientsList() {
     .fill(null)
     .map((_, index) => ({
       name: `Patient ${index + 1}`,
-      patients: index + 1,
-      phoneNo: `123-456-789${index}`,
-      email: `k${index +1}@example.com`,
-      location: "mohali",
+      joinedDate: "Jan 1, 2024",
+      customerId: `FRun${1425 + index}`,
+      phoneNo: `123-456-7890`,
+      dob: "01/01/1990",
+      gender: index % 2 === 0 ? "Male" : "Female",
+      reports: `ReportID_${index + 1}.Pdf`,
     }));
 
   // Filtered data based on search term
-  const filteredData = rawData.filter((item) =>
-    item.phoneNo.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredData = data && (data ?? []).filter((item) =>
+    item?.first_name?.toLowerCase()?.includes(searchTerm.toLowerCase())
   );
 
   return (
     <div className='p-6'>
       <div className='flex justify-between items-center mb-6'>
-        <h1 className='text-xl font-bold'>All Commercial Partners</h1>
+        <h1 className='text-xl font-bold'>Patients List</h1>
         <div className='w-[150px]'>
-          <PrimaryButton>+ Add New Partner</PrimaryButton>
+          <PrimaryButton>+ Add Patient</PrimaryButton>
         </div>
       </div>
 
-      <div className='bg-white rounded shadow-md p-4'>
       {isClient && (
-        <div className='flex gap-3 items-center bg-white p-4 shadow-md rounded mb-4'>
+        <div className='flex justify-between items-center bg-white p-4 shadow-md rounded mb-4'>
           <select
             value={selectedFilter}
             onChange={(e) => setSelectedFilter(e.target.value)}
@@ -88,13 +107,15 @@ export default function PatientsList() {
           </select>
           <input
             type='text'
-            placeholder='Search phone No...'
+            placeholder='Search Patient Name...'
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className='border rounded px-3 py-2'
           />
         </div>
       )}
+
+      <div className='bg-white rounded shadow-md p-4'>
         <TableComponent
           columns={columns}
           data={filteredData}

@@ -37,8 +37,16 @@ export default function LoginPage() {
         const { email, password } = values;
         const data = await login(email, password, "admin");
 
+        if (data.is2FaEnableMissing) {
+          sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
+          setTimeout(() => {
+            window.location.href = "/admin/auth/verify";
+          }, 500);
+        }
+        else
+        
         if (data.token) {
-          setEncryptedCookie("auth_token", data.token.token);
+          setEncryptedCookie("auth_token", data.token);
           setEncryptedCookie("user_type", "admin");
           toast.success("Login successful");
           setTimeout(() => {
