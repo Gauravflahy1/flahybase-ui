@@ -9,6 +9,7 @@ import { login_type } from "@/utils/constants";
 import { useSearchParams } from "next/navigation";
 
 export default function OTPVerification() {
+  const currentYear = new Date().getFullYear();
   const [loading, setLoading] = useState(false);
   const searchParams = useSearchParams();
   const username = searchParams.get("username");
@@ -38,42 +39,44 @@ export default function OTPVerification() {
   });
 
   return (
-    <div className='flex min-h-screen items-center justify-center bg-[url("/bg_img.png")] bg-cover bg-center bg-no-repeat'>
-      <div className='w-full max-w-md rounded-lg shadow-lg p-6 bg-white/90 backdrop-blur-md'>
+    <div className='flex min-h-screen h-auto items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>
+      <div className='rounded-xl px-8 py-10 w-[calc(100%-30px)] max-w-[441px] text-center bg-white/30 backdrop-blur-md bg-opacity-20'>
         <div className='text-center mb-6'>
           <Image
-            width={50}
-            height={50}
-            src='/flahybaseIcon.png'
+            width={345}
+            height={47}
+             src='/images/flahybase-logo.svg'
             alt='Logo'
-            className='mx-auto w-20'
           />
-          <h2 className='text-2xl font-bold'>
-            Welcome to the Patient Dashboard
-          </h2>
-          <p className='text-gray-600'>
-            Please enter the verification code sent to your Phone Number
-          </p>
         </div>
+        <h2 className='text-2xl font-semibold'>Welcome to</h2>
+        <h2 className='text-2xl font-semibold mb-3'>the Patient Dashboard</h2>
+        <p className='text-sm text-gray-500 mb-6 '>
+          Please enter the verification code sent to your Phone Number
+        </p>
+
         <form
-          onSubmit={formik.handleSubmit}
-          className='space-y-4'>
-          <div>
+          onSubmit={formik.handleSubmit}>
+          <div className="text-left">
+          <label className="text-13 font-semibold text-lightBlack">OTP</label>
             <input
               type='text'
               name='otp'
               placeholder='Enter OTP'
-              className='border border-gray-300 rounded-lg px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-green-500'
+              className='h-[42px] border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1'
               value={formik.values.otp}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
             />
             {formik.touched.otp && formik.errors.otp ? (
-              <div className='text-red-500 text-sm mt-1'>
+              <div className='text-red-500 text-xs mt-1'>
                 {formik.errors.otp}
               </div>
             ) : null}
           </div>
+          <p className='text-right text-sm text-blue-600 cursor-pointer py-4'>
+            Resend OTP
+          </p>
           <div className='flex justify-between items-center'>
             <PrimaryButton
               type='submit'
@@ -82,11 +85,13 @@ export default function OTPVerification() {
               {loading ? "Verifying..." : "Login"}
             </PrimaryButton>
           </div>
-          <p className='text-right text-sm text-blue-600 cursor-pointer'>
-            Resend OTP
-          </p>
+         
         </form>
       </div>
+      
+      {/* <footer className='absolute bottom-4 w-full text-center text-white text-sm'>
+        {currentYear} © Flahybase. All Rights Reserved
+      </footer> */}
     </div>
   );
 }

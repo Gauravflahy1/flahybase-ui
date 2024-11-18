@@ -9,13 +9,22 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        primary: "#3B8C27",
         background: "var(--background)",
         foreground: "var(--foreground)",
         textGray: "#818995",
         btnPrimaryBg: "#3B8C27",
         btnSecondaryBg: "#000000",
+        darkGreen:'#21750D',
         white: "#FFFFFF",
         greenPrimary: '#1ba78f',
+        lightBlack: '#1B2C3F',
+      },
+      fontSize: {
+        13: '13px',
+      },
+      fontFamily: {
+        "montserrat": ['Montserrat', 'sans-serif'],
       },
     },
   },
