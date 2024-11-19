@@ -6,6 +6,8 @@ import { routing } from './i18n/routing';
 export function middleware(req) {
     const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
     const { pathname } = req.nextUrl;
+    const locale = req.cookies.get('NEXT_LOCALE')?.value || 'en'; // Default to 'en' if locale is not found in cookies
+
 
     // Define route access based on role
     const routeRoles = {
@@ -27,21 +29,21 @@ export function middleware(req) {
 
     // Handle unauthorized access based on missing token
     if (!token && !authRoutes) {
-        const redirectRoute = Object.keys(routeRoles).find(route => pathname.startsWith(route));
+        const redirectRoute = Object.keys(routeRoles).find(route => pathname.includes(route));
         if (redirectRoute) {
-            return NextResponse.redirect(new URL(`${redirectRoute === "/user" ? "/auth/login" : `${redirectRoute}/auth/login`}`, req.url));
+            return NextResponse.redirect(new URL(`${redirectRoute === "/user" ? `/${locale}/auth/login` : `/${locale}/${redirectRoute}/auth/login`}`, req.url));
         }
     }
 
     // Handle redirects for role-based access when the user is logged in
     if (token && !authRoutes) {
         if (userRole) {
-            const roleRoute = Object.keys(routeRoles).find(route => pathname.startsWith(route));
+            const roleRoute = Object.keys(routeRoles).find(route => pathname.includes(route));
             const requiredRole = routeRoles[roleRoute];
 
             // If the user doesn't match the required role, redirect to the appropriate login page
             if (roleRoute && userRole !== requiredRole) {
-                return NextResponse.redirect(new URL(`${roleRoute === "/user" ? "/auth/login" : `${roleRoute}/auth/login`}`, req.url));
+                return NextResponse.redirect(new URL(`${roleRoute === "/user" ? `/${locale}/auth/login` : `/${locale}${roleRoute}/auth/login`}`, req.url));
             }
         }
     }

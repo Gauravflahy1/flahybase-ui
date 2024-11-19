@@ -8,7 +8,6 @@ import fetchWrapper from "@/api/fetchWrapper";
 export default function PatientsList() {
   const [searchTerm, setSearchTerm] = useState("");
   const [data, setData] = useState([]);
-
   const [selectedFilter, setSelectedFilter] = useState("Current Week");
   const [isClient, setIsClient] = useState(false);
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
@@ -20,12 +19,12 @@ export default function PatientsList() {
   const fetchPatients = async () => {
     try {
       const response = await fetchWrapper(
-        `/api/admin/all-patient?page=1&limit=100`
+        `/api/admin/all-patient?page=1&limit=1000`
       );
       const data = await response.json();
       setData(data?.data?.data)
     } catch (error) {
-      console.error("Error during POST request:", error); // Handle any errors
+      console.error("Error during POST request:", error);
     }
   };
 
@@ -72,7 +71,7 @@ export default function PatientsList() {
   const rawData = Array(30)
     .fill(null)
     .map((_, index) => ({
-      name: `Patient ${index + 1}`,
+      first_name: `Patient ${index + 1}`,
       joinedDate: "Jan 1, 2024",
       customerId: `FRun${1425 + index}`,
       phoneNo: `123-456-7890`,
@@ -82,8 +81,8 @@ export default function PatientsList() {
     }));
 
   // Filtered data based on search term
-  const filteredData = data && (data ?? []).filter((item) =>
-    item?.first_name?.toLowerCase()?.includes(searchTerm.toLowerCase())
+  const filteredData = data && (data).filter((item) =>
+    item?.email?.toLowerCase()?.includes(searchTerm.toLowerCase())
   );
 
   return (
@@ -118,7 +117,7 @@ export default function PatientsList() {
       <div className='bg-white rounded shadow-md p-4'>
         <TableComponent
           columns={columns}
-          data={filteredData}
+          data={data && data}
           searchTerm={searchTerm}
           pageSize={10}
           showPagination={true}

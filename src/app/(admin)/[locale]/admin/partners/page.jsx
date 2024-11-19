@@ -19,7 +19,7 @@ export default function PatientsList() {
   const fetchPartners = async () => {
     try {
       const response = await fetchWrapper(
-        `/api/admin/all-partner?page=1&limit=10`
+        `/api/admin/all-partner?page=1&limit=1000`
       );
       const data = await response.json();
       setData(data?.data?.data)
@@ -29,9 +29,9 @@ export default function PatientsList() {
   };
 
   const columns = [
-    { Header: "Partners", accessor: "name" },
+    { Header: "Partners", accessor: "first_name" },
     { Header: "Patients", accessor: "patients" },
-    { Header: "Phone No.", accessor: "phoneNo" },
+    { Header: "Phone No.", accessor: "contact" },
     { Header: "Email", accessor: "email" },
     { Header: "Location", accessor: "location" },
     {
@@ -65,19 +65,19 @@ export default function PatientsList() {
   ];
 
   // Sample data for the table
-  const rawData = Array(30)
-    .fill(null)
-    .map((_, index) => ({
-      name: `Patient ${index + 1}`,
-      patients: index + 1,
-      phoneNo: `123-456-789${index}`,
-      email: `k${index +1}@example.com`,
-      location: "mohali",
-    }));
+  // const rawData = Array(30)
+  //   .fill(null)
+  //   .map((_, index) => ({
+  //     name: `Patient ${index + 1}`,
+  //     patients: index + 1,
+  //     phoneNo: `123-456-789${index}`,
+  //     email: `k${index +1}@example.com`,
+  //     location: "mohali",
+  //   }));
 
   // Filtered data based on search term
-  const filteredData = data.filter((item) =>
-    item?.phoneNo?.toLowerCase()?.includes(searchTerm.toLowerCase())
+  const filteredData = (data ?? []).filter((item) =>
+    item?.email?.toLowerCase()?.includes(searchTerm.toLowerCase())
   );
 
   return (
@@ -111,7 +111,7 @@ export default function PatientsList() {
       )}
         <TableComponent
           columns={columns}
-          data={filteredData}
+          data={data && filteredData}
           searchTerm={searchTerm}
           pageSize={10}
           showPagination={true}

@@ -1,11 +1,29 @@
 "use client";
 
+import fetchWrapper from "@/api/fetchWrapper";
 import TableComponent from "@/utils/Table";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function Dashboard() {
   const [searchSpecimens, setSearchSpecimens] = useState("");
   const [searchReports, setSearchReports] = useState("");
+  const [data, setData] = useState([]);
+
+  useEffect(()=>{
+    fetchAdminDashboard()
+  }, [])
+
+  const fetchAdminDashboard = async () => {
+    try {
+      const response = await fetchWrapper(
+        `/api/admin/dashboard`
+      );
+      const data = await response.json();
+      setData(data)
+    } catch (error) {
+      console.error("Error during POST request:", error);
+    }
+  };
 
   const specimenColumns = [
     { Header: "Name", accessor: "name" },
@@ -16,14 +34,14 @@ export default function Dashboard() {
     { Header: "", accessor: "action" },
   ];
 
-  const specimenData = Array(5).fill({
-    name: "John Doe",
-    phone: "+ xx xxxx 88",
-    date: "Jun 24, 2024",
-    specimenId: "Slsdp250",
-    customerId: "Fri3456",
-    action: <button className='text-green-600'>+ Upload Report</button>,
-  });
+  // const specimenData = Array(5).fill({
+  //   name: "John Doe",
+  //   phone: "+ xx xxxx 88",
+  //   date: "Jun 24, 2024",
+  //   specimenId: "Slsdp250",
+  //   customerId: "Fri3456",
+  //   action: <button className='text-green-600'>+ Upload Report</button>,
+  // });
 
   const reportColumns = [
     { Header: "Reports", accessor: "report" },
@@ -62,20 +80,20 @@ export default function Dashboard() {
       {/* Stats Section */}
       <div className='grid grid-cols-4 gap-4'>
         {[
-          { title: "Patients", value: "7,265", color: "text-green-600" },
+          { title: "Patients", value: `${data?.totalPatients ?? 0}`, color: "text-green-600" },
           {
             title: "Flahy Recovery Reports",
-            value: "7,671",
+            value: `${data?.totalReports ?? 0}`,
             color: "text-yellow-600",
           },
           {
             title: "Commercial Partners",
-            value: "256",
+            value: `${data?.totalPartners ?? 0}`,
             color: "text-blue-600",
           },
           {
             title: "Specimen Collected Today",
-            value: "154",
+            value: `${data?.todaySample ?? 0}`,
             color: "text-purple-600",
           },
         ].map((item) => (
@@ -102,7 +120,7 @@ export default function Dashboard() {
         </div>
         <TableComponent
           columns={specimenColumns}
-          data={specimenData}
+          data={data?.latestSample ?? []}
           searchTerm={searchSpecimens}
           pageSize={10}
           showPagination={false}
@@ -123,7 +141,7 @@ export default function Dashboard() {
         </div>
         <TableComponent
           columns={reportColumns}
-          data={reportData}
+          data={data?.latestReports ?? []}
           searchTerm={searchReports}
           pageSize={4}
           showPagination={false}

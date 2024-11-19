@@ -4,6 +4,8 @@ import { useFormik } from "formik";
 import { useRouter } from "next/navigation";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import { verify2fa } from "@/actions/userLogin/2faVerification";
+import { setEncryptedCookie } from "@/actions/setEncryptedCookie";
+import { toast } from "react-toastify";
 
 const validationSchema = Yup.object({
   code: Yup.string().required(
@@ -30,7 +32,7 @@ const Verift2fa = () => {
         }, 500);
 
       } catch (err) {
-        toast.error(err.message);
+        console.error(err.message);
       }
     },
   });

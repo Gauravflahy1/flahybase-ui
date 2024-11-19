@@ -2,16 +2,32 @@
 
 import { useEffect, useState } from "react";
 import TableComponent from "@/utils/Table"; // Update with the correct path
+import fetchWrapper from "@/api/fetchWrapper";
 
 export default function AllPatientsReport() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedFilter, setSelectedFilter] = useState("Current Week");
   const [isClient, setIsClient] = useState(false);
+  const [data, setData] = useState([]);
   const [popupVisible, setPopupVisible] = useState(null); // Define the state for popup visibility
 
   useEffect(() => {
     setIsClient(true);
+    fetchReports()
   }, []);
+
+
+  const fetchReports = async () => {
+    try {
+      const response = await fetchWrapper(
+        `/api/report/report-list?page=1&limit=1000`
+      );
+      const data = await response.json();
+      setData(data?.data?.data)
+    } catch (error) {
+      console.error("Error during POST request:", error); // Handle any errors
+    }
+  };
 
   const columns = [
     { Header: "Reports", accessor: "report" },
@@ -49,17 +65,17 @@ export default function AllPatientsReport() {
   ];
 
   // Sample data for the table
-  const rawData = Array(30)
-    .fill(null)
-    .map((_, index) => ({
-      report: `ReportID_${index + 1}.Pdf`,
-      date: "Jun 24, 2024",
-      specimenId: `Slsdp${index + 1}`,
-      customerId: `FRun${1425 + index}`,
-    }));
+  // const rawData = Array(30)
+  //   .fill(null)
+  //   .map((_, index) => ({
+  //     report: `ReportID_${index + 1}.Pdf`,
+  //     date: "Jun 24, 2024",
+  //     specimenId: `Slsdp${index + 1}`,
+  //     customerId: `FRun${1425 + index}`,
+  //   }));
 
   // Filtered data based on search term
-  const filteredData = rawData.filter((item) =>
+  const filteredData = (data ?? []).filter((item) =>
     item.specimenId.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
