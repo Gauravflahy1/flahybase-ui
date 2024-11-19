@@ -1,7 +1,6 @@
 "use client";
 import * as Yup from "yup";
 import { useFormik } from "formik";
-import { useRouter } from "next/navigation";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import { verify2fa } from "@/actions/userLogin/2faVerification";
 import { setEncryptedCookie } from "@/actions/setEncryptedCookie";
@@ -14,7 +13,6 @@ const validationSchema = Yup.object({
   ),
 });
 const Verift2fa = () => {
-  const router = useRouter();
   const t = useTranslations('AdminVerify2FA-QR')
   const formik = useFormik({
     initialValues: {
