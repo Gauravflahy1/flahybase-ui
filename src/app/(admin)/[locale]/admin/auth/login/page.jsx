@@ -68,36 +68,32 @@ export default function LoginPage() {
   if (getCookieInClient("user_type")) return null;
 
   return (
-    <div className='flex h-screen items-center justify-center bg-[url("/bg_img.png")] bg-cover bg-center bg-no-repeat'>
-      <div className='border border-gray-200 rounded-lg shadow-lg p-8 w-full max-w-md text-center bg-white/90 backdrop-blur-md'>
+    <div className='flex min-h-screen items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>
+      <div className='rounded-xl px-8 py-10 w-[calc(100%-30px)] max-w-[441px] text-center bg-white/30 backdrop-blur-md bg-opacity-20'>
         <div className='flex flex-col items-center mb-6'>
           <Image
-            src='/flahybaseIcon.png'
+            src='/images/flahybase-logo.svg'
             alt='Logo'
-            width={50}
-            height={50}
-            className='mb-2'
+            width={345}
+            height={48}
           />
-          <h1 className='text-2xl font-bold'>
-            <span>FLAHY</span>
-            <span className='font-extrabold'>BASE</span>
-          </h1>
         </div>
 
-        <h2 className='text-xl font-semibold mb-2'>Welcome to</h2>
-        <h2 className='text-xl font-semibold mb-4'>the Admin Dashboard</h2>
-        <p className='text-gray-500 mb-6'>
+        <h2 className='text-2xl font-semibold'>Welcome to</h2>
+        <h2 className='text-2xl font-semibold mb-3'>the Admin Dashboard</h2>
+        <p className='text-sm text-gray-500 mb-6'>
           Please enter your login details to access the admin panel.
         </p>
 
         <form
           onSubmit={formik.handleSubmit}
           className='space-y-4'>
-          <div>
+          <div className="text-left">
+            <label className="text-13 font-semibold text-lightBlack">Email</label>
             <input
               type='email'
               placeholder='Email'
-              className='border border-gray-300 rounded-lg px-4 py-2 w-full'
+              className='border border-textGray rounded-md px-4 py-2 w-full mt-1 focus:outline-none'
               {...formik.getFieldProps("email")}
             />
             {formik.touched.email && formik.errors.email && (
@@ -106,18 +102,18 @@ export default function LoginPage() {
               </div>
             )}
           </div>
-
-          <div>
-            <div className='flex items-center border border-gray-300 rounded-lg'>
+          <div className="text-left">
+          <label className="text-13 font-semibold text-lightBlack">Password</label>
+            <div className='flex items-center border border-textGray rounded-md mt-1'>
               <input
                 type={passwordVisible ? "text" : "password"}
                 placeholder='Password'
-                className='px-4 py-2 w-full rounded-l-lg'
+                className='px-4 py-2 w-full rounded-l-lg focus:outline-none'
                 {...formik.getFieldProps("password")}
               />
               <span
                 onClick={() => setPasswordVisible(!passwordVisible)}
-                className='p-3 cursor-pointer'>
+                className='p-3 cursor-pointer border-l border-textGray'>
                 <Image
                   src={passwordVisible ? eyeOpenIcon : eyeClosedIcon}
                   alt='Toggle Password Visibility'
@@ -133,15 +129,15 @@ export default function LoginPage() {
             )}
           </div>
 
-          <PrimaryButton className='w-full bg-green-600 text-white py-2 rounded-lg'>
+          <PrimaryButton className='w-full bg-green-600 hover:darkGreen text-white py-2 rounded-lg'>
             {false ? <CircularProgressLoader /> : "Login"}
           </PrimaryButton>
         </form>
       </div>
 
-      <footer className='absolute bottom-4 w-full text-center text-gray-500 text-sm'>
+      {/* <footer className='absolute bottom-4 w-full text-center text-white text-sm'>
         {currentYear} © Flahybase. All Rights Reserved
-      </footer>
+      </footer> */}
     </div>
   );
 }
