@@ -2,5 +2,93 @@
   "Blog": {
     "title": "Welcome to our Blog",
     "description": "Stay updated with our latest news."
+  },
+  "Header": {
+    "orderText": "Flahy Recovery Order",
+    "reportText": "Upload test Report",
+    "accountSettings": "Account Settings",
+    "logout": "Logout"
+  },
+  "AdminSidebarOptions": {
+    "dashboardTitle": "Dashboard",
+    "dashboardPath": "/admin/dashboard",
+    "reportsTitle": "Reports",
+    "reportsPath": "/admin/reports",
+    "patientsTitle": "Patients",
+    "patientsPath": "/admin/patients",
+    "partnersTitle": "Commercial Partners",
+    "partnersPath": "/admin/partners",
+    "specimenReportTitle": "Specimen Reports"
+  },
+  "AdminLogin": {
+    "welcomeText1": "Welcome to",
+    "welcomeText2": "the Admin Dashboard",
+    "heading": "Please enter your login details to access the admin panel.",
+    "emailLabel": "Email",
+    "passwordLabel": "Password",
+    "loginButtonText": "Login"
+  },
+  "AdminVerify2FA-QR": {
+    "heading": "Verify",
+    "codeLabel": "Please enter the code",
+    "placeholder": "Enter Code",
+    "buttonText": "Continue"
+  },
+  "AdminDashboard": {
+    "patientsTitle": "Patients",
+    "reportsTitle": "Flahy Recovery Reports",
+    "partnersTitle": "Commercial Partners",
+    "specimenTodayTitle": "Specimen Collected Today",
+    "specimensTableheading": "Latest Specimens",
+    "reportsTableHeading": "Latest Uploaded Test Reports",
+    "searchText": "Search"
+  },
+  "AdminPatients": {
+    "heading": "All Patients",
+    "addPatient": "Add Patient",
+    "searchPatientText": "Search Patient Name...",
+    "selectOptions": {
+      "currentWeek": "Current Week",
+      "previousWeek": "Previous Week",
+      "currentMonth": "Current Month"
+    }
+  },
+  "AdminReports": {
+    "heading": "All Patients Report",
+    "selectOptions": {
+      "currentWeek": "Current Week",
+      "previousWeek": "Previous Week",
+      "currentMonth": "Current Month"
+    },
+    "searchReportText": "Search Specimen ID..."
+  },
+  "AdminPartners": {
+    "heading": "All Commercial Partners",
+    "selectOptions": {
+      "currentWeek": "Current Week",
+      "previousWeek": "Previous Week",
+      "currentMonth": "Current Month"
+    },
+    "searchPartnersText": "Search Phone No...",
+    "addNewpartnerButtonText":"Add New Partner"
+  },
+  "AdminAccountSettings": {
+    "heading":"Account Settings",
+    "Profile": {
+      "heading": "Profile",
+      "namePlaceholder":"Enter Name",
+      "phonePlaceholder":"Enter Phone Number",
+      "emailPlaceholder":"Enter Email",
+      "saveButon":"Save"
+
+    },
+    "ChangePassword": {
+      "heading": "Change Password",
+      "currentPasswordPlaceholder":"Current Password",
+      "confirmPasswordPlaceholder":"Confirm Password",
+      "newPasswordPlaceholder":"New Password",
+      "changePasswordButton": "Change Password"
+
+    }
   }
 }

@@ -3,11 +3,13 @@
 import fetchWrapper from "@/api/fetchWrapper";
 import TableComponent from "@/utils/Table";
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 
 export default function Dashboard() {
   const [searchSpecimens, setSearchSpecimens] = useState("");
   const [searchReports, setSearchReports] = useState("");
   const [data, setData] = useState([]);
+  const t = useTranslations('AdminDashboard')
 
   useEffect(()=>{
     fetchAdminDashboard()
@@ -51,6 +53,7 @@ export default function Dashboard() {
     { Header: "Action", accessor: "action" },
   ];
 
+      {/* Latest Uploaded Test Reports Section */}
   const reportData = Array(5).fill({
     report: "ReportID.Pdf",
     date: "Jun 24, 2024",
@@ -76,30 +79,30 @@ export default function Dashboard() {
   });
 
   return (
-    <div className='p-6 space-y-8'>
+    <div className='h-screen bg-gray-100 p-4 space-y-8 text-black'>
       {/* Stats Section */}
-      <div className='grid grid-cols-4 gap-4'>
+      <div className='h-[118px] grid grid-cols-4 gap-4'>  
         {[
-          { title: "Patients", value: `${data?.totalPatients ?? 0}`, color: "text-green-600" },
+          { title: `${t('patientsTitle')}`, value: `${data?.totalPatients ?? 0}`, color: "text-green-600" },
           {
-            title: "Flahy Recovery Reports",
+            title: `${t('reportsTitle')}`,
             value: `${data?.totalReports ?? 0}`,
             color: "text-yellow-600",
           },
           {
-            title: "Commercial Partners",
+            title: `${t('partnersTitle')}`,
             value: `${data?.totalPartners ?? 0}`,
             color: "text-blue-600",
           },
           {
-            title: "Specimen Collected Today",
+            title: `${t('specimenTodayTitle')}`,
             value: `${data?.todaySample ?? 0}`,
             color: "text-purple-600",
           },
         ].map((item) => (
           <div
             key={item.title}
-            className='bg-white p-4 rounded shadow-md text-center'>
+            className='bg-white p-4 rounded shadow-md'>
             <h3 className={`text-2xl font-bold ${item.color}`}>{item.value}</h3>
             <p className='text-gray-500'>{item.title}</p>
           </div>
@@ -107,12 +110,12 @@ export default function Dashboard() {
       </div>
 
       {/* Latest Specimens Section */}
-      <div className='bg-white rounded shadow-md p-4'>
+      <div className='rounded-lg border bg-white rounded shadow-md p-4'>
         <div className='flex justify-between items-center mb-4'>
-          <h2 className='text-lg font-bold'>Latest Specimens</h2>
+          <h2 className='text-lg font-bold'>{t('specimensTableheading')}</h2>
           <input
             type='text'
-            placeholder='Search'
+            placeholder={t('searchText')}
             value={searchSpecimens}
             onChange={(e) => setSearchSpecimens(e.target.value)}
             className='border rounded px-3 py-1'
@@ -126,14 +129,13 @@ export default function Dashboard() {
           showPagination={false}
         />
       </div>
-
-      {/* Latest Uploaded Test Reports Section */}
-      <div className='bg-white rounded shadow-md p-4'>
+      
+      <div className='rounded-lg border bg-white rounded shadow-md p-4'>
         <div className='flex justify-between items-center mb-4'>
-          <h2 className='text-lg font-bold'>Latest Uploaded Test Reports</h2>
+          <h2 className='text-lg font-bold'>{t('reportsTableHeading')}</h2>
           <input
             type='text'
-            placeholder='Search'
+            placeholder={t('searchText')}
             value={searchReports}
             onChange={(e) => setSearchReports(e.target.value)}
             className='border rounded px-3 py-1'

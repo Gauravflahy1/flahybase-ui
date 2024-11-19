@@ -1,0 +1,47 @@
+{
+    "Blog": {
+      "title": "हमारे ब्लॉग में आपका स्वागत है",
+      "description": "हमारे नवीनतम समाचारों से अद्यतन रहें।"
+    },
+    "Header": {
+      "orderText": "फ्लाही रिकवरी ऑर्डर",
+      "reportText": "परीक्षण रिपोर्ट अपलोड करें",
+      "accountSettings": "खाता सेटिंग्स",
+      "logout": "लॉगआउट"
+    },
+    "AdminSidebarOptions": {
+      "dashboardTitle": "डैशबोर्ड",
+      "dashboardPath": "/admin/dashboard",
+      "reportsTitle": "रिपोर्ट्स",
+      "reportsPath": "/admin/reports",
+      "patientsTitle": "मरीज",
+      "patientsPath": "/admin/patients",
+      "partnersTitle": "वाणिज्यिक साझेदार",
+      "partnersPath": "/admin/partners",
+      "specimenReportTitle": "नमूना रिपोर्ट"
+    },
+    "AdminLogin": {
+      "welcomeText1": "स्वागत है",
+      "welcomeText2": "एडमिन डैशबोर्ड",
+      "heading": "एडमिन पैनल तक पहुँचने के लिए कृपया अपने लॉगिन विवरण दर्ज करें।",
+      "emailLabel": "ईमेल",
+      "passwordLabel": "पासवर्ड",
+      "loginButtonText": "लॉगिन करें"
+    },
+    "AdminVerify2FA-QR": {
+      "heading": "सत्यापित करें",
+      "codeLabel": "कृपया कोड दर्ज करें",
+      "placeholder": "कोड दर्ज करें",
+      "buttonText": "जारी रखें"
+    },
+    "AdminDashboard": {
+      "patientsTitle": "मरीज",
+      "reportsTitle": "फ्लाही रिकवरी रिपोर्ट",
+      "partnersTitle": "वाणिज्यिक साझेदार",
+      "specimenTodayTitle": "आज एकत्र किए गए नमूने",
+      "specimensTableheading": "नवीनतम नमूने",
+      "reportsTableHeading": "नवीनतम अपलोड की गई परीक्षण रिपोर्ट",
+      "searchText": "खोज"
+    }
+  }
+  

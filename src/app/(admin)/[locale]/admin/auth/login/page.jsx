@@ -12,6 +12,7 @@ import eyeOpenIcon from "@/ui/icons/eyeOpenIcon.svg";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { useRouter } from "next/navigation";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
+import { useTranslations } from "next-intl";
 
 const validationSchema = Yup.object({
   email: Yup.string()
@@ -23,6 +24,7 @@ const validationSchema = Yup.object({
 });
 
 export default function LoginPage() {
+  const t = useTranslations("AdminLogin");
   const [passwordVisible, setPasswordVisible] = useState(false);
   const currentYear = new Date().getFullYear();
   const router = useRouter();
@@ -78,20 +80,20 @@ export default function LoginPage() {
           />
         </div>
 
-        <h2 className='text-2xl font-semibold'>Welcome to</h2>
-        <h2 className='text-2xl font-semibold mb-3'>the Admin Dashboard</h2>
+        <h2 className='text-2xl font-semibold'>{t('welcomeText1')}</h2>
+        <h2 className='text-2xl font-semibold mb-3'>{t('welcomeText2')}</h2>
         <p className='text-sm text-gray-500 mb-6'>
-          Please enter your login details to access the admin panel.
+          {t('heading')}
         </p>
 
         <form
           onSubmit={formik.handleSubmit}
           className='space-y-4'>
           <div className="text-left">
-            <label className="text-13 font-semibold text-lightBlack">Email</label>
+            <label className="text-13 font-semibold text-lightBlack">{t('emailLabel')}</label>
             <input
               type='email'
-              placeholder='Email'
+              placeholder={t('emailLabel')}
               className='border border-textGray rounded-md px-4 py-2 w-full mt-1 focus:outline-none'
               {...formik.getFieldProps("email")}
             />
@@ -102,11 +104,11 @@ export default function LoginPage() {
             )}
           </div>
           <div className="text-left">
-          <label className="text-13 font-semibold text-lightBlack">Password</label>
+          <label className="text-13 font-semibold text-lightBlack">{t('passwordLabel')}</label>
             <div className='flex items-center border border-textGray rounded-md mt-1'>
               <input
                 type={passwordVisible ? "text" : "password"}
-                placeholder='Password'
+                placeholder={t('passwordLabel')}
                 className='px-4 py-2 w-full rounded-l-lg focus:outline-none'
                 {...formik.getFieldProps("password")}
               />
@@ -129,7 +131,7 @@ export default function LoginPage() {
           </div>
 
           <PrimaryButton className='w-full bg-green-600 hover:darkGreen text-white py-2 rounded-lg'>
-            {false ? <CircularProgressLoader /> : "Login"}
+            {false ? <CircularProgressLoader /> : `${t('loginButtonText')}`}
           </PrimaryButton>
         </form>
       </div>

@@ -1,7 +1,9 @@
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import React, { useState, useRef, useEffect } from "react";
 
 export default function ProfileMenu({ onLogout, onAccountSettings }) {
+  const t = useTranslations('Header')
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef(null);
 
@@ -55,7 +57,7 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
                   height={20}
                   className='mr-3'
                 />
-                Account Settings
+                {t('accountSettings')}
               </button>
             </li>
             <li>
@@ -69,7 +71,8 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
                   height={20}
                   className='mr-3'
                 />
-                Logout
+                
+                {t('logout')}
               </button>
             </li>
           </ul>

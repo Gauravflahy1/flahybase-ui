@@ -23,7 +23,7 @@ const validationSchema = Yup.object({
 
 export default function LoginPage() {
   const [passwordVisible, setPasswordVisible] = useState(false);
-  const currentYear = new Date().getFullYear();
+  // const currentYear = new Date().getFullYear();
   const router = useRouter();
   const formik = useFormik({
     initialValues: {
@@ -33,7 +33,6 @@ export default function LoginPage() {
     validationSchema,
     onSubmit: async (values) => {
       try {
-        console.log('first',values)
         const { email, password } = values;
         const data = await login(email, password, "lab");
         if (data.token) {

@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import TableComponent from "@/utils/Table"; // Update with the correct path
+import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
+import { useTranslations } from "next-intl";
 
 export default function AllPatientsReport() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -10,6 +11,7 @@ export default function AllPatientsReport() {
   const [isClient, setIsClient] = useState(false);
   const [data, setData] = useState([]);
   const [popupVisible, setPopupVisible] = useState(null); // Define the state for popup visibility
+  const t = useTranslations('AdminReports')
 
   useEffect(() => {
     setIsClient(true);
@@ -30,31 +32,48 @@ export default function AllPatientsReport() {
   };
 
   const columns = [
-    { Header: "Reports", accessor: "report" },
-    { Header: "Date", accessor: "date" },
-    { Header: "Specimen ID", accessor: "specimenId" },
-    { Header: "Customer/Flahy ID", accessor: "customerId" },
+    {
+      Header: "Reports",
+      accessor: "report",
+      Cell: ({ value }) => value || "--", 
+    },
+    {
+      Header: "Date",
+      accessor: "date",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Specimen ID",
+      accessor: "specimenId",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Customer/Flahy ID",
+      accessor: "customerId",
+      Cell: ({ value }) => value || "--",
+    },
     {
       Header: "Action",
       accessor: "action",
       Cell: ({ row }) => (
-        <div className='relative'>
+        <div className="relative">
           <button
             onClick={() =>
               setPopupVisible((prev) => (prev === row.index ? null : row.index))
             }
-            className='text-gray-500'>
+            className="text-gray-500"
+          >
             ⋮
           </button>
           {popupVisible === row.index && (
-            <div className='absolute right-0 mt-2 w-32 bg-white border shadow rounded'>
-              <button className='block w-full px-4 py-2 text-left hover:bg-gray-100'>
+            <div className="absolute right-0 mt-2 w-32 bg-white border shadow rounded">
+              <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Download
               </button>
-              <button className='block w-full px-4 py-2 text-left hover:bg-gray-100'>
+              <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Share
               </button>
-              <button className='block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100'>
+              <button className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
                 Delete
               </button>
             </div>
@@ -64,37 +83,30 @@ export default function AllPatientsReport() {
     },
   ];
 
-  // Sample data for the table
-  // const rawData = Array(30)
-  //   .fill(null)
-  //   .map((_, index) => ({
-  //     report: `ReportID_${index + 1}.Pdf`,
-  //     date: "Jun 24, 2024",
-  //     specimenId: `Slsdp${index + 1}`,
-  //     customerId: `FRun${1425 + index}`,
-  //   }));
-
   // Filtered data based on search term
   const filteredData = (data ?? []).filter((item) =>
     item.specimenId.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   return (
-    <div className='p-6'>
-      <h1 className='text-xl font-bold mb-6'>All Patients Report</h1>
+    <div className='bg-gray-100 text-black p-6'>
+      <div className='bg-white flex justify-between items-center mb-6 shadow-md p-10 rounded-[10px]'>
+        <h1 className='text-xl font-bold'>{t('heading')}</h1>
+      </div>
+      <div className="bg-white rounded-[12px] p-4">
       {isClient && (
-        <div className='flex justify-between items-center bg-white p-4 shadow-md rounded mb-4'>
+        <div className='flex gap-4 items-center bg-white mb-4'>
           <select
             value={selectedFilter}
             onChange={(e) => setSelectedFilter(e.target.value)}
             className='border rounded px-3 py-2'>
-            <option value='Current Week'>Current Week</option>
-            <option value='Previous Week'>Previous Week</option>
-            <option value='Current Month'>Current Month</option>
+            <option value='Current Week'>{t('selectOptions.currentWeek')}</option>
+            <option value='Previous Week'>{t('selectOptions.previousWeek')}</option>
+            <option value='Current Month'>{t('selectOptions.currentMonth')}</option>
           </select>
           <input
             type='text'
-            placeholder='Search Specimen ID...'
+            placeholder={t('searchReportText')}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className='border rounded px-3 py-2'
@@ -102,7 +114,7 @@ export default function AllPatientsReport() {
         </div>
       )}
 
-      <div className='bg-white rounded shadow-md p-4'>
+      <div className='bg-white rounded shadow-md'>
         <TableComponent
           columns={columns}
           data={filteredData}
@@ -110,6 +122,7 @@ export default function AllPatientsReport() {
           pageSize={10}
           showPagination={true}
         />
+      </div>
       </div>
     </div>
   );

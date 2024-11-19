@@ -131,7 +131,7 @@ export default function TableComponent({
                     </div>
 
                     {/* Entries per page */}
-                    <div className="mt-2 flex justify-end">
+                    {/* <div className="mt-2 flex justify-end">
                         <label>
                             Show{" "}
                             <select
@@ -147,7 +147,7 @@ export default function TableComponent({
                             </select>
                             entries
                         </label>
-                    </div>
+                    </div> */}
                 </>
             )}
         </>

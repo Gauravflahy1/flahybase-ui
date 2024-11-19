@@ -120,7 +120,7 @@ export default function UploadTestReportForm({ onClose }) {
           </div>
 
           {/* Buttons */}
-          <div className='flex justify-end space-x-4'>
+          <div className=' w-100 flex justify-end space-x-4'>
             <div className='w-[100px]'>
               <PrimaryButton>Save</PrimaryButton>
             </div>

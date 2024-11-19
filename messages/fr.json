@@ -1,6 +1,46 @@
 {
   "Blog": {
-    "title": "Bienvenue sur notre blog",
-    "description": "Restez informé avec nos dernières nouvelles."
+    "title": "Bienvenue sur notre Blog",
+    "description": "Restez à jour avec nos dernières nouvelles."
+  },
+  "Header": {
+    "orderText": "Commande Flahy Recovery",
+    "reportText": "Télécharger le rapport de test",
+    "accountSettings": "Paramètres du compte",
+    "logout": "Déconnexion"
+  },
+  "AdminSidebarOptions": {
+    "dashboardTitle": "Tableau de bord",
+    "dashboardPath": "/admin/dashboard",
+    "reportsTitle": "Rapports",
+    "reportsPath": "/admin/reports",
+    "patientsTitle": "Patients",
+    "patientsPath": "/admin/patients",
+    "partnersTitle": "Partenaires commerciaux",
+    "partnersPath": "/admin/partners",
+    "specimenReportTitle": "Rapports d'échantillons"
+  },
+  "AdminLogin": {
+    "welcomeText1": "Bienvenue à",
+    "welcomeText2": "le tableau de bord Admin",
+    "heading": "Veuillez entrer vos identifiants pour accéder au panneau d'administration.",
+    "emailLabel": "E-mail",
+    "passwordLabel": "Mot de passe",
+    "loginButtonText": "Connexion"
+  },
+  "AdminVerify2FA-QR": {
+    "heading": "Vérifier",
+    "codeLabel": "Veuillez entrer le code",
+    "placeholder": "Entrer le code",
+    "buttonText": "Continuer"
+  },
+  "AdminDashboard": {
+    "patientsTitle": "Patients",
+    "reportsTitle": "Rapports de récupération Flahy",
+    "partnersTitle": "Partenaires commerciaux",
+    "specimenTodayTitle": "Échantillons collectés aujourd'hui",
+    "specimensTableheading": "Derniers échantillons",
+    "reportsTableHeading": "Derniers rapports de test téléchargés",
+    "searchText": "Chercher"
   }
 }

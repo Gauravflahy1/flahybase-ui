@@ -1,0 +1,47 @@
+{
+    "Blog": {
+      "title": "ਸਾਡੇ ਬਲਾਗ ਵਿੱਚ ਤੁਹਾਡਾ ਸਵਾਗਤ ਹੈ",
+      "description": "ਸਾਡੇ ਨਵੀਆਂ ਖ਼ਬਰਾਂ ਨਾਲ ਅੱਪਡੇਟ ਰਹੋ।"
+    },
+    "Header": {
+      "orderText": "ਫਲਾਹੀ ਰਿਕਵਰੀ ਆਰਡਰ",
+      "reportText": "ਟੈਸਟ ਰਿਪੋਰਟ ਅਪਲੋਡ ਕਰੋ",
+      "accountSettings": "ਖਾਤਾ ਸੈਟਿੰਗਾਂ",
+      "logout": "ਲੌਗ ਆਉਟ"
+    },
+    "AdminSidebarOptions": {
+      "dashboardTitle": "ਡੈਸ਼ਬੋਰਡ",
+      "dashboardPath": "/admin/dashboard",
+      "reportsTitle": "ਰਿਪੋਰਟਾਂ",
+      "reportsPath": "/admin/reports",
+      "patientsTitle": "ਮਰੀਜ਼",
+      "patientsPath": "/admin/patients",
+      "partnersTitle": "ਵਪਾਰਕ ਸਾਥੀ",
+      "partnersPath": "/admin/partners",
+      "specimenReportTitle": "ਨਮੂਨਾ ਰਿਪੋਰਟਾਂ"
+    },
+    "AdminLogin": {
+      "welcomeText1": "ਸਵਾਗਤ ਹੈ",
+      "welcomeText2": "ਐਡਮਿਨ ਡੈਸ਼ਬੋਰਡ",
+      "heading": "ਐਡਮਿਨ ਪੈਨਲ ਤੱਕ ਪਹੁੰਚ ਕਰਨ ਲਈ ਆਪਣੇ ਲਾਗਿਨ ਵੇਰਵੇ ਦਰਜ ਕਰੋ।",
+      "emailLabel": "ਈਮੇਲ",
+      "passwordLabel": "ਪਾਸਵਰਡ",
+      "loginButtonText": "ਲਾਗਿਨ"
+    },
+    "AdminVerify2FA-QR": {
+      "heading": "ਜਾਂਚੋ",
+      "codeLabel": "ਕਿਰਪਾ ਕਰਕੇ ਕੋਡ ਦਰਜ ਕਰੋ",
+      "placeholder": "ਕੋਡ ਦਰਜ ਕਰੋ",
+      "buttonText": "ਜਾਰੀ ਰੱਖੋ"
+    },
+    "AdminDashboard": {
+      "patientsTitle": "ਮਰੀਜ਼",
+      "reportsTitle": "ਫਲਾਹੀ ਰਿਕਵਰੀ ਰਿਪੋਰਟਾਂ",
+      "partnersTitle": "ਵਪਾਰਕ ਸਾਥੀ",
+      "specimenTodayTitle": "ਅੱਜ ਇਕੱਠੇ ਕੀਤੇ ਨਮੂਨੇ",
+      "specimensTableheading": "ਨਵੀਂ ਨਮੂਨੇ",
+      "reportsTableHeading": "ਤਾਜ਼ਾ ਅਪਲੋਡ ਟੈਸਟ ਰਿਪੋਰਟਾਂ",
+      "searchText": "ਖੋਜੋ"
+    }
+  }
+  
