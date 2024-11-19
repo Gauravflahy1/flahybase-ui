@@ -6,23 +6,33 @@ import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
 
 export default function AllPatientsReport() {
+  const t = useTranslations('AdminReports')
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedFilter, setSelectedFilter] = useState("Current Week");
   const [isClient, setIsClient] = useState(false);
   const [data, setData] = useState([]);
-  const [popupVisible, setPopupVisible] = useState(null); // Define the state for popup visibility
-  const t = useTranslations('AdminReports')
+  const [popupVisible, setPopupVisible] = useState(null);
+  const [pageSize, setPageSize] = useState(5);
+  const [pageIndex, setPageIndex] = useState(1); 
 
   useEffect(() => {
     setIsClient(true);
     fetchReports()
   }, []);
+  
+  const handlePageSizeChange = (newSize) => {
+    setPageSize(newSize);
+  };
 
+  // Handler for page index change
+  const handlePageChange = (newPageIndex) => {
+    setPageIndex(newPageIndex + 1);
+  };
 
   const fetchReports = async () => {
     try {
       const response = await fetchWrapper(
-        `/api/report/report-list?page=1&limit=1000`
+        `/api/report/report-list?page=${pageIndex}&limit=${pageSize}`
       );
       const data = await response.json();
       setData(data?.data?.data)
@@ -35,7 +45,7 @@ export default function AllPatientsReport() {
     {
       Header: "Reports",
       accessor: "report",
-      Cell: ({ value }) => value || "--", 
+      Cell: ({ value }) => value || "--",
     },
     {
       Header: "Date",
@@ -89,40 +99,42 @@ export default function AllPatientsReport() {
   );
 
   return (
-    <div className='bg-gray-100 text-black p-6'>
+    <div className='h-screen bg-gray-100 text-black p-6'>
       <div className='bg-white flex justify-between items-center mb-6 shadow-md p-10 rounded-[10px]'>
         <h1 className='text-xl font-bold'>{t('heading')}</h1>
       </div>
       <div className="bg-white rounded-[12px] p-4">
-      {isClient && (
-        <div className='flex gap-4 items-center bg-white mb-4'>
-          <select
-            value={selectedFilter}
-            onChange={(e) => setSelectedFilter(e.target.value)}
-            className='border rounded px-3 py-2'>
-            <option value='Current Week'>{t('selectOptions.currentWeek')}</option>
-            <option value='Previous Week'>{t('selectOptions.previousWeek')}</option>
-            <option value='Current Month'>{t('selectOptions.currentMonth')}</option>
-          </select>
-          <input
-            type='text'
-            placeholder={t('searchReportText')}
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className='border rounded px-3 py-2'
+        {isClient && (
+          <div className='flex gap-4 items-center bg-white mb-4'>
+            <select
+              value={selectedFilter}
+              onChange={(e) => setSelectedFilter(e.target.value)}
+              className='border rounded px-3 py-2'>
+              <option value='Current Week'>{t('selectOptions.currentWeek')}</option>
+              <option value='Previous Week'>{t('selectOptions.previousWeek')}</option>
+              <option value='Current Month'>{t('selectOptions.currentMonth')}</option>
+            </select>
+            <input
+              type='text'
+              placeholder={t('searchReportText')}
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className='border rounded px-3 py-2'
+            />
+          </div>
+        )}
+
+        <div className='bg-white rounded shadow-md'>
+          <TableComponent
+            columns={columns}
+            data={filteredData}
+            searchTerm={searchTerm}
+            pageSize={pageSize}
+            onPageSizeChange={handlePageSizeChange}
+            onPageChange={handlePageChange}
+            showPagination={true}
           />
         </div>
-      )}
-
-      <div className='bg-white rounded shadow-md'>
-        <TableComponent
-          columns={columns}
-          data={filteredData}
-          searchTerm={searchTerm}
-          pageSize={10}
-          showPagination={true}
-        />
-      </div>
       </div>
     </div>
   );

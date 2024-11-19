@@ -8,6 +8,8 @@ export default function TableComponent({
     searchTerm,
     pageSize = 5, // Default page size
     showPagination = true, // Prop to conditionally show pagination
+    onPageSizeChange, // Handler to notify parent of page size change
+    onPageChange, // Handler to notify parent of page change
 }) {
     // Apply search filter
     const filteredData = useMemo(() => {
@@ -42,6 +44,18 @@ export default function TableComponent({
         },
         usePagination
     );
+
+// Pass the page size and page index changes to the parent
+const handlePageSizeChange = (size) => {
+    setPageSize(size);
+    if (onPageSizeChange) onPageSizeChange(size); // Notify parent
+};
+
+const handlePageChange = (newPageIndex) => {
+    gotoPage(newPageIndex);
+    if (onPageChange) onPageChange(newPageIndex); // Notify parent
+};
+
 
     const tableRows = showPagination ? page : rows;
 
@@ -80,7 +94,7 @@ export default function TableComponent({
                                     <td
                                         {...cell.getCellProps()}
                                         key={cell.column.id}
-                                        className="p-2"
+                                        className="p-2 text-black"
                                     >
                                         {cell.render("Cell")}
                                     </td>
@@ -110,7 +124,7 @@ export default function TableComponent({
                                 <button
                                     key={pageNumber}
                                     onClick={() => gotoPage(pageNumber)}
-                                    className={`px-3 py-1 border rounded ${pageIndex === pageNumber
+                                    className={`px-4 py-2 border rounded ${pageIndex === pageNumber
                                         ? "bg-green-600 text-white"
                                         : "bg-white text-gray-700"
                                         }`}
@@ -131,7 +145,7 @@ export default function TableComponent({
                     </div>
 
                     {/* Entries per page */}
-                    {/* <div className="mt-2 flex justify-end">
+                    <div className="mt-2 flex justify-end">
                         <label>
                             Show{" "}
                             <select
@@ -147,7 +161,7 @@ export default function TableComponent({
                             </select>
                             entries
                         </label>
-                    </div> */}
+                    </div>
                 </>
             )}
         </>

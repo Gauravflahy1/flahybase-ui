@@ -7,21 +7,23 @@ import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
 
 export default function PatientsList() {
+  const t = useTranslations('AdminPartners')
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedFilter, setSelectedFilter] = useState("Current Week");
   const [isClient, setIsClient] = useState(false);
   const [data, setData] = useState([]);
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
-  const t = useTranslations('AdminPartners')
-
+  const [pageSize, setPageSize] = useState(5);
+  const [pageIndex, setPageIndex] = useState(1);
   useEffect(() => {
     setIsClient(true);
     fetchPartners()
   }, []);
+  
   const fetchPartners = async () => {
     try {
       const response = await fetchWrapper(
-        `/api/admin/all-partner?page=1&limit=1000`
+        `/api/admin/all-partner?page=${pageIndex}&limit=${pageSize}`
       );
       const data = await response.json();
       setData(data?.data ?? [])
@@ -87,6 +89,15 @@ export default function PatientsList() {
     },
   ];
   
+  const handlePageSizeChange = (newSize) => {
+    setPageSize(newSize);
+  };
+
+  // Handler for page index change
+  const handlePageChange = (newPageIndex) => {
+    setPageIndex(newPageIndex + 1);
+  };
+
 
   // Filtered data based on search term
   const filteredData = (data ?? []).filter((item) =>
@@ -94,9 +105,9 @@ export default function PatientsList() {
   );
 
   return (
-    <div className='bg-gray-100 text-black p-6'>
+    <div className='h-screen bg-gray-100 p-6'>
       <div className='bg-white flex justify-between items-center mb-6 shadow-md p-8 rounded-[10px]'>
-        <h1 className='text-xl font-bold'>{t('heading')}</h1>
+        <h1 className='text-xl font-bold text-black'>{t('heading')}</h1>
         <div>
         <PrimaryButton>+ {t('addNewpartnerButtonText')}</PrimaryButton>
         </div>
@@ -104,7 +115,7 @@ export default function PatientsList() {
 
       <div className='bg-white rounded-[10px] shadow-md p-4'>
       {isClient && (
-        <div className='flex gap-3 items-center bg-white rounded mb-4'>
+        <div className='flex gap-3 items-center bg-white rounded mb-4 text-black'>
           <select
             value={selectedFilter}
             onChange={(e) => setSelectedFilter(e.target.value)}
@@ -128,6 +139,8 @@ export default function PatientsList() {
           searchTerm={searchTerm}
           pageSize={10}
           showPagination={true}
+          onPageSizeChange={handlePageSizeChange}
+            onPageChange={handlePageChange}
         />
       </div>
     </div>

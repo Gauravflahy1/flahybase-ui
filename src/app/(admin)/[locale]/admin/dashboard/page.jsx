@@ -79,7 +79,7 @@ export default function Dashboard() {
   });
 
   return (
-    <div className='h-screen bg-gray-100 p-4 space-y-8 text-black'>
+    <div className='h-screen bg-gray-100 p-4 space-y-8'>
       {/* Stats Section */}
       <div className='h-[118px] grid grid-cols-4 gap-4'>  
         {[
@@ -102,9 +102,9 @@ export default function Dashboard() {
         ].map((item) => (
           <div
             key={item.title}
-            className='bg-white p-4 rounded shadow-md'>
+            className='flex flex-col gap-2 justify-center bg-white p-4 rounded-[10px] shadow-md'>
             <h3 className={`text-2xl font-bold ${item.color}`}>{item.value}</h3>
-            <p className='text-gray-500'>{item.title}</p>
+            <p className='text-[#454F5F] font-medium'>{item.title}</p>
           </div>
         ))}
       </div>
@@ -112,7 +112,7 @@ export default function Dashboard() {
       {/* Latest Specimens Section */}
       <div className='rounded-lg border bg-white rounded shadow-md p-4'>
         <div className='flex justify-between items-center mb-4'>
-          <h2 className='text-lg font-bold'>{t('specimensTableheading')}</h2>
+          <h2 className='text-lg font-bold text-black font-semibold'>{t('specimensTableheading')}</h2>
           <input
             type='text'
             placeholder={t('searchText')}
@@ -132,7 +132,7 @@ export default function Dashboard() {
       
       <div className='rounded-lg border bg-white rounded shadow-md p-4'>
         <div className='flex justify-between items-center mb-4'>
-          <h2 className='text-lg font-bold'>{t('reportsTableHeading')}</h2>
+          <h2 className='text-lg font-bold text-black font-semibold'>{t('reportsTableHeading')}</h2>
           <input
             type='text'
             placeholder={t('searchText')}

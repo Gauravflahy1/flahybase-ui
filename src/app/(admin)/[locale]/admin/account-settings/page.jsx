@@ -104,7 +104,7 @@ export default function AccountSettings() {
             <div className='md:col-span-2 flex justify-end'>
               <button
                 type='submit'
-                className='bg-green-500 text-white px-6 py-2 rounded hover:bg-green-600'>
+                className='bg-green-500 text-white font-medium px-6 py-2 rounded hover:bg-green-600'>
                 Save
               </button>
             </div>

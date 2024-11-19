@@ -15,15 +15,26 @@ export default function PatientsList() {
   const [selectedFilter, setSelectedFilter] = useState("Current Week");
   const [isClient, setIsClient] = useState(false);
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
+  const [pageSize, setPageSize] = useState(5);
+  const [pageIndex, setPageIndex] = useState(1);
   useEffect(() => {
     setIsClient(true);
     fetchPatients();
   }, []);
+  
+  const handlePageSizeChange = (newSize) => {
+    setPageSize(newSize);
+};
+
+// Handler for page index change
+const handlePageChange = (newPageIndex) => {
+    setPageIndex(newPageIndex + 1);
+};
 
   const fetchPatients = async () => {
     try {
       const response = await fetchWrapper(
-        `/api/admin/all-patient?page=1&limit=1000`
+        `/api/admin/all-patient?page=${pageIndex}&limit=${pageSize}`
       );
       const data = await response.json();
       setData(data?.data?.data)
@@ -110,45 +121,46 @@ export default function PatientsList() {
   }
 
   return (
-    <div className='bg-gray-100 text-black p-6'>
+    <div className='h-screen bg-gray-100 text-black p-6'>
       <div className='bg-white flex justify-between items-center mb-6 shadow-md p-8 rounded-[10px]'>
         <h1 className='text-xl font-bold'>{t('heading')}</h1>
         <div>
           <PrimaryButton onClick={handleNewPatient}>+ {t('addPatient')}</PrimaryButton>
         </div>
       </div>
+      <div className="bg-white rounded-[12px] p-4">
+        {isClient && (
+          <div className='flex justify-between items-center bg-white mb-2'>
+            <select
+              value={selectedFilter}
+              onChange={(e) => setSelectedFilter(e.target.value)}
+              className='border rounded px-3 py-2'>
+              <option value='Current Week'>{t('selectOptions.currentWeek')}</option>
+              <option value='Previous Week'>{t('selectOptions.previousWeek')}</option>
+              <option value='Current Month'>{t('selectOptions.currentMonth')}</option>
+            </select>
+            <input
+              type='text'
+              placeholder={t('searchPatientText')}
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className='border rounded px-3 py-2'
+            />
+          </div>
+        )}
 
-     <div className="bg-white rounded-[12px] p-4">
-     {isClient && (
-        <div className='flex justify-between items-center bg-white mb-2'>
-          <select
-            value={selectedFilter}
-            onChange={(e) => setSelectedFilter(e.target.value)}
-            className='border rounded px-3 py-2'>
-            <option value='Current Week'>{t('selectOptions.currentWeek')}</option>
-            <option value='Previous Week'>{t('selectOptions.previousWeek')}</option>
-            <option value='Current Month'>{t('selectOptions.currentMonth')}</option>
-          </select>
-          <input
-            type='text'
-            placeholder={t('searchPatientText')}
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className='border rounded px-3 py-2'
+        <div className='bg-white rounded p-2'>
+          <TableComponent
+            columns={columns}
+            data={filteredData}
+            searchTerm={searchTerm}
+            pageSize={pageSize}
+            onPageSizeChange={handlePageSizeChange}
+            onPageChange={handlePageChange}
+            showPagination={true}
           />
         </div>
-      )}
-
-      <div className='bg-white rounded p-2'>
-        <TableComponent
-          columns={columns}
-          data={filteredData}
-          searchTerm={searchTerm}
-          pageSize={10}
-          showPagination={true}
-        />
       </div>
-     </div>
     </div>
   );
 }
