@@ -1,0 +1,172 @@
+{
+    "Blog": {
+      "title": "আমাদের ব্লগে স্বাগতম",
+      "description": "আমাদের সর্বশেষ খবরের সাথে আপডেট থাকুন।"
+    },
+    "Header": {
+      "orderText": "ফ্লাহী রিকভারি অর্ডার",
+      "reportText": "রিপোর্ট আপলোড করুন",
+      "accountSettings": "অ্যাকাউন্ট সেটিংস",
+      "logout": "লগআউট"
+    },
+    "TableComponent": {
+      "show": "দেখান",
+      "entries": "এন্ট্রি"
+    },
+    "AdminSidebarOptions": {
+      "dashboardTitle": "ড্যাশবোর্ড",
+      "reportsTitle": "রিপোর্টস",
+      "patientsTitle": "রোগী",
+      "partnersTitle": "বাণিজ্যিক পার্টনার",
+      "specimenReportTitle": "নমুনা রিপোর্টস"
+    },
+    "AdminLogin": {
+      "welcomeText1": "স্বাগতম",
+      "welcomeText2": "এডমিন ড্যাশবোর্ডে",
+      "heading": "এডমিন প্যানেল অ্যাক্সেস করতে অনুগ্রহ করে আপনার লগইন বিস্তারিত তথ্য দিন।",
+      "emailLabel": "ইমেইল",
+      "passwordLabel": "পাসওয়ার্ড",
+      "loginButtonText": "লগইন"
+    },
+    "AdminVerify2FA-QR": {
+      "heading": "যাচাই করুন",
+      "codeLabel": "অনুগ্রহ করে কোড দিন",
+      "placeholder": "কোড দিন",
+      "buttonText": "অগ্রসর হোন"
+    },
+    "AdminDashboard": {
+      "patientsTitle": "রোগী",
+      "reportsTitle": "ফ্লাহী রিকভারি রিপোর্টস",
+      "partnersTitle": "বাণিজ্যিক পার্টনার",
+      "specimenTodayTitle": "আজ সংগ্রহিত নমুনা",
+      "specimensTableheading": "সর্বশেষ নমুনা",
+      "reportsTableHeading": "সর্বশেষ আপলোডকৃত টেস্ট রিপোর্ট",
+      "searchText": "অনুসন্ধান",
+      "reportText": "রিপোর্ট আপলোড করুন",
+      "specimenColumns": {
+        "name": "নাম",
+        "phoneNumber": "ফোন নম্বর",
+        "date": "তারিখ",
+        "customerFlahyID": "কাস্টমার/ফ্লাহী আইডি",
+        "specimenID": "নমুনা আইডি",
+        "action": "অ্যাকশন"
+      },
+      "latestReportsColumns": {
+        "reports": "রিপোর্টস",
+        "date": "তারিখ",
+        "customerFlahyID": "কাস্টমার/ফ্লাহী আইডি",
+        "specimenID": "নমুনা আইডি",
+        "action": "অ্যাকশন"
+      }
+    },
+    "AdminPatients": {
+      "heading": "সব রোগী",
+      "addPatient": "রোগী যোগ করুন",
+      "searchPatientText": "রোগীর নাম অনুসন্ধান করুন...",
+      "selectOptions": {
+        "currentWeek": "এই সপ্তাহ",
+        "previousWeek": "গত সপ্তাহ",
+        "currentMonth": "এই মাস"
+      },
+      "AdminPatientsTableColumns": {
+        "name": "নাম",
+        "joinedDate": "যোগদানের তারিখ",
+        "customerFlahyID": "কাস্টমার/ফ্লাহী আইডি",
+        "phoen": "ফোন নম্বর",
+        "dob": "জন্মতারিখ",
+        "gender": "লিঙ্গ",
+        "reports": "রিপোর্টস",
+        "action": "অ্যাকশন"
+      }
+    },
+    "AdminReports": {
+      "heading": "সব রোগী রিপোর্টস",
+      "selectOptions": {
+        "currentWeek": "এই সপ্তাহ",
+        "previousWeek": "গত সপ্তাহ",
+        "currentMonth": "এই মাস"
+      },
+      "searchReportText": "নমুনা আইডি অনুসন্ধান করুন..."
+    },
+    "AdminPartners": {
+      "heading": "সব বাণিজ্যিক পার্টনার",
+      "selectOptions": {
+        "currentWeek": "এই সপ্তাহ",
+        "previousWeek": "গত সপ্তাহ",
+        "currentMonth": "এই মাস"
+      },
+      "searchPartnersText": "ফোন নম্বর অনুসন্ধান করুন...",
+      "addNewpartnerButtonText": "নতুন পার্টনার যোগ করুন"
+    },
+    "AdminAccountSettings": {
+      "heading": "অ্যাকাউন্ট সেটিংস",
+      "Profile": {
+        "heading": "প্রোফাইল",
+        "namePlaceholder": "নাম লিখুন",
+        "phonePlaceholder": "ফোন নম্বর লিখুন",
+        "emailPlaceholder": "ইমেইল লিখুন",
+        "saveButton": "সংরক্ষণ করুন",
+        "form": {
+          "name": "নাম",
+          "phone": "ফোন নম্বর",
+          "email": "ইমেইল"
+        }
+      },
+      "ChangePassword": {
+        "heading": "পাসওয়ার্ড পরিবর্তন করুন",
+        "currentPasswordPlaceholder": "বর্তমান পাসওয়ার্ড",
+        "confirmPasswordPlaceholder": "পাসওয়ার্ড নিশ্চিত করুন",
+        "newPasswordPlaceholder": "নতুন পাসওয়ার্ড",
+        "changePasswordButton": "পাসওয়ার্ড পরিবর্তন করুন"
+      }
+    },
+    "adminUploadReportForm": {
+      "heading": "টেস্ট রিপোর্ট আপলোড করুন"
+    },
+    "adminAddNewPatient": {
+      "title": "নতুন রোগী যোগ করুন",
+      "backButton": "ফিরে যান",
+      "form": {
+        "labels": {
+          "firstName": "প্রথম নাম",
+          "middleName": "মধ্য নাম",
+          "lastName": "শেষ নাম",
+          "email": "ইমেইল",
+          "phone": "ফোন নম্বর",
+          "customerId": "কাস্টমার/ফ্লাহী আইডি",
+          "dob": "জন্মতারিখ",
+          "gender": "লিঙ্গ"
+        },
+        "placeholders": {
+          "firstName": "প্রথম নাম লিখুন",
+          "middleName": "মধ্য নাম লিখুন",
+          "lastName": "শেষ নাম লিখুন",
+          "email": "ইমেইল লিখুন",
+          "phone": "ফোন নম্বর লিখুন",
+          "customerId": "কাস্টমার/ফ্লাহী আইডি লিখুন"
+        },
+        "genderOptions": {
+          "default": "লিঙ্গ নির্বাচন করুন",
+          "male": "পুরুষ",
+          "female": "মহিলা",
+          "other": "অন্যান্য"
+        },
+        "submitButton": "সংরক্ষণ করুন"
+      },
+      "validationMessages": {
+        "required": {
+          "firstName": "প্রথম নাম প্রয়োজন",
+          "lastName": "শেষ নাম প্রয়োজন",
+          "email": "ইমেইল প্রয়োজন",
+          "phone": "ফোন নম্বর প্রয়োজন",
+          "dob": "জন্মতারিখ প্রয়োজন",
+          "gender": "লিঙ্গ প্রয়োজন"
+        },
+        "invalid": {
+          "email": "অবৈধ ইমেইল ঠিকানা",
+          "phone": "ফোন নম্বর ১০ ডিজিট হওয়া উচিত"
+        }
+      }
+    }
+  }
+  

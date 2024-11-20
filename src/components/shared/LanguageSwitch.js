@@ -29,6 +29,9 @@ export default function LanguageSwitcher() {
         const [, currentLocale, ...restPath] = pathname.split("/");
         const newPath = `/${code}/${restPath.join("/")}`;
         router.push(newPath); // Navigate to the new locale path
+        setTimeout(() => {
+            router.refresh()
+        }, 300);
     };
 
     return (
