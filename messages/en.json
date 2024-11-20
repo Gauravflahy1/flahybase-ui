@@ -5,7 +5,7 @@
   },
   "Header": {
     "orderText": "Flahy Recovery Order",
-    "reportText": "Upload test Report",
+    "reportText": "Upload Report",
     "accountSettings": "Account Settings",
     "logout": "Logout"
   },
@@ -79,7 +79,7 @@
       "namePlaceholder":"Enter Name",
       "phonePlaceholder":"Enter Phone Number",
       "emailPlaceholder":"Enter Email",
-      "saveButon":"Save"
+      "saveButton":"Save"
 
     },
     "ChangePassword": {

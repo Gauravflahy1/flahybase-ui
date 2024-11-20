@@ -1,165 +1,293 @@
-// src/app/account-settings/page.js
 "use client";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Formik, Form, Field, ErrorMessage } from "formik";
+import { passwordValidationSchema, profileValidationSchema } from "@/utils/validationSchemas/account-settings-schema";
+import fetchWrapper from "@/api/fetchWrapper";
+import { toast } from "react-toastify";
 
 export default function AccountSettings() {
-
-  const t = useTranslations('AdminAccountSettings')
+  const t = useTranslations("AdminAccountSettings");
   const [activeTab, setActiveTab] = useState("profile");
-  const router = useRouter()
+  const router = useRouter();
+  const [userData, setUserData] = useState({})
+
+  useEffect(() => {
+    activeTab === "profile" && fetchUserDetails()
+  }, [activeTab])
+
+  const fetchUserDetails = async () => {
+    try {
+      const response = await fetchWrapper(
+        `/api/user/profile`
+      );
+      const data = await response.json();
+      setUserData(data?.user)
+    } catch (error) {
+      console.error("Error during GET request:", error);
+    }
+  };
+
+  const updateUserDetails = async (values) => {
+    try {
+      const response = await fetchWrapper(
+        `/api/user/${userData.id}`,
+        {
+          method: "PUT",
+          body: JSON.stringify(values),
+        }
+      );
+      if (response.status === 200) {
+        toast.success(response.message)
+      }
+    } catch (error) {
+      console.error("Error during POST request:", error); // Handle any errors
+    }
+  }
+  const resetPassword = async (values) => {
+    try {
+      const response = await fetchWrapper(
+        `/api/user/reset-password`,
+        {
+          method: "POST",
+          body: JSON.stringify(values),
+        }
+      );
+      if (response.status === 200) {
+        toast.success(response.message)
+        // sessionStorage.clear();
+        // document.cookie =
+        //   "user_type=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+        // document.cookie =
+        //   "auth_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+        // router.refresh();
+      }
+    } catch (error) {
+      console.error("Error during POST request:", error); // Handle any errors
+    }
+    // 
+  }
 
   return (
-    <div className='min-h-screen bg-gray-100 flex flex-col gap-4 p-4 flex justify-center items-center text-black'>
-       <div className="flex items-center gap-2 text-black bg-white p-6 border rounded w-full"><button
+    <div className="min-h-screen bg-gray-100 flex flex-col gap-4 p-4 flex justify-center items-center text-black">
+      <div className="flex items-center gap-2 text-black bg-white p-6 border rounded-lg w-full">
+        <button
           onClick={() => router.back(-1)}
           className="bg-gray-100 px-3 py-2 border rounded disabled:opacity-50"
         >
           {"<"}
         </button>
-          <div className="text-2xl font-semibold">{t('heading')}</div>
-        </div>
-      <div className='flex flex-col h-screen bg-white shadow-lg rounded-lg w-full pt-4'>
-       
-        <div className='pl-4 flex border-b mb-4'>
+        <div className="text-2xl font-semibold">{t("heading")}</div>
+      </div>
+      <div className="flex flex-col h-screen bg-white shadow-lg rounded-lg w-full pt-4">
+        <div className="pl-4 flex border-b mb-4">
           <button
             onClick={() => setActiveTab("profile")}
             className={`text-center p-2 ${activeTab === "profile" ? "border-green-500 border-b-2" : ""
-              }`}>
-            <span className='inline-flex items-center'>
-              <span className='mr-2'>
-                <Image
-                src='/Profile.png'
-                alt='Logo'
-                width={20}
-                height={20}
-              /> 
-              </span> {t('Profile.heading')}
+              }`}
+          >
+            <span className="inline-flex items-center">
+              <span className="mr-2">
+                <Image src="/Profile.png" alt="Logo" width={20} height={20} />
+              </span>{" "}
+              {t("Profile.heading")}
             </span>
           </button>
           <button
             onClick={() => setActiveTab("change-password")}
             className={`text-center p-2 ${activeTab === "change-password"
-                ? "border-green-500 border-b-2"
-                : ""
-              }`}>
-            <span className='inline-flex items-center'>
-              <span className='mr-2'><Image
-                src='/ChangePassword.png'
-                alt='Logo'
-                width={15}
-                height={15} /></span> {t('ChangePassword.heading')}
+              ? "border-green-500 border-b-2"
+              : ""
+              }`}
+          >
+            <span className="inline-flex items-center">
+              <span className="mr-2">
+                <Image
+                  src="/ChangePassword.png"
+                  alt="Logo"
+                  width={15}
+                  height={15}
+                />
+              </span>{" "}
+              {t("ChangePassword.heading")}
             </span>
           </button>
         </div>
 
         {activeTab === "profile" && (
-          <form className='grid grid-cols-1 md:grid-cols-2 gap-4 p-4'>
-            <div className="flex flex-col gap-2">
-            <label
-              htmlFor="name"
-              className="block text-sm font-medium text-gray-700"
-            >
-              Name
-            </label>
-            <input
-              type='text'
-              placeholder={t('Profile.namePlaceholder')}
-              className='border p-2 rounded w-full'
-            />
-            </div>
-            <div className="flex flex-col gap-2">
-            <label
-              htmlFor="phone"
-              className="block text-sm font-medium text-gray-700"
-            >
-              Phone No.
-            </label>
-            <input
-              type='text'
-              placeholder={t('Profile.phonePlaceholder')}
-              className='border p-2 rounded w-full'
-            />
-            </div>
-            <div className="flex flex-col gap-2">
-            <label
-              htmlFor="email"
-              className="block text-sm font-medium text-gray-700"
-            >
-              Email
-            </label>
-            <input
-              type='email'
-              placeholder={t('Profile.emailPlaceholder')}
-              className='border p-2 rounded w-full'
-            />
-            </div>
-            {/* <input
-              type='text'
-              placeholder='Enter Location'
-              className='border p-2 rounded'
-            /> */}
-            <div className='md:col-span-2 flex justify-end'>
-              <button
-                type='submit'
-                className='bg-green-500 text-white font-medium px-6 py-2 rounded hover:bg-green-600'>
-                Save
-              </button>
-            </div>
-          </form>
+          <Formik
+            initialValues={{ first_name: userData?.first_name ?? '', contact: userData?.contact ?? "", email: userData?.email ?? "" }}
+            enableReinitialize
+            validationSchema={profileValidationSchema}
+            onSubmit={(values) => {
+              const changedValues = Object.keys(values).reduce((acc, key) => {
+                if (values[key] !== userData[key]) {
+                  acc[key] = values[key];
+                }
+                return acc;
+              }, {});
+
+              updateUserDetails(changedValues);
+            }}
+          >
+            {() => (
+              <Form className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
+                <div className="flex flex-col gap-2">
+                  <label
+                    htmlFor="first_name"
+                    className="block text-sm font-medium text-gray-700"
+                  >
+                    Name
+                  </label>
+                  <Field
+                    name="first_name"
+                    type="text"
+                    placeholder={t("Profile.namePlaceholder")}
+                    className="border p-2 rounded w-full"
+                  />
+                  <ErrorMessage
+                    name="first_name"
+                    component="div"
+                    className="text-red-500 text-sm"
+                  />
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label
+                    htmlFor="contact"
+                    className="block text-sm font-medium text-gray-700"
+                  >
+                    Phone No.
+                  </label>
+                  <Field
+                    name="contact"
+                    type="text"
+                    placeholder={t("Profile.phonePlaceholder")}
+                    className="border p-2 rounded w-full"
+                  />
+                  <ErrorMessage
+                    name="contact"
+                    component="div"
+                    className="text-red-500 text-sm"
+                  />
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label
+                    htmlFor="email"
+                    className="block text-sm font-medium text-gray-700"
+                  >
+                    Email
+                  </label>
+                  <Field
+                    name="email"
+                    type="email"
+                    placeholder={t("Profile.emailPlaceholder")}
+                    className="border p-2 rounded w-full"
+                  />
+                  <ErrorMessage
+                    name="email"
+                    component="div"
+                    className="text-red-500 text-sm"
+                  />
+                </div>
+                <div className="md:col-span-2 flex justify-end">
+                  <button
+                    type="submit"
+                    className="bg-green-500 text-white font-medium px-6 py-2 rounded hover:bg-green-600"
+                  >
+                    Save
+                  </button>
+                </div>
+              </Form>
+            )}
+          </Formik>
         )}
 
         {activeTab === "change-password" && (
-          <form className='grid grid-cols-1 md:grid-cols-2 gap-4 p-4'>
-            <div className="flex flex-col gap-2">
-            <label
-              htmlFor="currentPassword"
-              className="block text-sm font-medium text-gray-700"
-            >
-              {t('ChangePassword.currentPasswordPlaceholder')}
-            </label>
-            <input
-              type='password'
-              placeholder={t('ChangePassword.currentPasswordPlaceholder')}
-              className='border p-2 rounded w-full'
-            />
-            </div>
-            <div className="flex flex-col gap-2">
-            <label
-              htmlFor="newPassword"
-              className="block text-sm font-medium text-gray-700"
-            >
-              {t('ChangePassword.newPasswordPlaceholder')}
-            </label>
-            <input
-              type='password'
-              placeholder={t('ChangePassword.newPasswordPlaceholder')}
-              className='border p-2 rounded w-full'
-            />
-            </div>
-            <div className="flex flex-col gap-2">
-            <label
-              htmlFor="confirmPassword"
-              className="block text-sm font-medium text-gray-700"
-            >
-              {t('ChangePassword.confirmPasswordPlaceholder')}
-            </label>
-            <input
-              type='password'
-              placeholder={t('ChangePassword.confirmPasswordPlaceholder')}
-              className='border p-2 rounded w-full'
-            />
-            </div>
-            <div className='md:col-span-2 flex justify-end'>
-              <button
-                type='submit'
-                className='bg-green-500 text-white px-6 py-2 rounded hover:bg-green-600'>
-                {t('ChangePassword.changePasswordButton')}
-              </button>
-            </div>
-          </form>
+          <Formik
+            initialValues={{
+              current_password: "",
+              new_password: "",
+              confirm_password: "",
+            }}
+            validationSchema={passwordValidationSchema}
+            onSubmit={(values) => {
+              resetPassword(values)
+            }}
+          >
+            {() => (
+              <Form className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
+                <div className="flex flex-col gap-2">
+                  <label
+                    htmlFor="current_password"
+                    className="block text-sm font-medium text-gray-700"
+                  >
+                    {t("ChangePassword.currentPasswordPlaceholder")}
+                  </label>
+                  <Field
+                    name="current_password"
+                    type="password"
+                    placeholder={t(
+                      "ChangePassword.currentPasswordPlaceholder"
+                    )}
+                    className="border p-2 rounded w-full"
+                  />
+                  <ErrorMessage
+                    name="current_password"
+                    component="div"
+                    className="text-red-500 text-sm"
+                  />
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label
+                    htmlFor="new_password"
+                    className="block text-sm font-medium text-gray-700"
+                  >
+                    {t("ChangePassword.newPasswordPlaceholder")}
+                  </label>
+                  <Field
+                    name="new_password"
+                    type="password"
+                    placeholder={t("ChangePassword.newPasswordPlaceholder")}
+                    className="border p-2 rounded w-full"
+                  />
+                  <ErrorMessage
+                    name="new_password"
+                    component="div"
+                    className="text-red-500 text-sm"
+                  />
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label
+                    htmlFor="confirm_password"
+                    className="block text-sm font-medium text-gray-700"
+                  >
+                    {t("ChangePassword.confirmPasswordPlaceholder")}
+                  </label>
+                  <Field
+                    name="confirm_password"
+                    type="password"
+                    placeholder={t("ChangePassword.confirmPasswordPlaceholder")}
+                    className="border p-2 rounded w-full"
+                  />
+                  <ErrorMessage
+                    name="confirm_password"
+                    component="div"
+                    className="text-red-500 text-sm"
+                  />
+                </div>
+                <div className="md:col-span-2 flex justify-end">
+                  <button
+                    type="submit"
+                    className="bg-green-500 text-white px-6 py-2 rounded hover:bg-green-600"
+                  >
+                    {t("ChangePassword.changePasswordButton")}
+                  </button>
+                </div>
+              </Form>
+            )}
+          </Formik>
         )}
       </div>
     </div>

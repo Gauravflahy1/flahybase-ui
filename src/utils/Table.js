@@ -45,16 +45,16 @@ export default function TableComponent({
         usePagination
     );
 
-// Pass the page size and page index changes to the parent
-const handlePageSizeChange = (size) => {
-    setPageSize(size);
-    if (onPageSizeChange) onPageSizeChange(size); // Notify parent
-};
+    // Pass the page size and page index changes to the parent
+    const handlePageSizeChange = (size) => {
+        setPageSize(size);
+        if (onPageSizeChange) onPageSizeChange(size); // Notify parent
+    };
 
-const handlePageChange = (newPageIndex) => {
-    gotoPage(newPageIndex);
-    if (onPageChange) onPageChange(newPageIndex); // Notify parent
-};
+    const handlePageChange = (newPageIndex) => {
+        gotoPage(newPageIndex);
+        if (onPageChange) onPageChange(newPageIndex); // Notify parent
+    };
 
 
     const tableRows = showPagination ? page : rows;
@@ -94,7 +94,7 @@ const handlePageChange = (newPageIndex) => {
                                     <td
                                         {...cell.getCellProps()}
                                         key={cell.column.id}
-                                        className="p-2 text-black"
+                                        className="p-2 text-black font-medium"
                                     >
                                         {cell.render("Cell")}
                                     </td>
@@ -106,7 +106,7 @@ const handlePageChange = (newPageIndex) => {
             </table>
 
             {showPagination && (
-                <>
+                <div className="text-black">
                     {/* Pagination Controls */}
                     <div className="flex justify-end items-center mt-4">
                         {/* Previous Page Button */}
@@ -123,7 +123,7 @@ const handlePageChange = (newPageIndex) => {
                             {pageOptions.map((pageNumber) => (
                                 <button
                                     key={pageNumber}
-                                    onClick={() => gotoPage(pageNumber)}
+                                    onClick={() => handlePageChange(pageNumber)}
                                     className={`px-4 py-2 border rounded ${pageIndex === pageNumber
                                         ? "bg-green-600 text-white"
                                         : "bg-white text-gray-700"
@@ -150,7 +150,11 @@ const handlePageChange = (newPageIndex) => {
                             Show{" "}
                             <select
                                 value={pageSize}
-                                onChange={(e) => setPageSize(Number(e.target.value))}
+                                onChange={(e) => {
+                                    handlePageSizeChange(Number(e.target.value))
+                                    setPageSize(Number(e.target.value))
+
+                                }}
                                 className="border rounded p-1"
                             >
                                 {[5, 10, 20].map((size) => (
@@ -162,7 +166,7 @@ const handlePageChange = (newPageIndex) => {
                             entries
                         </label>
                     </div>
-                </>
+                </div>
             )}
         </>
     );

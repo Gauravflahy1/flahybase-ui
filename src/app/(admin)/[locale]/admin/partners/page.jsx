@@ -17,9 +17,12 @@ export default function PatientsList() {
   const [pageIndex, setPageIndex] = useState(1);
   useEffect(() => {
     setIsClient(true);
-    fetchPartners()
   }, []);
   
+  useEffect(()=>{
+    fetchPartners()
+  }, [pageIndex,pageSize])
+
   const fetchPartners = async () => {
     try {
       const response = await fetchWrapper(
@@ -28,7 +31,7 @@ export default function PatientsList() {
       const data = await response.json();
       setData(data?.data ?? [])
     } catch (error) {
-      console.error("Error during POST request:", error); // Handle any errors
+      console.error("Error during GET request:", error); // Handle any errors
     }
   };
 

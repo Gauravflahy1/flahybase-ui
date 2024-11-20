@@ -43,25 +43,31 @@ export default function Header() {
   };
 
   const handleLogout = async () => {
-    try {
-      const response = await fetchWrapper(
-        `/api/auth/${userTypeObj[userType]}/logout`,
-        {
-          method: "POST",
-          body: null,
-        }
-      );
-      if (response.status === 200) {
-        sessionStorage.clear();
+    sessionStorage.clear();
         document.cookie =
           "user_type=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
         document.cookie =
           "auth_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
         router.refresh();
-      }
-    } catch (error) {
-      console.error("Error during POST request:", error); // Handle any errors
-    }
+    // try {
+    //   const response = await fetchWrapper(
+    //     `/api/auth/${userTypeObj[userType]}/logout`,
+    //     {
+    //       method: "POST",
+    //       body: null,
+    //     }
+    //   );
+    //   if (response.status === 200) {
+    //     sessionStorage.clear();
+    //     document.cookie =
+    //       "user_type=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+    //     document.cookie =
+    //       "auth_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+    //     router.refresh();
+    //   }
+    // } catch (error) {
+    //   console.error("Error during POST request:", error); // Handle any errors
+    // }
   };
 
   const handleAccountSettings = () => {

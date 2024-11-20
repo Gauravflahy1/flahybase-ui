@@ -19,17 +19,20 @@ export default function PatientsList() {
   const [pageIndex, setPageIndex] = useState(1);
   useEffect(() => {
     setIsClient(true);
-    fetchPatients();
   }, []);
-  
+
+  useEffect(() => {
+    fetchPatients()
+  }, [pageIndex, pageSize]);
+
   const handlePageSizeChange = (newSize) => {
     setPageSize(newSize);
-};
+  };
 
-// Handler for page index change
-const handlePageChange = (newPageIndex) => {
+  // Handler for page index change
+  const handlePageChange = (newPageIndex) => {
     setPageIndex(newPageIndex + 1);
-};
+  };
 
   const fetchPatients = async () => {
     try {
@@ -121,16 +124,16 @@ const handlePageChange = (newPageIndex) => {
   }
 
   return (
-    <div className='h-screen bg-gray-100 text-black p-6'>
+    <div className='h-screen bg-gray-100 p-6'>
       <div className='bg-white flex justify-between items-center mb-6 shadow-md p-8 rounded-[10px]'>
-        <h1 className='text-xl font-bold'>{t('heading')}</h1>
+        <h1 className='text-xl font-bold text-black'>{t('heading')}</h1>
         <div>
           <PrimaryButton onClick={handleNewPatient}>+ {t('addPatient')}</PrimaryButton>
         </div>
       </div>
       <div className="bg-white rounded-[12px] p-4">
         {isClient && (
-          <div className='flex justify-between items-center bg-white mb-2'>
+          <div className='flex justify-between items-center bg-white mb-2 text-black'>
             <select
               value={selectedFilter}
               onChange={(e) => setSelectedFilter(e.target.value)}

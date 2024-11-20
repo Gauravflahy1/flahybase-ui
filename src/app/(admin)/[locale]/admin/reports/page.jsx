@@ -13,13 +13,16 @@ export default function AllPatientsReport() {
   const [data, setData] = useState([]);
   const [popupVisible, setPopupVisible] = useState(null);
   const [pageSize, setPageSize] = useState(5);
-  const [pageIndex, setPageIndex] = useState(1); 
+  const [pageIndex, setPageIndex] = useState(1);
 
   useEffect(() => {
     setIsClient(true);
-    fetchReports()
   }, []);
-  
+
+  useEffect(() => {
+    fetchReports()
+  }, [pageIndex, pageSize]);
+
   const handlePageSizeChange = (newSize) => {
     setPageSize(newSize);
   };
@@ -35,16 +38,16 @@ export default function AllPatientsReport() {
         `/api/report/report-list?page=${pageIndex}&limit=${pageSize}`
       );
       const data = await response.json();
-      setData(data?.data?.data)
+      setData(data?.data)
     } catch (error) {
-      console.error("Error during POST request:", error); // Handle any errors
+      console.error("Error during GET request:", error); // Handle any errors
     }
   };
 
   const columns = [
     {
       Header: "Reports",
-      accessor: "report",
+      accessor: "fileName",
       Cell: ({ value }) => value || "--",
     },
     {
@@ -99,13 +102,13 @@ export default function AllPatientsReport() {
   );
 
   return (
-    <div className='h-screen bg-gray-100 text-black p-6'>
+    <div className='h-screen bg-gray-100 p-6'>
       <div className='bg-white flex justify-between items-center mb-6 shadow-md p-10 rounded-[10px]'>
-        <h1 className='text-xl font-bold'>{t('heading')}</h1>
+        <h1 className='text-xl font-bold text-black'>{t('heading')}</h1>
       </div>
       <div className="bg-white rounded-[12px] p-4">
         {isClient && (
-          <div className='flex gap-4 items-center bg-white mb-4'>
+          <div className='flex gap-4 items-center bg-white mb-4 text-black'>
             <select
               value={selectedFilter}
               onChange={(e) => setSelectedFilter(e.target.value)}

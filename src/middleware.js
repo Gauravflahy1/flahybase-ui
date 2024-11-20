@@ -77,7 +77,7 @@ export function middleware(req) {
 export const config = {
     matcher: [
         "/",
-        "/(fr|en|hi|pa)/:path*", // Intl paths
+        "/(en|hi|pa)/:path*", // Intl paths
         "/admin/:path*",
         "/user/:path*",
         "/organization/:path*"
