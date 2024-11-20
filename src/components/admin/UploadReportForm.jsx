@@ -10,24 +10,26 @@ import { phone_codes } from "@/utils/constants";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 export default function UploadTestReportForm({ onClose }) {
-  const validationSchema = Yup.object({
-    specimenId: Yup.string().required("Specimen ID is required"),
-    phone: Yup.string()
-      .matches(/^\d{10}$/, "Phone number must be 10 digits")
-      .required("Phone number is required"),
-    firstName: Yup.string().required("First name is required"),
-    lastName: Yup.string().required("Last name is required"),
-    email: Yup.string()
-      .email("Invalid email address")
-      .required("Email is required"),
-    dob: Yup.date().required("Date of Birth is required"),
-    gender: Yup.string().required("Gender is required"),
-    commercialPartner: Yup.string().required("Commercial Partner is required"),
-    commercialPartnerEmail: Yup.string()
-      .email("Invalid email address")
-      .required("Commercial Partner Email is required"),
-  });
   // Todo
+
+  // const validationSchema = Yup.object({
+  //   specimenId: Yup.string().required("Specimen ID is required"),
+  //   phone: Yup.string()
+  //     .matches(/^\d{10}$/, "Phone number must be 10 digits")
+  //     .required("Phone number is required"),
+  //   firstName: Yup.string().required("First name is required"),
+  //   lastName: Yup.string().required("Last name is required"),
+  //   email: Yup.string()
+  //     .email("Invalid email address")
+  //     .required("Email is required"),
+  //   dob: Yup.date().required("Date of Birth is required"),
+  //   gender: Yup.string().required("Gender is required"),
+  //   commercialPartner: Yup.string().required("Commercial Partner is required"),
+  //   commercialPartnerEmail: Yup.string()
+  //     .email("Invalid email address")
+  //     .required("Commercial Partner Email is required"),
+  // });
+
   // const formik = useFormik({
   //   initialValues: {
   //     specimenId: "",
@@ -70,7 +72,7 @@ export default function UploadTestReportForm({ onClose }) {
     setFiles((prevFiles) => [...prevFiles, ...selectedFiles]);
   };
   return (
-    <div className='fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center p-4'>
+    <div className='text-black fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center p-4'>
       <div className='bg-white rounded-lg w-full max-w-3xl p-6 shadow-lg'>
         {/* Header */}
         <div className='flex justify-between items-center border-b pb-4'>
@@ -111,11 +113,17 @@ export default function UploadTestReportForm({ onClose }) {
           {/* Name and Phone Fields */}
           <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
             <div>
-              <div className='flex'>
+              <div
+                className='block text-sm font-medium'>
+                Phone No.
+              </div>
+              <div className='flex gap-2'>
+                <div className="w-[35px]">
                 <Select
-                  label='Phone No.'
+                  label=''
                   options={phone_codes}
                 />
+                </div>
                 <input
                   type='text'
                   placeholder='Phone No.'
