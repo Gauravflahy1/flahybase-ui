@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
+import { week_data } from "../../../../../utils/constants";
 
 export default function AllPatientsReport() {
   const t = useTranslations('AdminReports')
@@ -113,9 +114,9 @@ export default function AllPatientsReport() {
               value={selectedFilter}
               onChange={(e) => setSelectedFilter(e.target.value)}
               className='border rounded px-3 py-2'>
-              <option value='Current Week'>{t('selectOptions.currentWeek')}</option>
-              <option value='Previous Week'>{t('selectOptions.previousWeek')}</option>
-              <option value='Current Month'>{t('selectOptions.currentMonth')}</option>
+              {week_data.map((item) => {
+                return <option value={item}>{item}</option>
+              })}
             </select>
             <input
               type='text'

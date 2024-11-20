@@ -27,26 +27,26 @@ export default function UploadTestReportForm({ onClose }) {
       .email("Invalid email address")
       .required("Commercial Partner Email is required"),
   });
-
-  const formik = useFormik({
-    initialValues: {
-      specimenId: "",
-      phone: "",
-      firstName: "",
-      middleName: "",
-      lastName: "",
-      email: "",
-      gender: "",
-      dob: "",
-      commercialPartner: "",
-      commercialPartnerEmail: "",
-      reportFiles: null,
-    },
-    validationSchema,
-    onSubmit: (values) => {
-      return values
-    },
-  });
+  // Todo
+  // const formik = useFormik({
+  //   initialValues: {
+  //     specimenId: "",
+  //     phone: "",
+  //     firstName: "",
+  //     middleName: "",
+  //     lastName: "",
+  //     email: "",
+  //     gender: "",
+  //     dob: "",
+  //     commercialPartner: "",
+  //     commercialPartnerEmail: "",
+  //     reportFiles: null,
+  //   },
+  //   validationSchema,
+  //   onSubmit: (values) => {
+  //     return values
+  //   },
+  // });
 
   const [files, setFiles] = useState([]);
   const handleDragOver = (e) => {
