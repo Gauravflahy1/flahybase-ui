@@ -5,7 +5,7 @@ import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import Image from "next/image";
 import { useState } from "react";
 import { login } from "@/actions/userLogin/login";
-import { login_type } from "@/utils/constants";
+import { loginType } from "@/utils/constants";
 import { useSearchParams } from "next/navigation";
 
 export default function OTPVerification() {
@@ -26,7 +26,7 @@ export default function OTPVerification() {
     onSubmit: async (values) => {
       setLoading(true);
       try {
-        const response = await login(username, values.otp, login_type.otp);
+        const response = await login(username, values.otp, loginType.otp);
         // Handle success response
         alert("OTP Verified Successfully!");
       } catch (error) {

@@ -6,51 +6,11 @@ import SecondaryButton from "@/ui/buttons/SecondaryButton";
 import TertiaryButton from "@/ui/buttons/TertiaryButton";
 import Select from "@/ui/form/Select";
 import Image from "next/image";
-import { phone_codes } from "@/utils/constants";
+import { phoneCodes } from "@/utils/constants";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 export default function UploadTestReportForm({ onClose }) {
-  // Todo
-
-  // const validationSchema = Yup.object({
-  //   specimenId: Yup.string().required("Specimen ID is required"),
-  //   phone: Yup.string()
-  //     .matches(/^\d{10}$/, "Phone number must be 10 digits")
-  //     .required("Phone number is required"),
-  //   firstName: Yup.string().required("First name is required"),
-  //   lastName: Yup.string().required("Last name is required"),
-  //   email: Yup.string()
-  //     .email("Invalid email address")
-  //     .required("Email is required"),
-  //   dob: Yup.date().required("Date of Birth is required"),
-  //   gender: Yup.string().required("Gender is required"),
-  //   commercialPartner: Yup.string().required("Commercial Partner is required"),
-  //   commercialPartnerEmail: Yup.string()
-  //     .email("Invalid email address")
-  //     .required("Commercial Partner Email is required"),
-  // });
-
-  // const formik = useFormik({
-  //   initialValues: {
-  //     specimenId: "",
-  //     phone: "",
-  //     firstName: "",
-  //     middleName: "",
-  //     lastName: "",
-  //     email: "",
-  //     gender: "",
-  //     dob: "",
-  //     commercialPartner: "",
-  //     commercialPartnerEmail: "",
-  //     reportFiles: null,
-  //   },
-  //   validationSchema,
-  //   onSubmit: (values) => {
-  //     return values
-  //   },
-  // });
-
-  const [files, setFiles] = useState([]);
+    const [files, setFiles] = useState([]);
   const handleDragOver = (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -121,7 +81,7 @@ export default function UploadTestReportForm({ onClose }) {
                 <div className="w-[35px]">
                 <Select
                   label=''
-                  options={phone_codes}
+                  options={phoneCodes}
                 />
                 </div>
                 <input
