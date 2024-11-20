@@ -146,9 +146,8 @@ export default function Dashboard() {
             logoSrc: '/images/dashboard-specimen.svg'
           },
         ].map((item) => (
-          <div className="flex flex-col gap-2 bg-white p-4 rounded-[10px] shadow-md">
+          <div key={item.title} className="flex flex-col gap-2 bg-white p-4 rounded-[10px] shadow-md">
             <div
-              key={item.title}
               className='flex  gap-2 justify-between items-center'>
               <h3 className={`text-2xl font-bold ${item.color}`}>{item.value}</h3>
               <Image
