@@ -43,8 +43,8 @@ const AddNewPatient = () => {
     });
 
   const addPatient = async (values) => {
-    const role_id = roles.filter((role) => { return role.name == "admin" })[0].id
-    const payload = { ...values, role_id }
+    const roleId = roles.filter((role) => { return role.name == "admin" })[0].id
+    const payload = { ...values, role_id: roleId }
     try {
       const response = await fetchWrapper(
         `/api/admin/create-patient`,
