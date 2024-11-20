@@ -42,6 +42,7 @@
     "specimensTableheading": "Latest Specimens",
     "reportsTableHeading": "Latest Uploaded Test Reports",
     "searchText": "Search",
+    "reportText": "Upload Report",
     "specimenColumns": {
       "name": "Name",
       "phoneNumber": "Phone Number",

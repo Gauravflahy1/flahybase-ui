@@ -6,10 +6,9 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { gender } from "@/utils/constants";
 import { useTranslations } from "next-intl";
-import fetchWrapper from "../../../../../../api/fetchWrapper";
+import fetchWrapper from "@/api/fetchWrapper";
 import { toast } from "react-toastify";
 const AddNewPatient = () => {
-
   const t = useTranslations("adminAddNewPatient");
   const router = useRouter();
   const [roles, setRoles] = useState([])
@@ -17,8 +16,6 @@ const AddNewPatient = () => {
   useEffect(() => {
     getRoles()
   }, [])
-
-
 
   const getRoles = async () => {
     try {
@@ -32,19 +29,18 @@ const AddNewPatient = () => {
     }
   };
 
-
-  const validationSchema = Yup.object({
-    first_name: Yup.string().required(t("validationMessages.required.firstName")),
-    last_name: Yup.string().required(t("validationMessages.required.lastName")),
-    email: Yup.string()
-      .email(t("validationMessages.invalid.email"))
-      .required(t("validationMessages.required.email")),
-    contact: Yup.string()
-      .matches(/^\d{10}$/, t("validationMessages.invalid.phone"))
-      .required(t("validationMessages.required.phone")),
-    date_of_birth: Yup.date().required(t("validationMessages.required.dob")),
-    gender: Yup.string().required(t("validationMessages.required.gender"))
-  });
+    const validationSchema = Yup.object({
+      first_name: Yup.string().required(t("validationMessages.required.firstName")),
+      last_name: Yup.string().required(t("validationMessages.required.lastName")),
+      email: Yup.string()
+        .email(t("validationMessages.invalid.email"))
+        .required(t("validationMessages.required.email")),
+      contact: Yup.string()
+        .matches(/^\d{10}$/, t("validationMessages.invalid.phone"))
+        .required(t("validationMessages.required.phone")),
+      date_of_birth: Yup.date().required(t("validationMessages.required.dob")),
+      gender: Yup.string().required(t("validationMessages.required.gender"))
+    });
 
   const addPatient = async (values) => {
     const role_id = roles.filter((role) => { return role.name == "admin" })[0].id
@@ -57,7 +53,7 @@ const AddNewPatient = () => {
           body: JSON.stringify(payload),
         }
       );
-      if (response.status === 200) {
+      if (response.status === 201) {
         toast.success(response.message)
       }
     } catch (error) {

@@ -15,6 +15,7 @@ export default function Dashboard() {
   const [data, setData] = useState([]);
   const t = useTranslations('AdminDashboard')
 
+
   useEffect(() => {
     fetchAdminDashboard()
   }, [])
@@ -60,7 +61,7 @@ export default function Dashboard() {
 
           onClick={handleModalToggle}
           className='text-green-600'>
-          + Upload Report
+          + {t('reportText')}
         </div>
       ),
     },

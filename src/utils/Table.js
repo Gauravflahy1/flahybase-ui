@@ -12,7 +12,6 @@ export default function TableComponent({
     onPageSizeChange, // Handler to notify parent of page size change
     onPageChange, // Handler to notify parent of page change
 }) {
-
     const t = useTranslations('TableComponent')
     // Apply search filter
     const filteredData = useMemo(() => {
@@ -47,6 +46,7 @@ export default function TableComponent({
         },
         usePagination
     );
+
 
     // Pass the page size and page index changes to the parent
     const handlePageSizeChange = (size) => {
