@@ -12,3 +12,16 @@ export const user_types = {
     lab: "organization",
     user: "user"
 }
+
+export const week_data = [
+     "Current Week" 
+   , "Previous Week" ,
+    "Current Month" 
+]
+export const gender = [
+    {label: 'Male', value:'male'},
+    {label: 'Female', value:'female'},
+    {label: 'Other', value:'other'}
+]
+
+export const phone_codes = ["+91", "+1", "+44"]

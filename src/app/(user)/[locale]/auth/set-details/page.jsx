@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
+import { gender } from "@/utils/constants";
 
 export default function Signup() {
   return (
@@ -134,9 +135,9 @@ export default function Signup() {
               <select
                 id='gender'
                 className='h-[42px] border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1 bg-white'>
-                <option>Select Gender</option>
-                <option>Male</option>
-                <option>Female</option>
+                {gender.map((item)=>{
+                  return <option value={item.value}>{item.label}</option>
+                })}
               </select>
             </div>
           </div>

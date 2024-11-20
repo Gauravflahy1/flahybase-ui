@@ -1,16 +1,18 @@
 "use client";
 
 import fetchWrapper from "@/api/fetchWrapper";
+import Modal from "@/ui/modals/Modal";
 import TableComponent from "@/utils/Table";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import UploadTestReportForm from "@/components/admin/UploadReportForm";
 
 export default function Dashboard() {
   const [searchSpecimens, setSearchSpecimens] = useState("");
+  const [showUploadReportModal, setShowUploadReportModal] = useState(false);
   const [searchReports, setSearchReports] = useState("");
   const [data, setData] = useState([]);
-  console.log('data', data)
   const t = useTranslations('AdminDashboard')
 
   useEffect(() => {
@@ -30,70 +32,92 @@ export default function Dashboard() {
   };
 
   const specimenColumns = [
-    { Header: "Name", accessor: "name",
-      Cell: ({ value }) => value || "--", },
-    { Header: "Phone Number", accessor: "phone",
-      Cell: ({ value }) => value || "--", },
-    { Header: "Date", accessor: "date",
-      Cell: ({ value }) => value || "--", },
-    { Header: "Specimen ID", accessor: "specimenId",
-      Cell: ({ value }) => value || "--", },
-    { Header: "Customer/Flahy ID", accessor: "customerId",
-      Cell: ({ value }) => value || "--", },
+    {
+      Header: "Name", accessor: "name",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Phone Number", accessor: "phone",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Date", accessor: "date",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Specimen ID", accessor: "specimenId",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Customer/Flahy ID", accessor: "customerId",
+      Cell: ({ value }) => value || "--",
+    },
     {
       Header: "Action",
       accessor: "action",
       Cell: () => (
-        <a
-          href='#'
+        <div
+
+          onClick={handleModalToggle}
           className='text-green-600'>
           + Upload Report
-        </a>
+        </div>
       ),
     },
   ];
 
   const reportColumns = [
-    { Header: "Reports", accessor: "report",
-      Cell: ({ value }) => value || "--", },
-    { Header: "Date", accessor: "date" ,
-      Cell: ({ value }) => value || "--",},
-    { Header: "Specimen ID", accessor: "specimenId",
-      Cell: ({ value }) => value || "--", },
-    { Header: "Customer/Flahy ID", accessor: "customerId",
-      Cell: ({ value }) => value || "--", },
-      {
-        Header: "Action",
-        accessor: "action",
-        Cell: ({ row }) => (
-          <div className="relative">
-            <button
-              onClick={() =>
-                setPopupVisible((prev) => (prev === row.index ? null : row.index))
-              }
-              className="text-gray-500"
-            >
-              ⋮
-            </button>
-            {popupVisible === row.index && (
-              <div className="absolute right-0 mt-2 w-32 bg-white border shadow rounded">
-                <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
-                  Download
-                </button>
-                <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
-                  Share
-                </button>
-                <button className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
-                  Delete
-                </button>
-              </div>
-            )}
-          </div>
-        ),
-      },
+    {
+      Header: "Reports", accessor: "report",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Date", accessor: "date",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Specimen ID", accessor: "specimenId",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Customer/Flahy ID", accessor: "customerId",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Action",
+      accessor: "action",
+      Cell: ({ row }) => (
+        <div className="relative">
+          <button
+            onClick={() =>
+              setPopupVisible((prev) => (prev === row.index ? null : row.index))
+            }
+            className="text-gray-500"
+          >
+            ⋮
+          </button>
+          {popupVisible === row.index && (
+            <div className="absolute right-0 mt-2 w-32 bg-white border shadow rounded">
+              <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+                Download
+              </button>
+              <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+                Share
+              </button>
+              <button className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
+                Delete
+              </button>
+            </div>
+          )}
+        </div>
+      ),
+    },
   ];
 
+  const handleModalToggle = () => {
+    setShowUploadReportModal((prev) => !prev);
 
+  };
   return (
     <div className='h-screen bg-gray-100 p-4 space-y-6'>
       {/* Stats Section */}
@@ -180,6 +204,9 @@ export default function Dashboard() {
           showPagination={false}
         />
       </div>
+      <Modal show={showUploadReportModal}>
+        {<UploadTestReportForm onClose={handleModalToggle} />}
+      </Modal>
     </div>
   );
 }

@@ -44,16 +44,13 @@ const Verift2fa = () => {
       <div className='border border-gray-200 rounded-lg shadow-lg p-8 w-full max-w-md text-center bg-white/90 backdrop-blur-md'>
         <h2 className='text-xl font-semibold mb-4'>{t('heading')}</h2>
         <div className="flex items-center justify-center">
-          {qrCodeDataUrl ? (
+          {qrCodeDataUrl && (
             <img
               src={qrCodeDataUrl}
               alt="QR Code"
               style={{ width: "200px", height: "200px" }}
             />
-          ) : (
-            <p>No QR Code available</p>
           )}
-
         </div>
         <p className='text-gray-500 mb-6'>
           {t('codeLabel')}

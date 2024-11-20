@@ -5,6 +5,7 @@ import TableComponent from "@/utils/Table"; // Update with the correct path
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
+import { week_data } from "@/utils/constants";
 
 export default function PatientsList() {
   const t = useTranslations('AdminPartners')
@@ -123,9 +124,9 @@ export default function PatientsList() {
             value={selectedFilter}
             onChange={(e) => setSelectedFilter(e.target.value)}
             className='border rounded px-3 py-2'>
-            <option value='Current Week'>Current Week</option>
-            <option value='Previous Week'>Previous Week</option>
-            <option value='Current Month'>Current Month</option>
+              {week_data.map((item)=>{
+                return <option key={item} value={item}>{item}</option>
+              })}
           </select>
           <input
             type='text'

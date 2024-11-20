@@ -22,7 +22,6 @@ export default function LanguageSwitcher() {
         { code: "kn", name: "Kannada" },
         { code: "or", name: "Odia" },
         { code: "ml", name: "Malayalam" },
-        { code: "fr", name: "French" }
     ];
 
     const handleLanguageChange = (code) => {

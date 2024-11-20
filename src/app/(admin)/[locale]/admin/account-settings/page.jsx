@@ -139,7 +139,7 @@ export default function AccountSettings() {
                     htmlFor="first_name"
                     className="block text-sm font-medium text-gray-700"
                   >
-                    Name
+                    {t('Profile.form.name')}
                   </label>
                   <Field
                     name="first_name"
@@ -158,7 +158,7 @@ export default function AccountSettings() {
                     htmlFor="contact"
                     className="block text-sm font-medium text-gray-700"
                   >
-                    Phone No.
+                    {t('Profile.form.phone')}
                   </label>
                   <Field
                     name="contact"
@@ -177,7 +177,7 @@ export default function AccountSettings() {
                     htmlFor="email"
                     className="block text-sm font-medium text-gray-700"
                   >
-                    Email
+                    {t('Profile.form.email')}
                   </label>
                   <Field
                     name="email"
@@ -196,7 +196,7 @@ export default function AccountSettings() {
                     type="submit"
                     className="bg-green-500 text-white font-medium px-6 py-2 rounded hover:bg-green-600"
                   >
-                    Save
+                    {t('Profile.saveButton')}
                   </button>
                 </div>
               </Form>

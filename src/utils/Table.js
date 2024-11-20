@@ -1,6 +1,7 @@
 "use client";
 import { useTable, usePagination } from "react-table";
 import { useMemo } from "react";
+import { useTranslations } from "next-intl";
 
 export default function TableComponent({
     columns,
@@ -11,6 +12,8 @@ export default function TableComponent({
     onPageSizeChange, // Handler to notify parent of page size change
     onPageChange, // Handler to notify parent of page change
 }) {
+
+    const t = useTranslations('TableComponent')
     // Apply search filter
     const filteredData = useMemo(() => {
         if (!searchTerm) return data;
@@ -147,7 +150,7 @@ export default function TableComponent({
                     {/* Entries per page */}
                     <div className="mt-2 flex justify-end">
                         <label>
-                            Show{" "}
+                        {t('show')}{" "}
                             <select
                                 value={pageSize}
                                 onChange={(e) => {
@@ -163,7 +166,7 @@ export default function TableComponent({
                                     </option>
                                 ))}
                             </select>
-                            entries
+                            {" "}{t('entries')}
                         </label>
                     </div>
                 </div>
