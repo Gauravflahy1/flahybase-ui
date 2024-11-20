@@ -42,10 +42,7 @@ export default function LoginPage() {
           setTimeout(() => {
             window.location.href = "/admin/auth/verify";
           }, 500);
-        }
-        else
-        
-        if (data.token) {
+        } else if (data.token) {
           setEncryptedCookie("auth_token", data.token);
           setEncryptedCookie("user_type", "admin");
           toast.success("Login successful");
@@ -69,67 +66,72 @@ export default function LoginPage() {
 
   return (
     <div className='flex min-h-screen items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>
-      <div className='rounded-xl px-8 py-10 w-[calc(100%-30px)] max-w-[441px] text-center bg-white/30 backdrop-blur-md bg-opacity-20'>
-        <div className='flex flex-col items-center mb-6'>
+      <div className="rounded-xl px-8 py-10 w-[calc(100%-30px)] max-w-[441px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
+        <div className="flex flex-col items-center mb-6">
           <Image
-            src='/images/flahybase-logo.svg'
-            alt='Logo'
+            src="/images/flahybase-logo.svg"
+            alt="Logo"
             width={345}
             height={48}
           />
         </div>
 
-        <h2 className='text-2xl font-semibold'>Welcome to</h2>
-        <h2 className='text-2xl font-semibold mb-3'>the Admin Dashboard</h2>
-        <p className='text-sm text-gray-500 mb-6'>
+        <h2 className="text-2xl font-semibold display-style">Welcome to</h2>
+        <h2 className="text-2xl font-semibold mb-3 display-style">
+          the Admin Dashboard
+        </h2>
+        <p className="text-sm text-gray-500 mb-6">
           Please enter your login details to access the admin panel.
         </p>
 
-        <form
-          onSubmit={formik.handleSubmit}
-          className='space-y-4'>
+        <form onSubmit={formik.handleSubmit} className="space-y-4">
           <div className="text-left">
-            <label className="text-13 font-semibold text-lightBlack">Email</label>
+            <label className="text-13 font-semibold text-lightBlack">
+              Email
+            </label>
             <input
-              type='email'
-              placeholder='Email'
-              className='border border-textGray rounded-md px-4 py-2 w-full mt-1 focus:outline-none'
+              type="email"
+              placeholder="Email"
+              className="border border-textGray rounded-md px-4 py-2 w-full mt-1 focus:outline-none"
               {...formik.getFieldProps("email")}
             />
             {formik.touched.email && formik.errors.email && (
-              <div className='text-red-500 text-sm mt-1'>
+              <div className="text-red-500 text-sm mt-1">
                 {formik.errors.email}
               </div>
             )}
           </div>
           <div className="text-left">
-          <label className="text-13 font-semibold text-lightBlack">Password</label>
-            <div className='flex items-center border border-textGray rounded-md mt-1'>
+            <label className="text-13 font-semibold text-lightBlack">
+              Password
+            </label>
+            <div className="flex items-center border border-textGray rounded-md mt-1">
               <input
                 type={passwordVisible ? "text" : "password"}
-                placeholder='Password'
-                className='px-4 py-2 w-full rounded-l-lg focus:outline-none'
+                placeholder="Password"
+                className="px-4 py-2 w-full rounded-l-lg focus:outline-none"
                 {...formik.getFieldProps("password")}
               />
               <span
                 onClick={() => setPasswordVisible(!passwordVisible)}
-                className='p-3 cursor-pointer border-l border-textGray'>
+                className="p-3 cursor-pointer border-l border-textGray"
+              >
                 <Image
                   src={passwordVisible ? eyeOpenIcon : eyeClosedIcon}
-                  alt='Toggle Password Visibility'
+                  alt="Toggle Password Visibility"
                   width={18}
                   height={18}
                 />
               </span>
             </div>
             {formik.touched.password && formik.errors.password && (
-              <div className='text-red-500 text-sm mt-1'>
+              <div className="text-red-500 text-sm mt-1">
                 {formik.errors.password}
               </div>
             )}
           </div>
 
-          <PrimaryButton className='w-full bg-green-600 hover:darkGreen text-white py-2 rounded-lg'>
+          <PrimaryButton className="w-full bg-green-600 hover:darkGreen text-white py-2 rounded-lg">
             {false ? <CircularProgressLoader /> : "Login"}
           </PrimaryButton>
         </form>

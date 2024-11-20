@@ -3,153 +3,150 @@ import { useTable, usePagination } from "react-table";
 import { useMemo } from "react";
 
 export default function TableComponent({
-    columns,
-    data,
-    searchTerm,
-    pageSize = 5, // Default page size
-    showPagination = true, // Prop to conditionally show pagination
+  columns,
+  data,
+  searchTerm,
+  pageSize = 5, // Default page size
+  showPagination = true, // Prop to conditionally show pagination
 }) {
-    // Apply search filter
-    const filteredData = useMemo(() => {
-        if (!searchTerm) return data;
-        return data.filter((item) =>
-            Object.values(item).some((val) =>
-                String(val).toLowerCase().includes(searchTerm.toLowerCase())
-            )
-        );
-    }, [data, searchTerm]);
-
-    const {
-        getTableProps,
-        getTableBodyProps,
-        headerGroups,
-        page, // Current page rows
-        rows, // All rows (used if pagination is disabled)
-        prepareRow,
-        canPreviousPage,
-        canNextPage,
-        pageOptions,
-        gotoPage,
-        nextPage,
-        previousPage,
-        setPageSize,
-        state: { pageIndex },
-    } = useTable(
-        {
-            columns,
-            data: filteredData,
-            initialState: { pageIndex: 0, pageSize }, // Default page index and page size
-        },
-        usePagination
+  // Apply search filter
+  const filteredData = useMemo(() => {
+    if (!searchTerm) return data;
+    return data.filter((item) =>
+      Object.values(item).some((val) =>
+        String(val).toLowerCase().includes(searchTerm.toLowerCase())
+      )
     );
+  }, [data, searchTerm]);
 
-    const tableRows = showPagination ? page : rows;
+  const {
+    getTableProps,
+    getTableBodyProps,
+    headerGroups,
+    page, // Current page rows
+    rows, // All rows (used if pagination is disabled)
+    prepareRow,
+    canPreviousPage,
+    canNextPage,
+    pageOptions,
+    gotoPage,
+    nextPage,
+    previousPage,
+    setPageSize,
+    state: { pageIndex },
+  } = useTable(
+    {
+      columns,
+      data: filteredData,
+      initialState: { pageIndex: 0, pageSize }, // Default page index and page size
+    },
+    usePagination
+  );
 
-    return (
+  const tableRows = showPagination ? page : rows;
+
+  return (
+    <>
+      <table {...getTableProps()} className="w-full text-left border">
+        <thead>
+          {headerGroups.map((headerGroup) => (
+            <tr
+              {...headerGroup.getHeaderGroupProps()}
+              key={headerGroup.id}
+              className="bg-gray-100"
+            >
+              {headerGroup.headers.map((column) => (
+                <th
+                  {...column.getHeaderProps()}
+                  key={column.id}
+                  className="p-2 display-style"
+                >
+                  {column.render("Header")}
+                </th>
+              ))}
+            </tr>
+          ))}
+        </thead>
+        <tbody {...getTableBodyProps()}>
+          {tableRows.map((row) => {
+            prepareRow(row);
+            return (
+              <tr {...row.getRowProps()} key={row.id} className="border-t">
+                {row.cells.map((cell) => (
+                  <td
+                    {...cell.getCellProps()}
+                    key={cell.column.id}
+                    className="p-2"
+                  >
+                    {cell.render("Cell")}
+                  </td>
+                ))}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+
+      {showPagination && (
         <>
-            <table {...getTableProps()} className="w-full text-left border">
-                <thead>
-                    {headerGroups.map((headerGroup) => (
-                        <tr
-                            {...headerGroup.getHeaderGroupProps()}
-                            key={headerGroup.id}
-                            className="bg-gray-100"
-                        >
-                            {headerGroup.headers.map((column) => (
-                                <th
-                                    {...column.getHeaderProps()}
-                                    key={column.id}
-                                    className="p-2"
-                                >
-                                    {column.render("Header")}
-                                </th>
-                            ))}
-                        </tr>
-                    ))}
-                </thead>
-                <tbody {...getTableBodyProps()}>
-                    {tableRows.map((row) => {
-                        prepareRow(row);
-                        return (
-                            <tr
-                                {...row.getRowProps()}
-                                key={row.id}
-                                className="border-t"
-                            >
-                                {row.cells.map((cell) => (
-                                    <td
-                                        {...cell.getCellProps()}
-                                        key={cell.column.id}
-                                        className="p-2"
-                                    >
-                                        {cell.render("Cell")}
-                                    </td>
-                                ))}
-                            </tr>
-                        );
-                    })}
-                </tbody>
-            </table>
+          {/* Pagination Controls */}
+          <div className="flex justify-end items-center mt-4">
+            {/* Previous Page Button */}
+            <button
+              onClick={previousPage}
+              disabled={!canPreviousPage}
+              className="px-3 py-2 border rounded disabled:opacity-50"
+            >
+              {"<"}
+            </button>
 
-            {showPagination && (
-                <>
-                    {/* Pagination Controls */}
-                    <div className="flex justify-end items-center mt-4">
-                        {/* Previous Page Button */}
-                        <button
-                            onClick={previousPage}
-                            disabled={!canPreviousPage}
-                            className="px-3 py-2 border rounded disabled:opacity-50"
-                        >
-                            {"<"}
-                        </button>
+            {/* Numeric Pagination Buttons */}
+            <div className="flex space-x-1 mx-4">
+              {pageOptions.map((pageNumber) => (
+                <button
+                  key={pageNumber}
+                  onClick={() => gotoPage(pageNumber)}
+                  className={`px-3 py-1 border rounded ${
+                    pageIndex === pageNumber
+                      ? "bg-green-600 text-white"
+                      : "bg-white text-gray-700"
+                  }`}
+                >
+                  {pageNumber + 1}
+                </button>
+              ))}
+            </div>
 
-                        {/* Numeric Pagination Buttons */}
-                        <div className="flex space-x-1 mx-4">
-                            {pageOptions.map((pageNumber) => (
-                                <button
-                                    key={pageNumber}
-                                    onClick={() => gotoPage(pageNumber)}
-                                    className={`px-3 py-1 border rounded ${pageIndex === pageNumber
-                                        ? "bg-green-600 text-white"
-                                        : "bg-white text-gray-700"
-                                        }`}
-                                >
-                                    {pageNumber + 1}
-                                </button>
-                            ))}
-                        </div>
+            {/* Next Page Button */}
+            <button
+              onClick={nextPage}
+              disabled={!canNextPage}
+              className="px-3 py-2 border rounded disabled:opacity-50"
+            >
+              {">"}
+            </button>
+          </div>
 
-                        {/* Next Page Button */}
-                        <button
-                            onClick={nextPage}
-                            disabled={!canNextPage}
-                            className="px-3 py-2 border rounded disabled:opacity-50"
-                        >
-                            {">"}
-                        </button>
-                    </div>
-
-                    {/* Entries per page */}
-                    <div className="mt-2 flex justify-end">
-                        <label>
-                            Show{" "}
-                            <select
-                                value={pageSize}
-                                onChange={(e) => setPageSize(Number(e.target.value))}
-                                className="border rounded p-1"
-                            >
-                                {[5, 10, 20].map((size) => (
-                                    <option key={size} value={size}>
-                                        {size}
-                                    </option>
-                                ))}
-                            </select>
-                            entries
-                        </label>
-                    </div>
-                </>
-            )}
+          {/* Entries per page */}
+          <div className="mt-2 flex justify-end">
+            <label>
+              Show{" "}
+              <select
+                value={pageSize}
+                onChange={(e) => setPageSize(Number(e.target.value))}
+                className="border rounded p-1"
+              >
+                {[5, 10, 20].map((size) => (
+                  <option key={size} value={size}>
+                    {size}
+                  </option>
+                ))}
+              </select>
+              entries
+            </label>
+          </div>
         </>
-    );
+      )}
+    </>
+  );
 }

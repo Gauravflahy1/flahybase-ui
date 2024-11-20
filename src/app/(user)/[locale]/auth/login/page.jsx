@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import React, { useState } from "react";
 import eyeClosedIcon from "@/ui/icons/eyeClosedIcon.svg";
 import eyeOpenIcon from "@/ui/icons/eyeOpenIcon.svg";
+import "../auth.css";
 
 export default function PatientDashboardLogin() {
   const [passwordVisible, setPasswordVisible] = useState(false);
@@ -12,50 +13,55 @@ export default function PatientDashboardLogin() {
   const username = searchParams.get("username");
   return (
     <div className='flex min-h-screen h-auto items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>
-      <div className='rounded-xl px-8 py-10 w-[calc(100%-30px)] max-w-[441px] text-center bg-white/30 backdrop-blur-md bg-opacity-20'>
-        <div className='text-center mb-6'>
+      <div className="rounded-xl px-8 py-10 w-[calc(100%-30px)] max-w-[441px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
+        <div className="text-center mb-6">
           <Image
             width={345}
             height={47}
-             src='/images/flahybase-logo.svg'
-            alt='Logo'
+            src="/images/flahybase-logo.svg"
+            alt="Logo"
           />
         </div>
 
-        <h2 className='text-2xl font-semibold'>Welcome to</h2>
-        <h2 className='text-2xl font-semibold mb-3'>the Patient Dashboard</h2>
-        <p className='text-sm text-gray-500 mb-6 '>
-        Please enter your Password
+        <h2 className="text-2xl font-semibold display-style">Welcome to</h2>
+        <h2 className="text-2xl font-semibold mb-3 display-style">
+          the Patient Dashboard
+        </h2>
+        <p className="text-sm text-gray-500 mb-6 ">
+          Please enter your Password
         </p>
 
-        <form className='text-left'>
-          <label className="text-13 font-semibold text-lightBlack">Password</label>
-          <div className='flex items-center border border-textGray rounded-md mt-1 mb-7'>
+        <form className="text-left">
+          <label className="text-13 font-semibold text-lightBlack">
+            Password
+          </label>
+          <div className="flex items-center border border-textGray rounded-md mt-1 mb-7">
             <input
-            type={passwordVisible ? "text" : "password"}
-              placeholder='Password'
-              className='px-4 py-2 w-full rounded-l-lg focus:outline-none h-[42px]'
+              type={passwordVisible ? "text" : "password"}
+              placeholder="Password"
+              className="px-4 py-2 w-full rounded-l-lg focus:outline-none h-[42px]"
             />
-           <span
-                onClick={() => setPasswordVisible(!passwordVisible)}
-                className='p-3 cursor-pointer border-l border-textGray'>
-                <Image
-                  src={passwordVisible ? eyeOpenIcon : eyeClosedIcon}
-                  alt='Toggle Password Visibility'
-                  width={18}
-                  height={18}
-                />
-              </span>
+            <span
+              onClick={() => setPasswordVisible(!passwordVisible)}
+              className="p-3 cursor-pointer border-l border-textGray"
+            >
+              <Image
+                src={passwordVisible ? eyeOpenIcon : eyeClosedIcon}
+                alt="Toggle Password Visibility"
+                width={18}
+                height={18}
+              />
+            </span>
           </div>
-          <button className='w-full bg-green-600 text-white py-2 rounded-md font-semibold hover:bg-green-700 transition'>
+          <button className="w-full bg-green-600 text-white py-2 rounded-md font-semibold hover:bg-green-700 transition">
             Login
           </button>
-          <div className='flex items-center justify-between my-5'>
-            <hr className='w-1/3 border-gray-300' />
-            <span className='text-gray-500 text-sm'>OR</span>
-            <hr className='w-1/3 border-gray-300' />
+          <div className="flex items-center justify-between my-5">
+            <hr className="w-1/3 border-gray-300" />
+            <span className="text-gray-500 text-sm">OR</span>
+            <hr className="w-1/3 border-gray-300" />
           </div>
-          <button className='w-full border border-lightBlack text-lightBlack py-2 rounded-md font-semibold hover:bg-lightBlack hover:text-white transition'>
+          <button className="w-full border border-lightBlack text-lightBlack py-2 rounded-md font-semibold hover:bg-lightBlack hover:text-white transition">
             Login with OTP
           </button>
         </form>
