@@ -67,11 +67,7 @@ export default function TableComponent({
         setPageSize(size);
         if (onPageSizeChange) onPageSizeChange(size); // Notify parent
     };
-
-    // const handlePageChange = (newPageIndex) => {
-    //     gotoPage(newPageIndex);
-    //     if (onPageChange) onPageChange(newPageIndex); // Notify parent
-    // };
+    
     const handlePageChange = (newPage) => {
         if (newPage >= 0 && newPage < totalPages) {
             setCurrentPage(newPage);
