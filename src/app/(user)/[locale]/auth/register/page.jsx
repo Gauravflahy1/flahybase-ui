@@ -5,9 +5,7 @@ import { useFormik } from "formik";
 import { useRouter } from "next/navigation";
 import * as Yup from "yup";
 import { checkLoginType } from "@/actions/userLogin/checkLoginType";
-import { login_type } from "@/utils/constants";
 import "../auth.css";
-import { useState } from "react";
 import { setCookieInClient } from "@/utils/functions/getCookieInClient";
 
 const validationSchema = Yup.object({
@@ -28,9 +26,12 @@ export default function LoginPage() {
       try {
         const { reportIdOrPhone } = values;
         const data = await checkLoginType(reportIdOrPhone);
-        localStorage.setItem("token", data?.token);
-        setCookieInClient("token", data?.token);
-        setCookieInClient("user", JSON.stringify(data?.user));
+        if (data?.token && data?.user) {
+          localStorage.setItem("token", data?.token);
+          setCookieInClient("auth_token", data?.token);
+          setCookieInClient("user", JSON.stringify(data?.user));
+        }
+        setEncryptedCookie("user_type", "user");
         const urlToRedirect = `en/auth/${
           data?.isMissingFields ? "set-details" : "login"
         }?username=${reportIdOrPhone}`;

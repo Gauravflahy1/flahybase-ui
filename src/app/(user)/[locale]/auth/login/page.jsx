@@ -5,12 +5,50 @@ import React, { useState } from "react";
 import eyeClosedIcon from "@/ui/icons/eyeClosedIcon.svg";
 import eyeOpenIcon from "@/ui/icons/eyeOpenIcon.svg";
 import "../auth.css";
+import { useFormik } from "formik";
+import * as Yup from "yup";
+import { login } from "@/actions/userLogin/login";
+import { getCookieInClient } from "@/utils/functions/getCookieInClient";
+import { login_type } from "@/utils/constants";
 
 export default function PatientDashboardLogin() {
+  const loggedInUser = getCookieInClient("user");
   const [passwordVisible, setPasswordVisible] = useState(false);
+  const [loadin, setLoading] = useState(false);
   const searchParams = useSearchParams();
   const currentYear = new Date().getFullYear();
   const username = searchParams.get("username");
+
+  const formik = useFormik({
+    initialValues: {
+      password: "",
+    },
+    validationSchema: Yup.object({
+      password: Yup.string().required("Password is required"),
+    }),
+    onSubmit: async (values) => {
+      setLoading(true);
+      try {
+        const response = await login(
+          loggedInUser.contact,
+          values.password,
+          login_type.password
+        );
+        if (response) {
+          // Show success message or redirect to dashboard
+          toast.success(response.message);
+          router.push("/en/user/dashboard");
+        }
+
+        // Reset form
+      } catch (error) {
+        // Handle error response
+      } finally {
+        setLoading(false);
+      }
+    },
+  });
+
   return (
     <div className='flex min-h-screen h-auto items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>
       <div className="rounded-xl px-8 py-10 w-[calc(100%-30px)] max-w-[441px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
@@ -31,15 +69,19 @@ export default function PatientDashboardLogin() {
           Please enter your Password
         </p>
 
-        <form className="text-left">
+        <form className="text-left" onSubmit={formik.handleSubmit}>
           <label className="text-13 font-semibold text-lightBlack">
             Password
           </label>
-          <div className="flex items-center border border-textGray rounded-md mt-1 mb-7">
+          <div className="flex items-center border border-textGray rounded-md mt-1 mb-2">
             <input
               type={passwordVisible ? "text" : "password"}
               placeholder="Password"
+              name="password"
               className="px-4 py-2 w-full rounded-l-lg focus:outline-none h-[42px]"
+              value={formik.values.password}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
             />
             <span
               onClick={() => setPasswordVisible(!passwordVisible)}
@@ -53,7 +95,15 @@ export default function PatientDashboardLogin() {
               />
             </span>
           </div>
-          <button className="w-full bg-green-600 text-white py-2 rounded-md font-semibold hover:bg-green-700 transition">
+          {formik.touched.password && formik.errors.password ? (
+            <div className="text-red-500 text-xs mb-5">
+              {formik.errors.password}
+            </div>
+          ) : null}
+          <button
+            type="submit"
+            className="w-full bg-green-600 text-white py-2 rounded-md font-semibold hover:bg-green-700 transition"
+          >
             Login
           </button>
           <div className="flex items-center justify-between my-5">

@@ -1,4 +1,8 @@
 export const getCookieInClient = (name) => {
+  // Check if we are in the browser (client-side) by verifying if `document` is defined
+  if (typeof document === "undefined") {
+    return null; // Return null if we are on the server-side (SSR)
+  }
   // Split the cookie string into individual cookies
   const cookies = document.cookie.split(";");
 

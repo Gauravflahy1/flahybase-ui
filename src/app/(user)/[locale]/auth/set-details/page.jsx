@@ -98,7 +98,7 @@ export default function Signup() {
       ).then((response) => {
         toast.success(response.message);
         // Redirect to reset password page
-        router.push("/auth/set-password");
+        router.push("en/auth/set-password");
       });
     } catch (error) {
       console.log({ error });

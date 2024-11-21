@@ -1,7 +1,7 @@
 "use server";
 
 export async function verifyNumber(payload, token) {
-  const sentOtpRequest = `${process.env.NEXT_PUBLIC_API_URL}/auth/user/send-otp`;
+  const sentOtpRequest = `${process.env.NEXT_PUBLIC_API_URL}/api/auth/user/send-otp`;
 
   const response = await fetch(sentOtpRequest, {
     method: "POST",
@@ -29,7 +29,6 @@ export async function saveMissingFields(payload, token) {
     gender: payload.gender,
     otp: payload.otp,
   };
-  console.log({ requestedPayload });
 
   const response = await fetch(saveUserDetailsRequest, {
     method: "POST",
