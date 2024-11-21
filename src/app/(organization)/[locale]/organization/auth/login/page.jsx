@@ -23,7 +23,7 @@ const validationSchema = Yup.object({
 
 export default function LoginPage() {
   const [passwordVisible, setPasswordVisible] = useState(false);
-  const currentYear = new Date().getFullYear();
+  // const currentYear = new Date().getFullYear();
   const router = useRouter();
   const formik = useFormik({
     initialValues: {

@@ -1,100 +1,176 @@
 "use client";
 
+import fetchWrapper from "@/api/fetchWrapper";
+import Modal from "@/ui/modals/Modal";
 import TableComponent from "@/utils/Table";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
+import Image from "next/image";
+import UploadTestReportForm from "@/components/admin/UploadReportForm";
 
 export default function Dashboard() {
   const [searchSpecimens, setSearchSpecimens] = useState("");
+  const [showUploadReportModal, setShowUploadReportModal] = useState(false);
   const [searchReports, setSearchReports] = useState("");
+  const [data, setData] = useState([]);
+  const t = useTranslations('AdminDashboard')
+
+
+  useEffect(() => {
+    fetchAdminDashboard()
+  }, [])
+
+  const fetchAdminDashboard = async () => {
+    try {
+      const response = await fetchWrapper(
+        `/api/admin/dashboard`
+      );
+      const data = await response.json();
+      setData(data)
+    } catch (error) {
+      console.error("Error during GET request:", error);
+    }
+  };
 
   const specimenColumns = [
-    { Header: "Name", accessor: "name" },
-    { Header: "Phone Number", accessor: "phone" },
-    { Header: "Date", accessor: "date" },
-    { Header: "Specimen ID", accessor: "specimenId" },
-    { Header: "Customer/Flahy ID", accessor: "customerId" },
-    { Header: "", accessor: "action" },
-  ];
+    {
+      Header: "Name", accessor: "name",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Phone Number", accessor: "phone",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Date", accessor: "date",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Specimen ID", accessor: "specimenId",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Customer/Flahy ID", accessor: "customerId",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Action",
+      accessor: "action",
+      Cell: () => (
+        <div
 
-  const specimenData = Array(5).fill({
-    name: "John Doe",
-    phone: "+ xx xxxx 88",
-    date: "Jun 24, 2024",
-    specimenId: "Slsdp250",
-    customerId: "Fri3456",
-    action: <button className='text-green-600'>+ Upload Report</button>,
-  });
+          onClick={handleModalToggle}
+          className='text-green-600'>
+          + {t('reportText')}
+        </div>
+      ),
+    },
+  ];
 
   const reportColumns = [
-    { Header: "Reports", accessor: "report" },
-    { Header: "Date", accessor: "date" },
-    { Header: "Specimen ID", accessor: "specimenId" },
-    { Header: "Customer/Flahy ID", accessor: "customerId" },
-    { Header: "Action", accessor: "action" },
+    {
+      Header: "Reports", accessor: "report",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Date", accessor: "date",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Specimen ID", accessor: "specimenId",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Customer/Flahy ID", accessor: "customerId",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Action",
+      accessor: "action",
+      Cell: ({ row }) => (
+        <div className="relative">
+          <button
+            onClick={() =>
+              setPopupVisible((prev) => (prev === row.index ? null : row.index))
+            }
+            className="text-gray-500"
+          >
+            ⋮
+          </button>
+          {popupVisible === row.index && (
+            <div className="absolute right-0 mt-2 w-32 bg-white border shadow rounded">
+              <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+                Download
+              </button>
+              <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+                Share
+              </button>
+              <button className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
+                Delete
+              </button>
+            </div>
+          )}
+        </div>
+      ),
+    },
   ];
 
-  const reportData = Array(5).fill({
-    report: "ReportID.Pdf",
-    date: "Jun 24, 2024",
-    specimenId: "Slsdp250",
-    customerId: "Sun1425",
-    action: (
-      <button className='text-blue-600'>
-        <svg
-          xmlns='http://www.w3.org/2000/svg'
-          fill='none'
-          viewBox='0 0 24 24'
-          strokeWidth='2'
-          stroke='currentColor'
-          className='w-5 h-5'>
-          <path
-            strokeLinecap='round'
-            strokeLinejoin='round'
-            d='M6 10h12M6 14h12'
-          />
-        </svg>
-      </button>
-    ),
-  });
+  const handleModalToggle = () => {
+    setShowUploadReportModal((prev) => !prev);
 
+  };
   return (
-    <div className='p-6 space-y-8'>
+    <div className='h-screen bg-gray-100 p-4 space-y-6'>
       {/* Stats Section */}
-      <div className='grid grid-cols-4 gap-4'>
+      <div className='h-[118px] grid grid-cols-4 gap-4 max-h-fit'>
         {[
-          { title: "Patients", value: "7,265", color: "text-green-600" },
           {
-            title: "Flahy Recovery Reports",
-            value: "7,671",
+            title: `${t('patientsTitle')}`, value: `${data?.totalPatients ?? 0}`, color: "text-green-600",
+            logoSrc: '/images/dashboard-patient.svg'
+          },
+          {
+            title: `${t('reportsTitle')}`,
+            value: `${data?.totalReports ?? 0}`,
             color: "text-yellow-600",
+            logoSrc: '/images/dashboard-report.svg'
           },
           {
-            title: "Commercial Partners",
-            value: "256",
+            title: `${t('partnersTitle')}`,
+            value: `${data?.totalPartners ?? 0}`,
             color: "text-blue-600",
+            logoSrc: '/images/dashboard-partners.svg'
           },
           {
-            title: "Specimen Collected Today",
-            value: "154",
+            title: `${t('specimenTodayTitle')}`,
+            value: `${data?.todaySample ?? 0}`,
             color: "text-purple-600",
+            logoSrc: '/images/dashboard-specimen.svg'
           },
         ].map((item) => (
-          <div
-            key={item.title}
-            className='bg-white p-4 rounded shadow-md text-center'>
-            <h3 className={`text-2xl font-bold ${item.color}`}>{item.value}</h3>
-            <p className='text-gray-500'>{item.title}</p>
+          <div key={item.title} className="flex flex-col gap-2 bg-white p-4 rounded-[10px] shadow-md">
+            <div
+              className='flex  gap-2 justify-between items-center'>
+              <h3 className={`text-2xl font-bold ${item.color}`}>{item.value}</h3>
+              <Image
+                src={item.logoSrc}
+                alt='Logo'
+                width={60}
+                height={60}
+              />
+
+            </div>
+            <p className='text-[#454F5F] font-medium'>{item.title}</p>
           </div>
         ))}
       </div>
 
       {/* Latest Specimens Section */}
-      <div className='bg-white rounded shadow-md p-4'>
+      <div className='rounded-lg border bg-white rounded shadow-md p-4 h-1/3'>
         <div className='flex justify-between items-center mb-4'>
-          <h2 className='text-lg font-bold'>Latest Specimens</h2>
+          <h2 className='text-lg font-bold text-black font-semibold'>{t('specimensTableheading')}</h2>
           <input
             type='text'
-            placeholder='Search'
+            placeholder={t('searchText')}
             value={searchSpecimens}
             onChange={(e) => setSearchSpecimens(e.target.value)}
             className='border rounded px-3 py-1'
@@ -102,20 +178,19 @@ export default function Dashboard() {
         </div>
         <TableComponent
           columns={specimenColumns}
-          data={specimenData}
+          data={data?.latestSample ?? []}
           searchTerm={searchSpecimens}
           pageSize={10}
           showPagination={false}
         />
       </div>
 
-      {/* Latest Uploaded Test Reports Section */}
-      <div className='bg-white rounded shadow-md p-4'>
+      <div className='rounded-lg border bg-white rounded shadow-md p-4 h-1/3'>
         <div className='flex justify-between items-center mb-4'>
-          <h2 className='text-lg font-bold'>Latest Uploaded Test Reports</h2>
+          <h2 className='text-lg font-bold text-black font-semibold'>{t('reportsTableHeading')}</h2>
           <input
             type='text'
-            placeholder='Search'
+            placeholder={t('searchText')}
             value={searchReports}
             onChange={(e) => setSearchReports(e.target.value)}
             className='border rounded px-3 py-1'
@@ -123,12 +198,15 @@ export default function Dashboard() {
         </div>
         <TableComponent
           columns={reportColumns}
-          data={reportData}
+          data={data?.latestReports ?? []}
           searchTerm={searchReports}
           pageSize={4}
           showPagination={false}
         />
       </div>
+      <Modal show={showUploadReportModal}>
+        {<UploadTestReportForm onClose={handleModalToggle} />}
+      </Modal>
     </div>
   );
 }

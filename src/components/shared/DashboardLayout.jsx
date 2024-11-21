@@ -1,24 +1,28 @@
+'use client'
 import Sidebar from "./Sidebar";
 import Header from "./Header";
+import { useTranslations } from "next-intl";
 
 export default function DashboardLayout({ userType, children }) {
+  const adminT = useTranslations('AdminSidebarOptions')
+
   const menuOptions = {
     admin: [
-      { title: "Dashboard", path: "/admin/dashboard" },
-      { title: "Reports", path: "/admin/reports" },
-      { title: "Patients", path: "/admin/patients" },
-      { title: "Commercial Partners", path: "/admin/partners" },
-      { title: "Admin", path: "/admin/admin" },
+      { title: `${adminT('dashboardTitle')}`, path: `/admin/dashboard` },
+      { title: `${adminT('reportsTitle')}`, path: `/admin/reports` },
+      { title: `${adminT('patientsTitle')}`, path: `/admin/patients` },
+      { title: `${adminT('partnersTitle')}`, path: `/admin/partners` },
+      // { title: "Admin", path: "/admin/admin" },
     ],
     user: [
-      { title: "Dashboard", path: "/dashboard" },
-      { title: "Reports", path: "/reports" },
-      { title: "Patients", path: "/patients" },
+      { title: `${adminT('dashboardTitle')}`, path: `/dashboard` },
+      { title: `${adminT('reportsTitle')}`, path: `/reports` },
+      { title: `${adminT('patientsTitle')}`, path: `/patients` },
     ],
     organization: [
-      { title: "Dashboard", path: "/organization/dashboard" },
-      { title: "Patients", path: "/organization/patients" },
-      { title: "Specimen Reports", path: "/organization/specimen-reports" },
+      { title: `${adminT('dashboardTitle')}`, path: "/organization/dashboard" },
+      { title: `${adminT('patientsTitle')}`, path: "/organization/patients" },
+      { title: `${adminT('specimenReportTitle')}`, path: "/organization/specimen-reports" },
     ],
   };
 
@@ -28,7 +32,7 @@ export default function DashboardLayout({ userType, children }) {
   return (
     <div className='flex'>
       <Sidebar menuOptions={options} />
-      <main className='flex-1 p-6'>
+      <main className='flex-1 bg-white'>
         <Header />
         {children}
       </main>

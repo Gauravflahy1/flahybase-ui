@@ -5,7 +5,8 @@ import { useFormik } from "formik";
 import { useRouter } from "next/navigation";
 import * as Yup from "yup";
 import { checkLoginType } from "@/actions/userLogin/checkLoginType";
-import { login_type } from "@/utils/constants";
+import { loginType } from "@/utils/constants";
+import { toast } from "react-toastify";
 
 const validationSchema = Yup.object({
   reportIdOrPhone: Yup.string().required(
@@ -26,7 +27,7 @@ export default function LoginPage() {
         const { reportIdOrPhone } = values;
         const data = await checkLoginType(reportIdOrPhone);
         const urlToRedirect = `/auth/${
-          data.loginType === login_type.password ? "login" : "otp-verify"
+          data.loginType === loginType.password ? "login" : "otp-verify"
         }?username=${reportIdOrPhone}`;
         router.push(urlToRedirect);
       } catch (err) {

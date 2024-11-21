@@ -1,14 +1,38 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import InputField from "@/ui/form/InputField";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import SecondaryButton from "@/ui/buttons/SecondaryButton";
 import TertiaryButton from "@/ui/buttons/TertiaryButton";
 import Select from "@/ui/form/Select";
-
+import Image from "next/image";
+import { phoneCodes } from "@/utils/constants";
+import { useFormik } from "formik";
+import * as Yup from "yup";
 export default function UploadTestReportForm({ onClose }) {
+    const [files, setFiles] = useState([]);
+  const handleDragOver = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+      const droppedFiles = Array.from(e.dataTransfer.files);
+      setFiles((prevFiles) => [...prevFiles, ...droppedFiles]);
+      e.dataTransfer.clearData();
+    }
+  };
+
+  const handleFileChange = (e) => {
+    const selectedFiles = Array.from(e.target.files);
+    setFiles((prevFiles) => [...prevFiles, ...selectedFiles]);
+  };
   return (
-    <div className='fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center p-4'>
+    <div className='text-black fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center p-4'>
       <div className='bg-white rounded-lg w-full max-w-3xl p-6 shadow-lg'>
         {/* Header */}
         <div className='flex justify-between items-center border-b pb-4'>
@@ -31,7 +55,6 @@ export default function UploadTestReportForm({ onClose }) {
             </svg>
           </button>
         </div>
-
         {/* Form */}
         <form className='space-y-4 mt-4'>
           {/* Specimen ID and Lookup Button */}
@@ -40,25 +63,31 @@ export default function UploadTestReportForm({ onClose }) {
               <InputField
                 name='Specimen ID'
                 type='text'
+                placeholder='Specimen ID/Report ID'
               />
             </div>
             <div className='px-4 py-2 md:mt-3'>
               <SecondaryButton>Look up</SecondaryButton>
             </div>
           </div>
-
           {/* Name and Phone Fields */}
           <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
             <div>
-              <div className='flex'>
+              <div
+                className='block text-sm font-medium'>
+                Phone No.
+              </div>
+              <div className='flex gap-2'>
+                <div className="w-[35px]">
                 <Select
-                  label='Phone No.'
-                  options={["+91", "+1", "+44"]}
+                  label=''
+                  options={phoneCodes}
                 />
+                </div>
                 <input
                   type='text'
                   placeholder='Phone No.'
-                  className='flex-grow border rounded-r-md px-3 py-2 focus:outline-none'
+                  className='flex-grow border rounded-r-md px-2 py-2 focus:outline-none'
                 />
               </div>
             </div>
@@ -114,22 +143,46 @@ export default function UploadTestReportForm({ onClose }) {
             />
           </div>
 
-          {/* File Upload */}
-          <div className='border border-dashed border-green-500 bg-green-100 text-green-700 text-center rounded-md p-4'>
-            <p className='font-medium'>Drop your files here or browse</p>
-          </div>
 
+          <div
+            onDragOver={handleDragOver}
+            onDrop={handleDrop}
+            className="flex flex-col items-center justify-center h-32 border-2 border-dashed border-green-500 bg-green-100 rounded-md cursor-pointer hover:bg-green-200"
+          >
+            <input
+              type="file"
+              multiple
+              onChange={handleFileChange}
+              className="hidden"
+              id="fileInput"
+            />
+            <label htmlFor="fileInput" className="flex flex-col items-center">
+              <Image
+                src='/images/upload-file-icon.svg'
+                alt='Logo'
+                width={50}
+                height={50}
+              />
+              <p className="text-green-700 mt-2">Drop your files here or browse</p>
+            </label>
+          </div>
+          {files.length > 0 && (
+            <ul className="mt-4 text-sm text-gray-700">
+              {files.map((file, index) => (
+                <li key={index} className="truncate">
+                  {file.name}
+                </li>
+              ))}
+            </ul>
+          )}
           {/* Buttons */}
-          <div className='flex justify-end space-x-4'>
-            <div className='w-[100px]'>
-              <PrimaryButton>Save</PrimaryButton>
-            </div>
-            <div className='w-[160px]'>
-              <TertiaryButton>Save & Notify</TertiaryButton>
-            </div>
+          <div className='w-full flex justify-end space-x-4 mt-6'>
+            <PrimaryButton className='w-[120px]'>Save</PrimaryButton>
+            <TertiaryButton className='w-[140px]'>Save & Notify</TertiaryButton>
           </div>
         </form>
       </div>
     </div>
   );
 }
+

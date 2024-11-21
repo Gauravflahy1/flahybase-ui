@@ -4,57 +4,86 @@ import { useEffect, useState } from "react";
 import TableComponent from "@/utils/Table"; // Update with the correct path
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import fetchWrapper from "@/api/fetchWrapper";
+import { useTranslations } from "next-intl";
+import { weekData } from "@/utils/constants";
 
 export default function PatientsList() {
+  const t = useTranslations('AdminPartners')
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedFilter, setSelectedFilter] = useState("Current Week");
   const [isClient, setIsClient] = useState(false);
   const [data, setData] = useState([]);
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
-
+  const [pageSize, setPageSize] = useState(5);
+  const [pageIndex, setPageIndex] = useState(1);
   useEffect(() => {
     setIsClient(true);
-    fetchPartners()
   }, []);
+  
+  useEffect(()=>{
+    fetchPartners()
+  }, [pageIndex,pageSize])
+
   const fetchPartners = async () => {
     try {
       const response = await fetchWrapper(
-        `/api/admin/all-partner?page=1&limit=10`
+        `/api/admin/all-partner?page=${pageIndex}&limit=${pageSize}`
       );
       const data = await response.json();
-      setData(data?.data?.data)
+      setData(data?.data ?? [])
     } catch (error) {
-      console.error("Error during POST request:", error); // Handle any errors
+      console.error("Error during GET request:", error); // Handle any errors
     }
   };
 
   const columns = [
-    { Header: "Partners", accessor: "name" },
-    { Header: "Patients", accessor: "patients" },
-    { Header: "Phone No.", accessor: "phoneNo" },
-    { Header: "Email", accessor: "email" },
-    { Header: "Location", accessor: "location" },
+    {
+      Header: "Partners",
+      accessor: "first_name",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Patients",
+      accessor: "lab_users_count",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Phone No.",
+      accessor: "contact",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Email",
+      accessor: "email",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Location",
+      accessor: "location",
+      Cell: ({ value }) => value || "--",
+    },
     {
       Header: "Action",
       accessor: "action",
       Cell: ({ row }) => (
-        <div className='relative'>
+        <div className="relative">
           <button
             onClick={() =>
               setPopupVisible((prev) => (prev === row.index ? null : row.index))
             }
-            className='text-gray-500'>
+            className="text-gray-500"
+          >
             ⋮
           </button>
           {popupVisible === row.index && (
-            <div className='absolute right-0 mt-2 w-32 bg-white border shadow rounded'>
-              <button className='block w-full px-4 py-2 text-left hover:bg-gray-100'>
+            <div className="absolute right-0 mt-2 w-32 bg-white border shadow rounded">
+              <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Download
               </button>
-              <button className='block w-full px-4 py-2 text-left hover:bg-gray-100'>
+              <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Share
               </button>
-              <button className='block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100'>
+              <button className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
                 Delete
               </button>
             </div>
@@ -63,46 +92,45 @@ export default function PatientsList() {
       ),
     },
   ];
+  
+  const handlePageSizeChange = (newSize) => {
+    setPageSize(newSize);
+  };
 
-  // Sample data for the table
-  const rawData = Array(30)
-    .fill(null)
-    .map((_, index) => ({
-      name: `Patient ${index + 1}`,
-      patients: index + 1,
-      phoneNo: `123-456-789${index}`,
-      email: `k${index +1}@example.com`,
-      location: "mohali",
-    }));
+  // Handler for page index change
+  const handlePageChange = (newPageIndex) => {
+    setPageIndex(newPageIndex + 1);
+  };
+
 
   // Filtered data based on search term
-  const filteredData = data.filter((item) =>
-    item?.phoneNo?.toLowerCase()?.includes(searchTerm.toLowerCase())
+  const filteredData = (data ?? []).filter((item) =>
+    item?.email?.toLowerCase()?.includes(searchTerm.toLowerCase())
   );
 
   return (
-    <div className='p-6'>
-      <div className='flex justify-between items-center mb-6'>
-        <h1 className='text-xl font-bold'>All Commercial Partners</h1>
-        <div className='w-[150px]'>
-          <PrimaryButton>+ Add New Partner</PrimaryButton>
+    <div className='h-screen bg-gray-100 p-6'>
+      <div className='bg-white flex justify-between items-center mb-6 shadow-md p-8 rounded-[10px]'>
+        <h1 className='text-xl font-bold text-black'>{t('heading')}</h1>
+        <div>
+        <PrimaryButton>+ {t('addNewpartnerButtonText')}</PrimaryButton>
         </div>
       </div>
 
-      <div className='bg-white rounded shadow-md p-4'>
+      <div className='bg-white rounded-[10px] shadow-md p-4'>
       {isClient && (
-        <div className='flex gap-3 items-center bg-white p-4 shadow-md rounded mb-4'>
+        <div className='flex gap-3 items-center bg-white rounded mb-4 text-black'>
           <select
             value={selectedFilter}
             onChange={(e) => setSelectedFilter(e.target.value)}
             className='border rounded px-3 py-2'>
-            <option value='Current Week'>Current Week</option>
-            <option value='Previous Week'>Previous Week</option>
-            <option value='Current Month'>Current Month</option>
+              {weekData.map((item)=>{
+                return <option key={item} value={item}>{item}</option>
+              })}
           </select>
           <input
             type='text'
-            placeholder='Search phone No...'
+            placeholder={t('searchPartnersText')}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className='border rounded px-3 py-2'
@@ -111,10 +139,12 @@ export default function PatientsList() {
       )}
         <TableComponent
           columns={columns}
-          data={filteredData}
+          data={data && filteredData}
           searchTerm={searchTerm}
           pageSize={10}
           showPagination={true}
+          onPageSizeChange={handlePageSizeChange}
+            onPageChange={handlePageChange}
         />
       </div>
     </div>

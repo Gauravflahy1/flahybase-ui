@@ -11,6 +11,7 @@ import AddFlahyRecoveryOrder from "../organization/FlahyRecoveryOrderForm";
 import Image from "next/image";
 import ProfileMenu from "@/ui/miscelleneous/ProfileMenu";
 import LanguageSwitcher from "./LanguageSwitch";
+import { useTranslations } from "next-intl";
 
 const userTypeObj = {
   admin: "admin",
@@ -22,6 +23,7 @@ export default function Header() {
   const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
   const [showUploadReportModal, setShowUploadReportModal] = useState(false);
   const [showFlahyRecoveryModal, setShowFlahyRecoveryModal] = useState(false);
+  const t = useTranslations('Header')
   const router = useRouter();
   const getUserType = () => {
     const userTypeCookie = getCookieInClient("user_type");
@@ -41,24 +43,12 @@ export default function Header() {
   };
 
   const handleLogout = async () => {
-    try {
-      const response = await fetchWrapper(
-        `/api/auth/${userTypeObj[userType]}/logout`,
-        {
-          method: "POST",
-          body: null,
-        }
-      );
-      if (response.status === 200) {
+    sessionStorage.clear();
         document.cookie =
           "user_type=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
         document.cookie =
           "auth_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
         router.refresh();
-      }
-    } catch (error) {
-      console.error("Error during POST request:", error); // Handle any errors
-    }
   };
 
   const handleAccountSettings = () => {
@@ -83,8 +73,8 @@ export default function Header() {
                 bgColour='bg-greenPrimary'
                 onClick={handleModalToggle}>
                 {userType === "organization"
-                  ? "+ Flahy Recovery Order"
-                  : "+ Upload test Report"}
+                  ? `+ ${t('orderText')}`
+                  : `+ ${t('reportText')}`}
               </PrimaryButton>
             </div>
           )}

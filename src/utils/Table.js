@@ -1,6 +1,7 @@
 "use client";
 import { useTable, usePagination } from "react-table";
 import { useMemo } from "react";
+import { useTranslations } from "next-intl";
 
 export default function TableComponent({
     columns,
@@ -8,7 +9,10 @@ export default function TableComponent({
     searchTerm,
     pageSize = 5, // Default page size
     showPagination = true, // Prop to conditionally show pagination
+    onPageSizeChange, // Handler to notify parent of page size change
+    onPageChange, // Handler to notify parent of page change
 }) {
+    const t = useTranslations('TableComponent')
     // Apply search filter
     const filteredData = useMemo(() => {
         if (!searchTerm) return data;
@@ -42,6 +46,19 @@ export default function TableComponent({
         },
         usePagination
     );
+
+
+    // Pass the page size and page index changes to the parent
+    const handlePageSizeChange = (size) => {
+        setPageSize(size);
+        if (onPageSizeChange) onPageSizeChange(size); // Notify parent
+    };
+
+    const handlePageChange = (newPageIndex) => {
+        gotoPage(newPageIndex);
+        if (onPageChange) onPageChange(newPageIndex); // Notify parent
+    };
+
 
     const tableRows = showPagination ? page : rows;
 
@@ -80,7 +97,7 @@ export default function TableComponent({
                                     <td
                                         {...cell.getCellProps()}
                                         key={cell.column.id}
-                                        className="p-2"
+                                        className="p-2 text-black font-medium"
                                     >
                                         {cell.render("Cell")}
                                     </td>
@@ -92,7 +109,7 @@ export default function TableComponent({
             </table>
 
             {showPagination && (
-                <>
+                <div className="text-black">
                     {/* Pagination Controls */}
                     <div className="flex justify-end items-center mt-4">
                         {/* Previous Page Button */}
@@ -109,8 +126,8 @@ export default function TableComponent({
                             {pageOptions.map((pageNumber) => (
                                 <button
                                     key={pageNumber}
-                                    onClick={() => gotoPage(pageNumber)}
-                                    className={`px-3 py-1 border rounded ${pageIndex === pageNumber
+                                    onClick={() => handlePageChange(pageNumber)}
+                                    className={`px-4 py-2 border rounded ${pageIndex === pageNumber
                                         ? "bg-green-600 text-white"
                                         : "bg-white text-gray-700"
                                         }`}
@@ -133,10 +150,14 @@ export default function TableComponent({
                     {/* Entries per page */}
                     <div className="mt-2 flex justify-end">
                         <label>
-                            Show{" "}
+                        {t('show')}{" "}
                             <select
                                 value={pageSize}
-                                onChange={(e) => setPageSize(Number(e.target.value))}
+                                onChange={(e) => {
+                                    handlePageSizeChange(Number(e.target.value))
+                                    setPageSize(Number(e.target.value))
+
+                                }}
                                 className="border rounded p-1"
                             >
                                 {[5, 10, 20].map((size) => (
@@ -145,10 +166,10 @@ export default function TableComponent({
                                     </option>
                                 ))}
                             </select>
-                            entries
+                            {" "}{t('entries')}
                         </label>
                     </div>
-                </>
+                </div>
             )}
         </>
     );

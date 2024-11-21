@@ -1,64 +1,111 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import TableComponent from "@/utils/Table"; // Update with the correct path
+import TableComponent from "@/utils/Table";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import fetchWrapper from "@/api/fetchWrapper";
+import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
+import { weekData } from "@/utils/constants";
 
 export default function PatientsList() {
+  const t = useTranslations('AdminPatients')
+  const router = useRouter()
   const [searchTerm, setSearchTerm] = useState("");
   const [data, setData] = useState([]);
-
   const [selectedFilter, setSelectedFilter] = useState("Current Week");
   const [isClient, setIsClient] = useState(false);
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
+  const [pageSize, setPageSize] = useState(5);
+  const [pageIndex, setPageIndex] = useState(1);
   useEffect(() => {
     setIsClient(true);
-    fetchPatients();
   }, []);
+
+  useEffect(() => {
+    fetchPatients()
+  }, [pageIndex, pageSize]);
+
+  const handlePageSizeChange = (newSize) => {
+    setPageSize(newSize);
+  };
+
+  // Handler for page index change
+  const handlePageChange = (newPageIndex) => {
+    setPageIndex(newPageIndex + 1);
+  };
 
   const fetchPatients = async () => {
     try {
       const response = await fetchWrapper(
-        `/api/admin/all-patient?page=1&limit=100`
+        `/api/admin/all-patient?page=${pageIndex}&limit=${pageSize}`
       );
       const data = await response.json();
       setData(data?.data?.data)
     } catch (error) {
-      console.error("Error during POST request:", error); // Handle any errors
+      console.error("Error during POST request:", error);
     }
   };
 
 
   const columns = [
-    { Header: "Name", accessor: "first_name" },
-    { Header: "Joined Date", accessor: "joinedDate" },
-    { Header: "Customer/Flahy ID", accessor: "flahybase_id" },
-    { Header: "Phone No.", accessor: "phoneNo" },
-    { Header: "DOB", accessor: "date_of_birth" },
-    { Header: "Gender", accessor: "gender" },
-    { Header: "Reports", accessor: "reports" },
+    {
+      Header: "Name",
+      accessor: "first_name",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Joined Date",
+      accessor: "joinedDate",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Customer/Flahy ID",
+      accessor: "flahybase_id",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Phone No.",
+      accessor: "phoneNo",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "DOB",
+      accessor: "date_of_birth",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Gender",
+      accessor: "gender",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Reports",
+      accessor: "reports",
+      Cell: ({ value }) => value || "--",
+    },
     {
       Header: "Action",
       accessor: "action",
       Cell: ({ row }) => (
-        <div className='relative'>
+        <div className="relative">
           <button
             onClick={() =>
               setPopupVisible((prev) => (prev === row.index ? null : row.index))
             }
-            className='text-gray-500'>
+            className="text-gray-500"
+          >
             ⋮
           </button>
           {popupVisible === row.index && (
-            <div className='absolute right-0 mt-2 w-32 bg-white border shadow rounded'>
-              <button className='block w-full px-4 py-2 text-left hover:bg-gray-100'>
+            <div className="absolute right-0 mt-2 w-32 bg-white border shadow rounded">
+              <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Download
               </button>
-              <button className='block w-full px-4 py-2 text-left hover:bg-gray-100'>
+              <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Share
               </button>
-              <button className='block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100'>
+              <button className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
                 Delete
               </button>
             </div>
@@ -68,61 +115,55 @@ export default function PatientsList() {
     },
   ];
 
-  // Sample data for the table
-  const rawData = Array(30)
-    .fill(null)
-    .map((_, index) => ({
-      name: `Patient ${index + 1}`,
-      joinedDate: "Jan 1, 2024",
-      customerId: `FRun${1425 + index}`,
-      phoneNo: `123-456-7890`,
-      dob: "01/01/1990",
-      gender: index % 2 === 0 ? "Male" : "Female",
-      reports: `ReportID_${index + 1}.Pdf`,
-    }));
-
   // Filtered data based on search term
-  const filteredData = data && (data ?? []).filter((item) =>
-    item?.first_name?.toLowerCase()?.includes(searchTerm.toLowerCase())
+  const filteredData = data && (data).filter((item) =>
+    item?.email?.toLowerCase()?.includes(searchTerm.toLowerCase())
   );
 
+  const handleNewPatient = () => {
+    router.push("/admin/patients/addPatient");
+  }
+
   return (
-    <div className='p-6'>
-      <div className='flex justify-between items-center mb-6'>
-        <h1 className='text-xl font-bold'>Patients List</h1>
-        <div className='w-[150px]'>
-          <PrimaryButton>+ Add Patient</PrimaryButton>
+    <div className='h-screen bg-gray-100 p-6'>
+      <div className='bg-white flex justify-between items-center mb-6 shadow-md p-8 rounded-[10px]'>
+        <h1 className='text-xl font-bold text-black'>{t('heading')}</h1>
+        <div>
+          <PrimaryButton onClick={handleNewPatient}>+ {t('addPatient')}</PrimaryButton>
         </div>
       </div>
+      <div className="bg-white rounded-[12px] p-4">
+        {isClient && (
+          <div className='flex justify-between items-center bg-white mb-2 text-black'>
+            <select
+              value={selectedFilter}
+              onChange={(e) => setSelectedFilter(e.target.value)}
+              className='border rounded px-3 py-2'>
+              {weekData.map((item)=>{
+                  return <option key={item} value={item}>{item}</option>
+                })}
+            </select>
+            <input
+              type='text'
+              placeholder={t('searchPatientText')}
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className='border rounded px-3 py-2'
+            />
+          </div>
+        )}
 
-      {isClient && (
-        <div className='flex justify-between items-center bg-white p-4 shadow-md rounded mb-4'>
-          <select
-            value={selectedFilter}
-            onChange={(e) => setSelectedFilter(e.target.value)}
-            className='border rounded px-3 py-2'>
-            <option value='Current Week'>Current Week</option>
-            <option value='Previous Week'>Previous Week</option>
-            <option value='Current Month'>Current Month</option>
-          </select>
-          <input
-            type='text'
-            placeholder='Search Patient Name...'
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className='border rounded px-3 py-2'
+        <div className='bg-white rounded p-2'>
+          <TableComponent
+            columns={columns}
+            data={filteredData}
+            searchTerm={searchTerm}
+            pageSize={pageSize}
+            onPageSizeChange={handlePageSizeChange}
+            onPageChange={handlePageChange}
+            showPagination={true}
           />
         </div>
-      )}
-
-      <div className='bg-white rounded shadow-md p-4'>
-        <TableComponent
-          columns={columns}
-          data={filteredData}
-          searchTerm={searchTerm}
-          pageSize={10}
-          showPagination={true}
-        />
       </div>
     </div>
   );
