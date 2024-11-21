@@ -7,6 +7,9 @@ import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { weekData } from "@/utils/constants";
+import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
+import Modal from "@/ui/modals/Modal";
+import { toast } from "react-toastify";
 
 export default function PatientsList() {
   const t = useTranslations('AdminPatients')
@@ -18,6 +21,8 @@ export default function PatientsList() {
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
   const [pageSize, setPageSize] = useState(5);
   const [pageIndex, setPageIndex] = useState(1);
+  const [isModalOpen, setModalOpen] = useState(null);
+
   useEffect(() => {
     setIsClient(true);
   }, []);
@@ -26,14 +31,10 @@ export default function PatientsList() {
     fetchPatients()
   }, [pageIndex, pageSize]);
 
-  const handlePageSizeChange = (newSize) => {
-    setPageSize(newSize);
-  };
+  const handlePageSizeChange = (newSize) => setPageSize(newSize);
 
   // Handler for page index change
-  const handlePageChange = (newPageIndex) => {
-    setPageIndex(newPageIndex + 1);
-  };
+  const handlePageChange = (newPageIndex) => setPageIndex(newPageIndex + 1);
 
   const fetchPatients = async () => {
     try {
@@ -46,7 +47,18 @@ export default function PatientsList() {
       console.error("Error during POST request:", error);
     }
   };
-
+    const handleDelete = async () => {
+      try {
+        await fetchWrapper(`/api/user/${isModalOpen}`,{
+          method: "DELETE",
+        });
+        toast.success("Patient deleted successfully!");
+        setModalOpen(null);
+        fetchPatients()
+      } catch (error) {
+        toast.error(error.message || "Failed to delete.");
+      }
+    };
 
   const columns = [
     {
@@ -99,13 +111,13 @@ export default function PatientsList() {
           </button>
           {popupVisible === row.index && (
             <div className="absolute right-0 mt-2 w-32 bg-white border shadow rounded">
-              <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+              {/* <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Download
-              </button>
+              </button> */}
               <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Share
               </button>
-              <button className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
+              <button onClick={() => setModalOpen(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
                 Delete
               </button>
             </div>
@@ -117,7 +129,7 @@ export default function PatientsList() {
 
   // Filtered data based on search term
   const filteredData = data && (data).filter((item) =>
-    item?.email?.toLowerCase()?.includes(searchTerm.toLowerCase())
+    item?.first_name?.toLowerCase()?.includes(searchTerm.toLowerCase())
   );
 
   const handleNewPatient = () => {
@@ -139,9 +151,9 @@ export default function PatientsList() {
               value={selectedFilter}
               onChange={(e) => setSelectedFilter(e.target.value)}
               className='border rounded px-3 py-2'>
-              {weekData.map((item)=>{
-                  return <option key={item} value={item}>{item}</option>
-                })}
+              {weekData.map((item) => {
+                return <option key={item} value={item}>{item}</option>
+              })}
             </select>
             <input
               type='text'
@@ -165,6 +177,15 @@ export default function PatientsList() {
           />
         </div>
       </div>
+      <Modal
+        show={!!isModalOpen}
+        onClose={() => setModalOpen(null)}
+      >
+      <ConfirmDeleteModal
+        onClose={() => setModalOpen(null)}
+        onConfirm={handleDelete}
+      />
+      </Modal>
     </div>
   );
 }

@@ -116,8 +116,11 @@ export default function UploadTestReportForm({ onClose }) {
             />
           </div>
           <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+            
             <div>
               <Select
+
+              className="text-black block text-sm font-medium"
                 label='Select Gender'
                 options={["Male", "Female", "Other"]}
               />
@@ -142,8 +145,6 @@ export default function UploadTestReportForm({ onClose }) {
               type='email'
             />
           </div>
-
-
           <div
             onDragOver={handleDragOver}
             onDrop={handleDrop}
@@ -156,7 +157,7 @@ export default function UploadTestReportForm({ onClose }) {
               className="hidden"
               id="fileInput"
             />
-            <label htmlFor="fileInput" className="flex flex-col items-center">
+            <label htmlFor="fileInput" className="flex flex-col items-center cursor-pointer">
               <Image
                 src='/images/upload-file-icon.svg'
                 alt='Logo'

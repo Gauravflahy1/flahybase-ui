@@ -5,6 +5,9 @@ import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
 import { weekData } from "@/utils/constants";
+import Modal from "@/ui/modals/Modal";
+import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
+import { toast } from "react-toastify";
 
 export default function AllPatientsReport() {
   const t = useTranslations('AdminReports')
@@ -15,6 +18,8 @@ export default function AllPatientsReport() {
   const [popupVisible, setPopupVisible] = useState(null);
   const [pageSize, setPageSize] = useState(5);
   const [pageIndex, setPageIndex] = useState(1);
+  const [isModalOpen, setModalOpen] = useState(null);
+
 
   useEffect(() => {
     setIsClient(true);
@@ -32,6 +37,19 @@ export default function AllPatientsReport() {
   const handlePageChange = (newPageIndex) => {
     setPageIndex(newPageIndex + 1);
   };
+  const handleDelete = async () => {
+    try {
+      await fetchWrapper(`/api/report/${isModalOpen}`,{
+        method: "DELETE",
+      });
+      toast.success("Report deleted successfully!");
+      setModalOpen(null);
+      fetchReports()
+    } catch (error) {
+      toast.error(error.message || "Failed to delete.");
+    }
+  };
+
 
   const fetchReports = async () => {
     try {
@@ -72,22 +90,20 @@ export default function AllPatientsReport() {
       Cell: ({ row }) => (
         <div className="relative">
           <button
-            onClick={() =>
-              setPopupVisible((prev) => (prev === row.index ? null : row.index))
-            }
+            onClick={() => setPopupVisible((prev) => (prev === row.index ? null : row.index))}
             className="text-gray-500"
           >
             ⋮
           </button>
           {popupVisible === row.index && (
             <div className="absolute right-0 mt-2 w-32 bg-white border shadow rounded">
-              <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+              {row.original.fileName && <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Download
-              </button>
+              </button>}
               <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Share
               </button>
-              <button className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
+              <button  onClick={() => setModalOpen(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
                 Delete
               </button>
             </div>
@@ -140,6 +156,15 @@ export default function AllPatientsReport() {
           />
         </div>
       </div>
+      <Modal
+        show={!!isModalOpen}
+        onClose={() => setModalOpen(null)}
+      >
+      <ConfirmDeleteModal
+        onClose={() => setModalOpen(null)}
+        onConfirm={handleDelete}
+      />
+      </Modal>
     </div>
   );
 }

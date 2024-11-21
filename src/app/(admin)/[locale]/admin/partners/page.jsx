@@ -6,6 +6,9 @@ import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
 import { weekData } from "@/utils/constants";
+import Modal from "@/ui/modals/Modal";
+import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
+import { toast } from "react-toastify";
 
 export default function PatientsList() {
   const t = useTranslations('AdminPartners')
@@ -16,6 +19,7 @@ export default function PatientsList() {
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
   const [pageSize, setPageSize] = useState(5);
   const [pageIndex, setPageIndex] = useState(1);
+  const [isModalOpen, setModalOpen] = useState(null);
   useEffect(() => {
     setIsClient(true);
   }, []);
@@ -33,6 +37,18 @@ export default function PatientsList() {
       setData(data?.data ?? [])
     } catch (error) {
       console.error("Error during GET request:", error); // Handle any errors
+    }
+  };
+  const handleDelete = async () => {
+    try {
+      await fetchWrapper(`/api/user/${isModalOpen}`,{
+        method: "DELETE",
+      });
+      toast.success("Partner deleted successfully!");
+      setModalOpen(null);
+      fetchPartners()
+    } catch (error) {
+      toast.error(error.message || "Failed to delete.");
     }
   };
 
@@ -77,13 +93,13 @@ export default function PatientsList() {
           </button>
           {popupVisible === row.index && (
             <div className="absolute right-0 mt-2 w-32 bg-white border shadow rounded">
-              <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+              {/* <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Download
-              </button>
+              </button> */}
               <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Share
               </button>
-              <button className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
+              <button onClick={() => setModalOpen(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
                 Delete
               </button>
             </div>
@@ -93,14 +109,10 @@ export default function PatientsList() {
     },
   ];
   
-  const handlePageSizeChange = (newSize) => {
-    setPageSize(newSize);
-  };
+  const handlePageSizeChange = (newSize) => setPageSize(newSize);
 
   // Handler for page index change
-  const handlePageChange = (newPageIndex) => {
-    setPageIndex(newPageIndex + 1);
-  };
+  const handlePageChange = (newPageIndex) => setPageIndex(newPageIndex + 1);
 
 
   // Filtered data based on search term
@@ -147,6 +159,15 @@ export default function PatientsList() {
             onPageChange={handlePageChange}
         />
       </div>
+      <Modal
+        show={!!isModalOpen}
+        onClose={() => setModalOpen(null)}
+      >
+      <ConfirmDeleteModal
+        onClose={() => setModalOpen(null)}
+        onConfirm={handleDelete}
+      />
+      </Modal>
     </div>
   );
 }

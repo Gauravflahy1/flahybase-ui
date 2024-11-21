@@ -13,8 +13,8 @@ export default function Dashboard() {
   const [showUploadReportModal, setShowUploadReportModal] = useState(false);
   const [searchReports, setSearchReports] = useState("");
   const [data, setData] = useState([]);
+  const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
   const t = useTranslations('AdminDashboard')
-
 
   useEffect(() => {
     fetchAdminDashboard()
@@ -58,7 +58,6 @@ export default function Dashboard() {
       accessor: "action",
       Cell: () => (
         <div
-
           onClick={handleModalToggle}
           className='text-green-600'>
           + {t('reportText')}
@@ -99,9 +98,9 @@ export default function Dashboard() {
           </button>
           {popupVisible === row.index && (
             <div className="absolute right-0 mt-2 w-32 bg-white border shadow rounded">
-              <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+              {row.original.fileName && <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Download
-              </button>
+              </button>}
               <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Share
               </button>
