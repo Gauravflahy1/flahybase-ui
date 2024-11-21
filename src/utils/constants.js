@@ -1,6 +1,5 @@
 export const reportsDurationDropdown = ["Current Week", "Today", "Current Month"];
-
-export const reportsNoToShowDropdown = [5, 10, 20, 50];
+export const pageSizeOptions = [5, 10, 20];
 
 export const loginType = {
     "otp": 1,

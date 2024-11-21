@@ -2,6 +2,7 @@
 import { useTable, usePagination } from "react-table";
 import { useMemo } from "react";
 import { useTranslations } from "next-intl";
+import { pageSizeOptions } from "./constants";
 
 export default function TableComponent({
     columns,
@@ -11,8 +12,10 @@ export default function TableComponent({
     showPagination = true, // Prop to conditionally show pagination
     onPageSizeChange, // Handler to notify parent of page size change
     onPageChange, // Handler to notify parent of page change
+    totalRecords, // Total number of records passed from the parent
 }) {
-    const t = useTranslations('TableComponent')
+    const t = useTranslations('TableComponent');
+
     // Apply search filter
     const filteredData = useMemo(() => {
         if (!searchTerm) return data;
@@ -32,7 +35,6 @@ export default function TableComponent({
         prepareRow,
         canPreviousPage,
         canNextPage,
-        pageOptions,
         gotoPage,
         nextPage,
         previousPage,
@@ -47,18 +49,22 @@ export default function TableComponent({
         usePagination
     );
 
+    // Calculate total pages based on total records
+    const totalPages = Math.ceil(totalRecords / pageSize);
 
-    // Pass the page size and page index changes to the parent
+    // Generate an array of page numbers
+    const pageNumbers = Array.from({ length: totalPages }, (_, i) => i);
+
     const handlePageSizeChange = (size) => {
         setPageSize(size);
         if (onPageSizeChange) onPageSizeChange(size); // Notify parent
     };
 
     const handlePageChange = (newPageIndex) => {
+        console.log('newPageIndex', newPageIndex)
         gotoPage(newPageIndex);
         if (onPageChange) onPageChange(newPageIndex); // Notify parent
     };
-
 
     const tableRows = showPagination ? page : rows;
 
@@ -110,7 +116,6 @@ export default function TableComponent({
 
             {showPagination && (
                 <div className="text-black">
-                    {/* Pagination Controls */}
                     <div className="flex justify-end items-center mt-4">
                         {/* Previous Page Button */}
                         <button
@@ -123,7 +128,7 @@ export default function TableComponent({
 
                         {/* Numeric Pagination Buttons */}
                         <div className="flex space-x-1 mx-4">
-                            {pageOptions.map((pageNumber) => (
+                            {pageNumbers.map((pageNumber) => (
                                 <button
                                     key={pageNumber}
                                     onClick={() => handlePageChange(pageNumber)}
@@ -150,17 +155,13 @@ export default function TableComponent({
                     {/* Entries per page */}
                     <div className="mt-2 flex justify-end">
                         <label>
-                        {t('show')}{" "}
+                            {t('show')}{" "}
                             <select
                                 value={pageSize}
-                                onChange={(e) => {
-                                    handlePageSizeChange(Number(e.target.value))
-                                    setPageSize(Number(e.target.value))
-
-                                }}
+                                onChange={(e) => handlePageSizeChange(Number(e.target.value))}
                                 className="border rounded p-1"
                             >
-                                {[5, 10, 20].map((size) => (
+                                {pageSizeOptions.map((size) => (
                                     <option key={size} value={size}>
                                         {size}
                                     </option>

@@ -19,6 +19,7 @@ export default function AllPatientsReport() {
   const [pageSize, setPageSize] = useState(5);
   const [pageIndex, setPageIndex] = useState(1);
   const [isModalOpen, setModalOpen] = useState(null);
+  const [totalRecords, setTotalRecords] = useState(0);
 
   useEffect(() => {
     setIsClient(true);
@@ -28,17 +29,15 @@ export default function AllPatientsReport() {
     fetchReports()
   }, [pageIndex, pageSize]);
 
-  const handlePageSizeChange = (newSize) => {
-    setPageSize(newSize);
-  };
+  const handlePageSizeChange = (newSize) => setPageSize(newSize);
+
 
   // Handler for page index change
-  const handlePageChange = (newPageIndex) => {
-    setPageIndex(newPageIndex + 1);
-  };
+  const handlePageChange = (newPageIndex) => setPageIndex(newPageIndex + 1);
+
   const handleDelete = async () => {
     try {
-      await fetchWrapper(`/api/report/${isModalOpen}`,{
+      await fetchWrapper(`/api/report/${isModalOpen}`, {
         method: "DELETE",
       });
       toast.success("Report deleted successfully!");
@@ -57,6 +56,7 @@ export default function AllPatientsReport() {
       );
       const data = await response.json();
       setData(data?.data)
+      setTotalRecords(data?.meta?.total)
     } catch (error) {
       console.error("Error during GET request:", error); // Handle any errors
     }
@@ -117,6 +117,10 @@ export default function AllPatientsReport() {
     item.specimenId.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
+  const handleDownloadReport = () =>{
+    
+  }
+
   return (
     <div className='h-screen bg-gray-100 p-6'>
       <div className='bg-white flex justify-between items-center mb-6 shadow-md p-10 rounded-[10px]'>
@@ -152,6 +156,7 @@ export default function AllPatientsReport() {
             onPageSizeChange={handlePageSizeChange}
             onPageChange={handlePageChange}
             showPagination={true}
+            totalRecords={totalRecords}
           />
         </div>
       </div>
@@ -159,10 +164,10 @@ export default function AllPatientsReport() {
         show={!!isModalOpen}
         onClose={() => setModalOpen(null)}
       >
-      <ConfirmDeleteModal
-        onClose={() => setModalOpen(null)}
-        onConfirm={handleDelete}
-      />
+        <ConfirmDeleteModal
+          onClose={() => setModalOpen(null)}
+          onConfirm={handleDelete}
+        />
       </Modal>
     </div>
   );

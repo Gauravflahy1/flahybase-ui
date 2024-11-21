@@ -10,6 +10,7 @@ import { weekData } from "@/utils/constants";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import Modal from "@/ui/modals/Modal";
 import { toast } from "react-toastify";
+import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
 
 export default function PatientsList() {
   const t = useTranslations('AdminPatients')
@@ -21,6 +22,7 @@ export default function PatientsList() {
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
   const [pageSize, setPageSize] = useState(5);
   const [pageIndex, setPageIndex] = useState(1);
+  const [totalRecords, setTotalRecords] = useState(0);
   const [isModalOpen, setModalOpen] = useState(null);
 
   useEffect(() => {
@@ -42,7 +44,8 @@ export default function PatientsList() {
         `/api/admin/all-patient?page=${pageIndex}&limit=${pageSize}`
       );
       const data = await response.json();
-      setData(data?.data?.data)
+      setData(data?.data?.data.reverse())
+      setTotalRecords(data?.data?.meta?.total)
     } catch (error) {
       console.error("Error during POST request:", error);
     }
@@ -68,8 +71,8 @@ export default function PatientsList() {
     },
     {
       Header: "Joined Date",
-      accessor: "joinedDate",
-      Cell: ({ value }) => value || "--",
+      accessor: "created_at",
+      Cell: ({ value }) => value ? formatDateToDDMMYYYY(value) : "--",
     },
     {
       Header: "Customer/Flahy ID",
@@ -78,13 +81,13 @@ export default function PatientsList() {
     },
     {
       Header: "Phone No.",
-      accessor: "phoneNo",
+      accessor: "contact",
       Cell: ({ value }) => value || "--",
     },
     {
       Header: "DOB",
       accessor: "date_of_birth",
-      Cell: ({ value }) => value || "--",
+      Cell: ({ value }) => value ? formatDateToDDMMYYYY(value) : "--",
     },
     {
       Header: "Gender",
@@ -174,6 +177,7 @@ export default function PatientsList() {
             onPageSizeChange={handlePageSizeChange}
             onPageChange={handlePageChange}
             showPagination={true}
+            totalRecords={totalRecords}
           />
         </div>
       </div>
