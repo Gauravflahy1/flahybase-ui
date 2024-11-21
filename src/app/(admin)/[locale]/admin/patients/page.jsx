@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import TableComponent from "@/utils/Table";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import fetchWrapper from "@/api/fetchWrapper";
@@ -29,17 +29,7 @@ export default function PatientsList() {
   useEffect(() => {
     setIsClient(true);
   }, []);
-
-  useEffect(() => {
-    fetchPatients()
-  }, [pageIndex, pageSize]);
-
-  const handlePageSizeChange = (newSize) => setPageSize(newSize);
-
-  // Handler for page index change
-  const handlePageChange = (newPageIndex) => setPageIndex(newPageIndex + 1);
-
-  const fetchPatients = async () => {
+  const fetchPatients = useCallback(async () => {
     try {
       const response = await fetchWrapper(
         `/api/admin/all-patient?page=${pageIndex}&limit=${pageSize}`
@@ -50,7 +40,17 @@ export default function PatientsList() {
     } catch (error) {
       console.error("Error during POST request:", error);
     }
-  };
+  }, [pageIndex, pageSize])
+  useEffect(() => {
+    fetchPatients()
+  }, [fetchPatients]);
+
+  const handlePageSizeChange = (newSize) => setPageSize(newSize);
+
+  // Handler for page index change
+  const handlePageChange = (newPageIndex) => setPageIndex(newPageIndex + 1);
+
+  
   const handleDelete = async () => {
     try {
       await fetchWrapper(`/api/user/${isModalOpen}`, {

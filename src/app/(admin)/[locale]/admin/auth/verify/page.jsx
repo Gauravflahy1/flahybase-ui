@@ -6,6 +6,7 @@ import { verify2fa } from "@/actions/userLogin/2faVerification";
 import { setEncryptedCookie } from "@/actions/setEncryptedCookie";
 import { toast } from "react-toastify";
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 
 const validationSchema = Yup.object({
   code: Yup.string().required(
@@ -38,14 +39,14 @@ const Verift2fa = () => {
   });
 
   const qrCodeDataUrl = sessionStorage.getItem("qrCodeDataUrl");
-  
+
   return (
     <div className='flex min-h-screen items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>
       <div className='rounded-xl px-8 py-10 w-[calc(100%-30px)] max-w-[441px] text-center bg-white/30 backdrop-blur-md bg-opacity-20'>
         <h2 className='text-xl text-black font-semibold mb-4'>{t('heading')}</h2>
         <div className="flex items-center justify-center">
           {qrCodeDataUrl && (
-            <img
+            <Image
               src={qrCodeDataUrl}
               alt="QR Code"
               style={{ width: "200px", height: "200px" }}
@@ -55,10 +56,10 @@ const Verift2fa = () => {
         <form
           onSubmit={formik.handleSubmit}
           className='space-y-4'>
-            <div>
+          <div>
             <div className="text-left">
-          <label className="text-13 font-semibold text-lightBlack"> {t('codeLabel')}</label>
-          </div>
+              <label className="text-13 font-semibold text-lightBlack"> {t('codeLabel')}</label>
+            </div>
             <input
               type='text'
               placeholder={t('placeholder')}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import TableComponent from "@/utils/Table"; // Update with the correct path
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import fetchWrapper from "@/api/fetchWrapper";
@@ -27,24 +27,24 @@ export default function PatientsList() {
   useEffect(() => {
     setIsClient(true);
   }, []);
-
-  useEffect(() => {
-    fetchPartners()
-  }, [pageIndex, pageSize])
-
-  const fetchPartners = async () => {
+  const fetchPartners = useCallback(async () => {
     try {
       const response = await fetchWrapper(
         `/api/admin/all-partner?page=${pageIndex}&limit=${pageSize}`
       );
       const data = await response.json();
-      setData(data?.data ?? [])
-      setTotalRecords(data?.meta?.total)
-
+      setData(data?.data ?? []);
+      setTotalRecords(data?.meta?.total);
     } catch (error) {
-      console.error("Error during GET request:", error); // Handle any errors
+      console.error("Error during GET request:", error);
     }
-  };
+  }, [pageIndex, pageSize]);
+
+  useEffect(() => {
+    fetchPartners()
+  }, [fetchPartners])
+
+  
   const handleDelete = async () => {
     try {
       await fetchWrapper(`/api/user/${isModalOpen}`, {
@@ -125,7 +125,7 @@ export default function PatientsList() {
     item?.email?.toLowerCase()?.includes(searchTerm.toLowerCase())
   );
   const handleNewPartner = () => router.push("/admin/partners/addPartner");
-  
+
   return (
     <div className='h-screen bg-gray-100 p-6'>
       <div className='bg-white flex justify-between items-center mb-6 shadow-md p-8 rounded-[10px]'>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
@@ -27,9 +27,22 @@ export default function AllPatientsReport() {
     setIsClient(true);
   }, []);
 
+  const fetchReports = useCallback(async () => {
+    try {
+      const response = await fetchWrapper(
+        `/api/report/report-list?page=${pageIndex}&limit=${pageSize}`
+      );
+      const data = await response.json();
+      setData(data?.data)
+      setTotalRecords(data?.meta?.total)
+    } catch (error) {
+      console.error("Error during GET request:", error); // Handle any errors
+    }
+  }, [pageIndex, pageSize])
+
   useEffect(() => {
     fetchReports()
-  }, [pageIndex, pageSize]);
+  }, [fetchReports]);
 
   const handlePageSizeChange = (newSize) => setPageSize(newSize);
 
@@ -56,25 +69,14 @@ export default function AllPatientsReport() {
       const response = await fetchWrapper(`/api/report/downloads/reports/${pathArray[pathArray.length - 1]}`);
       // Convert the response to a Blob
       const blob = await response.blob();
-      downloadBlob(blob,path.fileName)
+      downloadBlob(blob, path.fileName)
       toast.success("Report downloaded successfully!");
     } catch (error) {
       toast.error(error.message || "Failed to delete.");
     }
   }
 
-  const fetchReports = async () => {
-    try {
-      const response = await fetchWrapper(
-        `/api/report/report-list?page=${pageIndex}&limit=${pageSize}`
-      );
-      const data = await response.json();
-      setData(data?.data)
-      setTotalRecords(data?.meta?.total)
-    } catch (error) {
-      console.error("Error during GET request:", error); // Handle any errors
-    }
-  };
+ 
 
   const columns = [
     {
