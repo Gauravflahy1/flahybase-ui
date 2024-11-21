@@ -5,7 +5,7 @@ const Select = ({ label, options }) => {
     <form class='max-w-sm w-full mx-auto'>
       <label
         for='countries'
-        class='block text-sm font-medium text-gray-900 dark:text-white'>
+        class='block text-sm font-medium text-black'>
         {label}
       </label>
       <select

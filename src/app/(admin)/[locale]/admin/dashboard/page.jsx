@@ -7,14 +7,17 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import UploadTestReportForm from "@/components/admin/UploadReportForm";
+import { toast } from "react-toastify";
+import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 
 export default function Dashboard() {
   const [searchSpecimens, setSearchSpecimens] = useState("");
   const [showUploadReportModal, setShowUploadReportModal] = useState(false);
   const [searchReports, setSearchReports] = useState("");
   const [data, setData] = useState([]);
+  const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
+  const [isModalOpen, setModalOpen] = useState(null);
   const t = useTranslations('AdminDashboard')
-
 
   useEffect(() => {
     fetchAdminDashboard()
@@ -58,7 +61,6 @@ export default function Dashboard() {
       accessor: "action",
       Cell: () => (
         <div
-
           onClick={handleModalToggle}
           className='text-green-600'>
           + {t('reportText')}
@@ -99,13 +101,13 @@ export default function Dashboard() {
           </button>
           {popupVisible === row.index && (
             <div className="absolute right-0 mt-2 w-32 bg-white border shadow rounded">
-              <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+              {row.fileName && <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Download
-              </button>
+              </button>}
               <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Share
               </button>
-              <button className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
+              <button onClick={() => setModalOpen(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
                 Delete
               </button>
             </div>
@@ -118,6 +120,19 @@ export default function Dashboard() {
   const handleModalToggle = () => {
     setShowUploadReportModal((prev) => !prev);
 
+  };
+
+  const handleDelete = async () => {
+    try {
+      await fetchWrapper(`/api/report/${isModalOpen}`,{
+        method: "DELETE",
+      });
+      toast.success("Report deleted successfully!");
+      setModalOpen(null);
+      fetchAdminDashboard()
+    } catch (error) {
+      toast.error(error.message || "Failed to delete.");
+    }
   };
   return (
     <div className='h-screen bg-gray-100 p-4 space-y-6'>
@@ -206,6 +221,15 @@ export default function Dashboard() {
       </div>
       <Modal show={showUploadReportModal}>
         {<UploadTestReportForm onClose={handleModalToggle} />}
+      </Modal>
+      <Modal
+        show={!!isModalOpen}
+        onClose={() => setModalOpen(null)}
+      >
+      <ConfirmDeleteModal
+        onClose={() => setModalOpen(null)}
+        onConfirm={handleDelete}
+      />
       </Modal>
     </div>
   );
