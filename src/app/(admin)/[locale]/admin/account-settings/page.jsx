@@ -15,6 +15,8 @@ export default function AccountSettings() {
   const [activeTab, setActiveTab] = useState("profile");
   const router = useRouter();
   const [userData, setUserData] = useState({})
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   useEffect(() => {
     activeTab === "profile" && fetchUserDetails()
@@ -222,8 +224,7 @@ export default function AccountSettings() {
             }}
           >
             {() => {
-              const [showNewPassword, setShowNewPassword] = useState(false);
-              const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
 
               return (
                 <Form className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
