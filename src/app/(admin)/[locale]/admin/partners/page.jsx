@@ -19,6 +19,7 @@ export default function PatientsList() {
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
   const [pageSize, setPageSize] = useState(5);
   const [pageIndex, setPageIndex] = useState(1);
+  const [totalRecords, setTotalRecords] = useState(0);
   const [isModalOpen, setModalOpen] = useState(null);
   useEffect(() => {
     setIsClient(true);
@@ -35,6 +36,8 @@ export default function PatientsList() {
       );
       const data = await response.json();
       setData(data?.data ?? [])
+      setTotalRecords(data?.meta?.total)
+
     } catch (error) {
       console.error("Error during GET request:", error); // Handle any errors
     }
@@ -157,6 +160,7 @@ export default function PatientsList() {
           showPagination={true}
           onPageSizeChange={handlePageSizeChange}
             onPageChange={handlePageChange}
+            totalRecords={totalRecords}
         />
       </div>
       <Modal
