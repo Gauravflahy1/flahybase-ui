@@ -1,29 +1,46 @@
+import Image from "next/image";
 import React from "react";
 
-const Select = ({ label, options }) => {
+const Select = ({
+  label = "Select an option",
+  options = [],
+  name = "",
+  value = "",
+  onChange = () => {},
+  onBlur = () => {},
+}) => {
   return (
-    <form class='max-w-sm w-full mx-auto'>
-      <label
-        for='countries'
-        class='block text-sm font-medium text-black'>
+    <div className="relative">
+      <label htmlFor={name} className="block text-sm font-medium text-gray-500">
         {label}
       </label>
       <select
-        id='countries'
-        class='border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 cursor-pointer'>
-        <option selected>{label}</option>
-        {options?.map((option) => {
-          return (
-            <option
-              className='cursor-pointer'
-              value={option}
-              key={`option-${option}`}>
-              {option}
-            </option>
-          );
-        })}
+        id={name}
+        name={name}
+        value={value}
+        onChange={onChange}
+        onBlur={onBlur}
+        className="appearance-none border border-gray-300 text-gray-900 text-sm rounded-lg bg-white focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 cursor-pointer"
+      >
+        <option value="" disabled>
+          {label}
+        </option>
+        {options?.map((option, index) => (
+          <option value={option} key={`option-${index}`}>
+            {option}
+          </option>
+        ))}
       </select>
-    </form>
+      {/* Dropdown arrow */}
+      <div className="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none">
+      <Image
+                  src="/images/select-dropdown-icon.svg"
+                  alt="Logo"
+                  width={15}
+                  height={15}
+                />
+      </div>
+    </div>
   );
 };
 

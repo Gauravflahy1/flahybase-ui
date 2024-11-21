@@ -1,7 +1,6 @@
 // components/admin/ConfirmDeleteModal.jsx
 
 export default function ConfirmDeleteModal({ onClose, onConfirm }) {
-
   return (
     <div className="flex items-center justify-center bg-opacity-50">
       <div className="bg-white rounded-lg max-w-sm w-full p-2">

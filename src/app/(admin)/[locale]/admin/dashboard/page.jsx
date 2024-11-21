@@ -9,6 +9,7 @@ import Image from "next/image";
 import UploadTestReportForm from "@/components/admin/UploadReportForm";
 import { toast } from "react-toastify";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
+import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
 
 export default function Dashboard() {
   const [searchSpecimens, setSearchSpecimens] = useState("");
@@ -17,6 +18,7 @@ export default function Dashboard() {
   const [data, setData] = useState([]);
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
   const [isModalOpen, setModalOpen] = useState(null);
+  const [specimenId, setSpecimenId] = useState('');
   const t = useTranslations('AdminDashboard')
 
   useEffect(() => {
@@ -45,46 +47,70 @@ export default function Dashboard() {
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Date", accessor: "date",
-      Cell: ({ value }) => value || "--",
+      Header: "Date", accessor: "createdAt",
+      Cell: ({ value }) => value ? formatDateToDDMMYYYY(value) : "--",
     },
     {
       Header: "Specimen ID", accessor: "specimenId",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Customer/Flahy ID", accessor: "customerId",
-      Cell: ({ value }) => value || "--",
+      Header: "Customer/Flahy ID", accessor: "user",
+      Cell: ({ value }) => value.flahybase_id || "--",
     },
     {
       Header: "Action",
       accessor: "action",
-      Cell: () => (
+      Cell: ({ row }) => (
         <div
-          onClick={handleModalToggle}
+          onClick={() => handleModalToggle(row?.original?.specimenId)}
           className='text-green-600'>
           + {t('reportText')}
         </div>
       ),
     },
   ];
+  const handleDownloadReport = async (path) => {
+    const pathArray = path.filePath.split('/')
+    try {
+      const response = await fetchWrapper(`/api/report/downloads/reports/${pathArray[pathArray.length - 1]}`);
+      // Convert the response to a Blob
+      const blob = await response.blob();
+
+      // Create a URL for the Blob
+      const url = window.URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = path.fileName;
+      document.body.appendChild(link);
+      link.click();
+
+      // Clean up
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+      toast.success("Report downloaded successfully!");
+    } catch (error) {
+      toast.error(error.message || "Failed to delete.");
+    }
+  }
 
   const reportColumns = [
     {
-      Header: "Reports", accessor: "report",
+      Header: "Reports", accessor: "fileName",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Date", accessor: "date",
-      Cell: ({ value }) => value || "--",
+      Header: "Date", accessor: "createdAt",
+      Cell: ({ value }) => value ? formatDateToDDMMYYYY(value) : "--",
     },
     {
       Header: "Specimen ID", accessor: "specimenId",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Customer/Flahy ID", accessor: "customerId",
-      Cell: ({ value }) => value || "--",
+      Header: "Customer/Flahy ID", accessor: "user",
+      Cell: ({ value }) => value.flahybase_id || "--",
     },
     {
       Header: "Action",
@@ -97,11 +123,16 @@ export default function Dashboard() {
             }
             className="text-gray-500"
           >
-            ⋮
+            <Image
+              src="/images/three-dots-icon.svg"
+              alt="Logo"
+              width={2}
+              height={2}
+            />
           </button>
           {popupVisible === row.index && (
             <div className="absolute right-0 mt-2 w-32 bg-white border shadow rounded">
-              {row.fileName && <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+              {row.original.fileName && <button onClick={() => handleDownloadReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Download
               </button>}
               <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
@@ -117,14 +148,15 @@ export default function Dashboard() {
     },
   ];
 
-  const handleModalToggle = () => {
+  const handleModalToggle = (id) => {
+    setSpecimenId(id)
     setShowUploadReportModal((prev) => !prev);
 
   };
 
   const handleDelete = async () => {
     try {
-      await fetchWrapper(`/api/report/${isModalOpen}`,{
+      await fetchWrapper(`/api/report/${isModalOpen}`, {
         method: "DELETE",
       });
       toast.success("Report deleted successfully!");
@@ -220,16 +252,16 @@ export default function Dashboard() {
         />
       </div>
       <Modal show={showUploadReportModal}>
-        {<UploadTestReportForm onClose={handleModalToggle} />}
+        {<UploadTestReportForm onClose={handleModalToggle} specimenId={specimenId} />}
       </Modal>
       <Modal
         show={!!isModalOpen}
         onClose={() => setModalOpen(null)}
       >
-      <ConfirmDeleteModal
-        onClose={() => setModalOpen(null)}
-        onConfirm={handleDelete}
-      />
+        <ConfirmDeleteModal
+          onClose={() => setModalOpen(null)}
+          onConfirm={handleDelete}
+        />
       </Modal>
     </div>
   );

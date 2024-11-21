@@ -8,6 +8,7 @@ import { weekData } from "@/utils/constants";
 import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { toast } from "react-toastify";
+import Image from "next/image";
 
 export default function AllPatientsReport() {
   const t = useTranslations('AdminReports')
@@ -48,6 +49,30 @@ export default function AllPatientsReport() {
     }
   };
 
+  const handleDownloadReport = async (path) => {
+    const pathArray = path.filePath.split('/')
+    try {
+      const response = await fetchWrapper(`/api/report/downloads/reports/${pathArray[pathArray.length - 1]}`);
+      // Convert the response to a Blob
+      const blob = await response.blob();
+
+      // Create a URL for the Blob
+      const url = window.URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = path.fileName;
+      document.body.appendChild(link);
+      link.click();
+
+      // Clean up
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+      toast.success("Report downloaded successfully!");
+    } catch (error) {
+      toast.error(error.message || "Failed to delete.");
+    }
+  }
 
   const fetchReports = async () => {
     try {
@@ -92,11 +117,16 @@ export default function AllPatientsReport() {
             onClick={() => setPopupVisible((prev) => (prev === row.index ? null : row.index))}
             className="text-gray-500"
           >
-            ⋮
+            <Image
+              src="/images/three-dots-icon.svg"
+              alt="Logo"
+              width={2}
+              height={2}
+            />
           </button>
           {popupVisible === row.index && (
             <div className="absolute right-0 mt-2 w-32 bg-white border shadow rounded">
-              {row.original.fileName && <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+              {row.original.fileName && <button onClick={() => handleDownloadReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Download
               </button>}
               <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
@@ -116,10 +146,6 @@ export default function AllPatientsReport() {
   const filteredData = (data ?? []).filter((item) =>
     item.specimenId.toLowerCase().includes(searchTerm.toLowerCase())
   );
-
-  const handleDownloadReport = () =>{
-    
-  }
 
   return (
     <div className='h-screen bg-gray-100 p-6'>

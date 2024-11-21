@@ -9,8 +9,28 @@ import Image from "next/image";
 import { phoneCodes } from "@/utils/constants";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-export default function UploadTestReportForm({ onClose }) {
-    const [files, setFiles] = useState([]);
+// Validation schema for Personal Info Form
+const personalInfoValidationSchema = Yup.object({
+  "Specimen ID": Yup.string().required("Specimen ID is required"),
+  "First Name": Yup.string().required("First name is required"),
+  "Last Name": Yup.string().required("Last name is required"),
+  "Email": Yup.string().email("Invalid email address").required("Email is required"),
+  "Gender": Yup.string().required("Gender is required"),
+  "DOB": Yup.date().required("Date of birth is required"),
+  "contact": Yup.string()
+    .matches(/^\d{10}$/, "Enter valid Phone No.")
+    .required("Phone No. is requried"),
+  "Commercial Partner": Yup.string().required("Commercial Partner is required"),
+  "Commercial Partner Email": Yup.string().email("Invalid email").required("Commercial Partner Email is required"),
+  // File validation schema
+  "Files": Yup.array()
+    .min(1, "At least one file is required")
+    .required("Files are required"),
+});
+
+export default function UploadTestReportForm({ onClose, specimenId }) {
+  const [files, setFiles] = useState([]);
+
   const handleDragOver = (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -29,8 +49,31 @@ export default function UploadTestReportForm({ onClose }) {
 
   const handleFileChange = (e) => {
     const selectedFiles = Array.from(e.target.files);
+    personalInfoFormik.setFieldValue("Files", selectedFiles);  // Update Formik state
     setFiles((prevFiles) => [...prevFiles, ...selectedFiles]);
   };
+
+  // Formik hook for Personal Info form
+  const personalInfoFormik = useFormik({
+    initialValues: {
+      "Specimen ID": specimenId ? specimenId : "",
+      "First Name": "",
+      "Middle Name": "",
+      "Last Name": "",
+      "contact": "",
+      "Email": "",
+      "Gender": "",
+      "DOB": "",
+      "Commercial Partner": "",
+      "Commercial Partner Email": "",
+      "Files": [],
+    },
+    validationSchema: personalInfoValidationSchema,
+    onSubmit: (values) => {
+      return values
+    },
+  });
+
   return (
     <div className='text-black fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center p-4'>
       <div className='bg-white rounded-lg w-full max-w-3xl p-6 shadow-lg'>
@@ -55,22 +98,29 @@ export default function UploadTestReportForm({ onClose }) {
             </svg>
           </button>
         </div>
-        {/* Form */}
-        <form className='space-y-4 mt-4'>
-          {/* Specimen ID and Lookup Button */}
+
+        {/* Personal Info Form */}
+        <form onSubmit={personalInfoFormik.handleSubmit} className='space-y-4 mt-4'>
           <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
             <div className='col-span-2'>
               <InputField
                 name='Specimen ID'
                 type='text'
                 placeholder='Specimen ID/Report ID'
+                value={personalInfoFormik.values["Specimen ID"]}
+                onChange={personalInfoFormik.handleChange}
+                onBlur={personalInfoFormik.handleBlur}
               />
+              {personalInfoFormik.touched["Specimen ID"] && personalInfoFormik.errors["Specimen ID"] && (
+                <div className="text-red-500 text-sm">
+                  {personalInfoFormik.errors["Specimen ID"]}
+                </div>
+              )}
             </div>
             <div className='px-4 py-2 md:mt-3'>
-              <SecondaryButton>Look up</SecondaryButton>
+              <SecondaryButton type="button">Look up</SecondaryButton>
             </div>
           </div>
-          {/* Name and Phone Fields */}
           <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
             <div>
               <div
@@ -79,72 +129,128 @@ export default function UploadTestReportForm({ onClose }) {
               </div>
               <div className='flex gap-2'>
                 <div className="w-[35px]">
-                <Select
-                  label=''
-                  options={phoneCodes}
-                />
+                  <Select
+                    label=''
+                    options={phoneCodes}
+                  />
                 </div>
-                <input
+                <input name="contact"
                   type='text'
                   placeholder='Phone No.'
                   className='flex-grow border rounded-r-md px-2 py-2 focus:outline-none'
+                  value={personalInfoFormik.values["contact"]}
+                  onChange={personalInfoFormik.handleChange}
+                  onBlur={personalInfoFormik.handleBlur}
                 />
               </div>
+              {personalInfoFormik.touched["contact"] && personalInfoFormik.errors["contact"] && (
+                <div className='text-red-500 text-sm'>{personalInfoFormik.errors["contact"]}</div>
+              )}
             </div>
-            <InputField
-              name='First Name'
-              type='text'
-            />
+            <div>
+              <InputField
+                name='First Name'
+                type='text'
+                value={personalInfoFormik.values["First Name"]}
+                onChange={personalInfoFormik.handleChange}
+                onBlur={personalInfoFormik.handleBlur}
+              />
+              {personalInfoFormik.touched["First Name"] && personalInfoFormik.errors["First Name"] && (
+                <div className='text-red-500 text-sm'>{personalInfoFormik.errors["First Name"]}</div>
+              )}
+            </div>
+            <div>
+              <InputField
+                name='Middle Name'
+                type='text'
+              />
+            </div>
+            <div>
+              <InputField
+                name='Last Name'
+                type='text'
+                value={personalInfoFormik.values["Last Name"]}
+                onChange={personalInfoFormik.handleChange}
+                onBlur={personalInfoFormik.handleBlur}
+              />
+              {personalInfoFormik.touched["Last Name"] && personalInfoFormik.errors["Last Name"] && (
+                <div className='text-red-500 text-sm'>{personalInfoFormik.errors["Last Name"]}</div>
+              )}
+            </div>
           </div>
+          <div>
 
-          <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-            <InputField
-              name='Middle Name'
-              type='text'
-            />
-            <InputField
-              name='Last Name'
-              type='text'
-            />
-          </div>
-
-          {/* Email, Gender, DOB */}
-          <div className='grid grid-cols-1 gap-4'>
             <InputField
               name='Email'
               type='email'
+              value={personalInfoFormik.values.Email}
+              onChange={personalInfoFormik.handleChange}
+              onBlur={personalInfoFormik.handleBlur}
             />
+            {personalInfoFormik.touched.Email && personalInfoFormik.errors.Email && (
+              <div className='text-red-500 text-sm'>{personalInfoFormik.errors.Email}</div>
+            )}
           </div>
           <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-            
+
             <div>
               <Select
-
-              className="text-black block text-sm font-medium"
-                label='Select Gender'
+                name="Gender"
+                label="Select Gender"
                 options={["Male", "Female", "Other"]}
+                value={personalInfoFormik.values.Gender}
+                onChange={personalInfoFormik.handleChange}
+                onBlur={personalInfoFormik.handleBlur}
               />
+              {personalInfoFormik.touched.Gender && personalInfoFormik.errors.Gender && (
+                <div className="text-red-500 text-sm">{personalInfoFormik.errors.Gender}</div>
+              )}
             </div>
             <div>
-              <label className='block text-sm font-medium'>DOB</label>
+              <label className="block text-sm font-medium">DOB</label>
               <input
-                type='date'
-                className='w-full border rounded-md px-3 py-2'
+                type="date"
+                name="DOB"
+                value={personalInfoFormik.values.DOB}
+                onChange={personalInfoFormik.handleChange}
+                onBlur={personalInfoFormik.handleBlur}
+                className="w-full border rounded-md px-3 py-2"
               />
+              {personalInfoFormik.touched.DOB && personalInfoFormik.errors.DOB && (
+                <div className="text-red-500 text-sm">{personalInfoFormik.errors.DOB}</div>
+              )}
             </div>
           </div>
 
           {/* Commercial Partner Fields */}
           <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-            <InputField
-              name='Commercial Partner'
-              type='text'
-            />
-            <InputField
-              name='Commercial Partner Email'
-              type='email'
-            />
+            <div>
+              <InputField
+                name='Commercial Partner'
+                type='text'
+                value={personalInfoFormik.values["Commercial Partner"]}
+                onChange={personalInfoFormik.handleChange}
+                onBlur={personalInfoFormik.handleBlur}
+              />
+              {personalInfoFormik.touched["Commercial Partner"] && personalInfoFormik.errors["Commercial Partner"] && (
+                <div className='text-red-500 text-sm'>{personalInfoFormik.errors["Commercial Partner"]}</div>
+              )}
+            </div>
+            <div>
+              <InputField
+                name='Commercial Partner Email'
+                type='email'
+                value={personalInfoFormik.values["Commercial Partner Email"]}
+                onChange={personalInfoFormik.handleChange}
+                onBlur={personalInfoFormik.handleBlur}
+              />
+              {personalInfoFormik.touched["Commercial Partner Email"] && personalInfoFormik.errors["Commercial Partner Email"] && (
+                <div className='text-red-500 text-sm'>{personalInfoFormik.errors["Commercial Partner Email"]}</div>
+              )}
+            </div>
           </div>
+
+          {/* File Upload Section */}
           <div
             onDragOver={handleDragOver}
             onDrop={handleDrop}
@@ -167,6 +273,9 @@ export default function UploadTestReportForm({ onClose }) {
               <p className="text-green-700 mt-2">Drop your files here or browse</p>
             </label>
           </div>
+          {personalInfoFormik.touched.Files && personalInfoFormik.errors.Files && (
+            <div className="text-red-500 text-sm">{personalInfoFormik.errors.Files}</div>
+          )}
           {files.length > 0 && (
             <ul className="mt-4 text-sm text-gray-700">
               {files.map((file, index) => (
@@ -176,14 +285,14 @@ export default function UploadTestReportForm({ onClose }) {
               ))}
             </ul>
           )}
+
           {/* Buttons */}
           <div className='w-full flex justify-end space-x-4 mt-6'>
-            <PrimaryButton className='w-[120px]'>Save</PrimaryButton>
-            <TertiaryButton className='w-[140px]'>Save & Notify</TertiaryButton>
+            <PrimaryButton type="submit" className='w-[120px]'>Save</PrimaryButton>
+            <TertiaryButton type="submit" className='w-[140px]'>Save & Notify</TertiaryButton>
           </div>
         </form>
       </div>
     </div>
   );
 }
-
