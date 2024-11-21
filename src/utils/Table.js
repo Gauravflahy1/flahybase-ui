@@ -131,52 +131,35 @@ export default function TableComponent({
                     <div className="flex justify-end items-center mt-4">
                         {/* Previous Page Button */}
                         <button
-                        onClick={() => handlePageChange(currentPage - 1)}
-                        disabled={currentPage === 0}
-                        className="px-3 py-2 border rounded disabled:opacity-50"
-                    >
-                        {"<"}
-                    </button>
+                            onClick={() => handlePageChange(currentPage - 1)}
+                            disabled={currentPage === 0}
+                            className="px-3 py-2 border rounded disabled:opacity-50"
+                        >
+                            {"<"}
+                        </button>
 
                         {/* Numeric Pagination Buttons */}
-                        {/* <div className="flex space-x-1 mx-4">
-                            {pageNumbers.map((pageNumber) => (
+                        <div className="flex space-x-2">
+                            {Array.from({ length: totalPages }, (_, i) => (
                                 <button
-                                    key={pageNumber}
-                                    onClick={() => handlePageChange(pageNumber)}
-                                    className={`px-4 py-2 border rounded ${
-                                        pageIndex === pageNumber
-                                            ? "bg-green-600 text-white"
-                                            : "bg-white text-gray-700"
-                                    }`}
+                                    key={i}
+                                    onClick={() => handlePageChange(i)}
+                                    className={`px-3 py-2 border rounded ${currentPage === i ? "bg-green-600 text-white" : "bg-white text-gray-700"
+                                        }`}
                                 >
-                                    {pageNumber + 1}
+                                    {i + 1}
                                 </button>
                             ))}
-                        </div> */}
-                         {/* Page Numbers */}
-                    <div className="flex space-x-2">
-                        {Array.from({ length: totalPages }, (_, i) => (
-                            <button
-                                key={i}
-                                onClick={() => handlePageChange(i)}
-                                className={`px-3 py-2 border rounded ${
-                                    currentPage === i ? "bg-green-600 text-white" : "bg-white text-gray-700"
-                                }`}
-                            >
-                                {i + 1}
-                            </button>
-                        ))}
-                    </div>
+                        </div>
 
                         {/* Next Page Button */}
                         <button
-                        onClick={() => handlePageChange(currentPage + 1)}
-                        disabled={currentPage === totalPages - 1}
-                        className="px-3 py-2 border rounded disabled:opacity-50"
-                    >
-                        {">"}
-                    </button>
+                            onClick={() => handlePageChange(currentPage + 1)}
+                            disabled={currentPage === totalPages - 1}
+                            className="px-3 py-2 border rounded disabled:opacity-50"
+                        >
+                            {">"}
+                        </button>
                     </div>
 
                     {/* Entries per page */}
