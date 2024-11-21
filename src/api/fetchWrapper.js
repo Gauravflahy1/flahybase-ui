@@ -1,51 +1,53 @@
-import { decryptData } from '@/utils/functions/encryption';
-import { getCookieInClient } from '@/utils/functions/getCookieInClient';
+import { decryptData } from "@/utils/functions/encryption";
+import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
 const fetchWrapper = async (url, options = {}) => {
-    const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
-    const fullUrl = `${API_BASE_URL}${url}`;
+  const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
+  const fullUrl = `${API_BASE_URL}${url}`;
 
-    // Get the authToken from cookies
-    const authTokenCookie = getCookieInClient("auth_token");
-    const decodedEncryptedToken = decodeURIComponent(authTokenCookie);
-    const authToken = decodedEncryptedToken && applicationEnvironment === "production" ? decryptData(decodedEncryptedToken) : (authTokenCookie || null);
+  // Get the authToken from cookies
+  const authTokenCookie = getCookieInClient("auth_token");
+  const decodedEncryptedToken = decodeURIComponent(authTokenCookie);
+  const authToken =
+    decodedEncryptedToken && applicationEnvironment === "production"
+      ? decryptData(decodedEncryptedToken)
+      : authTokenCookie || null;
 
+  const defaultOptions = {
+    method: "GET", // Default method
+    headers: {
+      "Content-Type": "application/json",
+      "ngrok-skip-browser-warning": "69420",
+      // Add authToken if available
+      ...(authToken && { Authorization: `Bearer ${authToken}` }),
+      ...options.headers, // Include any additional headers passed in options
+    },
+  };
 
-    const defaultOptions = {
-        method: 'GET', // Default method
-        headers: {
-            'Content-Type': 'application/json',
-            "ngrok-skip-browser-warning": "69420",
-            // Add authToken if available
-            ...(authToken && { 'Authorization': `Bearer ${authToken}` }),
-            ...options.headers, // Include any additional headers passed in options
-        },
-    };
+  const config = { ...defaultOptions, ...options };
 
-    const config = { ...defaultOptions, ...options };
+  try {
+    const response = await fetch(fullUrl, config);
 
-    try {
-        const response = await fetch(fullUrl, config);
-
-        // Check if the response is ok (status code in the range 200-299)
-        if (!response.ok) {
-            // You can customize the error handling
-            const error = await response.json();
-            throw new Error(error.message || 'Something went wrong');
-        }
-
-        // If the response is not a void response (like a POST request), return the JSON
-        if (response.status !== 204) {
-            return response;
-        }
-
-        return null; // For responses like 204 No Content
-    } catch (error) {
-        console.error('Fetch error:', error);
-        throw error; // Re-throw the error for handling in the calling code
+    // Check if the response is ok (status code in the range 200-299)
+    if (!response.ok) {
+      // You can customize the error handling
+      const error = await response.json();
+      throw new Error(error.message || "Something went wrong");
     }
+
+    // If the response is not a void response (like a POST request), return the JSON
+    if (response.status !== 204) {
+      return response;
+    }
+
+    return null; // For responses like 204 No Content
+  } catch (error) {
+    console.error("Fetch error:", error);
+    throw error; // Re-throw the error for handling in the calling code
+  }
 };
 
 export default fetchWrapper;

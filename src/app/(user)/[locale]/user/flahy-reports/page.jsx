@@ -5,9 +5,10 @@ import fetchWrapper from "@/api/fetchWrapper";
 
 export default function FlahyRecoveryReports() {
   const [searchTerm, setSearchTerm] = useState("");
+  const [reportList, setreportList] = useState([]);
   const columns = [
-    { Header: "Reports", accessor: "report" },
-    { Header: "Date", accessor: "date" },
+    { Header: "Reports", accessor: "fileName" },
+    { Header: "Date", accessor: "createdAt" },
     { Header: "Action", accessor: "action" },
   ];
   const data = Array(10).fill({
@@ -23,7 +24,8 @@ export default function FlahyRecoveryReports() {
   const fetchReports = async () => {
     try {
       const response = await fetchWrapper(`/api/report/report-list`);
-      console.log({ response });
+      const { data, message, meta } = await response.json();
+      setreportList(data);
     } catch (e) {
       console.log(e);
     }
@@ -46,7 +48,11 @@ export default function FlahyRecoveryReports() {
         />
       </div>
       <div className="mt-4">
-        <TableComponent columns={columns} data={data} searchTerm={searchTerm} />
+        <TableComponent
+          columns={columns}
+          data={reportList}
+          searchTerm={searchTerm}
+        />
       </div>
     </div>
   );

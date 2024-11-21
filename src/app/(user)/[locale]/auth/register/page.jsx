@@ -7,6 +7,7 @@ import * as Yup from "yup";
 import { checkLoginType } from "@/actions/userLogin/checkLoginType";
 import "../auth.css";
 import { setCookieInClient } from "@/utils/functions/getCookieInClient";
+import { toast } from "react-toastify";
 
 const validationSchema = Yup.object({
   reportIdOrPhone: Yup.string().required(
@@ -31,7 +32,6 @@ export default function LoginPage() {
           setCookieInClient("auth_token", data?.token);
           setCookieInClient("user", JSON.stringify(data?.user));
         }
-        setEncryptedCookie("user_type", "user");
         const urlToRedirect = `en/auth/${
           data?.isMissingFields ? "set-details" : "login"
         }?username=${reportIdOrPhone}`;
@@ -82,7 +82,10 @@ export default function LoginPage() {
               )}
           </div>
 
-          <PrimaryButton className="w-full bg-green-600 text-white py-2 rounded-lg">
+          <PrimaryButton
+            type="submit"
+            className="w-full bg-green-600 text-white py-2 rounded-lg"
+          >
             Continue
           </PrimaryButton>
         </form>

@@ -10,7 +10,10 @@ import {
 } from "@/actions/userLogin/verifyNumber";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
-import { getCookieInClient } from "@/utils/functions/getCookieInClient";
+import {
+  getCookieInClient,
+  setCookieInClient,
+} from "@/utils/functions/getCookieInClient";
 
 export default function Signup() {
   // hooks
@@ -62,6 +65,11 @@ export default function Signup() {
           formData.phoneNumber,
           authToken
         ).then((res) => {
+          if (res.errors) {
+            setError(res.errors[0].message);
+            return;
+          }
+
           setOtpSentStatus(res.message);
           setFormData({
             ...formData,
@@ -97,8 +105,9 @@ export default function Signup() {
         authToken
       ).then((response) => {
         toast.success(response.message);
+        setCookieInClient("user_type", "user");
         // Redirect to reset password page
-        router.push("en/auth/set-password");
+        router.push("/set-password");
       });
     } catch (error) {
       console.log({ error });
@@ -126,7 +135,7 @@ export default function Signup() {
           Please enter your login details to access the patient panel.
         </p>
         {error && <p className="text-sm text-red-500 mb-4 ">{error}</p>}
-        <form onSubmit={handleFormSubmit}>
+        <form onSubmit={(e) => handleFormSubmit(e)}>
           <div className="flex gap-4 text-left justify-between flex-wrap sm:flex-nowrap sm:mb-6 mb-4">
             <div className="w-full sm:w-1/2">
               <label
@@ -311,7 +320,7 @@ export default function Signup() {
             </label>
           </div>
 
-          <PrimaryButton>Continue Profile</PrimaryButton>
+          <PrimaryButton type={"submit"}>Continue Profile</PrimaryButton>
         </form>{" "}
       </div>
     </div>
