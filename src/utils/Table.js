@@ -69,7 +69,7 @@ export default function TableComponent({
 
     return (
         <>
-            <table {...getTableProps()} className="w-full text-left border">
+            <table {...getTableProps()} className="min-h-[500px] w-full text-left border">
                 <thead>
                     {headerGroups.map((headerGroup) => (
                         <tr

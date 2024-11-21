@@ -26,8 +26,12 @@ const validationSchema = Yup.object({
 export default function LoginPage() {
   const t = useTranslations("AdminLogin");
   const [passwordVisible, setPasswordVisible] = useState(false);
-  const currentYear = new Date().getFullYear();
   const router = useRouter();
+
+  useEffect(()=>{
+    sessionStorage.clear();
+  },[])
+
   const formik = useFormik({
     initialValues: {
       email: "",
@@ -46,12 +50,17 @@ export default function LoginPage() {
           }, 500);
         }
         else if (data.token) {
-          setEncryptedCookie("auth_token", data.token);
-          // setEncryptedCookie("auth_token", data.token.token);
-          setEncryptedCookie("user_type", "admin");
-          toast.success("Login successful");
+          // setEncryptedCookie("auth_token", data.token);
+          // // setEncryptedCookie("auth_token", data.token.token);
+          // setEncryptedCookie("user_type", "admin");
+          // toast.success("Login successful");
+          // setTimeout(() => {
+          //   window.location.href = "/admin/dashboard";
+          // }, 500);
+          //  sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
+          sessionStorage.setItem("email", email);
           setTimeout(() => {
-            window.location.href = "/admin/dashboard";
+            window.location.href = "/admin/auth/verify";
           }, 500);
         }
       } catch (err) {

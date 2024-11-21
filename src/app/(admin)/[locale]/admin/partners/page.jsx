@@ -9,8 +9,11 @@ import { weekData } from "@/utils/constants";
 import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { toast } from "react-toastify";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 export default function PatientsList() {
+  const router = useRouter()
   const t = useTranslations('AdminPartners')
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedFilter, setSelectedFilter] = useState("Current Week");
@@ -24,10 +27,10 @@ export default function PatientsList() {
   useEffect(() => {
     setIsClient(true);
   }, []);
-  
-  useEffect(()=>{
+
+  useEffect(() => {
     fetchPartners()
-  }, [pageIndex,pageSize])
+  }, [pageIndex, pageSize])
 
   const fetchPartners = async () => {
     try {
@@ -44,7 +47,7 @@ export default function PatientsList() {
   };
   const handleDelete = async () => {
     try {
-      await fetchWrapper(`/api/user/${isModalOpen}`,{
+      await fetchWrapper(`/api/user/${isModalOpen}`, {
         method: "DELETE",
       });
       toast.success("Partner deleted successfully!");
@@ -92,16 +95,15 @@ export default function PatientsList() {
             }
             className="text-gray-500"
           >
-            ⋮
+            <Image
+              src="/images/three-dots-icon.svg"
+              alt="Logo"
+              width={2}
+              height={2}
+            />
           </button>
           {popupVisible === row.index && (
             <div className="absolute right-0 mt-2 w-32 bg-white border shadow rounded">
-              {/* <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
-                Download
-              </button> */}
-              <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
-                Share
-              </button>
               <button onClick={() => setModalOpen(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
                 Delete
               </button>
@@ -111,7 +113,7 @@ export default function PatientsList() {
       ),
     },
   ];
-  
+
   const handlePageSizeChange = (newSize) => setPageSize(newSize);
 
   // Handler for page index change
@@ -122,36 +124,37 @@ export default function PatientsList() {
   const filteredData = (data ?? []).filter((item) =>
     item?.email?.toLowerCase()?.includes(searchTerm.toLowerCase())
   );
-
+  const handleNewPartner = () => router.push("/admin/partners/addPartner");
+  
   return (
     <div className='h-screen bg-gray-100 p-6'>
       <div className='bg-white flex justify-between items-center mb-6 shadow-md p-8 rounded-[10px]'>
         <h1 className='text-xl font-bold text-black'>{t('heading')}</h1>
         <div>
-        <PrimaryButton>+ {t('addNewpartnerButtonText')}</PrimaryButton>
+          <PrimaryButton onClick={handleNewPartner}>+ {t('addNewpartnerButtonText')}</PrimaryButton>
         </div>
       </div>
 
       <div className='bg-white rounded-[10px] shadow-md p-4'>
-      {isClient && (
-        <div className='flex gap-3 items-center bg-white rounded mb-4 text-black'>
-          <select
-            value={selectedFilter}
-            onChange={(e) => setSelectedFilter(e.target.value)}
-            className='border rounded px-3 py-2'>
-              {weekData.map((item)=>{
+        {isClient && (
+          <div className='flex gap-3 items-center bg-white rounded mb-4 text-black'>
+            <select
+              value={selectedFilter}
+              onChange={(e) => setSelectedFilter(e.target.value)}
+              className='border rounded px-3 py-2'>
+              {weekData.map((item) => {
                 return <option key={item} value={item}>{item}</option>
               })}
-          </select>
-          <input
-            type='text'
-            placeholder={t('searchPartnersText')}
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className='border rounded px-3 py-2'
-          />
-        </div>
-      )}
+            </select>
+            <input
+              type='text'
+              placeholder={t('searchPartnersText')}
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className='border rounded px-3 py-2'
+            />
+          </div>
+        )}
         <TableComponent
           columns={columns}
           data={data && filteredData}
@@ -159,18 +162,18 @@ export default function PatientsList() {
           pageSize={10}
           showPagination={true}
           onPageSizeChange={handlePageSizeChange}
-            onPageChange={handlePageChange}
-            totalRecords={totalRecords}
+          onPageChange={handlePageChange}
+          totalRecords={totalRecords}
         />
       </div>
       <Modal
         show={!!isModalOpen}
         onClose={() => setModalOpen(null)}
       >
-      <ConfirmDeleteModal
-        onClose={() => setModalOpen(null)}
-        onConfirm={handleDelete}
-      />
+        <ConfirmDeleteModal
+          onClose={() => setModalOpen(null)}
+          onConfirm={handleDelete}
+        />
       </Modal>
     </div>
   );

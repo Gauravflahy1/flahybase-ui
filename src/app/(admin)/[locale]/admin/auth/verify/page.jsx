@@ -40,9 +40,9 @@ const Verift2fa = () => {
   const qrCodeDataUrl = sessionStorage.getItem("qrCodeDataUrl");
   
   return (
-    <div className='flex h-screen items-center justify-center bg-[url("/bg_img.png")] bg-cover bg-center bg-no-repeat'>
-      <div className='border border-gray-200 rounded-lg shadow-lg p-8 w-full max-w-md text-center bg-white/90 backdrop-blur-md'>
-        <h2 className='text-xl font-semibold mb-4'>{t('heading')}</h2>
+    <div className='flex min-h-screen items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>
+      <div className='rounded-xl px-8 py-10 w-[calc(100%-30px)] max-w-[441px] text-center bg-white/30 backdrop-blur-md bg-opacity-20'>
+        <h2 className='text-xl text-black font-semibold mb-4'>{t('heading')}</h2>
         <div className="flex items-center justify-center">
           {qrCodeDataUrl && (
             <img
@@ -52,13 +52,13 @@ const Verift2fa = () => {
             />
           )}
         </div>
-        <p className='text-gray-500 mb-6'>
-          {t('codeLabel')}
-        </p>
         <form
           onSubmit={formik.handleSubmit}
           className='space-y-4'>
-          <div>
+            <div>
+            <div className="text-left">
+          <label className="text-13 font-semibold text-lightBlack"> {t('codeLabel')}</label>
+          </div>
             <input
               type='text'
               placeholder={t('placeholder')}

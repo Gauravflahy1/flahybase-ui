@@ -11,6 +11,7 @@ import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import Modal from "@/ui/modals/Modal";
 import { toast } from "react-toastify";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
+import Image from "next/image";
 
 export default function PatientsList() {
   const t = useTranslations('AdminPatients')
@@ -50,18 +51,18 @@ export default function PatientsList() {
       console.error("Error during POST request:", error);
     }
   };
-    const handleDelete = async () => {
-      try {
-        await fetchWrapper(`/api/user/${isModalOpen}`,{
-          method: "DELETE",
-        });
-        toast.success("Patient deleted successfully!");
-        setModalOpen(null);
-        fetchPatients()
-      } catch (error) {
-        toast.error(error.message || "Failed to delete.");
-      }
-    };
+  const handleDelete = async () => {
+    try {
+      await fetchWrapper(`/api/user/${isModalOpen}`, {
+        method: "DELETE",
+      });
+      toast.success("Patient deleted successfully!");
+      setModalOpen(null);
+      fetchPatients()
+    } catch (error) {
+      toast.error(error.message || "Failed to delete.");
+    }
+  };
 
   const columns = [
     {
@@ -110,16 +111,15 @@ export default function PatientsList() {
             }
             className="text-gray-500"
           >
-            ⋮
+            <Image
+              src="/images/three-dots-icon.svg"
+              alt="Logo"
+              width={2}
+              height={2}
+            />
           </button>
           {popupVisible === row.index && (
             <div className="absolute right-0 mt-2 w-32 bg-white border shadow rounded">
-              {/* <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
-                Download
-              </button> */}
-              <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
-                Share
-              </button>
               <button onClick={() => setModalOpen(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
                 Delete
               </button>
@@ -135,9 +135,7 @@ export default function PatientsList() {
     item?.first_name?.toLowerCase()?.includes(searchTerm.toLowerCase())
   );
 
-  const handleNewPatient = () => {
-    router.push("/admin/patients/addPatient");
-  }
+  const handleNewPatient = () => router.push("/admin/patients/addPatient");
 
   return (
     <div className='h-screen bg-gray-100 p-6'>
@@ -185,10 +183,10 @@ export default function PatientsList() {
         show={!!isModalOpen}
         onClose={() => setModalOpen(null)}
       >
-      <ConfirmDeleteModal
-        onClose={() => setModalOpen(null)}
-        onConfirm={handleDelete}
-      />
+        <ConfirmDeleteModal
+          onClose={() => setModalOpen(null)}
+          onConfirm={handleDelete}
+        />
       </Modal>
     </div>
   );
