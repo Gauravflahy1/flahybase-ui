@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import { passwordValidationSchema, profileValidationSchema } from "@/utils/validationSchemas/account-settings-schema";
 import fetchWrapper from "@/api/fetchWrapper";
+import eyeClosedIcon from "@/ui/icons/eyeClosedIcon.svg";
+import eyeOpenIcon from "@/ui/icons/eyeOpenIcon.svg";
 import { toast } from "react-toastify";
 
 export default function AccountSettings() {
@@ -57,12 +59,15 @@ export default function AccountSettings() {
       );
       if (response.status === 200) {
         toast.success(response.message)
-        // sessionStorage.clear();
-        // document.cookie =
-        //   "user_type=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
-        // document.cookie =
-        //   "auth_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
-        // router.refresh();
+        setTimeout(() => {
+          sessionStorage.clear();
+          document.cookie =
+            "user_type=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+          document.cookie =
+            "auth_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+          router.refresh();
+        }, 500);
+
       }
     } catch (error) {
       console.error("Error during POST request:", error); // Handle any errors
@@ -216,77 +221,113 @@ export default function AccountSettings() {
               resetPassword(values)
             }}
           >
-            {() => (
-              <Form className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
-                <div className="flex flex-col gap-2">
-                  <label
-                    htmlFor="current_password"
-                    className="block text-sm font-medium text-gray-700"
-                  >
-                    {t("ChangePassword.currentPasswordPlaceholder")}
-                  </label>
-                  <Field
-                    name="current_password"
-                    type="password"
-                    placeholder={t(
-                      "ChangePassword.currentPasswordPlaceholder"
-                    )}
-                    className="border p-2 rounded w-full"
-                  />
-                  <ErrorMessage
-                    name="current_password"
-                    component="div"
-                    className="text-red-500 text-sm"
-                  />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <label
-                    htmlFor="new_password"
-                    className="block text-sm font-medium text-gray-700"
-                  >
-                    {t("ChangePassword.newPasswordPlaceholder")}
-                  </label>
-                  <Field
-                    name="new_password"
-                    type="password"
-                    placeholder={t("ChangePassword.newPasswordPlaceholder")}
-                    className="border p-2 rounded w-full"
-                  />
-                  <ErrorMessage
-                    name="new_password"
-                    component="div"
-                    className="text-red-500 text-sm"
-                  />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <label
-                    htmlFor="confirm_password"
-                    className="block text-sm font-medium text-gray-700"
-                  >
-                    {t("ChangePassword.confirmPasswordPlaceholder")}
-                  </label>
-                  <Field
-                    name="confirm_password"
-                    type="password"
-                    placeholder={t("ChangePassword.confirmPasswordPlaceholder")}
-                    className="border p-2 rounded w-full"
-                  />
-                  <ErrorMessage
-                    name="confirm_password"
-                    component="div"
-                    className="text-red-500 text-sm"
-                  />
-                </div>
-                <div className="md:col-span-2 flex justify-end">
-                  <button
-                    type="submit"
-                    className="bg-green-500 text-white px-6 py-2 rounded hover:bg-green-600"
-                  >
-                    {t("ChangePassword.changePasswordButton")}
-                  </button>
-                </div>
-              </Form>
-            )}
+            {() => {
+              const [showNewPassword, setShowNewPassword] = useState(false);
+              const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+              return (
+                <Form className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
+                  <div className="flex flex-col gap-2">
+                    <label
+                      htmlFor="current_password"
+                      className="block text-sm font-medium text-gray-700"
+                    >
+                      {t("ChangePassword.currentPasswordPlaceholder")}
+                    </label>
+                    <Field
+                      name="current_password"
+                      type="password"
+                      placeholder={t("ChangePassword.currentPasswordPlaceholder")}
+                      className="border p-2 rounded w-full"
+                    />
+                    <ErrorMessage
+                      name="current_password"
+                      component="div"
+                      className="text-red-500 text-sm"
+                    />
+                  </div>
+
+                  <div className="flex flex-col gap-2 relative">
+                    <label
+                      htmlFor="new_password"
+                      className="block text-sm font-medium text-gray-700"
+                    >
+                      {t("ChangePassword.newPasswordPlaceholder")}
+                    </label>
+                    <div className="relative">
+                      <Field
+                        name="new_password"
+                        type={showNewPassword ? "text" : "password"}
+                        placeholder={t("ChangePassword.newPasswordPlaceholder")}
+                        className="border p-2 rounded w-full"
+                      />
+                      <button
+                        type="button"
+                        className="absolute inset-y-0 right-3 flex items-center text-gray-500"
+                        onClick={() => setShowNewPassword(!showNewPassword)}
+                      >
+
+                        <Image
+                          src={showNewPassword ? eyeOpenIcon : eyeClosedIcon}
+                          alt='Toggle Password Visibility'
+                          width={18}
+                          height={18}
+                        />
+                      </button>
+                    </div>
+                    <ErrorMessage
+                      name="new_password"
+                      component="div"
+                      className="text-red-500 text-sm"
+                    />
+                  </div>
+
+                  <div className="flex flex-col gap-2 relative">
+                    <label
+                      htmlFor="confirm_password"
+                      className="block text-sm font-medium text-gray-700"
+                    >
+                      {t("ChangePassword.confirmPasswordPlaceholder")}
+                    </label>
+                    <div className="relative">
+                      <Field
+                        name="confirm_password"
+                        type={showConfirmPassword ? "text" : "password"}
+                        placeholder={t("ChangePassword.confirmPasswordPlaceholder")}
+                        className="border p-2 rounded w-full"
+                      />
+                      <button
+                        type="button"
+                        className="absolute inset-y-0 right-3 flex items-center text-gray-500"
+                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                      >
+
+                        <Image
+                          src={showConfirmPassword ? eyeOpenIcon : eyeClosedIcon}
+                          alt='Toggle Password Visibility'
+                          width={18}
+                          height={18}
+                        />
+                      </button>
+                    </div>
+                    <ErrorMessage
+                      name="confirm_password"
+                      component="div"
+                      className="text-red-500 text-sm"
+                    />
+                  </div>
+
+                  <div className="md:col-span-2 flex justify-end">
+                    <button
+                      type="submit"
+                      className="bg-green-500 text-white px-6 py-2 rounded hover:bg-green-600"
+                    >
+                      {t("ChangePassword.changePasswordButton")}
+                    </button>
+                  </div>
+                </Form>
+              );
+            }}
           </Formik>
         )}
       </div>

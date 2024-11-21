@@ -10,6 +10,7 @@ import UploadTestReportForm from "@/components/admin/UploadReportForm";
 import { toast } from "react-toastify";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
+import { downloadBlob } from "@/utils/functions/downloadFile";
 
 export default function Dashboard() {
   const [searchSpecimens, setSearchSpecimens] = useState("");
@@ -76,19 +77,7 @@ export default function Dashboard() {
       const response = await fetchWrapper(`/api/report/downloads/reports/${pathArray[pathArray.length - 1]}`);
       // Convert the response to a Blob
       const blob = await response.blob();
-
-      // Create a URL for the Blob
-      const url = window.URL.createObjectURL(blob);
-
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = path.fileName;
-      document.body.appendChild(link);
-      link.click();
-
-      // Clean up
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
+      downloadBlob(blob,path.fileName)
       toast.success("Report downloaded successfully!");
     } catch (error) {
       toast.error(error.message || "Failed to delete.");

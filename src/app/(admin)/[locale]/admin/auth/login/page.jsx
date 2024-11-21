@@ -27,11 +27,6 @@ export default function LoginPage() {
   const t = useTranslations("AdminLogin");
   const [passwordVisible, setPasswordVisible] = useState(false);
   const router = useRouter();
-
-  useEffect(()=>{
-    sessionStorage.clear();
-  },[])
-
   const formik = useFormik({
     initialValues: {
       email: "",
@@ -50,14 +45,6 @@ export default function LoginPage() {
           }, 500);
         }
         else if (data.token) {
-          // setEncryptedCookie("auth_token", data.token);
-          // // setEncryptedCookie("auth_token", data.token.token);
-          // setEncryptedCookie("user_type", "admin");
-          // toast.success("Login successful");
-          // setTimeout(() => {
-          //   window.location.href = "/admin/dashboard";
-          // }, 500);
-          //  sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
           sessionStorage.setItem("email", email);
           setTimeout(() => {
             window.location.href = "/admin/auth/verify";
@@ -113,7 +100,7 @@ export default function LoginPage() {
             )}
           </div>
           <div className="text-left">
-          <label className="text-13 font-semibold text-lightBlack">{t('passwordLabel')}</label>
+            <label className="text-13 font-semibold text-lightBlack">{t('passwordLabel')}</label>
             <div className='flex items-center border border-textGray rounded-md mt-1'>
               <input
                 type={passwordVisible ? "text" : "password"}

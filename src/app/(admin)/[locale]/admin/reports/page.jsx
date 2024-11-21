@@ -9,6 +9,7 @@ import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { toast } from "react-toastify";
 import Image from "next/image";
+import { downloadBlob } from "@/utils/functions/downloadFile";
 
 export default function AllPatientsReport() {
   const t = useTranslations('AdminReports')
@@ -55,19 +56,7 @@ export default function AllPatientsReport() {
       const response = await fetchWrapper(`/api/report/downloads/reports/${pathArray[pathArray.length - 1]}`);
       // Convert the response to a Blob
       const blob = await response.blob();
-
-      // Create a URL for the Blob
-      const url = window.URL.createObjectURL(blob);
-
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = path.fileName;
-      document.body.appendChild(link);
-      link.click();
-
-      // Clean up
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
+      downloadBlob(blob,path.fileName)
       toast.success("Report downloaded successfully!");
     } catch (error) {
       toast.error(error.message || "Failed to delete.");
