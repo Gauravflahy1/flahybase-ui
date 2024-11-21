@@ -20,7 +20,6 @@ export default function AllPatientsReport() {
   const [pageIndex, setPageIndex] = useState(1);
   const [isModalOpen, setModalOpen] = useState(null);
 
-
   useEffect(() => {
     setIsClient(true);
   }, []);
@@ -103,7 +102,7 @@ export default function AllPatientsReport() {
               <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Share
               </button>
-              <button  onClick={() => setModalOpen(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
+              <button onClick={() => setModalOpen(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
                 Delete
               </button>
             </div>
