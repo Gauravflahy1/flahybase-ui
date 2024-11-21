@@ -5,6 +5,7 @@ module.exports = {
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/ui/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/utils/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
@@ -19,6 +20,7 @@ module.exports = {
         white: "#FFFFFF",
         greenPrimary: '#1ba78f',
         lightBlack: '#1B2C3F',
+        lightGray: '#EDEEF1',
       },
       fontSize: {
         13: '13px',

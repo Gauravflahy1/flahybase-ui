@@ -78,19 +78,19 @@ export default function TableComponent({
 
     return (
         <>
-            <table {...getTableProps()} className="min-h-[500px] w-full text-left border">
+            <table {...getTableProps()} className="w-full text-left border">
                 <thead>
                     {headerGroups.map((headerGroup) => (
                         <tr
                             {...headerGroup.getHeaderGroupProps()}
                             key={headerGroup.id}
-                            className="bg-gray-100"
+                            className="bg-[#F9FAFC] h-12"
                         >
                             {headerGroup.headers.map((column) => (
                                 <th
                                     {...column.getHeaderProps()}
                                     key={column.id}
-                                    className="p-2"
+                                    className="p-2 font-medium text-[14px] leading-[17.07px] text-[#4B5564]"
                                 >
                                     {column.render("Header")}
                                 </th>
@@ -102,16 +102,12 @@ export default function TableComponent({
                     {tableRows.map((row) => {
                         prepareRow(row);
                         return (
-                            <tr
-                                {...row.getRowProps()}
-                                key={row.id}
-                                className="border-t"
-                            >
+                            <tr {...row.getRowProps()} key={row.id} className="border-t h-12">
                                 {row.cells.map((cell) => (
                                     <td
                                         {...cell.getCellProps()}
                                         key={cell.column.id}
-                                        className="p-2 text-black font-medium"
+                                        className="font-medium p-2 text-[14px]"
                                     >
                                         {cell.render("Cell")}
                                     </td>
@@ -123,18 +119,21 @@ export default function TableComponent({
             </table>
 
             {showPagination && (
-                <div className="text-black">
-                    <div className="flex justify-end items-center mt-4">
+                <>
+                    {/* Pagination Controls */}
+                    <div className="flex justify-end items-center mt-4 gap-2">
                         {/* Previous Page Button */}
                         <button
                             onClick={() => handlePageChange(currentPage - 1)}
                             disabled={currentPage === 0}
                             className="px-3 py-2 border rounded disabled:opacity-50"
+                            // className="bg-[#EBF0F4] h-10 w-10 px-3 py-2 border rounded disabled:opacity-50"
                         >
                             {"<"}
                         </button>
 
                         {/* Numeric Pagination Buttons */}
+                        {/* className="flex gap-2 h-10" */}
                         <div className="flex space-x-2">
                             {Array.from({ length: totalPages }, (_, pageNumber) => (
                                 <button
@@ -152,13 +151,14 @@ export default function TableComponent({
                             onClick={() => handlePageChange(currentPage + 1)}
                             disabled={currentPage === totalPages - 1}
                             className="px-3 py-2 border rounded disabled:opacity-50"
+                            // className="bg-[#EBF0F4] h-10 w-10 px-3 py-2 border rounded disabled:opacity-50"
                         >
                             {">"}
                         </button>
                     </div>
 
                     {/* Entries per page */}
-                    <div className="mt-2 flex justify-end">
+                    {/* <div className="mt-4 flex justify-end">
                         <label>
                             {t('show')}{" "}
                             <select
@@ -174,8 +174,8 @@ export default function TableComponent({
                             </select>
                             {" "}{t('entries')}
                         </label>
-                    </div>
-                </div>
+                    </div> */}
+                </>
             )}
         </>
     );

@@ -32,7 +32,7 @@ export default function DashboardLayout({ userType, children }) {
   return (
     <div className='flex'>
       <Sidebar menuOptions={options} />
-      <main className='flex-1 bg-white'>
+      <main className='flex-1'>
         <Header />
         {children}
       </main>

@@ -16,14 +16,13 @@ export default function AccountSettings() {
           </button>
           <h2 className='text-2xl font-semibold'>Account Settings</h2>
         </div>
-
         <div className='flex border-b mb-4 w-1/3'>
           <button
             onClick={() => setActiveTab("profile")}
             className={`flex-1 text-center p-2 ${
               activeTab === "profile" ? "border-green-500 border-b-2" : ""
             }`}>
-            <span className='inline-flex items-center'>
+            <span className={`inline-flex items-center ${activeTab === "profile" ? 'text-btnPrimaryBg' : 'text-lightBlack'}`}>
               <span className='mr-2'>
                 <Image
                   width={20}
@@ -42,7 +41,7 @@ export default function AccountSettings() {
                 ? "border-green-500 border-b-2"
                 : ""
             }`}>
-            <span className='inline-flex items-center'>
+            <span className={`inline-flex items-center ${activeTab === "change-password" ? 'text-btnPrimaryBg' : 'text-lightBlack'}`}>
               <span className='mr-2'>
                 <Image
                   width={20}
@@ -58,7 +57,7 @@ export default function AccountSettings() {
 
         <div className='p-4 flex-1'>
           {activeTab === "profile" && (
-            <form className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+            <form className='grid grid-cols-1 md:grid-cols-2 gap-6'>
               <InputField
                 name='Name'
                 type='text'
@@ -76,7 +75,7 @@ export default function AccountSettings() {
                 type='text'
               />
               <div className='md:col-span-2 flex justify-end'>
-                <div className='w-28'>
+                <div className=''>
                   <PrimaryButton>Save</PrimaryButton>
                 </div>
               </div>
@@ -84,7 +83,7 @@ export default function AccountSettings() {
           )}
 
           {activeTab === "change-password" && (
-            <form className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+            <form className='grid grid-cols-1 md:grid-cols-2 gap-6'>
               <InputField
                 name='Current Password'
                 type='password'

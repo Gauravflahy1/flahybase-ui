@@ -11,6 +11,7 @@ import eyeClosedIcon from "@/ui/icons/eyeClosedIcon.svg";
 import eyeOpenIcon from "@/ui/icons/eyeOpenIcon.svg";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { useRouter } from "next/navigation";
+import storageUtils from "@/utils/functions/storageUtils";
 
 const validationSchema = Yup.object({
   email: Yup.string()
@@ -35,14 +36,22 @@ export default function LoginPage() {
       try {
         const { email, password } = values;
         const data = await login(email, password, "lab");
-        if (data.token) {
-          setEncryptedCookie("auth_token", data.token.token);
-          setEncryptedCookie("user_type", "organization");
+
+        if (data.is2FaEnableMissing) {
+          storageUtils.setSessionStorage("qrCodeDataUrl", data.qrCodeDataUrl)
+          storageUtils.setSessionStorage("email", email)
+          setTimeout(() => {
+            router.replace("/organization/auth/verify");
+          }, 500);
+        } else if (data.token) {
+          storageUtils.setSessionStorage("email", email);
           toast.success("Login successful");
+
           setTimeout(() => {
             router.replace("/organization/dashboard");
           }, 500);
         }
+
       } catch (err) {
         toast.error(err.message);
       }
@@ -121,7 +130,7 @@ export default function LoginPage() {
               Save
             </PrimaryButton>
             <button className="w-full sm:min-w-[172px] h-[45.8px] bg-white whitespace-nowrap border border-primary text-primary text-base rounded-lg px-7 py-2 hover:text-white hover:bg-primary">Skip for Now</button>
-          </div>          
+          </div>
         </form>
       </div>
 
