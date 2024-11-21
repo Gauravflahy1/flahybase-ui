@@ -77,7 +77,7 @@ export default function Dashboard() {
       const response = await fetchWrapper(`/api/report/downloads/reports/${pathArray[pathArray.length - 1]}`);
       // Convert the response to a Blob
       const blob = await response.blob();
-      downloadBlob(blob,path.fileName)
+      downloadBlob(blob, path.fileName)
       toast.success("Report downloaded successfully!");
     } catch (error) {
       toast.error(error.message || "Failed to delete.");
@@ -114,13 +114,13 @@ export default function Dashboard() {
           >
             <Image
               src="/images/three-dots-icon.svg"
-              alt="Logo"
+              alt="dots-icon"
               width={2}
               height={2}
             />
           </button>
           {popupVisible === row.index && (
-            <div className="absolute right-0 mt-2 w-32 bg-white border shadow rounded">
+            <div className="absolute right-0 mt-1 w-32 bg-white border shadow rounded">
               {row.original.fileName && <button onClick={() => handleDownloadReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Download
               </button>}

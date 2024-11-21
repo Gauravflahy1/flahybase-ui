@@ -108,7 +108,7 @@ export default function AllPatientsReport() {
           >
             <Image
               src="/images/three-dots-icon.svg"
-              alt="Logo"
+              alt="dots-icon"
               width={2}
               height={2}
             />

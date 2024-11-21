@@ -21,7 +21,7 @@ export default function PatientsList() {
   const [selectedFilter, setSelectedFilter] = useState("Current Week");
   const [isClient, setIsClient] = useState(false);
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
-  const [pageSize, setPageSize] = useState(5);
+  const [pageSize, setPageSize] = useState(10);
   const [pageIndex, setPageIndex] = useState(1);
   const [totalRecords, setTotalRecords] = useState(0);
   const [isModalOpen, setModalOpen] = useState(null);
@@ -113,7 +113,7 @@ export default function PatientsList() {
           >
             <Image
               src="/images/three-dots-icon.svg"
-              alt="Logo"
+              alt="dots-icon"
               width={2}
               height={2}
             />
