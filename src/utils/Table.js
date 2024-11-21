@@ -61,7 +61,6 @@ export default function TableComponent({
     };
 
     const handlePageChange = (newPageIndex) => {
-        console.log('newPageIndex', newPageIndex)
         gotoPage(newPageIndex);
         if (onPageChange) onPageChange(newPageIndex); // Notify parent
     };
