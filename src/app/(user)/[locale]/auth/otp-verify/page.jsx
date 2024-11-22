@@ -7,8 +7,11 @@ import { useState } from "react";
 import { login } from "@/actions/userLogin/login";
 import { loginType } from "@/utils/constants";
 import { useRouter, useSearchParams } from "next/navigation";
+import { verifyNumber } from "@/actions/userLogin/verifyNumber";
+import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 
 export default function OTPVerification() {
+  const loggedInUser = JSON.parse(getCookieInClient("user"));
   const currentYear = new Date().getFullYear();
   const [loading, setLoading] = useState(false);
   const searchParams = useSearchParams();
@@ -27,6 +30,8 @@ export default function OTPVerification() {
       setLoading(true);
       try {
         const response = await login(username, values.otp, loginType.otp);
+        console.log({ response });
+
         // Handle success response
         alert("OTP Verified Successfully!");
         router.push("en/user/dashboard");
@@ -39,6 +44,28 @@ export default function OTPVerification() {
       }
     },
   });
+
+  const handleResenOtp = async () => {
+    try {
+      const reSendOtpRequest = await verifyNumber(loggedInUser?.contact).then(
+        (res) => {
+          if (res.errors) {
+            setError(res.errors[0].message);
+            return;
+          }
+
+          setOtpSentStatus(res.message);
+          setFormData({
+            ...formData,
+            otp: res.otp,
+          });
+          setOtp(res.otp);
+        }
+      );
+    } catch (err) {
+      console.log({ err });
+    }
+  };
 
   return (
     <div className='flex min-h-screen h-auto items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>
@@ -77,7 +104,10 @@ export default function OTPVerification() {
               </div>
             ) : null}
           </div>
-          <p className="text-right text-sm text-blue-600 cursor-pointer py-4">
+          <p
+            onClick={() => handleResenOtp()}
+            className="text-right text-sm text-blue-600 cursor-pointer py-4"
+          >
             Resend OTP
           </p>
           <div className="flex justify-between items-center">
