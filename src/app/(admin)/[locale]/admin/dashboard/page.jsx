@@ -19,7 +19,7 @@ export default function Dashboard() {
   const [data, setData] = useState([]);
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
   const [reportId, setReportId] = useState(null);
-  const [specimenId, setSpecimenId] = useState('');
+  const [specimen, setSpecimen] = useState('');
   const t = useTranslations('AdminDashboard')
   const specimenColumnsT = useTranslations('AdminDashboard.specimenColumns')
   const reportColumnsT = useTranslations('AdminDashboard.latestReportsColumns')
@@ -37,10 +37,12 @@ export default function Dashboard() {
     }
   };
 
+
+
   const specimenColumns = [
     {
       Header: `${specimenColumnsT('name')}`, accessor: "user",
-      Cell: ({ value }) => value?.first_name + value?.last_name || "--",
+      Cell: ({ value }) => (value?.first_name ?? "") + (value?.last_name ?? "") || "--",
     },
     {
       Header:`${specimenColumnsT('phoneNumber')}`, accessor: "user.contact",
@@ -63,7 +65,7 @@ export default function Dashboard() {
       accessor: "action",
       Cell: ({ row }) => (
         <div
-          onClick={() => handleModalToggle(row?.original?.specimenId)}
+          onClick={() => handleModalToggle(row?.original)}
           className="text-green-600"
         >
           + {t("reportText")}
@@ -145,9 +147,11 @@ export default function Dashboard() {
   ];
 
   const handleModalToggle = (id) => {
-    setSpecimenId(id);
+    console.log('id', id)
+    setSpecimen(id);
     setShowUploadReportModal((prev) => !prev);
   };
+
 
   const handleDelete = async () => {
     try {
@@ -254,7 +258,7 @@ export default function Dashboard() {
         {
           <UploadTestReportForm
             onClose={handleModalToggle}
-            specimenId={specimenId}
+            specimen={specimen}
           />
         }
       </Modal>
