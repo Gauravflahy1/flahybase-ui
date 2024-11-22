@@ -4,6 +4,7 @@ import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
 import storageUtils from "@/utils/functions/storageUtils";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
+import { labSpecimenReports } from "@/actions/userLogin/checkLoginType";
 
 export default function PatientsPage() {
     const [data, setData] = useState([]);
@@ -15,11 +16,8 @@ export default function PatientsPage() {
 
     const fetchSpecimenReports = async () => {
         try {
-            const response = await fetchWrapper(
-                `/api/report/report-list?page=1&limit=10`
-            );
-            const data = await response.json();
-            setData(data?.data)
+            const response = await labSpecimenReports();
+            setData(response?.data);
         } catch (error) {
             console.error("Error during POST request:", error); // Handle any errors
         }

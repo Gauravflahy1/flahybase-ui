@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
+import { labPatients } from "@/actions/userLogin/checkLoginType";
 
 const patientsColumns = [
   {
@@ -44,11 +45,8 @@ export default function PatientsPage() {
 
   const fetchPatients = async () => {
     try {
-      const response = await fetchWrapper(
-        `/api/lab/all-patient`
-      );
-      const data = await response.json();
-      setData(data?.data?.data)
+      const response = await labPatients()
+      setData(response?.data?.data)
     } catch (error) {
       console.error("Error during fetchPatients:", error); // Handle any errors
     }

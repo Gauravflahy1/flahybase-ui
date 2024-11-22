@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
+import { toast } from "react-toastify";
+import { labDashboard } from "@/actions/userLogin/checkLoginType";
 
 const latestReadyReportsColumns = [
   {
@@ -82,16 +84,16 @@ export default function DashboardPage() {
 
   const fetchDashboard = async () => {
     try {
-      const response = await fetchWrapper(`/api/lab/dashboard`);
-      const data = await response.json();
-      setDashboardData(data);
-      setReadyReportsData(data?.latestReports);
-      setPendingReportsData(data?.latestSample);
+      const response = await labDashboard();
+      setDashboardData(response)
+      setReadyReportsData(response?.latestReports || [])
+      setPendingReportsData(response?.latestSample || [])
+      toast.success("succes dash")
     } catch (error) {
-      console.error("Error during POST request:", error); // Handle any errors
+
+      toast.error(error?.errors?.[0]?.message || "An error occurred")
     }
   };
-
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="p-4 mx-auto">

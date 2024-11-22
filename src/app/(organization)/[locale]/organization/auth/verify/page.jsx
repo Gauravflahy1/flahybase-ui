@@ -7,7 +7,6 @@ import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import { verify2fa } from "@/actions/userLogin/2faVerification";
 import { setEncryptedCookie } from "@/actions/setEncryptedCookie";
 import { toast } from "react-toastify";
-import storageUtils from "@/utils/functions/storageUtils";
 import Image from "next/image";
 
 const validationSchema = Yup.object({
@@ -16,33 +15,31 @@ const validationSchema = Yup.object({
 
 const Verify2fa = () => {
     const router = useRouter();
-    const qrCodeDataUrl = storageUtils.getSessionStorage("qrCodeDataUrl");
-
     // Formik setup
     const formik = useFormik({
         initialValues: { code: "" },
         validationSchema,
         onSubmit: async (values) => {
             try {
-                const email = storageUtils.getSessionStorage("email");
+                const email = sessionStorage.getItem("email");
+
                 if (!email) throw new Error("Email not found in session.");
 
                 const { code } = values;
                 const data = await verify2fa(code, email);
-
                 setEncryptedCookie("auth_token", data.token);
                 setEncryptedCookie("user_type", "organization");
-
                 toast.success("Login successful");
                 setTimeout(() => {
                     router.replace("/organization/dashboard");
                 }, 500);
             } catch (err) {
-                console.error("Verification error:", err);
-                toast.error(err.message || "An error occurred. Please try again.");
+                console.log("Verification error:", err);
+                toast.error("An error occurred. Please try again.");
             }
         },
     });
+    const qrCodeDataUrl = sessionStorage.getItem("qrCodeDataUrl");
 
 
     return (
@@ -53,14 +50,13 @@ const Verify2fa = () => {
 
                 {/* QR Code Section */}
                 <div className="flex items-center justify-center mb-6">
-                    {qrCodeDataUrl ? (
+                    {qrCodeDataUrl && (
                         <Image
                             src={qrCodeDataUrl}
                             alt="QR Code"
-                            className="w-[200px] h-[200px]"
+                            width={200}
+                            height={200}
                         />
-                    ) : (
-                        <p>No QR Code available</p>
                     )}
                 </div>
 
@@ -70,6 +66,7 @@ const Verify2fa = () => {
                     {/* Input Field */}
                     <div>
                         <input
+                            name="code"
                             type="text"
                             placeholder="Enter Code"
                             className="border border-gray-300 rounded-lg px-4 py-2 w-full"
@@ -83,7 +80,7 @@ const Verify2fa = () => {
                     </div>
 
                     {/* Submit Button */}
-                    <PrimaryButton className="w-full bg-green-600 text-white py-2 rounded-lg">
+                    <PrimaryButton type="submit" className="w-full bg-green-600 text-white py-2 rounded-lg">
                         Continue
                     </PrimaryButton>
                 </form>
