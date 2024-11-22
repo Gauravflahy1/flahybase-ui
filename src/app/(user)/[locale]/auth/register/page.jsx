@@ -28,7 +28,8 @@ export default function LoginPage() {
       try {
         const { reportIdOrPhone } = values;
         const data = await checkLoginType(reportIdOrPhone);
-        if (data.errors) {
+
+        if (data?.errors) {
           toast.error(data.errors[0]?.message);
           return;
         }

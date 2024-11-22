@@ -15,11 +15,13 @@ import {
   verifyNumber,
 } from "@/actions/userLogin/verifyNumber";
 import { toast } from "react-toastify";
+import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 
 export default function Signup() {
   // hooks
   const router = useRouter();
   //Local states
+  const [loading, setLoading] = useState();
   const [formData, setFormData] = useState({
     firstName: "",
     middleName: "",
@@ -33,6 +35,7 @@ export default function Signup() {
   const [error, setError] = useState("");
   const [otpSentStatus, setOtpSentStatus] = useState("");
   const [otp, setOtp] = useState("");
+  const [acceptTerms, setAcceptTerms] = useState("");
   const loggedInUser = JSON.parse(getCookieInClient("user"));
 
   // useEffect
@@ -49,10 +52,12 @@ export default function Signup() {
         gender: loggedInUser.gender,
       });
     }
-  }, [loggedInUser]);
+  }, []);
 
   // function for send otp and verify number
   const handleVerifyNumber = async () => {
+    console.log({ formData });
+
     if (!formData.phoneNumber) {
       setError("Please enter phone number.");
       return false;
@@ -91,16 +96,27 @@ export default function Signup() {
     if (name == "phoneNumber" && otpSentStatus) {
       setOtpSentStatus("");
     }
+    console.log({ name });
+
     setFormData((prevState) => ({
       ...prevState,
       [name]: value,
     }));
   };
 
+  const handleChangeTerms = () => {
+    setAcceptTerms((prev) => !prev);
+  };
+
   const handleFormSubmit = async (event) => {
     event.preventDefault();
     // API Call to save user details
+    if (!acceptTerms) {
+      toast.error("Please check terms and condition to proceed.");
+      return;
+    }
     try {
+      setLoading(true);
       const saveUserDetailsrequest = await saveMissingFields(formData).then(
         (response) => {
           toast.success(response.message);
@@ -111,6 +127,8 @@ export default function Signup() {
       );
     } catch (error) {
       console.log({ error });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -151,7 +169,7 @@ export default function Signup() {
                 type="text"
                 placeholder="Enter First Name"
                 onChange={handleChange}
-                className="h-[42px] border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1"
+                className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1"
               />
             </div>
 
@@ -169,7 +187,7 @@ export default function Signup() {
                 type="text"
                 placeholder="Enter Middle Name"
                 onChange={handleChange}
-                className="h-[42px] border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1"
+                className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1"
               />
             </div>
           </div>
@@ -189,7 +207,7 @@ export default function Signup() {
                 type="text"
                 placeholder="Enter Last Name"
                 onChange={handleChange}
-                className="h-[42px] border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1"
+                className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1"
               />
             </div>
             <div className="w-full sm:w-1/2">
@@ -206,7 +224,7 @@ export default function Signup() {
                 placeholder="Email"
                 value={formData.email}
                 onChange={handleChange}
-                className="h-[42px] border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1"
+                className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1"
               />
             </div>
           </div>
@@ -227,13 +245,13 @@ export default function Signup() {
                   placeholder="Phone Number"
                   value={formData.phoneNumber}
                   onChange={handleChange}
-                  className="h-[42px] border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1 pr-20"
+                  className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1 pr-20"
                 />
                 <span
                   onClick={handleVerifyNumber} // Handle verify action
                   className="absolute right-1 top-1/2 transform -translate-y-1/2 px-2 py-2 mt-1 text-blue-500 text-sm rounded-md focus:outline-none cursor-pointer"
                 >
-                  Verify
+                  {otp ? "Verified" : "Verify"}
                 </span>
               </div>
               {otpSentStatus && (
@@ -256,7 +274,7 @@ export default function Signup() {
                 placeholder="DOB"
                 value={formData.dob}
                 onChange={handleChange}
-                className="h-[42px] border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1"
+                className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1"
               />
             </div>
           </div>
@@ -277,7 +295,7 @@ export default function Signup() {
                 placeholder="Enter OTP"
                 value={formData.otp}
                 onChange={handleChange}
-                className="h-[42px] border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1"
+                className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1"
               />
             </div>
             <div className="w-full sm:w-1/2">
@@ -291,11 +309,15 @@ export default function Signup() {
                 id="gender"
                 value={formData.gender}
                 onChange={handleChange}
-                className="h-[42px] border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1 bg-white"
+                className="h-[42px] border text-lightBlack  border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1 bg-white"
               >
                 {gender.map((item) => {
                   return (
-                    <option key={item} value={item.value}>
+                    <option
+                      className="display-style"
+                      key={item}
+                      value={item.value}
+                    >
                       {item.label}
                     </option>
                   );
@@ -305,7 +327,14 @@ export default function Signup() {
           </div>
 
           <div className="flex gap-1 text-left mb-6">
-            <input type="checkbox" id="terms" className="scale-150 mr-3" />
+            <input
+              type="checkbox"
+              id="terms"
+              name={"acceptTerms"}
+              className="scale-150 mr-3"
+              checked={acceptTerms}
+              onChange={handleChangeTerms}
+            />
             <label htmlFor="terms" className="text-sm text-[#818995]">
               I accept all the{" "}
               <a href="#" className="text-primary">
@@ -319,7 +348,9 @@ export default function Signup() {
             </label>
           </div>
 
-          <PrimaryButton type={"submit"}>Continue Profile</PrimaryButton>
+          <PrimaryButton type={"submit"}>
+            {loading ? <CircularProgressLoader /> : "Continue Profile"}
+          </PrimaryButton>
         </form>{" "}
       </div>
     </div>

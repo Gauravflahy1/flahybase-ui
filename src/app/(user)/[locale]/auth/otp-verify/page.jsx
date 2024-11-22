@@ -9,11 +9,14 @@ import { loginType } from "@/utils/constants";
 import { useRouter, useSearchParams } from "next/navigation";
 import { verifyNumber } from "@/actions/userLogin/verifyNumber";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
+import { toast } from "react-toastify";
+import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 
 export default function OTPVerification() {
   const loggedInUser = JSON.parse(getCookieInClient("user"));
   const currentYear = new Date().getFullYear();
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
   const searchParams = useSearchParams();
   const username = searchParams.get("username");
   const router = useRouter();
@@ -30,11 +33,10 @@ export default function OTPVerification() {
       setLoading(true);
       try {
         const response = await login(username, values.otp, loginType.otp);
-        console.log({ response });
-
         // Handle success response
-        alert("OTP Verified Successfully!");
-        router.push("en/user/dashboard");
+        toast.success("OTP Verified Successfully!");
+        window.location.href = "/user/dashboard";
+        // router.replace("en/user/dashboard");
       } catch (error) {
         // Handle error response
         console.log({ error });
@@ -45,10 +47,15 @@ export default function OTPVerification() {
     },
   });
 
-  const handleResenOtp = async () => {
+  const handleResenOtp = async (e) => {
+    e.preventDefault();
+    console.log({ loggedInUser });
+
     try {
       const reSendOtpRequest = await verifyNumber(loggedInUser?.contact).then(
         (res) => {
+          console.log({ res });
+
           if (res.errors) {
             setError(res.errors[0].message);
             return;
@@ -85,7 +92,7 @@ export default function OTPVerification() {
         <p className="text-sm text-gray-500 mb-6 ">
           Please enter the verification code sent to your Phone Number
         </p>
-
+        {error && <p className="text-sm text-red-500 mb-4 ">{error}</p>}
         <form onSubmit={formik.handleSubmit}>
           <div className="text-left">
             <label className="text-13 font-semibold text-lightBlack">OTP</label>
@@ -105,7 +112,7 @@ export default function OTPVerification() {
             ) : null}
           </div>
           <p
-            onClick={() => handleResenOtp()}
+            onClick={(e) => handleResenOtp(e)}
             className="text-right text-sm text-blue-600 cursor-pointer py-4"
           >
             Resend OTP
@@ -116,7 +123,13 @@ export default function OTPVerification() {
               className="w-full bg-green-600 text-white py-2 rounded-lg"
               disabled={loading}
             >
-              {loading ? "Verifying..." : "Login"}
+              {loading ? (
+                <>
+                  <CircularProgressLoader /> verifying...
+                </>
+              ) : (
+                "Login"
+              )}
             </PrimaryButton>
           </div>
         </form>
