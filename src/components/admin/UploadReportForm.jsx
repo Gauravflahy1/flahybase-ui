@@ -6,7 +6,7 @@ import SecondaryButton from "@/ui/buttons/SecondaryButton";
 import TertiaryButton from "@/ui/buttons/TertiaryButton";
 import Select from "@/ui/form/Select";
 import Image from "next/image";
-import { phoneCodes } from "@/utils/constants";
+import { gender} from "@/utils/constants";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import fetchWrapper from "@/api/fetchWrapper";
@@ -32,9 +32,7 @@ const personalInfoValidationSchema = Yup.object({
 
 export default function UploadTestReportForm({ onClose, specimen }) {
   const [files, setFiles] = useState([]);
-
   const [cancerTypes, setCancerTypes] = useState([]);
-  console.log('cancerTypes', cancerTypes?.map((item) => { return { label: item.name, name: item.id } }))
 
   // Fetch cancer types on component mount
   useEffect(() => {
@@ -70,20 +68,17 @@ export default function UploadTestReportForm({ onClose, specimen }) {
     personalInfoFormik.setFieldValue("Files", selectedFiles);  // Update Formik state
     setFiles((prevFiles) => [...prevFiles, ...selectedFiles]);
   };
-  console.log('specimen===>', specimen)
 
   const uploadFile = async (values) => {
     const formdata = new FormData();
     const formData = formdata.append("file", values[0], 'hello.pdf');
-    console.log('formData', values[0])
     try {
       const data = await fetchWrapper(`/api/admin/upload-report-file/${specimen?.reportId}`, {
         method: "POST",
-        body: JSON.stringify(formData)
+        body: formData
       });
-      setCancerTypes(data?.data || []); // Handle undefined `data`
     } catch (error) {
-      console.error("Error fetching cancer types:", error);
+      console.error("Error uploading:", error);
     }
   }
   // Formik hook for Personal Info form
@@ -104,7 +99,6 @@ export default function UploadTestReportForm({ onClose, specimen }) {
     },
     validationSchema: personalInfoValidationSchema,
     onSubmit: async (values) => {
-      console.log('values', values.Files)
       uploadFile(values.Files)
     },
   });
@@ -248,7 +242,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
               <Select
                 name="Gender"
                 label="Select Gender"
-                options={[{ label: 'Male', value: 'male' }, { label: 'Female', value: 'female' }, { label: 'Other', value: 'other' },]}
+                options={gender}
                 value={personalInfoFormik.values.Gender}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
