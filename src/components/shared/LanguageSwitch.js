@@ -40,7 +40,7 @@ export default function LanguageSwitcher() {
     };
 
     return (
-        <div>
+        <div className="bg-[#FFF8E1] h-9 w-9 rounded-md flex items-center justify-center cursor-pointer">
             {/* Language Switch Button */}
             <button
                 onClick={() => setIsOpen(!isOpen)}
@@ -48,8 +48,8 @@ export default function LanguageSwitcher() {
                 <Image
                     src={"/multiLangIcon.svg"}
                     alt='multiLang'
-                    width={20}
-                    height={20}
+                    width={22}
+                    height={22}
                 />
             </button>
 
