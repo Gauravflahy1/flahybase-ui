@@ -128,12 +128,12 @@ export default function UploadTestReportForm({ onClose, specimenId }) {
                 Phone No.
               </div>
               <div className='flex gap-2'>
-                <div className="w-[35px]">
+                {/* <div className="w-[35px]">
                   <Select
                     label=''
                     options={phoneCodes}
                   />
-                </div>
+                </div> */}
                 <input name="contact"
                   type='text'
                   placeholder='Phone No.'

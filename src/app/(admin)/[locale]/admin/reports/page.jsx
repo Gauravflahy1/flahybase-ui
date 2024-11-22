@@ -13,6 +13,7 @@ import { downloadBlob } from "@/utils/functions/downloadFile";
 
 export default function AllPatientsReport() {
   const t = useTranslations('AdminReports')
+  const reportColumnst = useTranslations('AdminDashboard.latestReportsColumns')
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedFilter, setSelectedFilter] = useState("Current Week");
   const [isClient, setIsClient] = useState(false);
@@ -76,31 +77,82 @@ export default function AllPatientsReport() {
     }
   }
 
- 
+  const reportColumns = [
+    {
+      Header: `${reportColumnst('reports')}`, accessor: "fileName",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: `${reportColumnst('date')}`, accessor: "createdAt",
+      Cell: ({ value }) => value ? formatDateToDDMMYYYY(value) : "--",
+    },
+    {
+      Header: `${reportColumnst('specimenID')}`, accessor: "specimenId",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: `${reportColumnst('customerFlahyID')}`, accessor: "user",
+      Cell: ({ value }) => value.flahybase_id || "--",
+    },
+    {
+      Header: `${reportColumnst('action')}`,
+      accessor: "action",
+      Cell: ({ row }) => (
+        <div className="relative">
+          <button
+            onClick={() =>
+              setPopupVisible((prev) => (prev === row.index ? null : row.index))
+            }
+            className="text-gray-500"
+          >
+            <Image
+              src="/images/three-dots-icon.svg"
+              alt="dots-icon"
+              width={2}
+              height={2}
+            />
+          </button>
+          {popupVisible === row.index && (
+            <div className="absolute right-0 mt-1 w-32 bg-white border shadow rounded">
+              {row.original.fileName && <button onClick={() => handleDownloadReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+                Download
+              </button>}
+              <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+                Share
+              </button>
+              <button onClick={() => setReportId(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
+                Delete
+              </button>
+            </div>
+          )}
+        </div>
+      ),
+    },
+  ];
 
   const columns = [
     {
-      Header: "Reports",
+      Header: `${reportColumnst('reports')}`,
       accessor: "fileName",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Date",
+      Header: `${reportColumnst('date')}`,
       accessor: "date",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Specimen ID",
+      Header: `${reportColumnst('specimenID')}`,
       accessor: "specimenId",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Customer/Flahy ID",
+      Header: `${reportColumnst('customerFlahyID')}`,
       accessor: "customerId",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Action",
+      Header: `${reportColumnst('action')}`,
       accessor: "action",
       Cell: ({ row }) => (
         <div className="relative">

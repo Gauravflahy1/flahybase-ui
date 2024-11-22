@@ -21,6 +21,8 @@ export default function Dashboard() {
   const [reportId, setReportId] = useState(null);
   const [specimenId, setSpecimenId] = useState('');
   const t = useTranslations('AdminDashboard')
+  const specimenColumnsT = useTranslations('AdminDashboard.specimenColumns')
+  const reportColumnsT = useTranslations('AdminDashboard.latestReportsColumns')
 
   useEffect(() => {
     fetchAdminDashboard()
@@ -40,27 +42,27 @@ export default function Dashboard() {
 
   const specimenColumns = [
     {
-      Header: "Name", accessor: "name",
+      Header: `${specimenColumnsT('name')}`, accessor: "name",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Phone Number", accessor: "phone",
+      Header:`${specimenColumnsT('phoneNumber')}`, accessor: "phone",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Date", accessor: "createdAt",
+      Header: `${specimenColumnsT('date')}`, accessor: "createdAt",
       Cell: ({ value }) => value ? formatDateToDDMMYYYY(value) : "--",
     },
     {
-      Header: "Specimen ID", accessor: "specimenId",
+      Header: `${specimenColumnsT('specimenID')}`, accessor: "specimenId",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Customer/Flahy ID", accessor: "user",
+      Header: `${specimenColumnsT('customerFlahyID')}`, accessor: "user",
       Cell: ({ value }) => value.flahybase_id || "--",
     },
     {
-      Header: "Action",
+      Header:  `${specimenColumnsT('action')}`,
       accessor: "action",
       Cell: ({ row }) => (
         <div
@@ -86,23 +88,23 @@ export default function Dashboard() {
 
   const reportColumns = [
     {
-      Header: "Reports", accessor: "fileName",
+      Header: `${reportColumnsT('reports')}`, accessor: "fileName",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Date", accessor: "createdAt",
+      Header: `${reportColumnsT('date')}`, accessor: "createdAt",
       Cell: ({ value }) => value ? formatDateToDDMMYYYY(value) : "--",
     },
     {
-      Header: "Specimen ID", accessor: "specimenId",
+      Header: `${reportColumnsT('specimenID')}`, accessor: "specimenId",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Customer/Flahy ID", accessor: "user",
+      Header: `${reportColumnsT('customerFlahyID')}`, accessor: "user",
       Cell: ({ value }) => value.flahybase_id || "--",
     },
     {
-      Header: "Action",
+      Header: `${reportColumnsT('action')}`,
       accessor: "action",
       Cell: ({ row }) => (
         <div className="relative">

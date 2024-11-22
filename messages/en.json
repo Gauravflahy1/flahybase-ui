@@ -3,6 +3,9 @@
     "title": "Welcome to our Blog",
     "description": "Stay updated with our latest news."
   },
+  "LanguageSwitch":{
+    "name": "Language"
+  },
   "Header": {
     "orderText": "Flahy Recovery Order",
     "reportText": "Upload Report",
@@ -72,7 +75,7 @@
       "name": "Name",
       "joinedDate": "Joined Date",
       "customerFlahyID": "Customer/Flahy ID",
-      "phoen": "Phone No.",
+      "phone": "Phone No.",
       "dob": "DOB",
       "gender": "Gender",
       "reports": "Reports",

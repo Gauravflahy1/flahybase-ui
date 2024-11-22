@@ -15,6 +15,7 @@ import Image from "next/image";
 
 export default function PatientsList() {
   const t = useTranslations('AdminPatients')
+  const columnsT = useTranslations('AdminPatients.AdminPatientsTableColumns')
   const router = useRouter()
   const [searchTerm, setSearchTerm] = useState("");
   const [data, setData] = useState([]);
@@ -25,6 +26,17 @@ export default function PatientsList() {
   const [pageIndex, setPageIndex] = useState(1);
   const [totalRecords, setTotalRecords] = useState(0);
   const [patientId, setPatientId] = useState(null);
+
+  // "AdminPatientsTableColumns": {
+  //     "name": "Name",
+  //     "joinedDate": "Joined Date",
+  //     "customerFlahyID": "Customer/Flahy ID",
+  //     "phone": "Phone No.",
+  //     "dob": "DOB",
+  //     "gender": "Gender",
+  //     "reports": "Reports",
+  //     "action": "Action"
+  //   }
 
   useEffect(() => {
     setIsClient(true);
@@ -64,44 +76,49 @@ export default function PatientsList() {
     }
   };
 
+
+  
+  
+  
+  
   const columns = [
     {
-      Header: "Name",
+      Header: `${columnsT('name')}`,
       accessor: "first_name",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Joined Date",
+      Header: `${columnsT('joinedDate')}`      ,
       accessor: "created_at",
       Cell: ({ value }) => value ? formatDateToDDMMYYYY(value) : "--",
     },
     {
-      Header: "Customer/Flahy ID",
+      Header:   `${columnsT('customerFlahyID')}`    ,
       accessor: "flahybase_id",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Phone No.",
+      Header:  `${columnsT('phone')}` ,
       accessor: "contact",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "DOB",
+      Header: `${columnsT('dob')}`,
       accessor: "date_of_birth",
       Cell: ({ value }) => value ? formatDateToDDMMYYYY(value) : "--",
     },
     {
-      Header: "Gender",
+      Header: `${columnsT('gender')}`,
       accessor: "gender",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Reports",
+      Header: `${columnsT('reports')}`,
       accessor: "reports",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Action",
+      Header: `${columnsT('action')}`,
       accessor: "action",
       Cell: ({ row }) => (
         <div className="relative">
