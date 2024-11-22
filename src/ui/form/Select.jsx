@@ -26,8 +26,8 @@ const Select = ({
           {label}
         </option>
         {options?.map((option, index) => (
-          <option value={option} key={`option-${index}`}>
-            {option}
+          <option value={option.value} key={option.value}>
+            {option.label}
           </option>
         ))}
       </select>

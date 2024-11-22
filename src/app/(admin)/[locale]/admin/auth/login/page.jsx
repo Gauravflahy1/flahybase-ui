@@ -38,6 +38,10 @@ export default function LoginPage() {
       try {
         const { email, password } = values;
         const data = await login(email, password, "admin");
+        if (data.errors) {
+          toast.error(data.errors[0]?.message);
+          return;
+        }
         if (data.is2FaEnableMissing) {
           sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
           sessionStorage.setItem("email", email);

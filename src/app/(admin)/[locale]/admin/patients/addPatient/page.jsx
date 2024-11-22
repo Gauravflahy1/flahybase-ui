@@ -46,13 +46,18 @@ const AddNewPatient = () => {
     const roleId = roles.filter((role) => { return role.name == "admin" })[0]?.id
     const payload = { ...values, role_id: roleId }
     try {
-      await fetchWrapper(
+      const data = await fetchWrapper(
         `/api/admin/create-patient`,
         {
           method: "POST",
           body: JSON.stringify(payload),
         }
       );
+
+      if (data.errors) {
+        toast.error(data.errors[0]?.message);
+        return; 
+      }
     } catch (error) {
       console.error("Error during POST request:", error); // Handle any errors
     }
