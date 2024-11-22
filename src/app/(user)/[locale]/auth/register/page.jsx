@@ -7,7 +7,6 @@ import * as Yup from "yup";
 import { checkLoginType } from "@/actions/userLogin/checkLoginType";
 import "../auth.css";
 import { setCookieInClient } from "@/utils/functions/getCookieInClient";
-import { loginType } from "@/utils/constants";
 import { toast } from "react-toastify";
 
 const validationSchema = Yup.object({
