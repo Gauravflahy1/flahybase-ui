@@ -18,7 +18,7 @@ export default function AllPatientsReport() {
   const [selectedFilter, setSelectedFilter] = useState("Current Week");
   const [isClient, setIsClient] = useState(false);
   const [data, setData] = useState([]);
-  const [popupVisible, setPopupVisible] = useState(null);
+  const [displayActionButton, setDisplayActionButton] = useState(null);
   const [pageSize, setPageSize] = useState(5);
   const [pageIndex, setPageIndex] = useState(1);
   const [reportId, setReportId] = useState(null);
@@ -101,7 +101,7 @@ export default function AllPatientsReport() {
         <div className="relative">
           <button
             onClick={() =>
-              setPopupVisible((prev) => (prev === row.index ? null : row.index))
+              setDisplayActionButton((prev) => (prev === row.index ? null : row.index))
             }
             className="text-gray-500"
           >
@@ -112,7 +112,7 @@ export default function AllPatientsReport() {
               height={2}
             />
           </button>
-          {popupVisible === row.index && (
+          {displayActionButton === row.index && (
             <div className="absolute right-0 mt-1 w-32 bg-white border shadow rounded">
               {row.original.fileName && <button onClick={() => handleDownloadReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Download
@@ -157,7 +157,7 @@ export default function AllPatientsReport() {
       Cell: ({ row }) => (
         <div className="relative">
           <button
-            onClick={() => setPopupVisible((prev) => (prev === row.index ? null : row.index))}
+            onClick={() => setDisplayActionButton((prev) => (prev === row.index ? null : row.index))}
             className="text-gray-500"
           >
             <Image
@@ -167,7 +167,7 @@ export default function AllPatientsReport() {
               height={2}
             />
           </button>
-          {popupVisible === row.index && (
+          {displayActionButton === row.index && (
             <div className="absolute right-0 mt-2 w-32 bg-white border shadow rounded">
               {row.original.fileName && <button onClick={() => handleDownloadReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Download

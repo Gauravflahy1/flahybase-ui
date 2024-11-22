@@ -7,6 +7,7 @@ import { setEncryptedCookie } from "@/actions/setEncryptedCookie";
 import { toast } from "react-toastify";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 const validationSchema = Yup.object({
   code: Yup.string().required(
@@ -14,6 +15,7 @@ const validationSchema = Yup.object({
   ),
 });
 const Verift2fa = () => {
+  const router = useRouter()
   const t = useTranslations('AdminVerify2FA-QR')
   const formik = useFormik({
     initialValues: {
@@ -25,12 +27,12 @@ const Verift2fa = () => {
         const { code } = values;
         const email = sessionStorage.getItem("email");
         const data = await verify2fa(code, email);
-        setEncryptedCookie("auth_token", data.token);
-        setEncryptedCookie("user_type", "admin");
+       await setEncryptedCookie("auth_token", data.token);
+       await setEncryptedCookie("user_type", "admin");
         toast.success("Verification successful");
-        setTimeout(() => {
-          window.location.href = "/admin/dashboard";
-        }, 500);
+        // setTimeout(() => {
+          router.push("/admin/dashboard")
+        // }, 500);
 
       } catch (err) {
         console.error(err.message);
