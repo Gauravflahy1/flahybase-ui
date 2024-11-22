@@ -165,7 +165,8 @@ export default function SetPassword() {
             </PrimaryButton>
 
             <button
-              onClick={() => {
+              onClick={(e) => {
+                e.preventDefault();
                 router.push("/en/auth/login");
               }}
               className="w-full sm:min-w-[172px] h-[45.8px] bg-white whitespace-nowrap border border-primary text-primary text-base rounded-lg px-7 py-2 hover:text-white hover:bg-primary"

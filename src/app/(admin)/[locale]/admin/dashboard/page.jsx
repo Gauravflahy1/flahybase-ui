@@ -19,10 +19,10 @@ export default function Dashboard() {
   const [data, setData] = useState([]);
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
   const [reportId, setReportId] = useState(null);
-  const [specimen, setSpecimen] = useState('');
-  const t = useTranslations('AdminDashboard')
-  const specimenColumnsT = useTranslations('AdminDashboard.specimenColumns')
-  const reportColumnsT = useTranslations('AdminDashboard.latestReportsColumns')
+  const [specimen, setSpecimen] = useState("");
+  const t = useTranslations("AdminDashboard");
+  const specimenColumnsT = useTranslations("AdminDashboard.specimenColumns");
+  const reportColumnsT = useTranslations("AdminDashboard.latestReportsColumns");
 
   useEffect(() => {
     fetchAdminDashboard();
@@ -37,31 +37,35 @@ export default function Dashboard() {
     }
   };
 
-
-
   const specimenColumns = [
     {
-      Header: `${specimenColumnsT('name')}`, accessor: "user",
-      Cell: ({ value }) => (value?.first_name ?? "") + (value?.last_name ?? "") || "--",
+      Header: `${specimenColumnsT("name")}`,
+      accessor: "user",
+      Cell: ({ value }) =>
+        (value?.first_name ?? "") + (value?.last_name ?? "") || "--",
     },
     {
-      Header:`${specimenColumnsT('phoneNumber')}`, accessor: "user.contact",
+      Header: `${specimenColumnsT("phoneNumber")}`,
+      accessor: "user.contact",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: `${specimenColumnsT('date')}`, accessor: "createdAt",
-      Cell: ({ value }) => value ? formatDateToDDMMYYYY(value) : "--",
+      Header: `${specimenColumnsT("date")}`,
+      accessor: "createdAt",
+      Cell: ({ value }) => (value ? formatDateToDDMMYYYY(value) : "--"),
     },
     {
-      Header: `${specimenColumnsT('specimenID')}`, accessor: "specimenId",
+      Header: `${specimenColumnsT("specimenID")}`,
+      accessor: "specimenId",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: `${specimenColumnsT('customerFlahyID')}`, accessor: "user.flahybase_id",
+      Header: `${specimenColumnsT("customerFlahyID")}`,
+      accessor: "user.flahybase_id",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header:  `${specimenColumnsT('action')}`,
+      Header: `${specimenColumnsT("action")}`,
       accessor: "action",
       Cell: ({ row }) => (
         <div
@@ -90,23 +94,27 @@ export default function Dashboard() {
 
   const reportColumns = [
     {
-      Header: `${reportColumnsT('reports')}`, accessor: "fileName",
+      Header: `${reportColumnsT("reports")}`,
+      accessor: "fileName",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: `${reportColumnsT('date')}`, accessor: "createdAt",
-      Cell: ({ value }) => value ? formatDateToDDMMYYYY(value) : "--",
+      Header: `${reportColumnsT("date")}`,
+      accessor: "createdAt",
+      Cell: ({ value }) => (value ? formatDateToDDMMYYYY(value) : "--"),
     },
     {
-      Header: `${reportColumnsT('specimenID')}`, accessor: "specimenId",
+      Header: `${reportColumnsT("specimenID")}`,
+      accessor: "specimenId",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: `${reportColumnsT('customerFlahyID')}`, accessor: "user",
+      Header: `${reportColumnsT("customerFlahyID")}`,
+      accessor: "user",
       Cell: ({ value }) => value.flahybase_id || "--",
     },
     {
-      Header: `${reportColumnsT('action')}`,
+      Header: `${reportColumnsT("action")}`,
       accessor: "action",
       Cell: ({ row }) => (
         <div className="relative">
@@ -136,7 +144,10 @@ export default function Dashboard() {
               <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Share
               </button>
-              <button onClick={() => setReportId(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
+              <button
+                onClick={() => setReportId(row.original.id)}
+                className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100"
+              >
                 Delete
               </button>
             </div>
@@ -147,11 +158,10 @@ export default function Dashboard() {
   ];
 
   const handleModalToggle = (id) => {
-    console.log('id', id)
+    console.log("id", id);
     setSpecimen(id);
     setShowUploadReportModal((prev) => !prev);
   };
-
 
   const handleDelete = async () => {
     try {
@@ -160,11 +170,14 @@ export default function Dashboard() {
       });
       toast.success("Report deleted successfully!");
       setReportId(null);
-      fetchAdminDashboard()
+      fetchAdminDashboard();
     } catch (error) {
       toast.error(error.message || "Failed to delete.");
     }
   };
+
+  console.log({ data });
+
   return (
     <div className="h-screen bg-gray-100 p-4 space-y-6">
       {/* Stats Section */}
@@ -278,10 +291,7 @@ export default function Dashboard() {
           />
         }
       </Modal>
-      <Modal
-        show={!!reportId}
-        onClose={() => setReportId(null)}
-      >
+      <Modal show={!!reportId} onClose={() => setReportId(null)}>
         <ConfirmDeleteModal
           onClose={() => setReportId(null)}
           onConfirm={handleDelete}
