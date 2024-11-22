@@ -16,14 +16,10 @@ export default function UploadReport() {
   const webcamRef = useRef(null);
   const [imageCapture, setImageCapture] = useState("");
   const captureImage = () => {
-    console.log("capture image", webcamRef);
     const imageSrc = webcamRef?.current?.getScreenshot();
-    console.log({ imageSrc });
     if (imageSrc) setImageCapture(imageSrc);
     // You can send this image to your server or display it
   };
-
-  console.log({ imageCapture });
 
   return (
     <div className="p-6">
@@ -78,7 +74,7 @@ export default function UploadReport() {
         </div>
       </form>
 
-      {
+      {/* {
         <div>
           <Webcam
             audio={false}
@@ -95,7 +91,7 @@ export default function UploadReport() {
             )}
           </Webcam>
         </div>
-      }
+      } */}
     </div>
   );
 }
