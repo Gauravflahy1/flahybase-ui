@@ -26,6 +26,7 @@ const validationSchema = Yup.object({
 export default function LoginPage() {
   const t = useTranslations("AdminLogin");
   const [passwordVisible, setPasswordVisible] = useState(false);
+  console.log('passwordVisible', passwordVisible)
   const router = useRouter();
   const formik = useFormik({
     initialValues: {

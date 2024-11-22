@@ -28,12 +28,15 @@ const Verift2fa = () => {
         const email = sessionStorage.getItem("email");
         const data = await verify2fa(code, email);
         console.log('data', data)
-       await setEncryptedCookie("auth_token", data.token);
-       await setEncryptedCookie("user_type", "admin");
-        toast.success("Verification successful");
-        // setTimeout(() => {
+        if (data.errors) {
+
+          toast.error(data.errors[0].message)
+        } else {
+          await setEncryptedCookie("auth_token", data.token);
+          await setEncryptedCookie("user_type", "admin");
+          toast.success("Verification successful");
           router.push("/admin/dashboard")
-        // }, 500);
+        }
 
       } catch (err) {
         console.error(err.message);
@@ -65,7 +68,7 @@ const Verift2fa = () => {
               <label className="text-13 font-semibold text-lightBlack"> {t('codeLabel')}</label>
             </div>
             <input
-            name="code"
+              name="code"
               type='text'
               placeholder={t('placeholder')}
               className='border border-gray-300 rounded-lg px-4 py-2 w-full'
