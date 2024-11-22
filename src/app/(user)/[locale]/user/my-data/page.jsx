@@ -39,6 +39,11 @@ export default function MyData() {
       console.log(e);
     }
   };
+  const data = Array(10).fill({
+    fileName: "myData.pdf",
+    date: "Jun24,2024",
+    action: "⋮",
+  });
 
   return (
     <div className="p-8">
@@ -60,11 +65,7 @@ export default function MyData() {
         </button>
       </div>
       <div className="mt-4">
-        <TableComponent
-          columns={columns}
-          data={myDataList}
-          searchTerm={searchTerm}
-        />
+        <TableComponent columns={columns} data={data} searchTerm={searchTerm} />
       </div>
     </div>
   );
