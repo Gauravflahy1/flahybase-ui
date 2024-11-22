@@ -72,6 +72,7 @@ export default function TableComponent({
         if (newPage >= 0 && newPage < totalPages) {
             setCurrentPage(newPage);
         }
+        onPageChange(newPage)
     };
 
     const tableRows = showPagination ? page : rows;
@@ -158,7 +159,7 @@ export default function TableComponent({
                     </div>
 
                     {/* Entries per page */}
-                    {/* <div className="mt-4 flex justify-end">
+                    <div className="mt-4 flex justify-end">
                         <label>
                             {t('show')}{" "}
                             <select
@@ -174,7 +175,7 @@ export default function TableComponent({
                             </select>
                             {" "}{t('entries')}
                         </label>
-                    </div> */}
+                    </div>
                 </>
             )}
         </>
