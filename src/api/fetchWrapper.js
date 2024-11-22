@@ -37,7 +37,6 @@ const fetchWrapper = async (url, options = {}) => {
     const response = await fetch(fullUrl, config);
     // Check if the response is ok (status code in the range 200-299)
     if (!response.ok) {
-      console.log(response.json());
       // You can customize the error handling
       return await response.json();
       // throw new Error(error.message || "Something went wrong");
@@ -45,8 +44,6 @@ const fetchWrapper = async (url, options = {}) => {
 
     // If the response is not a void response (like a POST request), return the JSON
     if (response.status !== 204) {
-      console.log(response.json());
-
       return await response.json();
     }
 
