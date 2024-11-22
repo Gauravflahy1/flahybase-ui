@@ -4,7 +4,6 @@ import fetchWrapper from "@/api/fetchWrapper";
 
 export async function login(username, password, password_type) {
   const loginUrl = `/api/auth/user/login`;
-
   const response = await fetchWrapper(loginUrl, {
     method: "POST",
     body: JSON.stringify({ username, password, password_type }),
@@ -18,8 +17,6 @@ export async function changePasswordRequest(
   confirm_password
 ) {
   const changePasswordUrl = `/api/user/reset-password`;
-  console.log({ changePasswordUrl });
-
   const response = await fetchWrapper(changePasswordUrl, {
     method: "POST",
     body: JSON.stringify({ current_password, new_password, confirm_password }),

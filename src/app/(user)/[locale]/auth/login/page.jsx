@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import eyeClosedIcon from "@/ui/icons/eyeClosedIcon.svg";
 import eyeOpenIcon from "@/ui/icons/eyeOpenIcon.svg";
 import "../auth.css";
@@ -37,8 +37,13 @@ export default function PatientDashboardLogin() {
           values.password,
           loginType.password
         );
+
         if (response) {
           // Show success message or redirect to dashboard
+          if (response?.errors) {
+            toast.error(response?.errors[0].message);
+            return;
+          }
           toast.success(response.message);
           router.replace("/en/user/dashboard");
         }
@@ -56,7 +61,6 @@ export default function PatientDashboardLogin() {
     // Implement login with OTP logic here
     try {
       const sendOtpRequest = await verifyNumber(loggedInUser?.contact || "");
-      console.log({ sendOtpRequest });
       router.push("/en/auth/otp-verify");
     } catch (e) {
       console.log({ e });
@@ -125,6 +129,7 @@ export default function PatientDashboardLogin() {
             <hr className="w-1/3 border-gray-300" />
           </div>
           <button
+            disabled={!loggedInUser?.contact}
             onClick={(e) => handleLoginWithOtp(e)}
             className="w-full border border-lightBlack text-lightBlack py-2 rounded-md font-semibold hover:bg-lightBlack hover:text-white transition"
           >

@@ -7,8 +7,9 @@ import * as Yup from "yup";
 import { checkLoginType } from "@/actions/userLogin/checkLoginType";
 import "../auth.css";
 import { setCookieInClient } from "@/utils/functions/getCookieInClient";
-import { loginType } from "@/utils/constants";
 import { toast } from "react-toastify";
+import { useState } from "react";
+import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 
 const validationSchema = Yup.object({
   reportIdOrPhone: Yup.string().required(
@@ -19,22 +20,23 @@ const validationSchema = Yup.object({
 export default function LoginPage() {
   const currentYear = new Date().getFullYear();
   const router = useRouter();
+  const [isLoading, setIsLoading] = useState(false);
   const formik = useFormik({
     initialValues: {
       reportIdOrPhone: "",
     },
     validationSchema,
     onSubmit: async (values) => {
+      setIsLoading(true);
       try {
         const { reportIdOrPhone } = values;
         const data = await checkLoginType(reportIdOrPhone);
-
         if (data?.errors) {
           toast.error(data.errors[0]?.message);
           return;
         }
         if (data?.token && data?.user) {
-          localStorage.setItem("token", data?.token);
+          // localStorage.setItem("token", data?.token);
           setCookieInClient("auth_token", data?.token);
           setCookieInClient("user", JSON.stringify(data?.user));
         }
@@ -46,6 +48,8 @@ export default function LoginPage() {
         router.push(urlToRedirect);
       } catch (err) {
         toast.error(err.message);
+      } finally {
+        setIsLoading(false);
       }
     },
   });
@@ -94,7 +98,7 @@ export default function LoginPage() {
             type="submit"
             className="w-full bg-green-600 text-white py-2 rounded-lg"
           >
-            Continue
+            {isLoading ? <CircularProgressLoader /> : "Continue"}
           </PrimaryButton>
         </form>
       </div>
