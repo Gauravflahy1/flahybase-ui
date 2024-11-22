@@ -4,12 +4,14 @@ import { useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 
 export default function LanguageSwitcher() {
-    const [isOpen, setIsOpen] = useState(false);
     const router = useRouter();
     const pathname = usePathname();
     const t = useTranslations('LanguageSwitch')
+    const languageNameCookie = getCookieInClient("NEXT_LOCALE");
+    const [isOpen, setIsOpen] = useState(false);
 
     const languages = [
         { code: "en", name: "English" },
@@ -27,6 +29,7 @@ export default function LanguageSwitcher() {
     ];
 
     const handleLanguageChange = (code) => {
+
         // Extract current path without locale
         const [, currentLocale, ...restPath] = pathname.split("/");
         const newPath = `/${code}/${restPath.join("/")}`;
@@ -70,6 +73,7 @@ export default function LanguageSwitcher() {
                             <input
                                 type="radio"
                                 id={lang.code}
+                                checked={languageNameCookie === lang.code}
                                 name="language"
                                 className="w-4 h-4"
                                 onChange={() => handleLanguageChange(lang.code)}

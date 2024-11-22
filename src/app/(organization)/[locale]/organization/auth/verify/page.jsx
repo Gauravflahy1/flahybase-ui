@@ -8,6 +8,7 @@ import { verify2fa } from "@/actions/userLogin/2faVerification";
 import { setEncryptedCookie } from "@/actions/setEncryptedCookie";
 import { toast } from "react-toastify";
 import storageUtils from "@/utils/functions/storageUtils";
+import Image from "next/image";
 
 const validationSchema = Yup.object({
     code: Yup.string().required("Code is required"),
@@ -53,7 +54,7 @@ const Verify2fa = () => {
                 {/* QR Code Section */}
                 <div className="flex items-center justify-center mb-6">
                     {qrCodeDataUrl ? (
-                        <img
+                        <Image
                             src={qrCodeDataUrl}
                             alt="QR Code"
                             className="w-[200px] h-[200px]"

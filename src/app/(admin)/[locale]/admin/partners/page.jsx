@@ -127,7 +127,7 @@ export default function PatientsList() {
 
   // Filtered data based on search term
   const filteredData = (data ?? []).filter((item) =>
-    item?.email?.toLowerCase()?.includes(searchTerm.toLowerCase())
+    item?.contact?.toLowerCase()?.includes(searchTerm.toLowerCase())
   );
   const handleNewPartner = () => router.push("/admin/partners/addPartner");
 
