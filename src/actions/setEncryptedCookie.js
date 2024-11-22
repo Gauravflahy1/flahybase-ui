@@ -20,5 +20,5 @@ export async function setEncryptedCookie(name, value) {
 export const getServerCookie = async (name) => {
   const cookieStore = await cookies();
   const token = await cookieStore.get(name);
-  return token.value;
+  return token?.value || null;
 };
