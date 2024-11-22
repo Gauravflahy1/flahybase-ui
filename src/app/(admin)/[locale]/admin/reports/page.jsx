@@ -20,7 +20,7 @@ export default function AllPatientsReport() {
   const [popupVisible, setPopupVisible] = useState(null);
   const [pageSize, setPageSize] = useState(5);
   const [pageIndex, setPageIndex] = useState(1);
-  const [isModalOpen, setModalOpen] = useState(null);
+  const [reportId, setReportId] = useState(null);
   const [totalRecords, setTotalRecords] = useState(0);
 
   useEffect(() => {
@@ -52,11 +52,11 @@ export default function AllPatientsReport() {
 
   const handleDelete = async () => {
     try {
-      await fetchWrapper(`/api/report/${isModalOpen}`, {
+      await fetchWrapper(`/api/report/${reportId}`, {
         method: "DELETE",
       });
       toast.success("Report deleted successfully!");
-      setModalOpen(null);
+      setReportId(null);
       fetchReports()
     } catch (error) {
       toast.error(error.message || "Failed to delete.");
@@ -123,7 +123,7 @@ export default function AllPatientsReport() {
               <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Share
               </button>
-              <button onClick={() => setModalOpen(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
+              <button onClick={() => setReportId(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
                 Delete
               </button>
             </div>
@@ -178,11 +178,11 @@ export default function AllPatientsReport() {
         </div>
       </div>
       <Modal
-        show={!!isModalOpen}
-        onClose={() => setModalOpen(null)}
+        show={!!reportId}
+        onClose={() => setReportId(null)}
       >
         <ConfirmDeleteModal
-          onClose={() => setModalOpen(null)}
+          onClose={() => setReportId(null)}
           onConfirm={handleDelete}
         />
       </Modal>

@@ -18,7 +18,7 @@ export default function Dashboard() {
   const [searchReports, setSearchReports] = useState("");
   const [data, setData] = useState([]);
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
-  const [isModalOpen, setModalOpen] = useState(null);
+  const [reportId, setReportId] = useState(null);
   const [specimenId, setSpecimenId] = useState('');
   const t = useTranslations('AdminDashboard')
 
@@ -127,7 +127,7 @@ export default function Dashboard() {
               <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Share
               </button>
-              <button onClick={() => setModalOpen(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
+              <button onClick={() => setReportId(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
                 Delete
               </button>
             </div>
@@ -145,11 +145,11 @@ export default function Dashboard() {
 
   const handleDelete = async () => {
     try {
-      await fetchWrapper(`/api/report/${isModalOpen}`, {
+      await fetchWrapper(`/api/report/${reportId}`, {
         method: "DELETE",
       });
       toast.success("Report deleted successfully!");
-      setModalOpen(null);
+      setReportId(null);
       fetchAdminDashboard()
     } catch (error) {
       toast.error(error.message || "Failed to delete.");
@@ -244,11 +244,11 @@ export default function Dashboard() {
         {<UploadTestReportForm onClose={handleModalToggle} specimenId={specimenId} />}
       </Modal>
       <Modal
-        show={!!isModalOpen}
-        onClose={() => setModalOpen(null)}
+        show={!!reportId}
+        onClose={() => setReportId(null)}
       >
         <ConfirmDeleteModal
-          onClose={() => setModalOpen(null)}
+          onClose={() => setReportId(null)}
           onConfirm={handleDelete}
         />
       </Modal>
