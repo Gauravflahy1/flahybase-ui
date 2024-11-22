@@ -99,7 +99,15 @@
       "currentMonth": "Current Month"
     },
     "searchPartnersText": "Search Phone No...",
-    "addNewpartnerButtonText": "Add New Partner"
+    "addNewpartnerButtonText": "Add New Partner",
+    "AdminPartnersTableColumns": {
+      "partner": "Partner",
+      "patients": "Patients",
+      "phone": "Phone No.",
+      "email": "Email",
+      "location": "Location",
+      "action": "Action"
+    }
   },
   "AdminAccountSettings": {
     "heading": "Account Settings",

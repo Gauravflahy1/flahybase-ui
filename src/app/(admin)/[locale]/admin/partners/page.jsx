@@ -15,6 +15,7 @@ import { useRouter } from "next/navigation";
 export default function PatientsList() {
   const router = useRouter()
   const t = useTranslations('AdminPartners')
+  const partnerColumnT = useTranslations('AdminPartners.AdminPartnersTableColumns')
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedFilter, setSelectedFilter] = useState("Current Week");
   const [isClient, setIsClient] = useState(false);
@@ -24,6 +25,7 @@ export default function PatientsList() {
   const [pageIndex, setPageIndex] = useState(1);
   const [totalRecords, setTotalRecords] = useState(0);
   const [partnerId, setPartnerId] = useState(null);
+  
   useEffect(() => {
     setIsClient(true);
   }, []);
@@ -57,35 +59,38 @@ export default function PatientsList() {
       toast.error(error.message || "Failed to delete.");
     }
   };
-
+  
+  
+  
   const columns = [
     {
-      Header: "Partners",
+      Header: `${partnerColumnT('partner')}`
+,
       accessor: "first_name",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Patients",
+      Header: `${partnerColumnT('patients')}`,
       accessor: "lab_users_count",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Phone No.",
+      Header: `${partnerColumnT('phone')}`,
       accessor: "contact",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Email",
+      Header: `${partnerColumnT('email')}`,
       accessor: "email",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Location",
+      Header: `${partnerColumnT('location')}`,
       accessor: "location",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Action",
+      Header: `${partnerColumnT('action')}`,
       accessor: "action",
       Cell: ({ row }) => (
         <div className="relative">

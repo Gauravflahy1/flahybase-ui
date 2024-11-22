@@ -42,11 +42,11 @@ export default function Dashboard() {
 
   const specimenColumns = [
     {
-      Header: `${specimenColumnsT('name')}`, accessor: "name",
-      Cell: ({ value }) => value || "--",
+      Header: `${specimenColumnsT('name')}`, accessor: "user",
+      Cell: ({ value }) => value?.first_name + value?.last_name || "--",
     },
     {
-      Header:`${specimenColumnsT('phoneNumber')}`, accessor: "phone",
+      Header:`${specimenColumnsT('phoneNumber')}`, accessor: "user.contact",
       Cell: ({ value }) => value || "--",
     },
     {
@@ -58,8 +58,8 @@ export default function Dashboard() {
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: `${specimenColumnsT('customerFlahyID')}`, accessor: "user",
-      Cell: ({ value }) => value.flahybase_id || "--",
+      Header: `${specimenColumnsT('customerFlahyID')}`, accessor: "user.flahybase_id",
+      Cell: ({ value }) => value || "--",
     },
     {
       Header:  `${specimenColumnsT('action')}`,
