@@ -49,13 +49,9 @@ export default function OTPVerification() {
 
   const handleResenOtp = async (e) => {
     e.preventDefault();
-    console.log({ loggedInUser });
-
     try {
       const reSendOtpRequest = await verifyNumber(loggedInUser?.contact).then(
         (res) => {
-          console.log({ res });
-
           if (res.errors) {
             setError(res.errors[0].message);
             return;
