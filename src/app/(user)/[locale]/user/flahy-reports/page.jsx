@@ -24,7 +24,7 @@ export default function FlahyRecoveryReports() {
   const fetchReports = async () => {
     try {
       const response = await fetchWrapper(`/api/report/report-list`);
-      const { data, message, meta } = await response.json();
+      const { data, message, meta } = await response;
       setreportList(data);
     } catch (e) {
       console.log(e);

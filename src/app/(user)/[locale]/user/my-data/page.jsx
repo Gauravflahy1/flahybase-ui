@@ -1,10 +1,12 @@
 "use client";
 import TableComponent from "@/utils/Table";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "../user.css";
+import fetchWrapper from "@/api/fetchWrapper";
 
 export default function MyData() {
   const [searchTerm, setSearchTerm] = useState("");
+  const [myDataList, setMyDataList] = useState([]);
   const columns = [
     { Header: "Reports", accessor: "report" },
     { Header: "Date", accessor: "date" },
@@ -15,6 +17,20 @@ export default function MyData() {
     date: "Jun24,2024",
     action: "⋮",
   });
+
+  useEffect(() => {
+    fetchMyData();
+  }, []);
+
+  const fetchMyData = async () => {
+    try {
+      const response = await fetchWrapper(`/api/report/report-list`);
+      const { data, message, meta } = await response;
+      setMyDataList(data);
+    } catch (e) {
+      console.log(e);
+    }
+  };
 
   return (
     <div className="p-8">

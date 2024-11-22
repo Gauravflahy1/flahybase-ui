@@ -6,14 +6,14 @@ import Image from "next/image";
 import { useState } from "react";
 import { login } from "@/actions/userLogin/login";
 import { loginType } from "@/utils/constants";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 export default function OTPVerification() {
   const currentYear = new Date().getFullYear();
   const [loading, setLoading] = useState(false);
   const searchParams = useSearchParams();
   const username = searchParams.get("username");
-
+  const router = useRouter();
   const formik = useFormik({
     initialValues: {
       otp: "",
@@ -29,8 +29,10 @@ export default function OTPVerification() {
         const response = await login(username, values.otp, loginType.otp);
         // Handle success response
         alert("OTP Verified Successfully!");
+        router.push("en/user/dashboard");
       } catch (error) {
         // Handle error response
+        console.log({ error });
         alert("Verification Failed. Please try again.");
       } finally {
         setLoading(false);

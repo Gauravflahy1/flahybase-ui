@@ -1,3 +1,4 @@
+import { getServerCookie } from "@/actions/setEncryptedCookie";
 import { decryptData } from "@/utils/functions/encryption";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 
@@ -9,6 +10,7 @@ const fetchWrapper = async (url, options = {}) => {
 
   // Get the authToken from cookies
   const authTokenCookie = getCookieInClient("auth_token");
+  const serverAuthToken = await getServerCookie("auth_token");
   const decodedEncryptedToken = decodeURIComponent(authTokenCookie);
   const authToken =
     decodedEncryptedToken && applicationEnvironment === "production"
@@ -21,7 +23,9 @@ const fetchWrapper = async (url, options = {}) => {
       "Content-Type": "application/json",
       "ngrok-skip-browser-warning": "69420",
       // Add authToken if available
-      ...(authToken && { Authorization: `Bearer ${authToken}` }),
+      ...(authToken
+        ? { Authorization: `Bearer ${authToken}` }
+        : { Authorization: `Bearer ${serverAuthToken}` }),
       ...options.headers, // Include any additional headers passed in options
     },
   };
@@ -40,7 +44,7 @@ const fetchWrapper = async (url, options = {}) => {
 
     // If the response is not a void response (like a POST request), return the JSON
     if (response.status !== 204) {
-      return response;
+      return await response.json();
     }
 
     return null; // For responses like 204 No Content

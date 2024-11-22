@@ -4,7 +4,10 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Formik, Form, Field, ErrorMessage } from "formik";
-import { passwordValidationSchema, profileValidationSchema } from "@/utils/validationSchemas/account-settings-schema";
+import {
+  passwordValidationSchema,
+  profileValidationSchema,
+} from "@/utils/validationSchemas/account-settings-schema";
 import fetchWrapper from "@/api/fetchWrapper";
 import eyeClosedIcon from "@/ui/icons/eyeClosedIcon.svg";
 import eyeOpenIcon from "@/ui/icons/eyeOpenIcon.svg";
@@ -14,21 +17,18 @@ export default function AccountSettings() {
   const t = useTranslations("AdminAccountSettings");
   const [activeTab, setActiveTab] = useState("profile");
   const router = useRouter();
-  const [userData, setUserData] = useState({})
+  const [userData, setUserData] = useState({});
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   useEffect(() => {
-    activeTab === "profile" && fetchUserDetails()
-  }, [activeTab])
+    activeTab === "profile" && fetchUserDetails();
+  }, [activeTab]);
 
   const fetchUserDetails = async () => {
     try {
-      const response = await fetchWrapper(
-        `/api/user/profile`
-      );
-      const data = await response.json();
-      setUserData(data?.user)
+      const data = await fetchWrapper(`/api/user/profile`);
+      setUserData(data?.user);
     } catch (error) {
       console.error("Error during GET request:", error);
     }
@@ -36,31 +36,25 @@ export default function AccountSettings() {
 
   const updateUserDetails = async (values) => {
     try {
-      const response = await fetchWrapper(
-        `/api/user/${userData.id}`,
-        {
-          method: "PUT",
-          body: JSON.stringify(values),
-        }
-      );
+      const response = await fetchWrapper(`/api/user/${userData.id}`, {
+        method: "PUT",
+        body: JSON.stringify(values),
+      });
       if (response.status === 200) {
-        toast.success(response.message)
+        toast.success(response.message);
       }
     } catch (error) {
-      console.error("Error during POST request:", error); // Handle any errors
+      console.error("Error during PUT request:", error); // Handle any errors
     }
-  }
+  };
   const resetPassword = async (values) => {
     try {
-      const response = await fetchWrapper(
-        `/api/user/reset-password`,
-        {
-          method: "POST",
-          body: JSON.stringify(values),
-        }
-      );
+      const response = await fetchWrapper(`/api/user/reset-password`, {
+        method: "POST",
+        body: JSON.stringify(values),
+      });
       if (response.status === 200) {
-        toast.success(response.message)
+        toast.success(response.message);
         setTimeout(() => {
           sessionStorage.clear();
           document.cookie =
@@ -69,13 +63,12 @@ export default function AccountSettings() {
             "auth_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
           router.refresh();
         }, 500);
-
       }
     } catch (error) {
       console.error("Error during POST request:", error); // Handle any errors
     }
-    // 
-  }
+    //
+  };
 
   return (
     <div className="min-h-screen bg-gray-100 flex flex-col gap-4 p-4 flex justify-center items-center text-black">
@@ -92,8 +85,9 @@ export default function AccountSettings() {
         <div className="pl-4 flex border-b mb-4">
           <button
             onClick={() => setActiveTab("profile")}
-            className={`text-center p-2 ${activeTab === "profile" ? "border-green-500 border-b-2" : ""
-              }`}
+            className={`text-center p-2 ${
+              activeTab === "profile" ? "border-green-500 border-b-2" : ""
+            }`}
           >
             <span className="inline-flex items-center">
               <span className="mr-2">
@@ -104,10 +98,11 @@ export default function AccountSettings() {
           </button>
           <button
             onClick={() => setActiveTab("change-password")}
-            className={`text-center p-2 ${activeTab === "change-password"
-              ? "border-green-500 border-b-2"
-              : ""
-              }`}
+            className={`text-center p-2 ${
+              activeTab === "change-password"
+                ? "border-green-500 border-b-2"
+                : ""
+            }`}
           >
             <span className="inline-flex items-center">
               <span className="mr-2">
@@ -125,7 +120,11 @@ export default function AccountSettings() {
 
         {activeTab === "profile" && (
           <Formik
-            initialValues={{ first_name: userData?.first_name ?? '', contact: userData?.contact ?? "", email: userData?.email ?? "" }}
+            initialValues={{
+              first_name: userData?.first_name ?? "",
+              contact: userData?.contact ?? "",
+              email: userData?.email ?? "",
+            }}
             enableReinitialize
             validationSchema={profileValidationSchema}
             onSubmit={(values) => {
@@ -146,7 +145,7 @@ export default function AccountSettings() {
                     htmlFor="first_name"
                     className="block text-sm font-medium text-gray-700"
                   >
-                    {t('Profile.form.name')}
+                    {t("Profile.form.name")}
                   </label>
                   <Field
                     name="first_name"
@@ -165,7 +164,7 @@ export default function AccountSettings() {
                     htmlFor="contact"
                     className="block text-sm font-medium text-gray-700"
                   >
-                    {t('Profile.form.phone')}
+                    {t("Profile.form.phone")}
                   </label>
                   <Field
                     name="contact"
@@ -184,7 +183,7 @@ export default function AccountSettings() {
                     htmlFor="email"
                     className="block text-sm font-medium text-gray-700"
                   >
-                    {t('Profile.form.email')}
+                    {t("Profile.form.email")}
                   </label>
                   <Field
                     name="email"
@@ -203,7 +202,7 @@ export default function AccountSettings() {
                     type="submit"
                     className="bg-green-500 text-white font-medium px-6 py-2 rounded hover:bg-green-600"
                   >
-                    {t('Profile.saveButton')}
+                    {t("Profile.saveButton")}
                   </button>
                 </div>
               </Form>
@@ -220,12 +219,10 @@ export default function AccountSettings() {
             }}
             validationSchema={passwordValidationSchema}
             onSubmit={(values) => {
-              resetPassword(values)
+              resetPassword(values);
             }}
           >
             {() => {
-
-
               return (
                 <Form className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
                   <div className="flex flex-col gap-2">
@@ -238,7 +235,9 @@ export default function AccountSettings() {
                     <Field
                       name="current_password"
                       type="password"
-                      placeholder={t("ChangePassword.currentPasswordPlaceholder")}
+                      placeholder={t(
+                        "ChangePassword.currentPasswordPlaceholder"
+                      )}
                       className="border p-2 rounded w-full"
                     />
                     <ErrorMessage
@@ -267,10 +266,9 @@ export default function AccountSettings() {
                         className="absolute inset-y-0 right-3 flex items-center text-gray-500"
                         onClick={() => setShowNewPassword(!showNewPassword)}
                       >
-
                         <Image
                           src={showNewPassword ? eyeOpenIcon : eyeClosedIcon}
-                          alt='Toggle Password Visibility'
+                          alt="Toggle Password Visibility"
                           width={18}
                           height={18}
                         />
@@ -294,18 +292,23 @@ export default function AccountSettings() {
                       <Field
                         name="confirm_password"
                         type={showConfirmPassword ? "text" : "password"}
-                        placeholder={t("ChangePassword.confirmPasswordPlaceholder")}
+                        placeholder={t(
+                          "ChangePassword.confirmPasswordPlaceholder"
+                        )}
                         className="border p-2 rounded w-full"
                       />
                       <button
                         type="button"
                         className="absolute inset-y-0 right-3 flex items-center text-gray-500"
-                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                        onClick={() =>
+                          setShowConfirmPassword(!showConfirmPassword)
+                        }
                       >
-
                         <Image
-                          src={showConfirmPassword ? eyeOpenIcon : eyeClosedIcon}
-                          alt='Toggle Password Visibility'
+                          src={
+                            showConfirmPassword ? eyeOpenIcon : eyeClosedIcon
+                          }
+                          alt="Toggle Password Visibility"
                           width={18}
                           height={18}
                         />

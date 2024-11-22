@@ -1,23 +1,18 @@
 "use server";
 
-export async function verifyNumber(payload, token) {
-  const sentOtpRequest = `${process.env.NEXT_PUBLIC_API_URL}/api/auth/user/send-otp`;
+import fetchWrapper from "@/api/fetchWrapper";
 
-  const response = await fetch(sentOtpRequest, {
+export async function verifyNumber(payload) {
+  const sentOtpRequesturl = `/api/auth/user/send-otp`;
+  const response = await fetchWrapper(sentOtpRequesturl, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "ngrok-skip-browser-warning": "69420",
-      Authorization: `Bearer ${token}`,
-    },
     body: JSON.stringify({ contact: payload }),
   });
-  const data = await response.json();
-  return data;
+  return response;
 }
 
-export async function saveMissingFields(payload, token) {
-  const saveUserDetailsRequest = `${process.env.NEXT_PUBLIC_API_URL}/api/user/save-missing-details`;
+export async function saveMissingFields(payload) {
+  const saveUserDetailsRequest = `/api/user/save-missing-details`;
   const requestedPayload = {
     first_name: payload.firstName,
     middle_name: payload.middleName,
@@ -30,16 +25,10 @@ export async function saveMissingFields(payload, token) {
     otp: payload.otp,
   };
 
-  const response = await fetch(saveUserDetailsRequest, {
+  const response = await fetchWrapper(saveUserDetailsRequest, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "ngrok-skip-browser-warning": "69420",
-      Authorization: `Bearer ${token}`,
-    },
     body: JSON.stringify(requestedPayload),
   });
 
-  const data = await response.json();
-  return data;
+  return response;
 }

@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import React, { useState } from "react";
 import eyeClosedIcon from "@/ui/icons/eyeClosedIcon.svg";
 import eyeOpenIcon from "@/ui/icons/eyeOpenIcon.svg";
@@ -9,10 +9,13 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { login } from "@/actions/userLogin/login";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
-import { login_type } from "@/utils/constants";
+import { loginType } from "@/utils/constants";
+import { toast } from "react-toastify";
+import { verifyNumber } from "@/actions/userLogin/verifyNumber";
 
 export default function PatientDashboardLogin() {
-  const loggedInUser = getCookieInClient("user");
+  const loggedInUser = JSON.parse(getCookieInClient("user"));
+  const router = useRouter();
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [loadin, setLoading] = useState(false);
   const searchParams = useSearchParams();
@@ -30,16 +33,15 @@ export default function PatientDashboardLogin() {
       setLoading(true);
       try {
         const response = await login(
-          loggedInUser.contact,
+          loggedInUser?.contact,
           values.password,
-          login_type.password
+          loginType.password
         );
         if (response) {
           // Show success message or redirect to dashboard
           toast.success(response.message);
           router.push("/en/user/dashboard");
         }
-
         // Reset form
       } catch (error) {
         // Handle error response
@@ -49,6 +51,15 @@ export default function PatientDashboardLogin() {
     },
   });
 
+  const handleLoginWithOtp = async () => {
+    // Implement login with OTP logic here
+    try {
+      const sendOtpRequest = await verifyNumber(loggedInUser?.contact || "");
+      router.push("/en/auth/otp-verify");
+    } catch (e) {
+      console.log({ e });
+    }
+  };
   return (
     <div className='flex min-h-screen h-auto items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>
       <div className="rounded-xl px-8 py-10 w-[calc(100%-30px)] max-w-[441px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
@@ -111,7 +122,10 @@ export default function PatientDashboardLogin() {
             <span className="text-gray-500 text-sm">OR</span>
             <hr className="w-1/3 border-gray-300" />
           </div>
-          <button className="w-full border border-lightBlack text-lightBlack py-2 rounded-md font-semibold hover:bg-lightBlack hover:text-white transition">
+          <button
+            onClick={() => handleLoginWithOtp()}
+            className="w-full border border-lightBlack text-lightBlack py-2 rounded-md font-semibold hover:bg-lightBlack hover:text-white transition"
+          >
             Login with OTP
           </button>
         </form>

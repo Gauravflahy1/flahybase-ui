@@ -33,7 +33,6 @@ export default function Signup() {
   const [error, setError] = useState("");
   const [otpSentStatus, setOtpSentStatus] = useState("");
   const [otp, setOtp] = useState("");
-  const authToken = localStorage.getItem("token");
   const loggedInUser = JSON.parse(getCookieInClient("user"));
 
   // useEffect
@@ -62,24 +61,21 @@ export default function Signup() {
     }
     if (formData?.phoneNumber && isValidPhoneNumber(formData.phoneNumber)) {
       try {
-        const sendOtpRequest = await verifyNumber(
-          formData.phoneNumber,
-          authToken
-        ).then((res) => {
-          console.log({ res });
+        const sendOtpRequest = await verifyNumber(formData.phoneNumber).then(
+          (res) => {
+            if (res.errors) {
+              setError(res.errors[0].message);
+              return;
+            }
 
-          if (res.errors) {
-            setError(res.errors[0].message);
-            return;
+            setOtpSentStatus(res.message);
+            setFormData({
+              ...formData,
+              otp: res.otp,
+            });
+            setOtp(res.otp);
           }
-
-          setOtpSentStatus(res.message);
-          setFormData({
-            ...formData,
-            otp: res.otp,
-          });
-          setOtp(res.otp);
-        });
+        );
       } catch (err) {
         console.log({ err });
       }
@@ -103,16 +99,14 @@ export default function Signup() {
     event.preventDefault();
     // API Call to save user details
     try {
-      const saveUserDetailsrequest = await saveMissingFields(
-        formData,
-        authToken
-      ).then((response) => {
-        console.log({ response });
-        toast.success(response.message);
-        // setCookieInClient("user_type", "user");
-        // Redirect to reset password page
-        router.push("/en/auth/set-password");
-      });
+      const saveUserDetailsrequest = await saveMissingFields(formData).then(
+        (response) => {
+          toast.success(response.message);
+          // setCookieInClient("user_type", "user");
+          // Redirect to reset password page
+          router.push("/en/auth/set-password");
+        }
+      );
     } catch (error) {
       console.log({ error });
     }

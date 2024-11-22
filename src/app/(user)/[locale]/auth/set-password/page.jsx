@@ -6,13 +6,11 @@ import eyeOpenIcon from "@/ui/icons/eyeOpenIcon.svg";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { setPasswordApiRequest } from "@/actions/userLogin/setPassword";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 
 export default function SetPassword() {
-  const authToken = getCookieInClient("auth_token");
   const router = useRouter();
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [cnfrmPasswordVisible, setCnfrmPasswordVisible] = useState(false);
@@ -23,16 +21,6 @@ export default function SetPassword() {
   });
 
   // Functions
-  //function for save new password request
-  const handleSetPassword = () => {
-    if (!formData.newPassword || !formData.confirmPassword) {
-      return;
-    }
-    try {
-    } catch (err) {
-      console.log({ err });
-    }
-  };
 
   const formik = useFormik({
     initialValues: {
@@ -48,13 +36,10 @@ export default function SetPassword() {
     onSubmit: async (values) => {
       setLoading(true);
       try {
-        const response = await setPasswordApiRequest(
-          {
-            newPassword: values.newPassword,
-            confirmPassword: values.confirmPassword,
-          },
-          authToken
-        );
+        const response = await setPasswordApiRequest({
+          newPassword: values.newPassword,
+          confirmPassword: values.confirmPassword,
+        });
         if (response) {
           // Show success message or redirect to dashboard
           // Reset form
@@ -64,7 +49,7 @@ export default function SetPassword() {
           }
 
           toast.success(response.message);
-          router.push("/en/user/dashboard");
+          router.push("/en/auth/login");
         }
 
         // Reset form
@@ -181,7 +166,7 @@ export default function SetPassword() {
 
             <button
               onClick={() => {
-                router.push("/en/user/dashboard");
+                router.push("/en/auth/login");
               }}
               className="w-full sm:min-w-[172px] h-[45.8px] bg-white whitespace-nowrap border border-primary text-primary text-base rounded-lg px-7 py-2 hover:text-white hover:bg-primary"
             >

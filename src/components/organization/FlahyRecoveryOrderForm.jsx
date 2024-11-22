@@ -11,8 +11,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
   useEffect(() => {
     const fetchCancerTypes = async () => {
       try {
-        const response = await fetchWrapper(`/api/user/get-cancer-types`);
-        const data = await response.json();
+        const data = await fetchWrapper(`/api/user/get-cancer-types`);
         setCancerTypes(data?.data || []); // Handle undefined `data`
       } catch (error) {
         console.error("Error fetching cancer types:", error);
@@ -60,7 +59,10 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             <InputField name="Middle Name" type="text" />
             <InputField name="Last Name" type="text" />
             <InputField name="Email" type="email" />
-            <Select label="Select Gender" options={["Male", "Female", "Other"]} />
+            <Select
+              label="Select Gender"
+              options={["Male", "Female", "Other"]}
+            />
             <InputField name="Date of Birth" type="date" />
           </div>
 
