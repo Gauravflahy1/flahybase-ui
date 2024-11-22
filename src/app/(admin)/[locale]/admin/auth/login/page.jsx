@@ -45,14 +45,10 @@ export default function LoginPage() {
         if (data.is2FaEnableMissing) {
           sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
           sessionStorage.setItem("email", email);
-          setTimeout(() => {
-            window.location.href = "/admin/auth/verify";
-          }, 500);
+          router.replace("/admin/auth/verify");
         } else if (data.token) {
           sessionStorage.setItem("email", email);
-          setTimeout(() => {
-            window.location.href = "/admin/auth/verify";
-          }, 500);
+          router.replace("/admin/dashboard");
         }
       } catch (err) {
         toast.error(err.message);
