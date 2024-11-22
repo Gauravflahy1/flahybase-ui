@@ -25,16 +25,13 @@ export default function Dashboard() {
   const reportColumnsT = useTranslations('AdminDashboard.latestReportsColumns')
 
   useEffect(() => {
-    fetchAdminDashboard()
-  }, [])
+    fetchAdminDashboard();
+  }, []);
 
   const fetchAdminDashboard = async () => {
     try {
-      const response = await fetchWrapper(
-        `/api/admin/dashboard`
-      );
-      const data = await response.json();
-      setData(data)
+      const data = await fetchWrapper(`/api/admin/dashboard`);
+      setData(data);
     } catch (error) {
       console.error("Error during GET request:", error);
     }
@@ -67,24 +64,27 @@ export default function Dashboard() {
       Cell: ({ row }) => (
         <div
           onClick={() => handleModalToggle(row?.original?.specimenId)}
-          className='text-green-600'>
-          + {t('reportText')}
+          className="text-green-600"
+        >
+          + {t("reportText")}
         </div>
       ),
     },
   ];
   const handleDownloadReport = async (path) => {
-    const pathArray = path.filePath.split('/')
+    const pathArray = path.filePath.split("/");
     try {
-      const response = await fetchWrapper(`/api/report/downloads/reports/${pathArray[pathArray.length - 1]}`);
+      const response = await fetchWrapper(
+        `/api/report/downloads/reports/${pathArray[pathArray.length - 1]}`
+      );
       // Convert the response to a Blob
       const blob = await response.blob();
-      downloadBlob(blob, path.fileName)
+      downloadBlob(blob, path.fileName);
       toast.success("Report downloaded successfully!");
     } catch (error) {
       toast.error(error.message || "Failed to delete.");
     }
-  }
+  };
 
   const reportColumns = [
     {
@@ -123,9 +123,14 @@ export default function Dashboard() {
           </button>
           {popupVisible === row.index && (
             <div className="absolute right-0 mt-1 w-32 bg-white border shadow rounded">
-              {row.original.fileName && <button onClick={() => handleDownloadReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
-                Download
-              </button>}
+              {row.original.fileName && (
+                <button
+                  onClick={() => handleDownloadReport(row.original)}
+                  className="block w-full px-4 py-2 text-left hover:bg-gray-100"
+                >
+                  Download
+                </button>
+              )}
               <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Share
               </button>
@@ -140,9 +145,8 @@ export default function Dashboard() {
   ];
 
   const handleModalToggle = (id) => {
-    setSpecimenId(id)
+    setSpecimenId(id);
     setShowUploadReportModal((prev) => !prev);
-
   };
 
   const handleDelete = async () => {
@@ -158,60 +162,62 @@ export default function Dashboard() {
     }
   };
   return (
-    <div className='h-screen bg-gray-100 p-4 space-y-6'>
+    <div className="h-screen bg-gray-100 p-4 space-y-6">
       {/* Stats Section */}
-      <div className='h-[118px] grid grid-cols-4 gap-4 max-h-fit'>
+      <div className="h-[118px] grid grid-cols-4 gap-4 max-h-fit">
         {[
           {
-            title: `${t('patientsTitle')}`, value: `${data?.totalPatients ?? 0}`, color: "text-green-600",
-            logoSrc: '/images/dashboard-patient.svg'
+            title: `${t("patientsTitle")}`,
+            value: `${data?.totalPatients ?? 0}`,
+            color: "text-green-600",
+            logoSrc: "/images/dashboard-patient.svg",
           },
           {
-            title: `${t('reportsTitle')}`,
+            title: `${t("reportsTitle")}`,
             value: `${data?.totalReports ?? 0}`,
             color: "text-yellow-600",
-            logoSrc: '/images/dashboard-report.svg'
+            logoSrc: "/images/dashboard-report.svg",
           },
           {
-            title: `${t('partnersTitle')}`,
+            title: `${t("partnersTitle")}`,
             value: `${data?.totalPartners ?? 0}`,
             color: "text-blue-600",
-            logoSrc: '/images/dashboard-partners.svg'
+            logoSrc: "/images/dashboard-partners.svg",
           },
           {
-            title: `${t('specimenTodayTitle')}`,
+            title: `${t("specimenTodayTitle")}`,
             value: `${data?.todaySample ?? 0}`,
             color: "text-purple-600",
-            logoSrc: '/images/dashboard-specimen.svg'
+            logoSrc: "/images/dashboard-specimen.svg",
           },
         ].map((item) => (
-          <div key={item.title} className="flex flex-col gap-2 bg-white p-4 rounded-[10px] shadow-md">
-            <div
-              className='flex  gap-2 justify-between items-center'>
-              <h3 className={`text-2xl font-bold ${item.color}`}>{item.value}</h3>
-              <Image
-                src={item.logoSrc}
-                alt='Logo'
-                width={60}
-                height={60}
-              />
-
+          <div
+            key={item.title}
+            className="flex flex-col gap-2 bg-white p-4 rounded-[10px] shadow-md"
+          >
+            <div className="flex  gap-2 justify-between items-center">
+              <h3 className={`text-2xl font-bold ${item.color}`}>
+                {item.value}
+              </h3>
+              <Image src={item.logoSrc} alt="Logo" width={60} height={60} />
             </div>
-            <p className='text-[#454F5F] font-medium'>{item.title}</p>
+            <p className="text-[#454F5F] font-medium">{item.title}</p>
           </div>
         ))}
       </div>
 
       {/* Latest Specimens Section */}
-      <div className='rounded-lg border bg-white rounded shadow-md p-4 h-1/3'>
-        <div className='flex justify-between items-center mb-4'>
-          <h2 className='text-lg font-bold text-black font-semibold'>{t('specimensTableheading')}</h2>
+      <div className="rounded-lg border bg-white rounded shadow-md p-4 h-1/3">
+        <div className="flex justify-between items-center mb-4">
+          <h2 className="text-lg font-bold text-black font-semibold">
+            {t("specimensTableheading")}
+          </h2>
           <input
-            type='text'
-            placeholder={t('searchText')}
+            type="text"
+            placeholder={t("searchText")}
             value={searchSpecimens}
             onChange={(e) => setSearchSpecimens(e.target.value)}
-            className='border rounded px-3 py-1'
+            className="border rounded px-3 py-1"
           />
         </div>
         <TableComponent
@@ -219,19 +225,21 @@ export default function Dashboard() {
           data={data?.latestSample ?? []}
           searchTerm={searchSpecimens}
           pageSize={10}
-          showPagination={false}
+          // showPagination={false}
         />
       </div>
 
-      <div className='rounded-lg border bg-white rounded shadow-md p-4 h-1/3'>
-        <div className='flex justify-between items-center mb-4'>
-          <h2 className='text-lg font-bold text-black font-semibold'>{t('reportsTableHeading')}</h2>
+      <div className="rounded-lg border bg-white rounded shadow-md p-4 h-1/3">
+        <div className="flex justify-between items-center mb-4">
+          <h2 className="text-lg font-bold text-black font-semibold">
+            {t("reportsTableHeading")}
+          </h2>
           <input
-            type='text'
-            placeholder={t('searchText')}
+            type="text"
+            placeholder={t("searchText")}
             value={searchReports}
             onChange={(e) => setSearchReports(e.target.value)}
-            className='border rounded px-3 py-1'
+            className="border rounded px-3 py-1"
           />
         </div>
         <TableComponent
@@ -239,11 +247,16 @@ export default function Dashboard() {
           data={data?.latestReports ?? []}
           searchTerm={searchReports}
           pageSize={4}
-          showPagination={false}
+          // showPagination={false}
         />
       </div>
       <Modal show={showUploadReportModal}>
-        {<UploadTestReportForm onClose={handleModalToggle} specimenId={specimenId} />}
+        {
+          <UploadTestReportForm
+            onClose={handleModalToggle}
+            specimenId={specimenId}
+          />
+        }
       </Modal>
       <Modal
         show={!!reportId}

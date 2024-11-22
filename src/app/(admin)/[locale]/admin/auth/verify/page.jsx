@@ -27,6 +27,7 @@ const Verift2fa = () => {
         const { code } = values;
         const email = sessionStorage.getItem("email");
         const data = await verify2fa(code, email);
+        console.log('data', data)
        await setEncryptedCookie("auth_token", data.token);
        await setEncryptedCookie("user_type", "admin");
         toast.success("Verification successful");
@@ -64,6 +65,7 @@ const Verift2fa = () => {
               <label className="text-13 font-semibold text-lightBlack"> {t('codeLabel')}</label>
             </div>
             <input
+            name="code"
               type='text'
               placeholder={t('placeholder')}
               className='border border-gray-300 rounded-lg px-4 py-2 w-full'
@@ -77,7 +79,7 @@ const Verift2fa = () => {
               )}
           </div>
 
-          <PrimaryButton className='w-full bg-green-600 text-white py-2 rounded-lg'>
+          <PrimaryButton type="submit" className='w-full bg-green-600 text-white py-2 rounded-lg'>
             {t('buttonText')}
           </PrimaryButton>
         </form>

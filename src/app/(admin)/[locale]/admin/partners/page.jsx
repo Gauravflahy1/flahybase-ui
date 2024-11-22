@@ -34,7 +34,7 @@ export default function PatientsList() {
       const response = await fetchWrapper(
         `/api/admin/all-partner?page=${pageIndex}&limit=${pageSize}`
       );
-      const data = await response.json();
+      const data = await response;
       setData(data?.data ?? []);
       setTotalRecords(data?.meta?.total);
     } catch (error) {

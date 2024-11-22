@@ -33,7 +33,7 @@ export default function AllPatientsReport() {
       const response = await fetchWrapper(
         `/api/report/report-list?page=${pageIndex}&limit=${pageSize}`
       );
-      const data = await response.json();
+      const data = await response;
       setData(data?.data)
       setTotalRecords(data?.meta?.total)
     } catch (error) {
