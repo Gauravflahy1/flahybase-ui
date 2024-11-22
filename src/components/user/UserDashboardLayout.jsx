@@ -3,7 +3,7 @@ import Header from "./../shared/Header";
 export default function UserDashboardLayout({ children }) {
   return (
     <div className='flex'>
-      <main className='flex-1 p-6'>
+      <main className='flex-1'>
         <Header />
         {children}
       </main>

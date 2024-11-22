@@ -8,91 +8,84 @@ export default function Dashboard() {
   const t = useTranslations("Blog");
 
   return (
-    <div className='p-8'>
-      <h1 className='text-lg font-semibold'>Dashboard</h1>
-      <div className='grid grid-cols-2 gap-4 mt-4'>
+    <div className='m-3 p-5 bg-white rounded-lg min-h-[calc(100vh-100px)]'>
+      <h1 className='text-xl font-semibold'>Dashboard</h1>
+      <div className='grid sm:grid-cols-2 gap-4 mt-4'>
         {/* FlahyRecovery Reports Card */}
         <Link
           href='/user/flahy-reports'
-          className='p-6 border rounded-lg shadow hover:shadow-md'>
-          <div className='flex flex-col items-center'>
-            <div className='bg-teal-100 p-4 rounded-full'>
+          className='p-6 border rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]'>
+            <h4 className='mt-2 text-lg sm:text-xl xl:text-2xl font-semibold md:leading-7'>
+              FlahyRecovery<br />Reports
+            </h4>
+            <div className='bg-teal-100 p-4 rounded-full w-12 h-12 sm:w-20 sm:h-20 xl:w-40 xl:h-40 flex justify-center items-center'>              
               <Image
                 layout='fixed'
-                width={10}
-                height={10}
+                width={88}
+                height={88}
                 src='/report.svg'
                 alt='Report Icon'
-                className='w-12 h-12'
+                className="min-w-8 h-8 sm:w-[88px] sm:h-[88px]"
               />
-            </div>
-            <p className='mt-2 text-lg font-medium text-center'>
-              FlahyRecovery Reports
-            </p>
-          </div>
+            </div>            
         </Link>
 
         {/* My Data Card */}
         <Link
           href='/user/my-data'
-          className='p-6 border rounded-lg shadow hover:shadow-md'>
-          <div className='flex flex-col items-center'>
-            <div className='bg-yellow-100 p-4 rounded-full'>
+          className='p-6 border rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]'>
+           <h4 className='mt-2 text-lg sm:text-xl xl:text-2xl font-semibold leading-6'>My Data</h4>
+            <div className='bg-yellow-100 p-4 rounded-full w-12 h-12 sm:w-20 sm:h-20 xl:w-40 xl:h-40 flex justify-center items-center'>
               <Image
                 layout='fixed'
-                width={10}
-                height={10}
+                width={88}
+                height={88}
                 src='/myData.svg'
                 alt='Data Icon'
-                className='w-12 h-12'
+                className="min-w-8 h-8 sm:w-[88px] sm:h-[88px]"
               />
             </div>
-            <p className='mt-2 text-lg font-medium text-center'>My Data</p>
-          </div>
         </Link>
 
         {/* Upload Report Card */}
         <Link
           href='/user/upload-report'
-          className='p-6 border rounded-lg shadow hover:shadow-md'>
-          <div className='flex flex-col items-center'>
-            <div className='bg-yellow-200 p-4 rounded-full'>
+          className='p-6 border rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]'>
+            <h4 className='mt-2 text-lg sm:text-xl xl:text-2xl font-semibold leading-6'>
+              Upload Report
+            </h4>
+            <div className='bg-yellow-200 p-4 rounded-full w-12 h-12 sm:w-20 sm:h-20 xl:w-40 xl:h-40 flex justify-center items-center'>
               <Image
                 layout='fixed'
-                width={10}
-                height={10}
+                width={88}
+                height={88}
                 src='/uploadReport.svg'
                 alt='Upload Icon'
-                className='w-12 h-12'
+                className="min-w-8 h-8 sm:w-[88px] sm:h-[88px]"
               />
             </div>
-            <p className='mt-2 text-lg font-medium text-center'>
-              Upload Report
-            </p>
-          </div>
+            
         </Link>
 
         {/* My Account Card */}
         <Link
           href='/user/my-account'
-          className='p-6 border rounded-lg shadow hover:shadow-md'>
-          <div className='flex flex-col items-center'>
-            <div className='bg-purple-200 p-4 rounded-full'>
+          className='p-6 border rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]'>
+            <h4 className='mt-2 text-lg sm:text-xl xl:text-2xl font-semibold leading-6'>My Account</h4>
+            <div className='bg-purple-200 p-4 rounded-full w-12 h-12 sm:w-20 sm:h-20 xl:w-40 xl:h-40 flex justify-center items-center'>
               <Image
                 layout='fixed'
-                width={10}
-                height={10}
+                width={88}
+                height={88}
                 src='/myAccount.svg'
                 alt='Account Icon'
-                className='w-12 h-12'
+                className="min-w-8 h-8 sm:w-[88px] sm:h-[88px]"
               />
             </div>
-            <p className='mt-2 text-lg font-medium text-center'>My Account</p>
-          </div>
         </Link>
       </div>
-      <h1>{t("title")}</h1>
-      <p>{t("description")}</p>
+      {/* <h1>{t("title")}</h1>
+      <p>{t("description")}</p> */}
     </div>
   );
 }

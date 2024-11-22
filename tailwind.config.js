@@ -24,10 +24,15 @@ module.exports = {
       },
       fontSize: {
         13: '13px',
+        25: '25px',
       },
       fontFamily: {
         "montserrat": ['Montserrat', 'sans-serif'],
       },
+      padding: {
+        'p10': '10px',
+        'p15': '15px',
+      }
     },
   },
   plugins: [],
