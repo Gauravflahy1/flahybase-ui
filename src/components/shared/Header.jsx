@@ -66,7 +66,9 @@ export default function Header() {
       </Modal>
 
       <header className='flex justify-between items-center bg-white px-5 py-3'>
-      <Image
+        <div>
+      {userType === "organization" ? <>
+        <Image
             src='/images/flahybase-logo.svg'
             alt='FashyBase'
             title="FashyBase"
@@ -82,16 +84,24 @@ export default function Header() {
             height={45}
             className="w-[45px] sm:hidden"
           />
-        <div className='flex items-center gap-4 md:gap-8'>
+      </> : null}
+      </div>
+        <div className='flex items-center gap-2 sm:gap-4 md:gap-8'>
           {userType !== userTypeObj.user && (
-            <div className='w-[200px]'>
-              <PrimaryButton
-                bgColour='bg-greenPrimary'
-                onClick={handleModalToggle}>
-                {userType === "organization"
-                  ? `+ ${t('orderText')}`
-                  : `+ ${t('reportText')}`}
-              </PrimaryButton>
+            <div>
+              <button className="bg-greenPrimary hover:bg-opacity-95 px-[9px] py-[7px] rounded-md text-sm font-medium text-white flex items-center gap-2 justify-center mr-2 md:mr-5" onClick={handleModalToggle}>
+              <Image
+                  src='/images/plus.svg'
+                  alt='FashyBase'
+                  title="FashyBase"
+                  width={13}
+                  height={13}
+                  className="w-[13px]"
+                />
+              {userType === "organization"
+                  ? ` ${t('orderText')}`
+                  : ` ${t('reportText')}`}
+              </button>
             </div>
           )}
 

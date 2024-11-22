@@ -164,7 +164,7 @@ export default function Dashboard() {
   return (
     <div className="h-screen bg-gray-100 p-4 space-y-6">
       {/* Stats Section */}
-      <div className="h-[118px] grid grid-cols-4 gap-4 max-h-fit">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-h-fit">
         {[
           {
             title: `${t("patientsTitle")}`,
@@ -193,7 +193,7 @@ export default function Dashboard() {
         ].map((item) => (
           <div
             key={item.title}
-            className="flex flex-col gap-2 bg-white p-4 rounded-[10px] shadow-md"
+            className="flex flex-col gap-2 bg-white p-4 rounded-md"
           >
             <div className="flex  gap-2 justify-between items-center">
               <h3 className={`text-2xl font-bold ${item.color}`}>
@@ -207,7 +207,7 @@ export default function Dashboard() {
       </div>
 
       {/* Latest Specimens Section */}
-      <div className="rounded-lg border bg-white rounded shadow-md p-4 h-1/3">
+      <div className="rounded-lg border bg-white rounded-md p-4 h-1/3">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-bold text-black font-semibold">
             {t("specimensTableheading")}
@@ -229,7 +229,7 @@ export default function Dashboard() {
         />
       </div>
 
-      <div className="rounded-lg border bg-white rounded shadow-md p-4 h-1/3">
+      <div className="rounded-lg border bg-white rounded-md p-4 h-1/3">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-bold text-black font-semibold">
             {t("reportsTableHeading")}
