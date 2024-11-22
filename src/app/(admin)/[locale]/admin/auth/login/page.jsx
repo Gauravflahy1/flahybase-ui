@@ -49,6 +49,7 @@ export default function LoginPage() {
         } else if (data.token) {
           sessionStorage.setItem("email", email);
           setCookieInClient("auth_token", data?.token);
+          setCookieInClient("user_type", 'admin');
           setCookieInClient("user", JSON.stringify(data?.user));
           setTimeout(() => {
             window.location.href = "/en/admin/dashboard";
