@@ -15,6 +15,7 @@ import { useRouter } from "next/navigation";
 export default function PatientsList() {
   const router = useRouter()
   const t = useTranslations('AdminPartners')
+  const partnerColumnT = useTranslations('AdminPartners.AdminPartnersTableColumns')
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedFilter, setSelectedFilter] = useState("Current Week");
   const [isClient, setIsClient] = useState(false);
@@ -23,7 +24,8 @@ export default function PatientsList() {
   const [pageSize, setPageSize] = useState(10);
   const [pageIndex, setPageIndex] = useState(1);
   const [totalRecords, setTotalRecords] = useState(0);
-  const [isModalOpen, setModalOpen] = useState(null);
+  const [partnerId, setPartnerId] = useState(null);
+  
   useEffect(() => {
     setIsClient(true);
   }, []);
@@ -32,7 +34,7 @@ export default function PatientsList() {
       const response = await fetchWrapper(
         `/api/admin/all-partner?page=${pageIndex}&limit=${pageSize}`
       );
-      const data = await response.json();
+      const data = await response;
       setData(data?.data ?? []);
       setTotalRecords(data?.meta?.total);
     } catch (error) {
@@ -47,45 +49,48 @@ export default function PatientsList() {
   
   const handleDelete = async () => {
     try {
-      await fetchWrapper(`/api/user/${isModalOpen}`, {
+      await fetchWrapper(`/api/user/${partnerId}`, {
         method: "DELETE",
       });
       toast.success("Partner deleted successfully!");
-      setModalOpen(null);
+      setPartnerId(null);
       fetchPartners()
     } catch (error) {
       toast.error(error.message || "Failed to delete.");
     }
   };
-
+  
+  
+  
   const columns = [
     {
-      Header: "Partners",
+      Header: `${partnerColumnT('partner')}`
+,
       accessor: "first_name",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Patients",
+      Header: `${partnerColumnT('patients')}`,
       accessor: "lab_users_count",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Phone No.",
+      Header: `${partnerColumnT('phone')}`,
       accessor: "contact",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Email",
+      Header: `${partnerColumnT('email')}`,
       accessor: "email",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Location",
+      Header: `${partnerColumnT('location')}`,
       accessor: "location",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Action",
+      Header: `${partnerColumnT('action')}`,
       accessor: "action",
       Cell: ({ row }) => (
         <div className="relative">
@@ -104,7 +109,7 @@ export default function PatientsList() {
           </button>
           {popupVisible === row.index && (
             <div className="absolute right-0 mt-2 w-32 bg-white border shadow rounded">
-              <button onClick={() => setModalOpen(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
+              <button onClick={() => setPartnerId(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
                 Delete
               </button>
             </div>
@@ -122,7 +127,7 @@ export default function PatientsList() {
 
   // Filtered data based on search term
   const filteredData = (data ?? []).filter((item) =>
-    item?.email?.toLowerCase()?.includes(searchTerm.toLowerCase())
+    item?.contact?.toLowerCase()?.includes(searchTerm.toLowerCase())
   );
   const handleNewPartner = () => router.push("/admin/partners/addPartner");
 
@@ -167,11 +172,11 @@ export default function PatientsList() {
         />
       </div>
       <Modal
-        show={!!isModalOpen}
-        onClose={() => setModalOpen(null)}
+        show={!!partnerId}
+        onClose={() => setPartnerId(null)}
       >
         <ConfirmDeleteModal
-          onClose={() => setModalOpen(null)}
+          onClose={() => setPartnerId(null)}
           onConfirm={handleDelete}
         />
       </Modal>

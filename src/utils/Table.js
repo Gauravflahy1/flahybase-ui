@@ -50,6 +50,7 @@ export default function TableComponent({
     if (newPage >= 0 && newPage < totalPages) {
       setCurrentPage(newPage);
     }
+    onPageChange(newPage)
   };
 
   const {

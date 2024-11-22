@@ -9,5 +9,7 @@ export async function verify2fa(code, email) {
     method: "POST",
     body: JSON.stringify({ code, email }),
   });
+
+  console.log('response', response)
   return response;
 }

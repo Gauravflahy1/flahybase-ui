@@ -22,7 +22,7 @@ const AddNewPatient = () => {
       const response = await fetchWrapper(
         `/api/admin/get-roles`
       );
-      const data = await response.json();
+      const data = await response;
       setRoles(data.data ?? [])
     } catch (error) {
       console.error("Error during GET request:", error);
@@ -43,7 +43,7 @@ const AddNewPatient = () => {
     });
 
   const addPatient = async (values) => {
-    const roleId = roles.filter((role) => { return role.name == "admin" })[0].id
+    const roleId = roles.filter((role) => { return role.name == "admin" })[0]?.id
     const payload = { ...values, role_id: roleId }
     try {
       await fetchWrapper(

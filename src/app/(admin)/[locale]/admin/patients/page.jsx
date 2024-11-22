@@ -15,6 +15,7 @@ import Image from "next/image";
 
 export default function PatientsList() {
   const t = useTranslations('AdminPatients')
+  const columnsT = useTranslations('AdminPatients.AdminPatientsTableColumns')
   const router = useRouter()
   const [searchTerm, setSearchTerm] = useState("");
   const [data, setData] = useState([]);
@@ -24,7 +25,18 @@ export default function PatientsList() {
   const [pageSize, setPageSize] = useState(10);
   const [pageIndex, setPageIndex] = useState(1);
   const [totalRecords, setTotalRecords] = useState(0);
-  const [isModalOpen, setModalOpen] = useState(null);
+  const [patientId, setPatientId] = useState(null);
+
+  // "AdminPatientsTableColumns": {
+  //     "name": "Name",
+  //     "joinedDate": "Joined Date",
+  //     "customerFlahyID": "Customer/Flahy ID",
+  //     "phone": "Phone No.",
+  //     "dob": "DOB",
+  //     "gender": "Gender",
+  //     "reports": "Reports",
+  //     "action": "Action"
+  //   }
 
   useEffect(() => {
     setIsClient(true);
@@ -34,7 +46,7 @@ export default function PatientsList() {
       const response = await fetchWrapper(
         `/api/admin/all-patient?page=${pageIndex}&limit=${pageSize}`
       );
-      const data = await response.json();
+      const data = await response;
       setData(data?.data?.data.reverse())
       setTotalRecords(data?.data?.meta?.total)
     } catch (error) {
@@ -53,55 +65,60 @@ export default function PatientsList() {
   
   const handleDelete = async () => {
     try {
-      await fetchWrapper(`/api/user/${isModalOpen}`, {
+      await fetchWrapper(`/api/user/${patientId}`, {
         method: "DELETE",
       });
       toast.success("Patient deleted successfully!");
-      setModalOpen(null);
+      setPatientId(null);
       fetchPatients()
     } catch (error) {
       toast.error(error.message || "Failed to delete.");
     }
   };
 
+
+  
+  
+  
+  
   const columns = [
     {
-      Header: "Name",
+      Header: `${columnsT('name')}`,
       accessor: "first_name",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Joined Date",
+      Header: `${columnsT('joinedDate')}`      ,
       accessor: "created_at",
       Cell: ({ value }) => value ? formatDateToDDMMYYYY(value) : "--",
     },
     {
-      Header: "Customer/Flahy ID",
+      Header:   `${columnsT('customerFlahyID')}`    ,
       accessor: "flahybase_id",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Phone No.",
+      Header:  `${columnsT('phone')}` ,
       accessor: "contact",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "DOB",
+      Header: `${columnsT('dob')}`,
       accessor: "date_of_birth",
       Cell: ({ value }) => value ? formatDateToDDMMYYYY(value) : "--",
     },
     {
-      Header: "Gender",
+      Header: `${columnsT('gender')}`,
       accessor: "gender",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Reports",
+      Header: `${columnsT('reports')}`,
       accessor: "reports",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Action",
+      Header: `${columnsT('action')}`,
       accessor: "action",
       Cell: ({ row }) => (
         <div className="relative">
@@ -120,7 +137,7 @@ export default function PatientsList() {
           </button>
           {popupVisible === row.index && (
             <div className="absolute right-0 mt-2 w-32 bg-white border shadow rounded">
-              <button onClick={() => setModalOpen(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
+              <button onClick={() => setPatientId(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
                 Delete
               </button>
             </div>
@@ -180,11 +197,11 @@ export default function PatientsList() {
         </div>
       </div>
       <Modal
-        show={!!isModalOpen}
-        onClose={() => setModalOpen(null)}
+        show={!!patientId}
+        onClose={() => setPatientId(null)}
       >
         <ConfirmDeleteModal
-          onClose={() => setModalOpen(null)}
+          onClose={() => setPatientId(null)}
           onConfirm={handleDelete}
         />
       </Modal>
