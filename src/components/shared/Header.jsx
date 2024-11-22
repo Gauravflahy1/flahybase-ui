@@ -65,8 +65,24 @@ export default function Header() {
         {<AddFlahyRecoveryOrder onClose={handleModalToggle} />}
       </Modal>
 
-      <header className='flex justify-end items-center p-4 bg-white shadow'>
-        <div className='flex items-center gap-4'>
+      <header className='flex justify-between items-center bg-white px-5 py-3'>
+      <Image
+            src='/images/flahybase-logo.svg'
+            alt='FashyBase'
+            title="FashyBase"
+            width={215}
+            height={30}
+            className="w-[115px] sm:w-[215px] hidden sm:block"
+          />
+          <Image
+            src='/images/logo-icon.svg'
+            alt='FashyBase'
+            title="FashyBase"
+            width={45}
+            height={45}
+            className="w-[45px] sm:hidden"
+          />
+        <div className='flex items-center gap-4 md:gap-8'>
           {userType !== userTypeObj.user && (
             <div className='w-[200px]'>
               <PrimaryButton
@@ -80,12 +96,15 @@ export default function Header() {
           )}
 
           <LanguageSwitcher />
+
+          <span className="bg-[#D8E8D4] h-9 w-9 rounded-md flex items-center justify-center cursor-pointer">
           <Image
             src={"/bellIcon.svg"}
             alt='bell'
-            width={15}
-            height={15}
+            width={17}
+            height={21}            
           />
+          </span>
           <ProfileMenu
             onLogout={handleLogout}
             onAccountSettings={handleAccountSettings}
