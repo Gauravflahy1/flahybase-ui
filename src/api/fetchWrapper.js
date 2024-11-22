@@ -1,3 +1,4 @@
+import { login } from "@/actions/login";
 import { getServerCookie } from "@/actions/setEncryptedCookie";
 import { decryptData } from "@/utils/functions/encryption";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
@@ -21,11 +22,10 @@ const fetchWrapper = async (url, options = {}) => {
     method: "GET", // Default method
     headers: {
       "Content-Type": "application/json",
-      "ngrok-skip-browser-warning": "69420",
       // Add authToken if available
       ...(authToken
         ? { Authorization: `Bearer ${authToken}` }
-        : { Authorization: `Bearer ${serverAuthToken}` }),
+        : serverAuthToken && { Authorization: `Bearer ${serverAuthToken}` }),
       ...options.headers, // Include any additional headers passed in options
     },
   };
@@ -34,12 +34,11 @@ const fetchWrapper = async (url, options = {}) => {
 
   try {
     const response = await fetch(fullUrl, config);
-
     // Check if the response is ok (status code in the range 200-299)
     if (!response.ok) {
       // You can customize the error handling
-      const error = await response.json();
-      throw new Error(error.message || "Something went wrong");
+      return await response.json();
+      // throw new Error(error.message || "Something went wrong");
     }
 
     // If the response is not a void response (like a POST request), return the JSON

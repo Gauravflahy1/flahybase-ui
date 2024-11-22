@@ -28,6 +28,10 @@ export default function LoginPage() {
       try {
         const { reportIdOrPhone } = values;
         const data = await checkLoginType(reportIdOrPhone);
+        if (data.errors) {
+          toast.error(data.errors[0]?.message);
+          return;
+        }
         if (data?.token && data?.user) {
           localStorage.setItem("token", data?.token);
           setCookieInClient("auth_token", data?.token);
