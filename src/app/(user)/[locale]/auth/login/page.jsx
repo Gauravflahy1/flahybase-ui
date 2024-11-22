@@ -37,8 +37,13 @@ export default function PatientDashboardLogin() {
           values.password,
           loginType.password
         );
+
         if (response) {
           // Show success message or redirect to dashboard
+          if (response?.errors) {
+            toast.error(response?.errors[0].message);
+            return;
+          }
           toast.success(response.message);
           router.replace("/en/user/dashboard");
         }
@@ -52,8 +57,6 @@ export default function PatientDashboardLogin() {
   });
 
   const handleLoginWithOtp = async (e) => {
-    console.log("otp handle", loggedInUser.contact);
-
     e.preventDefault();
     // Implement login with OTP logic here
     try {
