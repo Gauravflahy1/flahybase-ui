@@ -200,10 +200,10 @@ export default function Dashboard() {
             className="flex flex-col gap-2 bg-white p-4 rounded-md"
           >
             <div className="flex  gap-2 justify-between items-center">
-              <h3 className={`text-2xl font-bold ${item.color}`}>
+              <h3 className={`text-2xl xl:text-4xl font-semibold ${item.color}`}>
                 {item.value}
               </h3>
-              <Image src={item.logoSrc} alt="Logo" width={60} height={60} />
+              <Image src={item.logoSrc} alt="Logo" width={60} height={60} className="w-[60px] h-[60px] rounded-full" />
             </div>
             <p className="text-[#454F5F] font-medium">{item.title}</p>
           </div>
@@ -216,13 +216,21 @@ export default function Dashboard() {
           <h2 className="text-lg font-bold text-black font-semibold">
             {t("specimensTableheading")}
           </h2>
+          <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[325px] w-full">
+          <Image
+              src="/images/search.svg"
+              alt="dots-icon"
+              width={16}
+              height={16}
+            />
           <input
-            type="text"
+            type="search"
             placeholder={t("searchText")}
             value={searchSpecimens}
             onChange={(e) => setSearchSpecimens(e.target.value)}
-            className="border rounded px-3 py-1"
+            className="w-full text-sm pr-3 py-2 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
           />
+          </div>
         </div>
         <TableComponent
           columns={specimenColumns}
@@ -238,13 +246,21 @@ export default function Dashboard() {
           <h2 className="text-lg font-bold text-black font-semibold">
             {t("reportsTableHeading")}
           </h2>
+          <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[325px] w-full">
+          <Image
+              src="/images/search.svg"
+              alt="dots-icon"
+              width={16}
+              height={16}
+            />
           <input
-            type="text"
+            type="search"
             placeholder={t("searchText")}
             value={searchReports}
             onChange={(e) => setSearchReports(e.target.value)}
-            className="border rounded px-3 py-1"
+            className="w-full text-sm pr-3 py-2 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
           />
+          </div>
         </div>
         <TableComponent
           columns={reportColumns}
