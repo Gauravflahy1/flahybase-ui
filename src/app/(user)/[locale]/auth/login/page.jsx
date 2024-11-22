@@ -56,7 +56,6 @@ export default function PatientDashboardLogin() {
     // Implement login with OTP logic here
     try {
       const sendOtpRequest = await verifyNumber(loggedInUser?.contact || "");
-      console.log({ sendOtpRequest });
       router.push("/en/auth/otp-verify");
     } catch (e) {
       console.log({ e });

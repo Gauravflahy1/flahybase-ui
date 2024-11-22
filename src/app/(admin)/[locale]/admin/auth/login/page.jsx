@@ -4,7 +4,6 @@ import { login } from "@/actions/login";
 import { toast } from "react-toastify";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { setEncryptedCookie } from "@/actions/setEncryptedCookie";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import { useEffect, useState } from "react";
 import eyeClosedIcon from "@/ui/icons/eyeClosedIcon.svg";
@@ -13,6 +12,7 @@ import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { useRouter } from "next/navigation";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { useTranslations } from "next-intl";
+import { setCookieInClient } from "@/utils/functions/getCookieInClient";
 
 const validationSchema = Yup.object({
   email: Yup.string()
@@ -26,7 +26,7 @@ const validationSchema = Yup.object({
 export default function LoginPage() {
   const t = useTranslations("AdminLogin");
   const [passwordVisible, setPasswordVisible] = useState(false);
-  console.log('passwordVisible', passwordVisible)
+
   const router = useRouter();
   const formik = useFormik({
     initialValues: {
@@ -48,7 +48,11 @@ export default function LoginPage() {
           router.replace("/admin/auth/verify");
         } else if (data.token) {
           sessionStorage.setItem("email", email);
-          router.replace("/admin/dashboard");
+          setCookieInClient("auth_token", data?.token);
+          setCookieInClient("user", JSON.stringify(data?.user));
+          setTimeout(() => {
+            window.location.href = "/en/admin/dashboard";
+          }, 500);
         }
       } catch (err) {
         toast.error(err.message);
