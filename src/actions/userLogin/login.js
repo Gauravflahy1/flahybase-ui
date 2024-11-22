@@ -1,14 +1,13 @@
 "use server";
-export async function login(username, password, loginType) {
-    const loginUrl = `${process.env.NEXT_PUBLIC_API_URL}/api/auth/user/login`;
 
-    const response = await fetch(loginUrl, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ username, password, loginType }),
-    });
+import fetchWrapper from "@/api/fetchWrapper";
 
-    return await response.json();
+export async function login(username, password, password_type) {
+  const loginUrl = `/api/auth/user/login`;
+
+  const response = await fetchWrapper(loginUrl, {
+    method: "POST",
+    body: JSON.stringify({ username, password, password_type }),
+  });
+  return response;
 }
