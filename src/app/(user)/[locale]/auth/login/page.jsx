@@ -40,7 +40,7 @@ export default function PatientDashboardLogin() {
         if (response) {
           // Show success message or redirect to dashboard
           toast.success(response.message);
-          router.push("/en/user/dashboard");
+          router.replace("/en/user/dashboard");
         }
         // Reset form
       } catch (error) {
@@ -51,10 +51,12 @@ export default function PatientDashboardLogin() {
     },
   });
 
-  const handleLoginWithOtp = async () => {
+  const handleLoginWithOtp = async (e) => {
+    e.preventDefault();
     // Implement login with OTP logic here
     try {
       const sendOtpRequest = await verifyNumber(loggedInUser?.contact || "");
+      console.log({ sendOtpRequest });
       router.push("/en/auth/otp-verify");
     } catch (e) {
       console.log({ e });
@@ -123,7 +125,7 @@ export default function PatientDashboardLogin() {
             <hr className="w-1/3 border-gray-300" />
           </div>
           <button
-            onClick={() => handleLoginWithOtp()}
+            onClick={(e) => handleLoginWithOtp(e)}
             className="w-full border border-lightBlack text-lightBlack py-2 rounded-md font-semibold hover:bg-lightBlack hover:text-white transition"
           >
             Login with OTP

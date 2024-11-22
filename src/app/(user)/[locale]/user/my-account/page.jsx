@@ -4,35 +4,136 @@ import Image from "next/image";
 import { useState } from "react";
 import InputField from "@/ui/form/InputField";
 import { useRouter } from "next/navigation";
+import { useFormik } from "formik";
+import * as Yup from "yup";
+import {
+  changePasswordRequest,
+  updateUserProfileRequest,
+} from "@/actions/userLogin/login";
+import { toast } from "react-toastify";
+import { getCookieInClient } from "@/utils/functions/getCookieInClient";
+import { gender } from "@/utils/constants";
 
 export default function AccountSettings() {
+  const loggedInUser = JSON.parse(getCookieInClient("user"));
   const [activeTab, setActiveTab] = useState("profile");
+  const [loading, setLoading] = useState(false);
   const router = useRouter();
 
+  const formik = useFormik({
+    initialValues: {
+      currentPassword: "",
+      newPassword: "",
+      confirmPassword: "",
+    },
+    validationSchema: Yup.object({
+      CurrentPassword: Yup.string().required("Current password is required"),
+      newPassword: Yup.string().required("New password is required"),
+      confirmPassword: Yup.string()
+        .required("Confirm password is required")
+        .oneOf([Yup.ref("newPassword"), null], "Passwords must match"),
+    }),
+    onSubmit: async (values) => {
+      setLoading(true);
+      try {
+        const response = await changePasswordRequest({
+          currentPassword: values.currentPassword,
+          newPassword: values.newPassword,
+          confirmPassword: values.confirmPassword,
+        });
+        if (response) {
+          // Show success message or redirect to dashboard
+          // Reset form
+          if (response.errors) {
+            toast.error(res.errors[0].message);
+            return;
+          }
+
+          toast.success(response.message);
+          // router.push("/en/auth/login");
+        }
+
+        // Reset form
+      } catch (error) {
+        // Handle error response
+      } finally {
+        setLoading(false);
+      }
+    },
+  });
+
+  const formikProfile = useFormik({
+    initialValues: {
+      name: "",
+      phoneNumber: "",
+      middleName: "",
+      customerId: "",
+      dob: "",
+      gender: "",
+    },
+    onSubmit: async (values) => {
+      setLoading(true);
+
+      try {
+        const updatedProfileData = {
+          first_name: values.name,
+          contact: values.phoneNumber,
+          location: values.location,
+          gender: values.gender,
+          date_of_birth: values.dob,
+          flahybase_id: values.customerId,
+        };
+        // request for updated user profile
+        const response = await updateUserProfileRequest(
+          updatedProfileData,
+          loggedInUser.id
+        );
+        if (response) {
+          // display errors in toaster
+          if (response.errors) {
+            toast.error(response?.errors[0]?.message);
+            return;
+          }
+          // Show success message or redirect to dashboard
+          toast.success(response.message);
+          // router.push("/en/auth/login");
+        }
+
+        // Reset form
+      } catch (error) {
+        // Handle error response
+      } finally {
+        setLoading(false);
+      }
+    },
+  });
+
   return (
-    <div className='min-h-screen bg-gray-100 p-4 flex flex-col justify-start'>
-      <div className='bg-white shadow-lg rounded-lg w-full'>
-        <div className='flex items-center mb-6 p-4'>
+    <div className="min-h-screen bg-gray-100 p-4 flex flex-col justify-start">
+      <div className="bg-white shadow-lg rounded-lg w-full">
+        <div className="flex items-center mb-6 p-4">
           <button
             onClick={() => router.back()}
-            className='text-gray-500 hover:text-gray-700 mr-4 text-xl'>
+            className="text-gray-500 hover:text-gray-700 mr-4 text-xl"
+          >
             &#8592;
           </button>
-          <h2 className='text-2xl font-semibold'>Account Settings</h2>
+          <h2 className="text-2xl font-semibold">Account Settings</h2>
         </div>
 
-        <div className='flex border-b mb-4 w-1/3'>
+        <div className="flex border-b mb-4 w-1/3">
           <button
             onClick={() => setActiveTab("profile")}
             className={`flex-1 text-center p-2 ${
               activeTab === "profile" ? "border-green-500 border-b-2" : ""
-            }`}>
-            <span className='inline-flex items-center'>
-              <span className='mr-2'>
+            }`}
+          >
+            <span className="inline-flex items-center">
+              <span className="mr-2">
                 <Image
                   width={20}
                   height={20}
-                  alt='profile-icon'
+                  alt="profile-icon"
                   src={"/profile.svg"}
                 />
               </span>{" "}
@@ -45,13 +146,14 @@ export default function AccountSettings() {
               activeTab === "change-password"
                 ? "border-green-500 border-b-2"
                 : ""
-            }`}>
-            <span className='inline-flex items-center'>
-              <span className='mr-2'>
+            }`}
+          >
+            <span className="inline-flex items-center">
+              <span className="mr-2">
                 <Image
                   width={20}
                   height={20}
-                  alt='password-icon'
+                  alt="password-icon"
                   src={"/password.svg"}
                 />
               </span>{" "}
@@ -60,50 +162,128 @@ export default function AccountSettings() {
           </button>
         </div>
 
-        <div className='p-4 flex-1'>
+        <div className="p-4 flex-1">
           {activeTab === "profile" && (
-            <form className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+            <form
+              onSubmit={formikProfile.handleSubmit}
+              className="grid grid-cols-1 md:grid-cols-2 gap-4"
+            >
               <InputField
-                name='Name'
-                type='text'
+                name="name"
+                type="text"
+                value={formikProfile.values.name}
+                onChange={formikProfile.handleChange}
+                onBlur={formikProfile.handleBlur}
               />
               <InputField
-                name='Phone Number'
-                type='text'
+                name="middleName"
+                type="text"
+                value={formikProfile.values.middleName}
+                onChange={formikProfile.handleChange}
+                onBlur={formikProfile.handleBlur}
               />
               <InputField
-                name='Email'
-                type='email'
+                name="phoneNumber"
+                type="text"
+                value={formikProfile.values.phoneNumber}
+                onChange={formikProfile.handleChange}
+                onBlur={formikProfile.handleBlur}
               />
               <InputField
-                name='Location'
-                type='text'
+                name="customerId"
+                type="text"
+                value={formikProfile.values.customerId}
+                onChange={formikProfile.handleChange}
+                onBlur={formikProfile.handleBlur}
               />
-              <div className='md:col-span-2 flex justify-end'>
-                <div className='w-28'>
-                  <PrimaryButton>Save</PrimaryButton>
+              <InputField
+                name="dob"
+                type="date"
+                value={formikProfile.values.dob}
+                onChange={formikProfile.handleChange}
+                onBlur={formikProfile.handleBlur}
+              />
+              <div className="w-full sm:w-1/2">
+                <label
+                  htmlFor="gender"
+                  className="block text-sm text-13 font-semibold text-lightBlack"
+                >
+                  Gender
+                </label>
+                <select
+                  id="gender"
+                  value={formikProfile.values.gender}
+                  onChange={formikProfile.handleChange}
+                  onBlur={formikProfile.handleBlur}
+                  className="h-[42px] border text-lightBlack  border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1 bg-white"
+                >
+                  {gender.map((item) => {
+                    return (
+                      <option
+                        className="display-style"
+                        key={item}
+                        value={item.value}
+                      >
+                        {item.label}
+                      </option>
+                    );
+                  })}
+                </select>
+              </div>
+              <div className="md:col-span-2 flex justify-end">
+                <div className="w-28">
+                  <PrimaryButton type={"submit"}>Save</PrimaryButton>
                 </div>
               </div>
             </form>
           )}
 
           {activeTab === "change-password" && (
-            <form className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+            <form
+              onSubmit={formik.handleSubmit}
+              className="grid grid-cols-1 md:grid-cols-2 gap-4"
+            >
               <InputField
-                name='Current Password'
-                type='password'
+                name="currentPassword"
+                type="password"
+                value={formik.values.currentPassword}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
               />
+              {formik.touched.currentPassword &&
+              formik.errors.currentPassword ? (
+                <div className="text-red-500 text-xs mt-1">
+                  {formik.errors.currentPassword}
+                </div>
+              ) : null}
               <InputField
-                name='New Password'
-                type='password'
+                name="newPassword"
+                type="password"
+                value={formik.values.newPassword}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
               />
+              {formik.touched.newPassword && formik.errors.newPassword ? (
+                <div className="text-red-500 text-xs mt-1">
+                  {formik.errors.newPassword}
+                </div>
+              ) : null}
               <InputField
-                name='Confirm Password'
-                type='password'
+                name="confirmPassword"
+                type="password"
+                value={formik.values.confirmPassword}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
               />
-              <div className='md:col-span-2 flex justify-end'>
-                <div className='w-40'>
-                  <PrimaryButton>Change password</PrimaryButton>
+              {formik.touched.confirmPassword &&
+              formik.errors.confirmPassword ? (
+                <div className="text-red-500 text-xs mt-1">
+                  {formik.errors.confirmPassword}
+                </div>
+              ) : null}
+              <div className="md:col-span-2 flex justify-end">
+                <div className="w-40">
+                  <PrimaryButton type={"submit"}>Change password</PrimaryButton>
                 </div>
               </div>
             </form>

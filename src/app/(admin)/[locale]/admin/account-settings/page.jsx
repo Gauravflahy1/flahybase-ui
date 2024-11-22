@@ -53,7 +53,10 @@ export default function AccountSettings() {
         method: "POST",
         body: JSON.stringify(values),
       });
-      if (response.status === 200) {
+
+      console.log('response', response)
+      if (response) {
+        console.log('response.status', response.status)
         toast.success(response.message);
         setTimeout(() => {
           sessionStorage.clear();

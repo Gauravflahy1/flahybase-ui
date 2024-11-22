@@ -1,5 +1,4 @@
 "use client";
-import fetchWrapper from "@/api/fetchWrapper";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import Modal from "@/ui/modals/Modal";
 import { decryptData } from "@/utils/functions/encryption";
@@ -23,7 +22,7 @@ export default function Header() {
   const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
   const [showUploadReportModal, setShowUploadReportModal] = useState(false);
   const [showFlahyRecoveryModal, setShowFlahyRecoveryModal] = useState(false);
-  const t = useTranslations('Header')
+  const t = useTranslations("Header");
   const router = useRouter();
   const getUserType = () => {
     const userTypeCookie = getCookieInClient("user_type");
@@ -44,11 +43,11 @@ export default function Header() {
 
   const handleLogout = async () => {
     sessionStorage.clear();
-        document.cookie =
-          "user_type=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
-        document.cookie =
-          "auth_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
-        router.refresh();
+    document.cookie =
+      "user_type=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+    document.cookie =
+      "auth_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+    router.refresh();
   };
 
   const handleAccountSettings = () => {
@@ -65,27 +64,56 @@ export default function Header() {
         {<AddFlahyRecoveryOrder onClose={handleModalToggle} />}
       </Modal>
 
-      <header className='flex justify-end items-center p-4 bg-white shadow'>
-        <div className='flex items-center gap-4'>
+      <header className="flex justify-between items-center bg-white px-5 py-3">
+        <div>
+          {userType === "organization" ? (
+            <>
+              <Image
+                src="/images/flahybase-logo.svg"
+                alt="FashyBase"
+                title="FashyBase"
+                width={215}
+                height={30}
+                className="w-[115px] sm:w-[215px] hidden sm:block"
+              />
+              <Image
+                src="/images/logo-icon.svg"
+                alt="FashyBase"
+                title="FashyBase"
+                width={45}
+                height={45}
+                className="w-[45px] sm:hidden"
+              />
+            </>
+          ) : null}
+        </div>
+        <div className="flex items-center gap-2 sm:gap-4 md:gap-8">
           {userType !== userTypeObj.user && (
-            <div className='w-[200px]'>
-              <PrimaryButton
-                bgColour='bg-greenPrimary'
-                onClick={handleModalToggle}>
+            <div>
+              <button
+                className="bg-greenPrimary hover:bg-opacity-95 px-[9px] py-[7px] rounded-md text-sm font-medium text-white flex items-center gap-2 justify-center mr-2 md:mr-5"
+                onClick={handleModalToggle}
+              >
+                <Image
+                  src="/images/plus.svg"
+                  alt="FashyBase"
+                  title="FashyBase"
+                  width={13}
+                  height={13}
+                  className="w-[13px]"
+                />
                 {userType === "organization"
-                  ? `+ ${t('orderText')}`
-                  : `+ ${t('reportText')}`}
-              </PrimaryButton>
+                  ? ` ${t("orderText")}`
+                  : ` ${t("reportText")}`}
+              </button>
             </div>
           )}
 
           <LanguageSwitcher />
-          <Image
-            src={"/bellIcon.svg"}
-            alt='bell'
-            width={15}
-            height={15}
-          />
+
+          <span className="bg-[#D8E8D4] h-9 w-9 rounded-md flex items-center justify-center cursor-pointer">
+            <Image src={"/bellIcon.svg"} alt="bell" width={17} height={21} />
+          </span>
           <ProfileMenu
             onLogout={handleLogout}
             onAccountSettings={handleAccountSettings}

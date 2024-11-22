@@ -26,19 +26,21 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
       ref={menuRef}>
       <button
         onClick={toggleMenu}
-        className='rounded-full bg-gray-100 hover:bg-gray-200 focus:outline-none'>
-        <div className='flex shadow-md justify-between w-14 rounded-xl p-1'>
+        className='rounded-full bg-white focus:outline-none h-[52px] w-[92px] border border-[#D8E8D4] p-[6px]'>
+        <div className='flex bg-white justify-between items-center rounded-xl w-full'>
           <Image
             src={"/profileIcon.png"}
             alt='profile'
-            width={25}
-            height={25}
+            width={34}
+            height={34}
+            className="w-9 h-9"
           />
           <Image
             src={"/setting.svg"}
             alt='settings'
-            width={15}
-            height={15}
+            width={22}
+            height={22}
+            className="w-[22px] h-[22px] rounded-lg overflow-hidden object-cover"
           />
         </div>
       </button>

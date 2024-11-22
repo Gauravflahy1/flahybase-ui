@@ -8,9 +8,22 @@ export default function FlahyRecoveryReports() {
   const [reportList, setreportList] = useState([]);
   const columns = [
     { Header: "Reports", accessor: "fileName" },
-    { Header: "Date", accessor: "createdAt" },
-    { Header: "Action", accessor: "action" },
+    {
+      Header: "Date",
+      accessor: "createdAt",
+      Cell: ({ value }) => formatDateToDDMMYYYY(value) || "--",
+    },
+    {
+      Header: "Action",
+      accessor: "action",
+      Cell: () => (
+        <a href="#" className="text-green-600">
+          Download Report
+        </a>
+      ),
+    },
   ];
+
   const data = Array(10).fill({
     report: "ReportID.pdf",
     date: "Jun24,2024",

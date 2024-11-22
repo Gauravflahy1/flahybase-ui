@@ -23,11 +23,16 @@ module.exports = {
         lightGray: "#EDEEF1",
       },
       fontSize: {
-        13: "13px",
+        13: '13px',
+        25: '25px',
       },
       fontFamily: {
         montserrat: ["Montserrat", "sans-serif"],
       },
+      padding: {
+        'p10': '10px',
+        'p15': '15px',
+      }
     },
   },
   plugins: [],

@@ -18,9 +18,11 @@ export default function Dashboard() {
   const [searchReports, setSearchReports] = useState("");
   const [data, setData] = useState([]);
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
-  const [isModalOpen, setModalOpen] = useState(null);
-  const [specimenId, setSpecimenId] = useState("");
-  const t = useTranslations("AdminDashboard");
+  const [reportId, setReportId] = useState(null);
+  const [specimen, setSpecimen] = useState('');
+  const t = useTranslations('AdminDashboard')
+  const specimenColumnsT = useTranslations('AdminDashboard.specimenColumns')
+  const reportColumnsT = useTranslations('AdminDashboard.latestReportsColumns')
 
   useEffect(() => {
     fetchAdminDashboard();
@@ -35,38 +37,35 @@ export default function Dashboard() {
     }
   };
 
+
+
   const specimenColumns = [
     {
-      Header: "Name",
-      accessor: "name",
+      Header: `${specimenColumnsT('name')}`, accessor: "user",
+      Cell: ({ value }) => (value?.first_name ?? "") + (value?.last_name ?? "") || "--",
+    },
+    {
+      Header:`${specimenColumnsT('phoneNumber')}`, accessor: "user.contact",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Phone Number",
-      accessor: "phone",
+      Header: `${specimenColumnsT('date')}`, accessor: "createdAt",
+      Cell: ({ value }) => value ? formatDateToDDMMYYYY(value) : "--",
+    },
+    {
+      Header: `${specimenColumnsT('specimenID')}`, accessor: "specimenId",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Date",
-      accessor: "createdAt",
-      Cell: ({ value }) => (value ? formatDateToDDMMYYYY(value) : "--"),
-    },
-    {
-      Header: "Specimen ID",
-      accessor: "specimenId",
+      Header: `${specimenColumnsT('customerFlahyID')}`, accessor: "user.flahybase_id",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Customer/Flahy ID",
-      accessor: "user",
-      Cell: ({ value }) => value.flahybase_id || "--",
-    },
-    {
-      Header: "Action",
+      Header:  `${specimenColumnsT('action')}`,
       accessor: "action",
       Cell: ({ row }) => (
         <div
-          onClick={() => handleModalToggle(row?.original?.specimenId)}
+          onClick={() => handleModalToggle(row?.original)}
           className="text-green-600"
         >
           + {t("reportText")}
@@ -91,27 +90,23 @@ export default function Dashboard() {
 
   const reportColumns = [
     {
-      Header: "Reports",
-      accessor: "fileName",
+      Header: `${reportColumnsT('reports')}`, accessor: "fileName",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Date",
-      accessor: "createdAt",
-      Cell: ({ value }) => (value ? formatDateToDDMMYYYY(value) : "--"),
+      Header: `${reportColumnsT('date')}`, accessor: "createdAt",
+      Cell: ({ value }) => value ? formatDateToDDMMYYYY(value) : "--",
     },
     {
-      Header: "Specimen ID",
-      accessor: "specimenId",
+      Header: `${reportColumnsT('specimenID')}`, accessor: "specimenId",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Customer/Flahy ID",
-      accessor: "user",
+      Header: `${reportColumnsT('customerFlahyID')}`, accessor: "user",
       Cell: ({ value }) => value.flahybase_id || "--",
     },
     {
-      Header: "Action",
+      Header: `${reportColumnsT('action')}`,
       accessor: "action",
       Cell: ({ row }) => (
         <div className="relative">
@@ -141,10 +136,7 @@ export default function Dashboard() {
               <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Share
               </button>
-              <button
-                onClick={() => setModalOpen(row.original.id)}
-                className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100"
-              >
+              <button onClick={() => setReportId(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
                 Delete
               </button>
             </div>
@@ -155,18 +147,20 @@ export default function Dashboard() {
   ];
 
   const handleModalToggle = (id) => {
-    setSpecimenId(id);
+    console.log('id', id)
+    setSpecimen(id);
     setShowUploadReportModal((prev) => !prev);
   };
 
+
   const handleDelete = async () => {
     try {
-      await fetchWrapper(`/api/report/${isModalOpen}`, {
+      await fetchWrapper(`/api/report/${reportId}`, {
         method: "DELETE",
       });
       toast.success("Report deleted successfully!");
-      setModalOpen(null);
-      fetchAdminDashboard();
+      setReportId(null);
+      fetchAdminDashboard()
     } catch (error) {
       toast.error(error.message || "Failed to delete.");
     }
@@ -174,7 +168,7 @@ export default function Dashboard() {
   return (
     <div className="h-screen bg-gray-100 p-4 space-y-6">
       {/* Stats Section */}
-      <div className="h-[118px] grid grid-cols-4 gap-4 max-h-fit">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-h-fit">
         {[
           {
             title: `${t("patientsTitle")}`,
@@ -203,7 +197,7 @@ export default function Dashboard() {
         ].map((item) => (
           <div
             key={item.title}
-            className="flex flex-col gap-2 bg-white p-4 rounded-[10px] shadow-md"
+            className="flex flex-col gap-2 bg-white p-4 rounded-md"
           >
             <div className="flex  gap-2 justify-between items-center">
               <h3 className={`text-2xl font-bold ${item.color}`}>
@@ -217,7 +211,7 @@ export default function Dashboard() {
       </div>
 
       {/* Latest Specimens Section */}
-      <div className="rounded-lg border bg-white rounded shadow-md p-4 h-1/3">
+      <div className="rounded-lg border bg-white rounded-md p-4 h-1/3">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-bold text-black font-semibold">
             {t("specimensTableheading")}
@@ -235,11 +229,11 @@ export default function Dashboard() {
           data={data?.latestSample ?? []}
           searchTerm={searchSpecimens}
           pageSize={10}
-          showPagination={false}
+          // showPagination={false}
         />
       </div>
 
-      <div className="rounded-lg border bg-white rounded shadow-md p-4 h-1/3">
+      <div className="rounded-lg border bg-white rounded-md p-4 h-1/3">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-bold text-black font-semibold">
             {t("reportsTableHeading")}
@@ -257,20 +251,23 @@ export default function Dashboard() {
           data={data?.latestReports ?? []}
           searchTerm={searchReports}
           pageSize={4}
-          showPagination={false}
+          // showPagination={false}
         />
       </div>
       <Modal show={showUploadReportModal}>
         {
           <UploadTestReportForm
             onClose={handleModalToggle}
-            specimenId={specimenId}
+            specimen={specimen}
           />
         }
       </Modal>
-      <Modal show={!!isModalOpen} onClose={() => setModalOpen(null)}>
+      <Modal
+        show={!!reportId}
+        onClose={() => setReportId(null)}
+      >
         <ConfirmDeleteModal
-          onClose={() => setModalOpen(null)}
+          onClose={() => setReportId(null)}
           onConfirm={handleDelete}
         />
       </Modal>
