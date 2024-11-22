@@ -169,6 +169,7 @@ export default function AccountSettings() {
               className="grid grid-cols-1 md:grid-cols-2 gap-4"
             >
               <InputField
+                label="Name"
                 name="name"
                 type="text"
                 value={formikProfile.values.name}
@@ -176,6 +177,7 @@ export default function AccountSettings() {
                 onBlur={formikProfile.handleBlur}
               />
               <InputField
+                label="Middle Name"
                 name="middleName"
                 type="text"
                 value={formikProfile.values.middleName}
@@ -183,6 +185,7 @@ export default function AccountSettings() {
                 onBlur={formikProfile.handleBlur}
               />
               <InputField
+                label="Phone Number"
                 name="phoneNumber"
                 type="text"
                 value={formikProfile.values.phoneNumber}
@@ -191,19 +194,21 @@ export default function AccountSettings() {
               />
               <InputField
                 name="customerId"
+                label="Customer Id"
                 type="text"
                 value={formikProfile.values.customerId}
                 onChange={formikProfile.handleChange}
                 onBlur={formikProfile.handleBlur}
               />
               <InputField
+                label="Date of birth"
                 name="dob"
                 type="date"
                 value={formikProfile.values.dob}
                 onChange={formikProfile.handleChange}
                 onBlur={formikProfile.handleBlur}
               />
-              <div className="w-full sm:w-1/2">
+              <div>
                 <label
                   htmlFor="gender"
                   className="block text-sm text-13 font-semibold text-lightBlack"
@@ -212,10 +217,11 @@ export default function AccountSettings() {
                 </label>
                 <select
                   id="gender"
+                  name="gender"
                   value={formikProfile.values.gender}
                   onChange={formikProfile.handleChange}
                   onBlur={formikProfile.handleBlur}
-                  className="h-[42px] border text-lightBlack  border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1 bg-white"
+                  className="h-[42px] border text-lightBlack  border-lightGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1 bg-white"
                 >
                   {gender.map((item) => {
                     return (
@@ -245,6 +251,7 @@ export default function AccountSettings() {
             >
               <InputField
                 name="currentPassword"
+                label="Current Password"
                 type="password"
                 value={formik.values.currentPassword}
                 onChange={formik.handleChange}
@@ -258,6 +265,7 @@ export default function AccountSettings() {
               ) : null}
               <InputField
                 name="newPassword"
+                label="New Password"
                 type="password"
                 value={formik.values.newPassword}
                 onChange={formik.handleChange}
@@ -270,6 +278,7 @@ export default function AccountSettings() {
               ) : null}
               <InputField
                 name="confirmPassword"
+                label="Confirm Password"
                 type="password"
                 value={formik.values.confirmPassword}
                 onChange={formik.handleChange}
@@ -282,8 +291,14 @@ export default function AccountSettings() {
                 </div>
               ) : null}
               <div className="md:col-span-2 flex justify-end">
-                <div className="w-40">
-                  <PrimaryButton type={"submit"}>Change password</PrimaryButton>
+                <div className="">
+                  <button
+                    className="bg-primary px-5 py-2 text-sm whitespace-nowrap w-full font-semibold text-white rounded-md hover:bg-darkGreen"
+                    type={"submit"}
+                  >
+                    {" "}
+                    Change password
+                  </button>
                 </div>
               </div>
             </form>

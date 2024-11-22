@@ -56,8 +56,6 @@ export default function Signup() {
 
   // function for send otp and verify number
   const handleVerifyNumber = async () => {
-    console.log({ formData });
-
     if (!formData.phoneNumber) {
       setError("Please enter phone number.");
       return false;
@@ -96,8 +94,6 @@ export default function Signup() {
     if (name == "phoneNumber" && otpSentStatus) {
       setOtpSentStatus("");
     }
-    console.log({ name });
-
     setFormData((prevState) => ({
       ...prevState,
       [name]: value,
@@ -119,8 +115,11 @@ export default function Signup() {
       setLoading(true);
       const saveUserDetailsrequest = await saveMissingFields(formData).then(
         (response) => {
+          if (response?.errors) {
+            toast.error(response?.errors[0]?.messages[0]?.message);
+            return;
+          }
           toast.success(response.message);
-          // setCookieInClient("user_type", "user");
           // Redirect to reset password page
           router.push("/en/auth/set-password");
         }
@@ -307,6 +306,7 @@ export default function Signup() {
               </label>
               <select
                 id="gender"
+                name="gender"
                 value={formData.gender}
                 onChange={handleChange}
                 className="h-[42px] border text-lightBlack  border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1 bg-white"
