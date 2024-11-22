@@ -16,6 +16,7 @@ const personalInfoValidationSchema = Yup.object({
   "Last Name": Yup.string().required("Last name is required"),
   "Email": Yup.string().email("Invalid email address").required("Email is required"),
   "Gender": Yup.string().required("Gender is required"),
+  "cancerType": Yup.string().required("Cancer Type is required"),
   "DOB": Yup.date().required("Date of birth is required"),
   "contact": Yup.string()
     .matches(/^\d{10}$/, "Enter valid Phone No.")
@@ -123,17 +124,45 @@ export default function UploadTestReportForm({ onClose, specimenId }) {
           </div>
           <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
             <div>
+              <Select
+                name="cancerType"
+                label="Cancer Type"
+                options={["type 1"]}
+                value={personalInfoFormik.values.cancerType}
+                onChange={personalInfoFormik.handleChange}
+                onBlur={personalInfoFormik.handleBlur}
+              />
+              {personalInfoFormik.touched.cancerType && personalInfoFormik.errors.cancerType && (
+                <div className='text-red-500 text-sm'>{personalInfoFormik.errors.cancerType}</div>
+              )}
+            </div>
+            <div>
+
+              <InputField
+                name='Email'
+                type='email'
+                value={personalInfoFormik.values.Email}
+                onChange={personalInfoFormik.handleChange}
+                onBlur={personalInfoFormik.handleBlur}
+              />
+              {personalInfoFormik.touched.Email && personalInfoFormik.errors.Email && (
+                <div className='text-red-500 text-sm'>{personalInfoFormik.errors.Email}</div>
+              )}
+            </div>
+          </div>
+          <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+            <div>
               <div
                 className='block text-sm font-medium'>
                 Phone No.
               </div>
               <div className='flex gap-2'>
-                <div className="w-[35px]">
+                {/* <div className="w-[35px]">
                   <Select
                     label=''
                     options={phoneCodes}
                   />
-                </div>
+                </div> */}
                 <input name="contact"
                   type='text'
                   placeholder='Phone No.'
@@ -178,19 +207,7 @@ export default function UploadTestReportForm({ onClose, specimenId }) {
               )}
             </div>
           </div>
-          <div>
 
-            <InputField
-              name='Email'
-              type='email'
-              value={personalInfoFormik.values.Email}
-              onChange={personalInfoFormik.handleChange}
-              onBlur={personalInfoFormik.handleBlur}
-            />
-            {personalInfoFormik.touched.Email && personalInfoFormik.errors.Email && (
-              <div className='text-red-500 text-sm'>{personalInfoFormik.errors.Email}</div>
-            )}
-          </div>
           <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
 
             <div>
@@ -254,7 +271,7 @@ export default function UploadTestReportForm({ onClose, specimenId }) {
           <div
             onDragOver={handleDragOver}
             onDrop={handleDrop}
-            className="flex flex-col items-center justify-center h-32 border-2 border-dashed border-green-500 bg-green-100 rounded-md cursor-pointer hover:bg-green-200"
+            className="flex flex-col items-center justify-center h-28 border-2 border-dashed border-green-500 bg-green-100 rounded-md cursor-pointer hover:bg-green-200"
           >
             <input
               type="file"
@@ -270,7 +287,7 @@ export default function UploadTestReportForm({ onClose, specimenId }) {
                 width={50}
                 height={50}
               />
-              <p className="text-green-700 mt-2">Drop your files here or browse</p>
+              <p className="text-green-700 mt-1">Drop your files here or browse</p>
             </label>
           </div>
           {personalInfoFormik.touched.Files && personalInfoFormik.errors.Files && (

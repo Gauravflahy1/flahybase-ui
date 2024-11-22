@@ -26,6 +26,7 @@ const validationSchema = Yup.object({
 export default function LoginPage() {
   const t = useTranslations("AdminLogin");
   const [passwordVisible, setPasswordVisible] = useState(false);
+  console.log('passwordVisible', passwordVisible)
   const router = useRouter();
   const formik = useFormik({
     initialValues: {
@@ -45,9 +46,6 @@ export default function LoginPage() {
           }, 500);
         } else if (data.token) {
           sessionStorage.setItem("email", email);
-          setEncryptedCookie("auth_token", data.token);
-          setEncryptedCookie("user_type", "admin");
-          toast.success("Login successful");
           setTimeout(() => {
             window.location.href = "/admin/auth/verify";
           }, 500);
@@ -92,6 +90,7 @@ export default function LoginPage() {
               {t("emailLabel")}
             </label>
             <input
+              name="email"
               type="email"
               placeholder={t("emailLabel")}
               className="border border-textGray rounded-md px-4 py-2 w-full mt-1 focus:outline-none"
@@ -109,6 +108,7 @@ export default function LoginPage() {
             </label>
             <div className="flex items-center border border-textGray rounded-md mt-1">
               <input
+                name="password"
                 type={passwordVisible ? "text" : "password"}
                 placeholder={t("passwordLabel")}
                 className="px-4 py-2 w-full rounded-l-lg focus:outline-none"
@@ -133,7 +133,7 @@ export default function LoginPage() {
             )}
           </div>
 
-          <PrimaryButton className="w-full bg-green-600 hover:darkGreen text-white py-2 rounded-lg">
+          <PrimaryButton type="submit" className="w-full bg-green-600 hover:darkGreen text-white py-2 rounded-lg">
             {false ? <CircularProgressLoader /> : `${t("loginButtonText")}`}
           </PrimaryButton>
         </form>
