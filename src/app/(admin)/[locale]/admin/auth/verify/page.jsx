@@ -1,17 +1,20 @@
 "use client";
 import * as Yup from "yup";
 import { useFormik } from "formik";
-import { useRouter } from "next/navigation";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import { verify2fa } from "@/actions/userLogin/2faVerification";
+import { setEncryptedCookie } from "@/actions/setEncryptedCookie";
+import { toast } from "react-toastify";
+import { useTranslations } from "next-intl";
+import Image from "next/image";
 
 const validationSchema = Yup.object({
-    code: Yup.string().required(
-      "Code is required"
-    ),
-  });
+  code: Yup.string().required(
+    "Code is required"
+  ),
+});
 const Verift2fa = () => {
-    const router = useRouter();
+  const t = useTranslations('AdminVerify2FA-QR')
   const formik = useFormik({
     initialValues: {
       code: "",
@@ -20,46 +23,46 @@ const Verift2fa = () => {
     onSubmit: async (values) => {
       try {
         const { code } = values;
-        const data = await verify2fa(code);
+        const email = sessionStorage.getItem("email");
+        const data = await verify2fa(code, email);
         setEncryptedCookie("auth_token", data.token);
-          setEncryptedCookie("user_type", "admin");
-          toast.success("Login successful");
-          setTimeout(() => {
-            window.location.href = "/admin/dashboard";
-          }, 500);
-    
+        setEncryptedCookie("user_type", "admin");
+        toast.success("Verification successful");
+        setTimeout(() => {
+          window.location.href = "/admin/dashboard";
+        }, 500);
+
       } catch (err) {
-        toast.error(err.message);
+        console.error(err.message);
       }
     },
   });
-    const qrCodeDataUrl = sessionStorage.getItem("qrCodeDataUrl");
-    return (
-            <div className='flex h-screen items-center justify-center bg-[url("/bg_img.png")] bg-cover bg-center bg-no-repeat'>
-      <div className='border border-gray-200 rounded-lg shadow-lg p-8 w-full max-w-md text-center bg-white/90 backdrop-blur-md'>
-        <h2 className='text-xl font-semibold mb-4'>Verify</h2>
+
+  const qrCodeDataUrl = sessionStorage.getItem("qrCodeDataUrl");
+
+  return (
+    <div className='flex min-h-screen items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>
+      <div className='rounded-xl px-8 py-10 w-[calc(100%-30px)] max-w-[441px] text-center bg-white/30 backdrop-blur-md bg-opacity-20'>
+        <h2 className='text-xl text-black font-semibold mb-4'>{t('heading')}</h2>
         <div className="flex items-center justify-center">
-        {qrCodeDataUrl ? (
-                <img
-                    src={qrCodeDataUrl}
-                    alt="QR Code"
-                    style={{ width: "200px", height: "200px" }}
-                />
-            ) : (
-                <p>No QR Code available</p>
-            )}
-        
+          {qrCodeDataUrl && (
+            <Image
+              src={qrCodeDataUrl}
+              alt="QR Code"
+              style={{ width: "200px", height: "200px" }}
+            />
+          )}
         </div>
-        <p className='text-gray-500 mb-6'>
-          Please enter the code
-        </p>
         <form
           onSubmit={formik.handleSubmit}
           className='space-y-4'>
           <div>
+            <div className="text-left">
+              <label className="text-13 font-semibold text-lightBlack"> {t('codeLabel')}</label>
+            </div>
             <input
               type='text'
-              placeholder='Enter Code'
+              placeholder={t('placeholder')}
               className='border border-gray-300 rounded-lg px-4 py-2 w-full'
               {...formik.getFieldProps("code")}
             />
@@ -72,14 +75,12 @@ const Verift2fa = () => {
           </div>
 
           <PrimaryButton className='w-full bg-green-600 text-white py-2 rounded-lg'>
-            Continue
+            {t('buttonText')}
           </PrimaryButton>
         </form>
       </div>
-
-      
     </div>
-    )
+  )
 }
 
 export default Verift2fa

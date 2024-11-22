@@ -34,11 +34,6 @@ export default function SetPassword() {
     }
   };
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
-  };
-
   const formik = useFormik({
     initialValues: {
       newPassword: "",
@@ -63,6 +58,11 @@ export default function SetPassword() {
         if (response) {
           // Show success message or redirect to dashboard
           // Reset form
+          if (response.errors) {
+            toast.error(res.errors[0].message);
+            return;
+          }
+
           toast.success(response.message);
           router.push("/en/user/dashboard");
         }
@@ -172,7 +172,10 @@ export default function SetPassword() {
           </div>
 
           <div className="flex justify-between items-center gap-4 mt-2 flex-wrap sm:flex-nowrap">
-            <PrimaryButton className="w-full sm:min-w-[172px] bg-green-600 text-white py-2 rounded-lg">
+            <PrimaryButton
+              type="submit"
+              className="w-full sm:min-w-[172px] bg-green-600 text-white py-2 rounded-lg"
+            >
               Save
             </PrimaryButton>
 

@@ -21,7 +21,7 @@ export default function LanguageSwitcher() {
         { code: "pa", name: "Punjabi" },
         { code: "kn", name: "Kannada" },
         { code: "or", name: "Odia" },
-        { code: "ml", name: "Malayalam" }
+        { code: "ml", name: "Malayalam" },
     ];
 
     const handleLanguageChange = (code) => {
@@ -29,6 +29,9 @@ export default function LanguageSwitcher() {
         const [, currentLocale, ...restPath] = pathname.split("/");
         const newPath = `/${code}/${restPath.join("/")}`;
         router.push(newPath); // Navigate to the new locale path
+        setTimeout(() => {
+            router.refresh()
+        }, 300);
     };
 
     return (

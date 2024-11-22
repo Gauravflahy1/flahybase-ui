@@ -2,5 +2,215 @@
   "Blog": {
     "title": "Welcome to our Blog",
     "description": "Stay updated with our latest news."
+  },
+  "Header": {
+    "orderText": "Flahy Recovery Order",
+    "reportText": "Upload Report",
+    "accountSettings": "Account Settings",
+    "logout": "Logout"
+  },
+  "TableComponent":{
+"show":"Show",
+"entries": "entries"
+  },
+  "AdminSidebarOptions": {
+    "dashboardTitle": "Dashboard",
+    "reportsTitle": "Reports",
+    "patientsTitle": "Patients",
+    "partnersTitle": "Commercial Partners",
+    "specimenReportTitle": "Specimen Reports"
+  },
+  "AdminLogin": {
+    "welcomeText1": "Welcome to",
+    "welcomeText2": "the Admin Dashboard",
+    "heading": "Please enter your login details to access the admin panel.",
+    "emailLabel": "Email",
+    "passwordLabel": "Password",
+    "loginButtonText": "Login"
+  },
+  "AdminVerify2FA-QR": {
+    "heading": "Verify",
+    "codeLabel": "Please enter the code from Authenticator",
+    "placeholder": "Enter Code",
+    "buttonText": "Continue"
+  },
+  "AdminDashboard": {
+    "patientsTitle": "Patients",
+    "reportsTitle": "Flahy Recovery Reports",
+    "partnersTitle": "Commercial Partners",
+    "specimenTodayTitle": "Specimen Collected Today",
+    "specimensTableheading": "Latest Specimens",
+    "reportsTableHeading": "Latest Uploaded Test Reports",
+    "searchText": "Search",
+    "reportText": "Upload Report",
+    "specimenColumns": {
+      "name": "Name",
+      "phoneNumber": "Phone Number",
+      "date": "Date",
+      "customerFlahyID": "Customer/Flahy ID",
+      "specimenID": "Specimen ID",
+      "action": "Action"
+    },
+    "latestReportsColumns": {
+      "reports": "Reports",
+      "date": "Date",
+      "customerFlahyID": "Customer/Flahy ID",
+      "specimenID": "Specimen ID",
+      "action": "Action"
+    }
+  },
+  "AdminPatients": {
+    "heading": "All Patients",
+    "addPatient": "Add Patient",
+    "searchPatientText": "Search Patient Name...",
+    "selectOptions": {
+      "currentWeek": "Current Week",
+      "previousWeek": "Previous Week",
+      "currentMonth": "Current Month"
+    },
+    "AdminPatientsTableColumns": {
+      "name": "Name",
+      "joinedDate": "Joined Date",
+      "customerFlahyID": "Customer/Flahy ID",
+      "phoen": "Phone No.",
+      "dob": "DOB",
+      "gender": "Gender",
+      "reports": "Reports",
+      "action": "Action"
+    }
+  },
+  "AdminReports": {
+    "heading": "All Patients Report",
+    "selectOptions": {
+      "currentWeek": "Current Week",
+      "previousWeek": "Previous Week",
+      "currentMonth": "Current Month"
+    },
+    "searchReportText": "Search Specimen ID..."
+  },
+  "AdminPartners": {
+    "heading": "All Commercial Partners",
+    "selectOptions": {
+      "currentWeek": "Current Week",
+      "previousWeek": "Previous Week",
+      "currentMonth": "Current Month"
+    },
+    "searchPartnersText": "Search Phone No...",
+    "addNewpartnerButtonText": "Add New Partner"
+  },
+  "AdminAccountSettings": {
+    "heading": "Account Settings",
+    "Profile": {
+      "heading": "Profile",
+      "namePlaceholder": "Enter Name",
+      "phonePlaceholder": "Enter Phone Number",
+      "emailPlaceholder": "Enter Email",
+      "saveButton": "Save",
+      "form":{
+        "name":"Name",
+        "phone":"Phone No.",
+        "email":"Email"
+      }
+    },
+    "ChangePassword": {
+      "heading": "Change Password",
+      "currentPasswordPlaceholder": "Current Password",
+      "confirmPasswordPlaceholder": "Confirm Password",
+      "newPasswordPlaceholder": "New Password",
+      "changePasswordButton": "Change Password"
+    }
+  },
+  "adminUploadReportForm": {
+    "heading": "Upload Test Report"
+  },
+  "adminAddNewPatient": {
+    "title": "Add New Patient",
+    "backButton": "Back",
+    "form": {
+      "labels": {
+        "firstName": "First Name",
+        "middleName": "Middle Name",
+        "lastName": "Last Name",
+        "email": "Email",
+        "phone": "Phone No.",
+        "customerId": "Customer/Flahy ID",
+        "dob": "DOB",
+        "gender": "Gender"
+      },
+      "placeholders": {
+        "firstName": "Enter First Name",
+        "middleName": "Enter Middle Name",
+        "lastName": "Enter Last Name",
+        "email": "Enter Email",
+        "phone": "Enter Phone Number",
+        "customerId": "Enter Customer/Flahy ID"
+      },
+      "genderOptions": {
+        "default": "Select Gender",
+        "male": "Male",
+        "female": "Female",
+        "other": "Other"
+      },
+      "submitButton": "Save"
+    },
+    "validationMessages": {
+      "required": {
+        "firstName": "First name is required",
+        "lastName": "Last name is required",
+        "email": "Email is required",
+        "phone": "Phone number is required",
+        "dob": "Date of birth is required",
+        "gender": "Gender is required"
+      },
+      "invalid": {
+        "email": "Invalid email address",
+        "phone": "Phone number must be 10 digits"
+      }
+    }
+  },
+  "adminAddNewPartner": {
+    "title": "Add New Partner",
+    "backButton": "Back",
+    "form": {
+      "labels": {
+        "firstName": "First Name",
+        "middleName": "Middle Name",
+        "lastName": "Last Name",
+        "email": "Email",
+        "phone": "Phone No.",
+        "customerId": "Customer/Flahy ID",
+        "dob": "DOB",
+        "gender": "Gender"
+      },
+      "placeholders": {
+        "firstName": "Enter First Name",
+        "middleName": "Enter Middle Name",
+        "lastName": "Enter Last Name",
+        "email": "Enter Email",
+        "phone": "Enter Phone Number",
+        "customerId": "Enter Customer/Flahy ID"
+      },
+      "genderOptions": {
+        "default": "Select Gender",
+        "male": "Male",
+        "female": "Female",
+        "other": "Other"
+      },
+      "submitButton": "Save"
+    },
+    "validationMessages": {
+      "required": {
+        "firstName": "First name is required",
+        "lastName": "Last name is required",
+        "email": "Email is required",
+        "phone": "Phone number is required",
+        "dob": "Date of birth is required",
+        "gender": "Gender is required"
+      },
+      "invalid": {
+        "email": "Invalid email address",
+        "phone": "Phone number must be 10 digits"
+      }
+    }
   }
 }

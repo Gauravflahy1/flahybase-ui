@@ -1,0 +1,171 @@
+{
+  "Blog": {
+    "title": "हमारे ब्लॉग में स्वागत है",
+    "description": "हमारी ताज़ा खबरों के साथ अपडेट रहें।"
+  },
+  "Header": {
+    "orderText": "फ्लाही रिकवरी ऑर्डर",
+    "reportText": "रिपोर्ट अपलोड करें",
+    "accountSettings": "खाता सेटिंग्स",
+    "logout": "लॉगआउट"
+  },
+  "TableComponent": {
+    "show": "दिखाएं",
+    "entries": "एंट्रीज़"
+  },
+  "AdminSidebarOptions": {
+    "dashboardTitle": "डैशबोर्ड",
+    "reportsTitle": "रिपोर्ट्स",
+    "patientsTitle": "रोगी",
+    "partnersTitle": "वाणिज्यिक साझेदार",
+    "specimenReportTitle": "नमूना रिपोर्ट्स"
+  },
+  "AdminLogin": {
+    "welcomeText1": "स्वागत है",
+    "welcomeText2": "एडमिन डैशबोर्ड में",
+    "heading": "एडमिन पैनल तक पहुँचने के लिए कृपया अपने लॉगिन विवरण दर्ज करें।",
+    "emailLabel": "ईमेल",
+    "passwordLabel": "पासवर्ड",
+    "loginButtonText": "लॉगिन"
+  },
+  "AdminVerify2FA-QR": {
+    "heading": "सत्यापित करें",
+    "codeLabel": "कृपया कोड दर्ज करें",
+    "placeholder": "कोड दर्ज करें",
+    "buttonText": "जारी रखें"
+  },
+  "AdminDashboard": {
+    "patientsTitle": "रोगी",
+    "reportsTitle": "फ्लाही रिकवरी रिपोर्ट्स",
+    "partnersTitle": "वाणिज्यिक साझेदार",
+    "specimenTodayTitle": "आज एकत्रित नमूने",
+    "specimensTableheading": "नवीनतम नमूने",
+    "reportsTableHeading": "नवीनतम अपलोडेड टेस्ट रिपोर्ट्स",
+    "searchText": "खोजें",
+    "reportText": "रिपोर्ट अपलोड करें",
+    "specimenColumns": {
+      "name": "नाम",
+      "phoneNumber": "फ़ोन नंबर",
+      "date": "तारीख",
+      "customerFlahyID": "ग्राहक/फ्लाही आईडी",
+      "specimenID": "नमूना आईडी",
+      "action": "क्रिया"
+    },
+    "latestReportsColumns": {
+      "reports": "रिपोर्ट्स",
+      "date": "तारीख",
+      "customerFlahyID": "ग्राहक/फ्लाही आईडी",
+      "specimenID": "नमूना आईडी",
+      "action": "क्रिया"
+    }
+  },
+  "AdminPatients": {
+    "heading": "सभी रोगी",
+    "addPatient": "रोगी जोड़ें",
+    "searchPatientText": "रोगी का नाम खोजें...",
+    "selectOptions": {
+      "currentWeek": "इस सप्ताह",
+      "previousWeek": "पिछला सप्ताह",
+      "currentMonth": "इस माह"
+    },
+    "AdminPatientsTableColumns": {
+      "name": "नाम",
+      "joinedDate": "जोड़ने की तारीख",
+      "customerFlahyID": "ग्राहक/फ्लाही आईडी",
+      "phoen": "फोन नंबर",
+      "dob": "जन्म तिथि",
+      "gender": "लिंग",
+      "reports": "रिपोर्ट्स",
+      "action": "क्रिया"
+    }
+  },
+  "AdminReports": {
+    "heading": "सभी रोगी रिपोर्ट्स",
+    "selectOptions": {
+      "currentWeek": "इस सप्ताह",
+      "previousWeek": "पिछला सप्ताह",
+      "currentMonth": "इस माह"
+    },
+    "searchReportText": "नमूना आईडी खोजें..."
+  },
+  "AdminPartners": {
+    "heading": "सभी वाणिज्यिक साझेदार",
+    "selectOptions": {
+      "currentWeek": "इस सप्ताह",
+      "previousWeek": "पिछला सप्ताह",
+      "currentMonth": "इस माह"
+    },
+    "searchPartnersText": "फोन नंबर खोजें...",
+    "addNewpartnerButtonText": "नया साझेदार जोड़ें"
+  },
+  "AdminAccountSettings": {
+    "heading": "खाता सेटिंग्स",
+    "Profile": {
+      "heading": "प्रोफ़ाइल",
+      "namePlaceholder": "नाम दर्ज करें",
+      "phonePlaceholder": "फोन नंबर दर्ज करें",
+      "emailPlaceholder": "ईमेल दर्ज करें",
+      "saveButton": "सहेजें",
+      "form": {
+        "name": "नाम",
+        "phone": "फोन नंबर",
+        "email": "ईमेल"
+      }
+    },
+    "ChangePassword": {
+      "heading": "पासवर्ड बदलें",
+      "currentPasswordPlaceholder": "वर्तमान पासवर्ड",
+      "confirmPasswordPlaceholder": "पासवर्ड की पुष्टि करें",
+      "newPasswordPlaceholder": "नया पासवर्ड",
+      "changePasswordButton": "पासवर्ड बदलें"
+    }
+  },
+  "adminUploadReportForm": {
+    "heading": "टेस्ट रिपोर्ट अपलोड करें"
+  },
+  "adminAddNewPatient": {
+    "title": "नया रोगी जोड़ें",
+    "backButton": "वापस",
+    "form": {
+      "labels": {
+        "firstName": "पहला नाम",
+        "middleName": "मध्य नाम",
+        "lastName": "अंतिम नाम",
+        "email": "ईमेल",
+        "phone": "फोन नंबर",
+        "customerId": "ग्राहक/फ्लाही आईडी",
+        "dob": "जन्म तिथि",
+        "gender": "लिंग"
+      },
+      "placeholders": {
+        "firstName": "पहला नाम दर्ज करें",
+        "middleName": "मध्य नाम दर्ज करें",
+        "lastName": "अंतिम नाम दर्ज करें",
+        "email": "ईमेल दर्ज करें",
+        "phone": "फोन नंबर दर्ज करें",
+        "customerId": "ग्राहक/फ्लाही आईडी दर्ज करें"
+      },
+      "genderOptions": {
+        "default": "लिंग चुनें",
+        "male": "पुरुष",
+        "female": "महिला",
+        "other": "अन्य"
+      },
+      "submitButton": "सहेजें"
+    },
+    "validationMessages": {
+      "required": {
+        "firstName": "पहला नाम आवश्यक है",
+        "lastName": "अंतिम नाम आवश्यक है",
+        "email": "ईमेल आवश्यक है",
+        "phone": "फोन नंबर आवश्यक है",
+        "dob": "जन्म तिथि आवश्यक है",
+        "gender": "लिंग आवश्यक है"
+      },
+      "invalid": {
+        "email": "अमान्य ईमेल पता",
+        "phone": "फोन नंबर 10 अंकों का होना चाहिए"
+      }
+    }
+  }
+}

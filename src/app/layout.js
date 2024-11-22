@@ -5,7 +5,7 @@ import { cookies } from 'next/headers'
 import "react-toastify/dist/ReactToastify.css"; // Import Toastify CSS
 import ToastProvider from "@/components/shared/ToastProvider";
 import { decryptData } from "@/utils/functions/encryption";
-import { user_types } from "@/utils/constants";
+import { userTypes } from "@/utils/constants";
 import UserDashboardLayout from "@/components/user/UserDashboardLayout";
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages } from 'next-intl/server';
@@ -48,7 +48,7 @@ export default async function RootLayout({ children, params }) {
         <NextIntlClientProvider messages={messages}>
           <ToastProvider />
           {authToken && userType ? (
-            userType !== user_types.user ?
+            userType !== userTypes.user ?
               <DashboardLayout userType={userType}>{children}</DashboardLayout> :
               <UserDashboardLayout>{children}</UserDashboardLayout>
           ) : (

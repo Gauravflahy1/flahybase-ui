@@ -3,17 +3,18 @@ import "../auth.css";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
+import { gender } from "@/utils/constants";
+import { useRouter } from "next/navigation";
+import {
+  getCookieInClient,
+  setCookieInClient,
+} from "@/utils/functions/getCookieInClient";
 import { isValidPhoneNumber } from "@/utils/functions/helperFunctions";
 import {
   saveMissingFields,
   verifyNumber,
 } from "@/actions/userLogin/verifyNumber";
-import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
-import {
-  getCookieInClient,
-  setCookieInClient,
-} from "@/utils/functions/getCookieInClient";
 
 export default function Signup() {
   // hooks
@@ -59,12 +60,14 @@ export default function Signup() {
       setError("Please enter Valid Number. It must be at least 10 digits");
       return false;
     }
-    if (formData.phoneNumber && isValidPhoneNumber(formData.phoneNumber)) {
+    if (formData?.phoneNumber && isValidPhoneNumber(formData.phoneNumber)) {
       try {
         const sendOtpRequest = await verifyNumber(
           formData.phoneNumber,
           authToken
         ).then((res) => {
+          console.log({ res });
+
           if (res.errors) {
             setError(res.errors[0].message);
             return;
@@ -104,10 +107,11 @@ export default function Signup() {
         formData,
         authToken
       ).then((response) => {
+        console.log({ response });
         toast.success(response.message);
-        setCookieInClient("user_type", "user");
+        // setCookieInClient("user_type", "user");
         // Redirect to reset password page
-        router.push("/set-password");
+        router.push("/en/auth/set-password");
       });
     } catch (error) {
       console.log({ error });
@@ -289,18 +293,17 @@ export default function Signup() {
               </label>
               <select
                 id="gender"
-                name="gender"
                 value={formData.gender}
                 onChange={handleChange}
-                className="select-style h-[42px] border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1 bg-white"
+                className="h-[42px] border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1 bg-white"
               >
-                <option className="display-style">Select Gender</option>
-                <option className="display-style" value={"male"}>
-                  Male
-                </option>
-                <option className="display-style" value={"female"}>
-                  Female
-                </option>
+                {gender.map((item) => {
+                  return (
+                    <option key={item} value={item.value}>
+                      {item.label}
+                    </option>
+                  );
+                })}
               </select>
             </div>
           </div>

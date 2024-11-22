@@ -7,6 +7,7 @@ import * as Yup from "yup";
 import { checkLoginType } from "@/actions/userLogin/checkLoginType";
 import "../auth.css";
 import { setCookieInClient } from "@/utils/functions/getCookieInClient";
+import { loginType } from "@/utils/constants";
 import { toast } from "react-toastify";
 
 const validationSchema = Yup.object({
@@ -35,6 +36,8 @@ export default function LoginPage() {
         const urlToRedirect = `en/auth/${
           data?.isMissingFields ? "set-details" : "login"
         }?username=${reportIdOrPhone}`;
+        //  const urlToRedirect = `/auth/${
+        //   data.loginType === loginType.password ? "login" : "otp-verify"
         router.push(urlToRedirect);
       } catch (err) {
         toast.error(err.message);

@@ -104,7 +104,7 @@ export function middleware(req) {
 export const config = {
   matcher: [
     "/",
-    "/(fr|en)/:path*", // Intl paths
+    "/(en|hi|bn|mr|ta|te|gu|ur|pa|kn|or|ml)/:path*", // Intl paths
     "/admin/:path*",
     "/user/:path*",
     "/organization/:path*",
