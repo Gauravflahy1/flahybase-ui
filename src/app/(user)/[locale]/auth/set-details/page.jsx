@@ -38,16 +38,18 @@ export default function Signup() {
   // useEffect
 
   useEffect(() => {
-    setFormData({
-      firstName: loggedInUser.first_name,
-      middleName: loggedInUser.middle_name,
-      lastName: loggedInUser.last_name,
-      email: loggedInUser.email,
-      phoneNumber: loggedInUser.contact,
-      dob: loggedInUser.date_of_birth,
-      gender: loggedInUser.gender,
-    });
-  }, []);
+    if (loggedInUser && Object.keys(loggedInUser).length) {
+      setFormData({
+        firstName: loggedInUser.first_name,
+        middleName: loggedInUser.middle_name,
+        lastName: loggedInUser.last_name,
+        email: loggedInUser.email,
+        phoneNumber: loggedInUser.contact,
+        dob: loggedInUser.date_of_birth,
+        gender: loggedInUser.gender,
+      });
+    }
+  }, [loggedInUser]);
 
   // function for send otp and verify number
   const handleVerifyNumber = async () => {
