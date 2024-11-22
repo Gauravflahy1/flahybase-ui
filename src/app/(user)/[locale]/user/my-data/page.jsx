@@ -3,20 +3,28 @@ import TableComponent from "@/utils/Table";
 import React, { useEffect, useState } from "react";
 import "../user.css";
 import fetchWrapper from "@/api/fetchWrapper";
+import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
 
 export default function MyData() {
   const [searchTerm, setSearchTerm] = useState("");
   const [myDataList, setMyDataList] = useState([]);
   const columns = [
-    { Header: "Reports", accessor: "report" },
-    { Header: "Date", accessor: "date" },
-    { Header: "Action", accessor: "action" },
+    { Header: "Reports", accessor: "fileName" },
+    {
+      Header: "Date",
+      accessor: "createdAt",
+      Cell: ({ value }) => formatDateToDDMMYYYY(value) || "--",
+    },
+    {
+      Header: "Action",
+      accessor: "action",
+      Cell: () => (
+        <a href="#" className="text-green-600">
+          Download Report
+        </a>
+      ),
+    },
   ];
-  const data = Array(10).fill({
-    report: "ReportID.pdf",
-    date: "Jun24,2024",
-    action: "⋮",
-  });
 
   useEffect(() => {
     fetchMyData();
@@ -24,13 +32,18 @@ export default function MyData() {
 
   const fetchMyData = async () => {
     try {
-      const response = await fetchWrapper(`/api/report/report-list`);
+      const response = await fetchWrapper(`/api/user/my-all-upload-files`);
       const { data, message, meta } = await response;
       setMyDataList(data);
     } catch (e) {
       console.log(e);
     }
   };
+  const data = Array(10).fill({
+    fileName: "myData.pdf",
+    date: "Jun24,2024",
+    action: "⋮",
+  });
 
   return (
     <div className="p-8">

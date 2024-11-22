@@ -5,11 +5,14 @@ import { headers } from "next/headers";
 
 export async function checkLoginType(reportIdOrPhone) {
   const loginTypeCheckUrl = `/api/auth/user/login/check-type`;
-
   try {
     const response = await fetchWrapper(loginTypeCheckUrl, {
       method: "POST",
       body: JSON.stringify({ login_id: reportIdOrPhone }),
+      headers: {
+        "Content-Type": "application/json",
+        "ngrok-skip-browser-warning": "69420",
+      },
     });
     return response;
   } catch (error) {
