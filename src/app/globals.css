@@ -21,3 +21,10 @@ body {
   background: #EDEEF1;
   font-family: "Montserrat", serif;
 }
+
+.display-style {
+  color: #1B2C3F;
+}
+input,.select-style{
+  color:#818995
+}

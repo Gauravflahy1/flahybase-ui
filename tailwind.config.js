@@ -16,18 +16,18 @@ module.exports = {
         textGray: "#818995",
         btnPrimaryBg: "#3B8C27",
         btnSecondaryBg: "#000000",
-        darkGreen:'#21750D',
+        darkGreen: "#21750D",
         white: "#FFFFFF",
-        greenPrimary: '#1ba78f',
-        lightBlack: '#1B2C3F',
-        lightGray: '#EDEEF1',
+        greenPrimary: "#1ba78f",
+        lightBlack: "#1B2C3F",
+        lightGray: "#EDEEF1",
       },
       fontSize: {
         13: '13px',
         25: '25px',
       },
       fontFamily: {
-        "montserrat": ['Montserrat', 'sans-serif'],
+        montserrat: ["Montserrat", "sans-serif"],
       },
       padding: {
         'p10': '10px',
