@@ -130,7 +130,7 @@ export default function TableComponent({
           {showPagination && (
             <>
               {/* Pagination Controls */}
-              <div className="flex justify-end items-center mt-4 gap-2">
+              <div className="flex justify-end items-center mt-4 gap-2 hidden">
                 {/* Previous Page Button */}
                 <button
                   onClick={() => handlePageChange(currentPage - 1)}
