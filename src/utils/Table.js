@@ -5,14 +5,14 @@ import { useTranslations } from "next-intl";
 import { pageSizeOptions } from "./constants";
 
 export default function TableComponent({
-  columns,
-  data = [], //for default empty data
-  searchTerm,
-  pageSize = 5, // Default page size
-  showPagination = true, // Prop to conditionally show pagination
-  onPageSizeChange, // Handler to notify parent of page size change
-  onPageChange, // Handler to notify parent of page change
-  totalRecords, // Total number of records passed from the parent
+    columns,
+    data = [], //for default empty data
+    searchTerm,
+    pageSize = 5, // Default page size
+    showPagination = true, // Prop to conditionally show pagination
+    onPageSizeChange, // Handler to notify parent of page size change
+    onPageChange, // Handler to notify parent of page change
+    totalRecords, // Total number of records passed from the parent
 }) {
   const t = useTranslations("TableComponent");
   const [currentPage, setCurrentPage] = useState(0);
@@ -81,8 +81,7 @@ export default function TableComponent({
 
   return (
     <>
-
-      {/* {showPagination && ( */}
+      {showPagination && (
         <>
           <table {...getTableProps()} className="w-full text-left border">
             <thead>
@@ -105,9 +104,6 @@ export default function TableComponent({
               ))}
             </thead>
             <tbody {...getTableBodyProps()}>
-            {paginatedData.length === 0 ?
-        <div className="flex items-center w-full justify-center">No data found...</div> : 
-              <>
               {tableRows.map((row) => {
                 prepareRow(row);
                 return (
@@ -127,11 +123,11 @@ export default function TableComponent({
                     ))}
                   </tr>
                 );
-              })}</>}
+              })}
             </tbody>
           </table>
 
-          {(showPagination && paginatedData.length != 0) && (
+          {showPagination && (
             <>
               {/* Pagination Controls */}
               <div className="flex justify-end items-center mt-4 gap-2 hidden">
@@ -140,59 +136,57 @@ export default function TableComponent({
                   onClick={() => handlePageChange(currentPage - 1)}
                   disabled={currentPage === 0}
                   className="px-3 py-2 border rounded disabled:opacity-50"
-                // className="bg-[#EBF0F4] h-10 w-10 px-3 py-2 border rounded disabled:opacity-50"
+                  // className="bg-[#EBF0F4] h-10 w-10 px-3 py-2 border rounded disabled:opacity-50"
                 >
                   {"<"}
                 </button>
 
-                {/* Numeric Pagination Buttons */}
-                {/* className="flex gap-2 h-10" */}
-                <div className="flex space-x-2">
-                  {Array.from({ length: totalPages }, (_, pageNumber) => (
-                    <button
-                      key={pageNumber}
-                      onClick={() => handlePageChange(pageNumber)}
-                      className={`px-3 py-2 border rounded ${currentPage === pageNumber ? "bg-green-600 text-white" : "bg-white text-gray-700"
-                        }`}
-                    >
-                      {pageNumber + 1}
-                    </button>
-                  ))}
-                </div>
-                {/* Next Page Button */}
-                <button
-                  onClick={() => handlePageChange(currentPage + 1)}
-                  disabled={currentPage === totalPages - 1}
-                  className="bg-[#EBF0F4] h-10 w-10 px-3 py-2 border rounded disabled:opacity-50"
-                >
-                  {">"}
-                </button>
-              </div>
+                        {/* Numeric Pagination Buttons */}
+                        {/* className="flex gap-2 h-10" */}
+                        <div className="flex space-x-2">
+                            {Array.from({ length: totalPages }, (_, pageNumber) => (
+                                <button
+                                    key={pageNumber}
+                                    onClick={() => handlePageChange(pageNumber)}
+                                    className={`px-3 py-2 border rounded ${currentPage === pageNumber ? "bg-green-600 text-white" : "bg-white text-gray-700"
+                                        }`}
+                                >
+                                    {pageNumber + 1}
+                                </button>
+                            ))}
+                        </div>
+                        {/* Next Page Button */}
+                        <button
+                            onClick={() => handlePageChange(currentPage + 1)}
+                            disabled={currentPage === totalPages - 1}
+                            className="bg-[#EBF0F4] h-10 w-10 px-3 py-2 border rounded disabled:opacity-50"
+                        >
+                            {">"}
+                        </button>
+                    </div>
 
               {/* Entries per page */}
-              {showPagination && <div className="mt-4 flex justify-end">
-                <label>
-                  {t('show')}{" "}
-                  <select
-                    value={pageSize}
-                    onChange={(e) => handlePageSizeChange(Number(e.target.value))}
-                    className="border rounded p-1"
-                  >
-                    {pageSizeOptions.map((size) => (
-                      <option key={size} value={size}>
-                        {size}
-                      </option>
-                    ))}
-                  </select>
-                  {" "}{t('entries')}
-                </label>
-              </div>}
+              {/* <div className="mt-4 flex justify-end">
+                        <label>
+                            {t('show')}{" "}
+                            <select
+                                value={pageSize}
+                                onChange={(e) => handlePageSizeChange(Number(e.target.value))}
+                                className="border rounded p-1"
+                            >
+                                {pageSizeOptions.map((size) => (
+                                    <option key={size} value={size}>
+                                        {size}
+                                    </option>
+                                ))}
+                            </select>
+                            {" "}{t('entries')}
+                        </label>
+                    </div> */}
             </>
           )}
         </>
-      {/* )}   */}
-
-
+      )}
     </>
   );
 }
