@@ -49,3 +49,16 @@ export async function labSpecimenReports() {
     console.log({ error });
   }
 }
+
+export async function addLabsFlahyRecoveryOrder(payload) {
+  const loginTypeCheckUrl = `/api/report/create-user-sample`;
+  try {
+    const response = await fetchWrapper(loginTypeCheckUrl, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+    return response;
+  } catch (error) {
+    console.log({ error });
+  }
+}

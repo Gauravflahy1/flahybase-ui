@@ -3,7 +3,7 @@ import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import Modal from "@/ui/modals/Modal";
 import { decryptData } from "@/utils/functions/encryption";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import UploadTestReportForm from "../admin/UploadReportForm";
 import { useRouter } from "next/navigation";
 import AddFlahyRecoveryOrder from "../organization/FlahyRecoveryOrderForm";
@@ -22,8 +22,10 @@ export default function Header() {
   const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
   const [showUploadReportModal, setShowUploadReportModal] = useState(false);
   const [showFlahyRecoveryModal, setShowFlahyRecoveryModal] = useState(false);
+  const [userType, setUserType] = useState();
   const t = useTranslations("Header");
   const router = useRouter();
+  
   const getUserType = () => {
     const userTypeCookie = getCookieInClient("user_type");
     const decodedEncrypteduserType = decodeURIComponent(userTypeCookie);
@@ -31,7 +33,11 @@ export default function Header() {
       ? decryptData(decodedEncrypteduserType)
       : userTypeCookie || null;
   };
-  const userType = getUserType();
+
+  useEffect(()=>{
+    const type = getUserType();
+    setUserType(type);
+  },[])
 
   const handleModalToggle = () => {
     if (userType === userTypeObj.admin) {
