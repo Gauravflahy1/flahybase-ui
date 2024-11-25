@@ -151,13 +151,22 @@ export default function PatientsList() {
                 return <option key={item} value={item}>{item}</option>
               })}
             </select>
-            <input
-              type='text'
-              placeholder={t('searchPartnersText')}
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className='border rounded px-3 py-2'
+
+            <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
+            <Image
+              src="/images/search.svg"
+              alt="search-icon"
+              width={16}
+              height={16}
             />
+            <input
+               type='text'
+               placeholder={t('searchPartnersText')}
+               value={searchTerm}
+               onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full text-sm pr-3 py-2 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
+            />
+          </div>
           </div>
         )}
         <TableComponent
