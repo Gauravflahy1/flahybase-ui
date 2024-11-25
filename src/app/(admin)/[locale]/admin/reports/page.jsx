@@ -172,9 +172,9 @@ export default function AllPatientsReport() {
               {row.original.fileName && <button onClick={() => handleDownloadReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Download
               </button>}
-              <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+              {row.original.fileName && <button onClick={() => handleShareReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Share
-              </button>
+              </button>}
               <button onClick={() => setReportId(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
                 Delete
               </button>
@@ -189,6 +189,22 @@ export default function AllPatientsReport() {
   const filteredData = (data ?? []).filter((item) =>
     item.specimenId.toLowerCase().includes(searchTerm.toLowerCase())
   );
+
+  const handleShareReport = async (path) => {
+    const pathArray = path.filePath.split('/');
+    try {
+        const response = await fetchWrapper(`/api/report/downloads/reports/${pathArray[pathArray.length - 1]}`);
+        const blob = await response.blob();
+
+        const blobUrl = URL.createObjectURL(blob);
+        window.open(blobUrl, '_blank');
+
+        toast.success("Report opened successfully!");
+    } catch (error) {
+        toast.error(error.message || "Failed to open report.");
+    }
+};
+
 
   return (
     <div className='h-screen bg-gray-100 p-6'>
@@ -227,7 +243,7 @@ export default function AllPatientsReport() {
 
         <div className='bg-white rounded shadow-md'>
           <TableComponent
-            columns={columns}
+            columns={reportColumns}
             data={filteredData}
             searchTerm={searchTerm}
             pageSize={pageSize}
