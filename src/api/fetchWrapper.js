@@ -32,7 +32,6 @@ const fetchWrapper = async (url, options = {}) => {
   };
 
   const config = { ...defaultOptions, ...options };
-
   try {
     const response = await fetch(fullUrl, config);
 

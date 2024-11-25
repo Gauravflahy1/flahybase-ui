@@ -73,7 +73,6 @@ export default function AccountSettings() {
     },
     onSubmit: async (values) => {
       setLoading(true);
-
       try {
         const updatedProfileData = {
           first_name: values.name,

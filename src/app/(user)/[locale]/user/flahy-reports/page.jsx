@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
+import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
 
 export default function FlahyRecoveryReports() {
   const [searchTerm, setSearchTerm] = useState("");
