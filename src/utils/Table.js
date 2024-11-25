@@ -80,7 +80,7 @@ export default function TableComponent({
   const tableRows = showPagination ? page : rows;
 
   return (
-    <>
+    <div>
       <table {...getTableProps()} className="w-full text-left border">
         <thead>
           {headerGroups.map((headerGroup) => (
@@ -102,7 +102,11 @@ export default function TableComponent({
           ))}
         </thead>
         <tbody {...getTableBodyProps()}>
-          {paginatedData.length == 0 ? <tr> No Data...</tr> :  <>
+          {paginatedData.length == 0 ?  <tr className="border-t h-12">
+    <td colSpan={columns.length} className="font-medium p-2 text-[14px] text-center">
+      No Data Found...
+    </td>
+  </tr> :  <>
           {tableRows.map((row) => {
             prepareRow(row);
             return (
@@ -185,7 +189,7 @@ export default function TableComponent({
           </div>}
         </>
       )}
-    </>
+    </div>
 
   );
 }
