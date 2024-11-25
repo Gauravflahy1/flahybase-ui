@@ -18,6 +18,11 @@ const fetchWrapper = async (url, options = {}) => {
       ? decryptData(decodedEncryptedToken)
       : authTokenCookie || null;
 
+  const decryptedserverAuthToken =
+    serverAuthToken && applicationEnvironment === "production"
+      ? decryptData(serverAuthToken)
+      : serverAuthToken || null;
+
   const defaultOptions = {
     method: "GET", // Default method
     headers: {
@@ -27,7 +32,7 @@ const fetchWrapper = async (url, options = {}) => {
       ...(authToken
         ? { Authorization: `Bearer ${authToken}` }
         : serverAuthToken && {
-            Authorization: `Bearer ${decryptData(serverAuthToken)}`,
+            Authorization: `Bearer ${decryptedserverAuthToken}`,
           }),
       ...options.headers, // Include any additional headers passed in options
     },
