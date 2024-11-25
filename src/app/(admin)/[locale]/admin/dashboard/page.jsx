@@ -241,7 +241,7 @@ export default function Dashboard() {
           data={data?.latestSample ?? []}
           searchTerm={searchSpecimens}
           pageSize={10}
-          // showPagination={false}
+          showPagination={false}
         />
       </div>
 
@@ -256,7 +256,7 @@ export default function Dashboard() {
           data={data?.latestReports ?? []}
           searchTerm={searchReports}
           pageSize={4}
-          // showPagination={false}
+          showPagination={false}
         />
       </div>
       <Modal show={showUploadReportModal}>
