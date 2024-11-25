@@ -59,7 +59,6 @@ export default function Sidebar({ menuOptions, className, setClassName }) {
               height={40}
             />
 
-            {console.log('currentPath === item.path', currentPath.includes(item.path))}
             <span>{item.title}</span>
           </Link>
         ))}
