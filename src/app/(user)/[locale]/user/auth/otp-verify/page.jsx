@@ -35,7 +35,6 @@ export default function OTPVerification() {
     }),
     onSubmit: async (values) => {
       setLoading(true);
-      console.log({ loggedInUser });
 
       try {
         const response = await login(
@@ -43,8 +42,6 @@ export default function OTPVerification() {
           values.otp,
           loginType.otp
         );
-
-        console.log({ response });
 
         if (response?.errors) {
           toast.error(response.errors[0].message);
@@ -56,7 +53,6 @@ export default function OTPVerification() {
       } catch (error) {
         // Handle error response
         console.log({ error });
-        alert("Verification Failed. Please try again.");
       } finally {
         setLoading(false);
       }
@@ -68,7 +64,6 @@ export default function OTPVerification() {
     try {
       const reSendOtpRequest = await verifyNumber(loggedInUser?.contact).then(
         (res) => {
-          console.log({ res });
           if (res?.otp) {
             toast.success(res?.message);
           }
