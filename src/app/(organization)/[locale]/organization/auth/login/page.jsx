@@ -38,25 +38,25 @@ export default function LoginPage() {
       try {
         const { email, password } = values;
         const data = await login(email, password, "lab");
-
         // Check for 2FA setup
         if (data.is2FaEnableMissing) {
-          storageUtils.setSessionStorage("qrCodeDataUrl", data.qrCodeDataUrl);
-          storageUtils.setSessionStorage("email", email);
+          sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
+          sessionStorage.setItem("email", email);
           setTimeout(() => {
             router.replace("/organization/auth/verify");
           }, 500);
         } else if (data.token) {
           // Successful login
-          storageUtils.setSessionStorage("email", email);
+          sessionStorage.setItem("email", email);
           toast.success("Login successful");
 
           setTimeout(() => {
-            router.replace("/organization/dashboard");
+            router.replace("/organization/auth/verify");
           }, 500);
         }
       } catch (err) {
         toast.error(err.message); // Show error notification
+        console.log({ err }, "login page lab")
       }
     },
   });
@@ -95,6 +95,7 @@ export default function LoginPage() {
           <div className="text-left">
             <label className="text-13 font-semibold text-lightBlack">Email</label>
             <input
+              name="email"
               type="email"
               placeholder="Enter Email"
               className="border border-textGray rounded-md px-4 py-2 w-full mt-1 focus:outline-none"
@@ -112,6 +113,7 @@ export default function LoginPage() {
             <label className="text-13 font-semibold text-lightBlack">Password</label>
             <div className="flex items-center border border-textGray rounded-md mt-1">
               <input
+                name="password"
                 type={passwordVisible ? "text" : "password"}
                 placeholder="Password"
                 className="px-4 py-2 w-full rounded-l-lg focus:outline-none"
@@ -138,7 +140,7 @@ export default function LoginPage() {
 
           {/* Buttons */}
           <div className="flex justify-between items-center gap-4 mt-2 flex-wrap sm:flex-nowrap">
-            <PrimaryButton className="w-full sm:min-w-[172px] bg-green-600 text-white py-2 rounded-lg">
+            <PrimaryButton type="submit" className="w-full sm:min-w-[172px] bg-green-600 text-white py-2 rounded-lg">
               Save
             </PrimaryButton>
             {/* <button

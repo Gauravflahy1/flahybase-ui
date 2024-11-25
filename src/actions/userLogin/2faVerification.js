@@ -8,8 +8,11 @@ export async function verify2fa(code, email) {
   const response = await fetchWrapper(loginTypeCheckUrl, {
     method: "POST",
     body: JSON.stringify({ code, email }),
-  });
+    // headers: {
+    //   "Content-Type": "application/json",
+    //   "ngrok-skip-browser-warning": "69420",
+    // },
 
-  console.log('response', response)
+  });
   return response;
 }
