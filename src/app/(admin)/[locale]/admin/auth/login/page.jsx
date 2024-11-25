@@ -26,6 +26,7 @@ const validationSchema = Yup.object({
 export default function LoginPage() {
   const t = useTranslations("AdminLogin");
   const [passwordVisible, setPasswordVisible] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const router = useRouter();
   const formik = useFormik({
@@ -35,6 +36,7 @@ export default function LoginPage() {
     },
     validationSchema,
     onSubmit: async (values) => {
+      setIsLoading(true)
       try {
         const { email, password } = values;
         const data = await login(email, password, "admin");
@@ -57,6 +59,9 @@ export default function LoginPage() {
         }
       } catch (err) {
         toast.error(err.message);
+      }
+      finally{
+        setIsLoading(false)
       }
     },
   });
@@ -139,7 +144,7 @@ export default function LoginPage() {
           </div>
 
           <PrimaryButton type="submit" className="w-full bg-green-600 hover:darkGreen text-white py-2 rounded-lg">
-            {false ? <CircularProgressLoader /> : `${t("loginButtonText")}`}
+            {isLoading ? <CircularProgressLoader /> : `${t("loginButtonText")}`}
           </PrimaryButton>
         </form>
       </div>

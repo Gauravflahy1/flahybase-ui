@@ -5,7 +5,7 @@ import TableComponent from "@/utils/Table"; // Update with the correct path
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
-import { weekData } from "@/utils/constants";
+import { deleteMessage, weekData } from "@/utils/constants";
 import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { toast } from "react-toastify";
@@ -178,6 +178,7 @@ export default function PatientsList() {
         <ConfirmDeleteModal
           onClose={() => setPartnerId(null)}
           onConfirm={handleDelete}
+          message='partner'
         />
       </Modal>
     </div>

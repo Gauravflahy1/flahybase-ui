@@ -27,7 +27,6 @@ const Verift2fa = () => {
         const { code } = values;
         const email = sessionStorage.getItem("email");
         const data = await verify2fa(code, email);
-        console.log('data', data)
         if (data.errors) {
 
           toast.error(data.errors[0].message)

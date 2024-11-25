@@ -8,10 +8,12 @@ import { gender } from "@/utils/constants";
 import { useTranslations } from "next-intl";
 import fetchWrapper from "@/api/fetchWrapper";
 import { toast } from "react-toastify";
+import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 const AddNewPartner = () => {
     const t = useTranslations("adminAddNewPartner");
     const router = useRouter();
     const [roles, setRoles] = useState([])
+    const [isLoading, setIsLoading] = useState(false);
 
     useEffect(() => {
         getRoles()
@@ -46,15 +48,27 @@ const AddNewPartner = () => {
         const roleId = roles.filter((role) => { return role.name == "admin" })[0]?.id
         const payload = { ...values, role_id: roleId }
         try {
-            await fetchWrapper(
+            const data = await fetchWrapper(
                 `/api/admin/create-partner`,
                 {
                     method: "POST",
                     body: JSON.stringify(payload),
                 }
             );
+            toast.success(data.message)
+            setTimeout(() => {
+                router.push('/admin/partners')
+            }, 500);
+
+            if (data.errors) {
+                toast.error(data.errors[0]?.message);
+                return;
+            }
         } catch (error) {
             console.error("Error during POST request:", error); // Handle any errors
+        } finally {
+            setIsLoading(false)
+
         }
     }
 
@@ -191,28 +205,6 @@ const AddNewPartner = () => {
 
                     <div>
                         <label
-                            htmlFor="customerId"
-                            className="block text-sm font-medium text-gray-700 pb-1"
-                        >
-                            {t("form.labels.customerId")}
-                        </label>
-                        <input
-                            type="text"
-                            id="customerId"
-                            {...formik.getFieldProps("customerId")}
-                            placeholder={t("form.placeholders.customerId")}
-                            className={`mt-1 block w-full border ${formik.touched.customerId && formik.errors.customerId
-                                ? "border-red-500"
-                                : "border-gray-300"
-                                } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500`}
-                        />
-                        {formik.touched.customerId && formik.errors.customerId && (
-                            <p className="text-red-500 text-sm">{formik.errors.customerId}</p>
-                        )}
-                    </div>
-
-                    <div>
-                        <label
                             htmlFor="date_of_birth"
                             className="block text-sm font-medium text-gray-700 pb-1"
                         >
@@ -263,8 +255,8 @@ const AddNewPartner = () => {
                     <button
                         type="submit"
                         className="px-6 py-2 bg-green-600 text-white font-semibold rounded-md shadow-sm hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500"
-                    >
-                        {t("form.submitButton")}
+                        disabled={isLoading}>
+                        {isLoading ? <CircularProgressLoader /> : `${t("form.submitButton")}`}
                     </button>
                 </div>
             </form>
