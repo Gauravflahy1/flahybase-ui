@@ -26,7 +26,9 @@ const fetchWrapper = async (url, options = {}) => {
       // Add authToken if available
       ...(authToken
         ? { Authorization: `Bearer ${authToken}` }
-        : serverAuthToken && { Authorization: `Bearer ${serverAuthToken}` }),
+        : serverAuthToken && {
+            Authorization: `Bearer ${decryptData(serverAuthToken)}`,
+          }),
       ...options.headers, // Include any additional headers passed in options
     },
   };
