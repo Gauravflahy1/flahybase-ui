@@ -43,7 +43,6 @@ export default function AccountSettings() {
         method: "PUT",
         body: JSON.stringify(values),
       });
-      console.log('response', response)
       if (response.errors) {
         toast.error(data.errors[0]?.message);
         return;
@@ -63,7 +62,6 @@ export default function AccountSettings() {
         method: "POST",
         body: JSON.stringify(values),
       });
-console.log('response', response)
       if (response.errors) {
         toast.error(response.errors[0]?.message);
         return;
@@ -214,6 +212,7 @@ console.log('response', response)
                   <button
                     type="submit"
                     className="bg-green-500 text-white font-medium px-6 py-2 rounded hover:bg-green-600"
+                    disabled={isLoading}
                   >
                     {isLoading ? <CircularProgressLoader /> : `${t("Profile.saveButton")}`}
 
@@ -339,6 +338,7 @@ console.log('response', response)
                     <button
                       type="submit"
                       className="bg-green-500 text-white px-6 py-2 rounded hover:bg-green-600"
+                      disabled={isLoading}
                     >
                       {isLoading ? <CircularProgressLoader /> : `${t("ChangePassword.changePasswordButton")}`}
                     </button>

@@ -178,7 +178,6 @@ export default function Dashboard() {
     item?.specimenId?.toLowerCase()?.includes(searchSpecimens.toLowerCase())
   );
   
-  console.log('data?.latestSamples', data?.latestSample)
   const filteredLatestReports = (data?.latestReports ?? []).filter((item) =>
     item?.specimenId?.toLowerCase()?.includes(searchReports.toLowerCase())
   );
@@ -237,7 +236,7 @@ export default function Dashboard() {
       </div>
 
       {/* Latest Specimens Section */}
-      <div className="rounded-lg border bg-white rounded-md p-4 h-1/3">
+      <div className="rounded-lg border bg-white rounded-md p-4 max-h-1/3">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-bold text-black font-semibold">
             {t("specimensTableheading")}
@@ -267,7 +266,7 @@ export default function Dashboard() {
         />
       </div>
 
-      <div className="rounded-lg border bg-white rounded-md p-4 h-1/3">
+      <div className="rounded-lg border bg-white rounded-md p-4 max-h-1/3">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-bold text-black font-semibold">
             {t("reportsTableHeading")}

@@ -13,7 +13,7 @@ const AddNewPartner = () => {
     const t = useTranslations("adminAddNewPartner");
     const router = useRouter();
     const [roles, setRoles] = useState([])
-  const [isLoading, setIsLoading] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
 
     useEffect(() => {
         getRoles()
@@ -66,7 +66,7 @@ const AddNewPartner = () => {
             }
         } catch (error) {
             console.error("Error during POST request:", error); // Handle any errors
-        }finally{
+        } finally {
             setIsLoading(false)
 
         }
@@ -277,8 +277,8 @@ const AddNewPartner = () => {
                     <button
                         type="submit"
                         className="px-6 py-2 bg-green-600 text-white font-semibold rounded-md shadow-sm hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500"
-                    >
-                      {isLoading ?<CircularProgressLoader /> :`${t("form.submitButton")}` }  
+                        disabled={isLoading}>
+                        {isLoading ? <CircularProgressLoader /> : `${t("form.submitButton")}`}
                     </button>
                 </div>
             </form>
