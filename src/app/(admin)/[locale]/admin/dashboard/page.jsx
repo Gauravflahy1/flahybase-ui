@@ -11,6 +11,7 @@ import { toast } from "react-toastify";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
 import { downloadBlob } from "@/utils/functions/downloadFile";
+import { deleteMessage } from "@/utils/constants";
 
 export default function Dashboard() {
   const [searchSpecimens, setSearchSpecimens] = useState("");
@@ -307,6 +308,7 @@ export default function Dashboard() {
         <ConfirmDeleteModal
           onClose={() => setReportId(null)}
           onConfirm={handleDelete}
+          message={deleteMessage.report}
         />
       </Modal>
     </div>

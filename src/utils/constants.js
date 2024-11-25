@@ -24,3 +24,9 @@ export const gender = [
 ]
 
 export const phoneCodes = ["+91", "+1", "+44"]
+
+export const deleteMessage = {
+    report:'Do you really want to delete this report? This action cannot be undone.',
+    patient:'Do you really want to delete this patient? This action cannot be undone.',
+    partner:'Do you really want to delete this partner? This action cannot be undone.',
+}

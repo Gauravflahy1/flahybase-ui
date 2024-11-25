@@ -6,7 +6,7 @@ import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { weekData } from "@/utils/constants";
+import { deleteMessage, weekData } from "@/utils/constants";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import Modal from "@/ui/modals/Modal";
 import { toast } from "react-toastify";
@@ -75,11 +75,6 @@ export default function PatientsList() {
       toast.error(error.message || "Failed to delete.");
     }
   };
-
-
-  
-  
-  
   
   const columns = [
     {
@@ -100,21 +95,6 @@ export default function PatientsList() {
     {
       Header:  `${columnsT('phone')}` ,
       accessor: "contact",
-      Cell: ({ value }) => value || "--",
-    },
-    {
-      Header: `${columnsT('dob')}`,
-      accessor: "date_of_birth",
-      Cell: ({ value }) => value ? formatDateToDDMMYYYY(value) : "--",
-    },
-    {
-      Header: `${columnsT('gender')}`,
-      accessor: "gender",
-      Cell: ({ value }) => value || "--",
-    },
-    {
-      Header: `${columnsT('reports')}`,
-      accessor: "reports",
       Cell: ({ value }) => value || "--",
     },
     {
@@ -203,6 +183,7 @@ export default function PatientsList() {
         <ConfirmDeleteModal
           onClose={() => setPatientId(null)}
           onConfirm={handleDelete}
+          message={deleteMessage.patient}
         />
       </Modal>
     </div>

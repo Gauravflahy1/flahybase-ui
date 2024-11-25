@@ -1,11 +1,11 @@
 // components/admin/ConfirmDeleteModal.jsx
 
-export default function ConfirmDeleteModal({ onClose, onConfirm }) {
+export default function ConfirmDeleteModal({ onClose, onConfirm, message }) {
   return (
     <div className="flex items-center justify-center bg-opacity-50">
       <div className="bg-white rounded-lg max-w-sm w-full p-2">
         <h2 className="text-lg font-semibold text-gray-800 mb-4">Are you sure?</h2>
-        <p className="text-gray-600 mb-6">Do you really want to delete this item? This action cannot be undone.</p>
+        <p className="text-gray-600 mb-6">{message ? message : 'Do you really want to delete this item? This action cannot be undone.'}</p>
         <div className="flex justify-end space-x-4">
           <button
             className="px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300"
