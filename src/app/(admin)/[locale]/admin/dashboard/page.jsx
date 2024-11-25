@@ -175,13 +175,6 @@ export default function Dashboard() {
       toast.error(error.message || "Failed to delete.");
     }
   };
-  const filteredLatestSpecimens = (data?.latestSample ?? []).filter((item) =>
-    item?.specimenId?.toLowerCase()?.includes(searchSpecimens.toLowerCase())
-  );
-  
-  const filteredLatestReports = (data?.latestReports ?? []).filter((item) =>
-    item?.specimenId?.toLowerCase()?.includes(searchReports.toLowerCase())
-  );
 
   return (
     <div className="h-screen bg-gray-100 p-4 space-y-6">
@@ -242,25 +235,10 @@ export default function Dashboard() {
           <h2 className="text-lg font-bold text-black font-semibold">
             {t("specimensTableheading")}
           </h2>
-          <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[325px] w-full">
-            <Image
-              src="/images/search.svg"
-              alt="dots-icon"
-              width={16}
-              height={16}
-            />
-            <input
-              type="search"
-              placeholder={t("searchText")}
-              value={searchSpecimens}
-              onChange={(e) => setSearchSpecimens(e.target.value)}
-              className="w-full text-sm pr-3 py-2 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
-            />
-          </div>
         </div>
         <TableComponent
           columns={specimenColumns}
-          data={filteredLatestSpecimens ?? []}
+          data={data?.latestSample ?? []}
           searchTerm={searchSpecimens}
           pageSize={10}
           // showPagination={false}
@@ -272,25 +250,10 @@ export default function Dashboard() {
           <h2 className="text-lg font-bold text-black font-semibold">
             {t("reportsTableHeading")}
           </h2>
-          <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[325px] w-full">
-            <Image
-              src="/images/search.svg"
-              alt="dots-icon"
-              width={16}
-              height={16}
-            />
-            <input
-              type="search"
-              placeholder={t("searchText")}
-              value={searchReports}
-              onChange={(e) => setSearchReports(e.target.value)}
-              className="w-full text-sm pr-3 py-2 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
-            />
-          </div>
         </div>
         <TableComponent
           columns={reportColumns}
-          data={filteredLatestReports ?? []}
+          data={data?.latestReports ?? []}
           searchTerm={searchReports}
           pageSize={4}
           // showPagination={false}
@@ -308,7 +271,7 @@ export default function Dashboard() {
         <ConfirmDeleteModal
           onClose={() => setReportId(null)}
           onConfirm={handleDelete}
-          message={deleteMessage.report}
+          message='report'
         />
       </Modal>
     </div>

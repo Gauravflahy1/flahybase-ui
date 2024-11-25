@@ -183,7 +183,7 @@ export default function PatientsList() {
         <ConfirmDeleteModal
           onClose={() => setPatientId(null)}
           onConfirm={handleDelete}
-          message={deleteMessage.patient}
+          message="patient"
         />
       </Modal>
     </div>
