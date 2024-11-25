@@ -1,0 +1,26 @@
+"use client";
+import Image from "next/image";
+import { useState } from "react";
+
+export default function AuthLayout({ children }) {
+  return (
+    <div className='flex min-h-screen h-auto items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>
+      <div className="rounded-xl px-8 py-10 w-[calc(100%-30px)] max-w-[441px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
+        <div className="text-center mb-6">
+          <Image
+            width={345}
+            height={47}
+            src="/images/flahybase-logo.svg"
+            alt="Logo"
+            className="m-auto"
+          />
+        </div>
+        <h2 className="text-2xl font-semibold display-style">Welcome to</h2>
+        <h2 className="text-2xl font-semibold mb-3 display-style">
+          the Patient Dashboard
+        </h2>
+        {children}
+      </div>
+    </div>
+  );
+}

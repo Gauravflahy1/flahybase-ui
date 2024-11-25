@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import "../user.css";
 import fetchWrapper from "@/api/fetchWrapper";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
+import { patientApiRoutes } from "@/api/apiRoutes";
 
 export default function MyData() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -32,7 +33,7 @@ export default function MyData() {
 
   const fetchMyData = async () => {
     try {
-      const response = await fetchWrapper(`/api/user/my-all-upload-files`);
+      const response = await fetchWrapper(`${patientApiRoutes.myData}`);
       const { data, message, meta } = await response;
       setMyDataList(data);
     } catch (e) {

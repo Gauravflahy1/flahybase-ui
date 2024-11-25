@@ -1,14 +1,14 @@
 import localFont from "next/font/local";
 import DashboardLayout from "../components/shared/DashboardLayout"; // Adjust the path
-import './globals.css';
-import { cookies } from 'next/headers'
+import "./globals.css";
+import { cookies } from "next/headers";
 import "react-toastify/dist/ReactToastify.css"; // Import Toastify CSS
 import ToastProvider from "@/components/shared/ToastProvider";
 import { decryptData } from "@/utils/functions/encryption";
 import { userTypes } from "@/utils/constants";
 import UserDashboardLayout from "@/components/user/UserDashboardLayout";
-import { NextIntlClientProvider } from 'next-intl';
-import { getLocale, getMessages } from 'next-intl/server';
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getMessages } from "next-intl/server";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -36,21 +36,31 @@ export default async function RootLayout({ children, params }) {
   const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
 
   const authTokenCookie = cookies().get("auth_token")?.value;
-  const authToken = authTokenCookie && applicationEnvironment === "production" ? decryptData(authTokenCookie) : (authTokenCookie || null);
+  const authToken =
+    authTokenCookie && applicationEnvironment === "production"
+      ? decryptData(authTokenCookie)
+      : authTokenCookie || null;
   // const authToken = authTokenCookie;
-  const userTypeCookie = cookies().get('user_type')?.value;
-  const userType = userTypeCookie && applicationEnvironment === "production" ? decryptData(userTypeCookie) : (userTypeCookie || null);
+  const userTypeCookie = cookies().get("user_type")?.value;
+  const userType =
+    userTypeCookie && applicationEnvironment === "production"
+      ? decryptData(userTypeCookie)
+      : userTypeCookie || null;
   // const userType = userTypeCookie;
 
   return (
     <html lang={locale}>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
         <NextIntlClientProvider messages={messages}>
           <ToastProvider />
           {authToken && userType ? (
-            userType !== userTypes.user ?
-              <DashboardLayout userType={userType}>{children}</DashboardLayout> :
+            userType !== userTypes.user ? (
+              <DashboardLayout userType={userType}>{children}</DashboardLayout>
+            ) : (
               <UserDashboardLayout>{children}</UserDashboardLayout>
+            )
           ) : (
             children
           )}
