@@ -1,10 +1,9 @@
 "use server";
-
+import { patientApiRoutes } from "@/api/apiRoutes";
 import fetchWrapper from "@/api/fetchWrapper";
 
 export async function verifyNumber(payload) {
-  const sentOtpRequesturl = `/api/auth/user/send-otp`;
-  const response = await fetchWrapper(sentOtpRequesturl, {
+  const response = await fetchWrapper(patientApiRoutes.sendOtp, {
     method: "POST",
     body: JSON.stringify({ contact: payload }),
   });
@@ -12,7 +11,6 @@ export async function verifyNumber(payload) {
 }
 
 export async function saveMissingFields(payload) {
-  const saveUserDetailsRequest = `/api/user/save-missing-details`;
   const requestedPayload = {
     first_name: payload.firstName,
     middle_name: payload.middleName,
@@ -25,7 +23,7 @@ export async function saveMissingFields(payload) {
     otp: payload.otp,
   };
 
-  const response = await fetchWrapper(saveUserDetailsRequest, {
+  const response = await fetchWrapper(patientApiRoutes.saveMissingFields, {
     method: "POST",
     body: JSON.stringify(requestedPayload),
   });

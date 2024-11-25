@@ -11,7 +11,6 @@ import eyeClosedIcon from "@/ui/icons/eyeClosedIcon.svg";
 import eyeOpenIcon from "@/ui/icons/eyeOpenIcon.svg";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { useRouter } from "next/navigation";
-import storageUtils from "@/utils/functions/storageUtils";
 
 // Form validation schema
 const validationSchema = Yup.object({
@@ -56,7 +55,7 @@ export default function LoginPage() {
         }
       } catch (err) {
         toast.error(err.message); // Show error notification
-        console.log({ err }, "login page lab")
+        console.log({ err }, "login page lab");
       }
     },
   });
@@ -87,13 +86,17 @@ export default function LoginPage() {
 
         {/* Welcome Header */}
         <h2 className="text-3xl font-semibold mb-2">Welcome</h2>
-        <p className="text-sm text-gray-500 mb-6">Login to Lab Professional Account</p>
+        <p className="text-sm text-gray-500 mb-6">
+          Login to Lab Professional Account
+        </p>
 
         {/* Login Form */}
         <form onSubmit={formik.handleSubmit} className="space-y-4">
           {/* Email Field */}
           <div className="text-left">
-            <label className="text-13 font-semibold text-lightBlack">Email</label>
+            <label className="text-13 font-semibold text-lightBlack">
+              Email
+            </label>
             <input
               name="email"
               type="email"
@@ -110,7 +113,9 @@ export default function LoginPage() {
 
           {/* Password Field */}
           <div className="text-left">
-            <label className="text-13 font-semibold text-lightBlack">Password</label>
+            <label className="text-13 font-semibold text-lightBlack">
+              Password
+            </label>
             <div className="flex items-center border border-textGray rounded-md mt-1">
               <input
                 name="password"
@@ -140,7 +145,10 @@ export default function LoginPage() {
 
           {/* Buttons */}
           <div className="flex justify-between items-center gap-4 mt-2 flex-wrap sm:flex-nowrap">
-            <PrimaryButton type="submit" className="w-full sm:min-w-[172px] bg-green-600 text-white py-2 rounded-lg">
+            <PrimaryButton
+              type="submit"
+              className="w-full sm:min-w-[172px] bg-green-600 text-white py-2 rounded-lg"
+            >
               Save
             </PrimaryButton>
             {/* <button

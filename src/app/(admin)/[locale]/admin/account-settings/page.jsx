@@ -54,9 +54,7 @@ export default function AccountSettings() {
         body: JSON.stringify(values),
       });
 
-      console.log('response', response)
       if (response) {
-        console.log('response.status', response.status)
         toast.success(response.message);
         setTimeout(() => {
           sessionStorage.clear();
