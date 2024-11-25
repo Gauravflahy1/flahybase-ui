@@ -174,6 +174,14 @@ export default function Dashboard() {
       toast.error(error.message || "Failed to delete.");
     }
   };
+  const filteredLatestSpecimens = (data?.latestSample ?? []).filter((item) =>
+    item?.specimenId?.toLowerCase()?.includes(searchSpecimens.toLowerCase())
+  );
+  
+  console.log('data?.latestSamples', data?.latestSample)
+  const filteredLatestReports = (data?.latestReports ?? []).filter((item) =>
+    item?.specimenId?.toLowerCase()?.includes(searchReports.toLowerCase())
+  );
 
   return (
     <div className="h-screen bg-gray-100 p-4 space-y-6">
@@ -252,7 +260,7 @@ export default function Dashboard() {
         </div>
         <TableComponent
           columns={specimenColumns}
-          data={data?.latestSample ?? []}
+          data={filteredLatestSpecimens ?? []}
           searchTerm={searchSpecimens}
           pageSize={10}
           // showPagination={false}
@@ -282,7 +290,7 @@ export default function Dashboard() {
         </div>
         <TableComponent
           columns={reportColumns}
-          data={data?.latestReports ?? []}
+          data={filteredLatestReports ?? []}
           searchTerm={searchReports}
           pageSize={4}
           // showPagination={false}
