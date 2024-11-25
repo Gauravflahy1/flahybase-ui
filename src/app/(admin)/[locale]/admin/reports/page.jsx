@@ -10,6 +10,7 @@ import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { toast } from "react-toastify";
 import Image from "next/image";
 import { downloadBlob } from "@/utils/functions/downloadFile";
+import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
 
 export default function AllPatientsReport() {
   const t = useTranslations('AdminReports')
