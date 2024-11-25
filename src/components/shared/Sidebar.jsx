@@ -58,7 +58,6 @@ export default function Sidebar({ menuOptions, className, setClassName }) {
               width={40}
               height={40}
             />
-
             <span>{item.title}</span>
           </Link>
         ))}
