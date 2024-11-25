@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 import fetchWrapper from "@/api/fetchWrapper";
 import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
+import Image from "next/image";
 const AddNewPatient = () => {
   const t = useTranslations("adminAddNewPatient");
   const router = useRouter();
@@ -40,7 +41,7 @@ const AddNewPatient = () => {
     contact: Yup.string()
       .matches(/^\d{10}$/, t("validationMessages.invalid.phone"))
       .required(t("validationMessages.required.phone")),
-    date_of_birth: Yup.date().required(t("validationMessages.required.dob")),
+    date_of_birth: Yup.date().max(new Date(), 'Please select valid date').required(t("validationMessages.required.dob")),
     gender: Yup.string().required(t("validationMessages.required.gender"))
   });
 
@@ -95,9 +96,9 @@ const AddNewPatient = () => {
       <div className="flex items-center gap-2 text-black bg-white mb-4 p-6 border rounded">
         <button
           onClick={() => router.back(-1)}
-          className="bg-gray-100 px-3 py-2 border rounded disabled:opacity-50"
+          // className="bg-gray-100 px-3 py-2 border rounded disabled:opacity-50"
         >
-          {"<"}
+          <Image src='/images/back-arrow.svg' alt="back-arrow" width={40} height={40} />
         </button>
         <div className="text-2xl font-semibold">{t("title")}</div>
       </div>

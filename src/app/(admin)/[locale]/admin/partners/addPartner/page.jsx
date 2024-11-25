@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 import fetchWrapper from "@/api/fetchWrapper";
 import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
+import Image from "next/image";
 const AddNewPartner = () => {
     const t = useTranslations("adminAddNewPartner");
     const router = useRouter();
@@ -40,8 +41,8 @@ const AddNewPartner = () => {
         contact: Yup.string()
             .matches(/^\d{10}$/, t("validationMessages.invalid.phone"))
             .required(t("validationMessages.required.phone")),
-        date_of_birth: Yup.date().required(t("validationMessages.required.dob")),
-        gender: Yup.string().required(t("validationMessages.required.gender"))
+        location: Yup.string().required(t("validationMessages.required.location")),
+        // gender: Yup.string().required(t("validationMessages.required.gender"))
     });
 
     const addPatient = async (values) => {
@@ -94,9 +95,9 @@ const AddNewPartner = () => {
             <div className="flex items-center gap-2 text-black bg-white mb-4 p-6 border rounded">
                 <button
                     onClick={() => router.back(-1)}
-                    className="bg-gray-100 px-3 py-2 border rounded disabled:opacity-50"
+                    // className="bg-gray-100 px-3 py-2 border rounded disabled:opacity-50"
                 >
-                    {"<"}
+                    <Image src='/images/back-arrow.svg' alt="back-arrow" width={40} height={40} />
                 </button>
                 <div className="text-2xl font-semibold">{t("title")}</div>
             </div>
@@ -123,7 +124,7 @@ const AddNewPartner = () => {
                             <p className="text-red-500 text-sm">{formik.errors.first_name}</p>
                         )}
                     </div>
-                    <div>
+                    {/* <div>
                         <label
                             htmlFor="middle_name"
                             className="block text-sm font-medium text-gray-700 pb-1"
@@ -137,7 +138,7 @@ const AddNewPartner = () => {
                             placeholder={t("form.placeholders.middleName")}
                             className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
                         />
-                    </div>
+                    </div> */}
                     <div>
                         <label
                             htmlFor="last_name"
@@ -180,7 +181,6 @@ const AddNewPartner = () => {
                             <p className="text-red-500 text-sm">{formik.errors.email}</p>
                         )}
                     </div>
-
                     <div>
                         <label
                             htmlFor="contact"
@@ -205,26 +205,26 @@ const AddNewPartner = () => {
 
                     <div>
                         <label
-                            htmlFor="date_of_birth"
+                            htmlFor="location"
                             className="block text-sm font-medium text-gray-700 pb-1"
                         >
-                            {t("form.labels.dob")}
+                            {t("form.labels.location")}
                         </label>
                         <input
-                            type="date"
-                            id="date_of_birth"
-                            {...formik.getFieldProps("date_of_birth")}
+                            type="text"
+                            id="location"
+                            {...formik.getFieldProps("location")}
                             className={`mt-1 block w-full border ${formik.touched.date_of_birth && formik.errors.date_of_birth
                                 ? "border-red-500"
                                 : "border-gray-300"
                                 } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500`}
                         />
-                        {formik.touched.date_of_birth && formik.errors.date_of_birth && (
-                            <p className="text-red-500 text-sm">{formik.errors.date_of_birth}</p>
+                        {formik.touched.location && formik.errors.location && (
+                            <p className="text-red-500 text-sm">{formik.errors.location}</p>
                         )}
                     </div>
 
-                    <div>
+                    {/* <div>
                         <label
                             htmlFor="gender"
                             className="block text-sm font-medium text-gray-700 pb-1"
@@ -249,7 +249,7 @@ const AddNewPartner = () => {
                         {formik.touched.gender && formik.errors.gender && (
                             <p className="text-red-500 text-sm">{formik.errors.gender}</p>
                         )}
-                    </div>
+                    </div> */}
                 </div>
                 <div className="mt-6 text-right">
                     <button

@@ -65,7 +65,7 @@
   "AdminPatients": {
     "heading": "All Patients",
     "addPatient": "Add Patient",
-    "searchPatientText": "Search Patient Name...",
+    "searchPatientText": "Search Patient Name",
     "selectOptions": {
       "currentWeek": "Current Week",
       "previousWeek": "Previous Week",
@@ -190,7 +190,7 @@
         "email": "Email",
         "phone": "Phone No.",
         "customerId": "Customer/Flahy ID",
-        "dob": "DOB",
+        "location": "Location",
         "gender": "Gender"
       },
       "placeholders": {
@@ -215,7 +215,7 @@
         "lastName": "Last name is required",
         "email": "Email is required",
         "phone": "Phone number is required",
-        "dob": "Date of birth is required",
+        "location": "Location is required",
         "gender": "Gender is required"
       },
       "invalid": {

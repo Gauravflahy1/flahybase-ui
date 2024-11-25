@@ -102,35 +102,43 @@ export default function TableComponent({
           ))}
         </thead>
         <tbody {...getTableBodyProps()}>
-          {paginatedData.length == 0 ?  <tr className="border-t h-12">
-    <td colSpan={columns.length} className="font-medium p-2 text-[14px] text-center">
-      No Data Found...
-    </td>
-  </tr> :  <>
-          {tableRows.map((row) => {
-            prepareRow(row);
-            return (
-              <tr
-                {...row.getRowProps()}
-                key={row.id}
-                className="border-t h-12"
-              >
-                {row.cells.map((cell) => (
-                  <td
-                    {...cell.getCellProps()}
-                    key={cell.column.id}
-                    className="font-medium p-2 text-[14px]"
-                  >
-                    {cell.render("Cell")}
-                  </td>
-                ))}
-              </tr>
-            );
-          })}
+          {paginatedData.length == 0 ? <tr className="border-t h-12">
+            <td colSpan={columns.length} className="font-medium p-2 text-[14px] text-center">
+              No Data Found...
+            </td>
+          </tr> : <>
+            {tableRows.map((row) => {
+              prepareRow(row);
+              return (
+                <tr
+                  {...row.getRowProps()}
+                  key={row.id}
+                  className="border-t h-12"
+                >
+                  {row.cells.map((cell) => (
+                    <td
+                      {...cell.getCellProps()}
+                      key={cell.column.id}
+                      className="font-medium p-2 text-[14px]"
+                    >
+                      {cell.render("Cell")}
+                    </td>
+                  ))}
+                </tr>
+              );
+            })}
           </>}
-       
+
         </tbody>
       </table>
+      {/* {pageNumbers.map((pageNumber)=>{return<button
+                  key={pageNumber}
+                  onClick={() => handlePageChange(pageNumber)}
+                  className={`px-3 py-2 border rounded ${currentPage === pageNumber ? "bg-green-600 text-white" : "bg-white text-gray-700"
+                    }`}
+                >
+                  {pageNumber + 1}
+                </button>})} */}
       {showPagination && (
         <>
           {/* Pagination Controls */}

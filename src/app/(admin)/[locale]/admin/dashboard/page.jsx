@@ -112,7 +112,7 @@ export default function Dashboard() {
     {
       Header: `${reportColumnsT("customerFlahyID")}`,
       accessor: "user",
-      Cell: ({ value }) => value.flahybase_id || "--",
+      Cell: ({ value }) => value?.flahybase_id || "--",
     },
     {
       Header: `${reportColumnsT("action")}`,

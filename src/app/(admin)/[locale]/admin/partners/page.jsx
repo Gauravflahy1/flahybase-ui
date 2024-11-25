@@ -164,7 +164,7 @@ export default function PatientsList() {
                placeholder={t('searchPartnersText')}
                value={searchTerm}
                onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full text-sm pr-3 py-2 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
+              className="w-full text-base	pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
             />
           </div>
           </div>
