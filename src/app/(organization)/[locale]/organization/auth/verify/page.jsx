@@ -5,9 +5,9 @@ import { useFormik } from "formik";
 import { useRouter } from "next/navigation";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import { verify2fa } from "@/actions/userLogin/2faVerification";
-import { setEncryptedCookie } from "@/actions/setEncryptedCookie";
 import { toast } from "react-toastify";
 import Image from "next/image";
+import { deleteCookieInClient, setCookieInClient } from "@/utils/functions/getCookieInClient";
 
 const validationSchema = Yup.object({
     code: Yup.string().required("Code is required"),
@@ -27,12 +27,12 @@ const Verify2fa = () => {
 
                 const { code } = values;
                 const data = await verify2fa(code, email);
-                setEncryptedCookie("auth_token", data.token);
-                setEncryptedCookie("user_type", "organization");
+                setCookieInClient("user_type", "organization");
+                setCookieInClient("auth_token", data.token);
+                setCookieInClient("user", JSON.stringify(data?.user));
+                deleteCookieInClient("qrCodeDataUrl");
                 toast.success("Login successful");
-                setTimeout(() => {
-                    router.replace("/organization/dashboard");
-                }, 500);
+                router.replace("/organization/dashboard");
             } catch (err) {
                 console.log("Verification error:", err);
                 toast.error("An error occurred. Please try again.");

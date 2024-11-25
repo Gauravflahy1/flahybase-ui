@@ -37,18 +37,22 @@ export default function LoginPage() {
       try {
         const { email, password } = values;
         const data = await login(email, password, "lab");
+
+        //toast error message
+        if (data.errors) {
+          toast.error(data.errors[0]?.message);
+          return;
+        }
+
         // Check for 2FA setup
         if (data.is2FaEnableMissing) {
           sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
           sessionStorage.setItem("email", email);
-          setTimeout(() => {
-            router.replace("/organization/auth/verify");
-          }, 500);
+          router.replace("/organization/auth/verify");
         } else if (data.token) {
           // Successful login
           sessionStorage.setItem("email", email);
           toast.success("Login successful");
-
           setTimeout(() => {
             router.replace("/organization/auth/verify");
           }, 500);

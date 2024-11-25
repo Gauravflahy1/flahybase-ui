@@ -88,10 +88,8 @@ export default function DashboardPage() {
       setDashboardData(response)
       setReadyReportsData(response?.latestReports || [])
       setPendingReportsData(response?.latestSample || [])
-      toast.success("succes dash")
     } catch (error) {
-
-      toast.error(error?.errors?.[0]?.message || "An error occurred")
+      console.log(error?.errors?.[0]?.message || "An error occurred")
     }
   };
   return (
