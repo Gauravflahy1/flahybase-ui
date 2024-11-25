@@ -22,7 +22,7 @@ export default function DashboardLayout({ userType, children }) {
       {
         title: `${adminT("patientsTitle")}`,
         path: `/admin/patients`,
-        imagePath: "/images/report-icon.svg",
+        imagePath: "/images/patient-icon.svg",
       },
       {
         title: `${adminT("partnersTitle")}`,

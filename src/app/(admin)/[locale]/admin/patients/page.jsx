@@ -6,7 +6,7 @@ import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { weekData } from "@/utils/constants";
+import { deleteMessage, weekData } from "@/utils/constants";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import Modal from "@/ui/modals/Modal";
 import { toast } from "react-toastify";
@@ -75,11 +75,6 @@ export default function PatientsList() {
       toast.error(error.message || "Failed to delete.");
     }
   };
-
-
-  
-  
-  
   
   const columns = [
     {
@@ -100,21 +95,6 @@ export default function PatientsList() {
     {
       Header:  `${columnsT('phone')}` ,
       accessor: "contact",
-      Cell: ({ value }) => value || "--",
-    },
-    {
-      Header: `${columnsT('dob')}`,
-      accessor: "date_of_birth",
-      Cell: ({ value }) => value ? formatDateToDDMMYYYY(value) : "--",
-    },
-    {
-      Header: `${columnsT('gender')}`,
-      accessor: "gender",
-      Cell: ({ value }) => value || "--",
-    },
-    {
-      Header: `${columnsT('reports')}`,
-      accessor: "reports",
       Cell: ({ value }) => value || "--",
     },
     {
@@ -173,13 +153,28 @@ export default function PatientsList() {
                 return <option key={item} value={item}>{item}</option>
               })}
             </select>
+            <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
+            <Image
+              src="/images/search.svg"
+              alt="search-icon"
+              width={16}
+              height={16}
+            />
             <input
+               type='text'
+               placeholder={t('searchPatientText')}
+               value={searchTerm}
+               onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full text-sm pr-3 py-2 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
+            />
+          </div>
+            {/* <input
               type='text'
               placeholder={t('searchPatientText')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className='border rounded px-3 py-2'
-            />
+            /> */}
           </div>
         )}
 
@@ -203,6 +198,7 @@ export default function PatientsList() {
         <ConfirmDeleteModal
           onClose={() => setPatientId(null)}
           onConfirm={handleDelete}
+          message="patient"
         />
       </Modal>
     </div>

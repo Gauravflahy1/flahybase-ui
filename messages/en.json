@@ -223,5 +223,8 @@
         "phone": "Phone number must be 10 digits"
       }
     }
+  },
+  "DeleteModalText":{
+    "message": "Do you really want to delete this {name}? This action cannot be undone."
   }
 }

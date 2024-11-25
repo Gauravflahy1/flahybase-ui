@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
-import { weekData } from "@/utils/constants";
+import { deleteMessage, weekData } from "@/utils/constants";
 import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { toast } from "react-toastify";
@@ -172,9 +172,9 @@ export default function AllPatientsReport() {
               {row.original.fileName && <button onClick={() => handleDownloadReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Download
               </button>}
-              <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+              {row.original.fileName && <button onClick={() => handleShareReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Share
-              </button>
+              </button>}
               <button onClick={() => setReportId(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
                 Delete
               </button>
@@ -189,6 +189,22 @@ export default function AllPatientsReport() {
   const filteredData = (data ?? []).filter((item) =>
     item.specimenId.toLowerCase().includes(searchTerm.toLowerCase())
   );
+
+  const handleShareReport = async (path) => {
+    const pathArray = path.filePath.split('/');
+    try {
+        const response = await fetchWrapper(`/api/report/downloads/reports/${pathArray[pathArray.length - 1]}`);
+        const blob = await response.blob();
+
+        const blobUrl = URL.createObjectURL(blob);
+        window.open(blobUrl, '_blank');
+
+        toast.success("Report opened successfully!");
+    } catch (error) {
+        toast.error(error.message || "Failed to open report.");
+    }
+};
+
 
   return (
     <div className='h-screen bg-gray-100 p-6'>
@@ -206,19 +222,28 @@ export default function AllPatientsReport() {
                 return <option key={item} value={item}>{item}</option>
               })}
             </select>
-            <input
-              type='text'
-              placeholder={t('searchReportText')}
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className='border rounded px-3 py-2'
+
+            <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
+            <Image
+              src="/images/search.svg"
+              alt="search-icon"
+              width={16}
+              height={16}
             />
+            <input
+               type='text'
+               placeholder={t('searchReportText')}
+               value={searchTerm}
+               onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full text-sm pr-3 py-2 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
+            />
+          </div>
           </div>
         )}
 
         <div className='bg-white rounded shadow-md'>
           <TableComponent
-            columns={columns}
+            columns={reportColumns}
             data={filteredData}
             searchTerm={searchTerm}
             pageSize={pageSize}
@@ -236,6 +261,7 @@ export default function AllPatientsReport() {
         <ConfirmDeleteModal
           onClose={() => setReportId(null)}
           onConfirm={handleDelete}
+          message='report'
         />
       </Modal>
     </div>

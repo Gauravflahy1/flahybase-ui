@@ -8,10 +8,12 @@ import { gender } from "@/utils/constants";
 import { useTranslations } from "next-intl";
 import fetchWrapper from "@/api/fetchWrapper";
 import { toast } from "react-toastify";
+import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 const AddNewPatient = () => {
   const t = useTranslations("adminAddNewPatient");
   const router = useRouter();
   const [roles, setRoles] = useState([])
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     getRoles()
@@ -29,20 +31,22 @@ const AddNewPatient = () => {
     }
   };
 
-    const validationSchema = Yup.object({
-      first_name: Yup.string().required(t("validationMessages.required.firstName")),
-      last_name: Yup.string().required(t("validationMessages.required.lastName")),
-      email: Yup.string()
-        .email(t("validationMessages.invalid.email"))
-        .required(t("validationMessages.required.email")),
-      contact: Yup.string()
-        .matches(/^\d{10}$/, t("validationMessages.invalid.phone"))
-        .required(t("validationMessages.required.phone")),
-      date_of_birth: Yup.date().required(t("validationMessages.required.dob")),
-      gender: Yup.string().required(t("validationMessages.required.gender"))
-    });
+  const validationSchema = Yup.object({
+    first_name: Yup.string().required(t("validationMessages.required.firstName")),
+    last_name: Yup.string().required(t("validationMessages.required.lastName")),
+    email: Yup.string()
+      .email(t("validationMessages.invalid.email"))
+      .required(t("validationMessages.required.email")),
+    contact: Yup.string()
+      .matches(/^\d{10}$/, t("validationMessages.invalid.phone"))
+      .required(t("validationMessages.required.phone")),
+    date_of_birth: Yup.date().required(t("validationMessages.required.dob")),
+    gender: Yup.string().required(t("validationMessages.required.gender"))
+  });
 
   const addPatient = async (values) => {
+    setIsLoading(true);
+
     const roleId = roles.filter((role) => { return role.name == "admin" })[0]?.id
     const payload = { ...values, role_id: roleId }
     try {
@@ -53,13 +57,19 @@ const AddNewPatient = () => {
           body: JSON.stringify(payload),
         }
       );
+      toast.success(data.message)
+      setTimeout(() => {
+        router.push('/admin/patients')
+      }, 500);
 
       if (data.errors) {
         toast.error(data.errors[0]?.message);
-        return; 
+        return;
       }
     } catch (error) {
       console.error("Error during POST request:", error); // Handle any errors
+    }finally{
+      setIsLoading(false)
     }
   }
 
@@ -196,28 +206,6 @@ const AddNewPatient = () => {
 
           <div>
             <label
-              htmlFor="customerId"
-              className="block text-sm font-medium text-gray-700 pb-1"
-            >
-              {t("form.labels.customerId")}
-            </label>
-            <input
-              type="text"
-              id="customerId"
-              {...formik.getFieldProps("customerId")}
-              placeholder={t("form.placeholders.customerId")}
-              className={`mt-1 block w-full border ${formik.touched.customerId && formik.errors.customerId
-                ? "border-red-500"
-                : "border-gray-300"
-                } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500`}
-            />
-            {formik.touched.customerId && formik.errors.customerId && (
-              <p className="text-red-500 text-sm">{formik.errors.customerId}</p>
-            )}
-          </div>
-
-          <div>
-            <label
               htmlFor="date_of_birth"
               className="block text-sm font-medium text-gray-700 pb-1"
             >
@@ -267,9 +255,10 @@ const AddNewPatient = () => {
         <div className="mt-6 text-right">
           <button
             type="submit"
+            disabled={isLoading}
             className="px-6 py-2 bg-green-600 text-white font-semibold rounded-md shadow-sm hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500"
           >
-            {t("form.submitButton")}
+            {isLoading ? <CircularProgressLoader /> : `${t("form.submitButton")}`}
           </button>
         </div>
       </form>
