@@ -11,6 +11,7 @@ import { toast } from "react-toastify";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
 import { downloadBlob } from "@/utils/functions/downloadFile";
+import { deleteMessage } from "@/utils/constants";
 
 export default function Dashboard() {
   const [searchSpecimens, setSearchSpecimens] = useState("");
@@ -229,63 +230,33 @@ export default function Dashboard() {
       </div>
 
       {/* Latest Specimens Section */}
-      <div className="rounded-lg border bg-white rounded-md p-4 h-1/3">
+      <div className="rounded-lg border bg-white rounded-md p-4 max-h-1/3">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-bold text-black font-semibold">
             {t("specimensTableheading")}
           </h2>
-          <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[325px] w-full">
-            <Image
-              src="/images/search.svg"
-              alt="dots-icon"
-              width={16}
-              height={16}
-            />
-            <input
-              type="search"
-              placeholder={t("searchText")}
-              value={searchSpecimens}
-              onChange={(e) => setSearchSpecimens(e.target.value)}
-              className="w-full text-sm pr-3 py-2 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
-            />
-          </div>
         </div>
         <TableComponent
           columns={specimenColumns}
           data={data?.latestSample ?? []}
           searchTerm={searchSpecimens}
           pageSize={10}
-          // showPagination={false}
+          showPagination={false}
         />
       </div>
 
-      <div className="rounded-lg border bg-white rounded-md p-4 h-1/3">
+      <div className="rounded-lg border bg-white rounded-md p-4 max-h-1/3">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-bold text-black font-semibold">
             {t("reportsTableHeading")}
           </h2>
-          <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[325px] w-full">
-            <Image
-              src="/images/search.svg"
-              alt="dots-icon"
-              width={16}
-              height={16}
-            />
-            <input
-              type="search"
-              placeholder={t("searchText")}
-              value={searchReports}
-              onChange={(e) => setSearchReports(e.target.value)}
-              className="w-full text-sm pr-3 py-2 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
-            />
-          </div>
         </div>
         <TableComponent
           columns={reportColumns}
           data={data?.latestReports ?? []}
           searchTerm={searchReports}
           pageSize={4}
-          // showPagination={false}
+          showPagination={false}
         />
       </div>
       <Modal show={showUploadReportModal}>
@@ -300,6 +271,7 @@ export default function Dashboard() {
         <ConfirmDeleteModal
           onClose={() => setReportId(null)}
           onConfirm={handleDelete}
+          message='report'
         />
       </Modal>
     </div>

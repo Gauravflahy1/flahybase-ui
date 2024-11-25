@@ -13,7 +13,6 @@ export function middleware(req) {
     "/admin": "admin",
     "/user": "user",
     "/organization": "organization",
-    " /auth/otp-verify": "auth/otp-verify",
   };
 
   // Retrieve the token and user role from cookies
@@ -32,7 +31,6 @@ export function middleware(req) {
   // const userRole = userTypeCookie
 
   const authRoutes = pathname.includes("/auth");
-
   // Handle unauthorized access based on missing token
   if (!token && !authRoutes) {
     const redirectRoute = Object.keys(routeRoles).find((route) =>
@@ -40,14 +38,7 @@ export function middleware(req) {
     );
     if (redirectRoute) {
       return NextResponse.redirect(
-        new URL(
-          `${
-            redirectRoute === "/user"
-              ? `/${locale}/auth/login`
-              : `/${locale}/${redirectRoute}/auth/login`
-          }`,
-          req.url
-        )
+        new URL(`${`/${locale}/${redirectRoute}/auth/login`}`, req.url)
       );
     }
   }

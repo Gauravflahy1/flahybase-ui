@@ -53,7 +53,9 @@ export default function Header() {
       "user_type=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
     document.cookie =
       "auth_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
-    router.refresh();
+    document.cookie =
+      "user_type=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+    window.location.reload();
   };
 
   const handleAccountSettings = () => {

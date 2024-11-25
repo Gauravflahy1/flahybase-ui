@@ -10,13 +10,11 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 const validationSchema = Yup.object({
-  code: Yup.string().required(
-    "Code is required"
-  ),
+  code: Yup.string().required("Code is required"),
 });
 const Verift2fa = () => {
-  const router = useRouter()
-  const t = useTranslations('AdminVerify2FA-QR')
+  const router = useRouter();
+  const t = useTranslations("AdminVerify2FA-QR");
   const formik = useFormik({
     initialValues: {
       code: "",
@@ -27,17 +25,14 @@ const Verift2fa = () => {
         const { code } = values;
         const email = sessionStorage.getItem("email");
         const data = await verify2fa(code, email);
-        console.log('data', data)
         if (data.errors) {
-
-          toast.error(data.errors[0].message)
+          toast.error(data.errors[0].message);
         } else {
           await setEncryptedCookie("auth_token", data.token);
           await setEncryptedCookie("user_type", "admin");
           toast.success("Verification successful");
-          router.push("/admin/dashboard")
+          router.push("/admin/dashboard");
         }
-
       } catch (err) {
         console.error(err.message);
       }
@@ -48,47 +43,47 @@ const Verift2fa = () => {
 
   return (
     <div className='flex min-h-screen items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>
-      <div className='rounded-xl px-8 py-10 w-[calc(100%-30px)] max-w-[441px] text-center bg-white/30 backdrop-blur-md bg-opacity-20'>
-        <h2 className='text-xl text-black font-semibold mb-4'>{t('heading')}</h2>
+      <div className="rounded-xl px-8 py-10 w-[calc(100%-30px)] max-w-[441px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
+        <h2 className="text-xl text-black font-semibold mb-4">
+          {t("heading")}
+        </h2>
         <div className="flex items-center justify-center">
           {qrCodeDataUrl && (
-            <Image
-              src={qrCodeDataUrl}
-              alt="QR Code"
-              width={200}
-              height={200}
-            />
+            <Image src={qrCodeDataUrl} alt="QR Code" width={200} height={200} />
           )}
         </div>
-        <form
-          onSubmit={formik.handleSubmit}
-          className='space-y-4'>
+        <form onSubmit={formik.handleSubmit} className="space-y-4">
           <div>
             <div className="text-left">
-              <label className="text-13 font-semibold text-lightBlack"> {t('codeLabel')}</label>
+              <label className="text-13 font-semibold text-lightBlack">
+                {" "}
+                {t("codeLabel")}
+              </label>
             </div>
             <input
               name="code"
-              type='text'
-              placeholder={t('placeholder')}
-              className='border border-gray-300 rounded-lg px-4 py-2 w-full'
+              type="text"
+              placeholder={t("placeholder")}
+              className="border border-gray-300 rounded-lg px-4 py-2 w-full"
               {...formik.getFieldProps("code")}
             />
-            {formik.touched.code &&
-              formik.errors.code && (
-                <div className='text-red-500 text-sm mt-1 text-left'>
-                  {formik.errors.code}
-                </div>
-              )}
+            {formik.touched.code && formik.errors.code && (
+              <div className="text-red-500 text-sm mt-1 text-left">
+                {formik.errors.code}
+              </div>
+            )}
           </div>
 
-          <PrimaryButton type="submit" className='w-full bg-green-600 text-white py-2 rounded-lg'>
-            {t('buttonText')}
+          <PrimaryButton
+            type="submit"
+            className="w-full bg-green-600 text-white py-2 rounded-lg"
+          >
+            {t("buttonText")}
           </PrimaryButton>
         </form>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Verift2fa
+export default Verift2fa;

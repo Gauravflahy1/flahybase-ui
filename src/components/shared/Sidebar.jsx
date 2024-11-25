@@ -4,12 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
-export default function Sidebar({ menuOptions , className, setClassName}) {
+export default function Sidebar({ menuOptions, className, setClassName }) {
   const pathname = usePathname();
   const currentPath = pathname.slice(0);
 
-  const handleClassName = () =>{
-    setClassName((prev=> prev =="sidebarOpen" ? "sidebarClose": "sidebarOpen"))
+  const handleClassName = () => {
+    setClassName((prev => prev == "sidebarOpen" ? "sidebarClose" : "sidebarOpen"))
   }
 
   return (
@@ -21,20 +21,20 @@ export default function Sidebar({ menuOptions , className, setClassName}) {
         height={30}
         className="logo-full"
       />
-       <Image
+      <Image
         src="/images/logo-icon.svg"
         alt="Logo"
         width={36}
         height={36}
         className="logo-icon"
       />
-      <button onClick={()=> handleClassName()} className="sidebar-collapse-btn">
-      <Image
-            src="/images/collapse-arrow.svg"
-            alt="Logo"
-            width={21}
-            height={21}
-          />
+      <button onClick={() => handleClassName()} className="sidebar-collapse-btn">
+        <Image
+          src="/images/collapse-arrow.svg"
+          alt="Logo"
+          width={21}
+          height={21}
+        />
       </button>
       <nav>
         {menuOptions.map((item, index) => (
@@ -45,12 +45,18 @@ export default function Sidebar({ menuOptions , className, setClassName}) {
               ${currentPath === item.path
                 ? "bg-white text-gray-800"
                 : "hover:bg-[#D8E8D4] hover:text-primary"
-              }`}>
+              }
+              ${currentPath.includes(item.path)
+              &&
+              "bg-[#D8E8D4] hover:text-primary"
+              }
+              
+              `}>
             <Image
-            src={item.imagePath}
-            alt="Menu Icon"
-            width={40}
-            height={40}
+              src={item.imagePath}
+              alt="Menu Icon"
+              width={40}
+              height={40}
             />
             <span>{item.title}</span>
           </Link>

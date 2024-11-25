@@ -12,6 +12,7 @@ import fetchWrapper from "@/api/fetchWrapper";
 import eyeClosedIcon from "@/ui/icons/eyeClosedIcon.svg";
 import eyeOpenIcon from "@/ui/icons/eyeOpenIcon.svg";
 import { toast } from "react-toastify";
+import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 
 export default function AccountSettings() {
   const t = useTranslations("AdminAccountSettings");
@@ -20,6 +21,7 @@ export default function AccountSettings() {
   const [userData, setUserData] = useState({});
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     activeTab === "profile" && fetchUserDetails();
@@ -35,42 +37,48 @@ export default function AccountSettings() {
   };
 
   const updateUserDetails = async (values) => {
+    setIsLoading(true);
     try {
       const response = await fetchWrapper(`/api/user/${userData.id}`, {
         method: "PUT",
         body: JSON.stringify(values),
       });
-      if (response.status === 200) {
-        toast.success(response.message);
+      if (response.errors) {
+        toast.error(data.errors[0]?.message);
+        return;
       }
+      toast.success(response.message);
     } catch (error) {
       console.error("Error during PUT request:", error); // Handle any errors
+    } finally {
+      setIsLoading(false);
     }
   };
   const resetPassword = async (values) => {
+    setIsLoading(true);
     try {
       const response = await fetchWrapper(`/api/user/reset-password`, {
         method: "POST",
         body: JSON.stringify(values),
       });
-
-      console.log('response', response)
-      if (response) {
-        console.log('response.status', response.status)
-        toast.success(response.message);
-        setTimeout(() => {
-          sessionStorage.clear();
-          document.cookie =
-            "user_type=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
-          document.cookie =
-            "auth_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
-          router.refresh();
-        }, 500);
+      if (response.errors) {
+        toast.error(response.errors[0]?.message);
+        return;
       }
+      toast.success(response.message);
+      setTimeout(() => {
+        sessionStorage.clear();
+        document.cookie =
+          "user_type=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+        document.cookie =
+          "auth_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+        router.refresh();
+      }, 500);
     } catch (error) {
       console.error("Error during POST request:", error); // Handle any errors
+    } finally {
+      setIsLoading(false);
     }
-    //
   };
 
   return (
@@ -204,8 +212,13 @@ export default function AccountSettings() {
                   <button
                     type="submit"
                     className="bg-green-500 text-white font-medium px-6 py-2 rounded hover:bg-green-600"
+                    disabled={isLoading}
                   >
-                    {t("Profile.saveButton")}
+                    {isLoading ? (
+                      <CircularProgressLoader />
+                    ) : (
+                      `${t("Profile.saveButton")}`
+                    )}
                   </button>
                 </div>
               </Form>
@@ -328,8 +341,13 @@ export default function AccountSettings() {
                     <button
                       type="submit"
                       className="bg-green-500 text-white px-6 py-2 rounded hover:bg-green-600"
+                      disabled={isLoading}
                     >
-                      {t("ChangePassword.changePasswordButton")}
+                      {isLoading ? (
+                        <CircularProgressLoader />
+                      ) : (
+                        `${t("ChangePassword.changePasswordButton")}`
+                      )}
                     </button>
                   </div>
                 </Form>
