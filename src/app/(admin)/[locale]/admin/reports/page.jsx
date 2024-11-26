@@ -49,7 +49,6 @@ export default function AllPatientsReport() {
 
   const handlePageSizeChange = (newSize) => setPageSize(newSize);
 
-
   // Handler for page index change
   const handlePageChange = (newPageIndex) => setPageIndex(newPageIndex + 1);
 
@@ -67,7 +66,6 @@ export default function AllPatientsReport() {
   };
 
   const handleDownloadReport = async (path) => {
-    // const pathArray = path.filePath.split('/')
     try {
       const response = await fetchWrapper(`${adminApiRoutes.downloadReport}/${path?.id}`);
       // Convert the response to a Blob

@@ -59,12 +59,12 @@ const AddNewPartner = () => {
                     body: JSON.stringify(payload),
                 }
             );
-            
+
             if (data.errors) {
                 toast.error(data.errors[0]?.message);
                 return;
             }
-            
+
             toast.success(data.message)
             setTimeout(() => {
                 router.push('/admin/partners')
