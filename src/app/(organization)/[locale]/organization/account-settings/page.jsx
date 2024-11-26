@@ -69,7 +69,6 @@ export default function AccountSettings() {
         }
       } catch (error) {
         // Handle error response
-        setLoading(false);
       } finally {
         setLoading(false);
       }

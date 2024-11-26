@@ -58,8 +58,7 @@ export default function LoginPage() {
           }, 500);
         }
       } catch (err) {
-        toast.error(err.message); // Show error notification
-        console.log({ err }, "login page lab");
+        toast.error(err.message || "Something went wrong"); // Show error notification
       }
     },
   });

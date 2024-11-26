@@ -25,12 +25,6 @@ export const gender = [
 
 export const phoneCodes = ["+91", "+1", "+44"]
 
-export const genderOptions = [
-    { label: "Male", value: "male" },
-    { label: "Female", value: "female" },
-    { label: "Others", value: "others" },
-];
-
 export const REPORT_TYPE = {
     onlyReport: 1, // when filling fields manually
     userAndReport: 2, //when fetching details using flahyID (lookup) 

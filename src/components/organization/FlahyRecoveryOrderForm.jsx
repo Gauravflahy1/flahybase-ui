@@ -9,12 +9,12 @@ import { addLabsFlahyRecoveryOrder } from "@/actions/userLogin/checkLoginType";
 import { getValidPayload } from "@/utils";
 import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
-import { genderOptions, REPORT_TYPE } from "@/utils/constants";
+import { gender, REPORT_TYPE } from "@/utils/constants";
 
 export default function AddFlahyRecoveryOrder({ onClose }) {
   const [cancerTypes, setCancerTypes] = useState([]);
   const [lookupFields, setLookupFields] = useState(false);
-  const [flahyID, setFlahyID] = useState("FR0693E8");
+  const [flahyID, setFlahyID] = useState("");
   const [loading, setLoading] = useState();
 
   // Fetch cancer types on component mount
@@ -57,7 +57,6 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
         toast.success('Flahy Recovery order added successfully')
         setTimeout(() => (onClose()), 500);
       } catch (err) {
-        console.log({ err })
         toast.error(err.message); // Show error notification
       } finally {
         setLoading(false);
@@ -182,7 +181,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             <Select
               name="gender"
               label="Gender"
-              options={genderOptions}
+              options={gender}
               disabled={lookupFields}
               {...formik.getFieldProps("gender")} />
 
