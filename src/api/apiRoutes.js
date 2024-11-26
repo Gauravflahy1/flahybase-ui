@@ -19,5 +19,6 @@ export const adminApiRoutes = {
   downloadReport:"/api/report/downloads/reports",
   getCancerType: "/api/user/get-cancer-types",
   userUpdate: "/api/user",
-  resetPassword: "/api/user/reset-password" 
+  resetPassword: "/api/user/reset-password" ,
+  userProfile: "/api/user/profile"
 };

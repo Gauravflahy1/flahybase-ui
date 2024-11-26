@@ -12,6 +12,7 @@ import { toast } from "react-toastify";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { adminApiRoutes } from "@/api/apiRoutes";
+import { adminRoutes } from "@/utils/routes";
 
 export default function PatientsList() {
   const router = useRouter()
@@ -30,7 +31,7 @@ export default function PatientsList() {
   useEffect(() => {
     setIsClient(true);
   }, []);
-  
+
   const fetchPartners = useCallback(async () => {
     try {
       const response = await fetchWrapper(
@@ -123,12 +124,7 @@ export default function PatientsList() {
   // Handler for page index change
   const handlePageChange = (newPageIndex) => setPageIndex(newPageIndex + 1);
 
-
-  // Filtered data based on search term
-  // const filteredData = (data ?? []).filter((item) =>
-  //   item?.name?.toLowerCase()?.includes(searchTerm.toLowerCase())
-  // );
-  const handleNewPartner = () => router.push("/admin/partners/addPartner");
+  const handleNewPartner = () => router.push(adminRoutes.addPartner);
 
   return (
     <div className='h-screen bg-gray-100 p-6'>

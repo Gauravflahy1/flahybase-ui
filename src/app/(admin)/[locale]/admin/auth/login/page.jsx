@@ -13,6 +13,7 @@ import { useRouter } from "next/navigation";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { useTranslations } from "next-intl";
 import { setCookieInClient } from "@/utils/functions/getCookieInClient";
+import { adminRoutes } from "@/utils/routes";
 
 const validationSchema = Yup.object({
   email: Yup.string()
@@ -47,7 +48,7 @@ export default function LoginPage() {
         if (data.is2FaEnableMissing) {
           sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
           sessionStorage.setItem("email", email);
-          router.replace("/admin/auth/verify");
+          router.replace(adminRoutes.verify2fa);
         } else if (data.token) {
           sessionStorage.setItem("email", email);
           setCookieInClient("auth_token", data?.token);
@@ -68,7 +69,7 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (!getCookieInClient("user_type")) {
-      router.replace("/admin/auth/login");
+      router.replace(adminRoutes.login);
     }
   }, [router]);
 

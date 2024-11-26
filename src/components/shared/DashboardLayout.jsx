@@ -3,6 +3,7 @@ import Sidebar from "./Sidebar";
 import Header from "./Header";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { adminRoutes } from "@/utils/routes";
 
 export default function DashboardLayout({ userType, children }) {
   const adminT = useTranslations("AdminSidebarOptions");
@@ -11,25 +12,24 @@ export default function DashboardLayout({ userType, children }) {
     admin: [
       {
         title: `${adminT("dashboardTitle")}`,
-        path: `/admin/dashboard`,
+        path: adminRoutes.dashboard,
         imagePath: "/images/dashboard-icon.svg",
       },
       {
         title: `${adminT("reportsTitle")}`,
-        path: `/admin/reports`,
+        path: adminRoutes.reports,
         imagePath: "/images/report-icon.svg",
       },
       {
         title: `${adminT("patientsTitle")}`,
-        path: `/admin/patients`,
+        path: adminRoutes.patients,
         imagePath: "/images/patient-icon.svg",
       },
       {
         title: `${adminT("partnersTitle")}`,
-        path: `/admin/partners`,
+        path: adminRoutes.partners,
         imagePath: "/images/partner-icon.svg",
       },
-      // { title: "Admin", path: "/admin/admin" },
     ],
     user: [
       {

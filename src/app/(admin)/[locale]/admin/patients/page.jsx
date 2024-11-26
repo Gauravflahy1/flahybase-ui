@@ -13,6 +13,7 @@ import { toast } from "react-toastify";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
 import Image from "next/image";
 import { adminApiRoutes } from "@/api/apiRoutes";
+import { adminRoutes } from "@/utils/routes";
 
 export default function PatientsList() {
   const t = useTranslations('AdminPatients')
@@ -117,12 +118,8 @@ export default function PatientsList() {
     },
   ];
 
-  // Filtered data based on search term
-  // const filteredData = data && (data).filter((item) =>
-  //   item?.first_name?.toLowerCase()?.includes(searchTerm.toLowerCase())
-  // );
 
-  const handleNewPatient = () => router.push("/admin/patients/addPatient");
+  const handleNewPatient = () => router.push(adminRoutes.addPatient);
 
   return (
     <div className='h-screen bg-gray-100 p-6'>

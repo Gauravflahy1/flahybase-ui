@@ -14,6 +14,7 @@ import eyeOpenIcon from "@/ui/icons/eyeOpenIcon.svg";
 import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { adminApiRoutes } from "@/api/apiRoutes";
+import { changePassswordTab, profileTab } from "@/utils/constants";
 
 export default function AccountSettings() {
   const t = useTranslations("AdminAccountSettings");
@@ -25,12 +26,12 @@ export default function AccountSettings() {
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    activeTab === "profile" && fetchUserDetails();
+    activeTab === profileTab && fetchUserDetails();
   }, [activeTab]);
 
   const fetchUserDetails = async () => {
     try {
-      const data = await fetchWrapper(`/api/user/profile`);
+      const data = await fetchWrapper(adminApiRoutes.userProfile);
       setUserData(data?.user);
     } catch (error) {
       console.error("Error during GET request:", error);
@@ -99,7 +100,7 @@ export default function AccountSettings() {
           <button
             onClick={() => setActiveTab("profile")}
             className={`text-center p-2 ${
-              activeTab === "profile" ? "border-green-500 border-b-2" : ""
+              activeTab === profileTab ? "border-green-500 border-b-2" : ""
             }`}
           >
             <span className="inline-flex items-center">
@@ -112,7 +113,7 @@ export default function AccountSettings() {
           <button
             onClick={() => setActiveTab("change-password")}
             className={`text-center p-2 ${
-              activeTab === "change-password"
+              activeTab === changePassswordTab
                 ? "border-green-500 border-b-2"
                 : ""
             }`}
@@ -131,7 +132,7 @@ export default function AccountSettings() {
           </button>
         </div>
 
-        {activeTab === "profile" && (
+        {activeTab === profileTab && (
           <Formik
             initialValues={{
               first_name: userData?.first_name ?? "",
@@ -228,7 +229,7 @@ export default function AccountSettings() {
           </Formik>
         )}
 
-        {activeTab === "change-password" && (
+        {activeTab === changePassswordTab && (
           <Formik
             initialValues={{
               current_password: "",

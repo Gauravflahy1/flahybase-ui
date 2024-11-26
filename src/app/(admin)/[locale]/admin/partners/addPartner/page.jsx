@@ -10,6 +10,8 @@ import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import Image from "next/image";
 import { adminApiRoutes } from "@/api/apiRoutes";
+import { userTypes } from "@/utils/constants";
+import { adminRoutes } from "@/utils/routes";
 const AddNewPartner = () => {
     const t = useTranslations("adminAddNewPartner");
     const router = useRouter();
@@ -49,7 +51,7 @@ const AddNewPartner = () => {
     });
 
     const addPatient = async (values) => {
-        const roleId = roles.filter((role) => { return role.name == "admin" })[0]?.id
+        const roleId = roles.filter((role) => { return role.name == userTypes.admin })[0]?.id
         const payload = { ...values, role_id: roleId }
         try {
             const data = await fetchWrapper(
@@ -67,7 +69,7 @@ const AddNewPartner = () => {
 
             toast.success(data.message)
             setTimeout(() => {
-                router.push('/admin/partners')
+                router.push(adminRoutes.partners)
             }, 500);
         } catch (error) {
             console.error("Error during POST request:", error); // Handle any errors

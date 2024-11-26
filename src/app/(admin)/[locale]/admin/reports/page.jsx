@@ -130,11 +130,6 @@ export default function AllPatientsReport() {
     },
   ];
 
-  // Filtered data based on search term
-  // const filteredData = (data ?? []).filter((item) =>
-  //   item?.specimen_id?.toLowerCase().includes(searchTerm.toLowerCase())
-  // );
-
   const handleShareReport = async (path) => {
     // const pathArray = path.filePath.split('/');
     try {

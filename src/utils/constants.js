@@ -23,4 +23,7 @@ export const gender = [
     {label: 'Other', value:'other'}
 ]
 
+export const profileTab = "profile";
+export const changePassswordTab = "change-password";
+
 export const phoneCodes = ["+91", "+1", "+44"]

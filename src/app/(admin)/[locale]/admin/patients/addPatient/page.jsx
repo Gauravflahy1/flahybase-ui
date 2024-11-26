@@ -4,13 +4,14 @@ import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { gender } from "@/utils/constants";
+import { gender, userTypes } from "@/utils/constants";
 import { useTranslations } from "next-intl";
 import fetchWrapper from "@/api/fetchWrapper";
 import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import Image from "next/image";
 import { adminApiRoutes } from "@/api/apiRoutes";
+import { adminRoutes } from "@/utils/routes";
 const AddNewPatient = () => {
   const t = useTranslations("adminAddNewPatient");
   const router = useRouter();
@@ -49,7 +50,7 @@ const AddNewPatient = () => {
   const addPatient = async (values) => {
     setIsLoading(true);
 
-    const roleId = roles.filter((role) => { return role.name == "admin" })[0]?.id
+    const roleId = roles.filter((role) => { return role.name == userTypes.admin })[0]?.id
     const payload = { ...values, role_id: roleId }
     try {
       const data = await fetchWrapper(
@@ -61,7 +62,7 @@ const AddNewPatient = () => {
       );
       toast.success(data.message)
       setTimeout(() => {
-        router.push('/admin/patients')
+        router.push(adminRoutes.patients)
       }, 500);
 
       if (data.errors) {

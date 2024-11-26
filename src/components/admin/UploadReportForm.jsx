@@ -11,6 +11,7 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import fetchWrapper from "@/api/fetchWrapper";
 import { adminApiRoutes } from "@/api/apiRoutes";
+import { adminRoutes } from "@/utils/routes";
 // Validation schema for Personal Info Form
 const personalInfoValidationSchema = Yup.object({
   specimenId: Yup.string().required("Specimen ID is required"),
@@ -73,7 +74,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
     const formdata = new FormData();
     const formData = formdata.append("file", values[0], 'hello.pdf');
     try {
-      const data = await fetchWrapper(`/api/admin/upload-report-file/${specimen?.reportId}`, {
+      const data = await fetchWrapper(`${adminRoutes.uploadReport}/${specimen?.reportId}`, {
         method: "POST",
         body: formData
       });
