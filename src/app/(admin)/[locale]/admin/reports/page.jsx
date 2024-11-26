@@ -67,9 +67,9 @@ export default function AllPatientsReport() {
   };
 
   const handleDownloadReport = async (path) => {
-    const pathArray = path.filePath.split('/')
+    // const pathArray = path.filePath.split('/')
     try {
-      const response = await fetchWrapper(`${adminApiRoutes.downloadReport}/${pathArray[pathArray.length - 1]}`);
+      const response = await fetchWrapper(`${adminApiRoutes.downloadReport}/${path?.id}`);
       // Convert the response to a Blob
       const blob = await response.blob();
       downloadBlob(blob, path.fileName)
@@ -138,9 +138,9 @@ export default function AllPatientsReport() {
   // );
 
   const handleShareReport = async (path) => {
-    const pathArray = path.filePath.split('/');
+    // const pathArray = path.filePath.split('/');
     try {
-        const response = await fetchWrapper(`${adminApiRoutes.downloadReport}/${pathArray[pathArray.length - 1]}`);
+        const response = await fetchWrapper(`${adminApiRoutes.downloadReport}/${path.id}`);
         const blob = await response.blob();
 
         const blobUrl = URL.createObjectURL(blob);

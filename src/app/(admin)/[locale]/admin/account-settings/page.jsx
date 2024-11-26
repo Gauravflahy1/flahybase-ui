@@ -13,6 +13,7 @@ import eyeClosedIcon from "@/ui/icons/eyeClosedIcon.svg";
 import eyeOpenIcon from "@/ui/icons/eyeOpenIcon.svg";
 import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
+import { adminApiRoutes } from "@/api/apiRoutes";
 
 export default function AccountSettings() {
   const t = useTranslations("AdminAccountSettings");
@@ -39,17 +40,18 @@ export default function AccountSettings() {
   const updateUserDetails = async (values) => {
     setIsLoading(true);
     try {
-      const response = await fetchWrapper(`/api/user/${userData.id}`, {
+      const response = await fetchWrapper(`${adminApiRoutes.userUpdate}/${userData.id}`, {
         method: "PUT",
         body: JSON.stringify(values),
       });
+      console.log('response', response)
       if (response.errors) {
         toast.error(data.errors[0]?.message);
         return;
       }
       toast.success(response.message);
     } catch (error) {
-      console.error("Error during PUT request:", error); // Handle any errors
+      console.error("Error during PUT request:", error); 
     } finally {
       setIsLoading(false);
     }
@@ -57,7 +59,7 @@ export default function AccountSettings() {
   const resetPassword = async (values) => {
     setIsLoading(true);
     try {
-      const response = await fetchWrapper(`/api/user/reset-password`, {
+      const response = await fetchWrapper(adminApiRoutes.resetPassword, {
         method: "POST",
         body: JSON.stringify(values),
       });

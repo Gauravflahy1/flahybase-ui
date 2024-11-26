@@ -30,6 +30,7 @@ export default function PatientsList() {
   useEffect(() => {
     setIsClient(true);
   }, []);
+  
   const fetchPartners = useCallback(async () => {
     try {
       const response = await fetchWrapper(
@@ -46,7 +47,6 @@ export default function PatientsList() {
   useEffect(() => {
     fetchPartners()
   }, [fetchPartners])
-
   
   const handleDelete = async () => {
     try {
@@ -60,8 +60,6 @@ export default function PatientsList() {
       toast.error(error.message || "Failed to delete.");
     }
   };
-  
-  
   
   const columns = [
     {

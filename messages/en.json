@@ -132,7 +132,40 @@
     }
   },
   "adminUploadReportForm": {
-    "heading": "Upload Test Report"
+    "title": "Upload Test Report",
+    "specimenId": "Specimen ID",
+    "specimenIdPlaceholder": "Specimen ID/Report ID",
+    "lookUp": "Look up",
+    "cancerType": "Cancer Type",
+    "email": "Email",
+    "phoneNo": "Phone No.",
+    "enterContact": "Enter Contact",
+    "firstName": "First Name",
+    "middleName": "Middle Name",
+    "lastName": "Last Name",
+    "selectGender": "Select Gender",
+    "dob": "Date of Birth",
+    "commercialPartner": "Commercial Partner",
+    "fileUploadPrompt": "Drop your files here or browse",
+    "save": "Save",
+    "saveAndNotify": "Save & Notify",
+    "validation": {
+      "specimenId": "Specimen ID is required",
+      "firstName": "First name is required",
+      "lastName": "Last name is required",
+      "email": {
+        "invalid": "Invalid email address",
+        "required": "Email is required"
+      },
+      "gender": "Gender is required",
+      "cancerType": "Cancer Type is required",
+      "dob": "Please select a valid date",
+      "contact": "Enter valid Phone No.",
+      "commercialPartner": "Commercial Partner is required",
+      "files": {
+        "required": "At least one file is required"
+      }
+    }
   },
   "adminAddNewPatient": {
     "title": "Add New Patient",

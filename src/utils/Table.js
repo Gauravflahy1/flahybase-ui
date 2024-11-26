@@ -35,7 +35,7 @@ export default function TableComponent({
   //   const end = start + currentPageSize;
   //   return filteredData.slice(start, end);
   // }, [filteredData, currentPage, currentPageSize]);
-  
+
   // Calculate total pages based on total records
   const totalPages = Math.ceil(totalRecords / pageSize);
 
@@ -89,13 +89,13 @@ export default function TableComponent({
           {headerGroups.map((headerGroup) => (
             <tr
               {...headerGroup.getHeaderGroupProps()}
-              key={headerGroup.id}
+              key={`header-${headerGroup.id}`}
               className="bg-[#F9FAFC] h-12"
             >
               {headerGroup.headers.map((column) => (
                 <th
                   {...column.getHeaderProps()}
-                  key={column.id}
+                  key={`column-${column.id}`}
                   className="p-2 font-medium text-[14px] leading-[17.07px] text-[#4B5564]"
                 >
                   {column.render("Header")}
@@ -115,13 +115,13 @@ export default function TableComponent({
               return (
                 <tr
                   {...row.getRowProps()}
-                  key={row.id}
+                  key={`row-${row.id}`}
                   className="border-t h-12"
                 >
                   {row.cells.map((cell) => (
                     <td
                       {...cell.getCellProps()}
-                      key={cell.column.id}
+                      key={`cell-${cell.column.id}`}
                       className="font-medium p-2 text-[14px]"
                     >
                       {cell.render("Cell")}
@@ -134,8 +134,8 @@ export default function TableComponent({
 
         </tbody>
       </table>
-      
-      {showPagination && filteredData?.length !=0  && (
+
+      {showPagination && filteredData?.length != 0 && (
         <>
           {/* Pagination Controls */}
           <div className="flex justify-end items-center mt-4 gap-2">
@@ -143,7 +143,7 @@ export default function TableComponent({
             <button
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 0}
-              // className="px-3 py-2 border rounded disabled:opacity-50"
+            // className="px-3 py-2 border rounded disabled:opacity-50"
             // className="bg-[#EBF0F4] h-10 w-10 px-3 py-2 border rounded disabled:opacity-50"
             >
               <Image src='/images/back-arrow.svg' alt="back-arrow" width={40} height={40} />
@@ -152,14 +152,16 @@ export default function TableComponent({
             {/* Numeric Pagination Buttons */}
             {/* className="flex gap-2 h-10" */}
             <div className="flex space-x-2">
-            {pageNumbers.map((pageNumber)=>{return<button
-                  key={pageNumber}
+              {pageNumbers.map((pageNumber) => {
+                return <button
+                  key={`pagenumber-${pageNumber}`}
                   onClick={() => handlePageChange(pageNumber)}
                   className={`px-3 py-2 border rounded ${currentPage === pageNumber ? "bg-green-600 text-white" : "bg-white text-gray-700"
                     }`}
                 >
                   {pageNumber + 1}
-                </button>})}
+                </button>
+              })}
               {/* {Array.from({ length: totalPages }, (_, pageNumber) => (
                 <button
                   key={pageNumber}
@@ -175,7 +177,7 @@ export default function TableComponent({
             <button
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === totalPages - 1}
-              // className="bg-[#EBF0F4] h-10 w-10 px-3 py-2 border rounded disabled:opacity-50"
+            // className="bg-[#EBF0F4] h-10 w-10 px-3 py-2 border rounded disabled:opacity-50"
             >
               <Image src='/images/back-arrow.svg' className="rotate-180	" alt="back-arrow" width={40} height={40} />
             </button>
@@ -191,7 +193,7 @@ export default function TableComponent({
                 className="border rounded p-1"
               >
                 {pageSizeOptions.map((size) => (
-                  <option key={size} value={size}>
+                  <option key={`pagesize-${size}`} value={size}>
                     {size}
                   </option>
                 ))}

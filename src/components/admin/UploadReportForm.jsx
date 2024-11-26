@@ -337,7 +337,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
           {files.length > 0 && (
             <ul className="mt-4 text-sm text-gray-700">
               {files.map((file, index) => (
-                <li key={index} className="truncate">
+                <li key={`file-${index}`} className="truncate">
                   {file.name}
                 </li>
               ))}

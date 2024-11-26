@@ -42,13 +42,13 @@ export default function Dashboard() {
   const specimenColumns = [
     {
       Header: `${specimenColumnsT("name")}`,
-      accessor: "user",
+      accessor: "first_name",
       Cell: ({ value }) =>
-        (value?.first_name ?? "") + (value?.last_name ?? "") || "--",
+        (value ?? "") || "--",
     },
     {
       Header: `${specimenColumnsT("phoneNumber")}`,
-      accessor: "user.contact",
+      accessor: "contact",
       Cell: ({ value }) => value || "--",
     },
     {
@@ -63,7 +63,7 @@ export default function Dashboard() {
     },
     {
       Header: `${specimenColumnsT("customerFlahyID")}`,
-      accessor: "user.flahybase_id",
+      accessor: "flahybase_id",
       Cell: ({ value }) => value || "--",
     },
     {
@@ -80,10 +80,9 @@ export default function Dashboard() {
     },
   ];
   const handleDownloadReport = async (path) => {
-    const pathArray = path.filePath.split("/");
     try {
       const response = await fetchWrapper(
-        `${adminApiRoutes.downloadReport}/${pathArray[pathArray.length - 1]}`
+        `${adminApiRoutes.downloadReport}/${path?.id}`
       );
       // Convert the response to a Blob
       const blob = await response.blob();
@@ -95,9 +94,8 @@ export default function Dashboard() {
   };
   
   const handleShareReport = async (path) => {
-    const pathArray = path.filePath.split('/');
     try {
-        const response = await fetchWrapper(`${adminApiRoutes.downloadReport}/${pathArray[pathArray.length - 1]}`);
+        const response = await fetchWrapper(`${adminApiRoutes.downloadReport}/${path?.id}`);
         const blob = await response.blob();
 
         const blobUrl = URL.createObjectURL(blob);
@@ -127,8 +125,8 @@ export default function Dashboard() {
     },
     {
       Header: `${reportColumnsT("customerFlahyID")}`,
-      accessor: "user",
-      Cell: ({ value }) => value?.flahybase_id || "--",
+      accessor: "flahybase_id",
+      Cell: ({ value }) => value || "--",
     },
     {
       Header: `${reportColumnsT("action")}`,
