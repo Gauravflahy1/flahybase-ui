@@ -213,6 +213,7 @@ const AddNewPartner = () => {
                         <input
                             type="text"
                             id="location"
+                            placeholder={t("form.placeholders.location")}
                             {...formik.getFieldProps("location")}
                             className={`mt-1 block w-full border ${formik.touched.date_of_birth && formik.errors.date_of_birth
                                 ? "border-red-500"

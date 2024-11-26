@@ -199,7 +199,8 @@
         "lastName": "Enter Last Name",
         "email": "Enter Email",
         "phone": "Enter Phone Number",
-        "customerId": "Enter Customer/Flahy ID"
+        "customerId": "Enter Customer/Flahy ID",
+        "location": "Enter Location"
       },
       "genderOptions": {
         "default": "Select Gender",

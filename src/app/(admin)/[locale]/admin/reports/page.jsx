@@ -188,7 +188,7 @@ export default function AllPatientsReport() {
 
   // Filtered data based on search term
   const filteredData = (data ?? []).filter((item) =>
-    item.specimenId.toLowerCase().includes(searchTerm.toLowerCase())
+    item?.specimenId?.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const handleShareReport = async (path) => {

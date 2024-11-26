@@ -3,6 +3,7 @@ import { useTable, usePagination } from "react-table";
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { pageSizeOptions } from "./constants";
+import Image from "next/image";
 
 export default function TableComponent({
   columns,
@@ -44,6 +45,7 @@ export default function TableComponent({
   const handlePageSizeChange = (size) => {
     setPageSize(size);
     if (onPageSizeChange) onPageSizeChange(size); // Notify parent
+    setCurrentPageSize(size)
   };
 
   const handlePageChange = (newPage) => {
@@ -51,6 +53,7 @@ export default function TableComponent({
       setCurrentPage(newPage);
     }
     onPageChange(newPage)
+    setCurrentPage(newPage)
   };
 
   const {
@@ -142,15 +145,15 @@ export default function TableComponent({
       {showPagination && (
         <>
           {/* Pagination Controls */}
-          <div className="flex justify-end items-center mt-4 gap-2 hidden">
+          <div className="flex justify-end items-center mt-4 gap-2">
             {/* Previous Page Button */}
             <button
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 0}
-              className="px-3 py-2 border rounded disabled:opacity-50"
+              // className="px-3 py-2 border rounded disabled:opacity-50"
             // className="bg-[#EBF0F4] h-10 w-10 px-3 py-2 border rounded disabled:opacity-50"
             >
-              {"<"}
+              <Image src='/images/back-arrow.svg' alt="back-arrow" width={40} height={40} />
             </button>
 
             {/* Numeric Pagination Buttons */}
@@ -171,14 +174,14 @@ export default function TableComponent({
             <button
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === totalPages - 1}
-              className="bg-[#EBF0F4] h-10 w-10 px-3 py-2 border rounded disabled:opacity-50"
+              // className="bg-[#EBF0F4] h-10 w-10 px-3 py-2 border rounded disabled:opacity-50"
             >
-              {">"}
+              <Image src='/images/back-arrow.svg' className="rotate-180	" alt="back-arrow" width={40} height={40} />
             </button>
           </div>
 
           {/* Entries per page */}
-          {showPagination && <div className="mt-4 flex justify-end">
+          <div className="mt-4 flex justify-end">
             <label>
               {t('show')}{" "}
               <select
@@ -194,7 +197,7 @@ export default function TableComponent({
               </select>
               {" "}{t('entries')}
             </label>
-          </div>}
+          </div>
         </>
       )}
     </div>
