@@ -10,7 +10,7 @@ import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { toast } from "react-toastify";
 import Image from "next/image";
 import { downloadBlob } from "@/utils/functions/downloadFile";
-import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
+import { formatDate } from "@/utils/functions/dateFormat";
 import { adminApiRoutes } from "@/api/apiRoutes";
 
 export default function AllPatientsReport() {
@@ -84,7 +84,7 @@ export default function AllPatientsReport() {
     },
     {
       Header: `${reportColumnst('date')}`, accessor: "created_at",
-      Cell: ({ value }) => value ? formatDateToDDMMYYYY(value) : "--",
+      Cell: ({ value }) => value ? formatDate(value) : "--",
     },
     {
       Header: `${reportColumnst('specimenID')}`, accessor: "specimen_id",

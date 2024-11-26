@@ -10,7 +10,7 @@ import { deleteMessage, weekData } from "@/utils/constants";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import Modal from "@/ui/modals/Modal";
 import { toast } from "react-toastify";
-import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
+import { formatDate } from "@/utils/functions/dateFormat";
 import Image from "next/image";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import { adminRoutes } from "@/utils/routes";
@@ -76,7 +76,7 @@ export default function PatientsList() {
     {
       Header: `${columnsT('joinedDate')}`      ,
       accessor: "created_at",
-      Cell: ({ value }) => value ? formatDateToDDMMYYYY(value) : "--",
+      Cell: ({ value }) => value ? formatDate(value) : "--",
     },
     {
       Header:   `${columnsT('customerFlahyID')}`    ,
