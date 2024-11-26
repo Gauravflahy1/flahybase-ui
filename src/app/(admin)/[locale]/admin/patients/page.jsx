@@ -27,17 +27,6 @@ export default function PatientsList() {
   const [totalRecords, setTotalRecords] = useState(0);
   const [patientId, setPatientId] = useState(null);
 
-  // "AdminPatientsTableColumns": {
-  //     "name": "Name",
-  //     "joinedDate": "Joined Date",
-  //     "customerFlahyID": "Customer/Flahy ID",
-  //     "phone": "Phone No.",
-  //     "dob": "DOB",
-  //     "gender": "Gender",
-  //     "reports": "Reports",
-  //     "action": "Action"
-  //   }
-
   useEffect(() => {
     setIsClient(true);
   }, []);
@@ -168,13 +157,6 @@ export default function PatientsList() {
               className="w-full text-sm pr-3 py-2 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
             />
           </div>
-            {/* <input
-              type='text'
-              placeholder={t('searchPatientText')}
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className='border rounded px-3 py-2'
-            /> */}
           </div>
         )}
 
