@@ -29,13 +29,15 @@ export default function TableComponent({
     );
   }, [data, searchTerm]);
 
-  // Paginate filtered data
-  const paginatedData = useMemo(() => {
-    const start = currentPage * currentPageSize;
-    const end = start + currentPageSize;
-    return filteredData.slice(start, end);
-  }, [filteredData, currentPage, currentPageSize]);
 
+  // Paginate filtered data
+  // const paginatedData = useMemo(() => {
+  //   const start = currentPage * currentPageSize;
+  //   const end = start + currentPageSize;
+  //   return filteredData.slice(start, end);
+  // }, [filteredData, currentPage, currentPageSize]);
+  
+  // console.log('paginatedData', paginatedData)
   // Calculate total pages based on total records
   const totalPages = Math.ceil(totalRecords / pageSize);
 
@@ -43,17 +45,18 @@ export default function TableComponent({
   const pageNumbers = Array.from({ length: totalPages }, (_, i) => i);
 
   const handlePageSizeChange = (size) => {
+    setCurrentPage(0)
     setPageSize(size);
     if (onPageSizeChange) onPageSizeChange(size); // Notify parent
-    setCurrentPageSize(size)
+    onPageChange(0)
   };
 
   const handlePageChange = (newPage) => {
     if (newPage >= 0 && newPage < totalPages) {
       setCurrentPage(newPage);
     }
-    onPageChange(newPage)
-    setCurrentPage(newPage)
+    if (onPageChange) onPageChange(newPage);
+    // setCurrentPage(newPage)
   };
 
   const {
@@ -105,7 +108,7 @@ export default function TableComponent({
           ))}
         </thead>
         <tbody {...getTableBodyProps()}>
-          {paginatedData.length == 0 ? <tr className="border-t h-12">
+          {filteredData.length == 0 ? <tr className="border-t h-12">
             <td colSpan={columns.length} className="font-medium p-2 text-[14px] text-center">
               No Data Found...
             </td>
@@ -134,14 +137,7 @@ export default function TableComponent({
 
         </tbody>
       </table>
-      {/* {pageNumbers.map((pageNumber)=>{return<button
-                  key={pageNumber}
-                  onClick={() => handlePageChange(pageNumber)}
-                  className={`px-3 py-2 border rounded ${currentPage === pageNumber ? "bg-green-600 text-white" : "bg-white text-gray-700"
-                    }`}
-                >
-                  {pageNumber + 1}
-                </button>})} */}
+      
       {showPagination && (
         <>
           {/* Pagination Controls */}
@@ -159,7 +155,15 @@ export default function TableComponent({
             {/* Numeric Pagination Buttons */}
             {/* className="flex gap-2 h-10" */}
             <div className="flex space-x-2">
-              {Array.from({ length: totalPages }, (_, pageNumber) => (
+            {pageNumbers.map((pageNumber)=>{return<button
+                  key={pageNumber}
+                  onClick={() => handlePageChange(pageNumber)}
+                  className={`px-3 py-2 border rounded ${currentPage === pageNumber ? "bg-green-600 text-white" : "bg-white text-gray-700"
+                    }`}
+                >
+                  {pageNumber + 1}
+                </button>})}
+              {/* {Array.from({ length: totalPages }, (_, pageNumber) => (
                 <button
                   key={pageNumber}
                   onClick={() => handlePageChange(pageNumber)}
@@ -168,7 +172,7 @@ export default function TableComponent({
                 >
                   {pageNumber + 1}
                 </button>
-              ))}
+              ))} */}
             </div>
             {/* Next Page Button */}
             <button

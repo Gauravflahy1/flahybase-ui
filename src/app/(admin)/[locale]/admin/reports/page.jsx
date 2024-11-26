@@ -20,7 +20,7 @@ export default function AllPatientsReport() {
   const [isClient, setIsClient] = useState(false);
   const [data, setData] = useState([]);
   const [displayActionButton, setDisplayActionButton] = useState(null);
-  const [pageSize, setPageSize] = useState(5);
+  const [pageSize, setPageSize] = useState(10);
   const [pageIndex, setPageIndex] = useState(1);
   const [reportId, setReportId] = useState(null);
   const [totalRecords, setTotalRecords] = useState(0);
