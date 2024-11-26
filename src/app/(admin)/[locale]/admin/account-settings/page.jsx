@@ -13,6 +13,8 @@ import eyeClosedIcon from "@/ui/icons/eyeClosedIcon.svg";
 import eyeOpenIcon from "@/ui/icons/eyeOpenIcon.svg";
 import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
+import { adminApiRoutes } from "@/api/apiRoutes";
+import { changePassswordTab, profileTab } from "@/utils/constants";
 
 export default function AccountSettings() {
   const t = useTranslations("AdminAccountSettings");
@@ -24,12 +26,12 @@ export default function AccountSettings() {
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    activeTab === "profile" && fetchUserDetails();
+    activeTab === profileTab && fetchUserDetails();
   }, [activeTab]);
 
   const fetchUserDetails = async () => {
     try {
-      const data = await fetchWrapper(`/api/user/profile`);
+      const data = await fetchWrapper(adminApiRoutes.userProfile);
       setUserData(data?.user);
     } catch (error) {
       console.error("Error during GET request:", error);
@@ -39,17 +41,18 @@ export default function AccountSettings() {
   const updateUserDetails = async (values) => {
     setIsLoading(true);
     try {
-      const response = await fetchWrapper(`/api/user/${userData.id}`, {
+      const response = await fetchWrapper(`${adminApiRoutes.userUpdate}/${userData.id}`, {
         method: "PUT",
         body: JSON.stringify(values),
       });
+      console.log('response', response)
       if (response.errors) {
         toast.error(data.errors[0]?.message);
         return;
       }
       toast.success(response.message);
     } catch (error) {
-      console.error("Error during PUT request:", error); // Handle any errors
+      console.error("Error during PUT request:", error); 
     } finally {
       setIsLoading(false);
     }
@@ -57,7 +60,7 @@ export default function AccountSettings() {
   const resetPassword = async (values) => {
     setIsLoading(true);
     try {
-      const response = await fetchWrapper(`/api/user/reset-password`, {
+      const response = await fetchWrapper(adminApiRoutes.resetPassword, {
         method: "POST",
         body: JSON.stringify(values),
       });
@@ -86,9 +89,9 @@ export default function AccountSettings() {
       <div className="flex items-center gap-2 text-black bg-white p-6 border rounded-lg w-full">
         <button
           onClick={() => router.back(-1)}
-          className="bg-gray-100 px-3 py-2 border rounded disabled:opacity-50"
+          // className="bg-gray-100 px-3 py-2 border rounded disabled:opacity-50"
         >
-          {"<"}
+          <Image src='/images/back-arrow.svg' alt="back-arrow" width={40} height={40} />
         </button>
         <div className="text-2xl font-semibold">{t("heading")}</div>
       </div>
@@ -97,7 +100,7 @@ export default function AccountSettings() {
           <button
             onClick={() => setActiveTab("profile")}
             className={`text-center p-2 ${
-              activeTab === "profile" ? "border-green-500 border-b-2" : ""
+              activeTab === profileTab ? "border-green-500 border-b-2" : ""
             }`}
           >
             <span className="inline-flex items-center">
@@ -110,7 +113,7 @@ export default function AccountSettings() {
           <button
             onClick={() => setActiveTab("change-password")}
             className={`text-center p-2 ${
-              activeTab === "change-password"
+              activeTab === changePassswordTab
                 ? "border-green-500 border-b-2"
                 : ""
             }`}
@@ -129,7 +132,7 @@ export default function AccountSettings() {
           </button>
         </div>
 
-        {activeTab === "profile" && (
+        {activeTab === profileTab && (
           <Formik
             initialValues={{
               first_name: userData?.first_name ?? "",
@@ -226,7 +229,7 @@ export default function AccountSettings() {
           </Formik>
         )}
 
-        {activeTab === "change-password" && (
+        {activeTab === changePassswordTab && (
           <Formik
             initialValues={{
               current_password: "",
@@ -262,6 +265,8 @@ export default function AccountSettings() {
                       className="text-red-500 text-sm"
                     />
                   </div>
+                  {/* Todo */}
+                  <div></div>
 
                   <div className="flex flex-col gap-2 relative">
                     <label

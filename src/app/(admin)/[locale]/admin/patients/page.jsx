@@ -12,6 +12,8 @@ import Modal from "@/ui/modals/Modal";
 import { toast } from "react-toastify";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
 import Image from "next/image";
+import { adminApiRoutes } from "@/api/apiRoutes";
+import { adminRoutes } from "@/utils/routes";
 
 export default function PatientsList() {
   const t = useTranslations('AdminPatients')
@@ -33,15 +35,15 @@ export default function PatientsList() {
   const fetchPatients = useCallback(async () => {
     try {
       const response = await fetchWrapper(
-        `/api/admin/all-patient?page=${pageIndex}&limit=${pageSize}`
+        `${adminApiRoutes.allPatients}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}`
       );
       const data = await response;
-      setData(data?.data?.data.reverse())
-      setTotalRecords(data?.data?.meta?.total)
+      setData(data?.data)
+      setTotalRecords(data?.meta?.total)
     } catch (error) {
       console.error("Error during POST request:", error);
     }
-  }, [pageIndex, pageSize])
+  }, [pageIndex, pageSize, searchTerm])
   useEffect(() => {
     fetchPatients()
   }, [fetchPatients]);
@@ -116,12 +118,8 @@ export default function PatientsList() {
     },
   ];
 
-  // Filtered data based on search term
-  const filteredData = data && (data).filter((item) =>
-    item?.first_name?.toLowerCase()?.includes(searchTerm.toLowerCase())
-  );
 
-  const handleNewPatient = () => router.push("/admin/patients/addPatient");
+  const handleNewPatient = () => router.push(adminRoutes.addPatient);
 
   return (
     <div className='h-screen bg-gray-100 p-6'>
@@ -154,7 +152,7 @@ export default function PatientsList() {
                placeholder={t('searchPatientText')}
                value={searchTerm}
                onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full text-sm pr-3 py-2 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
+              className="w-full text-base pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
             />
           </div>
           </div>
@@ -163,7 +161,7 @@ export default function PatientsList() {
         <div className='bg-white rounded p-2'>
           <TableComponent
             columns={columns}
-            data={filteredData}
+            data={data}
             searchTerm={searchTerm}
             pageSize={pageSize}
             onPageSizeChange={handlePageSizeChange}

@@ -8,3 +8,17 @@ export const patientApiRoutes = {
   saveMissingFields: "/api/user/save-missing-details",
   sendOtp: "/api/auth/user/send-otp",
 };
+
+export const adminApiRoutes = {
+  dashboard: "/api/admin/dashboard",
+  allPartners:"/api/admin/all-partner",
+  allPatients:"/api/admin/all-patient",
+  getRoles:"/api/admin/get-roles",
+  createPartner:"/api/admin/create-partner",
+  createPatient:"/api/admin/create-patient",
+  downloadReport:"/api/report/downloads/reports",
+  getCancerType: "/api/user/get-cancer-types",
+  userUpdate: "/api/user",
+  resetPassword: "/api/user/reset-password" ,
+  userProfile: "/api/user/profile"
+};

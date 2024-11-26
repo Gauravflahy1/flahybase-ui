@@ -12,6 +12,7 @@ import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
 import { downloadBlob } from "@/utils/functions/downloadFile";
 import { deleteMessage } from "@/utils/constants";
+import { adminApiRoutes } from "@/api/apiRoutes";
 
 export default function Dashboard() {
   const [searchSpecimens, setSearchSpecimens] = useState("");
@@ -31,7 +32,7 @@ export default function Dashboard() {
 
   const fetchAdminDashboard = async () => {
     try {
-      const data = await fetchWrapper(`/api/admin/dashboard`);
+      const data = await fetchWrapper(adminApiRoutes.dashboard);
       setData(data);
     } catch (error) {
       console.error("Error during GET request:", error);
@@ -41,13 +42,13 @@ export default function Dashboard() {
   const specimenColumns = [
     {
       Header: `${specimenColumnsT("name")}`,
-      accessor: "user",
+      accessor: "first_name",
       Cell: ({ value }) =>
-        (value?.first_name ?? "") + (value?.last_name ?? "") || "--",
+        (value ?? "") || "--",
     },
     {
       Header: `${specimenColumnsT("phoneNumber")}`,
-      accessor: "user.contact",
+      accessor: "contact",
       Cell: ({ value }) => value || "--",
     },
     {
@@ -62,7 +63,7 @@ export default function Dashboard() {
     },
     {
       Header: `${specimenColumnsT("customerFlahyID")}`,
-      accessor: "user.flahybase_id",
+      accessor: "flahybase_id",
       Cell: ({ value }) => value || "--",
     },
     {
@@ -79,10 +80,9 @@ export default function Dashboard() {
     },
   ];
   const handleDownloadReport = async (path) => {
-    const pathArray = path.filePath.split("/");
     try {
       const response = await fetchWrapper(
-        `/api/report/downloads/reports/${pathArray[pathArray.length - 1]}`
+        `${adminApiRoutes.downloadReport}/${path?.id}`
       );
       // Convert the response to a Blob
       const blob = await response.blob();
@@ -92,6 +92,20 @@ export default function Dashboard() {
       toast.error(error.message || "Failed to delete.");
     }
   };
+  
+  const handleShareReport = async (path) => {
+    try {
+        const response = await fetchWrapper(`${adminApiRoutes.downloadReport}/${path?.id}`);
+        const blob = await response.blob();
+
+        const blobUrl = URL.createObjectURL(blob);
+        window.open(blobUrl, '_blank');
+
+        toast.success("Report opened successfully!");
+    } catch (error) {
+        toast.error(error.message || "Failed to open report.");
+    }
+};
 
   const reportColumns = [
     {
@@ -111,8 +125,8 @@ export default function Dashboard() {
     },
     {
       Header: `${reportColumnsT("customerFlahyID")}`,
-      accessor: "user",
-      Cell: ({ value }) => value.flahybase_id || "--",
+      accessor: "flahybase_id",
+      Cell: ({ value }) => value || "--",
     },
     {
       Header: `${reportColumnsT("action")}`,
@@ -142,9 +156,11 @@ export default function Dashboard() {
                   Download
                 </button>
               )}
-              <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+              {row.original.fileName && <button 
+              onClick={() => handleShareReport(row.original)}
+              className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Share
-              </button>
+              </button>}
               <button
                 onClick={() => setReportId(row.original.id)}
                 className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100"

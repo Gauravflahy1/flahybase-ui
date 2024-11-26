@@ -3,6 +3,7 @@ import { useTable, usePagination } from "react-table";
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { pageSizeOptions } from "./constants";
+import Image from "next/image";
 
 export default function TableComponent({
   columns,
@@ -16,7 +17,6 @@ export default function TableComponent({
 }) {
   const t = useTranslations("TableComponent");
   const [currentPage, setCurrentPage] = useState(0);
-  const [currentPageSize, setCurrentPageSize] = useState(pageSize);
 
   // Apply search filter
   const filteredData = useMemo(() => {
@@ -28,12 +28,13 @@ export default function TableComponent({
     );
   }, [data, searchTerm]);
 
+
   // Paginate filtered data
-  const paginatedData = useMemo(() => {
-    const start = currentPage * currentPageSize;
-    const end = start + currentPageSize;
-    return filteredData.slice(start, end);
-  }, [filteredData, currentPage, currentPageSize]);
+  // const paginatedData = useMemo(() => {
+  //   const start = currentPage * currentPageSize;
+  //   const end = start + currentPageSize;
+  //   return filteredData.slice(start, end);
+  // }, [filteredData, currentPage, currentPageSize]);
 
   // Calculate total pages based on total records
   const totalPages = Math.ceil(totalRecords / pageSize);
@@ -42,15 +43,17 @@ export default function TableComponent({
   const pageNumbers = Array.from({ length: totalPages }, (_, i) => i);
 
   const handlePageSizeChange = (size) => {
+    setCurrentPage(0)
     setPageSize(size);
     if (onPageSizeChange) onPageSizeChange(size); // Notify parent
+    onPageChange(0)
   };
 
   const handlePageChange = (newPage) => {
     if (newPage >= 0 && newPage < totalPages) {
       setCurrentPage(newPage);
     }
-    onPageChange(newPage)
+    if (onPageChange) onPageChange(newPage);
   };
 
   const {
@@ -86,13 +89,13 @@ export default function TableComponent({
           {headerGroups.map((headerGroup) => (
             <tr
               {...headerGroup.getHeaderGroupProps()}
-              key={headerGroup.id}
+              key={`header-${headerGroup.id}`}
               className="bg-[#F9FAFC] h-12"
             >
               {headerGroup.headers.map((column) => (
                 <th
                   {...column.getHeaderProps()}
-                  key={column.id}
+                  key={`column-${column.id}`}
                   className="p-2 font-medium text-[14px] leading-[17.07px] text-[#4B5564]"
                 >
                   {column.render("Header")}
@@ -102,53 +105,64 @@ export default function TableComponent({
           ))}
         </thead>
         <tbody {...getTableBodyProps()}>
-          {paginatedData.length == 0 ?  <tr className="border-t h-12">
-    <td colSpan={columns.length} className="font-medium p-2 text-[14px] text-center">
-      No Data Found...
-    </td>
-  </tr> :  <>
-          {tableRows.map((row) => {
-            prepareRow(row);
-            return (
-              <tr
-                {...row.getRowProps()}
-                key={row.id}
-                className="border-t h-12"
-              >
-                {row.cells.map((cell) => (
-                  <td
-                    {...cell.getCellProps()}
-                    key={cell.column.id}
-                    className="font-medium p-2 text-[14px]"
-                  >
-                    {cell.render("Cell")}
-                  </td>
-                ))}
-              </tr>
-            );
-          })}
+          {filteredData.length == 0 ? <tr className="border-t h-12">
+            <td colSpan={columns.length} className="font-medium p-2 text-[14px] text-center">
+              No Data Found...
+            </td>
+          </tr> : <>
+            {tableRows.map((row) => {
+              prepareRow(row);
+              return (
+                <tr
+                  {...row.getRowProps()}
+                  key={`row-${row.id}`}
+                  className="border-t h-12"
+                >
+                  {row.cells.map((cell) => (
+                    <td
+                      {...cell.getCellProps()}
+                      key={`cell-${cell.column.id}`}
+                      className="font-medium p-2 text-[14px]"
+                    >
+                      {cell.render("Cell")}
+                    </td>
+                  ))}
+                </tr>
+              );
+            })}
           </>}
-       
+
         </tbody>
       </table>
-      {showPagination && (
+
+      {showPagination && filteredData?.length != 0 && (
         <>
           {/* Pagination Controls */}
-          <div className="flex justify-end items-center mt-4 gap-2 hidden">
+          <div className="flex justify-end items-center mt-4 gap-2">
             {/* Previous Page Button */}
             <button
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 0}
-              className="px-3 py-2 border rounded disabled:opacity-50"
+            // className="px-3 py-2 border rounded disabled:opacity-50"
             // className="bg-[#EBF0F4] h-10 w-10 px-3 py-2 border rounded disabled:opacity-50"
             >
-              {"<"}
+              <Image src='/images/back-arrow.svg' alt="back-arrow" width={40} height={40} />
             </button>
 
             {/* Numeric Pagination Buttons */}
             {/* className="flex gap-2 h-10" */}
             <div className="flex space-x-2">
-              {Array.from({ length: totalPages }, (_, pageNumber) => (
+              {pageNumbers.map((pageNumber) => {
+                return <button
+                  key={`pagenumber-${pageNumber}`}
+                  onClick={() => handlePageChange(pageNumber)}
+                  className={`px-3 py-2 border rounded ${currentPage === pageNumber ? "bg-green-600 text-white" : "bg-white text-gray-700"
+                    }`}
+                >
+                  {pageNumber + 1}
+                </button>
+              })}
+              {/* {Array.from({ length: totalPages }, (_, pageNumber) => (
                 <button
                   key={pageNumber}
                   onClick={() => handlePageChange(pageNumber)}
@@ -157,20 +171,20 @@ export default function TableComponent({
                 >
                   {pageNumber + 1}
                 </button>
-              ))}
+              ))} */}
             </div>
             {/* Next Page Button */}
             <button
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === totalPages - 1}
-              className="bg-[#EBF0F4] h-10 w-10 px-3 py-2 border rounded disabled:opacity-50"
+            // className="bg-[#EBF0F4] h-10 w-10 px-3 py-2 border rounded disabled:opacity-50"
             >
-              {">"}
+              <Image src='/images/back-arrow.svg' className="rotate-180	" alt="back-arrow" width={40} height={40} />
             </button>
           </div>
 
           {/* Entries per page */}
-          {showPagination && <div className="mt-4 flex justify-end">
+          <div className="mt-4 flex justify-end">
             <label>
               {t('show')}{" "}
               <select
@@ -179,14 +193,14 @@ export default function TableComponent({
                 className="border rounded p-1"
               >
                 {pageSizeOptions.map((size) => (
-                  <option key={size} value={size}>
+                  <option key={`pagesize-${size}`} value={size}>
                     {size}
                   </option>
                 ))}
               </select>
               {" "}{t('entries')}
             </label>
-          </div>}
+          </div>
         </>
       )}
     </div>
