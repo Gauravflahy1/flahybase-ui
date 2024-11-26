@@ -50,7 +50,7 @@ export default function TableComponent({
     if (newPage >= 0 && newPage < totalPages) {
       setCurrentPage(newPage);
     }
-    onPageChange(newPage)
+    onPageChange(newPage);
   };
 
   const {
@@ -102,33 +102,39 @@ export default function TableComponent({
           ))}
         </thead>
         <tbody {...getTableBodyProps()}>
-          {paginatedData.length == 0 ?  <tr className="border-t h-12">
-    <td colSpan={columns.length} className="font-medium p-2 text-[14px] text-center">
-      No Data Found...
-    </td>
-  </tr> :  <>
-          {tableRows.map((row) => {
-            prepareRow(row);
-            return (
-              <tr
-                {...row.getRowProps()}
-                key={row.id}
-                className="border-t h-12"
+          {paginatedData.length == 0 ? (
+            <tr className="border-t h-12">
+              <td
+                colSpan={columns.length}
+                className="font-medium p-2 text-[14px] text-center"
               >
-                {row.cells.map((cell) => (
-                  <td
-                    {...cell.getCellProps()}
-                    key={cell.column.id}
-                    className="font-medium p-2 text-[14px]"
+                No Data Found.
+              </td>
+            </tr>
+          ) : (
+            <>
+              {tableRows.map((row) => {
+                prepareRow(row);
+                return (
+                  <tr
+                    {...row.getRowProps()}
+                    key={row.id}
+                    className="border-t h-12"
                   >
-                    {cell.render("Cell")}
-                  </td>
-                ))}
-              </tr>
-            );
-          })}
-          </>}
-       
+                    {row.cells.map((cell) => (
+                      <td
+                        {...cell.getCellProps()}
+                        key={cell.column.id}
+                        className="font-medium p-2 text-[14px]"
+                      >
+                        {cell.render("Cell")}
+                      </td>
+                    ))}
+                  </tr>
+                );
+              })}
+            </>
+          )}
         </tbody>
       </table>
       {showPagination && (
@@ -140,7 +146,7 @@ export default function TableComponent({
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 0}
               className="px-3 py-2 border rounded disabled:opacity-50"
-            // className="bg-[#EBF0F4] h-10 w-10 px-3 py-2 border rounded disabled:opacity-50"
+              // className="bg-[#EBF0F4] h-10 w-10 px-3 py-2 border rounded disabled:opacity-50"
             >
               {"<"}
             </button>
@@ -152,8 +158,11 @@ export default function TableComponent({
                 <button
                   key={pageNumber}
                   onClick={() => handlePageChange(pageNumber)}
-                  className={`px-3 py-2 border rounded ${currentPage === pageNumber ? "bg-green-600 text-white" : "bg-white text-gray-700"
-                    }`}
+                  className={`px-3 py-2 border rounded ${
+                    currentPage === pageNumber
+                      ? "bg-green-600 text-white"
+                      : "bg-white text-gray-700"
+                  }`}
                 >
                   {pageNumber + 1}
                 </button>
@@ -170,26 +179,27 @@ export default function TableComponent({
           </div>
 
           {/* Entries per page */}
-          {showPagination && <div className="mt-4 flex justify-end">
-            <label>
-              {t('show')}{" "}
-              <select
-                value={pageSize}
-                onChange={(e) => handlePageSizeChange(Number(e.target.value))}
-                className="border rounded p-1"
-              >
-                {pageSizeOptions.map((size) => (
-                  <option key={size} value={size}>
-                    {size}
-                  </option>
-                ))}
-              </select>
-              {" "}{t('entries')}
-            </label>
-          </div>}
+          {showPagination && (
+            <div className="mt-4 flex justify-end">
+              <label>
+                {t("show")}{" "}
+                <select
+                  value={pageSize}
+                  onChange={(e) => handlePageSizeChange(Number(e.target.value))}
+                  className="border rounded p-1"
+                >
+                  {pageSizeOptions.map((size) => (
+                    <option key={size} value={size}>
+                      {size}
+                    </option>
+                  ))}
+                </select>{" "}
+                {t("entries")}
+              </label>
+            </div>
+          )}
         </>
       )}
     </div>
-
   );
 }
