@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
-import { deleteMessage, weekData } from "@/utils/constants";
+import { weekData } from "@/utils/constants";
 import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { toast } from "react-toastify";
@@ -33,7 +33,7 @@ export default function AllPatientsReport() {
   const fetchReports = useCallback(async () => {
     try {
       const response = await fetchWrapper(
-        `/api/report/report-list?page=${pageIndex}&limit=${pageSize}`
+        `/api/report/report-list?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}`
       );
       const data = await response;
       setData(data?.data)
@@ -41,7 +41,7 @@ export default function AllPatientsReport() {
     } catch (error) {
       console.error("Error during GET request:", error); // Handle any errors
     }
-  }, [pageIndex, pageSize])
+  }, [pageIndex, pageSize, searchTerm])
 
   useEffect(() => {
     fetchReports()
@@ -81,20 +81,20 @@ export default function AllPatientsReport() {
 
   const reportColumns = [
     {
-      Header: `${reportColumnst('reports')}`, accessor: "fileName",
+      Header: `${reportColumnst('reports')}`, accessor: "file_name",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: `${reportColumnst('date')}`, accessor: "createdAt",
+      Header: `${reportColumnst('date')}`, accessor: "created_at",
       Cell: ({ value }) => value ? formatDateToDDMMYYYY(value) : "--",
     },
     {
-      Header: `${reportColumnst('specimenID')}`, accessor: "specimenId",
+      Header: `${reportColumnst('specimenID')}`, accessor: "specimen_id",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: `${reportColumnst('customerFlahyID')}`, accessor: "user",
-      Cell: ({ value }) => value?.flahybase_id || "--",
+      Header: `${reportColumnst('customerFlahyID')}`, accessor: "flahybase_id",
+      Cell: ({ value }) => value || "--",
     },
     {
       Header: `${reportColumnst('action')}`,
@@ -116,10 +116,10 @@ export default function AllPatientsReport() {
           </button>
           {displayActionButton === row.index && (
             <div className="absolute right-0 mt-1 w-32 bg-white border shadow rounded">
-              {row.original.fileName && <button onClick={() => handleDownloadReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+              {row.original.file_name && <button onClick={() => handleDownloadReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Download
               </button>}
-              {row.original.fileName && <button onClick={()=>handleShareReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+              {row.original.file_name && <button onClick={()=>handleShareReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Share
               </button>}
               <button onClick={() => setReportId(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
@@ -133,9 +133,9 @@ export default function AllPatientsReport() {
   ];
 
   // Filtered data based on search term
-  const filteredData = (data ?? []).filter((item) =>
-    item?.specimenId?.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  // const filteredData = (data ?? []).filter((item) =>
+  //   item?.specimen_id?.toLowerCase().includes(searchTerm.toLowerCase())
+  // );
 
   const handleShareReport = async (path) => {
     const pathArray = path.filePath.split('/');
@@ -191,7 +191,7 @@ export default function AllPatientsReport() {
         <div className='bg-white rounded shadow-md'>
           <TableComponent
             columns={reportColumns}
-            data={filteredData}
+            data={data}
             searchTerm={searchTerm}
             pageSize={pageSize}
             onPageSizeChange={handlePageSizeChange}

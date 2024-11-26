@@ -34,15 +34,15 @@ export default function PatientsList() {
   const fetchPatients = useCallback(async () => {
     try {
       const response = await fetchWrapper(
-        `${adminApiRoutes.allPatients}?page=${pageIndex}&limit=${pageSize}`
+        `${adminApiRoutes.allPatients}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}`
       );
       const data = await response;
-      setData(data?.data?.data.reverse())
-      setTotalRecords(data?.data?.meta?.total)
+      setData(data?.data)
+      setTotalRecords(data?.meta?.total)
     } catch (error) {
       console.error("Error during POST request:", error);
     }
-  }, [pageIndex, pageSize])
+  }, [pageIndex, pageSize, searchTerm])
   useEffect(() => {
     fetchPatients()
   }, [fetchPatients]);
@@ -118,9 +118,9 @@ export default function PatientsList() {
   ];
 
   // Filtered data based on search term
-  const filteredData = data && (data).filter((item) =>
-    item?.first_name?.toLowerCase()?.includes(searchTerm.toLowerCase())
-  );
+  // const filteredData = data && (data).filter((item) =>
+  //   item?.first_name?.toLowerCase()?.includes(searchTerm.toLowerCase())
+  // );
 
   const handleNewPatient = () => router.push("/admin/patients/addPatient");
 
@@ -164,7 +164,7 @@ export default function PatientsList() {
         <div className='bg-white rounded p-2'>
           <TableComponent
             columns={columns}
-            data={filteredData}
+            data={data}
             searchTerm={searchTerm}
             pageSize={pageSize}
             onPageSizeChange={handlePageSizeChange}

@@ -59,15 +59,16 @@ const AddNewPartner = () => {
                     body: JSON.stringify(payload),
                 }
             );
-            toast.success(data.message)
-            setTimeout(() => {
-                router.push('/admin/partners')
-            }, 500);
-
+            
             if (data.errors) {
                 toast.error(data.errors[0]?.message);
                 return;
             }
+            
+            toast.success(data.message)
+            setTimeout(() => {
+                router.push('/admin/partners')
+            }, 500);
         } catch (error) {
             console.error("Error during POST request:", error); // Handle any errors
         } finally {
@@ -121,8 +122,8 @@ const AddNewPartner = () => {
                                 : "border-gray-300"
                                 } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500`}
                         />
-                        {formik.touched.first_name && formik.errors.first_name && (
-                            <p className="text-red-500 text-sm">{formik.errors.first_name}</p>
+                        {formik.touched.name && formik.errors.name && (
+                            <p className="text-red-500 text-sm">{formik.errors.name}</p>
                         )}
                     </div>
                     <div>
@@ -180,7 +181,7 @@ const AddNewPartner = () => {
                             id="address_line"
                             placeholder={t("form.placeholders.address_line")}
                             {...formik.getFieldProps("address_line")}
-                            className={`mt-1 block w-full border ${formik.touched.date_of_birth && formik.errors.date_of_birth
+                            className={`mt-1 block w-full border ${formik.touched.address_line && formik.errors.address_line
                                 ? "border-red-500"
                                 : "border-gray-300"
                                 } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500`}
@@ -201,7 +202,7 @@ const AddNewPartner = () => {
                             id="postal_code"
                             placeholder={t("form.placeholders.postal_code")}
                             {...formik.getFieldProps("postal_code")}
-                            className={`mt-1 block w-full border ${formik.touched.date_of_birth && formik.errors.date_of_birth
+                            className={`mt-1 block w-full border ${formik.touched.postal_code && formik.errors.postal_code
                                 ? "border-red-500"
                                 : "border-gray-300"
                                 } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500`}
@@ -222,7 +223,7 @@ const AddNewPartner = () => {
                             id="state"
                             placeholder={t("form.placeholders.state")}
                             {...formik.getFieldProps("state")}
-                            className={`mt-1 block w-full border ${formik.touched.date_of_birth && formik.errors.date_of_birth
+                            className={`mt-1 block w-full border ${formik.touched.state && formik.errors.state
                                 ? "border-red-500"
                                 : "border-gray-300"
                                 } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500`}
@@ -243,7 +244,7 @@ const AddNewPartner = () => {
                             id="city"
                             placeholder={t("form.placeholders.city")}
                             {...formik.getFieldProps("city")}
-                            className={`mt-1 block w-full border ${formik.touched.date_of_birth && formik.errors.date_of_birth
+                            className={`mt-1 block w-full border ${formik.touched.city && formik.errors.city
                                 ? "border-red-500"
                                 : "border-gray-300"
                                 } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500`}

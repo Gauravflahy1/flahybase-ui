@@ -33,7 +33,7 @@ export default function PatientsList() {
   const fetchPartners = useCallback(async () => {
     try {
       const response = await fetchWrapper(
-        `${adminApiRoutes.allPartners}?page=${pageIndex}&limit=${pageSize}`
+        `${adminApiRoutes.allPartners}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}`
       );
       const data = await response;
       setData(data?.data ?? []);
@@ -41,7 +41,7 @@ export default function PatientsList() {
     } catch (error) {
       console.error("Error during GET request:", error);
     }
-  }, [pageIndex, pageSize]);
+  }, [pageIndex, pageSize,searchTerm]);
 
   useEffect(() => {
     fetchPartners()
@@ -72,8 +72,8 @@ export default function PatientsList() {
     },
     {
       Header: `${partnerColumnT('patients')}`,
-      accessor: "lab_users_count",
-      Cell: ({ value }) => value || "--",
+      accessor: "patient_count",
+      Cell: ({ value }) => value || 0,
     },
     {
       Header: `${partnerColumnT('phone')}`,
@@ -87,7 +87,7 @@ export default function PatientsList() {
     },
     {
       Header: `${partnerColumnT('location')}`,
-      accessor: "location",
+      accessor: "state",
       Cell: ({ value }) => value || "--",
     },
     {
@@ -127,9 +127,9 @@ export default function PatientsList() {
 
 
   // Filtered data based on search term
-  const filteredData = (data ?? []).filter((item) =>
-    item?.contact?.toLowerCase()?.includes(searchTerm.toLowerCase())
-  );
+  // const filteredData = (data ?? []).filter((item) =>
+  //   item?.name?.toLowerCase()?.includes(searchTerm.toLowerCase())
+  // );
   const handleNewPartner = () => router.push("/admin/partners/addPartner");
 
   return (
@@ -172,7 +172,7 @@ export default function PatientsList() {
         )}
         <TableComponent
           columns={columns}
-          data={data && filteredData}
+          data={data}
           searchTerm={searchTerm}
           pageSize={10}
           showPagination={true}

@@ -54,7 +54,6 @@ export default function TableComponent({
       setCurrentPage(newPage);
     }
     if (onPageChange) onPageChange(newPage);
-    // setCurrentPage(newPage)
   };
 
   const {
@@ -136,7 +135,7 @@ export default function TableComponent({
         </tbody>
       </table>
       
-      {showPagination && (
+      {showPagination && filteredData?.length !=0  && (
         <>
           {/* Pagination Controls */}
           <div className="flex justify-end items-center mt-4 gap-2">
@@ -174,7 +173,7 @@ export default function TableComponent({
             </div>
             {/* Next Page Button */}
             <button
-              onClick={() => handlePageChange(pageNumber)}
+              onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === totalPages - 1}
               // className="bg-[#EBF0F4] h-10 w-10 px-3 py-2 border rounded disabled:opacity-50"
             >

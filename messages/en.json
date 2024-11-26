@@ -65,7 +65,7 @@
   "AdminPatients": {
     "heading": "All Patients",
     "addPatient": "Add Patient",
-    "searchPatientText": "Search Patient Name",
+    "searchPatientText": "Search Flahy ID",
     "selectOptions": {
       "currentWeek": "Current Week",
       "previousWeek": "Previous Week",

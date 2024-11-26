@@ -93,6 +93,21 @@ export default function Dashboard() {
       toast.error(error.message || "Failed to delete.");
     }
   };
+  
+  const handleShareReport = async (path) => {
+    const pathArray = path.filePath.split('/');
+    try {
+        const response = await fetchWrapper(`${adminApiRoutes.downloadReport}/${pathArray[pathArray.length - 1]}`);
+        const blob = await response.blob();
+
+        const blobUrl = URL.createObjectURL(blob);
+        window.open(blobUrl, '_blank');
+
+        toast.success("Report opened successfully!");
+    } catch (error) {
+        toast.error(error.message || "Failed to open report.");
+    }
+};
 
   const reportColumns = [
     {
@@ -143,7 +158,9 @@ export default function Dashboard() {
                   Download
                 </button>
               )}
-              {row.original.fileName && <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+              {row.original.fileName && <button 
+              onClick={() => handleShareReport(row.original)}
+              className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Share
               </button>}
               <button

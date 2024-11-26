@@ -17,5 +17,5 @@ export const adminApiRoutes = {
   createPartner:"/api/admin/create-partner",
   createPatient:"/api/admin/create-patient",
   downloadReport:"/api/report/downloads/reports",
-  getCancerType: "/api/admin/get-cancer-types"
+  getCancerType: "/api/user/get-cancer-types"
 };
