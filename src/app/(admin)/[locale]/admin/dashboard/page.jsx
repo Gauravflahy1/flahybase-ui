@@ -12,6 +12,7 @@ import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
 import { downloadBlob } from "@/utils/functions/downloadFile";
 import { deleteMessage } from "@/utils/constants";
+import { adminApiRoutes } from "@/api/apiRoutes";
 
 export default function Dashboard() {
   const [searchSpecimens, setSearchSpecimens] = useState("");
@@ -31,7 +32,7 @@ export default function Dashboard() {
 
   const fetchAdminDashboard = async () => {
     try {
-      const data = await fetchWrapper(`/api/admin/dashboard`);
+      const data = await fetchWrapper(adminApiRoutes.dashboard);
       setData(data);
     } catch (error) {
       console.error("Error during GET request:", error);
@@ -82,7 +83,7 @@ export default function Dashboard() {
     const pathArray = path.filePath.split("/");
     try {
       const response = await fetchWrapper(
-        `/api/report/downloads/reports/${pathArray[pathArray.length - 1]}`
+        `${adminApiRoutes.downloadReport}/${pathArray[pathArray.length - 1]}`
       );
       // Convert the response to a Blob
       const blob = await response.blob();
@@ -142,9 +143,9 @@ export default function Dashboard() {
                   Download
                 </button>
               )}
-              <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+              {row.original.fileName && <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Share
-              </button>
+              </button>}
               <button
                 onClick={() => setReportId(row.original.id)}
                 className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100"

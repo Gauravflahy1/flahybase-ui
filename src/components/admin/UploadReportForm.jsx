@@ -10,6 +10,7 @@ import { gender} from "@/utils/constants";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import fetchWrapper from "@/api/fetchWrapper";
+import { adminApiRoutes } from "@/api/apiRoutes";
 // Validation schema for Personal Info Form
 const personalInfoValidationSchema = Yup.object({
   "Specimen ID": Yup.string().required("Specimen ID is required"),
@@ -23,7 +24,6 @@ const personalInfoValidationSchema = Yup.object({
     .matches(/^\d{10}$/, "Enter valid Phone No.")
     .required("Phone No. is requried"),
   "Commercial Partner": Yup.string().required("Commercial Partner is required"),
-  "Commercial Partner Email": Yup.string().email("Invalid email").required("Commercial Partner Email is required"),
   // File validation schema
   "Files": Yup.array()
     .min(1, "At least one file is required")
@@ -38,7 +38,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
   useEffect(() => {
     const fetchCancerTypes = async () => {
       try {
-        const data = await fetchWrapper(`/api/user/get-cancer-types`);
+        const data = await fetchWrapper(adminApiRoutes.getCancerType);
         setCancerTypes(data?.data || []); // Handle undefined `data`
       } catch (error) {
         console.error("Error fetching cancer types:", error);
@@ -94,7 +94,6 @@ export default function UploadTestReportForm({ onClose, specimen }) {
       "cancerType": specimen ? specimen?.cancerId : "",
       "DOB": specimen ? specimen?.user?.date_of_birth : "",
       "Commercial Partner": specimen ? specimen?.partner : "",
-      "Commercial Partner Email": specimen ? specimen?.email : "",
       "Files": [],
     },
     validationSchema: personalInfoValidationSchema,
@@ -281,7 +280,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
                 <div className='text-red-500 text-sm'>{personalInfoFormik.errors["Commercial Partner"]}</div>
               )}
             </div>
-            <div>
+            {/* <div>
               <InputField
                 name='Commercial Partner Email'
                 type='email'
@@ -292,7 +291,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
               {personalInfoFormik.touched["Commercial Partner Email"] && personalInfoFormik.errors["Commercial Partner Email"] && (
                 <div className='text-red-500 text-sm'>{personalInfoFormik.errors["Commercial Partner Email"]}</div>
               )}
-            </div>
+            </div> */}
           </div>
 
           {/* File Upload Section */}

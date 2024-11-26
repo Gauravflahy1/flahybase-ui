@@ -11,6 +11,7 @@ import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { toast } from "react-toastify";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { adminApiRoutes } from "@/api/apiRoutes";
 
 export default function PatientsList() {
   const router = useRouter()
@@ -32,7 +33,7 @@ export default function PatientsList() {
   const fetchPartners = useCallback(async () => {
     try {
       const response = await fetchWrapper(
-        `/api/admin/all-partner?page=${pageIndex}&limit=${pageSize}`
+        `${adminApiRoutes.allPartners}?page=${pageIndex}&limit=${pageSize}`
       );
       const data = await response;
       setData(data?.data ?? []);
@@ -66,7 +67,7 @@ export default function PatientsList() {
     {
       Header: `${partnerColumnT('partner')}`
 ,
-      accessor: "first_name",
+      accessor: "name",
       Cell: ({ value }) => value || "--",
     },
     {

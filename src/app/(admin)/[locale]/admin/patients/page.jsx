@@ -12,6 +12,7 @@ import Modal from "@/ui/modals/Modal";
 import { toast } from "react-toastify";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
 import Image from "next/image";
+import { adminApiRoutes } from "@/api/apiRoutes";
 
 export default function PatientsList() {
   const t = useTranslations('AdminPatients')
@@ -33,7 +34,7 @@ export default function PatientsList() {
   const fetchPatients = useCallback(async () => {
     try {
       const response = await fetchWrapper(
-        `/api/admin/all-patient?page=${pageIndex}&limit=${pageSize}`
+        `${adminApiRoutes.allPatients}?page=${pageIndex}&limit=${pageSize}`
       );
       const data = await response;
       setData(data?.data?.data.reverse())

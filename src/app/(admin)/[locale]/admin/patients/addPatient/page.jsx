@@ -10,6 +10,7 @@ import fetchWrapper from "@/api/fetchWrapper";
 import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import Image from "next/image";
+import { adminApiRoutes } from "@/api/apiRoutes";
 const AddNewPatient = () => {
   const t = useTranslations("adminAddNewPatient");
   const router = useRouter();
@@ -23,7 +24,7 @@ const AddNewPatient = () => {
   const getRoles = async () => {
     try {
       const response = await fetchWrapper(
-        `/api/admin/get-roles`
+        adminApiRoutes.getRoles
       );
       const data = await response;
       setRoles(data.data ?? [])
@@ -52,7 +53,7 @@ const AddNewPatient = () => {
     const payload = { ...values, role_id: roleId }
     try {
       const data = await fetchWrapper(
-        `/api/admin/create-patient`,
+        adminApiRoutes.createPatient,
         {
           method: "POST",
           body: JSON.stringify(payload),

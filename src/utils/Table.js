@@ -17,7 +17,6 @@ export default function TableComponent({
 }) {
   const t = useTranslations("TableComponent");
   const [currentPage, setCurrentPage] = useState(0);
-  const [currentPageSize, setCurrentPageSize] = useState(pageSize);
 
   // Apply search filter
   const filteredData = useMemo(() => {
@@ -37,7 +36,6 @@ export default function TableComponent({
   //   return filteredData.slice(start, end);
   // }, [filteredData, currentPage, currentPageSize]);
   
-  // console.log('paginatedData', paginatedData)
   // Calculate total pages based on total records
   const totalPages = Math.ceil(totalRecords / pageSize);
 
@@ -176,7 +174,7 @@ export default function TableComponent({
             </div>
             {/* Next Page Button */}
             <button
-              onClick={() => handlePageChange(currentPage + 1)}
+              onClick={() => handlePageChange(pageNumber)}
               disabled={currentPage === totalPages - 1}
               // className="bg-[#EBF0F4] h-10 w-10 px-3 py-2 border rounded disabled:opacity-50"
             >

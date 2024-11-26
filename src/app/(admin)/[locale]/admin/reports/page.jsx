@@ -11,6 +11,7 @@ import { toast } from "react-toastify";
 import Image from "next/image";
 import { downloadBlob } from "@/utils/functions/downloadFile";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
+import { adminApiRoutes } from "@/api/apiRoutes";
 
 export default function AllPatientsReport() {
   const t = useTranslations('AdminReports')
@@ -68,7 +69,7 @@ export default function AllPatientsReport() {
   const handleDownloadReport = async (path) => {
     const pathArray = path.filePath.split('/')
     try {
-      const response = await fetchWrapper(`/api/report/downloads/reports/${pathArray[pathArray.length - 1]}`);
+      const response = await fetchWrapper(`${adminApiRoutes.downloadReport}/${pathArray[pathArray.length - 1]}`);
       // Convert the response to a Blob
       const blob = await response.blob();
       downloadBlob(blob, path.fileName)
@@ -118,62 +119,7 @@ export default function AllPatientsReport() {
               {row.original.fileName && <button onClick={() => handleDownloadReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Download
               </button>}
-              <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
-                Share
-              </button>
-              <button onClick={() => setReportId(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
-                Delete
-              </button>
-            </div>
-          )}
-        </div>
-      ),
-    },
-  ];
-
-  const columns = [
-    {
-      Header: `${reportColumnst('reports')}`,
-      accessor: "fileName",
-      Cell: ({ value }) => value || "--",
-    },
-    {
-      Header: `${reportColumnst('date')}`,
-      accessor: "date",
-      Cell: ({ value }) => value || "--",
-    },
-    {
-      Header: `${reportColumnst('specimenID')}`,
-      accessor: "specimenId",
-      Cell: ({ value }) => value || "--",
-    },
-    {
-      Header: `${reportColumnst('customerFlahyID')}`,
-      accessor: "customerId",
-      Cell: ({ value }) => value || "--",
-    },
-    {
-      Header: `${reportColumnst('action')}`,
-      accessor: "action",
-      Cell: ({ row }) => (
-        <div className="relative">
-          <button
-            onClick={() => setDisplayActionButton((prev) => (prev === row.index ? null : row.index))}
-            className="text-gray-500"
-          >
-            <Image
-              src="/images/three-dots-icon.svg"
-              alt="dots-icon"
-              width={2}
-              height={2}
-            />
-          </button>
-          {displayActionButton === row.index && (
-            <div className="absolute right-0 mt-2 w-32 bg-white border shadow rounded">
-              {row.original.fileName && <button onClick={() => handleDownloadReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
-                Download
-              </button>}
-              {row.original.fileName && <button onClick={() => handleShareReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+              {row.original.fileName && <button onClick={()=>handleShareReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Share
               </button>}
               <button onClick={() => setReportId(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
@@ -194,7 +140,7 @@ export default function AllPatientsReport() {
   const handleShareReport = async (path) => {
     const pathArray = path.filePath.split('/');
     try {
-        const response = await fetchWrapper(`/api/report/downloads/reports/${pathArray[pathArray.length - 1]}`);
+        const response = await fetchWrapper(`${adminApiRoutes.downloadReport}/${pathArray[pathArray.length - 1]}`);
         const blob = await response.blob();
 
         const blobUrl = URL.createObjectURL(blob);
