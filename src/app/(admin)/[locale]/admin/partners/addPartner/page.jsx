@@ -51,6 +51,7 @@ const AddNewPartner = () => {
     });
 
     const addPatient = async (values) => {
+        setIsLoading(true)
         const roleId = roles.filter((role) => { return role.name == userTypes.admin })[0]?.id
         const payload = { ...values, role_id: roleId }
         try {

@@ -3,7 +3,7 @@
     "title": "Welcome to our Blog",
     "description": "Stay updated with our latest news."
   },
-  "LanguageSwitch":{
+  "LanguageSwitch": {
     "name": "Language"
   },
   "Header": {
@@ -12,9 +12,9 @@
     "accountSettings": "Account Settings",
     "logout": "Logout"
   },
-  "TableComponent":{
-"show":"Show",
-"entries": "entries"
+  "TableComponent": {
+    "show": "Show",
+    "entries": "entries"
   },
   "AdminSidebarOptions": {
     "dashboardTitle": "Dashboard",
@@ -117,10 +117,10 @@
       "phonePlaceholder": "Enter Phone Number",
       "emailPlaceholder": "Enter Email",
       "saveButton": "Save",
-      "form":{
-        "name":"Name",
-        "phone":"Phone No.",
-        "email":"Email"
+      "form": {
+        "name": "Name",
+        "phone": "Phone No.",
+        "email": "Email"
       }
     },
     "ChangePassword": {
@@ -259,7 +259,7 @@
       }
     }
   },
-  "DeleteModalText":{
+  "DeleteModalText": {
     "message": "Do you really want to delete this {name}? This action cannot be undone."
   }
 }

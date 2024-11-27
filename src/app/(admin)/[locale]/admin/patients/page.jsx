@@ -6,11 +6,11 @@ import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { deleteMessage, weekData } from "@/utils/constants";
+import { deleteMessage, getCurrentWeekDates, weekData, weekDataOptions } from "@/utils/constants";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import Modal from "@/ui/modals/Modal";
 import { toast } from "react-toastify";
-import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
+import { formatDate } from "@/utils/functions/dateFormat";
 import Image from "next/image";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import { adminRoutes } from "@/utils/routes";
@@ -21,7 +21,8 @@ export default function PatientsList() {
   const router = useRouter()
   const [searchTerm, setSearchTerm] = useState("");
   const [data, setData] = useState([]);
-  const [selectedFilter, setSelectedFilter] = useState("Current Week");
+  const initialFilter = JSON.stringify(getCurrentWeekDates()); 
+  const [selectedFilter, setSelectedFilter] = useState(initialFilter);
   const [isClient, setIsClient] = useState(false);
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
   const [pageSize, setPageSize] = useState(10);
@@ -33,17 +34,22 @@ export default function PatientsList() {
     setIsClient(true);
   }, []);
   const fetchPatients = useCallback(async () => {
-    try {
-      const response = await fetchWrapper(
-        `${adminApiRoutes.allPatients}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}`
-      );
-      const data = await response;
-      setData(data?.data)
-      setTotalRecords(data?.meta?.total)
-    } catch (error) {
-      console.error("Error during POST request:", error);
-    }
-  }, [pageIndex, pageSize, searchTerm])
+  try {
+    // Parse selectedFilter to get the start and end dates
+    const { start, end } = JSON.parse(selectedFilter);
+
+    // Construct the API URL with the start and end dates as query parameters
+    const apiUrl = `${adminApiRoutes.allPatients}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}`;
+
+    const response = await fetchWrapper(apiUrl);
+    const data = await response;
+    setData(data?.data ?? []);
+    setTotalRecords(data?.meta?.total ?? 0);
+  } catch (error) {
+    console.error("Error during POST request:", error);
+  }
+}, [pageIndex, pageSize, searchTerm, selectedFilter]);
+
   useEffect(() => {
     fetchPatients()
   }, [fetchPatients]);
@@ -53,12 +59,16 @@ export default function PatientsList() {
   // Handler for page index change
   const handlePageChange = (newPageIndex) => setPageIndex(newPageIndex + 1);
 
-  
+
   const handleDelete = async () => {
     try {
-      await fetchWrapper(`/api/user/${patientId}`, {
+     const response = await fetchWrapper(`/api/user/${patientId}`, {
         method: "DELETE",
       });
+      if (response.errors) {
+        toast.error(response.errors[0]?.message);
+        return;
+      }
       toast.success("Patient deleted successfully!");
       setPatientId(null);
       fetchPatients()
@@ -66,7 +76,7 @@ export default function PatientsList() {
       toast.error(error.message || "Failed to delete.");
     }
   };
-  
+
   const columns = [
     {
       Header: `${columnsT('name')}`,
@@ -74,19 +84,23 @@ export default function PatientsList() {
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: `${columnsT('joinedDate')}`      ,
+      Header: `${columnsT('joinedDate')}`,
       accessor: "created_at",
-      Cell: ({ value }) => value ? formatDateToDDMMYYYY(value) : "--",
+      Cell: ({ value }) => value ? formatDate(value) : "--",
     },
     {
-      Header:   `${columnsT('customerFlahyID')}`    ,
+      Header: `${columnsT('customerFlahyID')}`,
       accessor: "flahybase_id",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header:  `${columnsT('phone')}` ,
+      Header: `${columnsT('phone')}`,
       accessor: "contact",
       Cell: ({ value }) => value || "--",
+    }, {
+      Header: `${columnsT('reports')}`,
+      accessor: "total_reports",
+      Cell: ({ value }) => value || 0,
     },
     {
       Header: `${columnsT('action')}`,
@@ -136,28 +150,27 @@ export default function PatientsList() {
               value={selectedFilter}
               onChange={(e) => setSelectedFilter(e.target.value)}
               className='border rounded px-3 py-2'>
-              {weekData.map((item) => {
-                return <option key={item} value={item}>{item}</option>
+              {weekDataOptions.map((item) => {
+                return <option key={`week-${item.label}`} value={item.value}>{item.label}</option>
               })}
             </select>
             <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
-            <Image
-              src="/images/search.svg"
-              alt="search-icon"
-              width={16}
-              height={16}
-            />
-            <input
-               type='text'
-               placeholder={t('searchPatientText')}
-               value={searchTerm}
-               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full text-base pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
-            />
-          </div>
+              <Image
+                src="/images/search.svg"
+                alt="search-icon"
+                width={16}
+                height={16}
+              />
+              <input
+                type='text'
+                placeholder={t('searchPatientText')}
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full text-base pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
+              />
+            </div>
           </div>
         )}
-
         <div className='bg-white rounded p-2'>
           <TableComponent
             columns={columns}

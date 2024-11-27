@@ -4,20 +4,22 @@ import { useCallback, useEffect, useState } from "react";
 import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
-import { weekData } from "@/utils/constants";
+import { getCurrentWeekDates, weekData, weekDataOptions } from "@/utils/constants";
 import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { toast } from "react-toastify";
 import Image from "next/image";
 import { downloadBlob } from "@/utils/functions/downloadFile";
-import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
+import { formatDate } from "@/utils/functions/dateFormat";
 import { adminApiRoutes } from "@/api/apiRoutes";
+import downloadWrapper from "@/api/downloadReport";
 
 export default function AllPatientsReport() {
   const t = useTranslations('AdminReports')
   const reportColumnst = useTranslations('AdminDashboard.latestReportsColumns')
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedFilter, setSelectedFilter] = useState("Current Week");
+  const initialFilter = JSON.stringify(getCurrentWeekDates()); 
+  const [selectedFilter, setSelectedFilter] = useState(initialFilter);
   const [isClient, setIsClient] = useState(false);
   const [data, setData] = useState([]);
   const [displayActionButton, setDisplayActionButton] = useState(null);
@@ -31,9 +33,10 @@ export default function AllPatientsReport() {
   }, []);
 
   const fetchReports = useCallback(async () => {
+    const { start, end } = JSON.parse(selectedFilter);
     try {
       const response = await fetchWrapper(
-        `/api/report/report-list?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}`
+        `/api/report/report-list?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}`
       );
       const data = await response;
       setData(data?.data)
@@ -41,7 +44,7 @@ export default function AllPatientsReport() {
     } catch (error) {
       console.error("Error during GET request:", error); // Handle any errors
     }
-  }, [pageIndex, pageSize, searchTerm])
+  }, [pageIndex, pageSize, searchTerm,selectedFilter])
 
   useEffect(() => {
     fetchReports()
@@ -67,7 +70,7 @@ export default function AllPatientsReport() {
 
   const handleDownloadReport = async (path) => {
     try {
-      const response = await fetchWrapper(`${adminApiRoutes.downloadReport}/${path?.id}`);
+      const response = await downloadWrapper(`${adminApiRoutes.downloadReport}/${path?.id}`);
       // Convert the response to a Blob
       const blob = await response.blob();
       downloadBlob(blob, path.fileName)
@@ -84,7 +87,7 @@ export default function AllPatientsReport() {
     },
     {
       Header: `${reportColumnst('date')}`, accessor: "created_at",
-      Cell: ({ value }) => value ? formatDateToDDMMYYYY(value) : "--",
+      Cell: ({ value }) => value ? formatDate(value) : "--",
     },
     {
       Header: `${reportColumnst('specimenID')}`, accessor: "specimen_id",
@@ -133,7 +136,7 @@ export default function AllPatientsReport() {
   const handleShareReport = async (path) => {
     // const pathArray = path.filePath.split('/');
     try {
-        const response = await fetchWrapper(`${adminApiRoutes.downloadReport}/${path.id}`);
+        const response = await downloadWrapper(`${adminApiRoutes.downloadReport}/${path.id}`);
         const blob = await response.blob();
 
         const blobUrl = URL.createObjectURL(blob);
@@ -158,8 +161,8 @@ export default function AllPatientsReport() {
               value={selectedFilter}
               onChange={(e) => setSelectedFilter(e.target.value)}
               className='border rounded px-3 py-2'>
-              {weekData.map((item) => {
-                return <option key={item} value={item}>{item}</option>
+              {weekDataOptions.map((item) => {
+                return <option key={`week-${item.label}`} value={item.value}>{item.label}</option>
               })}
             </select>
 
