@@ -194,7 +194,7 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="h-screen bg-gray-100 p-4 space-y-6">
+    <div className="min-h-screen bg-gray-100 p-4 space-y-6">
       {/* Stats Section */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-h-fit">
         {[
@@ -247,7 +247,7 @@ export default function Dashboard() {
       </div>
 
       {/* Latest Specimens Section */}
-      <div className="rounded-lg border bg-white rounded-md p-4 max-h-1/3">
+      <div className="rounded-lg  bg-white rounded-md p-4">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-bold text-black font-semibold">
             {t("specimensTableheading")}
@@ -262,7 +262,7 @@ export default function Dashboard() {
         />
       </div>
 
-      <div className="rounded-lg border bg-white rounded-md p-4 max-h-1/3">
+      <div className="rounded-lg bg-white rounded-md p-4">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-bold text-black font-semibold">
             {t("reportsTableHeading")}
