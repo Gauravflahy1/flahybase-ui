@@ -45,7 +45,6 @@ export default function AccountSettings() {
         method: "PUT",
         body: JSON.stringify(values),
       });
-      console.log('response', response)
       if (response.errors) {
         toast.error(data.errors[0]?.message);
         return;
@@ -135,7 +134,7 @@ export default function AccountSettings() {
         {activeTab === profileTab && (
           <Formik
             initialValues={{
-              first_name: userData?.first_name ?? "",
+              first_name: userData?.name ?? "",
               contact: userData?.contact ?? "",
               email: userData?.email ?? "",
             }}

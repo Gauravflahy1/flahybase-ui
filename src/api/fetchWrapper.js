@@ -27,7 +27,6 @@ const fetchWrapper = async (url, options = {}) => {
     method: "GET", // Default method
     headers: {
       "Content-Type": "application/json",
-      "ngrok-skip-browser-warning": "69420",
       // Add authToken if available
       ...(authToken
         ? { Authorization: `Bearer ${authToken}` }
@@ -43,7 +42,6 @@ const fetchWrapper = async (url, options = {}) => {
     console.log({ fullUrl }, { config });
 
     const response = await fetch(fullUrl, config);
-
     // Check if the response is ok (status code in the range 200-299)
     if (!response.ok) {
       // You can customize the error handling

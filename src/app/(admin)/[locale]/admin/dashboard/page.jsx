@@ -9,10 +9,11 @@ import Image from "next/image";
 import UploadTestReportForm from "@/components/admin/UploadReportForm";
 import { toast } from "react-toastify";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
-import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
+import { formatDate } from "@/utils/functions/dateFormat";
 import { downloadBlob } from "@/utils/functions/downloadFile";
 import { deleteMessage } from "@/utils/constants";
 import { adminApiRoutes } from "@/api/apiRoutes";
+import downloadWrapper from "@/api/downloadReport";
 
 export default function Dashboard() {
   const [searchSpecimens, setSearchSpecimens] = useState("");
@@ -54,7 +55,7 @@ export default function Dashboard() {
     {
       Header: `${specimenColumnsT("date")}`,
       accessor: "createdAt",
-      Cell: ({ value }) => (value ? formatDateToDDMMYYYY(value) : "--"),
+      Cell: ({ value }) => (value ? formatDate(value) : "--"),
     },
     {
       Header: `${specimenColumnsT("specimenID")}`,
@@ -81,7 +82,7 @@ export default function Dashboard() {
   ];
   const handleDownloadReport = async (path) => {
     try {
-      const response = await fetchWrapper(
+      const response = await downloadWrapper(
         `${adminApiRoutes.downloadReport}/${path?.id}`
       );
       // Convert the response to a Blob
@@ -95,7 +96,7 @@ export default function Dashboard() {
   
   const handleShareReport = async (path) => {
     try {
-        const response = await fetchWrapper(`${adminApiRoutes.downloadReport}/${path?.id}`);
+        const response = await downloadWrapper(`${adminApiRoutes.downloadReport}/${path?.id}`);
         const blob = await response.blob();
 
         const blobUrl = URL.createObjectURL(blob);
@@ -116,7 +117,7 @@ export default function Dashboard() {
     {
       Header: `${reportColumnsT("date")}`,
       accessor: "createdAt",
-      Cell: ({ value }) => (value ? formatDateToDDMMYYYY(value) : "--"),
+      Cell: ({ value }) => (value ? formatDate(value) : "--"),
     },
     {
       Header: `${reportColumnsT("specimenID")}`,

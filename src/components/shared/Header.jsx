@@ -10,6 +10,7 @@ import Image from "next/image";
 import ProfileMenu from "@/ui/miscelleneous/ProfileMenu";
 import LanguageSwitcher from "./LanguageSwitch";
 import { useTranslations } from "next-intl";
+import Notification from "./Notification";
 
 const userTypeObj = {
   admin: "admin",
@@ -122,9 +123,7 @@ export default function Header() {
 
           <LanguageSwitcher />
 
-          <span className="bg-[#D8E8D4] h-9 w-9 rounded-md flex items-center justify-center cursor-pointer">
-            <Image src={"/bellIcon.svg"} alt="bell" width={17} height={21} />
-          </span>
+          <Notification />
           <ProfileMenu
             onLogout={handleLogout}
             onAccountSettings={handleAccountSettings}
