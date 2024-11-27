@@ -26,7 +26,6 @@ export default function Dashboard() {
   const t = useTranslations("AdminDashboard");
   const specimenColumnsT = useTranslations("AdminDashboard.specimenColumns");
   const reportColumnsT = useTranslations("AdminDashboard.latestReportsColumns");
-  console.log('specimen', specimen)
 
   useEffect(() => {
     fetchAdminDashboard();
