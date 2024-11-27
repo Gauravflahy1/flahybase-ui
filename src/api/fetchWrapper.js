@@ -46,7 +46,6 @@ const fetchWrapper = async (url, options = {}) => {
     if (!response.ok) {
       // You can customize the error handling
       const data = await response.json();
-      console.log({ data });
       return data;
       // throw new Error(error.message || "Something went wrong");
     }
