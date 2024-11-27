@@ -12,6 +12,8 @@ import ProfileMenu from "@/ui/miscelleneous/ProfileMenu";
 import LanguageSwitcher from "./LanguageSwitch";
 import { useTranslations } from "next-intl";
 import Notification from "./Notification";
+import fetchWrapper from "@/api/fetchWrapper";
+import { adminApiRoutes } from "@/api/apiRoutes";
 
 const userTypeObj = {
   admin: "admin",
@@ -23,6 +25,7 @@ export default function Header() {
   const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
   const [showUploadReportModal, setShowUploadReportModal] = useState(false);
   const [showFlahyRecoveryModal, setShowFlahyRecoveryModal] = useState(false);
+  const [notificationData, setNotificationData] = useState([]);
   const [userType, setUserType] = useState();
   const t = useTranslations("Header");
   const router = useRouter();
@@ -38,6 +41,15 @@ export default function Header() {
   useEffect(()=>{
     const type = getUserType();
     setUserType(type);
+  },[])
+
+  const getNotification = async () =>{
+    const response = await fetchWrapper(adminApiRoutes.getNotification)
+    setNotificationData(response?.data?.data ?? [])
+  }
+
+  useEffect(()=>{
+    getNotification()
   },[])
 
   const handleModalToggle = () => {
@@ -118,7 +130,7 @@ export default function Header() {
 
           <LanguageSwitcher />
 
-          <Notification />
+          <Notification notificationData={notificationData} />
           <ProfileMenu
             onLogout={handleLogout}
             onAccountSettings={handleAccountSettings}

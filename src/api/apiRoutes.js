@@ -23,5 +23,6 @@ export const adminApiRoutes = {
   userProfile: "/api/user/profile",
   createReport: "/api/report/create-user-sample",
   uploadReport: "/api/admin/upload-report-file",
-  delete: "/api/user/"
+  delete: "/api/user/",
+  getNotification: "/api/notifications", 
 };

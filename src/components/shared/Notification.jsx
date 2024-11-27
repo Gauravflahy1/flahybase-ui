@@ -3,11 +3,9 @@
 import { useState } from "react";
 import Image from "next/image";
 
-export default function Notification() {
+export default function Notification({ notificationData }) {
+    console.log('notificationData', notificationData)
     const [isOpen, setIsOpen] = useState(false);
-    // TODO  
-    
-    const notifications = ['Notification 1', 'Notification 2']
 
     return (
         <div className="bg-[#FFF8E1] h-9 w-9 rounded-md flex items-center justify-center cursor-pointer">
@@ -35,10 +33,14 @@ export default function Notification() {
                     </button>
                 </div>
                 <ul className="p-4 space-y-4">
-                    {notifications.map((notification) => (
-                        <li key={notification} className="flex items-center space-x-3">
-                            {notification}
-                        </li>
+                    {notificationData.map((notification, index) => (
+                        <>
+                            <li key={`notification-${index}`} className="text-black flex items-center space-x-3">
+                                {notification?.title}
+                            </li><li key={`notification-${index}`} className="text-black flex items-center space-x-3">
+                                {notification?.body}
+                            </li>
+                        </>
                     ))}
                 </ul>
             </div>
