@@ -43,8 +43,8 @@ export default function PatientsList() {
 
     const response = await fetchWrapper(apiUrl);
     const data = await response;
-    setData(data?.data);
-    setTotalRecords(data?.meta?.total);
+    setData(data?.data ?? []);
+    setTotalRecords(data?.meta?.total ?? 0);
   } catch (error) {
     console.error("Error during POST request:", error);
   }

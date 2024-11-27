@@ -33,7 +33,6 @@ const personalInfoValidationSchema = Yup.object({
 });
 
 export default function UploadTestReportForm({ onClose, specimen }) {
-  console.log('specimensdfdsf', specimen)
   const [files, setFiles] = useState([]);
   const [cancerTypes, setCancerTypes] = useState([]);
   const [lookupFields, setLookupFields] = useState(false);  
