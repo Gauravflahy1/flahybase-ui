@@ -39,8 +39,8 @@ export default function AllPatientsReport() {
         `/api/report/report-list?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}`
       );
       const data = await response;
-      setData(data?.data)
-      setTotalRecords(data?.meta?.total)
+      setData(data?.data ?? [])
+      setTotalRecords(data?.meta?.total ?? 0)
     } catch (error) {
       console.error("Error during GET request:", error); // Handle any errors
     }

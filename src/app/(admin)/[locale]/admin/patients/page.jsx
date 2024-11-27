@@ -62,7 +62,7 @@ export default function PatientsList() {
 
   const handleDelete = async () => {
     try {
-     const response = await fetchWrapper(`/api/user/${patientId}`, {
+     const response = await fetchWrapper(`${adminApiRoutes.delete}${patientId}`, {
         method: "DELETE",
       });
       if (response.errors) {

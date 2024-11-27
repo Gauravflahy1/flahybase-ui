@@ -41,7 +41,7 @@ export default function PatientsList() {
       );
       const data = await response;
       setData(data?.data ?? []);
-      setTotalRecords(data?.meta?.total);
+      setTotalRecords(data?.meta?.total ?? 0);
     } catch (error) {
       console.error("Error during GET request:", error);
     }
@@ -53,7 +53,7 @@ export default function PatientsList() {
 
   const handleDelete = async () => {
     try {
-      await fetchWrapper(`/api/user/${partnerId}`, {
+      await fetchWrapper(`${adminApiRoutes.delete}${partnerId}`, {
         method: "DELETE",
       });
       toast.success("Partner deleted successfully!");
