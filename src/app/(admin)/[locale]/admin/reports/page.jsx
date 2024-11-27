@@ -4,13 +4,14 @@ import { useCallback, useEffect, useState } from "react";
 import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
-import { deleteMessage, weekData } from "@/utils/constants";
+import { weekData } from "@/utils/constants";
 import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { toast } from "react-toastify";
 import Image from "next/image";
 import { downloadBlob } from "@/utils/functions/downloadFile";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
+import { adminApiRoutes } from "@/api/apiRoutes";
 
 export default function AllPatientsReport() {
   const t = useTranslations('AdminReports')
@@ -20,7 +21,7 @@ export default function AllPatientsReport() {
   const [isClient, setIsClient] = useState(false);
   const [data, setData] = useState([]);
   const [displayActionButton, setDisplayActionButton] = useState(null);
-  const [pageSize, setPageSize] = useState(5);
+  const [pageSize, setPageSize] = useState(10);
   const [pageIndex, setPageIndex] = useState(1);
   const [reportId, setReportId] = useState(null);
   const [totalRecords, setTotalRecords] = useState(0);
@@ -32,7 +33,7 @@ export default function AllPatientsReport() {
   const fetchReports = useCallback(async () => {
     try {
       const response = await fetchWrapper(
-        `/api/report/report-list?page=${pageIndex}&limit=${pageSize}`
+        `/api/report/report-list?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}`
       );
       const data = await response;
       setData(data?.data)
@@ -40,14 +41,13 @@ export default function AllPatientsReport() {
     } catch (error) {
       console.error("Error during GET request:", error); // Handle any errors
     }
-  }, [pageIndex, pageSize])
+  }, [pageIndex, pageSize, searchTerm])
 
   useEffect(() => {
     fetchReports()
   }, [fetchReports]);
 
   const handlePageSizeChange = (newSize) => setPageSize(newSize);
-
 
   // Handler for page index change
   const handlePageChange = (newPageIndex) => setPageIndex(newPageIndex + 1);
@@ -66,9 +66,8 @@ export default function AllPatientsReport() {
   };
 
   const handleDownloadReport = async (path) => {
-    const pathArray = path.filePath.split('/')
     try {
-      const response = await fetchWrapper(`/api/report/downloads/reports/${pathArray[pathArray.length - 1]}`);
+      const response = await fetchWrapper(`${adminApiRoutes.downloadReport}/${path?.id}`);
       // Convert the response to a Blob
       const blob = await response.blob();
       downloadBlob(blob, path.fileName)
@@ -80,20 +79,20 @@ export default function AllPatientsReport() {
 
   const reportColumns = [
     {
-      Header: `${reportColumnst('reports')}`, accessor: "fileName",
+      Header: `${reportColumnst('reports')}`, accessor: "file_name",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: `${reportColumnst('date')}`, accessor: "createdAt",
+      Header: `${reportColumnst('date')}`, accessor: "created_at",
       Cell: ({ value }) => value ? formatDateToDDMMYYYY(value) : "--",
     },
     {
-      Header: `${reportColumnst('specimenID')}`, accessor: "specimenId",
+      Header: `${reportColumnst('specimenID')}`, accessor: "specimen_id",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: `${reportColumnst('customerFlahyID')}`, accessor: "user",
-      Cell: ({ value }) => value.flahybase_id || "--",
+      Header: `${reportColumnst('customerFlahyID')}`, accessor: "flahybase_id",
+      Cell: ({ value }) => value || "--",
     },
     {
       Header: `${reportColumnst('action')}`,
@@ -115,65 +114,10 @@ export default function AllPatientsReport() {
           </button>
           {displayActionButton === row.index && (
             <div className="absolute right-0 mt-1 w-32 bg-white border shadow rounded">
-              {row.original.fileName && <button onClick={() => handleDownloadReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+              {row.original.file_name && <button onClick={() => handleDownloadReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Download
               </button>}
-              <button className="block w-full px-4 py-2 text-left hover:bg-gray-100">
-                Share
-              </button>
-              <button onClick={() => setReportId(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
-                Delete
-              </button>
-            </div>
-          )}
-        </div>
-      ),
-    },
-  ];
-
-  const columns = [
-    {
-      Header: `${reportColumnst('reports')}`,
-      accessor: "fileName",
-      Cell: ({ value }) => value || "--",
-    },
-    {
-      Header: `${reportColumnst('date')}`,
-      accessor: "date",
-      Cell: ({ value }) => value || "--",
-    },
-    {
-      Header: `${reportColumnst('specimenID')}`,
-      accessor: "specimenId",
-      Cell: ({ value }) => value || "--",
-    },
-    {
-      Header: `${reportColumnst('customerFlahyID')}`,
-      accessor: "customerId",
-      Cell: ({ value }) => value || "--",
-    },
-    {
-      Header: `${reportColumnst('action')}`,
-      accessor: "action",
-      Cell: ({ row }) => (
-        <div className="relative">
-          <button
-            onClick={() => setDisplayActionButton((prev) => (prev === row.index ? null : row.index))}
-            className="text-gray-500"
-          >
-            <Image
-              src="/images/three-dots-icon.svg"
-              alt="dots-icon"
-              width={2}
-              height={2}
-            />
-          </button>
-          {displayActionButton === row.index && (
-            <div className="absolute right-0 mt-2 w-32 bg-white border shadow rounded">
-              {row.original.fileName && <button onClick={() => handleDownloadReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
-                Download
-              </button>}
-              {row.original.fileName && <button onClick={() => handleShareReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+              {row.original.file_name && <button onClick={()=>handleShareReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Share
               </button>}
               <button onClick={() => setReportId(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
@@ -185,16 +129,11 @@ export default function AllPatientsReport() {
       ),
     },
   ];
-
-  // Filtered data based on search term
-  const filteredData = (data ?? []).filter((item) =>
-    item.specimenId.toLowerCase().includes(searchTerm.toLowerCase())
-  );
 
   const handleShareReport = async (path) => {
-    const pathArray = path.filePath.split('/');
+    // const pathArray = path.filePath.split('/');
     try {
-        const response = await fetchWrapper(`/api/report/downloads/reports/${pathArray[pathArray.length - 1]}`);
+        const response = await fetchWrapper(`${adminApiRoutes.downloadReport}/${path.id}`);
         const blob = await response.blob();
 
         const blobUrl = URL.createObjectURL(blob);
@@ -236,7 +175,7 @@ export default function AllPatientsReport() {
                placeholder={t('searchReportText')}
                value={searchTerm}
                onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full text-sm pr-3 py-2 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
+              className="w-full text-base	pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
             />
           </div>
           </div>
@@ -245,7 +184,7 @@ export default function AllPatientsReport() {
         <div className='bg-white rounded shadow-md'>
           <TableComponent
             columns={reportColumns}
-            data={filteredData}
+            data={data}
             searchTerm={searchTerm}
             pageSize={pageSize}
             onPageSizeChange={handlePageSizeChange}

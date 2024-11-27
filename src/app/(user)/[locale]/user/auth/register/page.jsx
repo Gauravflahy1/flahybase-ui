@@ -11,6 +11,7 @@ import { toast } from "react-toastify";
 import { useState } from "react";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { patientRoutes } from "@/utils/routes";
+import { loginType } from "@/utils/constants";
 
 const validationSchema = Yup.object({
   reportIdOrPhone: Yup.string().required(
@@ -32,6 +33,15 @@ export default function LoginPage({ setReportLogin }) {
       try {
         const { reportIdOrPhone } = values;
         const data = await checkLoginType(reportIdOrPhone);
+        if (data?.loginType) {
+          if (data.loginType == loginType.otp) {
+            setCookieInClient("login_user_id", reportIdOrPhone);
+            router.push(patientRoutes.verifyOtp);
+            return;
+          }
+          setReportLogin(true);
+          return;
+        }
 
         if (data?.errors) {
           toast.error(data.errors[0]?.message);

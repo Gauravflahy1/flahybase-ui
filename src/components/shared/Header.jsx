@@ -1,9 +1,8 @@
 "use client";
-import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import Modal from "@/ui/modals/Modal";
 import { decryptData } from "@/utils/functions/encryption";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import UploadTestReportForm from "../admin/UploadReportForm";
 import { useRouter } from "next/navigation";
 import AddFlahyRecoveryOrder from "../organization/FlahyRecoveryOrderForm";
@@ -22,8 +21,10 @@ export default function Header() {
   const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
   const [showUploadReportModal, setShowUploadReportModal] = useState(false);
   const [showFlahyRecoveryModal, setShowFlahyRecoveryModal] = useState(false);
+  const [userType, setUserType] = useState();
   const t = useTranslations("Header");
   const router = useRouter();
+
   const getUserType = () => {
     const userTypeCookie = getCookieInClient("user_type");
     const decodedEncrypteduserType = decodeURIComponent(userTypeCookie);
@@ -31,7 +32,11 @@ export default function Header() {
       ? decryptData(decodedEncrypteduserType)
       : userTypeCookie || null;
   };
-  const userType = getUserType();
+
+  useEffect(() => {
+    const type = getUserType();
+    setUserType(type);
+  }, []);
 
   const handleModalToggle = () => {
     if (userType === userTypeObj.admin) {
@@ -48,12 +53,13 @@ export default function Header() {
     document.cookie =
       "auth_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
     document.cookie = "user=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+    document.cookie =
+      "login_user_id=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
     window.location.reload();
   };
 
-  const handleAccountSettings = () => {
-    router.push("/" + userType + "/account-settings");
-  };
+  const handleAccountSettings = () =>
+    router.push(`/${userType}/account-settings`);
 
   return (
     <>
@@ -67,8 +73,12 @@ export default function Header() {
 
       <header className="flex justify-between items-center bg-white px-5 py-3">
         <div>
-          {userType === "organization" ? (
-            <>
+          {userType === "organization" || userType === "user" ? (
+            <div
+              onClick={() => {
+                router.push("/");
+              }}
+            >
               <Image
                 src="/images/flahybase-logo.svg"
                 alt="FashyBase"
@@ -85,7 +95,7 @@ export default function Header() {
                 height={45}
                 className="w-[45px] sm:hidden"
               />
-            </>
+            </div>
           ) : null}
         </div>
         <div className="flex items-center gap-2 sm:gap-4 md:gap-8">

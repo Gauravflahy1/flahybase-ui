@@ -13,6 +13,8 @@ export async function checkLoginType(reportIdOrPhone) {
         "ngrok-skip-browser-warning": "69420",
       },
     });
+    console.log({ response });
+
     return response;
   } catch (error) {
     console.log({ error });
@@ -43,6 +45,19 @@ export async function labSpecimenReports() {
   const loginTypeCheckUrl = `/api/report/report-list`;
   try {
     const response = await fetchWrapper(loginTypeCheckUrl);
+    return response;
+  } catch (error) {
+    console.log({ error });
+  }
+}
+
+export async function addLabsFlahyRecoveryOrder(payload) {
+  const loginTypeCheckUrl = `/api/report/create-user-sample`;
+  try {
+    const response = await fetchWrapper(loginTypeCheckUrl, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
     return response;
   } catch (error) {
     console.log({ error });

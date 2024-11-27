@@ -4,11 +4,14 @@ import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { gender } from "@/utils/constants";
 import { useTranslations } from "next-intl";
 import fetchWrapper from "@/api/fetchWrapper";
 import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
+import Image from "next/image";
+import { adminApiRoutes } from "@/api/apiRoutes";
+import { userTypes } from "@/utils/constants";
+import { adminRoutes } from "@/utils/routes";
 const AddNewPartner = () => {
     const t = useTranslations("adminAddNewPartner");
     const router = useRouter();
@@ -22,7 +25,7 @@ const AddNewPartner = () => {
     const getRoles = async () => {
         try {
             const response = await fetchWrapper(
-                `/api/admin/get-roles`
+                adminApiRoutes.getRoles
             );
             const data = await response;
             setRoles(data.data ?? [])
@@ -32,56 +35,58 @@ const AddNewPartner = () => {
     };
 
     const validationSchema = Yup.object({
-        first_name: Yup.string().required(t("validationMessages.required.firstName")),
-        last_name: Yup.string().required(t("validationMessages.required.lastName")),
+        name: Yup.string().required(t("validationMessages.required.name")),
         email: Yup.string()
             .email(t("validationMessages.invalid.email"))
             .required(t("validationMessages.required.email")),
         contact: Yup.string()
             .matches(/^\d{10}$/, t("validationMessages.invalid.phone"))
             .required(t("validationMessages.required.phone")),
-        date_of_birth: Yup.date().required(t("validationMessages.required.dob")),
-        gender: Yup.string().required(t("validationMessages.required.gender"))
+        address_line: Yup.string().required(t("validationMessages.required.address_line")),
+        postal_code: Yup.string()
+            .matches(/^\d{6}$/, t("validationMessages.invalid.postal_code"))
+            .required(t("validationMessages.required.postal_code")),
+        state: Yup.string().required(t("validationMessages.required.state")),
+        city: Yup.string().required(t("validationMessages.required.city")),
     });
 
     const addPatient = async (values) => {
-        const roleId = roles.filter((role) => { return role.name == "admin" })[0]?.id
+        const roleId = roles.filter((role) => { return role.name == userTypes.admin })[0]?.id
         const payload = { ...values, role_id: roleId }
         try {
             const data = await fetchWrapper(
-                `/api/admin/create-partner`,
+                adminApiRoutes.createPartner,
                 {
                     method: "POST",
                     body: JSON.stringify(payload),
                 }
             );
-            toast.success(data.message)
-            setTimeout(() => {
-                router.push('/admin/partners')
-            }, 500);
 
             if (data.errors) {
                 toast.error(data.errors[0]?.message);
                 return;
             }
+
+            toast.success(data.message)
+            setTimeout(() => {
+                router.push(adminRoutes.partners)
+            }, 500);
         } catch (error) {
             console.error("Error during POST request:", error); // Handle any errors
         } finally {
             setIsLoading(false)
-
         }
     }
 
     const formik = useFormik({
         initialValues: {
-            first_name: "",
-            middle_name: "",
-            last_name: "",
+            name: "",
             email: "",
             contact: "",
-            customerId: "",
-            date_of_birth: "",
-            gender: ""
+            address_line: "",
+            postal_code: "",
+            state: "",
+            city: ""
         },
         validationSchema,
         onSubmit: (values) => {
@@ -94,9 +99,9 @@ const AddNewPartner = () => {
             <div className="flex items-center gap-2 text-black bg-white mb-4 p-6 border rounded">
                 <button
                     onClick={() => router.back(-1)}
-                    className="bg-gray-100 px-3 py-2 border rounded disabled:opacity-50"
+                // className="bg-gray-100 px-3 py-2 border rounded disabled:opacity-50"
                 >
-                    {"<"}
+                    <Image src='/images/back-arrow.svg' alt="back-arrow" width={40} height={40} />
                 </button>
                 <div className="text-2xl font-semibold">{t("title")}</div>
             </div>
@@ -104,59 +109,23 @@ const AddNewPartner = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
                         <label
-                            htmlFor="first_name"
+                            htmlFor="name"
                             className="block text-sm font-medium text-gray-700 pb-1"
                         >
-                            {t("form.labels.firstName")}
+                            {t("form.labels.name")}
                         </label>
                         <input
                             type="text"
-                            id="first_name"
-                            {...formik.getFieldProps("first_name")}
-                            placeholder={t("form.placeholders.firstName")}
-                            className={`mt-1 block w-full border ${formik.touched.first_name && formik.errors.first_name
+                            id="name"
+                            {...formik.getFieldProps("name")}
+                            placeholder={t("form.placeholders.name")}
+                            className={`mt-1 block w-full border ${formik.touched.name && formik.errors.name
                                 ? "border-red-500"
                                 : "border-gray-300"
                                 } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500`}
                         />
-                        {formik.touched.first_name && formik.errors.first_name && (
-                            <p className="text-red-500 text-sm">{formik.errors.first_name}</p>
-                        )}
-                    </div>
-                    <div>
-                        <label
-                            htmlFor="middle_name"
-                            className="block text-sm font-medium text-gray-700 pb-1"
-                        >
-                            {t("form.labels.middleName")}
-                        </label>
-                        <input
-                            type="text"
-                            id="middle_name"
-                            {...formik.getFieldProps("middle_name")}
-                            placeholder={t("form.placeholders.middleName")}
-                            className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
-                        />
-                    </div>
-                    <div>
-                        <label
-                            htmlFor="last_name"
-                            className="block text-sm font-medium text-gray-700 pb-1"
-                        >
-                            {t("form.labels.lastName")}
-                        </label>
-                        <input
-                            type="text"
-                            id="last_name"
-                            {...formik.getFieldProps("last_name")}
-                            placeholder={t("form.placeholders.lastName")}
-                            className={`mt-1 block w-full border ${formik.touched.last_name && formik.errors.last_name
-                                ? "border-red-500"
-                                : "border-gray-300"
-                                } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500`}
-                        />
-                        {formik.touched.last_name && formik.errors.last_name && (
-                            <p className="text-red-500 text-sm">{formik.errors.last_name}</p>
+                        {formik.touched.name && formik.errors.name && (
+                            <p className="text-red-500 text-sm">{formik.errors.name}</p>
                         )}
                     </div>
                     <div>
@@ -180,7 +149,6 @@ const AddNewPartner = () => {
                             <p className="text-red-500 text-sm">{formik.errors.email}</p>
                         )}
                     </div>
-
                     <div>
                         <label
                             htmlFor="contact"
@@ -205,26 +173,90 @@ const AddNewPartner = () => {
 
                     <div>
                         <label
-                            htmlFor="date_of_birth"
+                            htmlFor="address_line"
                             className="block text-sm font-medium text-gray-700 pb-1"
                         >
-                            {t("form.labels.dob")}
+                            {t("form.labels.address_line")}
                         </label>
                         <input
-                            type="date"
-                            id="date_of_birth"
-                            {...formik.getFieldProps("date_of_birth")}
-                            className={`mt-1 block w-full border ${formik.touched.date_of_birth && formik.errors.date_of_birth
+                            type="text"
+                            id="address_line"
+                            placeholder={t("form.placeholders.address_line")}
+                            {...formik.getFieldProps("address_line")}
+                            className={`mt-1 block w-full border ${formik.touched.address_line && formik.errors.address_line
                                 ? "border-red-500"
                                 : "border-gray-300"
                                 } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500`}
                         />
-                        {formik.touched.date_of_birth && formik.errors.date_of_birth && (
-                            <p className="text-red-500 text-sm">{formik.errors.date_of_birth}</p>
+                        {formik.touched.address_line && formik.errors.address_line && (
+                            <p className="text-red-500 text-sm">{formik.errors.address_line}</p>
+                        )}
+                    </div>
+                    <div>
+                        <label
+                            htmlFor="postal_code"
+                            className="block text-sm font-medium text-gray-700 pb-1"
+                        >
+                            {t("form.labels.postal_code")}
+                        </label>
+                        <input
+                            type="text"
+                            id="postal_code"
+                            placeholder={t("form.placeholders.postal_code")}
+                            {...formik.getFieldProps("postal_code")}
+                            className={`mt-1 block w-full border ${formik.touched.postal_code && formik.errors.postal_code
+                                ? "border-red-500"
+                                : "border-gray-300"
+                                } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500`}
+                        />
+                        {formik.touched.postal_code && formik.errors.postal_code && (
+                            <p className="text-red-500 text-sm">{formik.errors.postal_code}</p>
+                        )}
+                    </div>
+                    <div>
+                        <label
+                            htmlFor="state"
+                            className="block text-sm font-medium text-gray-700 pb-1"
+                        >
+                            {t("form.labels.state")}
+                        </label>
+                        <input
+                            type="text"
+                            id="state"
+                            placeholder={t("form.placeholders.state")}
+                            {...formik.getFieldProps("state")}
+                            className={`mt-1 block w-full border ${formik.touched.state && formik.errors.state
+                                ? "border-red-500"
+                                : "border-gray-300"
+                                } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500`}
+                        />
+                        {formik.touched.state && formik.errors.state && (
+                            <p className="text-red-500 text-sm">{formik.errors.state}</p>
+                        )}
+                    </div>
+                    <div>
+                        <label
+                            htmlFor="city"
+                            className="block text-sm font-medium text-gray-700 pb-1"
+                        >
+                            {t("form.labels.city")}
+                        </label>
+                        <input
+                            type="text"
+                            id="city"
+                            placeholder={t("form.placeholders.city")}
+                            {...formik.getFieldProps("city")}
+                            className={`mt-1 block w-full border ${formik.touched.city && formik.errors.city
+                                ? "border-red-500"
+                                : "border-gray-300"
+                                } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500`}
+                        />
+                        {formik.touched.city && formik.errors.city && (
+                            <p className="text-red-500 text-sm">{formik.errors.city}</p>
                         )}
                     </div>
 
-                    <div>
+                    {/* <div>
                         <label
                             htmlFor="gender"
                             className="block text-sm font-medium text-gray-700 pb-1"
@@ -249,7 +281,7 @@ const AddNewPartner = () => {
                         {formik.touched.gender && formik.errors.gender && (
                             <p className="text-red-500 text-sm">{formik.errors.gender}</p>
                         )}
-                    </div>
+                    </div> */}
                 </div>
                 <div className="mt-6 text-right">
                     <button

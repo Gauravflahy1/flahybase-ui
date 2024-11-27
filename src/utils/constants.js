@@ -13,14 +13,22 @@ export const userTypes = {
 }
 
 export const weekData = [
-     "Current Week" 
-   , "Previous Week" ,
-    "Current Month" 
+    "Current Week",
+    "Previous Week",
+    "Current Month"
 ]
 export const gender = [
-    {label: 'Male', value:'male'},
-    {label: 'Female', value:'female'},
-    {label: 'Other', value:'other'}
+    { label: 'Male', value: 'male' },
+    { label: 'Female', value: 'female' },
+    { label: 'Other', value: 'other' }
 ]
 
+export const profileTab = "profile";
+export const changePassswordTab = "change-password";
+
 export const phoneCodes = ["+91", "+1", "+44"]
+
+export const REPORT_TYPE = {
+    onlyReport: 1, // when filling fields manually
+    userAndReport: 2, //when fetching details using flahyID (lookup) 
+}

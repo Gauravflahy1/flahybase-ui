@@ -5,4 +5,17 @@ export const patientRoutes = {
   login: "/user/auth/login",
   setDetails: "/user/auth/set-details",
   uploadReport: "/user/upload-report",
+  myAccount: "/user/my-account",
+};
+
+export const adminRoutes = {
+  dashboard: "/admin/dashboard",
+  login: "/admin/auth/login",
+  verify2fa: "/admin/auth/verify",
+  addPartner: "/admin/partners/addPartner",
+  reports: "/admin/reports",
+  partners: "/admin/partners",
+  addPatient: "/admin/patients/addPatient",
+  patients: "/admin/patients",
+  uploadReport: "/api/admin/upload-report-file",
 };

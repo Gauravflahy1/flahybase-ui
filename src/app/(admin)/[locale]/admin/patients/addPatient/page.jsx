@@ -4,11 +4,14 @@ import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { gender } from "@/utils/constants";
+import { gender, userTypes } from "@/utils/constants";
 import { useTranslations } from "next-intl";
 import fetchWrapper from "@/api/fetchWrapper";
 import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
+import Image from "next/image";
+import { adminApiRoutes } from "@/api/apiRoutes";
+import { adminRoutes } from "@/utils/routes";
 const AddNewPatient = () => {
   const t = useTranslations("adminAddNewPatient");
   const router = useRouter();
@@ -22,7 +25,7 @@ const AddNewPatient = () => {
   const getRoles = async () => {
     try {
       const response = await fetchWrapper(
-        `/api/admin/get-roles`
+        adminApiRoutes.getRoles
       );
       const data = await response;
       setRoles(data.data ?? [])
@@ -40,18 +43,18 @@ const AddNewPatient = () => {
     contact: Yup.string()
       .matches(/^\d{10}$/, t("validationMessages.invalid.phone"))
       .required(t("validationMessages.required.phone")),
-    date_of_birth: Yup.date().required(t("validationMessages.required.dob")),
+    date_of_birth: Yup.date().max(new Date(), 'Please select valid date').required(t("validationMessages.required.dob")),
     gender: Yup.string().required(t("validationMessages.required.gender"))
   });
 
   const addPatient = async (values) => {
     setIsLoading(true);
 
-    const roleId = roles.filter((role) => { return role.name == "admin" })[0]?.id
+    const roleId = roles.filter((role) => { return role.name == userTypes.admin })[0]?.id
     const payload = { ...values, role_id: roleId }
     try {
       const data = await fetchWrapper(
-        `/api/admin/create-patient`,
+        adminApiRoutes.createPatient,
         {
           method: "POST",
           body: JSON.stringify(payload),
@@ -59,7 +62,7 @@ const AddNewPatient = () => {
       );
       toast.success(data.message)
       setTimeout(() => {
-        router.push('/admin/patients')
+        router.push(adminRoutes.patients)
       }, 500);
 
       if (data.errors) {
@@ -95,9 +98,9 @@ const AddNewPatient = () => {
       <div className="flex items-center gap-2 text-black bg-white mb-4 p-6 border rounded">
         <button
           onClick={() => router.back(-1)}
-          className="bg-gray-100 px-3 py-2 border rounded disabled:opacity-50"
+          // className="bg-gray-100 px-3 py-2 border rounded disabled:opacity-50"
         >
-          {"<"}
+          <Image src='/images/back-arrow.svg' alt="back-arrow" width={40} height={40} />
         </button>
         <div className="text-2xl font-semibold">{t("title")}</div>
       </div>

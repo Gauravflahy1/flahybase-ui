@@ -10,20 +10,21 @@ import { gender} from "@/utils/constants";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import fetchWrapper from "@/api/fetchWrapper";
+import { adminApiRoutes } from "@/api/apiRoutes";
+import { adminRoutes } from "@/utils/routes";
 // Validation schema for Personal Info Form
 const personalInfoValidationSchema = Yup.object({
-  "Specimen ID": Yup.string().required("Specimen ID is required"),
-  "First Name": Yup.string().required("First name is required"),
-  "Last Name": Yup.string().required("Last name is required"),
-  "Email": Yup.string().email("Invalid email address").required("Email is required"),
-  "Gender": Yup.string().required("Gender is required"),
-  "cancerType": Yup.string().required("Cancer Type is required"),
-  "DOB": Yup.date().required("Date of birth is required"),
-  "contact": Yup.string()
+  specimenId: Yup.string().required("Specimen ID is required"),
+  first_name: Yup.string().required("First name is required"),
+  last_name: Yup.string().required("Last name is required"),
+  email: Yup.string().email("Invalid email address").required("Email is required"),
+  gender: Yup.string().required("Gender is required"),
+  cancerType: Yup.string().required("Cancer Type is required"),
+  date_of_birth: Yup.date().max(new Date(), 'Please select valid date').required("Date of birth is required"),
+  contact: Yup.string()
     .matches(/^\d{10}$/, "Enter valid Phone No.")
     .required("Phone No. is requried"),
-  "Commercial Partner": Yup.string().required("Commercial Partner is required"),
-  "Commercial Partner Email": Yup.string().email("Invalid email").required("Commercial Partner Email is required"),
+  partner: Yup.string().required("Commercial Partner is required"),
   // File validation schema
   "Files": Yup.array()
     .min(1, "At least one file is required")
@@ -38,7 +39,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
   useEffect(() => {
     const fetchCancerTypes = async () => {
       try {
-        const data = await fetchWrapper(`/api/user/get-cancer-types`);
+        const data = await fetchWrapper(adminApiRoutes.getCancerType);
         setCancerTypes(data?.data || []); // Handle undefined `data`
       } catch (error) {
         console.error("Error fetching cancer types:", error);
@@ -73,7 +74,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
     const formdata = new FormData();
     const formData = formdata.append("file", values[0], 'hello.pdf');
     try {
-      const data = await fetchWrapper(`/api/admin/upload-report-file/${specimen?.reportId}`, {
+      const data = await fetchWrapper(`${adminRoutes.uploadReport}/${specimen?.reportId}`, {
         method: "POST",
         body: formData
       });
@@ -84,17 +85,16 @@ export default function UploadTestReportForm({ onClose, specimen }) {
   // Formik hook for Personal Info form
   const personalInfoFormik = useFormik({
     initialValues: {
-      "Specimen ID": specimen ? specimen?.specimenId : "",
-      "First Name": specimen ? specimen?.user?.first_name : "",
-      "Middle Name": specimen ? (specimen?.user?.middle_name ?? "") : "",
-      "Last Name": specimen ? specimen?.user?.last_name : "",
-      "contact": specimen ? specimen?.user?.contact : "",
-      "Email": specimen ? specimen?.user?.email : "",
-      "Gender": specimen ? specimen?.user?.gender : "",
-      "cancerType": specimen ? specimen?.cancerId : "",
-      "DOB": specimen ? specimen?.user?.date_of_birth : "",
-      "Commercial Partner": specimen ? specimen?.partner : "",
-      "Commercial Partner Email": specimen ? specimen?.email : "",
+      specimenId: specimen ? specimen?.specimenId : "",
+      first_name: specimen ? specimen?.user?.first_name : "",
+      middle_name: specimen ? (specimen?.user?.middle_name ?? "") : "",
+      last_name: specimen ? specimen?.user?.last_name : "",
+      contact: specimen ? specimen?.user?.contact : "",
+      email: specimen ? specimen?.user?.email : "",
+      gender: specimen ? specimen?.user?.gender : "",
+      cancerType: specimen ? specimen?.cancerId : "",
+      date_of_birth: specimen ? specimen?.user?.date_of_birth : "",
+      partner: specimen ? specimen?.partner : "",
       "Files": [],
     },
     validationSchema: personalInfoValidationSchema,
@@ -133,16 +133,17 @@ export default function UploadTestReportForm({ onClose, specimen }) {
           <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
             <div className='col-span-2'>
               <InputField
-                name='Specimen ID'
+                name='specimenId'
+                label='Specimen ID'
                 type='text'
                 placeholder='Specimen ID/Report ID'
-                value={personalInfoFormik.values["Specimen ID"]}
+                value={personalInfoFormik.values.specimenId}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
-              {personalInfoFormik.touched["Specimen ID"] && personalInfoFormik.errors["Specimen ID"] && (
+              {personalInfoFormik.touched.specimenId && personalInfoFormik.errors.specimenId && (
                 <div className="text-red-500 text-sm">
-                  {personalInfoFormik.errors["Specimen ID"]}
+                  {personalInfoFormik.errors.specimenId}
                 </div>
               )}
             </div>
@@ -155,7 +156,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
               <Select
                 name="cancerType"
                 label="Cancer Type"
-                options={cancerTypes?.map((item) => { return { label: item.name, name: item.id } })}
+                options={cancerTypes?.map((item) => { return { label: item.name, value: item.id } })}
                 value={personalInfoFormik.values.cancerType}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
@@ -167,14 +168,16 @@ export default function UploadTestReportForm({ onClose, specimen }) {
             <div>
 
               <InputField
-                name='Email'
+                name='email'
+                label='Email'
+                placeholder='Email'
                 type='email'
-                value={personalInfoFormik.values.Email}
+                value={personalInfoFormik.values.email}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
-              {personalInfoFormik.touched.Email && personalInfoFormik.errors.Email && (
-                <div className='text-red-500 text-sm'>{personalInfoFormik.errors.Email}</div>
+              {personalInfoFormik.touched.email && personalInfoFormik.errors.email && (
+                <div className='text-red-500 text-sm'>{personalInfoFormik.errors.email}</div>
               )}
             </div>
           </div>
@@ -191,47 +194,56 @@ export default function UploadTestReportForm({ onClose, specimen }) {
                     options={phoneCodes}
                   />
                 </div> */}
-                <input name="contact"
+                <input 
+                
+                name="contact"
+                label="Enter Contact"
                   type='text'
                   placeholder='Phone No.'
                   className='flex-grow border rounded-r-md px-2 py-2 focus:outline-none'
-                  value={personalInfoFormik.values["contact"]}
+                  value={personalInfoFormik.values.contact}
                   onChange={personalInfoFormik.handleChange}
                   onBlur={personalInfoFormik.handleBlur}
                 />
               </div>
-              {personalInfoFormik.touched["contact"] && personalInfoFormik.errors["contact"] && (
-                <div className='text-red-500 text-sm'>{personalInfoFormik.errors["contact"]}</div>
+              {personalInfoFormik.touched.contact && personalInfoFormik.errors.contact && (
+                <div className='text-red-500 text-sm'>{personalInfoFormik.errors.contact}</div>
               )}
             </div>
             <div>
               <InputField
-                name='First Name'
+                name="first_name"
+                label='First Name'
+                placeholder='First Name'
                 type='text'
-                value={personalInfoFormik.values["First Name"]}
+                value={personalInfoFormik.values.first_name}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
-              {personalInfoFormik.touched["First Name"] && personalInfoFormik.errors["First Name"] && (
-                <div className='text-red-500 text-sm'>{personalInfoFormik.errors["First Name"]}</div>
+              {personalInfoFormik.touched.first_name && personalInfoFormik.errors.first_name && (
+                <div className='text-red-500 text-sm'>{personalInfoFormik.errors.first_name}</div>
               )}
             </div>
             <div>
               <InputField
-                name='Middle Name'
+                name='middle_name'
+                label='Middle Name'
+                placeholder='Middle Name'
                 type='text'
               />
             </div>
             <div>
               <InputField
-                name='Last Name'
+                name='last_name'
+                label='Last Name'
+                placeholder='Last Name'
                 type='text'
-                value={personalInfoFormik.values["Last Name"]}
+                value={personalInfoFormik.values.last_name}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
-              {personalInfoFormik.touched["Last Name"] && personalInfoFormik.errors["Last Name"] && (
-                <div className='text-red-500 text-sm'>{personalInfoFormik.errors["Last Name"]}</div>
+              {personalInfoFormik.touched.last_name && personalInfoFormik.errors.last_name && (
+                <div className='text-red-500 text-sm'>{personalInfoFormik.errors.last_name}</div>
               )}
             </div>
           </div>
@@ -240,29 +252,29 @@ export default function UploadTestReportForm({ onClose, specimen }) {
 
             <div>
               <Select
-                name="Gender"
+                name="gender"
                 label="Select Gender"
                 options={gender}
-                value={personalInfoFormik.values.Gender}
+                value={personalInfoFormik.values.gender}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
-              {personalInfoFormik.touched.Gender && personalInfoFormik.errors.Gender && (
-                <div className="text-red-500 text-sm">{personalInfoFormik.errors.Gender}</div>
+              {personalInfoFormik.touched.gender && personalInfoFormik.errors.gender && (
+                <div className="text-red-500 text-sm">{personalInfoFormik.errors.gender}</div>
               )}
             </div>
             <div>
               <label className="block text-sm font-medium">DOB</label>
               <input
                 type="date"
-                name="DOB"
-                value={personalInfoFormik.values.DOB}
+                name="date_of_birth"
+                value={personalInfoFormik.values.date_of_birth}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
                 className="w-full border rounded-md px-3 py-2"
               />
-              {personalInfoFormik.touched.DOB && personalInfoFormik.errors.DOB && (
-                <div className="text-red-500 text-sm">{personalInfoFormik.errors.DOB}</div>
+              {personalInfoFormik.touched.date_of_birth && personalInfoFormik.errors.date_of_birth && (
+                <div className="text-red-500 text-sm">{personalInfoFormik.errors.date_of_birth}</div>
               )}
             </div>
           </div>
@@ -271,17 +283,19 @@ export default function UploadTestReportForm({ onClose, specimen }) {
           <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
             <div>
               <InputField
-                name='Commercial Partner'
+                name='partner'
+                label='Commercial Partner'
+                placeholder='Commercial Partner'
                 type='text'
-                value={personalInfoFormik.values["Commercial Partner"]}
+                value={personalInfoFormik.values.partner}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
-              {personalInfoFormik.touched["Commercial Partner"] && personalInfoFormik.errors["Commercial Partner"] && (
-                <div className='text-red-500 text-sm'>{personalInfoFormik.errors["Commercial Partner"]}</div>
+              {personalInfoFormik.touched.partner && personalInfoFormik.errors.partner && (
+                <div className='text-red-500 text-sm'>{personalInfoFormik.errors.partner}</div>
               )}
             </div>
-            <div>
+            {/* <div>
               <InputField
                 name='Commercial Partner Email'
                 type='email'
@@ -292,7 +306,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
               {personalInfoFormik.touched["Commercial Partner Email"] && personalInfoFormik.errors["Commercial Partner Email"] && (
                 <div className='text-red-500 text-sm'>{personalInfoFormik.errors["Commercial Partner Email"]}</div>
               )}
-            </div>
+            </div> */}
           </div>
 
           {/* File Upload Section */}
@@ -324,7 +338,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
           {files.length > 0 && (
             <ul className="mt-4 text-sm text-gray-700">
               {files.map((file, index) => (
-                <li key={index} className="truncate">
+                <li key={`file-${index}`} className="truncate">
                   {file.name}
                 </li>
               ))}

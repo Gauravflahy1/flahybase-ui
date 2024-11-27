@@ -18,6 +18,7 @@ import { patientRoutes } from "@/utils/routes";
 
 export default function OTPVerification() {
   const loggedInUser = JSON.parse(getCookieInClient("user"));
+  const userId = getCookieInClient("login_user_id") || null;
   const currentYear = new Date().getFullYear();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
@@ -38,18 +39,24 @@ export default function OTPVerification() {
 
       try {
         const response = await login(
-          loggedInUser?.contact || "",
+          loggedInUser?.contact || userId,
           values.otp,
           loginType.otp
         );
-
         if (response?.errors) {
           toast.error(response.errors[0].message);
           return;
         }
         // Handle success response
-        setCookieInClient("user_type", "user");
-        router.replace(patientRoutes.dashboard);
+        if (response?.token && response?.user) {
+          setCookieInClient("auth_token", response.token);
+          setCookieInClient("user", JSON.stringify(response.user));
+          setCookieInClient("user_type", "user");
+          if (response?.message) {
+            toast.success(response.message);
+          }
+          router.replace(patientRoutes.dashboard);
+        }
       } catch (error) {
         // Handle error response
         console.log({ error });
@@ -62,18 +69,19 @@ export default function OTPVerification() {
   const handleResenOtp = async (e) => {
     e.preventDefault();
     try {
-      const reSendOtpRequest = await verifyNumber(loggedInUser?.contact).then(
-        (res) => {
-          if (res?.otp) {
-            toast.success(`${res?.message} : ${res?.otp}`);
-          }
-          if (res.errors) {
-            toast.error(res.errors[0].message);
-            setError(res.errors[0].message);
-            return;
-          }
+      const reSendOtpRequest = await verifyNumber(
+        loggedInUser?.contact || userId
+      ).then((res) => {
+        console.log({ res });
+
+        if (res?.otp) {
+          toast.success(`${res?.message} : ${res?.otp}`);
         }
-      );
+        if (res.errors) {
+          toast.error(res.errors[0].message);
+          return;
+        }
+      });
     } catch (err) {
       console.log({ err });
     }

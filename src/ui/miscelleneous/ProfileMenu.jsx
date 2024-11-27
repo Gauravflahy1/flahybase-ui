@@ -1,11 +1,16 @@
+import { getCookieInClient } from "@/utils/functions/getCookieInClient";
+import { patientRoutes } from "@/utils/routes";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import React, { useState, useRef, useEffect } from "react";
 
 export default function ProfileMenu({ onLogout, onAccountSettings }) {
-  const t = useTranslations('Header')
-  const [isOpen, setIsOpen] = useState(false);
+  const loggedInUser = getCookieInClient("auth_token");
+  const t = useTranslations("Header");
   const menuRef = useRef(null);
+  const router = useRouter();
+  const [isOpen, setIsOpen] = useState(false);
 
   const toggleMenu = () => setIsOpen((prev) => !prev);
 
@@ -20,24 +25,27 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  const handleLogin = () => {
+    router.push(`${patientRoutes.login}`);
+  };
+
   return (
-    <div
-      className='relative'
-      ref={menuRef}>
+    <div className="relative" ref={menuRef}>
       <button
         onClick={toggleMenu}
-        className='rounded-full bg-white focus:outline-none h-[52px] w-[92px] border border-[#D8E8D4] p-[6px]'>
-        <div className='flex bg-white justify-between items-center rounded-xl w-full'>
+        className="rounded-full bg-white focus:outline-none h-[52px] w-[92px] border border-[#D8E8D4] p-[6px]"
+      >
+        <div className="flex bg-white justify-between items-center rounded-xl w-full">
           <Image
             src={"/profileIcon.png"}
-            alt='profile'
+            alt="profile"
             width={34}
             height={34}
             className="w-9 h-9"
           />
           <Image
             src={"/setting.svg"}
-            alt='settings'
+            alt="settings"
             width={22}
             height={22}
             className="w-[22px] h-[22px] rounded-lg overflow-hidden object-cover"
@@ -46,35 +54,39 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
       </button>
 
       {isOpen && (
-        <div className='absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border'>
-          <ul className='py-1'>
+        <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border">
+          <ul className="py-1">
+            {loggedInUser && (
+              <li>
+                <button
+                  onClick={onAccountSettings}
+                  className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 w-full text-left"
+                >
+                  <Image
+                    src="/accountSettings.svg"
+                    alt="Account Settings Icon"
+                    width={20}
+                    height={20}
+                    className="mr-3"
+                  />
+                  {t("accountSettings")}
+                </button>
+              </li>
+            )}
             <li>
               <button
-                onClick={onAccountSettings}
-                className='flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 w-full text-left'>
+                onClick={loggedInUser ? onLogout : handleLogin}
+                className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 w-full text-left"
+              >
                 <Image
-                  src='/accountSettings.svg'
-                  alt='Account Settings Icon'
+                  src="/logout.svg"
+                  alt="Logout Icon"
                   width={20}
                   height={20}
-                  className='mr-3'
+                  className="mr-3"
                 />
-                {t('accountSettings')}
-              </button>
-            </li>
-            <li>
-              <button
-                onClick={onLogout}
-                className='flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 w-full text-left'>
-                <Image
-                  src='/logout.svg'
-                  alt='Logout Icon'
-                  width={20}
-                  height={20}
-                  className='mr-3'
-                />
-                
-                {t('logout')}
+
+                {loggedInUser ? t("logout") : "login"}
               </button>
             </li>
           </ul>

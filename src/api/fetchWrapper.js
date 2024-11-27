@@ -40,12 +40,15 @@ const fetchWrapper = async (url, options = {}) => {
 
   const config = { ...defaultOptions, ...options };
   try {
+    console.log({ fullUrl }, { config });
+
     const response = await fetch(fullUrl, config);
 
     // Check if the response is ok (status code in the range 200-299)
     if (!response.ok) {
       // You can customize the error handling
       const data = await response.json();
+      console.log({ data });
       return data;
       // throw new Error(error.message || "Something went wrong");
     }
