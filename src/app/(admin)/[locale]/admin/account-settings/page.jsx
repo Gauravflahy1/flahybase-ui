@@ -45,7 +45,6 @@ export default function AccountSettings() {
         method: "PUT",
         body: JSON.stringify(values),
       });
-      console.log('response', response)
       if (response.errors) {
         toast.error(data.errors[0]?.message);
         return;

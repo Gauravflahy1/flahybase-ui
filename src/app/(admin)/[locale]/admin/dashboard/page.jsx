@@ -26,6 +26,7 @@ export default function Dashboard() {
   const t = useTranslations("AdminDashboard");
   const specimenColumnsT = useTranslations("AdminDashboard.specimenColumns");
   const reportColumnsT = useTranslations("AdminDashboard.latestReportsColumns");
+  console.log('specimen', specimen)
 
   useEffect(() => {
     fetchAdminDashboard();
@@ -85,7 +86,6 @@ export default function Dashboard() {
       const response = await downloadWrapper(
         `${adminApiRoutes.downloadReport}/${path?.id}`
       );
-      console.log('response', response)
       // Convert the response to a Blob
       const blob = await response.blob();
       downloadBlob(blob, path.fileName);

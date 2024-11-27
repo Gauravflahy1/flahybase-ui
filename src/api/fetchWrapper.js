@@ -34,7 +34,6 @@ const fetchWrapper = async (url, options = {}) => {
   const config = { ...defaultOptions, ...options };
   try {
     const response = await fetch(fullUrl, config);
-console.log('responsdfdsfse', response)
     // Check if the response is ok (status code in the range 200-299)
     if (!response.ok) {
       // You can customize the error handling

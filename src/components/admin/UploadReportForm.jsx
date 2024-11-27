@@ -12,6 +12,7 @@ import * as Yup from "yup";
 import fetchWrapper from "@/api/fetchWrapper";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import { adminRoutes } from "@/utils/routes";
+import { toast } from "react-toastify";
 // Validation schema for Personal Info Form
 const personalInfoValidationSchema = Yup.object({
   specimenId: Yup.string().required("Specimen ID is required"),
@@ -32,8 +33,10 @@ const personalInfoValidationSchema = Yup.object({
 });
 
 export default function UploadTestReportForm({ onClose, specimen }) {
+  console.log('specimensdfdsf', specimen)
   const [files, setFiles] = useState([]);
   const [cancerTypes, setCancerTypes] = useState([]);
+  const [lookupFields, setLookupFields] = useState(false);  
 
   // Fetch cancer types on component mount
   useEffect(() => {
@@ -71,16 +74,16 @@ export default function UploadTestReportForm({ onClose, specimen }) {
   };
 
   const uploadFile = async (values) => {
-    const formdata = new FormData();
-    const formData = formdata.append("file", values[0], 'hello.pdf');
-    try {
-      const data = await fetchWrapper(`${adminRoutes.uploadReport}/${specimen?.reportId}`, {
-        method: "POST",
-        body: formData
-      });
-    } catch (error) {
-      console.error("Error uploading:", error);
-    }
+    // const formdata = new FormData();
+    // const formData = formdata.append("file", values[0], 'hello.pdf');
+    // try {
+    //   const data = await fetchWrapper(`${adminRoutes.uploadReport}/${specimen?.reportId}`, {
+    //     method: "POST",
+    //     body: formData
+    //   });
+    // } catch (error) {
+    //   console.error("Error uploading:", error);
+    // }
   }
   // Formik hook for Personal Info form
   const personalInfoFormik = useFormik({
@@ -102,6 +105,39 @@ export default function UploadTestReportForm({ onClose, specimen }) {
       uploadFile(values.Files)
     },
   });
+
+  const handleLookup = async () => {
+    const specimenId = specimen ?specimen?.specimenId : personalInfoFormik.values.specimenId
+    try {
+      // Ensure `Specimen ID` is valid
+      if (!specimenId) {
+        throw new Error("Specimen ID is required for lookup.");
+      }
+
+      // Await the `fetchWrapper` response
+      const { data } = await fetchWrapper(`/api/report/filter/${specimenId}`);
+
+      // Ensure response exists and set state accordingly
+      if (data) {
+        // Use Formik's `setValues` to update form fields
+        formik.setValues({
+          first_name: data.first_name || "",
+          cancer_id: data.cancer_id || "",
+          middle_name: data.middle_name || "",
+          last_name: data.last_name || "",
+          email: data.email || "",
+          gender: data.gender || "",
+          dob: data.date_of_birth || "",
+          description: data.description || "",
+        });
+      }
+      setLookupFields(true);
+      toast.success('Flahy User details fetched successfully')
+    } catch (error) {
+      // Optionally, display an error message to the user
+      toast.success(error.message || 'Unable to fetch Flahy User details')
+    }
+  };
 
   return (
     <div className='text-black fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center p-4'>
@@ -148,7 +184,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
               )}
             </div>
             <div className='px-4 py-2 md:mt-3'>
-              <SecondaryButton type="button">Look up</SecondaryButton>
+              <SecondaryButton type="button" onClick={handleLookup}>Look up</SecondaryButton>
             </div>
           </div>
           <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
@@ -156,6 +192,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
               <Select
                 name="cancerType"
                 label="Cancer Type"
+                disabled={lookupFields}
                 options={cancerTypes?.map((item) => { return { label: item.name, value: item.id } })}
                 value={personalInfoFormik.values.cancerType}
                 onChange={personalInfoFormik.handleChange}
@@ -172,6 +209,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
                 label='Email'
                 placeholder='Email'
                 type='email'
+                disabled={lookupFields}
                 value={personalInfoFormik.values.email}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
@@ -200,6 +238,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
                 label="Enter Contact"
                   type='text'
                   placeholder='Phone No.'
+                  disabled={lookupFields}
                   className='flex-grow border rounded-r-md px-2 py-2 focus:outline-none'
                   value={personalInfoFormik.values.contact}
                   onChange={personalInfoFormik.handleChange}
@@ -216,6 +255,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
                 label='First Name'
                 placeholder='First Name'
                 type='text'
+                disabled={lookupFields}
                 value={personalInfoFormik.values.first_name}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
@@ -229,6 +269,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
                 name='middle_name'
                 label='Middle Name'
                 placeholder='Middle Name'
+                disabled={lookupFields}
                 type='text'
               />
             </div>
@@ -237,6 +278,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
                 name='last_name'
                 label='Last Name'
                 placeholder='Last Name'
+                disabled={lookupFields}
                 type='text'
                 value={personalInfoFormik.values.last_name}
                 onChange={personalInfoFormik.handleChange}
@@ -254,6 +296,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
               <Select
                 name="gender"
                 label="Select Gender"
+                disabled={lookupFields}
                 options={gender}
                 value={personalInfoFormik.values.gender}
                 onChange={personalInfoFormik.handleChange}
@@ -268,6 +311,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
               <input
                 type="date"
                 name="date_of_birth"
+                disabled={lookupFields}
                 value={personalInfoFormik.values.date_of_birth}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
@@ -287,6 +331,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
                 label='Commercial Partner'
                 placeholder='Commercial Partner'
                 type='text'
+                disabled={lookupFields}
                 value={personalInfoFormik.values.partner}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
