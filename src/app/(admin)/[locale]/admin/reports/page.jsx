@@ -208,7 +208,7 @@ export default function AllPatientsReport() {
 
 
   return (
-    <div className='h-screen bg-gray-100 p-6'>
+    <div className='h-screen bg-gray-100 p-3 sm:p-6'>
       <div className='bg-white flex justify-between items-center mb-6 shadow-md p-10 rounded-[10px]'>
         <h1 className='text-xl font-bold text-black'>{t('heading')}</h1>
       </div>
@@ -218,13 +218,13 @@ export default function AllPatientsReport() {
             <select
               value={selectedFilter}
               onChange={(e) => setSelectedFilter(e.target.value)}
-              className='border rounded px-3 py-2'>
+              className='text-ms px-3 py-2 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none'>
               {weekData.map((item) => {
                 return <option key={item} value={item}>{item}</option>
               })}
             </select>
 
-            <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
+            <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 pe-5 max-w-[280px] w-full">
             <Image
               src="/images/search.svg"
               alt="search-icon"

@@ -72,7 +72,7 @@ export default function DashboardLayout({ userType, children }) {
   const [className, setClassName] = useState("sidebarClose");
 
   return (
-    <div className="flex">
+    <div className="lg:flex">
       <Sidebar
         className={className}
         setClassName={setClassName}

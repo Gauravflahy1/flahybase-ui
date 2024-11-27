@@ -86,79 +86,97 @@ export default function TableComponent({
   const tableRows = showPagination ? page : rows;
 
   return (
-    <div>
-      <table {...getTableProps()} className="w-full text-left border">
-        <thead>
-          {headerGroups.map((headerGroup) => (
-            <tr
-              {...headerGroup.getHeaderGroupProps()}
-              key={headerGroup.id}
-              className="bg-[#F9FAFC] h-12"
-            >
-              {headerGroup.headers.map((column) => (
-                <th
-                  {...column.getHeaderProps()}
-                  key={column.id}
-                  className="p-2 font-medium text-[14px] leading-[17.07px] text-[#4B5564]"
-                >
-                  {column.render("Header")}
-                </th>
-              ))}
-            </tr>
-          ))}
-        </thead>
-        <tbody {...getTableBodyProps()}>
-          {filteredData.length == 0 ? <tr className="border-t h-12">
-            <td colSpan={columns.length} className="font-medium p-2 text-[14px] text-center">
-              No Data Found...
-            </td>
-          </tr> : <>
-            {tableRows.map((row) => {
-              prepareRow(row);
-              return (
-                <tr
-                  {...row.getRowProps()}
-                  key={row.id}
-                  className="border-t h-12"
-                >
-                  {row.cells.map((cell) => (
-                    <td
-                      {...cell.getCellProps()}
-                      key={cell.column.id}
-                      className="font-medium p-2 text-[14px]"
-                    >
-                      {cell.render("Cell")}
-                    </td>
-                  ))}
-                </tr>
-              );
-            })}
-          </>}
+    <div className="table-outer">
+      <div className="table-responsive">
+        <table {...getTableProps()} className="w-full text-left border">
+          <thead>
+            {headerGroups.map((headerGroup) => (
+              <tr
+                {...headerGroup.getHeaderGroupProps()}
+                key={headerGroup.id}
+                className="bg-[#F9FAFC] h-12"
+              >
+                {headerGroup.headers.map((column) => (
+                  <th
+                    {...column.getHeaderProps()}
+                    key={column.id}
+                    className="p-2 font-medium text-[14px] leading-[17.07px] text-[#4B5564]"
+                  >
+                    {column.render("Header")}
+                  </th>
+                ))}
+              </tr>
+            ))}
+          </thead>
+          <tbody {...getTableBodyProps()}>
+            {filteredData.length == 0 ? <tr className="border-t h-12">
+              <td colSpan={columns.length} className="font-medium p-2 text-[14px] text-center">
+                No Data Found...
+              </td>
+            </tr> : <>
+              {tableRows.map((row) => {
+                prepareRow(row);
+                return (
+                  <tr
+                    {...row.getRowProps()}
+                    key={row.id}
+                    className="border-t h-12"
+                  >
+                    {row.cells.map((cell) => (
+                      <td
+                        {...cell.getCellProps()}
+                        key={cell.column.id}
+                        className="font-medium p-2 text-[14px]"
+                      >
+                        {cell.render("Cell")}
+                      </td>
+                    ))}
+                  </tr>
+                );
+              })}
+            </>}
 
-        </tbody>
-      </table>
-      
+          </tbody>
+        </table>
+      </div> 
       {showPagination && (
-        <>
+        <div className="justify-center flex-wrap sm:flex-nowrap gap-2 flex sm:justify-between items-center px-4 pb-4">
+          {/* Entries per page */}
+          <div className="flex mt-4">
+            <label>
+              {t('show')}{" "}
+              <select
+                value={pageSize}
+                onChange={(e) => handlePageSizeChange(Number(e.target.value))}
+                className="text-ms px-3 py-2 bg-gray py-1 rounded h-10 focus:outline-none"
+              >
+                {pageSizeOptions.map((size) => (
+                  <option key={size} value={size}>
+                    {size}
+                  </option>
+                ))}
+              </select>
+              {" "}{t('entries')}
+            </label>
+          </div>
           {/* Pagination Controls */}
-          <div className="flex justify-end items-center mt-4 gap-2">
+          <div className="flex justify-end items-center mt-4 gap-3">
             {/* Previous Page Button */}
             <button
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 0}
-              // className="px-3 py-2 border rounded disabled:opacity-50"
-            // className="bg-[#EBF0F4] h-10 w-10 px-3 py-2 border rounded disabled:opacity-50"
+             className="next-prev bg-gray rounded-md h-10 w-10 flex justify-center items-center cursor-pointer hover:bg-primary"
             >
-              <Image src='/images/back-arrow.svg' alt="back-arrow" width={40} height={40} />
+              <Image className="invert grayscale hover:filter-none" src='/images/prev.svg' alt="back-arrow" width={12} height={7} />
             </button>
 
             {/* Numeric Pagination Buttons */}
             {/* className="flex gap-2 h-10" */}
-            <div className="flex space-x-2">
+            <div className="flex gap-3">
             {pageNumbers.map((pageNumber)=>{return<button
                   key={pageNumber}
                   onClick={() => handlePageChange(pageNumber)}
-                  className={`px-3 py-2 border rounded ${currentPage === pageNumber ? "bg-green-600 text-white" : "bg-white text-gray-700"
+                  className={`rounded-md h-10 w-10 flex justify-center items-center cursor-pointer hover:bg-primary hover:text-white font-medium ${currentPage === pageNumber ? "bg-gray text:gray-700" : "bg-primary text-white"
                     }`}
                 >
                   {pageNumber + 1}
@@ -178,31 +196,13 @@ export default function TableComponent({
             <button
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === totalPages - 1}
-              // className="bg-[#EBF0F4] h-10 w-10 px-3 py-2 border rounded disabled:opacity-50"
+              className="next-prev bg-gray rounded-md h-10 w-10 flex justify-center items-center cursor-pointer hover:bg-primary"
             >
-              <Image src='/images/back-arrow.svg' className="rotate-180	" alt="back-arrow" width={40} height={40} />
+              <Image className="invert grayscale hover:filter-none" src='/images/next.svg' alt="back-arrow" width={12} height={7} />
             </button>
           </div>
 
-          {/* Entries per page */}
-          <div className="mt-4 flex justify-end">
-            <label>
-              {t('show')}{" "}
-              <select
-                value={pageSize}
-                onChange={(e) => handlePageSizeChange(Number(e.target.value))}
-                className="border rounded p-1"
-              >
-                {pageSizeOptions.map((size) => (
-                  <option key={size} value={size}>
-                    {size}
-                  </option>
-                ))}
-              </select>
-              {" "}{t('entries')}
-            </label>
-          </div>
-        </>
+        </div>
       )}
     </div>
 
