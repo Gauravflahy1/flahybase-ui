@@ -3,7 +3,7 @@
     "title": "Welcome to our Blog",
     "description": "Stay updated with our latest news."
   },
-  "LanguageSwitch":{
+  "LanguageSwitch": {
     "name": "Language"
   },
   "Header": {
@@ -12,9 +12,9 @@
     "accountSettings": "Account Settings",
     "logout": "Logout"
   },
-  "TableComponent":{
-"show":"Show",
-"entries": "entries"
+  "TableComponent": {
+    "show": "Show",
+    "entries": "entries"
   },
   "AdminSidebarOptions": {
     "dashboardTitle": "Dashboard",
@@ -65,7 +65,7 @@
   "AdminPatients": {
     "heading": "All Patients",
     "addPatient": "Add Patient",
-    "searchPatientText": "Search Patient Name",
+    "searchPatientText": "Search Flahy ID",
     "selectOptions": {
       "currentWeek": "Current Week",
       "previousWeek": "Previous Week",
@@ -117,10 +117,10 @@
       "phonePlaceholder": "Enter Phone Number",
       "emailPlaceholder": "Enter Email",
       "saveButton": "Save",
-      "form":{
-        "name":"Name",
-        "phone":"Phone No.",
-        "email":"Email"
+      "form": {
+        "name": "Name",
+        "phone": "Phone No.",
+        "email": "Email"
       }
     },
     "ChangePassword": {
@@ -132,7 +132,40 @@
     }
   },
   "adminUploadReportForm": {
-    "heading": "Upload Test Report"
+    "title": "Upload Test Report",
+    "specimenId": "Specimen ID",
+    "specimenIdPlaceholder": "Specimen ID/Report ID",
+    "lookUp": "Look up",
+    "cancerType": "Cancer Type",
+    "email": "Email",
+    "phoneNo": "Phone No.",
+    "enterContact": "Enter Contact",
+    "firstName": "First Name",
+    "middleName": "Middle Name",
+    "lastName": "Last Name",
+    "selectGender": "Select Gender",
+    "dob": "Date of Birth",
+    "commercialPartner": "Commercial Partner",
+    "fileUploadPrompt": "Drop your files here or browse",
+    "save": "Save",
+    "saveAndNotify": "Save & Notify",
+    "validation": {
+      "specimenId": "Specimen ID is required",
+      "firstName": "First name is required",
+      "lastName": "Last name is required",
+      "email": {
+        "invalid": "Invalid email address",
+        "required": "Email is required"
+      },
+      "gender": "Gender is required",
+      "cancerType": "Cancer Type is required",
+      "dob": "Please select a valid date",
+      "contact": "Enter valid Phone No.",
+      "commercialPartner": "Commercial Partner is required",
+      "files": {
+        "required": "At least one file is required"
+      }
+    }
   },
   "adminAddNewPatient": {
     "title": "Add New Patient",
@@ -184,23 +217,22 @@
     "backButton": "Back",
     "form": {
       "labels": {
-        "firstName": "First Name",
-        "middleName": "Middle Name",
-        "lastName": "Last Name",
+        "name": "Name",
         "email": "Email",
         "phone": "Phone No.",
-        "customerId": "Customer/Flahy ID",
-        "location": "Location",
-        "gender": "Gender"
+        "address_line": "Address Line",
+        "postal_code": "Postal Code",
+        "state": "State",
+        "city": "City"
       },
       "placeholders": {
-        "firstName": "Enter First Name",
-        "middleName": "Enter Middle Name",
-        "lastName": "Enter Last Name",
+        "name": "Enter Name",
         "email": "Enter Email",
         "phone": "Enter Phone Number",
-        "customerId": "Enter Customer/Flahy ID",
-        "location": "Enter Location"
+        "address_line": "Enter Address Line",
+        "postal_code": "Enter Postal Code",
+        "state": "Enter State",
+        "city": "Enter City"
       },
       "genderOptions": {
         "default": "Select Gender",
@@ -212,20 +244,22 @@
     },
     "validationMessages": {
       "required": {
-        "firstName": "First name is required",
-        "lastName": "Last name is required",
+        "name": "Name is required",
         "email": "Email is required",
         "phone": "Phone number is required",
-        "location": "Location is required",
-        "gender": "Gender is required"
+        "address_line": "Address is required",
+        "postal_code": "Postal Code is required",
+        "state": "State is required",
+        "city": "City is required"
       },
       "invalid": {
         "email": "Invalid email address",
+        "postal_code": "Invalid postal code",
         "phone": "Phone number must be 10 digits"
       }
     }
   },
-  "DeleteModalText":{
+  "DeleteModalText": {
     "message": "Do you really want to delete this {name}? This action cannot be undone."
   }
 }

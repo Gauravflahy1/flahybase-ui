@@ -6,8 +6,11 @@ const Select = ({
   options = [],
   name = "",
   value = "",
-  onChange = () => {},
-  onBlur = () => {},
+  disabled = false,
+  error = "",
+  touched = false,
+  onChange = () => { },
+  onBlur = () => { },
 }) => {
   return (
     <div className="relative">
@@ -20,10 +23,11 @@ const Select = ({
         value={value}
         onChange={onChange}
         onBlur={onBlur}
+        disabled={disabled}
         className="appearance-none border border-gray-300 text-gray-900 text-sm rounded-lg bg-white focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 cursor-pointer"
       >
         <option value="" disabled>
-          {label}
+          {`Select ${label}`}
         </option>
         {options?.map((option, index) => (
           <option value={option.value} key={option.value}>
@@ -32,14 +36,17 @@ const Select = ({
         ))}
       </select>
       {/* Dropdown arrow */}
-      <div className="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none">
-      <Image
-                  src="/images/select-dropdown-icon.svg"
-                  alt="Logo"
-                  width={15}
-                  height={15}
-                />
+      <div className="absolute inset-y-0 right-0 top-4 flex items-center pr-2 pointer-events-none">
+        <Image
+          src="/images/select-dropdown-icon.svg"
+          alt="Logo"
+          width={15}
+          height={15}
+        />
       </div>
+      {error && touched && (
+        <p className="text-sm text-red-500 mt-1">{error}</p>
+      )}
     </div>
   );
 };

@@ -5,19 +5,22 @@ import TableComponent from "@/utils/Table"; // Update with the correct path
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
-import { deleteMessage, weekData } from "@/utils/constants";
+import { deleteMessage, getCurrentWeekDates, weekData, weekDataOptions } from "@/utils/constants";
 import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { toast } from "react-toastify";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { adminApiRoutes } from "@/api/apiRoutes";
+import { adminRoutes } from "@/utils/routes";
 
 export default function PatientsList() {
   const router = useRouter()
   const t = useTranslations('AdminPartners')
   const partnerColumnT = useTranslations('AdminPartners.AdminPartnersTableColumns')
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedFilter, setSelectedFilter] = useState("Current Week");
+  const initialFilter = JSON.stringify(getCurrentWeekDates()); 
+  const [selectedFilter, setSelectedFilter] = useState(initialFilter);
   const [isClient, setIsClient] = useState(false);
   const [data, setData] = useState([]);
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
@@ -25,14 +28,16 @@ export default function PatientsList() {
   const [pageIndex, setPageIndex] = useState(1);
   const [totalRecords, setTotalRecords] = useState(0);
   const [partnerId, setPartnerId] = useState(null);
-  
+
   useEffect(() => {
     setIsClient(true);
   }, []);
+
   const fetchPartners = useCallback(async () => {
+    const { start, end } = JSON.parse(selectedFilter);
     try {
       const response = await fetchWrapper(
-        `/api/admin/all-partner?page=${pageIndex}&limit=${pageSize}`
+        `${adminApiRoutes.allPartners}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}`
       );
       const data = await response;
       setData(data?.data ?? []);
@@ -40,13 +45,12 @@ export default function PatientsList() {
     } catch (error) {
       console.error("Error during GET request:", error);
     }
-  }, [pageIndex, pageSize]);
+  }, [pageIndex, pageSize, searchTerm,selectedFilter]);
 
   useEffect(() => {
     fetchPartners()
   }, [fetchPartners])
 
-  
   const handleDelete = async () => {
     try {
       await fetchWrapper(`/api/user/${partnerId}`, {
@@ -59,20 +63,18 @@ export default function PatientsList() {
       toast.error(error.message || "Failed to delete.");
     }
   };
-  
-  
-  
+
   const columns = [
     {
       Header: `${partnerColumnT('partner')}`
-,
-      accessor: "first_name",
+      ,
+      accessor: "name",
       Cell: ({ value }) => value || "--",
     },
     {
       Header: `${partnerColumnT('patients')}`,
-      accessor: "lab_users_count",
-      Cell: ({ value }) => value || "--",
+      accessor: "patient_count",
+      Cell: ({ value }) => value || 0,
     },
     {
       Header: `${partnerColumnT('phone')}`,
@@ -86,8 +88,8 @@ export default function PatientsList() {
     },
     {
       Header: `${partnerColumnT('location')}`,
-      accessor: "location",
-      Cell: ({ value }) => value || "--",
+      accessor: "state",
+      Cell: ({ row }) => row?.original?.city + ',' + row?.original?.state || "--",
     },
     {
       Header: `${partnerColumnT('action')}`,
@@ -124,12 +126,7 @@ export default function PatientsList() {
   // Handler for page index change
   const handlePageChange = (newPageIndex) => setPageIndex(newPageIndex + 1);
 
-
-  // Filtered data based on search term
-  const filteredData = (data ?? []).filter((item) =>
-    item?.contact?.toLowerCase()?.includes(searchTerm.toLowerCase())
-  );
-  const handleNewPartner = () => router.push("/admin/partners/addPartner");
+  const handleNewPartner = () => router.push(adminRoutes.addPartner);
 
   return (
     <div className='h-screen bg-gray-100 p-3 sm:p-6'>
@@ -139,7 +136,6 @@ export default function PatientsList() {
           <PrimaryButton onClick={handleNewPartner}>+ {t('addNewpartnerButtonText')}</PrimaryButton>
         </div>
       </div>
-
       <div className='bg-white rounded-[10px] shadow-md p-4'>
         {isClient && (
           <div className='flex gap-3 items-center bg-white rounded mb-4 text-black'>
@@ -147,31 +143,30 @@ export default function PatientsList() {
               value={selectedFilter}
               onChange={(e) => setSelectedFilter(e.target.value)}
               className='text-ms px-3 py-2 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none'>
-              {weekData.map((item) => {
-                return <option key={item} value={item}>{item}</option>
+              {weekDataOptions.map((item) => {
+                return <option key={`week-${item.label}`} value={item.value}>{item.label}</option>
               })}
             </select>
-
             <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
-            <Image
-              src="/images/search.svg"
-              alt="search-icon"
-              width={16}
-              height={16}
-            />
-            <input
-               type='text'
-               placeholder={t('searchPartnersText')}
-               value={searchTerm}
-               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full text-base	pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
-            />
-          </div>
+              <Image
+                src="/images/search.svg"
+                alt="search-icon"
+                width={16}
+                height={16}
+              />
+              <input
+                type='text'
+                placeholder={t('searchPartnersText')}
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full text-base	pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
+              />
+            </div>
           </div>
         )}
         <TableComponent
           columns={columns}
-          data={data && filteredData}
+          data={data}
           searchTerm={searchTerm}
           pageSize={10}
           showPagination={true}

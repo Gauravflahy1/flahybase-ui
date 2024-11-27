@@ -13,14 +13,70 @@ export const userTypes = {
 }
 
 export const weekData = [
-     "Current Week" 
-   , "Previous Week" ,
-    "Current Month" 
+    "Current Week",
+    "Previous Week",
+    "Current Month"
 ]
 export const gender = [
-    {label: 'Male', value:'male'},
-    {label: 'Female', value:'female'},
-    {label: 'Other', value:'other'}
+    { label: 'Male', value: 'male' },
+    { label: 'Female', value: 'female' },
+    { label: 'Other', value: 'other' }
 ]
 
+export const profileTab = "profile";
+export const changePassswordTab = "change-password";
+
 export const phoneCodes = ["+91", "+1", "+44"]
+
+export const REPORT_TYPE = {
+    onlyReport: 1, // when filling fields manually
+    userAndReport: 2, //when fetching details using flahyID (lookup) 
+}
+
+
+
+// Helper function to format dates
+export const formatDate = (date) => date.toISOString().split('T')[0];
+
+// Get start and end dates for the current week
+export const getCurrentWeekDates = () => {
+  const today = new Date();
+  const startOfWeek = new Date(today.setDate(today.getDate() - today.getDay()));
+  const endOfWeek = new Date(startOfWeek);
+  endOfWeek.setDate(endOfWeek.getDate() + 6);
+  return { start: formatDate(startOfWeek), end: formatDate(endOfWeek) };
+};
+
+// Get start and end dates for the previous week
+export const getPreviousWeekDates = () => {
+  const today = new Date();
+  const startOfPreviousWeek = new Date(today.setDate(today.getDate() - today.getDay() - 7));
+  const endOfPreviousWeek = new Date(startOfPreviousWeek);
+  endOfPreviousWeek.setDate(endOfPreviousWeek.getDate() + 6);
+  return { start: formatDate(startOfPreviousWeek), end: formatDate(endOfPreviousWeek) };
+};
+
+// Get start and end dates for the current month
+export const getCurrentMonthDates = () => {
+  const today = new Date();
+  const startOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+  const endOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+  return { start: formatDate(startOfMonth), end: formatDate(endOfMonth) };
+};
+
+// Generate the weekData array with labels and values
+export const weekDataOptions = [
+    {
+      label: "Current Week",
+      value: JSON.stringify(getCurrentWeekDates()),
+    },
+    {
+      label: "Previous Week",
+      value: JSON.stringify(getPreviousWeekDates()),
+    },
+    {
+      label: "Current Month",
+      value: JSON.stringify(getCurrentMonthDates()),
+    },
+  ];
+
