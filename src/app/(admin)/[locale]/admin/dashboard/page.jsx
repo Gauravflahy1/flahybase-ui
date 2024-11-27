@@ -13,6 +13,7 @@ import { formatDate } from "@/utils/functions/dateFormat";
 import { downloadBlob } from "@/utils/functions/downloadFile";
 import { deleteMessage } from "@/utils/constants";
 import { adminApiRoutes } from "@/api/apiRoutes";
+import downloadWrapper from "@/api/downloadReport";
 
 export default function Dashboard() {
   const [searchSpecimens, setSearchSpecimens] = useState("");
@@ -81,9 +82,10 @@ export default function Dashboard() {
   ];
   const handleDownloadReport = async (path) => {
     try {
-      const response = await fetchWrapper(
+      const response = await downloadWrapper(
         `${adminApiRoutes.downloadReport}/${path?.id}`
       );
+      console.log('response', response)
       // Convert the response to a Blob
       const blob = await response.blob();
       downloadBlob(blob, path.fileName);
@@ -95,7 +97,7 @@ export default function Dashboard() {
   
   const handleShareReport = async (path) => {
     try {
-        const response = await fetchWrapper(`${adminApiRoutes.downloadReport}/${path?.id}`);
+        const response = await downloadWrapper(`${adminApiRoutes.downloadReport}/${path?.id}`);
         const blob = await response.blob();
 
         const blobUrl = URL.createObjectURL(blob);

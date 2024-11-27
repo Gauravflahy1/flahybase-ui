@@ -135,7 +135,7 @@ export default function AccountSettings() {
         {activeTab === profileTab && (
           <Formik
             initialValues={{
-              first_name: userData?.first_name ?? "",
+              first_name: userData?.name ?? "",
               contact: userData?.contact ?? "",
               email: userData?.email ?? "",
             }}
