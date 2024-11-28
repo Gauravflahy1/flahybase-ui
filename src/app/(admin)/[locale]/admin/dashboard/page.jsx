@@ -77,9 +77,9 @@ export default function Dashboard() {
       Cell: ({ row }) => (
         <div
           onClick={() => handleModalToggle(row?.original)}
-          className="text-green-600 cursor-pointer"
+          className="text-green-600 cursor-pointer flex items-center gap-2 justify-start"
         >
-          + {t("reportText")}
+           <img src="/images/plus-green.svg" alt="Add" Title="Add"/> {t("reportText")}
         </div>
       ),
     },
@@ -197,7 +197,7 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 p-4 space-y-6">
+    <div className="min-h-screen bg-gray-100 p-4 space-y-4">
       {/* Stats Section */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-h-fit">
         {[

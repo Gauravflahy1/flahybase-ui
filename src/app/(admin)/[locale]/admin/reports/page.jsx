@@ -155,16 +155,16 @@ export default function AllPatientsReport() {
 
   return (
     <div className='h-screen bg-gray-100 p-3 sm:p-6'>
-      <div className='bg-white flex justify-between items-center mb-6 shadow-md p-10 rounded-[10px]'>
+      <div className='bg-white flex justify-between items-center mb-6 p-10 rounded-[10px]'>
         <h1 className='text-xl font-bold text-black'>{t('heading')}</h1>
       </div>
       <div className="bg-white rounded-[12px] p-4">
         {isClient && (
-          <div className='flex gap-4 items-center bg-white mb-4 text-black'>
+          <div className='flex gap-4 items-center bg-white mb-4 text-black justify-between'>
             <select
               value={selectedFilter}
               onChange={(e) => setSelectedFilter(e.target.value)}
-              className='text-ms px-3 py-2 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none'>
+              className='text-ms px-3 py-2 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer'>
               {weekDataOptions.map((item) => {
                 return <option key={`week-${item.label}`} value={item.value}>{item.label}</option>
               })}
@@ -182,13 +182,13 @@ export default function AllPatientsReport() {
                 placeholder={t('searchReportText')}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full text-base	pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
+                className="text-black w-full text-base	pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
               />
             </div>
           </div>
         )}
 
-        <div className='bg-white rounded shadow-md'>
+        <div className='bg-white'>
           <TableComponent
             columns={reportColumns}
             data={data}

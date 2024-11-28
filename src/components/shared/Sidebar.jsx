@@ -14,20 +14,22 @@ export default function Sidebar({ menuOptions, className, setClassName }) {
 
   return (
     <aside className={`${className} admin-sidebar bg-[#fff] text-black p-6 min-h-screen`}>
-      <Image
-        src="/images/flahybase-logo.svg"
-        alt="Logo"
-        width={215}
-        height={30}
-        className="logo-full"
-      />
-      <Image
-        src="/images/logo-icon.svg"
-        alt="Logo"
-        width={36}
-        height={36}
-        className="logo-icon"
-      />
+      <span className="nav-logo-outer">
+        <Image
+          src="/images/flahybase-logo.svg"
+          alt="Logo"
+          width={215}
+          height={30}
+          className="logo-full"
+        />
+        <Image
+          src="/images/logo-icon.svg"
+          alt="Logo"
+          width={36}
+          height={30}
+          className="logo-icon min-w-[36px]"
+        />
+      </span>
       <button onClick={() => handleClassName()} className="sidebar-collapse-btn">
         <Image
           src="/images/collapse-arrow.svg"

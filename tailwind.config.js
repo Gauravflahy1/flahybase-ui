@@ -22,6 +22,8 @@ module.exports = {
         lightBlack: "#1B2C3F",
         lightGray: "#EDEEF1",
         gray: "#EBF0F4",
+        textLight: "#717B87",
+        
       },
       fontSize: {
         13: '13px',

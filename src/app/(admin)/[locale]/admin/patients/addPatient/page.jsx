@@ -95,7 +95,7 @@ const AddNewPatient = () => {
 
   return (
     <div className="h-screen mx-auto p-4 bg-gray-100 rounded-lg shadow-md">
-      <div className="flex items-center gap-2 text-black bg-white mb-4 p-6 border rounded">
+      <div className="flex items-center gap-2 text-black bg-white mb-4 p-6 rounded">
         <button
           onClick={() => router.back(-1)}
           // className="bg-gray-100 px-3 py-2 border rounded disabled:opacity-50"
@@ -104,7 +104,7 @@ const AddNewPatient = () => {
         </button>
         <div className="text-2xl font-semibold">{t("title")}</div>
       </div>
-      <form onSubmit={formik.handleSubmit} className="bg-white p-4 border rounded">
+      <form onSubmit={formik.handleSubmit} className="bg-white p-4 rounded">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
             <label

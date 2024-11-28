@@ -85,7 +85,7 @@ export default function AccountSettings() {
 
   return (
     <div className="min-h-screen bg-gray-100 flex flex-col gap-4 p-4 flex justify-center items-center text-black">
-      <div className="flex items-center gap-2 text-black bg-white p-6 border rounded-lg w-full">
+      <div className="flex items-center gap-2 text-black bg-white p-6 rounded-lg w-full">
         <button
           onClick={() => router.back(-1)}
           // className="bg-gray-100 px-3 py-2 border rounded disabled:opacity-50"
@@ -95,32 +95,32 @@ export default function AccountSettings() {
         <div className="text-2xl font-semibold">{t("heading")}</div>
       </div>
       <div className="flex flex-col h-screen bg-white shadow-lg rounded-lg w-full pt-4">
-        <div className="pl-4 flex border-b mb-4">
+        <div className="pl-4 flex border-b border-[#F3F3F3] mb-4">
           <button
             onClick={() => setActiveTab("profile")}
             className={`text-center p-2 ${
-              activeTab === profileTab ? "border-green-500 border-b-2" : ""
+              activeTab === profileTab ? "border-primary border-b-4" : "border-transparent border-b-4"
             }`}
           >
             <span className="inline-flex items-center">
               <span className="mr-2">
-                <Image src="/Profile.png" alt="Logo" width={20} height={20} />
+                <Image src="/images/profile.svg" alt="Logo" width={20} height={20} />
               </span>{" "}
               {t("Profile.heading")}
             </span>
           </button>
           <button
             onClick={() => setActiveTab("change-password")}
-            className={`text-center p-2 ${
+            className={`text-center p-2  ${
               activeTab === changePassswordTab
-                ? "border-green-500 border-b-2"
-                : ""
+                ? "border-primary border-b-4"
+                : "border-transparent border-b-4"
             }`}
           >
             <span className="inline-flex items-center">
               <span className="mr-2">
                 <Image
-                  src="/ChangePassword.png"
+                  src="/images/ChangePassword.svg"
                   alt="Logo"
                   width={15}
                   height={15}
