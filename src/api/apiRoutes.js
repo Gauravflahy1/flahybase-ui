@@ -25,6 +25,12 @@ export const adminApiRoutes = {
   userUpdate: "/api/user",
   resetPassword: "/api/user/reset-password",
   userProfile: "/api/user/profile",
+  reportFilter:"/api/report/filter",
+  createReport: "/api/report/create-user-sample",
+  uploadReport: "/api/admin/upload-report-file",
+  delete: "/api/user/",
+  getNotification: "/api/notifications", 
+  readNotification: "/api/notifications/read", 
 };
 
 export const downloadApi = {

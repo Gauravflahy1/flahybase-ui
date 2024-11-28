@@ -1,20 +1,36 @@
 import * as Yup from "yup";
+import { noSpacesRegex } from "../regex";
 
-export const profileValidationSchema = Yup.object().shape({
-    first_name: Yup.string().required("Name is required"),
+// Profile Validation Schema
+export const profileValidationSchema = (t) =>
+  Yup.object().shape({
+    first_name: Yup.string()
+      .matches(noSpacesRegex, t("Profile.form.nameError"))
+      .required(t("Profile.form.nameRequired")),
     contact: Yup.string()
-      .matches(/^[0-9]+$/, "Phone must be a number")
-      .required("Phone is required"),
-    email: Yup.string().email("Invalid email").required("Email is required"),
+      .matches(/^[0-9]+$/, t("Profile.form.phoneError"))
+      .required(t("Profile.form.phoneRequired")),
+    email: Yup.string()
+      .trim()
+      .email(t("Profile.form.emailError"))
+      .required(t("Profile.form.emailRequired")),
   });
-  
 
-  export const passwordValidationSchema = Yup.object().shape({
-    current_password: Yup.string().required("Current Password is required"),
+// Password Validation Schema
+export const passwordValidationSchema = (t) =>
+  Yup.object().shape({
+    current_password: Yup.string().required(
+      t("ChangePassword.form.currentPasswordRequired")
+    ),
     new_password: Yup.string()
-      .min(6, "Password must be at least 6 characters")
-      .required("New Password is required"),
+      .min(6, t("ChangePassword.form.passwordLength"))
+      .required(t("ChangePassword.form.newPasswordRequired")),
     confirm_password: Yup.string()
-      .oneOf([Yup.ref("new_password")], "Passwords must match")
-      .required("Confirm Password is required"),
+      .oneOf(
+        [Yup.ref("new_password")],
+        t("ChangePassword.form.passwordMismatch")
+      )
+      .required(
+        t("ChangePassword.form.confirmPasswordRequired")
+      ),
   });

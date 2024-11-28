@@ -6,7 +6,7 @@ import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { deleteMessage, getCurrentWeekDates, weekData, weekDataOptions } from "@/utils/constants";
+import { getCurrentWeekDates, weekDataOptions } from "@/utils/constants";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import Modal from "@/ui/modals/Modal";
 import { toast } from "react-toastify";
@@ -18,6 +18,7 @@ import { adminRoutes } from "@/utils/routes";
 export default function PatientsList() {
   const t = useTranslations('AdminPatients')
   const columnsT = useTranslations('AdminPatients.AdminPatientsTableColumns')
+  const responseTranslation = useTranslations("responses");
   const router = useRouter()
   const [searchTerm, setSearchTerm] = useState("");
   const [data, setData] = useState([]);
@@ -25,6 +26,7 @@ export default function PatientsList() {
   const [selectedFilter, setSelectedFilter] = useState(initialFilter);
   const [isClient, setIsClient] = useState(false);
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
+  const [loading, setLoading] = useState(false);
   const [pageSize, setPageSize] = useState(10);
   const [pageIndex, setPageIndex] = useState(1);
   const [totalRecords, setTotalRecords] = useState(0);
@@ -34,6 +36,8 @@ export default function PatientsList() {
     setIsClient(true);
   }, []);
   const fetchPatients = useCallback(async () => {
+    setPageIndex(1)
+    setLoading(true)
   try {
     // Parse selectedFilter to get the start and end dates
     const { start, end } = JSON.parse(selectedFilter);
@@ -46,7 +50,10 @@ export default function PatientsList() {
     setData(data?.data ?? []);
     setTotalRecords(data?.meta?.total ?? 0);
   } catch (error) {
-    console.error("Error during POST request:", error);
+    toast.error(error || `${responseTranslation('error.catchError')}`)
+  }
+  finally{
+    setLoading(false)
   }
 }, [pageIndex, pageSize, searchTerm, selectedFilter]);
 
@@ -62,18 +69,18 @@ export default function PatientsList() {
 
   const handleDelete = async () => {
     try {
-     const response = await fetchWrapper(`/api/user/${patientId}`, {
+     const response = await fetchWrapper(`${adminApiRoutes.delete}${patientId}`, {
         method: "DELETE",
       });
       if (response.errors) {
         toast.error(response.errors[0]?.message);
         return;
       }
-      toast.success("Patient deleted successfully!");
+      toast.success(`${responseTranslation('success.deleted', {name: 'Patient'})}`);
       setPatientId(null);
       fetchPatients()
     } catch (error) {
-      toast.error(error.message || "Failed to delete.");
+      toast.error(error.message || `${responseTranslation('error.failedDelete')}`);
     }
   };
 
@@ -180,6 +187,7 @@ export default function PatientsList() {
             onPageSizeChange={handlePageSizeChange}
             onPageChange={handlePageChange}
             showPagination={true}
+            loading={loading}
             totalRecords={totalRecords}
           />
         </div>

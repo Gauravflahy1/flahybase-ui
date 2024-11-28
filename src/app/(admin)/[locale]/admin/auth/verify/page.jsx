@@ -15,6 +15,7 @@ const validationSchema = Yup.object({
 const Verift2fa = () => {
   const router = useRouter();
   const t = useTranslations("AdminVerify2FA-QR");
+  const responseTranslation = useTranslations("responses");
   const formik = useFormik({
     initialValues: {
       code: "",
@@ -30,11 +31,11 @@ const Verift2fa = () => {
         } else {
           await setEncryptedCookie("auth_token", data.token);
           await setEncryptedCookie("user_type", "admin");
-          toast.success("Verification successful");
+          toast.success(`${responseTranslation('success.verifySuccesful')}`);
           router.push("/admin/dashboard");
         }
-      } catch (err) {
-        console.error(err.message);
+      } catch (error) {
+        toast.error(error || `${responseTranslation('error.catchError')}`) 
       }
     },
   });

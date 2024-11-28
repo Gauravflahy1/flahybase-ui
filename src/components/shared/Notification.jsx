@@ -1,13 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
+import { adminApiRoutes } from "@/api/apiRoutes";
+import fetchWrapper from "@/api/fetchWrapper";
 
-export default function Notification() {
+export default function Notification({ notificationData }) {
     const [isOpen, setIsOpen] = useState(false);
-    // TODO  
-    
-    const notifications = ['Notification 1', 'Notification 2']
+
+    const readNotifications = async () => {
+        await fetchWrapper(adminApiRoutes.readNotification)
+    }
 
     return (
         <div className="bg-[#FFF8E1] h-9 w-9 rounded-md flex items-center justify-center cursor-pointer">
@@ -15,7 +18,7 @@ export default function Notification() {
             <button
                 onClick={() => setIsOpen(!isOpen)}
             >
-                <span className="bg-[#D8E8D4] h-9 w-9 rounded-md flex items-center justify-center cursor-pointer">
+                <span onClick={readNotifications} className="bg-[#D8E8D4] h-9 w-9 rounded-md flex items-center justify-center cursor-pointer">
                     <Image src={"/bellIcon.svg"} alt="bell" width={17} height={21} />
                 </span>
             </button>
@@ -35,10 +38,14 @@ export default function Notification() {
                     </button>
                 </div>
                 <ul className="p-4 space-y-4">
-                    {notifications.map((notification) => (
-                        <li key={notification} className="flex items-center space-x-3">
-                            {notification}
-                        </li>
+                    {notificationData.map((notification, index) => (
+                        <>
+                            <li key={`notification-${index}`} className="text-black flex items-center space-x-3">
+                                {notification?.title}
+                            </li><li key={`notification-${index}`} className="text-black flex items-center space-x-3">
+                                {notification?.body}
+                            </li>
+                        </>
                     ))}
                 </ul>
             </div>

@@ -3,6 +3,24 @@
     "title": "Welcome to our Blog",
     "description": "Stay updated with our latest news."
   },
+  "common": {
+    "selectText": "Select"
+  },
+  "responses": {
+    "success": {
+      "loginSuccesful": "Verification successful",
+      "verifySuccesful": "Login Successful",
+      "reportDownload": "Report downloaded successfully!",
+      "reportOpen": "Report opened successfully!",
+      "deleted": "{name} deleted successfully!"
+    },
+    "error": {
+      "failedDownloadReport": "Failed to download report.",
+      "failedOpenReport": "Failed to open report.",
+      "failedDelete": "Failed to delete.",
+      "catchError": "Error during request:"
+    }
+  },
   "LanguageSwitch": {
     "name": "Language"
   },
@@ -31,7 +49,19 @@
     "heading": "Please enter your login details to access the admin panel.",
     "emailLabel": "Email",
     "passwordLabel": "Password",
-    "loginButtonText": "Login"
+    "loginButtonText": "Login",
+    "validations": {
+      "email": {
+        "required": "Email is required",
+        "invalid": "Invalid email address",
+        "noTrimmedSpaces": "Email cannot have leading or trailing spaces"
+      },
+      "password": {
+        "required": "Password is required",
+        "minLength": "Password must be at least 6 characters",
+        "noTrimmedSpaces": "Password cannot have leading or trailing spaces"
+      }
+    }
   },
   "AdminVerify2FA-QR": {
     "heading": "Verify",
@@ -121,8 +151,14 @@
       "saveButton": "Save",
       "form": {
         "name": "Name",
+        "nameError": "Name can't contain special characters or spaces",
+        "nameRequired": "Name is required",
         "phone": "Phone No.",
-        "email": "Email"
+        "phoneError": "Phone must be a number",
+        "phoneRequired": "Phone is required",
+        "email": "Email",
+        "emailError": "Invalid email address",
+        "emailRequired": "Email is required"
       }
     },
     "ChangePassword": {
@@ -130,7 +166,14 @@
       "currentPasswordPlaceholder": "Current Password",
       "confirmPasswordPlaceholder": "Confirm Password",
       "newPasswordPlaceholder": "New Password",
-      "changePasswordButton": "Change Password"
+      "changePasswordButton": "Change Password",
+      "form": {
+        "currentPasswordRequired": "Current Password is required",
+        "passwordLength": "Password must be at least 6 characters",
+        "newPasswordRequired": "New Password is required",
+        "passwordMismatch": "Passwords must match",
+        "confirmPasswordRequired": "Confirm Password is required"
+      }
     }
   },
   "adminUploadReportForm": {
@@ -160,13 +203,20 @@
         "required": "Email is required"
       },
       "gender": "Gender is required",
-      "cancerType": "Cancer Type is required",
-      "dob": "Please select a valid date",
-      "contact": "Enter valid Phone No.",
-      "commercialPartner": "Commercial Partner is required",
+      "cancerId": "Cancer Type is required",
+      "dob": {
+        "valid": "Please select a valid date",
+        "required": "Please select a valid date"
+      },
+      "contact": {
+        "valid": "Enter valid Phone No.",
+        "required": "Phone No. is requried"
+      },
       "files": {
-        "required": "At least one file is required"
-      }
+        "required": "File is required",
+        "min": "At least one file is required"
+      },
+      "lookUp": "Specimen ID is required for lookup."
     }
   },
   "adminAddNewPatient": {
@@ -209,8 +259,15 @@
         "gender": "Gender is required"
       },
       "invalid": {
+        "firstName": "First name cant contain special characters or spaces",
+        "lastName": "Last name cant contain special characters or spaces",
         "email": "Invalid email address",
-        "phone": "Phone number must be 10 digits"
+        "phone": "Phone number must be 10 digits",
+        "dob": "Date of birth cant be of future"
+      },
+      "max": {
+        "firstName": "First name cant be more than 50 characters",
+        "lastName": "Last name cant be more than 50 characters"
       }
     }
   },
@@ -255,6 +312,7 @@
         "city": "City is required"
       },
       "invalid": {
+        "name": "Name cant contain special characters or spaces",
         "email": "Invalid email address",
         "postal_code": "Invalid postal code",
         "phone": "Phone number must be 10 digits"

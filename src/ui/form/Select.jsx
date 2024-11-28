@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import React from "react";
 
@@ -12,6 +13,7 @@ const Select = ({
   onChange = () => { },
   onBlur = () => { },
 }) => {
+  const t = useTranslations('common')
   return (
     <div className="relative">
       <label htmlFor={name} className="block text-sm font-medium text-gray-500">
@@ -27,7 +29,7 @@ const Select = ({
         className="appearance-none border border-gray-300 text-gray-900 text-sm rounded-lg bg-white focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 cursor-pointer"
       >
         <option value="" disabled>
-          {`Select ${label}`}
+          {`${t('selectText')} ${label}`}
         </option>
         {options?.map((option, index) => (
           <option value={option.value} key={option.value}>

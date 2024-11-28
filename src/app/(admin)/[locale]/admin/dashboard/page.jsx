@@ -11,19 +11,18 @@ import { toast } from "react-toastify";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { formatDate } from "@/utils/functions/dateFormat";
 import { downloadBlob } from "@/utils/functions/downloadFile";
-import { deleteMessage } from "@/utils/constants";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import downloadWrapper from "@/api/downloadReport";
 
 export default function Dashboard() {
-  const [searchSpecimens, setSearchSpecimens] = useState("");
   const [showUploadReportModal, setShowUploadReportModal] = useState(false);
-  const [searchReports, setSearchReports] = useState("");
   const [data, setData] = useState([]);
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
   const [reportId, setReportId] = useState(null);
+  const [loading, setLoading] = useState(false);
   const [specimen, setSpecimen] = useState("");
   const t = useTranslations("AdminDashboard");
+  const responseTranslation = useTranslations("responses");
   const specimenColumnsT = useTranslations("AdminDashboard.specimenColumns");
   const reportColumnsT = useTranslations("AdminDashboard.latestReportsColumns");
 
@@ -32,11 +31,15 @@ export default function Dashboard() {
   }, []);
 
   const fetchAdminDashboard = async () => {
+    setLoading(true)
     try {
       const data = await fetchWrapper(adminApiRoutes.dashboard);
       setData(data);
     } catch (error) {
-      console.error("Error during GET request:", error);
+      toast.error(error || `${responseTranslation('error.catchError')}`) 
+    }
+    finally {
+      setLoading(false)
     }
   };
 
@@ -73,7 +76,7 @@ export default function Dashboard() {
       Cell: ({ row }) => (
         <div
           onClick={() => handleModalToggle(row?.original)}
-          className="text-green-600"
+          className="text-green-600 cursor-pointer"
         >
           + {t("reportText")}
         </div>
@@ -88,25 +91,24 @@ export default function Dashboard() {
       // Convert the response to a Blob
       const blob = await response.blob();
       downloadBlob(blob, path.fileName);
-      toast.success("Report downloaded successfully!");
+      toast.success(`${responseTranslation('success.reportDownload')}`);
     } catch (error) {
-      toast.error(error.message || "Failed to delete.");
+      toast.error(error.message || `${responseTranslation('error.failedDownloadReport')}`);
     }
   };
-  
+
   const handleShareReport = async (path) => {
     try {
-        const response = await downloadWrapper(`${adminApiRoutes.downloadReport}/${path?.id}`);
-        const blob = await response.blob();
+      const response = await downloadWrapper(`${adminApiRoutes.downloadReport}/${path?.id}`);
+      const blob = await response.blob();
 
-        const blobUrl = URL.createObjectURL(blob);
-        window.open(blobUrl, '_blank');
-
-        toast.success("Report opened successfully!");
+      const blobUrl = URL.createObjectURL(blob);
+      window.open(blobUrl, '_blank');
+      toast.success(`${responseTranslation('success.reportOpen')}`);
     } catch (error) {
-        toast.error(error.message || "Failed to open report.");
+      toast.error(error.message || `${responseTranslation('error.failedOpenReport')}`);
     }
-};
+  };
 
   const reportColumns = [
     {
@@ -157,9 +159,9 @@ export default function Dashboard() {
                   Download
                 </button>
               )}
-              {row.original.fileName && <button 
-              onClick={() => handleShareReport(row.original)}
-              className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+              {row.original.fileName && <button
+                onClick={() => handleShareReport(row.original)}
+                className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Share
               </button>}
               <button
@@ -185,11 +187,11 @@ export default function Dashboard() {
       await fetchWrapper(`/api/report/${reportId}`, {
         method: "DELETE",
       });
-      toast.success("Report deleted successfully!");
+      toast.success(`${responseTranslation('success.deleted', {name: 'Partner'})}`);
       setReportId(null);
       fetchAdminDashboard();
     } catch (error) {
-      toast.error(error.message || "Failed to delete.");
+      toast.error(error.message || `${responseTranslation('error.failedDelete')}`);
     }
   };
 
@@ -201,25 +203,25 @@ export default function Dashboard() {
           {
             title: `${t("patientsTitle")}`,
             value: `${data?.totalPatients ?? 0}`,
-            color: "text-green-600",
+            color: "text-[#1BA78F]",
             logoSrc: "/images/dashboard-patient.svg",
           },
           {
             title: `${t("reportsTitle")}`,
             value: `${data?.totalReports ?? 0}`,
-            color: "text-yellow-600",
+            color: "text-[#EAC51E]",
             logoSrc: "/images/dashboard-report.svg",
           },
           {
             title: `${t("partnersTitle")}`,
             value: `${data?.totalPartners ?? 0}`,
-            color: "text-blue-600",
+            color: "text-[#805F08]",
             logoSrc: "/images/dashboard-partners.svg",
           },
           {
             title: `${t("specimenTodayTitle")}`,
             value: `${data?.todaySample ?? 0}`,
-            color: "text-purple-600",
+            color: "text-[#3C338C]",
             logoSrc: "/images/dashboard-specimen.svg",
           },
         ].map((item) => (
@@ -256,9 +258,9 @@ export default function Dashboard() {
         <TableComponent
           columns={specimenColumns}
           data={data?.latestSample ?? []}
-          searchTerm={searchSpecimens}
           pageSize={10}
           showPagination={false}
+          loading={loading}
         />
       </div>
 
@@ -271,9 +273,9 @@ export default function Dashboard() {
         <TableComponent
           columns={reportColumns}
           data={data?.latestReports ?? []}
-          searchTerm={searchReports}
           pageSize={4}
           showPagination={false}
+          loading={loading}
         />
       </div>
       <Modal show={showUploadReportModal}>
