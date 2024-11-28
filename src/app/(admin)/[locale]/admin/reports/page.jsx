@@ -18,7 +18,7 @@ export default function AllPatientsReport() {
   const t = useTranslations('AdminReports')
   const reportColumnst = useTranslations('AdminDashboard.latestReportsColumns')
   const [searchTerm, setSearchTerm] = useState("");
-  const initialFilter = JSON.stringify(getCurrentWeekDates()); 
+  const initialFilter = JSON.stringify(getCurrentWeekDates());
   const [selectedFilter, setSelectedFilter] = useState(initialFilter);
   const [isClient, setIsClient] = useState(false);
   const [data, setData] = useState([]);
@@ -27,12 +27,14 @@ export default function AllPatientsReport() {
   const [pageIndex, setPageIndex] = useState(1);
   const [reportId, setReportId] = useState(null);
   const [totalRecords, setTotalRecords] = useState(0);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     setIsClient(true);
   }, []);
 
   const fetchReports = useCallback(async () => {
+    setLoading(true)
     const { start, end } = JSON.parse(selectedFilter);
     try {
       const response = await fetchWrapper(
@@ -44,7 +46,8 @@ export default function AllPatientsReport() {
     } catch (error) {
       console.error("Error during GET request:", error); // Handle any errors
     }
-  }, [pageIndex, pageSize, searchTerm,selectedFilter])
+    finally { setLoading(false) }
+  }, [pageIndex, pageSize, searchTerm, selectedFilter])
 
   useEffect(() => {
     fetchReports()
@@ -120,7 +123,7 @@ export default function AllPatientsReport() {
               {row.original.file_name && <button onClick={() => handleDownloadReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Download
               </button>}
-              {row.original.file_name && <button onClick={()=>handleShareReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+              {row.original.file_name && <button onClick={() => handleShareReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Share
               </button>}
               <button onClick={() => setReportId(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
@@ -136,17 +139,17 @@ export default function AllPatientsReport() {
   const handleShareReport = async (path) => {
     // const pathArray = path.filePath.split('/');
     try {
-        const response = await downloadWrapper(`${adminApiRoutes.downloadReport}/${path.id}`);
-        const blob = await response.blob();
+      const response = await downloadWrapper(`${adminApiRoutes.downloadReport}/${path.id}`);
+      const blob = await response.blob();
 
-        const blobUrl = URL.createObjectURL(blob);
-        window.open(blobUrl, '_blank');
+      const blobUrl = URL.createObjectURL(blob);
+      window.open(blobUrl, '_blank');
 
-        toast.success("Report opened successfully!");
+      toast.success("Report opened successfully!");
     } catch (error) {
-        toast.error(error.message || "Failed to open report.");
+      toast.error(error.message || "Failed to open report.");
     }
-};
+  };
 
 
   return (
@@ -167,20 +170,20 @@ export default function AllPatientsReport() {
             </select>
 
             <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 pe-5 max-w-[280px] w-full">
-            <Image
-              src="/images/search.svg"
-              alt="search-icon"
-              width={16}
-              height={16}
-            />
-            <input
-               type='text'
-               placeholder={t('searchReportText')}
-               value={searchTerm}
-               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full text-base	pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
-            />
-          </div>
+              <Image
+                src="/images/search.svg"
+                alt="search-icon"
+                width={16}
+                height={16}
+              />
+              <input
+                type='text'
+                placeholder={t('searchReportText')}
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full text-base	pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
+              />
+            </div>
           </div>
         )}
 
@@ -194,6 +197,7 @@ export default function AllPatientsReport() {
             onPageChange={handlePageChange}
             showPagination={true}
             totalRecords={totalRecords}
+            loading={loading}
           />
         </div>
       </div>

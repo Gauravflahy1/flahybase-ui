@@ -22,6 +22,7 @@ export default function Dashboard() {
   const [data, setData] = useState([]);
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
   const [reportId, setReportId] = useState(null);
+  const [loading, setLoading] = useState(false);
   const [specimen, setSpecimen] = useState("");
   const t = useTranslations("AdminDashboard");
   const specimenColumnsT = useTranslations("AdminDashboard.specimenColumns");
@@ -32,11 +33,15 @@ export default function Dashboard() {
   }, []);
 
   const fetchAdminDashboard = async () => {
+    setLoading(true)
     try {
       const data = await fetchWrapper(adminApiRoutes.dashboard);
       setData(data);
     } catch (error) {
       console.error("Error during GET request:", error);
+    }
+    finally {
+      setLoading(false)
     }
   };
 
@@ -93,20 +98,20 @@ export default function Dashboard() {
       toast.error(error.message || "Failed to delete.");
     }
   };
-  
+
   const handleShareReport = async (path) => {
     try {
-        const response = await downloadWrapper(`${adminApiRoutes.downloadReport}/${path?.id}`);
-        const blob = await response.blob();
+      const response = await downloadWrapper(`${adminApiRoutes.downloadReport}/${path?.id}`);
+      const blob = await response.blob();
 
-        const blobUrl = URL.createObjectURL(blob);
-        window.open(blobUrl, '_blank');
+      const blobUrl = URL.createObjectURL(blob);
+      window.open(blobUrl, '_blank');
 
-        toast.success("Report opened successfully!");
+      toast.success("Report opened successfully!");
     } catch (error) {
-        toast.error(error.message || "Failed to open report.");
+      toast.error(error.message || "Failed to open report.");
     }
-};
+  };
 
   const reportColumns = [
     {
@@ -157,9 +162,9 @@ export default function Dashboard() {
                   Download
                 </button>
               )}
-              {row.original.fileName && <button 
-              onClick={() => handleShareReport(row.original)}
-              className="block w-full px-4 py-2 text-left hover:bg-gray-100">
+              {row.original.fileName && <button
+                onClick={() => handleShareReport(row.original)}
+                className="block w-full px-4 py-2 text-left hover:bg-gray-100">
                 Share
               </button>}
               <button
@@ -201,25 +206,25 @@ export default function Dashboard() {
           {
             title: `${t("patientsTitle")}`,
             value: `${data?.totalPatients ?? 0}`,
-            color: "text-green-600",
+            color: "text-[#1BA78F]",
             logoSrc: "/images/dashboard-patient.svg",
           },
           {
             title: `${t("reportsTitle")}`,
             value: `${data?.totalReports ?? 0}`,
-            color: "text-yellow-600",
+            color: "text-[#EAC51E]",
             logoSrc: "/images/dashboard-report.svg",
           },
           {
             title: `${t("partnersTitle")}`,
             value: `${data?.totalPartners ?? 0}`,
-            color: "text-blue-600",
+            color: "text-[#805F08]",
             logoSrc: "/images/dashboard-partners.svg",
           },
           {
             title: `${t("specimenTodayTitle")}`,
             value: `${data?.todaySample ?? 0}`,
-            color: "text-purple-600",
+            color: "text-[#3C338C]",
             logoSrc: "/images/dashboard-specimen.svg",
           },
         ].map((item) => (
@@ -259,6 +264,7 @@ export default function Dashboard() {
           searchTerm={searchSpecimens}
           pageSize={10}
           showPagination={false}
+          loading={loading}
         />
       </div>
 
@@ -274,6 +280,7 @@ export default function Dashboard() {
           searchTerm={searchReports}
           pageSize={4}
           showPagination={false}
+          loading={loading}
         />
       </div>
       <Modal show={showUploadReportModal}>
