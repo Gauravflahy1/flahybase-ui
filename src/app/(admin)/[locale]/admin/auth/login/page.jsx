@@ -17,12 +17,23 @@ import { adminRoutes } from "@/utils/routes";
 
 const validationSchema = Yup.object({
   email: Yup.string()
+    .test(
+      "no-trimmed-spaces",
+      "Email cannot have leading or trailing spaces",
+      (value) => value === value?.trim()
+    )
     .email("Invalid email address")
     .required("Email is required"),
   password: Yup.string()
+    .test(
+      "no-trimmed-spaces",
+      "Password cannot have leading or trailing spaces",
+      (value) => value === value?.trim()
+    )
     .min(6, "Password must be at least 6 characters")
     .required("Password is required"),
 });
+
 
 export default function LoginPage() {
   const t = useTranslations("AdminLogin");
@@ -50,6 +61,7 @@ export default function LoginPage() {
           sessionStorage.setItem("email", email);
           router.replace(adminRoutes.verify2fa);
         } else if (data.token) {
+          toast.success('Login Successful')
           sessionStorage.setItem("email", email);
           setCookieInClient("auth_token", data?.token);
           setCookieInClient("user_type", 'admin');
@@ -61,7 +73,7 @@ export default function LoginPage() {
       } catch (err) {
         toast.error(err.message);
       }
-      finally{
+      finally {
         setIsLoading(false)
       }
     },
@@ -144,7 +156,8 @@ export default function LoginPage() {
             )}
           </div>
 
-          <PrimaryButton type="submit" className="w-full bg-green-600 hover:darkGreen text-white py-2 rounded-lg">
+          <PrimaryButton disabled={isLoading || !formik.isValid}
+            type="submit" className="w-full bg-green-600 hover:darkGreen text-white py-2 rounded-lg">
             {isLoading ? <CircularProgressLoader /> : `${t("loginButtonText")}`}
           </PrimaryButton>
         </form>
