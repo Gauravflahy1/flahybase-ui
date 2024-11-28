@@ -39,9 +39,8 @@ const fetchWrapper = async (url, options = {}) => {
 
   const config = { ...defaultOptions, ...options };
   try {
-    console.log({ fullUrl }, { config });
-
     const response = await fetch(fullUrl, config);
+
     // Check if the response is ok (status code in the range 200-299)
     if (!response.ok) {
       // You can customize the error handling
@@ -52,7 +51,8 @@ const fetchWrapper = async (url, options = {}) => {
 
     // If the response is not a void response (like a POST request), return the JSON
     if (response.status !== 204) {
-      return await response.json();
+      const data = await response.json();
+      return data;
     }
 
     return null; // For responses like 204 No Content

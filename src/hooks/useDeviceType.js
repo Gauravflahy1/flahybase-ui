@@ -1,4 +1,5 @@
 import React from "react";
+import { useSyncExternalStore } from "use-sync-external-store/shim";
 
 export function useMediaQuery(query) {
   const subscribe = React.useCallback(
@@ -12,6 +13,16 @@ export function useMediaQuery(query) {
     },
     [query]
   );
+
+  const getSnapshot = () => {
+    return window.matchMedia(query).matches;
+  };
+
+  const getServerSnapshot = () => {
+    throw Error("useMediaQuery is a client-only hook");
+  };
+
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
 
 export function useDeviceType() {

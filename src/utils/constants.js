@@ -1,42 +1,45 @@
-export const reportsDurationDropdown = ["Current Week", "Today", "Current Month"];
+export const reportsDurationDropdown = [
+  "Current Week",
+  "Today",
+  "Current Month",
+];
 export const pageSizeOptions = [5, 10, 20];
 
 export const loginType = {
-    "otp": 1,
-    "password": 2
-}
+  otp: 1,
+  password: 2,
+};
 
 export const userTypes = {
-    admin: "admin",
-    lab: "organization",
-    user: "user"
-}
+  admin: "admin",
+  lab: "organization",
+  user: "user",
+};
 
-export const weekData = [
-    "Current Week",
-    "Previous Week",
-    "Current Month"
-]
+export const weekData = ["Current Week", "Previous Week", "Current Month"];
 export const gender = [
-    { label: 'Male', value: 'male' },
-    { label: 'Female', value: 'female' },
-    { label: 'Other', value: 'other' }
-]
+  { label: "Male", value: "male" },
+  { label: "Female", value: "female" },
+  { label: "Other", value: "other" },
+];
+
+export const activeTabs = {
+  profile: "profile",
+  changePassword: "change-password",
+};
 
 export const profileTab = "profile";
 export const changePassswordTab = "change-password";
 
-export const phoneCodes = ["+91", "+1", "+44"]
+export const phoneCodes = ["+91", "+1", "+44"];
 
 export const REPORT_TYPE = {
-    onlyReport: 1, // when filling fields manually
-    userAndReport: 2, //when fetching details using flahyID (lookup) 
-}
-
-
+  onlyReport: 1, // when filling fields manually
+  userAndReport: 2, //when fetching details using flahyID (lookup)
+};
 
 // Helper function to format dates
-export const formatDate = (date) => date.toISOString().split('T')[0];
+export const formatDate = (date) => date.toISOString().split("T")[0];
 
 // Get start and end dates for the current week
 export const getCurrentWeekDates = () => {
@@ -50,10 +53,15 @@ export const getCurrentWeekDates = () => {
 // Get start and end dates for the previous week
 export const getPreviousWeekDates = () => {
   const today = new Date();
-  const startOfPreviousWeek = new Date(today.setDate(today.getDate() - today.getDay() - 7));
+  const startOfPreviousWeek = new Date(
+    today.setDate(today.getDate() - today.getDay() - 7)
+  );
   const endOfPreviousWeek = new Date(startOfPreviousWeek);
   endOfPreviousWeek.setDate(endOfPreviousWeek.getDate() + 6);
-  return { start: formatDate(startOfPreviousWeek), end: formatDate(endOfPreviousWeek) };
+  return {
+    start: formatDate(startOfPreviousWeek),
+    end: formatDate(endOfPreviousWeek),
+  };
 };
 
 // Get start and end dates for the current month
@@ -66,17 +74,16 @@ export const getCurrentMonthDates = () => {
 
 // Generate the weekData array with labels and values
 export const weekDataOptions = [
-    {
-      label: "Current Week",
-      value: JSON.stringify(getCurrentWeekDates()),
-    },
-    {
-      label: "Previous Week",
-      value: JSON.stringify(getPreviousWeekDates()),
-    },
-    {
-      label: "Current Month",
-      value: JSON.stringify(getCurrentMonthDates()),
-    },
-  ];
-
+  {
+    label: "Current Week",
+    value: JSON.stringify(getCurrentWeekDates()),
+  },
+  {
+    label: "Previous Week",
+    value: JSON.stringify(getPreviousWeekDates()),
+  },
+  {
+    label: "Current Month",
+    value: JSON.stringify(getCurrentMonthDates()),
+  },
+];

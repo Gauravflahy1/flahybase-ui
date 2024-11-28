@@ -118,7 +118,7 @@ export default function MyData() {
         headers: {
           "Content-Type": "application/json",
           "ngrok-skip-browser-warning": "69420",
-          Authorization: `Bearer ${getCookieInClient("auth.token")}`,
+          Authorization: `Bearer ${getCookieInClient("auth_token")}`,
         },
       })
         .then(async (res) => {

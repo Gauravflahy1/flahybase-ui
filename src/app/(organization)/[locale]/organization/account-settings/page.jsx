@@ -13,9 +13,10 @@ import { getValidPayload } from "@/utils";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { toast } from "react-toastify";
+import { activeTabs } from "@/utils/constants";
 
 export default function AccountSettings() {
-  const [activeTab, setActiveTab] = useState("profile");
+  const [activeTab, setActiveTab] = useState(activeTabs.profile);
   const [loading, setLoading] = useState(false);
   const loggedInUser = JSON.parse(getCookieInClient("user"));
 
@@ -124,14 +125,16 @@ export default function AccountSettings() {
         </div>
         <div className="flex border-b mb-4 w-1/3">
           <button
-            onClick={() => setActiveTab("profile")}
+            onClick={() => setActiveTab(activeTabs.profile)}
             className={`flex-1 text-center p-2 ${
-              activeTab === "profile" ? "border-green-500 border-b-2" : ""
+              activeTab === activeTabs.profile
+                ? "border-green-500 border-b-2"
+                : ""
             }`}
           >
             <span
               className={`inline-flex items-center ${
-                activeTab === "profile"
+                activeTab === activeTabs.profile
                   ? "text-btnPrimaryBg"
                   : "text-lightBlack"
               }`}
@@ -148,16 +151,16 @@ export default function AccountSettings() {
             </span>
           </button>
           <button
-            onClick={() => setActiveTab("change-password")}
+            onClick={() => setActiveTab(activeTabs.changePassword)}
             className={`flex-1 text-center p-2 ${
-              activeTab === "change-password"
+              activeTab === activeTabs.changePassword
                 ? "border-green-500 border-b-2"
                 : ""
             }`}
           >
             <span
               className={`inline-flex items-center ${
-                activeTab === "change-password"
+                activeTab === activeTabs.changePassword
                   ? "text-btnPrimaryBg"
                   : "text-lightBlack"
               }`}
@@ -176,7 +179,7 @@ export default function AccountSettings() {
         </div>
 
         <div className="p-4 flex-1">
-          {activeTab === "profile" && (
+          {activeTab === activeTabs.profile && (
             <form
               onSubmit={profileFormik.handleSubmit}
               className="grid grid-cols-1 md:grid-cols-2 gap-6"
@@ -227,7 +230,7 @@ export default function AccountSettings() {
             </form>
           )}
 
-          {activeTab === "change-password" && (
+          {activeTab === activeTabs.changePassword && (
             <form
               onSubmit={passwordFormik.handleSubmit}
               className="grid grid-cols-1 md:grid-cols-2 gap-6"
