@@ -136,8 +136,8 @@ export default function PatientsList() {
   const handleNewPatient = () => router.push(adminRoutes.addPatient);
 
   return (
-    <div className='h-screen bg-gray-100 p-6'>
-      <div className='bg-white flex justify-between items-center mb-6 shadow-md p-8 rounded-[10px]'>
+    <div className='h-screen bg-gray-100 p-3 sm:p-6'>
+      <div className='bg-white flex justify-between items-center mb-6 shadow-md p-2 sm:p-8 rounded-[10px]'>
         <h1 className='text-xl font-bold text-black'>{t('heading')}</h1>
         <div>
           <PrimaryButton onClick={handleNewPatient}>+ {t('addPatient')}</PrimaryButton>
@@ -149,7 +149,7 @@ export default function PatientsList() {
             <select
               value={selectedFilter}
               onChange={(e) => setSelectedFilter(e.target.value)}
-              className='border rounded px-3 py-2'>
+              className='text-ms px-3 py-2 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none'>
               {weekDataOptions.map((item) => {
                 return <option key={`week-${item.label}`} value={item.value}>{item.label}</option>
               })}

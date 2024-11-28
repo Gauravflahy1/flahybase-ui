@@ -20,6 +20,7 @@ body {
   color: #000000;
   background: #EDEEF1;
   font-family: "Montserrat", serif;
+  overflow-x: hidden;
 }
 
 .display-style {
@@ -71,7 +72,11 @@ input,.select-style{
 }
 .admin-sidebar.sidebarClose {
   width: 55px;
+  min-width: 55px;
   transition: all .35s ease-in-out;
+}
+.admin-sidebar.sidebarClose nav {
+  overflow-x: hidden;
 }
 nav .menuItem img {
   width: 24px;
@@ -96,15 +101,57 @@ nav .menuItem {
 .admin-sidebar .logo-full, .logo-icon {
   margin: 12px 15px 36px 12px;
 }
-
-@media (max-width: 1024px){
-  .admin-sidebar.sidebarClose {
-    width: 0;
+.table-responsive table thead tr {
+  background: #fff !important;
+}
+.table-responsive tbody tr:hover, .table-responsive tbody tr:nth-child(odd):hover {
+  background: #efffee;
 }
 
-.admin-sidebar {
+.table-responsive tbody tr {
+  border: none;
+}
+.table-responsive tbody tr:nth-child(odd) {
+  background: #F9FAFC;
+}
+.table-responsive {
+  border: 1px solid #E0E7ED;
+  border-radius: 5px;
+  overflow: auto;
+  overflow-x: auto;
+}
+.next-prev:hover img {
+  filter: none;
+}
+.table-responsive table {
+  border: none;
+  min-width: 991px;
+  width: 100%;
+}
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height:5px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #ebebeb;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #6d6d6d; 
+}
+
+@media (max-width: 1023px){
+  .admin-sidebar.sidebarClose {
+    min-width: 0;
+    width: 0;
+  }
+
+  .admin-sidebar {
     position: fixed;
     box-shadow: 0px 0px 10px #e1dfdf;
+    z-index: 9;
   }
   .admin-sidebar .sidebar-collapse-btn {
     border-radius: 0 5px 5px 0;
