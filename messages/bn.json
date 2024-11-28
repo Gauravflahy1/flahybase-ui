@@ -167,6 +167,32 @@
           "phone": "ফোন নম্বর ১০ ডিজিট হওয়া উচিত"
         }
       }
-    }
+    },
+        "patientModule": {
+      "download": "ডাউনলোড",
+      "delete": "মুছে ফেলুন",
+      "clickToCapture": "রিপোর্ট ক্যাপচার করতে ক্লিক করুন",
+      "upload": "আপলোড",
+      "checkCameraPermission": "ক্যামেরার অনুমতি চেক করুন",
+      "somethingWentWrong": "কিছু ভুল হয়েছে",
+      "openCameraToClick": "ক্যামেরা খুলুন <br/> এবং রিপোর্ট আপলোড করুন",
+      "noDataYet": "আপনার কোনও তথ্য এখনও যোগ করা হয়নি, আপলোড করতে এখানে ক্লিক করুন",
+      "dropFilesHere": "আপনার ফাইলগুলি এখানে <br /> ফেলুন বা ব্রাউজ করুন",
+      "uploadReport": "রিপোর্ট আপলোড করুন",
+      "AddNewReport": "নতুন রিপোর্ট যোগ করুন",
+      "reportDownloadedSuccessfully": "রিপোর্ট সফলভাবে ডাউনলোড হয়েছে!",
+      "enterLoginDetails": "রোগী প্যানেলে প্রবেশ করার জন্য আপনার লগইন তথ্য দিন।",
+      "continue": "চালিয়ে যান",
+      "reportId": "রিপোর্ট আইডি",
+      "phoneNumber": "ফোন নম্বর",
+      "enterReportId": "রিপোর্ট আইডি / ফোন নম্বর দিন",
+      "reportIdRequired": "রিপোর্ট আইডি বা ফোন নম্বর প্রয়োজন",
+      "enterOtp": "ওটিপি দিন",
+      "enterPhoneNumber": "অনুগ্রহ করে ফোন নম্বর দিন।",
+      "enterValidNumber": "অনুগ্রহ করে বৈধ নম্বর দিন। এতে অন্তত {number} সংখ্যা থাকতে হবে।",
+      "checktermAndCondition": "অগ্রসর হতে টার্মস এবং কন্ডিশন চেক করুন।"
+      }
+    
+    
   }
   

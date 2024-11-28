@@ -110,7 +110,7 @@ export default function TableComponent({
                     {loading ? (
                       <CircularProgressLoader color="green" />
                     ) : (
-                      "No Data Found."
+                      t("noDataFound")
                     )}
                   </td>
                 </tr>

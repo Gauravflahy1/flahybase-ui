@@ -42,6 +42,30 @@
       "specimensTableheading": "ਨਵੀਂ ਨਮੂਨੇ",
       "reportsTableHeading": "ਤਾਜ਼ਾ ਅਪਲੋਡ ਟੈਸਟ ਰਿਪੋਰਟਾਂ",
       "searchText": "ਖੋਜੋ"
-    }
+    },
+    "patientModule": {
+    "download": "ਡਾਊਨਲੋਡ ਕਰੋ",
+    "delete": "ਹਟਾਓ",
+    "clickToCapture": "ਰਿਪੋਰਟ ਕੈਪਚਰ ਕਰਨ ਲਈ ਕਲਿੱਕ ਕਰੋ",
+    "upload": "ਅਪਲੋਡ ਕਰੋ",
+    "checkCameraPermission": "ਕੈਮਰਾ ਪਰਵਾਨਗੀ ਦੀ ਜਾਂਚ ਕਰੋ",
+    "somethingWentWrong": "ਕੁਝ ਗਲਤ ਹੋਇਆ ਹੈ",
+    "openCameraToClick": "ਕੈਮਰਾ ਖੋਲ੍ਹੋ <br/> ਅਤੇ ਰਿਪੋਰਟ ਅਪਲੋਡ ਕਰੋ",
+    "noDataYet": "ਤੁਹਾਡੇ ਕੋਲ ਹੁਣ ਤੱਕ ਕੋਈ ਡਾਟਾ ਨਹੀਂ ਹੈ, ਅਪਲੋਡ ਕਰਨ ਲਈ ਇੱਥੇ ਕਲਿੱਕ ਕਰੋ",
+    "dropFilesHere": "ਆਪਣੀਆਂ ਫਾਈਲਾਂ ਇੱਥੇ <br /> ਛੱਡੋ ਜਾਂ ਬ੍ਰਾਊਜ਼ ਕਰੋ",
+    "uploadReport": "ਰਿਪੋਰਟ ਅਪਲੋਡ ਕਰੋ",
+    "AddNewReport": "ਨਵੀਂ ਰਿਪੋਰਟ ਜੋੜੋ",
+    "reportDownloadedSuccessfully": "ਰਿਪੋਰਟ ਸਫਲਤਾਪੂਰਵਕ ਡਾਊਨਲੋਡ ਹੋ ਗਈ!",
+    "enterLoginDetails": "ਪੇਸ਼ੈਂਟ ਪੈਨਲ ਤੱਕ ਪਹੁੰਚ ਕਰਨ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੀ ਲੌਗਿਨ ਜਾਣਕਾਰੀ ਦਾਖਲ ਕਰੋ।",
+    "continue": "ਜਾਰੀ ਰੱਖੋ",
+    "reportId": "ਰਿਪੋਰਟ ਆਈਡੀ",
+    "phoneNumber": "ਫੋਨ ਨੰਬਰ",
+    "enterReportId": "ਰਿਪੋਰਟ ਆਈਡੀ / ਫੋਨ ਨੰਬਰ ਦਾਖਲ ਕਰੋ",
+    "reportIdRequired": "ਰਿਪੋਰਟ ਆਈਡੀ ਜਾਂ ਫੋਨ ਨੰਬਰ ਲਾਜ਼ਮੀ ਹੈ",
+    "enterOtp": "ਓਟੀਪੀ ਦਾਖਲ ਕਰੋ",
+    "enterPhoneNumber": "ਕਿਰਪਾ ਕਰਕੇ ਫੋਨ ਨੰਬਰ ਦਾਖਲ ਕਰੋ।",
+    "enterValidNumber": "ਕਿਰਪਾ ਕਰਕੇ ਇੱਕ ਵੈਧ ਨੰਬਰ ਦਾਖਲ ਕਰੋ। ਇਸ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ {number} ਅੰਕ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।",
+    "checktermAndCondition": "ਆਗੇ ਵਧਣ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਟਰਮਸ ਅਤੇ ਸ਼ਰਤਾਂ ਦੀ ਜਾਂਚ ਕਰੋ।"
+  }
   }
   

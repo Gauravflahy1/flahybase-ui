@@ -12,17 +12,17 @@ import { useState } from "react";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { patientRoutes } from "@/utils/routes";
 import { loginType } from "@/utils/constants";
-
-const validationSchema = Yup.object({
-  reportIdOrPhone: Yup.string().required(
-    "Report ID or Phone Number is required"
-  ),
-});
+import { useTranslations } from "next-intl";
 
 export default function LoginPage({ setReportLogin }) {
+  const t = useTranslations();
   const currentYear = new Date().getFullYear();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
+
+  const validationSchema = Yup.object({
+    reportIdOrPhone: Yup.string().required(t("patientModule.reportIdRequired")),
+  });
   const formik = useFormik({
     initialValues: {
       reportIdOrPhone: "",
@@ -42,7 +42,6 @@ export default function LoginPage({ setReportLogin }) {
           setReportLogin(true);
           return;
         }
-
         if (data?.errors) {
           toast.error(data.errors[0]?.message);
           return;
@@ -71,16 +70,16 @@ export default function LoginPage({ setReportLogin }) {
   return (
     <div>
       <p className="text-sm text-gray-500 mb-6 ">
-        Please enter your login details to access the patient panel.
+        {t("patientModule.enterLoginDetails")}
       </p>
       <form onSubmit={formik.handleSubmit} className="space-y-4">
         <div className="text-left mb-3">
           <label className="text-13 font-semibold text-lightBlack">
-            Report Id/Phone Number
+            {`${t("patientModule.reportId")}/${t("patientModule.phoneNumber")}`}
           </label>
           <input
             type="text"
-            placeholder="Enter Report ID / Phone Number"
+            placeholder={t("patientModule.enterReportId")}
             className="border border-textGray rounded-md px-4 py-2 w-full mt-1 focus:outline-none"
             {...formik.getFieldProps("reportIdOrPhone")}
           />
@@ -95,7 +94,7 @@ export default function LoginPage({ setReportLogin }) {
           type="submit"
           className="w-full bg-green-600 text-white py-2 rounded-lg"
         >
-          {isLoading ? <CircularProgressLoader /> : "Continue"}
+          {isLoading ? <CircularProgressLoader /> : t("patientModule.continue")}
         </PrimaryButton>
       </form>
     </div>

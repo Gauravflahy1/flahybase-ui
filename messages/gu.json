@@ -1,1 +1,26 @@
-{}
+{
+    "patientModule": {
+    "download": "ડાઉનલોડ કરો",
+    "delete": "કાઢી નાખો",
+    "clickToCapture": "રિપોર્ટ કૅપ્ચર કરવા ક્લિક કરો",
+    "upload": "અપલોડ કરો",
+    "checkCameraPermission": "કેમેરાની પરવાનગી ચકાસો",
+    "somethingWentWrong": "કાંઇક ખોટું થયું છે",
+    "openCameraToClick": "કેમેરા ખોલો <br/> અને રિપોર્ટ અપલોડ કરો",
+    "noDataYet": "તમારા પાસેથી કોઈ ડેટા હજી સુધી ઉમેરવામાં આવ્યો નથી, અપલોડ કરવા માટે અહીં ક્લિક કરો",
+    "dropFilesHere": "તમારા ફાઇલ્સ અહીં <br /> નાખો અથવા બ્રાઉઝ કરો",
+    "uploadReport": "રિપોર્ટ અપલોડ કરો",
+    "AddNewReport": "નવો રિપોર્ટ ઉમેરો",
+    "reportDownloadedSuccessfully": "રિપોર્ટ સફળતાપૂર્વક ડાઉનલોડ થયો!",
+    "enterLoginDetails": "પેશન્ટ પેનલ સુધી પ્રવેશ માટે તમારી લોગિન વિગતો દાખલ કરો.",
+    "continue": "ચાલુ રાખો",
+    "reportId": "રિપોર્ટ આઈડી",
+    "phoneNumber": "ફોન નંબર",
+    "enterReportId": "રિપોર્ટ આઈડી / ફોન નંબર દાખલ કરો",
+    "reportIdRequired": "રિપોર્ટ આઈડી અથવા ફોન નંબર જરૂરી છે",
+    "enterOtp": "ઓટિપિ દાખલ કરો",
+    "enterPhoneNumber": "કૃપા કરીને ફોન નંબર દાખલ કરો.",
+    "enterValidNumber": "કૃપા કરીને માન્ય નંબર દાખલ કરો. તેમાં ઓછામાં ઓછા {number} આંકડાઓ હોવા જોઈએ.",
+    "checktermAndCondition": "આગળ વધવા માટે ટર્મ્સ અને શરતો ચકાસો."
+  }
+}

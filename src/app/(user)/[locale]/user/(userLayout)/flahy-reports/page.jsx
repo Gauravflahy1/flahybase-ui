@@ -7,13 +7,15 @@ import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import Image from "next/image";
 import { patientApiRoutes } from "@/api/apiRoutes";
-import { weekData } from "@/utils/constants";
+import { weekFilterData } from "@/utils/constants";
 import { useRouter } from "next/navigation";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
+import { useTranslations } from "use-intl";
 
 export default function FlahyRecoveryReports() {
   // local states
   const router = useRouter();
+  const t = useTranslations();
   const [searchTerm, setSearchTerm] = useState("");
   const [reportList, setreportList] = useState([]);
   const [totalRecords, setTotalRecords] = useState(0);
@@ -23,6 +25,8 @@ export default function FlahyRecoveryReports() {
   const [pageSize, setPageSize] = useState(10);
   const [pageIndex, setPageIndex] = useState(1);
   const [loading, setLoading] = useState(false);
+
+  const weeklyFilterDropDownData = weekFilterData(t);
 
   // columns for report list table
   const columns = [
@@ -83,6 +87,7 @@ export default function FlahyRecoveryReports() {
   useEffect(() => {
     fetchReports();
   }, [pageIndex]);
+
   //functions
 
   // function to fecth all reports
@@ -150,7 +155,7 @@ export default function FlahyRecoveryReports() {
       // Convert the response to a Blob
       const blob = await response.blob();
       downloadBlob(blob, path.fileName);
-      toast.success("Report downloaded successfully!");
+      toast.success(t("patientModule.reportDownloadedSuccessfully"));
     } catch (error) {
       toast.error(error.message || "Failed to delete.");
     }
@@ -167,10 +172,10 @@ export default function FlahyRecoveryReports() {
               onChange={(e) => setSelectedFilter(e.target.value)}
               className="border rounded px-3 py-2"
             >
-              {weekData.map((item) => {
+              {weeklyFilterDropDownData.map((filter, index) => {
                 return (
-                  <option key={item} value={item}>
-                    {item}
+                  <option key={`${index}-weekFilter`} value={filter}>
+                    {filter}
                   </option>
                 );
               })}

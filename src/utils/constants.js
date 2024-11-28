@@ -9,6 +9,10 @@ export const loginType = {
   otp: 1,
   password: 2,
 };
+export const phoneNumberValidation = {
+  minLength: 10,
+  maxLength: 13,
+};
 
 export const userTypes = {
   admin: "admin",
@@ -17,6 +21,14 @@ export const userTypes = {
 };
 
 export const weekData = ["Current Week", "Previous Week", "Current Month"];
+export const weekFilterData = (t) => {
+  return [
+    t("AdminPatients.selectOptions.currentWeek"),
+    t("AdminPatients.selectOptions.previousWeek"),
+    t("AdminPatients.selectOptions.currentMonth"),
+    ,
+  ];
+};
 export const gender = [
   { label: "Male", value: "male" },
   { label: "Female", value: "female" },

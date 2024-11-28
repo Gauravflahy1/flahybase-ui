@@ -1,1 +1,24 @@
-{}
+{ "patientModule": {
+    "download": "ڈاؤن لوڈ کریں",
+    "delete": "حذف کریں",
+    "clickToCapture": "رپورٹ کیپچر کرنے کے لئے کلک کریں",
+    "upload": "اپ لوڈ کریں",
+    "checkCameraPermission": "کیمرا اجازت چیک کریں",
+    "somethingWentWrong": "کچھ غلط ہوگیا ہے",
+    "openCameraToClick": "رپورٹ اپ لوڈ کرنے کے لئے کیمرہ کھولیں <br/> اور رپورٹ اپ لوڈ کریں",
+    "noDataYet": "آپ نے ابھی تک کوئی ڈیٹا شامل نہیں کیا، اپ لوڈ کرنے کے لئے یہاں کلک کریں",
+    "dropFilesHere": "اپنے فائلز یہاں <br /> چھوڑیں یا براؤز کریں",
+    "uploadReport": "رپورٹ اپ لوڈ کریں",
+    "AddNewReport": "نیا رپورٹ شامل کریں",
+    "reportDownloadedSuccessfully": "رپورٹ کامیابی سے ڈاؤن لوڈ ہوگئی!",
+    "enterLoginDetails": "مریض پینل تک رسائی کے لئے براہ کرم اپنے لاگ ان کی تفصیلات داخل کریں۔",
+    "continue": "جاری رکھیں",
+    "reportId": "رپورٹ آئی ڈی",
+    "phoneNumber": "فون نمبر",
+    "enterReportId": "رپورٹ آئی ڈی / فون نمبر درج کریں",
+    "reportIdRequired": "رپورٹ آئی ڈی یا فون نمبر درکار ہے",
+    "enterOtp": "او ٹی پی درج کریں",
+    "enterPhoneNumber": "براہ کرم فون نمبر درج کریں۔",
+    "enterValidNumber": "براہ کرم ایک درست نمبر درج کریں۔ اس میں کم از کم {number} اعداد ہونے چاہئیں۔",
+    "checktermAndCondition": "آگے بڑھنے کے لئے براہ کرم شرائط و ضوابط چیک کریں۔"
+  }}
