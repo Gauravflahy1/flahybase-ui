@@ -179,7 +179,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
   };
 
   return (
-    <div className='text-black fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center p-4'>
+    <div className='text-black fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4'>
       <div className='bg-white rounded-lg w-full max-w-3xl p-6 shadow-lg'>
         {/* Header */}
         <div className='flex justify-between items-center border-b pb-4'>
