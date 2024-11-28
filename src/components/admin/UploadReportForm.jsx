@@ -6,7 +6,7 @@ import SecondaryButton from "@/ui/buttons/SecondaryButton";
 import TertiaryButton from "@/ui/buttons/TertiaryButton";
 import Select from "@/ui/form/Select";
 import Image from "next/image";
-import { gender } from "@/utils/constants";
+import { gender, REPORT_TYPE } from "@/utils/constants";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import fetchWrapper from "@/api/fetchWrapper";
@@ -79,7 +79,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
   const createReport = async (values) => {
 
     const { cancerId, specimenId, ...filterValues } = values
-    const payload = {...{report_type: 2, cancer_id: cancerId},...filterValues}
+    const payload = { ...{ report_type: REPORT_TYPE.userAndReport, cancer_id: cancerId }, ...filterValues }
     try {
       const response = await fetch(
         `${API_BASE_URL}${adminApiRoutes.createReport}`,
@@ -100,6 +100,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
     try {
       const formdata = new FormData();
       formdata.append("file", files[0]);
+      formdata.append('report_type', REPORT_TYPE.onlyReport)
       const response = await fetch(
         `${API_BASE_URL}${adminApiRoutes.uploadReport}/${reportId}`,
         {
@@ -145,8 +146,8 @@ export default function UploadTestReportForm({ onClose, specimen }) {
       toast.success(response.message);
       // Ensure response exists and set state accordingly
       if (data) {
-        const userinfo = data?.user?.users_info
-      
+        const userInfo = data?.user?.users_info
+
         // Use Formik's `setValues` to update form fields
         personalInfoFormik.setValues({
           ...personalInfoFormik.values,
