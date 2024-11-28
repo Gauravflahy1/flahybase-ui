@@ -23,6 +23,7 @@ module.exports = {
         lightGray: "#EDEEF1",
         gray: "#EBF0F4",
         textLight: "#717B87",
+        inputBorder: "#E4E9F4",       
         
       },
       fontSize: {
