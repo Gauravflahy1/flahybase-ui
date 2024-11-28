@@ -79,7 +79,7 @@ export default function Dashboard() {
       Cell: ({ row }) => (
         <div
           onClick={() => handleModalToggle(row?.original)}
-          className="text-green-600"
+          className="text-green-600 cursor-pointer"
         >
           + {t("reportText")}
         </div>

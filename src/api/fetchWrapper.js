@@ -27,6 +27,7 @@ const fetchWrapper = async (url, options = {}) => {
     method: "GET", // Default method
     headers: {
       "Content-Type": "application/json",
+      "ngrok-skip-browser-warning": "69420",
       // Add authToken if available
       ...(authToken
         ? { Authorization: `Bearer ${authToken}` }
