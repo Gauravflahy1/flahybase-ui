@@ -6,13 +6,14 @@ import SecondaryButton from "@/ui/buttons/SecondaryButton";
 import TertiaryButton from "@/ui/buttons/TertiaryButton";
 import Select from "@/ui/form/Select";
 import Image from "next/image";
-import { gender} from "@/utils/constants";
+import { gender } from "@/utils/constants";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import fetchWrapper from "@/api/fetchWrapper";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import { adminRoutes } from "@/utils/routes";
 import { toast } from "react-toastify";
+import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 // Validation schema for Personal Info Form
 const personalInfoValidationSchema = Yup.object({
   specimenId: Yup.string().required("Specimen ID is required"),
@@ -20,12 +21,11 @@ const personalInfoValidationSchema = Yup.object({
   last_name: Yup.string().required("Last name is required"),
   email: Yup.string().email("Invalid email address").required("Email is required"),
   gender: Yup.string().required("Gender is required"),
-  cancerType: Yup.string().required("Cancer Type is required"),
+  cancerId: Yup.string().required("Cancer Type is required"),
   date_of_birth: Yup.date().max(new Date(), 'Please select valid date').required("Date of birth is required"),
   contact: Yup.string()
     .matches(/^\d{10}$/, "Enter valid Phone No.")
     .required("Phone No. is requried"),
-  partner: Yup.string().required("Commercial Partner is required"),
   // File validation schema
   "Files": Yup.array()
     .min(1, "At least one file is required")
@@ -35,14 +35,18 @@ const personalInfoValidationSchema = Yup.object({
 export default function UploadTestReportForm({ onClose, specimen }) {
   const [files, setFiles] = useState([]);
   const [cancerTypes, setCancerTypes] = useState([]);
-  const [lookupFields, setLookupFields] = useState(false);  
+  const [reportId, setReportId] = useState('');
+  const [lookupFields, setLookupFields] = useState(true);
+  const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
+
+  const Authorization = `Bearer ${getCookieInClient("auth_token")}`
 
   // Fetch cancer types on component mount
   useEffect(() => {
     const fetchCancerTypes = async () => {
       try {
         const data = await fetchWrapper(adminApiRoutes.getCancerType);
-        setCancerTypes(data?.data || []); // Handle undefined `data`
+        setCancerTypes(data?.data || []); // Handle undefined data
       } catch (error) {
         console.error("Error fetching cancer types:", error);
       }
@@ -61,7 +65,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
 
     if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
       const droppedFiles = Array.from(e.dataTransfer.files);
-      setFiles((prevFiles) => [...prevFiles, ...droppedFiles]);
+      setFiles((prevFiles) => [...droppedFiles]);
       e.dataTransfer.clearData();
     }
   };
@@ -69,44 +73,61 @@ export default function UploadTestReportForm({ onClose, specimen }) {
   const handleFileChange = (e) => {
     const selectedFiles = Array.from(e.target.files);
     personalInfoFormik.setFieldValue("Files", selectedFiles);  // Update Formik state
-    setFiles((prevFiles) => [...prevFiles, ...selectedFiles]);
+    setFiles((prevFiles) => [...selectedFiles]);
   };
 
-  const uploadFile = async (values) => {
-    // const formdata = new FormData();
-    // const formData = formdata.append("file", values[0], 'hello.pdf');
-    // try {
-    //   const data = await fetchWrapper(`${adminRoutes.uploadReport}/${specimen?.reportId}`, {
-    //     method: "POST",
-    //     body: formData
-    //   });
-    // } catch (error) {
-    //   console.error("Error uploading:", error);
-    // }
+  const createReport = async (values) => {
+
+    const { cancerId, specimenId, ...filterValues } = values
+    const payload = {...{report_type: 2, cancer_id: cancerId},...filterValues}
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}${adminApiRoutes.createReport}`,
+        {
+          method: "POST",
+          body: JSON.stringify(payload),
+          headers: {
+            "Content-Type": "application/json",
+            Authorization,
+          },
+        }
+      )
+    } catch (error) {
+      console.error(error)
+    }
+  }
+  const updateReport = async (values) => {
+    try {
+      const formdata = new FormData();
+      formdata.append("file", files[0]);
+      const response = await fetch(
+        `${API_BASE_URL}${adminApiRoutes.uploadReport}/${reportId}`,
+        {
+          method: "PUT",
+          body: formdata,
+          headers: {
+            Authorization,
+          },
+        }
+      )
+    }
+    catch (error) {
+      console.error(error)
+    }
   }
   // Formik hook for Personal Info form
   const personalInfoFormik = useFormik({
     initialValues: {
       specimenId: specimen ? specimen?.specimenId : "",
-      first_name: specimen ? specimen?.user?.first_name : "",
-      middle_name: specimen ? (specimen?.user?.middle_name ?? "") : "",
-      last_name: specimen ? specimen?.user?.last_name : "",
-      contact: specimen ? specimen?.user?.contact : "",
-      email: specimen ? specimen?.user?.email : "",
-      gender: specimen ? specimen?.user?.gender : "",
-      cancerType: specimen ? specimen?.cancerId : "",
-      date_of_birth: specimen ? specimen?.user?.date_of_birth : "",
-      partner: specimen ? specimen?.partner : "",
-      "Files": [],
     },
     validationSchema: personalInfoValidationSchema,
-    onSubmit: async (values) => {
-      uploadFile(values.Files)
+    onSubmit: (values) => {
+      !specimen?.specimenId ? createReport(values) : updateReport(values)
     },
   });
 
   const handleLookup = async () => {
-    const specimenId = specimen ?specimen?.specimenId : personalInfoFormik.values.specimenId
+    const specimenId = specimen ? specimen?.specimenId : personalInfoFormik.values.specimenId;
     try {
       // Ensure `Specimen ID` is valid
       if (!specimenId) {
@@ -114,27 +135,37 @@ export default function UploadTestReportForm({ onClose, specimen }) {
       }
 
       // Await the `fetchWrapper` response
-      const { data } = await fetchWrapper(`/api/report/filter/${specimenId}`);
-
+      const response = await fetchWrapper(`${adminApiRoutes.reportFilter}/${specimenId}`);
+      const data = response.data
+      if (response.errors) {
+        setLookupFields(false);
+        toast.error(response.errors[0]?.message);
+        return;
+      }
+      toast.success(response.message);
       // Ensure response exists and set state accordingly
       if (data) {
+        const userinfo = data?.user?.users_info
+      
         // Use Formik's `setValues` to update form fields
-        formik.setValues({
-          first_name: data.first_name || "",
-          cancer_id: data.cancer_id || "",
-          middle_name: data.middle_name || "",
-          last_name: data.last_name || "",
-          email: data.email || "",
-          gender: data.gender || "",
-          dob: data.date_of_birth || "",
-          description: data.description || "",
+        personalInfoFormik.setValues({
+          ...personalInfoFormik.values,
+          first_name: userInfo?.first_name || "",
+          middle_name: userInfo?.middle_name || "",
+          last_name: userInfo?.last_name || "",
+          email: data?.user?.email || "",
+          contact: data?.user?.contact || "",
+          gender: userInfo?.gender || "",
+          cancerId: data?.sample?.cancerId || "",
+          date_of_birth: data?.date_of_birth || "",
         });
+        setReportId(data?.reportId)
       }
-      setLookupFields(true);
-      toast.success('Flahy User details fetched successfully')
+      setLookupFields(false);
+      // toast.success("Flahy User details fetched successfully");
     } catch (error) {
       // Optionally, display an error message to the user
-      toast.success(error.message || 'Unable to fetch Flahy User details')
+      toast.error(error.message || "Unable to fetch Flahy User details");
     }
   };
 
@@ -189,16 +220,16 @@ export default function UploadTestReportForm({ onClose, specimen }) {
           <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
             <div>
               <Select
-                name="cancerType"
+                name="cancerId"
                 label="Cancer Type"
                 disabled={lookupFields}
                 options={cancerTypes?.map((item) => { return { label: item.name, value: item.id } })}
-                value={personalInfoFormik.values.cancerType}
+                value={personalInfoFormik.values.cancerId}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
-              {personalInfoFormik.touched.cancerType && personalInfoFormik.errors.cancerType && (
-                <div className='text-red-500 text-sm'>{personalInfoFormik.errors.cancerType}</div>
+              {personalInfoFormik.touched.cancerId && personalInfoFormik.errors.cancerId && (
+                <div className='text-red-500 text-sm'>{personalInfoFormik.errors.cancerId}</div>
               )}
             </div>
             <div>
@@ -231,10 +262,10 @@ export default function UploadTestReportForm({ onClose, specimen }) {
                     options={phoneCodes}
                   />
                 </div> */}
-                <input 
-                
-                name="contact"
-                label="Enter Contact"
+                <input
+
+                  name="contact"
+                  label="Enter Contact"
                   type='text'
                   placeholder='Phone No.'
                   disabled={lookupFields}
@@ -268,6 +299,9 @@ export default function UploadTestReportForm({ onClose, specimen }) {
                 name='middle_name'
                 label='Middle Name'
                 placeholder='Middle Name'
+                value={personalInfoFormik.values.middle_name}
+                onChange={personalInfoFormik.handleChange}
+                onBlur={personalInfoFormik.handleBlur}
                 disabled={lookupFields}
                 type='text'
               />
@@ -323,7 +357,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
           </div>
 
           {/* Commercial Partner Fields */}
-          <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+          {/* <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
             <div>
               <InputField
                 name='partner'
@@ -339,7 +373,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
                 <div className='text-red-500 text-sm'>{personalInfoFormik.errors.partner}</div>
               )}
             </div>
-            {/* <div>
+            <div>
               <InputField
                 name='Commercial Partner Email'
                 type='email'
@@ -350,8 +384,8 @@ export default function UploadTestReportForm({ onClose, specimen }) {
               {personalInfoFormik.touched["Commercial Partner Email"] && personalInfoFormik.errors["Commercial Partner Email"] && (
                 <div className='text-red-500 text-sm'>{personalInfoFormik.errors["Commercial Partner Email"]}</div>
               )}
-            </div> */}
-          </div>
+            </div>
+          </div> */}
 
           {/* File Upload Section */}
           <div
@@ -362,6 +396,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
             <input
               type="file"
               // multiple
+              accept=".pdf"
               onChange={handleFileChange}
               className="hidden"
               id="fileInput"
@@ -373,26 +408,28 @@ export default function UploadTestReportForm({ onClose, specimen }) {
                 width={50}
                 height={50}
               />
-              <p className="text-green-700 mt-1">Drop your files here or browse</p>
+              {files.length > 0 ? (
+                <ul className="mt-4 text-sm text-gray-700">
+                  {files.map((file, index) => (
+                    <li key={`file-${index}`} className="truncate">
+                      {file.name}
+                    </li>
+                  ))}
+                </ul>
+              ) :
+
+                <p className="text-green-700 mt-1">Drop your files here or browse</p>
+              }
             </label>
           </div>
           {personalInfoFormik.touched.Files && personalInfoFormik.errors.Files && (
             <div className="text-red-500 text-sm">{personalInfoFormik.errors.Files}</div>
           )}
-          {files.length > 0 && (
-            <ul className="mt-4 text-sm text-gray-700">
-              {files.map((file, index) => (
-                <li key={`file-${index}`} className="truncate">
-                  {file.name}
-                </li>
-              ))}
-            </ul>
-          )}
 
           {/* Buttons */}
           <div className='w-full flex justify-end space-x-4 mt-6'>
-            <PrimaryButton type="submit" className='w-[120px]'>Save</PrimaryButton>
-            <TertiaryButton type="submit" className='w-[140px]'>Save & Notify</TertiaryButton>
+            <PrimaryButton disabled={lookupFields} type="submit" className='w-[120px]'>Save</PrimaryButton>
+            <TertiaryButton disabled={lookupFields} type="submit" className='w-[140px]'>Save & Notify</TertiaryButton>
           </div>
         </form>
       </div>

@@ -1,10 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
+import { adminApiRoutes } from "@/api/apiRoutes";
+import fetchWrapper from "@/api/fetchWrapper";
 
 export default function Notification({ notificationData }) {
     const [isOpen, setIsOpen] = useState(false);
+
+    const readNotifications = async () => {
+        await fetchWrapper(adminApiRoutes.readNotification)
+    }
 
     return (
         <div className="bg-[#FFF8E1] h-9 w-9 rounded-md flex items-center justify-center cursor-pointer">
@@ -12,7 +18,7 @@ export default function Notification({ notificationData }) {
             <button
                 onClick={() => setIsOpen(!isOpen)}
             >
-                <span className="bg-[#D8E8D4] h-9 w-9 rounded-md flex items-center justify-center cursor-pointer">
+                <span onClick={readNotifications} className="bg-[#D8E8D4] h-9 w-9 rounded-md flex items-center justify-center cursor-pointer">
                     <Image src={"/bellIcon.svg"} alt="bell" width={17} height={21} />
                 </span>
             </button>
