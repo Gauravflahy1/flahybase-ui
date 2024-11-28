@@ -25,15 +25,18 @@ export default function PatientsList() {
   const [selectedFilter, setSelectedFilter] = useState(initialFilter);
   const [isClient, setIsClient] = useState(false);
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
+  const [loading, setLoading] = useState(false);
   const [pageSize, setPageSize] = useState(10);
   const [pageIndex, setPageIndex] = useState(1);
   const [totalRecords, setTotalRecords] = useState(0);
   const [patientId, setPatientId] = useState(null);
+  const responseTranslation = useTranslations("responses");
 
   useEffect(() => {
     setIsClient(true);
   }, []);
   const fetchPatients = useCallback(async () => {
+    setLoading(true)
   try {
     // Parse selectedFilter to get the start and end dates
     const { start, end } = JSON.parse(selectedFilter);
@@ -47,6 +50,9 @@ export default function PatientsList() {
     setTotalRecords(data?.meta?.total ?? 0);
   } catch (error) {
     console.error("Error during POST request:", error);
+  }
+  finally{
+    setLoading(false)
   }
 }, [pageIndex, pageSize, searchTerm, selectedFilter]);
 
@@ -62,18 +68,18 @@ export default function PatientsList() {
 
   const handleDelete = async () => {
     try {
-     const response = await fetchWrapper(`/api/user/${patientId}`, {
+     const response = await fetchWrapper(`${adminApiRoutes.delete}${patientId}`, {
         method: "DELETE",
       });
       if (response.errors) {
         toast.error(response.errors[0]?.message);
         return;
       }
-      toast.success("Patient deleted successfully!");
+      toast.success(`${responseTranslation('success.deleted', {name: 'Patient'})}`);
       setPatientId(null);
       fetchPatients()
     } catch (error) {
-      toast.error(error.message || "Failed to delete.");
+      toast.error(error.message || `${responseTranslation('error.failedDelete')}`);
     }
   };
 
@@ -180,6 +186,7 @@ export default function PatientsList() {
             onPageSizeChange={handlePageSizeChange}
             onPageChange={handlePageChange}
             showPagination={true}
+            loading={loading}
             totalRecords={totalRecords}
           />
         </div>

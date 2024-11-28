@@ -17,9 +17,10 @@ import { adminRoutes } from "@/utils/routes";
 export default function PatientsList() {
   const router = useRouter()
   const t = useTranslations('AdminPartners')
+  const responseTranslation = useTranslations("responses");
   const partnerColumnT = useTranslations('AdminPartners.AdminPartnersTableColumns')
   const [searchTerm, setSearchTerm] = useState("");
-  const initialFilter = JSON.stringify(getCurrentWeekDates()); 
+  const initialFilter = JSON.stringify(getCurrentWeekDates());
   const [selectedFilter, setSelectedFilter] = useState(initialFilter);
   const [isClient, setIsClient] = useState(false);
   const [data, setData] = useState([]);
@@ -28,12 +29,14 @@ export default function PatientsList() {
   const [pageIndex, setPageIndex] = useState(1);
   const [totalRecords, setTotalRecords] = useState(0);
   const [partnerId, setPartnerId] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     setIsClient(true);
   }, []);
 
   const fetchPartners = useCallback(async () => {
+    setLoading(true)
     const { start, end } = JSON.parse(selectedFilter);
     try {
       const response = await fetchWrapper(
@@ -41,11 +44,12 @@ export default function PatientsList() {
       );
       const data = await response;
       setData(data?.data ?? []);
-      setTotalRecords(data?.meta?.total);
+      setTotalRecords(data?.meta?.total ?? 0);
     } catch (error) {
       console.error("Error during GET request:", error);
     }
-  }, [pageIndex, pageSize, searchTerm,selectedFilter]);
+    finally { setLoading(false) }
+  }, [pageIndex, pageSize, searchTerm, selectedFilter]);
 
   useEffect(() => {
     fetchPartners()
@@ -53,14 +57,14 @@ export default function PatientsList() {
 
   const handleDelete = async () => {
     try {
-      await fetchWrapper(`/api/user/${partnerId}`, {
+      await fetchWrapper(`${adminApiRoutes.delete}${partnerId}`, {
         method: "DELETE",
       });
-      toast.success("Partner deleted successfully!");
+      toast.success(`${responseTranslation('success.deleted', {name: 'Partner'})}`);
       setPartnerId(null);
       fetchPartners()
     } catch (error) {
-      toast.error(error.message || "Failed to delete.");
+      toast.error(error.message || `${responseTranslation('error.failedDelete')}`);
     }
   };
 
@@ -173,6 +177,7 @@ export default function PatientsList() {
           onPageSizeChange={handlePageSizeChange}
           onPageChange={handlePageChange}
           totalRecords={totalRecords}
+          loading={loading}
         />
       </div>
       <Modal

@@ -15,19 +15,29 @@ import { useTranslations } from "next-intl";
 import { setCookieInClient } from "@/utils/functions/getCookieInClient";
 import { adminRoutes } from "@/utils/routes";
 
-const validationSchema = Yup.object({
-  email: Yup.string()
-    .email("Invalid email address")
-    .required("Email is required"),
-  password: Yup.string()
-    .min(6, "Password must be at least 6 characters")
-    .required("Password is required"),
-});
-
 export default function LoginPage() {
   const t = useTranslations("AdminLogin");
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+
+  const validationSchema = Yup.object({
+    email: Yup.string()
+      .test(
+        "no-trimmed-spaces",
+        t('validations.email.noTrimmedSpaces'),
+        (value) => value === value?.trim()
+      )
+      .email(t('validations.email.invalid'))
+      .required(t('validations.email.required')),
+    password: Yup.string()
+      .test(
+        "no-trimmed-spaces",
+        t('validations.password.noTrimmedSpaces'),  
+        (value) => value === value?.trim()
+      )
+      .min(6, t('validations.password.minLength'))
+      .required(t('validations.password.required'))
+  });
 
   const router = useRouter();
   const formik = useFormik({
@@ -50,6 +60,7 @@ export default function LoginPage() {
           sessionStorage.setItem("email", email);
           router.replace(adminRoutes.verify2fa);
         } else if (data.token) {
+          toast.success('Login Successful')
           sessionStorage.setItem("email", email);
           setCookieInClient("auth_token", data?.token);
           setCookieInClient("user_type", 'admin');
@@ -61,7 +72,7 @@ export default function LoginPage() {
       } catch (err) {
         toast.error(err.message);
       }
-      finally{
+      finally {
         setIsLoading(false)
       }
     },
@@ -144,7 +155,8 @@ export default function LoginPage() {
             )}
           </div>
 
-          <PrimaryButton type="submit" className="w-full bg-green-600 hover:darkGreen text-white py-2 rounded-lg">
+          <PrimaryButton disabled={isLoading || !formik.isValid}
+            type="submit" className="w-full bg-green-600 hover:darkGreen text-white py-2 rounded-lg">
             {isLoading ? <CircularProgressLoader /> : `${t("loginButtonText")}`}
           </PrimaryButton>
         </form>
