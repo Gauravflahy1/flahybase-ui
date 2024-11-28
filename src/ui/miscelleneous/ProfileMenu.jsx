@@ -54,20 +54,27 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border">
-          <ul className="py-1">
-            {loggedInUser && (
-              <li>
+        <div className="absolute px-3 right-0 mt-2 w-[253px] bg-white rounded-md shadow-lg border border-gray">
+         <div className="flex items-center gap-3 pt-3">
+            <span className="text-base text-base font-bold min-w-10 w-10 h-10 rounded-full flex justify-center items-center bg-[#75BAD8] text-white leading-7">W</span>
+            <div className="flex flex-col">
+              <span className="text-textLight text-sm font-semibold pb-0 leading-tight">Good Morning,</span>
+              <span className="text-textLight text-sm font-light leading-tight">West Fresno</span>
+            </div>
+          </div>
+          <ul className="py-2">
+            {loggedInUser && (               
+              <li className="border-b border-gray">
                 <button
                   onClick={onAccountSettings}
-                  className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 w-full text-left"
+                  className="flex items-center py-3 text-sm font-medium text-textLight hover:bg-gray-100 w-full text-left"
                 >
                   <Image
                     src="/accountSettings.svg"
                     alt="Account Settings Icon"
-                    width={20}
-                    height={20}
-                    className="mr-3"
+                    width={15}
+                    height={15}
+                    className="mr-2"
                   />
                   {t("accountSettings")}
                 </button>
@@ -76,14 +83,14 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
             <li>
               <button
                 onClick={loggedInUser ? onLogout : handleLogin}
-                className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 w-full text-left"
+                className="flex items-center py-2 text-sm font-medium text-textLight hover:bg-gray-100 w-full text-left"
               >
                 <Image
                   src="/logout.svg"
                   alt="Logout Icon"
-                  width={20}
-                  height={20}
-                  className="mr-3"
+                  width={15}
+                  height={15}
+                  className="mr-2"
                 />
 
                 {loggedInUser ? t("logout") : "login"}

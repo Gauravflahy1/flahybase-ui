@@ -115,8 +115,8 @@ export default function PatientsList() {
             />
           </button>
           {popupVisible === row.index && (
-            <div className="absolute right-0 mt-2 w-32 bg-white border shadow rounded">
-              <button onClick={() => setPartnerId(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
+            <div className="absolute right-0 mt-2 w-32 bg-white border shadow rounded z-10">
+              <button onClick={() => setPartnerId(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100 bg-white">
                 Delete
               </button>
             </div>
@@ -135,19 +135,21 @@ export default function PatientsList() {
 
   return (
     <div className='h-screen bg-gray-100 p-3 sm:p-6'>
-      <div className='bg-white flex justify-between items-center mb-6 shadow-md p-2 sm:p-8 rounded-[10px]'>
+      <div className='bg-white flex justify-between items-center mb-6 p-2 sm:p-7 rounded-[10px]'>
         <h1 className='text-xl font-bold text-black'>{t('heading')}</h1>
         <div>
-          <PrimaryButton onClick={handleNewPartner}>+ {t('addNewpartnerButtonText')}</PrimaryButton>
+          <button className="bg-primary text-white flex items-center justify-center gap-1 px-4 py-[10px] font-semibold whitespace-nowrap w-full text-sm text-white rounded-md hover:bg-darkGreen"  onClick={handleNewPartner}>
+          <Image alt="FashyBase" title="FashyBase" width="13" height="13" class="w-[13px]" src="/images/plus.svg" /> {t('addNewpartnerButtonText')}
+          </button>
         </div>
       </div>
-      <div className='bg-white rounded-[10px] shadow-md p-4'>
+      <div className='bg-white rounded-[10px] p-4'>
         {isClient && (
-          <div className='flex gap-3 items-center bg-white rounded mb-4 text-black'>
+          <div className='flex gap-4 items-center bg-white mb-4 text-black justify-between'>
             <select
               value={selectedFilter}
               onChange={(e) => setSelectedFilter(e.target.value)}
-              className='text-ms px-3 py-2 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none'>
+              className='text-ms px-3 py-2 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer'>
               {weekDataOptions.map((item) => {
                 return <option key={`week-${item.label}`} value={item.value}>{item.label}</option>
               })}

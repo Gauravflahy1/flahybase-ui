@@ -76,7 +76,7 @@ export default function TableComponent({
         <div className="table-responsive">
           <table {...getTableProps()} className="w-full text-left border">
             <thead>
-              {headerGroups.map((headerGroup) => (
+              {headerGroups.map((headerGroup, index) => (
                 <tr
                   {...headerGroup.getHeaderGroupProps()}
                   key={`header-${headerGroup.id}`}
@@ -86,7 +86,7 @@ export default function TableComponent({
                     <th
                       {...column.getHeaderProps()}
                       key={`column-${column.id}`}
-                      className="p-2 font-medium text-[14px] leading-[17.07px] text-[#4B5564]"
+                      className={`p-2 font-medium text-[14px] leading-[17.07px] text-[#4B5564]`}
                     >
                       {column.render("Header")}
                     </th>
@@ -137,7 +137,25 @@ export default function TableComponent({
         </div>
       </div>
       {showPagination && filteredData?.length != 0 && (
-        <>
+        <div className="flex justify-center sm:justify-between gap-2 sm:gap-5 flex-wrap sm:flex-nowrap items-center">
+          {/* Entries per page */}
+          <div className="mt-4 flex justify-end">
+            <label>
+              {t("show")}{" "}
+              <select
+                value={pageSize}
+                onChange={(e) => handlePageSizeChange(Number(e.target.value))}
+                className="rounded p-2 bg-gray focus:outline-none cursor-pointer"
+              >
+                {pageSizeOptions.map((size) => (
+                  <option key={`pagesize-${size}`} value={size}>
+                    {size}
+                  </option>
+                ))}
+              </select>{" "}
+              {t("entries")}
+            </label>
+          </div>
           {/* Pagination Controls */}
           <div className="flex justify-end items-center mt-4 gap-3">
             {/* Previous Page Button */}
@@ -150,8 +168,8 @@ export default function TableComponent({
                 className="invert grayscale hover:filter-none"
                 src="/images/prev.svg"
                 alt="back-arrow"
-                width={12}
-                height={7}
+                width={9}
+                height={5}
               />
             </button>
             {/* Numeric Pagination Buttons */}
@@ -183,31 +201,12 @@ export default function TableComponent({
                 className="invert grayscale hover:filter-none"
                 src="/images/next.svg"
                 alt="back-arrow"
-                width={12}
-                height={7}
+                width={9}
+                height={5}
               />
             </button>
-          </div>
-
-          {/* Entries per page */}
-          <div className="mt-4 flex justify-end">
-            <label>
-              {t("show")}{" "}
-              <select
-                value={pageSize}
-                onChange={(e) => handlePageSizeChange(Number(e.target.value))}
-                className="border rounded p-1"
-              >
-                {pageSizeOptions.map((size) => (
-                  <option key={`pagesize-${size}`} value={size}>
-                    {size}
-                  </option>
-                ))}
-              </select>{" "}
-              {t("entries")}
-            </label>
-          </div>
-        </>
+          </div> 
+        </div>
       )}
     </div>
   );

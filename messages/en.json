@@ -121,7 +121,7 @@
       "previousWeek": "Previous Week",
       "currentMonth": "Current Month"
     },
-    "searchReportText": "Search Specimen ID..."
+    "searchReportText": "Search Specimen ID"
   },
   "AdminPartners": {
     "heading": "All Commercial Partners",
@@ -130,7 +130,7 @@
       "previousWeek": "Previous Week",
       "currentMonth": "Current Month"
     },
-    "searchPartnersText": "Search Phone No...",
+    "searchPartnersText": "Search Phone No",
     "addNewpartnerButtonText": "Add New Partner",
     "AdminPartnersTableColumns": {
       "partner": "Partner",

@@ -86,7 +86,7 @@ export default function AccountSettings() {
 
   return (
     <div className="min-h-screen bg-gray-100 flex flex-col gap-4 p-4 flex justify-center items-center text-black">
-      <div className="flex items-center gap-2 text-black bg-white p-6 border rounded-lg w-full">
+      <div className="flex items-center gap-2 text-black bg-white p-6 rounded-lg w-full">
         <button
           onClick={() => router.back(-1)}
           // className="bg-gray-100 px-3 py-2 border rounded disabled:opacity-50"
@@ -96,32 +96,32 @@ export default function AccountSettings() {
         <div className="text-2xl font-semibold">{t("heading")}</div>
       </div>
       <div className="flex flex-col h-screen bg-white shadow-lg rounded-lg w-full pt-4">
-        <div className="pl-4 flex border-b mb-4">
+        <div className="pl-4 flex border-b border-[#F3F3F3] mb-4 color-lightBlack gap-5 font-medium">
           <button
             onClick={() => setActiveTab("profile")}
             className={`text-center p-2 ${
-              activeTab === profileTab ? "border-green-500 border-b-2" : ""
+              activeTab === profileTab ? "border-primary border-b-4" : "border-transparent border-b-4"
             }`}
           >
             <span className="inline-flex items-center">
               <span className="mr-2">
-                <Image src="/Profile.png" alt="Logo" width={20} height={20} />
+                <Image src="/images/profile.svg" alt="Logo" width={20} height={20} />
               </span>{" "}
               {t("Profile.heading")}
             </span>
           </button>
           <button
             onClick={() => setActiveTab("change-password")}
-            className={`text-center p-2 ${
+            className={`text-center p-2  ${
               activeTab === changePassswordTab
-                ? "border-green-500 border-b-2"
-                : ""
+                ? "border-primary border-b-4"
+                : "border-transparent border-b-4"
             }`}
           >
             <span className="inline-flex items-center">
               <span className="mr-2">
                 <Image
-                  src="/ChangePassword.png"
+                  src="/images/ChangePassword.svg"
                   alt="Logo"
                   width={15}
                   height={15}
@@ -154,10 +154,10 @@ export default function AccountSettings() {
           >
             {() => (
               <Form className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col">
                   <label
                     htmlFor="first_name"
-                    className="block text-sm font-medium text-gray-700"
+                    className="block text-sm font-medium text-lightBlack pb-2"
                   >
                     {t("Profile.form.name")}
                   </label>
@@ -165,18 +165,18 @@ export default function AccountSettings() {
                     name="first_name"
                     type="text"
                     placeholder={t("Profile.namePlaceholder")}
-                    className="border p-2 rounded w-full"
+                    className="font-medium text-sm border p-2 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
                   />
                   <ErrorMessage
                     name="first_name"
                     component="div"
-                    className="text-red-500 text-sm"
+                    className="text-red-500 text-xs font-medium mt-1"
                   />
                 </div>
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col">
                   <label
                     htmlFor="contact"
-                    className="block text-sm font-medium text-gray-700"
+                    className="block text-sm font-medium text-lightBlack pb-2"
                   >
                     {t("Profile.form.phone")}
                   </label>
@@ -184,18 +184,18 @@ export default function AccountSettings() {
                     name="contact"
                     type="text"
                     placeholder={t("Profile.phonePlaceholder")}
-                    className="border p-2 rounded w-full"
+                    className="font-medium text-sm border p-2 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
                   />
                   <ErrorMessage
                     name="contact"
                     component="div"
-                    className="text-red-500 text-sm"
+                    className="text-red-500 text-xs font-medium mt-1"
                   />
                 </div>
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col">
                   <label
                     htmlFor="email"
-                    className="block text-sm font-medium text-gray-700"
+                    className="block text-sm font-medium text-lightBlack pb-2"
                   >
                     {t("Profile.form.email")}
                   </label>
@@ -203,18 +203,18 @@ export default function AccountSettings() {
                     name="email"
                     type="email"
                     placeholder={t("Profile.emailPlaceholder")}
-                    className="border p-2 rounded w-full"
+                    className="font-medium text-sm border p-2 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
                   />
                   <ErrorMessage
                     name="email"
                     component="div"
-                    className="text-red-500 text-sm"
+                    className="text-red-500 text-xs font-medium mt-1"
                   />
                 </div>
                 <div className="md:col-span-2 flex justify-end">
                   <button
                     type="submit"
-                    className="bg-green-500 text-white font-medium px-6 py-2 rounded hover:bg-green-600"
+                    className="bg-primary text-white font-semibold px-6 py-3 rounded-md hover:bg-darkGreen"
                     disabled={isLoading}
                   >
                     {isLoading ? (
@@ -244,10 +244,10 @@ export default function AccountSettings() {
             {() => {
               return (
                 <Form className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
-                  <div className="flex flex-col gap-2">
+                  <div className="flex flex-col">
                     <label
                       htmlFor="current_password"
-                      className="block text-sm font-medium text-gray-700"
+                      className="block text-sm font-medium text-lightBlack pb-2"
                     >
                       {t("ChangePassword.currentPasswordPlaceholder")}
                     </label>
@@ -257,21 +257,21 @@ export default function AccountSettings() {
                       placeholder={t(
                         "ChangePassword.currentPasswordPlaceholder"
                       )}
-                      className="border p-2 rounded w-full"
+                      className="font-medium text-sm border p-2 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
                     />
                     <ErrorMessage
                       name="current_password"
                       component="div"
-                      className="text-red-500 text-sm"
+                      className="text-red-500 text-xs font-medium mt-1"
                     />
                   </div>
                   {/* Todo */}
                   <div></div>
 
-                  <div className="flex flex-col gap-2 relative">
+                  <div className="flex flex-col relative">
                     <label
                       htmlFor="new_password"
-                      className="block text-sm font-medium text-gray-700"
+                      className="block text-sm font-medium text-lightBlack pb-2"
                     >
                       {t("ChangePassword.newPasswordPlaceholder")}
                     </label>
@@ -280,7 +280,7 @@ export default function AccountSettings() {
                         name="new_password"
                         type={showNewPassword ? "text" : "password"}
                         placeholder={t("ChangePassword.newPasswordPlaceholder")}
-                        className="border p-2 rounded w-full"
+                        className="font-medium text-sm border p-2 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
                       />
                       <button
                         type="button"
@@ -298,14 +298,14 @@ export default function AccountSettings() {
                     <ErrorMessage
                       name="new_password"
                       component="div"
-                      className="text-red-500 text-sm"
+                      className="text-red-500 text-xs font-medium mt-1"
                     />
                   </div>
 
-                  <div className="flex flex-col gap-2 relative">
+                  <div className="flex flex-col relative">
                     <label
                       htmlFor="confirm_password"
-                      className="block text-sm font-medium text-gray-700"
+                      className="block text-sm font-medium text-lightBlack pb-2"
                     >
                       {t("ChangePassword.confirmPasswordPlaceholder")}
                     </label>
@@ -316,7 +316,7 @@ export default function AccountSettings() {
                         placeholder={t(
                           "ChangePassword.confirmPasswordPlaceholder"
                         )}
-                        className="border p-2 rounded w-full"
+                        className="font-medium text-sm border p-2 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
                       />
                       <button
                         type="button"
@@ -338,14 +338,14 @@ export default function AccountSettings() {
                     <ErrorMessage
                       name="confirm_password"
                       component="div"
-                      className="text-red-500 text-sm"
+                      className="text-red-500 text-xs font-medium mt-1"
                     />
                   </div>
 
                   <div className="md:col-span-2 flex justify-end">
                     <button
                       type="submit"
-                      className="bg-green-500 text-white px-6 py-2 rounded hover:bg-green-600"
+                      className="bg-primary text-white font-semibold px-6 py-3 rounded-md hover:bg-darkGreen"
                       disabled={isLoading}
                     >
                       {isLoading ? (
