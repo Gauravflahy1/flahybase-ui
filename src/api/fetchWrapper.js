@@ -18,6 +18,11 @@ const fetchWrapper = async (url, options = {}) => {
       ? decryptData(decodedEncryptedToken)
       : authTokenCookie || null;
 
+  const decryptedserverAuthToken =
+    serverAuthToken && applicationEnvironment === "production"
+      ? decryptData(serverAuthToken)
+      : serverAuthToken || null;
+
   const defaultOptions = {
     method: "GET", // Default method
     headers: {
@@ -25,7 +30,9 @@ const fetchWrapper = async (url, options = {}) => {
       // Add authToken if available
       ...(authToken
         ? { Authorization: `Bearer ${authToken}` }
-        : serverAuthToken && { Authorization: `Bearer ${serverAuthToken}` }),
+        : serverAuthToken && {
+            Authorization: `Bearer ${decryptedserverAuthToken}`,
+          }),
       ...options.headers, // Include any additional headers passed in options
     },
   };
@@ -33,6 +40,7 @@ const fetchWrapper = async (url, options = {}) => {
   const config = { ...defaultOptions, ...options };
   try {
     const response = await fetch(fullUrl, config);
+
     // Check if the response is ok (status code in the range 200-299)
     if (!response.ok) {
       // You can customize the error handling
@@ -43,7 +51,8 @@ const fetchWrapper = async (url, options = {}) => {
 
     // If the response is not a void response (like a POST request), return the JSON
     if (response.status !== 204) {
-      return await response.json();
+      const data = await response.json();
+      return data;
     }
 
     return null; // For responses like 204 No Content

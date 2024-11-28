@@ -116,6 +116,8 @@ export default function Signup() {
       setLoading(true);
       const saveUserDetailsrequest = await saveMissingFields(formData).then(
         (response) => {
+          console.log({ response });
+
           if (response?.errors) {
             toast.error(response?.errors[0]?.messages[0]?.message);
             return;

@@ -1,4 +1,9 @@
+import { login } from "@/actions/login";
+import { decryptData, encryptData } from "./encryption";
+
 export const getCookieInClient = (name) => {
+  const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
+
   // Check if we are in the browser (client-side) by verifying if `document` is defined
   if (typeof document === "undefined") {
     return null; // Return null if we are on the server-side (SSR)
@@ -11,7 +16,10 @@ export const getCookieInClient = (name) => {
     // Trim spaces and check if the cookie name exactly matches
     cookie = cookie.trim();
     if (cookie.substring(0, name.length + 1) === name + "=") {
-      return cookie.substring(name.length + 1); // Return the cookie value
+      if (applicationEnvironment === "production") {
+        return decryptData(cookie.substring(name.length + 1)); // Return the cookie value
+      }
+      return cookie.substring(name.length + 1); // Return the cookie value without encryption
     }
   }
 
@@ -19,6 +27,11 @@ export const getCookieInClient = (name) => {
 };
 
 export const setCookieInClient = (name, value, days) => {
+  const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
+
+  const encryptedValue =
+    applicationEnvironment === "production" ? encryptData(value) : value;
+
   // set cookie
   var expires = "";
   var date = new Date();
@@ -29,7 +42,7 @@ export const setCookieInClient = (name, value, days) => {
     date.setTime(date.getTime() + 10 * 365 * 24 * 60 * 60);
     expires = "; expires" + date.toUTCString();
   }
-  document.cookie = name + "=" + (value || "") + expires + "; path=/";
+  document.cookie = name + "=" + (encryptedValue || "") + expires + "; path=/";
 };
 
 export const deleteCookieInClient = (name) => {

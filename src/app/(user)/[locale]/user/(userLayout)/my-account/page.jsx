@@ -13,12 +13,25 @@ import {
 import { toast } from "react-toastify";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { gender } from "@/utils/constants";
+import CircularProgressLoader from "@/ui/loaders/CircularProgress";
+import { useTranslations } from "next-intl";
+import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 
 export default function AccountSettings() {
+  const t = useTranslations("AdminAccountSettings");
   const loggedInUser = JSON.parse(getCookieInClient("user"));
   const [activeTab, setActiveTab] = useState("profile");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+
+  // Formik validation schema for change password form
+  const validationSchema = Yup.object({
+    currentPassword: Yup.string().required("Current password is required"),
+    newPassword: Yup.string().required("New password is required"),
+    confirmPassword: Yup.string()
+      .required("Confirm password is required")
+      .oneOf([Yup.ref("newPassword"), null], "Passwords must match"),
+  });
 
   const formik = useFormik({
     initialValues: {
@@ -26,36 +39,33 @@ export default function AccountSettings() {
       newPassword: "",
       confirmPassword: "",
     },
-    validationSchema: Yup.object({
-      CurrentPassword: Yup.string().required("Current password is required"),
-      newPassword: Yup.string().required("New password is required"),
-      confirmPassword: Yup.string()
-        .required("Confirm password is required")
-        .oneOf([Yup.ref("newPassword"), null], "Passwords must match"),
-    }),
+    validationSchema: validationSchema,
     onSubmit: async (values) => {
       setLoading(true);
+
       try {
-        const response = await changePasswordRequest({
-          currentPassword: values.currentPassword,
-          newPassword: values.newPassword,
-          confirmPassword: values.confirmPassword,
-        });
+        const response = await changePasswordRequest(
+          values.currentPassword,
+          values.newPassword,
+          values.confirmPassword
+        );
+
         if (response) {
           // Show success message or redirect to dashboard
-          // Reset form
           if (response.errors) {
-            toast.error(res.errors[0].message);
+            toast.error(response.errors[0].message);
             return;
           }
-
+          // Reset form after successful update password
           toast.success(response.message);
-          // router.push("/en/auth/login");
+          formik.resetForm();
         }
 
         // Reset form
       } catch (error) {
         // Handle error response
+        console.log({ error });
+        toast.error("An error occurred while changing password.");
       } finally {
         setLoading(false);
       }
@@ -95,7 +105,7 @@ export default function AccountSettings() {
           }
           // Show success message or redirect to dashboard
           toast.success(response.message);
-          // router.push("/en/auth/login");
+          formikProfile.resetForm();
         }
 
         // Reset form
@@ -109,17 +119,8 @@ export default function AccountSettings() {
 
   return (
     <div className="min-h-screen bg-gray-100 p-4 flex flex-col justify-start">
+      <HeaderWithBackButton heading={" Account Setting"} />
       <div className="bg-white shadow-lg rounded-lg w-full">
-        <div className="flex items-center mb-6 p-4">
-          <button
-            onClick={() => router.back()}
-            className="text-gray-500 hover:text-gray-700 mr-4 text-xl"
-          >
-            &#8592;
-          </button>
-          <h2 className="text-2xl font-semibold">Account Settings</h2>
-        </div>
-
         <div className="flex border-b mb-4 w-1/3">
           <button
             onClick={() => setActiveTab("profile")}
@@ -127,7 +128,7 @@ export default function AccountSettings() {
               activeTab === "profile" ? "border-green-500 border-b-2" : ""
             }`}
           >
-            <span className="inline-flex items-center">
+            <span className="inline-flex items-center mt-2">
               <span className="mr-2">
                 <Image
                   width={20}
@@ -147,7 +148,7 @@ export default function AccountSettings() {
                 : ""
             }`}
           >
-            <span className="inline-flex items-center">
+            <span className="inline-flex items-center mt-2">
               <span className="mr-2">
                 <Image
                   width={20}
@@ -296,7 +297,11 @@ export default function AccountSettings() {
                     type={"submit"}
                   >
                     {" "}
-                    Change password
+                    {loading ? (
+                      <CircularProgressLoader />
+                    ) : (
+                      `${t("ChangePassword.changePasswordButton")}`
+                    )}
                   </button>
                 </div>
               </div>
