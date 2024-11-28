@@ -16,6 +16,7 @@ import downloadWrapper from "@/api/downloadReport";
 
 export default function AllPatientsReport() {
   const t = useTranslations('AdminReports')
+  const responseTranslation = useTranslations("responses");
   const reportColumnst = useTranslations('AdminDashboard.latestReportsColumns')
   const [searchTerm, setSearchTerm] = useState("");
   const initialFilter = JSON.stringify(getCurrentWeekDates());
@@ -63,11 +64,11 @@ export default function AllPatientsReport() {
       await fetchWrapper(`/api/report/${reportId}`, {
         method: "DELETE",
       });
-      toast.success("Report deleted successfully!");
+      toast.success(`${responseTranslation('success.deleted', {name: 'Report'})}`);
       setReportId(null);
       fetchReports()
     } catch (error) {
-      toast.error(error.message || "Failed to delete.");
+      toast.error(error.message || `${responseTranslation('error.failedDelete')}`);
     }
   };
 

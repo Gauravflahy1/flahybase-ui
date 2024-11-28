@@ -3,6 +3,20 @@
     "title": "Welcome to our Blog",
     "description": "Stay updated with our latest news."
   },
+  "responses": {
+    "success": {
+      "loginSuccesful": "Verification successful",
+      "verifySuccesful": "Login Successful",
+      "reportDownload": "Report downloaded successfully!",
+      "reportOpen": "Report opened successfully!",
+      "deleted": "{name} deleted successfully!"
+    },
+    "error": {
+      "failedDownloadReport": "Failed to download report.",
+      "failedOpenReport": "Failed to open report.",
+      "failedDelete":"Failed to delete."
+    }
+  },
   "LanguageSwitch": {
     "name": "Language"
   },
@@ -29,7 +43,20 @@
     "heading": "Please enter your login details to access the admin panel.",
     "emailLabel": "Email",
     "passwordLabel": "Password",
-    "loginButtonText": "Login"
+    "loginButtonText": "Login",
+    "validations":{
+      "email": {
+        "required": "Email is required",
+        "invalid": "Invalid email address",
+        "noTrimmedSpaces": "Email cannot have leading or trailing spaces"
+      },
+      "password": {
+        "required": "Password is required",
+        "minLength": "Password must be at least 6 characters",
+        "noTrimmedSpaces": "Password cannot have leading or trailing spaces"
+      }
+    }
+    
   },
   "AdminVerify2FA-QR": {
     "heading": "Verify",

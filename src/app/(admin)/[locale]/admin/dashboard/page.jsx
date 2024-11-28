@@ -25,6 +25,7 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(false);
   const [specimen, setSpecimen] = useState("");
   const t = useTranslations("AdminDashboard");
+  const responseTranslation = useTranslations("responses");
   const specimenColumnsT = useTranslations("AdminDashboard.specimenColumns");
   const reportColumnsT = useTranslations("AdminDashboard.latestReportsColumns");
 
@@ -93,9 +94,10 @@ export default function Dashboard() {
       // Convert the response to a Blob
       const blob = await response.blob();
       downloadBlob(blob, path.fileName);
-      toast.success("Report downloaded successfully!");
+      toast.success(`${responseTranslation('success.reportDownload')}`);
+
     } catch (error) {
-      toast.error(error.message || "Failed to delete.");
+      toast.error(error.message || `${responseTranslation('error.failedDownloadReport')}`);
     }
   };
 
@@ -106,10 +108,9 @@ export default function Dashboard() {
 
       const blobUrl = URL.createObjectURL(blob);
       window.open(blobUrl, '_blank');
-
-      toast.success("Report opened successfully!");
+      toast.success(`${responseTranslation('success.reportOpen')}`);
     } catch (error) {
-      toast.error(error.message || "Failed to open report.");
+      toast.error(error.message || `${responseTranslation('error.failedOpenReport')}`);
     }
   };
 
@@ -190,11 +191,11 @@ export default function Dashboard() {
       await fetchWrapper(`/api/report/${reportId}`, {
         method: "DELETE",
       });
-      toast.success("Report deleted successfully!");
+      toast.success(`${responseTranslation('success.deleted', {name: 'Partner'})}`);
       setReportId(null);
       fetchAdminDashboard();
     } catch (error) {
-      toast.error(error.message || "Failed to delete.");
+      toast.error(error.message || `${responseTranslation('error.failedDelete')}`);
     }
   };
 

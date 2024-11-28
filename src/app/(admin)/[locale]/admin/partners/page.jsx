@@ -17,6 +17,7 @@ import { adminRoutes } from "@/utils/routes";
 export default function PatientsList() {
   const router = useRouter()
   const t = useTranslations('AdminPartners')
+  const responseTranslation = useTranslations("responses");
   const partnerColumnT = useTranslations('AdminPartners.AdminPartnersTableColumns')
   const [searchTerm, setSearchTerm] = useState("");
   const initialFilter = JSON.stringify(getCurrentWeekDates());
@@ -59,11 +60,11 @@ export default function PatientsList() {
       await fetchWrapper(`${adminApiRoutes.delete}${partnerId}`, {
         method: "DELETE",
       });
-      toast.success("Partner deleted successfully!");
+      toast.success(`${responseTranslation('success.deleted', {name: 'Partner'})}`);
       setPartnerId(null);
       fetchPartners()
     } catch (error) {
-      toast.error(error.message || "Failed to delete.");
+      toast.error(error.message || `${responseTranslation('error.failedDelete')}`);
     }
   };
 

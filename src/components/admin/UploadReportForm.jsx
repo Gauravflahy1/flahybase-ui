@@ -14,6 +14,7 @@ import { adminApiRoutes } from "@/api/apiRoutes";
 import { adminRoutes } from "@/utils/routes";
 import { toast } from "react-toastify";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
+import { fileToBase64 } from "@/utils/functions/convertFileToBase64";
 // Validation schema for Personal Info Form
 const personalInfoValidationSchema = Yup.object({
   specimenId: Yup.string().required("Specimen ID is required"),
@@ -77,9 +78,11 @@ export default function UploadTestReportForm({ onClose, specimen }) {
   };
 
   const createReport = async (values) => {
-
-    const { cancerId, specimenId, ...filterValues } = values
-    const payload = { ...{ report_type: REPORT_TYPE.userAndReport, cancer_id: cancerId }, ...filterValues }
+      
+      const { cancerId, specimenId, ...filterValues } = values
+      //convert pdf to base64
+      const base64Files = await Promise.all(files.map(fileToBase64));
+      const payload = { ...{ report_type: REPORT_TYPE.userAndReport, cancer_id: cancerId, file: base64Files[0]}, ...filterValues }
     try {
       const response = await fetch(
         `${API_BASE_URL}${adminApiRoutes.createReport}`,
@@ -96,10 +99,11 @@ export default function UploadTestReportForm({ onClose, specimen }) {
       console.error(error)
     }
   }
+
   const updateReport = async (values) => {
     try {
       const formdata = new FormData();
-      formdata.append("file", files[0]);
+      formdata.append("file", fileToBase64(files[0]));
       formdata.append('report_type', REPORT_TYPE.onlyReport)
       const response = await fetch(
         `${API_BASE_URL}${adminApiRoutes.uploadReport}/${reportId}`,

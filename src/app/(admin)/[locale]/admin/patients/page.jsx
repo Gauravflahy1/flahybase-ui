@@ -30,6 +30,7 @@ export default function PatientsList() {
   const [pageIndex, setPageIndex] = useState(1);
   const [totalRecords, setTotalRecords] = useState(0);
   const [patientId, setPatientId] = useState(null);
+  const responseTranslation = useTranslations("responses");
 
   useEffect(() => {
     setIsClient(true);
@@ -74,11 +75,11 @@ export default function PatientsList() {
         toast.error(response.errors[0]?.message);
         return;
       }
-      toast.success("Patient deleted successfully!");
+      toast.success(`${responseTranslation('success.deleted', {name: 'Patient'})}`);
       setPatientId(null);
       fetchPatients()
     } catch (error) {
-      toast.error(error.message || "Failed to delete.");
+      toast.error(error.message || `${responseTranslation('error.failedDelete')}`);
     }
   };
 
