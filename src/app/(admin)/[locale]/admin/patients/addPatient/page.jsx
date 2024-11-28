@@ -37,7 +37,7 @@ const AddNewPatient = () => {
   };
 
   const validationSchema = Yup.object({
-    first_name: Yup.string().matches(noSpacesRegex,t("validationMessages.invalid.firstName")).required(t("validationMessages.required.firstName")),
+    first_name: Yup.string().max(50,t("validationMessages.max.firstName")).matches(noSpacesRegex,t("validationMessages.invalid.firstName")).required(t("validationMessages.required.firstName")),
     last_name: Yup.string().matches(noSpacesRegex,t("validationMessages.invalid.lastName")).required(t("validationMessages.required.lastName")),
     email: Yup.string()
       .email(t("validationMessages.invalid.email"))

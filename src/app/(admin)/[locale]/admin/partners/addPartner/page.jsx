@@ -37,7 +37,7 @@ const AddNewPartner = () => {
     };
 
     const validationSchema = Yup.object({
-        name: Yup.string().matches(noSpacesRegex,t("validationMessages.invalid.name") ).required(t("validationMessages.required.name")),
+        name: Yup.string().max(50).matches(noSpacesRegex,t("validationMessages.invalid.name") ).required(t("validationMessages.required.name")),
         email: Yup.string()
             .email(t("validationMessages.invalid.email"))
             .required(t("validationMessages.required.email")),
@@ -48,8 +48,8 @@ const AddNewPartner = () => {
         postal_code: Yup.string()
             .matches(/^\d{6}$/, t("validationMessages.invalid.postal_code"))
             .required(t("validationMessages.required.postal_code")),
-        state: Yup.string().required(t("validationMessages.required.state")),
-        city: Yup.string().required(t("validationMessages.required.city")),
+        state: Yup.string().max(20).required(t("validationMessages.required.state")),
+        city: Yup.string().max(20).required(t("validationMessages.required.city")),
     });
 
     const createPartner = async (values) => {
