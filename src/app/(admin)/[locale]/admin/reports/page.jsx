@@ -35,6 +35,7 @@ export default function AllPatientsReport() {
   }, []);
 
   const fetchReports = useCallback(async () => {
+    setPageIndex(1)
     setLoading(true)
     const { start, end } = JSON.parse(selectedFilter);
     try {
@@ -45,7 +46,7 @@ export default function AllPatientsReport() {
       setData(data?.data ?? [])
       setTotalRecords(data?.meta?.total ?? 0)
     } catch (error) {
-      console.error("Error during GET request:", error); // Handle any errors
+      toast.error(error || `${responseTranslation('error.catchError',)}`) // Handle any errors
     }
     finally { setLoading(false) }
   }, [pageIndex, pageSize, searchTerm, selectedFilter])
@@ -78,9 +79,9 @@ export default function AllPatientsReport() {
       // Convert the response to a Blob
       const blob = await response.blob();
       downloadBlob(blob, path.fileName)
-      toast.success("Report downloaded successfully!");
+      toast.success(t('success.reportDownload'));
     } catch (error) {
-      toast.error(error.message || "Failed to delete.");
+      toast.error(error.message || t('error.failedDelete'));
     }
   }
 

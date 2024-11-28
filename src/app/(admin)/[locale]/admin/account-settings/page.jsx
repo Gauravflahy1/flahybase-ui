@@ -18,6 +18,7 @@ import { changePassswordTab, profileTab } from "@/utils/constants";
 
 export default function AccountSettings() {
   const t = useTranslations("AdminAccountSettings");
+  const responseT = useTranslations("responses");
   const [activeTab, setActiveTab] = useState("profile");
   const router = useRouter();
   const [userData, setUserData] = useState({});
@@ -34,7 +35,7 @@ export default function AccountSettings() {
       const data = await fetchWrapper(adminApiRoutes.userProfile);
       setUserData(data?.user);
     } catch (error) {
-      console.error("Error during GET request:", error);
+      toast.error(error || `${responseT('error.catchError',)}`)
     }
   };
 
@@ -51,7 +52,7 @@ export default function AccountSettings() {
       }
       toast.success(response.message);
     } catch (error) {
-      console.error("Error during PUT request:", error); 
+      toast.error(error || `${responseT('error.catchError')}`)
     } finally {
       setIsLoading(false);
     }
@@ -77,7 +78,7 @@ export default function AccountSettings() {
         router.refresh();
       }, 500);
     } catch (error) {
-      console.error("Error during POST request:", error); // Handle any errors
+      toast.error(error || `${responseT('error.catchError')}`)
     } finally {
       setIsLoading(false);
     }
@@ -139,7 +140,7 @@ export default function AccountSettings() {
               email: userData?.email ?? "",
             }}
             enableReinitialize
-            validationSchema={profileValidationSchema}
+            validationSchema={profileValidationSchema(t)}
             onSubmit={(values) => {
               const changedValues = Object.keys(values).reduce((acc, key) => {
                 if (values[key] !== userData[key]) {
@@ -235,7 +236,7 @@ export default function AccountSettings() {
               new_password: "",
               confirm_password: "",
             }}
-            validationSchema={passwordValidationSchema}
+            validationSchema={passwordValidationSchema(t)}
             onSubmit={(values) => {
               resetPassword(values);
             }}

@@ -57,12 +57,6 @@ export default function TableComponent({
     page, // Current page rows
     rows, // All rows (used if pagination is disabled)
     prepareRow,
-    canPreviousPage,
-    canNextPage,
-    pageOptions,
-    gotoPage,
-    nextPage,
-    previousPage,
     setPageSize,
     state: { pageIndex },
   } = useTable(
@@ -188,27 +182,14 @@ export default function TableComponent({
                     onClick={() => handlePageChange(pageNumber)}
                     className={`rounded-md h-10 w-10 flex justify-center items-center cursor-pointer hover:bg-primary hover:text-white font-medium ${
                       currentPage === pageNumber
-                        ? "bg-gray text:gray-700"
-                        : "bg-primary text-white"
+                        ? "bg-primary text-white"
+                        : "bg-gray text:gray-700"
                     }`}
                   >
                     {pageNumber + 1}
                   </button>
                 );
               })}
-              {/* {Array.from({ length: totalPages }, (_, pageNumber) => (
-                <button
-                  key={pageNumber}
-                  onClick={() => handlePageChange(pageNumber)}
-                  className={`px-3 py-2 border rounded ${
-                    currentPage === pageNumber
-                      ? "bg-green-600 text-white"
-                      : "bg-white text-gray-700"
-                  }`}
-                >
-                  {pageNumber + 1}
-                </button>
-              ))} */}
             </div>
             {/* Next Page Button */}
             <button
