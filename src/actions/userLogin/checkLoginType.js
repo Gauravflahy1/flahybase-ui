@@ -13,6 +13,7 @@ export async function checkLoginType(reportIdOrPhone) {
         "ngrok-skip-browser-warning": "69420",
       },
     });
+
     return response;
   } catch (error) {
     console.log({ error });

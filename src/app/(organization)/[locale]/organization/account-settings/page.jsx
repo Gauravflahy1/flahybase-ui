@@ -5,14 +5,18 @@ import { useState } from "react";
 import InputField from "@/ui/form/InputField";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { changePasswordRequest, updateUserProfileRequest } from "@/actions/userLogin/login";
+import {
+  changePasswordRequest,
+  updateUserProfileRequest,
+} from "@/actions/userLogin/login";
 import { getValidPayload } from "@/utils";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { toast } from "react-toastify";
+import { activeTabs } from "@/utils/constants";
 
 export default function AccountSettings() {
-  const [activeTab, setActiveTab] = useState("profile");
+  const [activeTab, setActiveTab] = useState(activeTabs.profile);
   const [loading, setLoading] = useState(false);
   const loggedInUser = JSON.parse(getCookieInClient("user"));
 
@@ -84,12 +88,11 @@ export default function AccountSettings() {
     validationSchema: passwordValidationSchema,
     onSubmit: async (values) => {
       try {
-
         const payload = {
           current_password: values.current_password,
           new_password: values.new_password,
-          confirm_password: values.confirm_password
-        }
+          confirm_password: values.confirm_password,
+        };
 
         const response = await changePasswordRequest(
           payload.current_password,
@@ -112,25 +115,35 @@ export default function AccountSettings() {
   });
 
   return (
-    <div className='min-h-screen bg-gray-100 p-4 flex flex-col justify-start'>
-      <div className='bg-white shadow-lg rounded-lg w-full'>
-        <div className='flex items-center mb-6 p-4'>
-          <button className='text-gray-500 hover:text-gray-700 mr-4 text-xl'>
+    <div className="min-h-screen bg-gray-100 p-4 flex flex-col justify-start">
+      <div className="bg-white shadow-lg rounded-lg w-full">
+        <div className="flex items-center mb-6 p-4">
+          <button className="text-gray-500 hover:text-gray-700 mr-4 text-xl">
             &#8592;
           </button>
-          <h2 className='text-2xl font-semibold'>Account Settings</h2>
+          <h2 className="text-2xl font-semibold">Account Settings</h2>
         </div>
-        <div className='flex border-b mb-4 w-1/3'>
+        <div className="flex border-b mb-4 w-1/3">
           <button
-            onClick={() => setActiveTab("profile")}
-            className={`flex-1 text-center p-2 ${activeTab === "profile" ? "border-green-500 border-b-2" : ""
-              }`}>
-            <span className={`inline-flex items-center ${activeTab === "profile" ? 'text-btnPrimaryBg' : 'text-lightBlack'}`}>
-              <span className='mr-2'>
+            onClick={() => setActiveTab(activeTabs.profile)}
+            className={`flex-1 text-center p-2 ${
+              activeTab === activeTabs.profile
+                ? "border-green-500 border-b-2"
+                : ""
+            }`}
+          >
+            <span
+              className={`inline-flex items-center ${
+                activeTab === activeTabs.profile
+                  ? "text-btnPrimaryBg"
+                  : "text-lightBlack"
+              }`}
+            >
+              <span className="mr-2">
                 <Image
                   width={20}
                   height={20}
-                  alt='profile-icon'
+                  alt="profile-icon"
                   src={"/profile.svg"}
                 />
               </span>{" "}
@@ -138,17 +151,25 @@ export default function AccountSettings() {
             </span>
           </button>
           <button
-            onClick={() => setActiveTab("change-password")}
-            className={`flex-1 text-center p-2 ${activeTab === "change-password"
-              ? "border-green-500 border-b-2"
-              : ""
-              }`}>
-            <span className={`inline-flex items-center ${activeTab === "change-password" ? 'text-btnPrimaryBg' : 'text-lightBlack'}`}>
-              <span className='mr-2'>
+            onClick={() => setActiveTab(activeTabs.changePassword)}
+            className={`flex-1 text-center p-2 ${
+              activeTab === activeTabs.changePassword
+                ? "border-green-500 border-b-2"
+                : ""
+            }`}
+          >
+            <span
+              className={`inline-flex items-center ${
+                activeTab === activeTabs.changePassword
+                  ? "text-btnPrimaryBg"
+                  : "text-lightBlack"
+              }`}
+            >
+              <span className="mr-2">
                 <Image
                   width={20}
                   height={20}
-                  alt='password-icon'
+                  alt="password-icon"
                   src={"/password.svg"}
                 />
               </span>{" "}
@@ -157,9 +178,12 @@ export default function AccountSettings() {
           </button>
         </div>
 
-        <div className='p-4 flex-1'>
-          {activeTab === "profile" && (
-            <form onSubmit={profileFormik.handleSubmit} className='grid grid-cols-1 md:grid-cols-2 gap-6'>
+        <div className="p-4 flex-1">
+          {activeTab === activeTabs.profile && (
+            <form
+              onSubmit={profileFormik.handleSubmit}
+              className="grid grid-cols-1 md:grid-cols-2 gap-6"
+            >
               <InputField
                 name="first_name"
                 label="Name"
@@ -170,8 +194,8 @@ export default function AccountSettings() {
                 onBlur={profileFormik.handleBlur}
               />
               <InputField
-                name='contact'
-                type='text'
+                name="contact"
+                type="text"
                 label="Phone Number"
                 placeholder="Phone Number"
                 value={profileFormik.values.contact}
@@ -179,8 +203,8 @@ export default function AccountSettings() {
                 onBlur={profileFormik.handleBlur}
               />
               <InputField
-                name='email'
-                type='email'
+                name="email"
+                type="email"
                 label="Email"
                 placeholder="Email"
                 value={profileFormik.values.email}
@@ -188,16 +212,16 @@ export default function AccountSettings() {
                 onBlur={profileFormik.handleBlur}
               />
               <InputField
-                name='location'
-                type='text'
+                name="location"
+                type="text"
                 label="Location"
                 placeholder="Location"
                 value={profileFormik.values.location}
                 onChange={profileFormik.handleChange}
                 onBlur={profileFormik.handleBlur}
               />
-              <div className='md:col-span-2 flex justify-end'>
-                <div className=''>
+              <div className="md:col-span-2 flex justify-end">
+                <div className="">
                   <PrimaryButton type="submit">
                     {loading ? <CircularProgressLoader /> : "Save"}
                   </PrimaryButton>
@@ -206,11 +230,14 @@ export default function AccountSettings() {
             </form>
           )}
 
-          {activeTab === "change-password" && (
-            <form onSubmit={passwordFormik.handleSubmit} className='grid grid-cols-1 md:grid-cols-2 gap-6'>
+          {activeTab === activeTabs.changePassword && (
+            <form
+              onSubmit={passwordFormik.handleSubmit}
+              className="grid grid-cols-1 md:grid-cols-2 gap-6"
+            >
               <InputField
-                name='current_password'
-                type='password'
+                name="current_password"
+                type="password"
                 label="Current Password"
                 placeholder="Current Password"
                 value={passwordFormik.values.current_password}
@@ -220,8 +247,8 @@ export default function AccountSettings() {
                 touched={passwordFormik.touched.current_password}
               />
               <InputField
-                name='new_password'
-                type='password'
+                name="new_password"
+                type="password"
                 label="New Password"
                 placeholder="New Password"
                 value={passwordFormik.values.new_password}
@@ -231,8 +258,8 @@ export default function AccountSettings() {
                 touched={passwordFormik.touched.new_password}
               />
               <InputField
-                name='confirm_password'
-                type='password'
+                name="confirm_password"
+                type="password"
                 label="Confirm Password"
                 placeholder="Confirm Password"
                 value={passwordFormik.values.confirm_password}
@@ -241,10 +268,11 @@ export default function AccountSettings() {
                 error={passwordFormik.errors.confirm_password}
                 touched={passwordFormik.touched.confirm_password}
               />
-              <div className='md:col-span-2 flex justify-end'>
-                <div className='w-40'>
+              <div className="md:col-span-2 flex justify-end">
+                <div className="w-40">
                   <PrimaryButton type="submit">
-                    {loading ? <CircularProgressLoader /> : "Change password"}</PrimaryButton>
+                    {loading ? <CircularProgressLoader /> : "Change password"}
+                  </PrimaryButton>
                 </div>
               </div>
             </form>

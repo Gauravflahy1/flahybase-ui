@@ -1,5 +1,4 @@
 "use client";
-import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import Modal from "@/ui/modals/Modal";
 import { decryptData } from "@/utils/functions/encryption";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
@@ -26,7 +25,7 @@ export default function Header() {
   const [userType, setUserType] = useState();
   const t = useTranslations("Header");
   const router = useRouter();
-  
+
   const getUserType = () => {
     const userTypeCookie = getCookieInClient("user_type");
     const decodedEncrypteduserType = decodeURIComponent(userTypeCookie);
@@ -35,10 +34,10 @@ export default function Header() {
       : userTypeCookie || null;
   };
 
-  useEffect(()=>{
+  useEffect(() => {
     const type = getUserType();
     setUserType(type);
-  },[])
+  }, []);
 
   const handleModalToggle = () => {
     if (userType === userTypeObj.admin) {
@@ -54,12 +53,14 @@ export default function Header() {
       "user_type=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
     document.cookie =
       "auth_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+    document.cookie = "user=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
     document.cookie =
-      "user_type=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+      "login_user_id=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
     window.location.reload();
   };
 
-  const handleAccountSettings = () => router.push("/" + userType + "/account-settings");
+  const handleAccountSettings = () =>
+    router.push(`/${userType}/account-settings`);
 
   return (
     <>
@@ -73,8 +74,12 @@ export default function Header() {
 
       <header className="flex justify-between items-center bg-white px-5 py-3">
         <div>
-          {userType === "organization" ? (
-            <>
+          {userType === "organization" || userType === "user" ? (
+            <div
+              onClick={() => {
+                router.push("/");
+              }}
+            >
               <Image
                 src="/images/flahybase-logo.svg"
                 alt="FashyBase"
@@ -91,7 +96,7 @@ export default function Header() {
                 height={45}
                 className="w-[45px] sm:hidden"
               />
-            </>
+            </div>
           ) : null}
         </div>
         <div className="flex items-center gap-2 sm:gap-4 md:gap-8">

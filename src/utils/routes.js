@@ -1,12 +1,11 @@
-import { verify2fa } from "@/actions/userLogin/2faVerification";
-import UploadReport from "@/app/(user)/[locale]/user/upload-report/page";
-
 export const patientRoutes = {
   verifyOtp: "/user/auth/otp-verify",
   dashboard: "/user/dashboard",
-  setPassword: "user/auth/set-password",
-  login: "user/auth/login",
-  setDetails: "user/auth/set-details",
+  setPassword: "/user/auth/set-password",
+  login: "/user/auth/login",
+  setDetails: "/user/auth/set-details",
+  uploadReport: "/user/upload-report",
+  myAccount: "/user/my-account",
 };
 
 export const adminRoutes = {

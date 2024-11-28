@@ -20,6 +20,7 @@ import { patientRoutes } from "@/utils/routes";
 
 export default function PatientDashboardLogin() {
   const loggedInUser = JSON.parse(getCookieInClient("user") || null);
+  const userId = getCookieInClient("login_user_id") || null;
   const router = useRouter();
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [reportLogin, setReportLogin] = useState(false);
@@ -39,7 +40,7 @@ export default function PatientDashboardLogin() {
       setLoading(true);
       try {
         const response = await login(
-          loggedInUser?.contact,
+          loggedInUser?.contact || userId,
           values.password,
           loginType.password
         );
@@ -49,10 +50,15 @@ export default function PatientDashboardLogin() {
             toast.error(response?.errors[0].message);
             return;
           }
-          setCookieInClient("user_type", "user");
-          // setReportLogin(true);
-          toast.success(response.message);
-          router.replace(patientRoutes.dashboard);
+          if (response?.token && response?.user) {
+            setCookieInClient("auth_token", response.token);
+            setCookieInClient("user", JSON.stringify(response.user));
+            setCookieInClient("user_type", "user");
+            if (response?.message) {
+              toast.success(response.message);
+            }
+            router.replace(patientRoutes.dashboard);
+          }
         }
         // Reset form
       } catch (error) {
@@ -68,7 +74,7 @@ export default function PatientDashboardLogin() {
     // Implement login with OTP logic here
     try {
       const sendOtpRequestResponse = await verifyNumber(
-        loggedInUser?.contact || ""
+        loggedInUser?.contact || userId
       );
 
       if (sendOtpRequestResponse) {
