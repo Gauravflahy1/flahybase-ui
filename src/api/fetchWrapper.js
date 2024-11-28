@@ -12,6 +12,7 @@ const fetchWrapper = async (url, options = {}) => {
   // Get the authToken from cookies
   const authTokenCookie = getCookieInClient("auth_token");
   const serverAuthToken = await getServerCookie("auth_token");
+  const deviceToken = (await getCookieInClient("deviceToken")) || null;
   const decodedEncryptedToken = decodeURIComponent(authTokenCookie);
   const authToken =
     decodedEncryptedToken && applicationEnvironment === "production"
@@ -38,8 +39,10 @@ const fetchWrapper = async (url, options = {}) => {
   };
 
   const config = { ...defaultOptions, ...options };
+  console.log({ config });
   try {
     const response = await fetch(fullUrl, config);
+    console.log(await response.json());
 
     // Check if the response is ok (status code in the range 200-299)
     if (!response.ok) {

@@ -36,3 +36,7 @@ export const adminApiRoutes = {
 export const downloadApi = {
   downloadReport: "/api/report/download-report",
 };
+
+export const deleteDevice = {
+  deleteDeviceToken: "/api/user/delete-device-token",
+};
