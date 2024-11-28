@@ -17,7 +17,8 @@
     "error": {
       "failedDownloadReport": "Failed to download report.",
       "failedOpenReport": "Failed to open report.",
-      "failedDelete": "Failed to delete."
+      "failedDelete": "Failed to delete.",
+      "catchError": "Error during request:"
     }
   },
   "LanguageSwitch": {
@@ -148,8 +149,14 @@
       "saveButton": "Save",
       "form": {
         "name": "Name",
+        "nameError": "Name can't contain special characters or spaces",
+        "nameRequired": "Name is required",
         "phone": "Phone No.",
-        "email": "Email"
+        "phoneError": "Phone must be a number",
+        "phoneRequired": "Phone is required",
+        "email": "Email",
+        "emailError": "Invalid email address",
+        "emailRequired": "Email is required"
       }
     },
     "ChangePassword": {
@@ -157,7 +164,14 @@
       "currentPasswordPlaceholder": "Current Password",
       "confirmPasswordPlaceholder": "Confirm Password",
       "newPasswordPlaceholder": "New Password",
-      "changePasswordButton": "Change Password"
+      "changePasswordButton": "Change Password",
+      "form": {
+        "currentPasswordRequired": "Current Password is required",
+        "passwordLength": "Password must be at least 6 characters",
+        "newPasswordRequired": "New Password is required",
+        "passwordMismatch": "Passwords must match",
+        "confirmPasswordRequired": "Confirm Password is required"
+      }
     }
   },
   "adminUploadReportForm": {
@@ -243,8 +257,15 @@
         "gender": "Gender is required"
       },
       "invalid": {
+        "firstName": "First name cant contain special characters or spaces",
+        "lastName": "Last name cant contain special characters or spaces",
         "email": "Invalid email address",
-        "phone": "Phone number must be 10 digits"
+        "phone": "Phone number must be 10 digits",
+        "dob": "Date of birth cant be of future"
+      },
+      "max": {
+        "firstName": "First name cant be more than 50 characters",
+        "lastName": "Last name cant be more than 50 characters"
       }
     }
   },
@@ -289,6 +310,7 @@
         "city": "City is required"
       },
       "invalid": {
+        "name": "Name cant contain special characters or spaces",
         "email": "Invalid email address",
         "postal_code": "Invalid postal code",
         "phone": "Phone number must be 10 digits"

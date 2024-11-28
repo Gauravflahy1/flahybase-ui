@@ -36,6 +36,7 @@ export default function PatientsList() {
   }, []);
 
   const fetchPartners = useCallback(async () => {
+    setPageIndex(1)
     setLoading(true)
     const { start, end } = JSON.parse(selectedFilter);
     try {
@@ -46,7 +47,7 @@ export default function PatientsList() {
       setData(data?.data ?? []);
       setTotalRecords(data?.meta?.total ?? 0);
     } catch (error) {
-      console.error("Error during GET request:", error);
+      toast.error(error || `${responseTranslation('error.catchError')}`)
     }
     finally { setLoading(false) }
   }, [pageIndex, pageSize, searchTerm, selectedFilter]);
@@ -60,7 +61,7 @@ export default function PatientsList() {
       await fetchWrapper(`${adminApiRoutes.delete}${partnerId}`, {
         method: "DELETE",
       });
-      toast.success(`${responseTranslation('success.deleted', {name: 'Partner'})}`);
+      toast.success(`${responseTranslation('success.deleted', { name: 'Partner' })}`);
       setPartnerId(null);
       fetchPartners()
     } catch (error) {
