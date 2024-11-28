@@ -12,8 +12,10 @@ import Image from "next/image";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import { userTypes } from "@/utils/constants";
 import { adminRoutes } from "@/utils/routes";
+import { noSpacesRegex } from "@/utils/regex";
 const AddNewPartner = () => {
     const t = useTranslations("adminAddNewPartner");
+    const responseT = useTranslations("responses");
     const router = useRouter();
     const [roles, setRoles] = useState([])
     const [isLoading, setIsLoading] = useState(false);
@@ -30,12 +32,12 @@ const AddNewPartner = () => {
             const data = await response;
             setRoles(data.data ?? [])
         } catch (error) {
-            console.error("Error during GET request:", error);
+            toast.error(error || `${responseT('error.catchError')}`)
         }
     };
 
     const validationSchema = Yup.object({
-        name: Yup.string().required(t("validationMessages.required.name")),
+        name: Yup.string().matches(noSpacesRegex,t("validationMessages.invalid.name") ).required(t("validationMessages.required.name")),
         email: Yup.string()
             .email(t("validationMessages.invalid.email"))
             .required(t("validationMessages.required.email")),
@@ -50,7 +52,7 @@ const AddNewPartner = () => {
         city: Yup.string().required(t("validationMessages.required.city")),
     });
 
-    const addPatient = async (values) => {
+    const createPartner = async (values) => {
         setIsLoading(true)
         const roleId = roles.filter((role) => { return role.name == userTypes.admin })[0]?.id
         const payload = { ...values, role_id: roleId }
@@ -73,7 +75,7 @@ const AddNewPartner = () => {
                 router.push(adminRoutes.partners)
             }, 500);
         } catch (error) {
-            console.error("Error during POST request:", error); // Handle any errors
+            toast.error(error || `${responseT('error.catchError',)}`) // Handle any errors
         } finally {
             setIsLoading(false)
         }
@@ -91,7 +93,7 @@ const AddNewPartner = () => {
         },
         validationSchema,
         onSubmit: (values) => {
-            addPatient(values)
+            createPartner(values)
         }
     });
 

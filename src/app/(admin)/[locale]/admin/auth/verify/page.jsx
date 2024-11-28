@@ -34,8 +34,8 @@ const Verift2fa = () => {
           toast.success(`${responseTranslation('success.verifySuccesful')}`);
           router.push("/admin/dashboard");
         }
-      } catch (err) {
-        console.error(err.message);
+      } catch (error) {
+        toast.error(error || `${responseTranslation('error.catchError')}`) 
       }
     },
   });

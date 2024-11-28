@@ -58,8 +58,7 @@ export default function UserHeader() {
     window.location.reload();
   };
 
-  const handleAccountSettings = () =>
-    router.push("/" + userType + "/account-settings");
+  const handleAccountSettings = () => router.push(`/${userType}/account-settings`);
 
   return (
     <>

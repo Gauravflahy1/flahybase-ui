@@ -6,7 +6,7 @@ import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { deleteMessage, getCurrentWeekDates, weekData, weekDataOptions } from "@/utils/constants";
+import { getCurrentWeekDates, weekDataOptions } from "@/utils/constants";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import Modal from "@/ui/modals/Modal";
 import { toast } from "react-toastify";
@@ -18,6 +18,7 @@ import { adminRoutes } from "@/utils/routes";
 export default function PatientsList() {
   const t = useTranslations('AdminPatients')
   const columnsT = useTranslations('AdminPatients.AdminPatientsTableColumns')
+  const responseTranslation = useTranslations("responses");
   const router = useRouter()
   const [searchTerm, setSearchTerm] = useState("");
   const [data, setData] = useState([]);
@@ -30,12 +31,12 @@ export default function PatientsList() {
   const [pageIndex, setPageIndex] = useState(1);
   const [totalRecords, setTotalRecords] = useState(0);
   const [patientId, setPatientId] = useState(null);
-  const responseTranslation = useTranslations("responses");
 
   useEffect(() => {
     setIsClient(true);
   }, []);
   const fetchPatients = useCallback(async () => {
+    setPageIndex(1)
     setLoading(true)
   try {
     // Parse selectedFilter to get the start and end dates
@@ -49,7 +50,7 @@ export default function PatientsList() {
     setData(data?.data ?? []);
     setTotalRecords(data?.meta?.total ?? 0);
   } catch (error) {
-    console.error("Error during POST request:", error);
+    toast.error(error || `${responseTranslation('error.catchError')}`)
   }
   finally{
     setLoading(false)

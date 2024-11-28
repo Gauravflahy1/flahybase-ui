@@ -12,8 +12,10 @@ import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import Image from "next/image";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import { adminRoutes } from "@/utils/routes";
+import { noSpacesRegex } from "@/utils/regex";
 const AddNewPatient = () => {
   const t = useTranslations("adminAddNewPatient");
+  const responseTranslation = useTranslations("responses");
   const router = useRouter();
   const [roles, setRoles] = useState([])
   const [isLoading, setIsLoading] = useState(false);
@@ -30,13 +32,13 @@ const AddNewPatient = () => {
       const data = await response;
       setRoles(data.data ?? [])
     } catch (error) {
-      console.error("Error during GET request:", error);
+      toast.error(error || `${responseT('error.catchError',)}`)
     }
   };
 
   const validationSchema = Yup.object({
-    first_name: Yup.string().required(t("validationMessages.required.firstName")),
-    last_name: Yup.string().required(t("validationMessages.required.lastName")),
+    first_name: Yup.string().matches(noSpacesRegex,t("validationMessages.invalid.firstName")).required(t("validationMessages.required.firstName")),
+    last_name: Yup.string().matches(noSpacesRegex,t("validationMessages.invalid.lastName")).required(t("validationMessages.required.lastName")),
     email: Yup.string()
       .email(t("validationMessages.invalid.email"))
       .required(t("validationMessages.required.email")),
@@ -60,17 +62,18 @@ const AddNewPatient = () => {
           body: JSON.stringify(payload),
         }
       );
+      if (data.errors) {
+        toast.error(data.errors[0]?.message);
+        return;
+      }
       toast.success(data.message)
       setTimeout(() => {
         router.push(adminRoutes.patients)
       }, 500);
 
-      if (data.errors) {
-        toast.error(data.errors[0]?.message);
-        return;
-      }
+      
     } catch (error) {
-      console.error("Error during POST request:", error); // Handle any errors
+      toast.error(error || `${responseTranslation('error.catchError')}`)
     }finally{
       setIsLoading(false)
     }

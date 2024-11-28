@@ -11,7 +11,6 @@ import { toast } from "react-toastify";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { formatDate } from "@/utils/functions/dateFormat";
 import { downloadBlob } from "@/utils/functions/downloadFile";
-import { deleteMessage } from "@/utils/constants";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import downloadWrapper from "@/api/downloadReport";
 
@@ -37,7 +36,7 @@ export default function Dashboard() {
       const data = await fetchWrapper(adminApiRoutes.dashboard);
       setData(data);
     } catch (error) {
-      console.error("Error during GET request:", error);
+      toast.error(error || `${responseTranslation('error.catchError')}`) 
     }
     finally {
       setLoading(false)

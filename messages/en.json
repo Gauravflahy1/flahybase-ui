@@ -17,7 +17,8 @@
     "error": {
       "failedDownloadReport": "Failed to download report.",
       "failedOpenReport": "Failed to open report.",
-      "failedDelete": "Failed to delete."
+      "failedDelete": "Failed to delete.",
+      "catchError":"Error during request:"
     }
   },
   "LanguageSwitch": {
@@ -139,27 +140,40 @@
     }
   },
   "AdminAccountSettings": {
-    "heading": "Account Settings",
-    "Profile": {
-      "heading": "Profile",
-      "namePlaceholder": "Enter Name",
-      "phonePlaceholder": "Enter Phone Number",
-      "emailPlaceholder": "Enter Email",
-      "saveButton": "Save",
-      "form": {
-        "name": "Name",
-        "phone": "Phone No.",
-        "email": "Email"
-      }
-    },
-    "ChangePassword": {
-      "heading": "Change Password",
-      "currentPasswordPlaceholder": "Current Password",
-      "confirmPasswordPlaceholder": "Confirm Password",
-      "newPasswordPlaceholder": "New Password",
-      "changePasswordButton": "Change Password"
+  "heading": "Account Settings",
+  "Profile": {
+    "heading": "Profile",
+    "namePlaceholder": "Enter Name",
+    "phonePlaceholder": "Enter Phone Number",
+    "emailPlaceholder": "Enter Email",
+    "saveButton": "Save",
+    "form": {
+      "name": "Name",
+      "nameError": "Name can't contain special characters or spaces",
+      "nameRequired": "Name is required",
+      "phone": "Phone No.",
+      "phoneError": "Phone must be a number",
+      "phoneRequired": "Phone is required",
+      "email": "Email",
+      "emailError": "Invalid email address",
+      "emailRequired": "Email is required"
     }
   },
+  "ChangePassword": {
+    "heading": "Change Password",
+    "currentPasswordPlaceholder": "Current Password",
+    "confirmPasswordPlaceholder": "Confirm Password",
+    "newPasswordPlaceholder": "New Password",
+    "changePasswordButton": "Change Password",
+    "form": {
+      "currentPasswordRequired": "Current Password is required",
+      "passwordLength": "Password must be at least 6 characters",
+      "newPasswordRequired": "New Password is required",
+      "passwordMismatch": "Passwords must match",
+      "confirmPasswordRequired": "Confirm Password is required"
+    }
+  }
+},
   "adminUploadReportForm": {
     "title": "Upload Test Report",
     "specimenId": "Specimen ID",
@@ -243,6 +257,8 @@
         "gender": "Gender is required"
       },
       "invalid": {
+        "firstName":"First name cant contain special characters or spaces",
+        "lastName":"Last name cant contain special characters or spaces",
         "email": "Invalid email address",
         "phone": "Phone number must be 10 digits"
       }
@@ -289,6 +305,7 @@
         "city": "City is required"
       },
       "invalid": {
+        "name":"Name cant contain special characters or spaces",
         "email": "Invalid email address",
         "postal_code": "Invalid postal code",
         "phone": "Phone number must be 10 digits"

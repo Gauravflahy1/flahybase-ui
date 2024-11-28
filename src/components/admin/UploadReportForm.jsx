@@ -21,6 +21,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export default function UploadTestReportForm({ onClose, specimen }) {
   const t = useTranslations("adminUploadReportForm")
+  const responseT = useTranslations("responses");
   const [files, setFiles] = useState([]);
   const [cancerTypes, setCancerTypes] = useState([]);
   const [reportId, setReportId] = useState("");
@@ -52,7 +53,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
         const data = await fetchWrapper(adminApiRoutes.getCancerType);
         setCancerTypes(data?.data || []); // Handle undefined data
       } catch (error) {
-        console.error("Error fetching cancer types:", error);
+        toast.error(error || `${responseT('error.catchError',)}`)
       }
     };
     fetchCancerTypes();
@@ -87,7 +88,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
     const base64Files = await Promise.all(files.map(fileToBase64));
     const payload = { ...{ report_type: REPORT_TYPE.userAndReport, cancer_id: cancerId, file: base64Files[0] }, ...filterValues }
     try {
-      const response = await fetchWrapper(
+      const response = await fetch(
         `${API_BASE_URL}${adminApiRoutes.createReport}`,
         {
           method: "POST",
@@ -99,7 +100,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
         }
       )
     } catch (error) {
-      console.error(error)
+      toast.error(error || `${responseT('error.catchError',)}`)
     }
   }
 
@@ -108,7 +109,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
       const formdata = new FormData();
       formdata.append("file", files[0]);
       formdata.append('report_type', REPORT_TYPE.onlyReport)
-      const response = await fetchWrapper(
+      const response = await fetch(
         `${API_BASE_URL}${adminApiRoutes.uploadReport}/${reportId}`,
         {
           method: "PUT",
@@ -120,7 +121,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
       )
     }
     catch (error) {
-      console.error(error)
+      toast.error(error || `${responseT('error.catchError',)}`)
     }
   }
   // Formik hook for Personal Info form
