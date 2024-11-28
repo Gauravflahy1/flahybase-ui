@@ -16,9 +16,7 @@ import { adminApiRoutes } from "@/api/apiRoutes";
 import downloadWrapper from "@/api/downloadReport";
 
 export default function Dashboard() {
-  const [searchSpecimens, setSearchSpecimens] = useState("");
   const [showUploadReportModal, setShowUploadReportModal] = useState(false);
-  const [searchReports, setSearchReports] = useState("");
   const [data, setData] = useState([]);
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
   const [reportId, setReportId] = useState(null);
@@ -95,7 +93,6 @@ export default function Dashboard() {
       const blob = await response.blob();
       downloadBlob(blob, path.fileName);
       toast.success(`${responseTranslation('success.reportDownload')}`);
-
     } catch (error) {
       toast.error(error.message || `${responseTranslation('error.failedDownloadReport')}`);
     }
@@ -262,7 +259,6 @@ export default function Dashboard() {
         <TableComponent
           columns={specimenColumns}
           data={data?.latestSample ?? []}
-          searchTerm={searchSpecimens}
           pageSize={10}
           showPagination={false}
           loading={loading}
@@ -278,7 +274,6 @@ export default function Dashboard() {
         <TableComponent
           columns={reportColumns}
           data={data?.latestReports ?? []}
-          searchTerm={searchReports}
           pageSize={4}
           showPagination={false}
           loading={loading}

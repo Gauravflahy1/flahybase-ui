@@ -3,6 +3,9 @@
     "title": "Welcome to our Blog",
     "description": "Stay updated with our latest news."
   },
+  "common": {
+    "selectText": "Select"
+  },
   "responses": {
     "success": {
       "loginSuccesful": "Verification successful",
@@ -14,7 +17,7 @@
     "error": {
       "failedDownloadReport": "Failed to download report.",
       "failedOpenReport": "Failed to open report.",
-      "failedDelete":"Failed to delete."
+      "failedDelete": "Failed to delete."
     }
   },
   "LanguageSwitch": {
@@ -44,7 +47,7 @@
     "emailLabel": "Email",
     "passwordLabel": "Password",
     "loginButtonText": "Login",
-    "validations":{
+    "validations": {
       "email": {
         "required": "Email is required",
         "invalid": "Invalid email address",
@@ -56,7 +59,6 @@
         "noTrimmedSpaces": "Password cannot have leading or trailing spaces"
       }
     }
-    
   },
   "AdminVerify2FA-QR": {
     "heading": "Verify",
@@ -185,13 +187,20 @@
         "required": "Email is required"
       },
       "gender": "Gender is required",
-      "cancerType": "Cancer Type is required",
-      "dob": "Please select a valid date",
-      "contact": "Enter valid Phone No.",
-      "commercialPartner": "Commercial Partner is required",
+      "cancerId": "Cancer Type is required",
+      "dob": {
+        "valid": "Please select a valid date",
+        "required": "Please select a valid date"
+      },
+      "contact": {
+        "valid": "Enter valid Phone No.",
+        "required": "Phone No. is requried"
+      },
       "files": {
-        "required": "At least one file is required"
-      }
+        "required": "File is required",
+        "min": "At least one file is required"
+      },
+      "lookUp": "Specimen ID is required for lookup."
     }
   },
   "adminAddNewPatient": {

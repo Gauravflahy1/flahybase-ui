@@ -11,36 +11,39 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import fetchWrapper from "@/api/fetchWrapper";
 import { adminApiRoutes } from "@/api/apiRoutes";
-import { adminRoutes } from "@/utils/routes";
 import { toast } from "react-toastify";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { fileToBase64 } from "@/utils/functions/convertFileToBase64";
-// Validation schema for Personal Info Form
-const personalInfoValidationSchema = Yup.object({
-  specimenId: Yup.string().required("Specimen ID is required"),
-  first_name: Yup.string().required("First name is required"),
-  last_name: Yup.string().required("Last name is required"),
-  email: Yup.string().email("Invalid email address").required("Email is required"),
-  gender: Yup.string().required("Gender is required"),
-  cancerId: Yup.string().required("Cancer Type is required"),
-  date_of_birth: Yup.date().max(new Date(), 'Please select valid date').required("Date of birth is required"),
-  contact: Yup.string()
-    .matches(/^\d{10}$/, "Enter valid Phone No.")
-    .required("Phone No. is requried"),
-  // File validation schema
-  "Files": Yup.array()
-    .min(1, "At least one file is required")
-    .required("Files are required"),
-});
+import { useTranslations } from "next-intl";
+
+
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export default function UploadTestReportForm({ onClose, specimen }) {
+  const t = useTranslations("adminUploadReportForm")
   const [files, setFiles] = useState([]);
   const [cancerTypes, setCancerTypes] = useState([]);
-  const [reportId, setReportId] = useState('');
+  const [reportId, setReportId] = useState("");
   const [lookupFields, setLookupFields] = useState(true);
-  const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
-
   const Authorization = `Bearer ${getCookieInClient("auth_token")}`
+
+  // Validation schema for Personal Info Form
+  const personalInfoValidationSchema = Yup.object({
+    specimenId: Yup.string().required(`${t("validation.specimenId")}`),
+    first_name: Yup.string().required(`${t("validation.firstName")}`),
+    last_name: Yup.string().required(`${t("validation.lastName")}`),
+    email: Yup.string().email(`${t("validation.email.invalid")}`).required(`${t("validation.email.required")}`),
+    gender: Yup.string().required(`${t("validation.gender")}`),
+    cancerId: Yup.string().required(`${t("validation.cancerId")}`),
+    date_of_birth: Yup.date().max(new Date(), `${t("validation.dob.valid")}`).required(`${t("validation.dob.required")}`),
+    contact: Yup.string()
+      .matches(/^\d{10}$/, `${t("validation.contact.valid")}`)
+      .required(`${t("validation.contact.valid")}`),
+    // File validation schema
+    file: Yup.array()
+      .min(1, `${t("validation.files.min")}`)
+      .required(`${t("validation.files.required")}`),
+  });
 
   // Fetch cancer types on component mount
   useEffect(() => {
@@ -73,18 +76,18 @@ export default function UploadTestReportForm({ onClose, specimen }) {
 
   const handleFileChange = (e) => {
     const selectedFiles = Array.from(e.target.files);
-    personalInfoFormik.setFieldValue("Files", selectedFiles);  // Update Formik state
+    personalInfoFormik.setFieldValue("file", selectedFiles);  // Update Formik state
     setFiles((prevFiles) => [...selectedFiles]);
   };
 
   const createReport = async (values) => {
-      
-      const { cancerId, specimenId, ...filterValues } = values
-      //convert pdf to base64
-      const base64Files = await Promise.all(files.map(fileToBase64));
-      const payload = { ...{ report_type: REPORT_TYPE.userAndReport, cancer_id: cancerId, file: base64Files[0]}, ...filterValues }
+
+    const { cancerId, specimenId, ...filterValues } = values
+    //convert pdf to base64
+    const base64Files = await Promise.all(files.map(fileToBase64));
+    const payload = { ...{ report_type: REPORT_TYPE.userAndReport, cancer_id: cancerId, file: base64Files[0] }, ...filterValues }
     try {
-      const response = await fetch(
+      const response = await fetchWrapper(
         `${API_BASE_URL}${adminApiRoutes.createReport}`,
         {
           method: "POST",
@@ -103,9 +106,9 @@ export default function UploadTestReportForm({ onClose, specimen }) {
   const updateReport = async (values) => {
     try {
       const formdata = new FormData();
-      formdata.append("file", fileToBase64(files[0]));
+      formdata.append("file", files[0]);
       formdata.append('report_type', REPORT_TYPE.onlyReport)
-      const response = await fetch(
+      const response = await fetchWrapper(
         `${API_BASE_URL}${adminApiRoutes.uploadReport}/${reportId}`,
         {
           method: "PUT",
@@ -136,7 +139,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
     try {
       // Ensure `Specimen ID` is valid
       if (!specimenId) {
-        throw new Error("Specimen ID is required for lookup.");
+        throw new Error(`${t('validation.lookUp')}`);
       }
 
       // Await the `fetchWrapper` response
@@ -179,7 +182,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
       <div className='bg-white rounded-lg w-full max-w-3xl p-6 shadow-lg'>
         {/* Header */}
         <div className='flex justify-between items-center border-b pb-4'>
-          <h2 className='text-xl font-semibold'>Upload Test Report</h2>
+          <h2 className='text-xl font-semibold'>{t('title')}</h2>
           <button
             onClick={onClose}
             className='text-green-600 hover:bg-green-100 rounded-full p-1'>
@@ -205,9 +208,9 @@ export default function UploadTestReportForm({ onClose, specimen }) {
             <div className='col-span-2'>
               <InputField
                 name='specimenId'
-                label='Specimen ID'
+                label={t('specimenId')}
                 type='text'
-                placeholder='Specimen ID/Report ID'
+                placeholder={t('specimenIdPlaceholder')}
                 value={personalInfoFormik.values.specimenId}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
@@ -219,14 +222,14 @@ export default function UploadTestReportForm({ onClose, specimen }) {
               )}
             </div>
             <div className='px-4 py-2 md:mt-3'>
-              <SecondaryButton type="button" onClick={handleLookup}>Look up</SecondaryButton>
+              <SecondaryButton type="button" onClick={handleLookup}>{t('lookUp')}</SecondaryButton>
             </div>
           </div>
           <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
             <div>
               <Select
                 name="cancerId"
-                label="Cancer Type"
+                label={t('cancerType')}
                 disabled={lookupFields}
                 options={cancerTypes?.map((item) => { return { label: item.name, value: item.id } })}
                 value={personalInfoFormik.values.cancerId}
@@ -241,8 +244,8 @@ export default function UploadTestReportForm({ onClose, specimen }) {
 
               <InputField
                 name='email'
-                label='Email'
-                placeholder='Email'
+                label={t('email')}
+                placeholder={t('email')}
                 type='email'
                 disabled={lookupFields}
                 value={personalInfoFormik.values.email}
@@ -258,21 +261,14 @@ export default function UploadTestReportForm({ onClose, specimen }) {
             <div>
               <div
                 className='block text-sm font-medium'>
-                Phone No.
+                {t('enterContact')}
               </div>
               <div className='flex gap-2'>
-                {/* <div className="w-[35px]">
-                  <Select
-                    label=''
-                    options={phoneCodes}
-                  />
-                </div> */}
                 <input
-
                   name="contact"
-                  label="Enter Contact"
+                  label={t('enterContact')}
+                  placeholder={t('phoneNo')}
                   type='text'
-                  placeholder='Phone No.'
                   disabled={lookupFields}
                   className='flex-grow border rounded-r-md px-2 py-2 focus:outline-none'
                   value={personalInfoFormik.values.contact}
@@ -287,8 +283,8 @@ export default function UploadTestReportForm({ onClose, specimen }) {
             <div>
               <InputField
                 name="first_name"
-                label='First Name'
-                placeholder='First Name'
+                label={t('firstName')}
+                placeholder={t('firstName')}
                 type='text'
                 disabled={lookupFields}
                 value={personalInfoFormik.values.first_name}
@@ -302,8 +298,8 @@ export default function UploadTestReportForm({ onClose, specimen }) {
             <div>
               <InputField
                 name='middle_name'
-                label='Middle Name'
-                placeholder='Middle Name'
+                label={t('middleName')}
+                placeholder={t('middleName')}
                 value={personalInfoFormik.values.middle_name}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
@@ -314,8 +310,8 @@ export default function UploadTestReportForm({ onClose, specimen }) {
             <div>
               <InputField
                 name='last_name'
-                label='Last Name'
-                placeholder='Last Name'
+                label={t('lastName')}
+                placeholder={t('lastName')}
                 disabled={lookupFields}
                 type='text'
                 value={personalInfoFormik.values.last_name}
@@ -333,7 +329,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
             <div>
               <Select
                 name="gender"
-                label="Select Gender"
+                label={t('selectGender')}
                 disabled={lookupFields}
                 options={gender}
                 value={personalInfoFormik.values.gender}
@@ -345,9 +341,11 @@ export default function UploadTestReportForm({ onClose, specimen }) {
               )}
             </div>
             <div>
-              <label className="block text-sm font-medium">DOB</label>
-              <input
+              {/* <label className="block text-sm font-medium">DOB</label> */}
+              <InputField
                 type="date"
+                label={t('dob')}
+                placeholder={t('dob')}
                 name="date_of_birth"
                 disabled={lookupFields}
                 value={personalInfoFormik.values.date_of_birth}
@@ -361,37 +359,6 @@ export default function UploadTestReportForm({ onClose, specimen }) {
             </div>
           </div>
 
-          {/* Commercial Partner Fields */}
-          {/* <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-            <div>
-              <InputField
-                name='partner'
-                label='Commercial Partner'
-                placeholder='Commercial Partner'
-                type='text'
-                disabled={lookupFields}
-                value={personalInfoFormik.values.partner}
-                onChange={personalInfoFormik.handleChange}
-                onBlur={personalInfoFormik.handleBlur}
-              />
-              {personalInfoFormik.touched.partner && personalInfoFormik.errors.partner && (
-                <div className='text-red-500 text-sm'>{personalInfoFormik.errors.partner}</div>
-              )}
-            </div>
-            <div>
-              <InputField
-                name='Commercial Partner Email'
-                type='email'
-                value={personalInfoFormik.values["Commercial Partner Email"]}
-                onChange={personalInfoFormik.handleChange}
-                onBlur={personalInfoFormik.handleBlur}
-              />
-              {personalInfoFormik.touched["Commercial Partner Email"] && personalInfoFormik.errors["Commercial Partner Email"] && (
-                <div className='text-red-500 text-sm'>{personalInfoFormik.errors["Commercial Partner Email"]}</div>
-              )}
-            </div>
-          </div> */}
-
           {/* File Upload Section */}
           <div
             onDragOver={handleDragOver}
@@ -400,6 +367,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
           >
             <input
               type="file"
+              name="file"
               // multiple
               accept=".pdf"
               onChange={handleFileChange}
@@ -423,18 +391,17 @@ export default function UploadTestReportForm({ onClose, specimen }) {
                 </ul>
               ) :
 
-                <p className="text-green-700 mt-1">Drop your files here or browse</p>
+                <p className="text-green-700 mt-1">{t('fileUploadPrompt')}</p>
               }
             </label>
           </div>
-          {personalInfoFormik.touched.Files && personalInfoFormik.errors.Files && (
-            <div className="text-red-500 text-sm">{personalInfoFormik.errors.Files}</div>
+          {personalInfoFormik.errors.file && personalInfoFormik.errors.file && (
+            <div className="text-red-500 text-sm">{personalInfoFormik.errors.file}</div>
           )}
-
           {/* Buttons */}
           <div className='w-full flex justify-end space-x-4 mt-6'>
-            <PrimaryButton disabled={lookupFields} type="submit" className='w-[120px]'>Save</PrimaryButton>
-            <TertiaryButton disabled={lookupFields} type="submit" className='w-[140px]'>Save & Notify</TertiaryButton>
+            <PrimaryButton disabled={lookupFields} type="submit" className='w-[120px]'>{t('save')}</PrimaryButton>
+            <TertiaryButton disabled={lookupFields} type="submit" className='w-[140px]'>{t('saveAndNotify')}</TertiaryButton>
           </div>
         </form>
       </div>
