@@ -38,10 +38,7 @@ const fetchWrapper = async (url, options = {}) => {
 
   const config = { ...defaultOptions, ...options };
   try {
-    console.log({ fullUrl }, { config });
-
     const response = await fetch(fullUrl, config);
-    console.log(await response.json(), "============================");
 
     // Check if the response is ok (status code in the range 200-299)
     if (!response.ok) {
