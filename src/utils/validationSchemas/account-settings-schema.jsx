@@ -22,7 +22,7 @@ export const passwordValidationSchema = (t) =>
     current_password: Yup.string().required(
       t("ChangePassword.form.currentPasswordRequired")
     ),
-    new_password: Yup.string()
+    new_password: Yup.string().matches(noSpacesRegex, t("ChangePassword.form.currentPasswordNoSpaces"))
       .min(6, t("ChangePassword.form.passwordLength"))
       .required(t("ChangePassword.form.newPasswordRequired")),
     confirm_password: Yup.string()

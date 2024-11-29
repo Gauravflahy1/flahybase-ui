@@ -26,7 +26,7 @@ export const adminApiRoutes = {
   resetPassword: "/api/user/reset-password",
   userProfile: "/api/user/profile",
   reportFilter:"/api/report/filter",
-  createReport: "/api/report/create-user-sample",
+  createReport: "/api/admin/create-user-sample-report",
   uploadReport: "/api/admin/upload-report-file",
   delete: "/api/user/",
   deletePartner: "/api/admin/partner/",
