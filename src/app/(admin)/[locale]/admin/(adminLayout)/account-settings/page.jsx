@@ -39,24 +39,27 @@ export default function AccountSettings() {
       }
       setUserData(data?.user);
     } catch (error) {
-      toast.error(error || `${responseT('error.catchError',)}`)
+      toast.error(error || `${responseT("error.catchError")}`);
     }
   };
 
   const updateUserDetails = async (values) => {
     setIsLoading(true);
     try {
-      const response = await fetchWrapper(`${adminApiRoutes.userUpdate}/${userData.id}`, {
-        method: "PUT",
-        body: JSON.stringify(values),
-      });
+      const response = await fetchWrapper(
+        `${adminApiRoutes.userUpdate}/${userData.id}`,
+        {
+          method: "PUT",
+          body: JSON.stringify(values),
+        }
+      );
       if (response.errors) {
-        toast.error(data.errors[0]?.message);
+        toast.error(response.errors[0]?.message);
         return;
       }
       toast.success(response.message);
     } catch (error) {
-      toast.error(error || `${responseT('error.catchError')}`)
+      toast.error(error || `${responseT("error.catchError")}`);
     } finally {
       setIsLoading(false);
     }
@@ -82,7 +85,7 @@ export default function AccountSettings() {
         router.refresh();
       }, 500);
     } catch (error) {
-      toast.error(error || `${responseT('error.catchError')}`)
+      toast.error(error || `${responseT("error.catchError")}`);
     } finally {
       setIsLoading(false);
     }
@@ -94,7 +97,13 @@ export default function AccountSettings() {
         <button
           onClick={() => router.back(-1)}
         >
-          <Image src='/images/back-arrow.svg' alt="back-arrow" width={40} height={40} />
+          <Image
+            className="cursor-pointer"
+            src="/images/back-arrow.svg"
+            alt="back-arrow"
+            width={40}
+            height={40}
+          />
         </button>
         <div className="text-xl font-bold text-black">{t("heading")}</div>
       </div>
@@ -103,12 +112,19 @@ export default function AccountSettings() {
           <button
             onClick={() => setActiveTab("profile")}
             className={`text-center p-2 ${
-              activeTab === profileTab ? "border-primary border-b-4" : "border-transparent border-b-4"
+              activeTab === profileTab
+                ? "border-primary border-b-4"
+                : "border-transparent border-b-4"
             }`}
           >
             <span className="inline-flex items-center">
               <span className="mr-2">
-                <Image src="/images/profile.svg" alt="Logo" width={20} height={20} />
+                <Image
+                  src="/images/profile.svg"
+                  alt="Logo"
+                  width={20}
+                  height={20}
+                />
               </span>{" "}
               {t("Profile.heading")}
             </span>

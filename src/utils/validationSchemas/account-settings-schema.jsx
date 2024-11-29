@@ -9,7 +9,9 @@ export const profileValidationSchema = (t) =>
       .required(t("Profile.form.nameRequired")),
     contact: Yup.string()
       .matches(/^[0-9]+$/, t("Profile.form.phoneError"))
-      .required(t("Profile.form.phoneRequired")),
+      .required(t("Profile.form.phoneRequired"))
+      .max(10, "Phone number must be at least 10 digits")
+      .min(10, "Phone number must be at least 10 digits"),
     email: Yup.string()
       .trim()
       .email(t("Profile.form.emailError"))
@@ -30,7 +32,5 @@ export const passwordValidationSchema = (t) =>
         [Yup.ref("new_password")],
         t("ChangePassword.form.passwordMismatch")
       )
-      .required(
-        t("ChangePassword.form.confirmPasswordRequired")
-      ),
+      .required(t("ChangePassword.form.confirmPasswordRequired")),
   });

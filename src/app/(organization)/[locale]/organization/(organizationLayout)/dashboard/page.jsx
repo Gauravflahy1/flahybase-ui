@@ -86,21 +86,20 @@ export default function DashboardPage() {
   }, []);
 
   const fetchDashboard = async () => {
-    setLoading(true)
+    setLoading(true);
     try {
       const response = await labDashboard();
-      console.log({ response })
       setDashboardData({
         todaySample: response.todaySample,
         totalReports: response.totalReports,
         totalPatients: response.totalPatients,
-      })
-      setReadyReportsData(response?.latestReports || [])
-      setPendingReportsData(response?.latestSample || [])
+      });
+      setReadyReportsData(response?.latestReports || []);
+      setPendingReportsData(response?.latestSample || []);
     } catch (error) {
       toast.error(error?.errors?.[0]?.message || "An error occurred!");
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
   };
 
@@ -187,7 +186,9 @@ export default function DashboardPage() {
         {/* Pending Reports Section */}
         <div className="p-4 bg-white rounded-lg">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-xl font-semibold text-black">Pending Reports</h2>
+            <h2 className="text-xl font-semibold text-black">
+              Pending Reports
+            </h2>
             <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 pe-5 max-w-[280px] w-full">
               <Image
                 src="/images/search.svg"

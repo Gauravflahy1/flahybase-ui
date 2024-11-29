@@ -66,7 +66,12 @@ export default function Header() {
   return (
     <>
       <Modal show={showUploadReportModal}>
-        {<UploadTestReportForm onClose={handleModalToggle} />}
+        {
+          <UploadTestReportForm
+            onClose={handleModalToggle}
+            setShowUploadReportModal={setShowUploadReportModal}
+          />
+        }
       </Modal>
 
       <Modal show={showFlahyRecoveryModal}>
