@@ -9,7 +9,7 @@ export async function login(email, password, userType = "admin") {
   try {
     const response = await fetchWrapper(loginUrl, {
       method: "POST",
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ email, password, userType }),
       headers: {
         "Content-Type": "application/json",
         deviceToken: deviceToken,

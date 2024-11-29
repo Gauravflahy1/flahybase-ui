@@ -5,7 +5,12 @@ import TableComponent from "@/utils/Table"; // Update with the correct path
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
-import { deleteMessage, getCurrentWeekDates, weekData, weekDataOptions } from "@/utils/constants";
+import {
+  deleteMessage,
+  getCurrentWeekDates,
+  weekData,
+  weekDataOptions,
+} from "@/utils/constants";
 import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { toast } from "react-toastify";
@@ -15,10 +20,12 @@ import { adminApiRoutes } from "@/api/apiRoutes";
 import { adminRoutes } from "@/utils/routes";
 
 export default function PatientsList() {
-  const router = useRouter()
-  const t = useTranslations('AdminPartners')
+  const router = useRouter();
+  const t = useTranslations("AdminPartners");
   const responseTranslation = useTranslations("responses");
-  const partnerColumnT = useTranslations('AdminPartners.AdminPartnersTableColumns')
+  const partnerColumnT = useTranslations(
+    "AdminPartners.AdminPartnersTableColumns"
+  );
   const [searchTerm, setSearchTerm] = useState("");
   const initialFilter = JSON.stringify(getCurrentWeekDates());
   const [selectedFilter, setSelectedFilter] = useState(initialFilter);
@@ -36,7 +43,7 @@ export default function PatientsList() {
   }, []);
 
   const fetchPartners = useCallback(async () => {
-    setLoading(true)
+    setLoading(true);
     const { start, end } = JSON.parse(selectedFilter);
     try {
       const response = await fetchWrapper(
@@ -46,57 +53,62 @@ export default function PatientsList() {
       setData(data?.data ?? []);
       setTotalRecords(data?.meta?.total ?? 0);
     } catch (error) {
-      toast.error(error || `${responseTranslation('error.catchError')}`)
+      toast.error(error || `${responseTranslation("error.catchError")}`);
+    } finally {
+      setLoading(false);
     }
-    finally { setLoading(false) }
   }, [pageIndex, pageSize, searchTerm, selectedFilter]);
 
   useEffect(() => {
-    fetchPartners()
-  }, [fetchPartners])
+    fetchPartners();
+  }, [fetchPartners]);
 
   const handleDelete = async () => {
     try {
       await fetchWrapper(`${adminApiRoutes.deletePartner}${partnerId}`, {
         method: "DELETE",
       });
-      toast.success(`${responseTranslation('success.deleted', { name: 'Partner' })}`);
+      toast.success(
+        `${responseTranslation("success.deleted", { name: "Partner" })}`
+      );
       setPartnerId(null);
-      fetchPartners()
+      fetchPartners();
     } catch (error) {
-      toast.error(error.message || `${responseTranslation('error.failedDelete')}`);
+      toast.error(
+        error.message || `${responseTranslation("error.failedDelete")}`
+      );
     }
   };
 
   const columns = [
     {
-      Header: `${partnerColumnT('partner')}`
-      ,
+      Header: `${partnerColumnT("partner")}`,
       accessor: "name",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: `${partnerColumnT('patients')}`,
+      Header: `${partnerColumnT("patients")}`,
       accessor: "patient_count",
       Cell: ({ value }) => value || 0,
     },
     {
-      Header: `${partnerColumnT('phone')}`,
+      Header: `${partnerColumnT("phone")}`,
       accessor: "contact",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: `${partnerColumnT('email')}`,
+      Header: `${partnerColumnT("email")}`,
       accessor: "email",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: `${partnerColumnT('location')}`,
+      Header: `${partnerColumnT("location")}`,
       accessor: "state",
-      Cell: ({ row }) => row?.original?.city + ',' + row?.original?.state || "--",
+      Cell: ({ row }) =>
+        row?.original?.city + "," + row?.original?.state || "--",
     },
     {
-      Header: `${partnerColumnT('action')}`,
+      Header: `${partnerColumnT("action")}`,
       accessor: "action",
       Cell: ({ row }) => (
         <div className="relative">
@@ -115,7 +127,10 @@ export default function PatientsList() {
           </button>
           {popupVisible === row.index && (
             <div className="popover-custom -left-[2px] table-popover absolute p-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10">
-              <button onClick={() => setPartnerId(row.original.id)} className="flex items-center w-full gap-2 px-2 py-2 text-left text-textRed hover:bg-gray-100 bg-white">
+              <button
+                onClick={() => setPartnerId(row.original.id)}
+                className="flex items-center w-full gap-2 px-2 py-2 text-left text-textRed hover:bg-gray-100 bg-white"
+              >
                 <img src="/images/deleteIcon.svg" /> Delete
               </button>
             </div>
@@ -133,24 +148,40 @@ export default function PatientsList() {
   const handleNewPartner = () => router.push(adminRoutes.addPartner);
 
   return (
-    <div className='min-h-[calc(100vh-77px)] bg-gray-100 p-4'>
-      <div className='bg-white flex justify-between items-center mb-4 p-2 sm:p-7 rounded-lg'>
-        <h1 className='text-xl font-bold text-black'>{t('heading')}</h1>
+    <div className="min-h-[calc(100vh-77px)] bg-gray-100 p-4">
+      <div className="bg-white flex justify-between items-center mb-4 p-2 sm:p-7 rounded-lg">
+        <h1 className="text-xl font-bold text-black">{t("heading")}</h1>
         <div>
-          <button className="bg-primary text-white flex items-center justify-center gap-1 px-4 py-[10px] font-semibold whitespace-nowrap w-full text-sm text-white rounded-md hover:bg-darkGreen" onClick={handleNewPartner}>
-            <Image alt="FashyBase" title="FashyBase" width="13" height="13" class="w-[13px]" src="/images/plus.svg" /> {t('addNewpartnerButtonText')}
+          <button
+            className="bg-primary flex items-center justify-center gap-1 px-4 py-[10px] font-semibold whitespace-nowrap w-full text-sm text-white rounded-md hover:bg-darkGreen cursor-pointer"
+            onClick={handleNewPartner}
+          >
+            <Image
+              alt="FashyBase"
+              title="FashyBase"
+              width="13"
+              height="13"
+              class="w-[13px]"
+              src="/images/plus.svg"
+            />{" "}
+            {t("addNewpartnerButtonText")}
           </button>
         </div>
       </div>
-      <div className='bg-white rounded-lg p-4 min-h-[calc(100vh-221px)]'>
+      <div className="bg-white rounded-lg p-4 min-h-[calc(100vh-221px)]">
         {isClient && (
-          <div className='flex gap-4 items-center bg-white mb-4 text-black justify-between'>
+          <div className="flex gap-4 items-center bg-white mb-4 text-black justify-between">
             <select
               value={selectedFilter}
               onChange={(e) => setSelectedFilter(e.target.value)}
-              className='text-ms px-3 py-2 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer'>
+              className="text-ms px-3 py-2 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer"
+            >
               {weekDataOptions.map((item) => {
-                return <option key={`week-${item.label}`} value={item.value}>{item.label}</option>
+                return (
+                  <option key={`week-${item.label}`} value={item.value}>
+                    {item.label}
+                  </option>
+                );
               })}
             </select>
             <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
@@ -161,12 +192,12 @@ export default function PatientsList() {
                 height={16}
               />
               <input
-                type='text'
-                placeholder={t('searchPartnersText')}
+                type="text"
+                placeholder={t("searchPartnersText")}
                 value={searchTerm}
                 onChange={(e) => {
-                  setSearchTerm(e.target.value)
-                  setPageIndex(1)
+                  setSearchTerm(e.target.value);
+                  setPageIndex(1);
                 }}
                 className="w-full text-base	pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
               />
@@ -185,14 +216,11 @@ export default function PatientsList() {
           loading={loading}
         />
       </div>
-      <Modal
-        show={!!partnerId}
-        onClose={() => setPartnerId(null)}
-      >
+      <Modal show={!!partnerId} onClose={() => setPartnerId(null)}>
         <ConfirmDeleteModal
           onClose={() => setPartnerId(null)}
           onConfirm={handleDelete}
-          message='partner'
+          message="partner"
         />
       </Modal>
     </div>

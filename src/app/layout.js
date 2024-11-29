@@ -58,15 +58,7 @@ export default async function RootLayout({ children, params }) {
         <NextIntlClientProvider messages={messages}>
           <ToastProvider />
           <FirebaseMessaging />
-          {authToken && userType ? (
-            userType !== userTypes.user ? (
-              <DashboardLayout userType={userType}>{children}</DashboardLayout>
-            ) : (
-              <UserDashboardLayout>{children}</UserDashboardLayout>
-            )
-          ) : (
-            children
-          )}
+          {children}
         </NextIntlClientProvider>
       </body>
     </html>

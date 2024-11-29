@@ -16,10 +16,10 @@ import { adminApiRoutes } from "@/api/apiRoutes";
 import { adminRoutes } from "@/utils/routes";
 
 export default function PatientsList() {
-  const t = useTranslations('AdminPatients')
-  const columnsT = useTranslations('AdminPatients.AdminPatientsTableColumns')
+  const t = useTranslations("AdminPatients");
+  const columnsT = useTranslations("AdminPatients.AdminPatientsTableColumns");
   const responseTranslation = useTranslations("responses");
-  const router = useRouter()
+  const router = useRouter();
   const [searchTerm, setSearchTerm] = useState("");
   const [data, setData] = useState([]);
   const initialFilter = JSON.stringify(getCurrentWeekDates());
@@ -36,7 +36,7 @@ export default function PatientsList() {
     setIsClient(true);
   }, []);
   const fetchPatients = useCallback(async () => {
-    setLoading(true)
+    setLoading(true);
     try {
       // Parse selectedFilter to get the start and end dates
       const { start, end } = JSON.parse(selectedFilter);
@@ -49,15 +49,14 @@ export default function PatientsList() {
       setData(data?.data ?? []);
       setTotalRecords(data?.meta?.total ?? 0);
     } catch (error) {
-      toast.error(error || `${responseTranslation('error.catchError')}`)
-    }
-    finally {
-      setLoading(false)
+      toast.error(error || `${responseTranslation("error.catchError")}`);
+    } finally {
+      setLoading(false);
     }
   }, [pageIndex, pageSize, searchTerm, selectedFilter]);
 
   useEffect(() => {
-    fetchPatients()
+    fetchPatients();
   }, [fetchPatients]);
 
   const handlePageSizeChange = (newSize) => setPageSize(newSize);
@@ -65,51 +64,58 @@ export default function PatientsList() {
   // Handler for page index change
   const handlePageChange = (newPageIndex) => setPageIndex(newPageIndex + 1);
 
-
   const handleDelete = async () => {
     try {
-      const response = await fetchWrapper(`${adminApiRoutes.deletePatient}${patientId}`, {
-        method: "DELETE",
-      });
+      const response = await fetchWrapper(
+        `${adminApiRoutes.deletePatient}${patientId}`,
+        {
+          method: "DELETE",
+        }
+      );
       if (response.errors) {
         toast.error(response.errors[0]?.message);
         return;
       }
-      toast.success(`${responseTranslation('success.deleted', { name: 'Patient' })}`);
+      toast.success(
+        `${responseTranslation("success.deleted", { name: "Patient" })}`
+      );
       setPatientId(null);
-      fetchPatients()
+      fetchPatients();
     } catch (error) {
-      toast.error(error.message || `${responseTranslation('error.failedDelete')}`);
+      toast.error(
+        error.message || `${responseTranslation("error.failedDelete")}`
+      );
     }
   };
 
   const columns = [
     {
-      Header: `${columnsT('name')}`,
+      Header: `${columnsT("name")}`,
       accessor: "first_name",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: `${columnsT('joinedDate')}`,
+      Header: `${columnsT("joinedDate")}`,
       accessor: "created_at",
-      Cell: ({ value }) => value ? formatDate(value) : "--",
+      Cell: ({ value }) => (value ? formatDate(value) : "--"),
     },
     {
-      Header: `${columnsT('customerFlahyID')}`,
+      Header: `${columnsT("customerFlahyID")}`,
       accessor: "flahybase_id",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: `${columnsT('phone')}`,
+      Header: `${columnsT("phone")}`,
       accessor: "contact",
       Cell: ({ value }) => value || "--",
-    }, {
-      Header: `${columnsT('reports')}`,
+    },
+    {
+      Header: `${columnsT("reports")}`,
       accessor: "total_reports",
       Cell: ({ value }) => value || 0,
     },
     {
-      Header: `${columnsT('action')}`,
+      Header: `${columnsT("action")}`,
       accessor: "action",
       Cell: ({ row }) => (
         <div className="relative">
@@ -130,11 +136,14 @@ export default function PatientsList() {
             <div className="popover-custom -left-[2px] table-popover absolute p-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10">
               <ul>
                 <li>
-                <button onClick={() => setPatientId(row.original.id)} className="flex items-center w-full gap-2 px-2 py-2 text-left text-textRed hover:bg-gray-100 bg-white">
-                <img src="/images/deleteIcon.svg" /> Delete
-                </button>
+                  <button
+                    onClick={() => setPatientId(row.original.id)}
+                    className="flex items-center w-full gap-2 px-2 py-2 text-left text-textRed hover:bg-gray-100 bg-white"
+                  >
+                    <img src="/images/deleteIcon.svg" /> Delete
+                  </button>
                 </li>
-              </ul>              
+              </ul>
             </div>
           )}
         </div>
@@ -142,29 +151,43 @@ export default function PatientsList() {
     },
   ];
 
-
   const handleNewPatient = () => router.push(adminRoutes.addPatient);
 
   return (
-    <div className='min-h-[calc(100vh-233px)] bg-gray-100 p-4'>
-      <div className='bg-white flex justify-between items-center mb-4 p-2 sm:p-8 rounded-lg'>
-        <h1 className='text-xl font-bold text-black'>{t('heading')}</h1>
+    <div className="min-h-[calc(100vh-233px)] bg-gray-100 p-4">
+      <div className="bg-white flex justify-between items-center mb-4 p-2 sm:p-8 rounded-lg">
+        <h1 className="text-xl font-bold text-black">{t("heading")}</h1>
         <div>
-          <button className="bg-primary text-white flex items-center justify-center gap-1 px-4 py-[10px] font-semibold whitespace-nowrap w-full text-sm text-white rounded-md hover:bg-darkGreen" onClick={handleNewPatient}>
-            <Image alt="FashyBase" title="FashyBase" width="13" height="13" class="w-[13px]" src="/images/plus.svg" /> {t('addPatient')}
+          <button
+            className="bg-primary  flex items-center justify-center gap-1 px-4 py-[10px] font-semibold whitespace-nowrap w-full text-sm text-white rounded-md hover:bg-darkGreen cursor-pointer"
+            onClick={handleNewPatient}
+          >
+            <Image
+              alt="FashyBase"
+              title="FashyBase"
+              width="13"
+              height="13"
+              class="w-[13px]"
+              src="/images/plus.svg"
+            />{" "}
+            {t("addPatient")}
           </button>
-
         </div>
       </div>
       <div className="bg-white rounded-lg p-4 min-h-[calc(100vh-228px)]">
         {isClient && (
-          <div className='flex justify-between items-center bg-white mb-2 text-black'>
+          <div className="flex justify-between items-center bg-white mb-2 text-black">
             <select
               value={selectedFilter}
               onChange={(e) => setSelectedFilter(e.target.value)}
-              className='text-ms px-3 py-2 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none'>
+              className="text-ms px-3 py-2 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none"
+            >
               {weekDataOptions.map((item) => {
-                return <option key={`week-${item.label}`} value={item.value}>{item.label}</option>
+                return (
+                  <option key={`week-${item.label}`} value={item.value}>
+                    {item.label}
+                  </option>
+                );
               })}
             </select>
             <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
@@ -175,19 +198,19 @@ export default function PatientsList() {
                 height={16}
               />
               <input
-                type='text'
-                placeholder={t('searchPatientText')}
+                type="text"
+                placeholder={t("searchPatientText")}
                 value={searchTerm}
                 onChange={(e) => {
-                  setSearchTerm(e.target.value)
-                  setPageIndex(1)
+                  setSearchTerm(e.target.value);
+                  setPageIndex(1);
                 }}
                 className="w-full text-base pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
               />
             </div>
           </div>
         )}
-        <div className='all-patient-record bg-white rounded'>
+        <div className="all-patient-record bg-white rounded">
           <TableComponent
             columns={columns}
             data={data}
@@ -201,10 +224,7 @@ export default function PatientsList() {
           />
         </div>
       </div>
-      <Modal
-        show={!!patientId}
-        onClose={() => setPatientId(null)}
-      >
+      <Modal show={!!patientId} onClose={() => setPatientId(null)}>
         <ConfirmDeleteModal
           onClose={() => setPatientId(null)}
           onConfirm={handleDelete}
