@@ -97,7 +97,7 @@ const AddNewPatient = () => {
   });
 
   return (
-    <div className="h-screen mx-auto p-4 bg-gray-100 rounded-lg shadow-md">
+    <div className="min-h-[calc(100vh-77px)] mx-auto p-4 bg-gray-100 rounded-lg">
       <div className="flex items-center gap-2 text-black bg-white mb-4 p-6 rounded">
         <button
           onClick={() => router.back(-1)}
@@ -107,12 +107,12 @@ const AddNewPatient = () => {
         </button>
         <div className="text-2xl font-semibold">{t("title")}</div>
       </div>
-      <form onSubmit={formik.handleSubmit} className="bg-white p-4 rounded">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <form onSubmit={formik.handleSubmit} className="bg-white p-4 rounded min-h-[calc(100vh-213px)]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label
               htmlFor="first_name"
-              className="block text-sm font-medium text-gray-700 pb-1"
+              className="block text-sm font-medium text-lightBlack pb-2"
             >
               {t("form.labels.firstName")}
             </label>
@@ -121,19 +121,19 @@ const AddNewPatient = () => {
               id="first_name"
               {...formik.getFieldProps("first_name")}
               placeholder={t("form.placeholders.firstName")}
-              className={`mt-1 block w-full border ${formik.touched.first_name && formik.errors.first_name
+              className={` ${formik.touched.first_name && formik.errors.first_name
                 ? "border-red-500"
                 : "border-gray-300"
-                } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500`}
+                } font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none`}
             />
             {formik.touched.first_name && formik.errors.first_name && (
-              <p className="text-red-500 text-sm">{formik.errors.first_name}</p>
+              <p className="text-red-500 text-xs font-medium mt-1">{formik.errors.first_name}</p>
             )}
           </div>
           <div>
             <label
               htmlFor="middle_name"
-              className="block text-sm font-medium text-gray-700 pb-1"
+              className="block text-sm font-medium text-lightBlack pb-2"
             >
               {t("form.labels.middleName")}
             </label>
@@ -142,13 +142,13 @@ const AddNewPatient = () => {
               id="middle_name"
               {...formik.getFieldProps("middle_name")}
               placeholder={t("form.placeholders.middleName")}
-              className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+              className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
             />
           </div>
           <div>
             <label
               htmlFor="last_name"
-              className="block text-sm font-medium text-gray-700 pb-1"
+              className="block text-sm font-medium text-lightBlack pb-2"
             >
               {t("form.labels.lastName")}
             </label>
@@ -157,19 +157,19 @@ const AddNewPatient = () => {
               id="last_name"
               {...formik.getFieldProps("last_name")}
               placeholder={t("form.placeholders.lastName")}
-              className={`mt-1 block w-full border ${formik.touched.last_name && formik.errors.last_name
+              className={` ${formik.touched.last_name && formik.errors.last_name
                 ? "border-red-500"
                 : "border-gray-300"
-                } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500`}
+                } font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none`}
             />
             {formik.touched.last_name && formik.errors.last_name && (
-              <p className="text-red-500 text-sm">{formik.errors.last_name}</p>
+              <p className="text-red-500 text-xs font-medium mt-1">{formik.errors.last_name}</p>
             )}
           </div>
           <div>
             <label
               htmlFor="email"
-              className="block text-sm font-medium text-gray-700 pb-1"
+              className="block text-sm font-medium text-lightBlack pb-2"
             >
               {t("form.labels.email")}
             </label>
@@ -178,20 +178,20 @@ const AddNewPatient = () => {
               id="email"
               {...formik.getFieldProps("email")}
               placeholder={t("form.placeholders.email")}
-              className={`mt-1 block w-full border ${formik.touched.email && formik.errors.email
+              className={` ${formik.touched.email && formik.errors.email
                 ? "border-red-500"
                 : "border-gray-300"
-                } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500`}
+                } font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none`}
             />
             {formik.touched.email && formik.errors.email && (
-              <p className="text-red-500 text-sm">{formik.errors.email}</p>
+              <p className="text-red-500 text-xs font-medium mt-1">{formik.errors.email}</p>
             )}
           </div>
 
           <div>
             <label
               htmlFor="contact"
-              className="block text-sm font-medium text-gray-700 pb-1"
+              className="block text-sm font-medium text-lightBlack pb-2"
             >
               {t("form.labels.phone")}
             </label>
@@ -200,20 +200,20 @@ const AddNewPatient = () => {
               id="contact"
               {...formik.getFieldProps("contact")}
               placeholder={t("form.placeholders.phone")}
-              className={`mt-1 block w-full border ${formik.touched.contact && formik.errors.contact
+              className={` ${formik.touched.contact && formik.errors.contact
                 ? "border-red-500"
                 : "border-gray-300"
-                } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500`}
+                } font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none`}
             />
             {formik.touched.contact && formik.errors.contact && (
-              <p className="text-red-500 text-sm">{formik.errors.contact}</p>
+              <p className="text-red-500 text-xs font-medium mt-1">{formik.errors.contact}</p>
             )}
           </div>
 
           <div>
             <label
               htmlFor="date_of_birth"
-              className="block text-sm font-medium text-gray-700 pb-1"
+              className="block text-sm font-medium text-lightBlack pb-2"
             >
               {t("form.labels.dob")}
             </label>
@@ -221,30 +221,30 @@ const AddNewPatient = () => {
               type="date"
               id="date_of_birth"
               {...formik.getFieldProps("date_of_birth")}
-              className={`mt-1 block w-full border ${formik.touched.date_of_birth && formik.errors.date_of_birth
+              className={` ${formik.touched.date_of_birth && formik.errors.date_of_birth
                 ? "border-red-500"
                 : "border-gray-300"
-                } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500`}
+                } font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none`}
             />
             {formik.touched.date_of_birth && formik.errors.date_of_birth && (
-              <p className="text-red-500 text-sm">{formik.errors.date_of_birth}</p>
+              <p className="text-red-500 text-xs font-medium mt-1">{formik.errors.date_of_birth}</p>
             )}
           </div>
 
           <div>
             <label
               htmlFor="gender"
-              className="block text-sm font-medium text-gray-700 pb-1"
+              className="block text-sm font-medium text-lightBlack pb-2"
             >
               {t("form.labels.gender")}
             </label>
             <select
               id="gender"
               {...formik.getFieldProps("gender")}
-              className={`mt-1 block w-full border ${formik.touched.gender && formik.errors.gender
+              className={` border ${formik.touched.gender && formik.errors.gender
                 ? "border-red-500"
                 : "border-gray-300"
-                } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500`}
+                } font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none bg-white`}
             >
               <option value="">{t("form.genderOptions.default")}</option>
               {gender.map((option) => (
@@ -254,7 +254,7 @@ const AddNewPatient = () => {
               ))}
             </select>
             {formik.touched.gender && formik.errors.gender && (
-              <p className="text-red-500 text-sm">{formik.errors.gender}</p>
+              <p className="text-red-500 text-xs font-medium mt-1">{formik.errors.gender}</p>
             )}
           </div>
         </div>

@@ -14,7 +14,7 @@ const InputField = ({
 }) => {
   return (
     <div>
-      <label className="block text-sm font-medium">{label || placeholder || name}</label>
+      <label className="block text-sm font-medium text-lightBlack pb-2">{label || placeholder || name}</label>
       <input
         type={type}
         name={name}
@@ -22,7 +22,7 @@ const InputField = ({
         onChange={onChange}
         onBlur={onBlur}
         placeholder={`Enter ${placeholder ? placeholder : name}`}
-        className="w-full border rounded-md px-3 py-2"
+        className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
         disabled={disabled}
       />
       {error && touched && (

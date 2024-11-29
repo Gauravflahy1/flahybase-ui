@@ -149,11 +149,34 @@ nav .menuItem {
 ::-webkit-scrollbar-thumb {
   background: #6d6d6d; 
 }
-
+.arrow-pop {
+  position: absolute;
+  top: -10px;
+  right: 15px;
+}
+.popover-custom:before {
+  background-image: url(/images/triangle-arrow.svg);
+  width: 25px;
+  height: 20px;
+  position: absolute;
+  content: "";
+  top: -17px;
+  right: 30px;
+}
+.popover-custom {
+  margin-top: 18px;
+  z-index: 999;
+}
+.popover-custom.table-popover {
+  box-shadow: 0px 0px 14px #d5d5d5;
+}
 @media (max-width: 1023px){
   .admin-sidebar.sidebarClose {
     min-width: 0;
     width: 0;
+  }
+  .sidebarClose .nav-logo-outer{
+    display:none;
   }
 
   .admin-sidebar {

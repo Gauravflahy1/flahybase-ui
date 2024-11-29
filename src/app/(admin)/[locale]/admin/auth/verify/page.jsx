@@ -69,7 +69,7 @@ const Verift2fa = () => {
               {...formik.getFieldProps("code")}
             />
             {formik.touched.code && formik.errors.code && (
-              <div className="text-red-500 text-sm mt-1 text-left">
+              <div className="text-red-500 text-xs font-medium mt-1">
                 {formik.errors.code}
               </div>
             )}

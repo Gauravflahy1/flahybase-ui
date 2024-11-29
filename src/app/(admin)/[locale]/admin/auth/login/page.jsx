@@ -119,7 +119,7 @@ export default function LoginPage() {
               {...formik.getFieldProps("email")}
             />
             {formik.touched.email && formik.errors.email && (
-              <div className="text-red-500 text-sm mt-1">
+              <div className="text-red-500 text-xs font-medium mt-1">
                 {formik.errors.email}
               </div>
             )}
@@ -149,7 +149,7 @@ export default function LoginPage() {
               </span>
             </div>
             {formik.touched.password && formik.errors.password && (
-              <div className="text-red-500 text-sm mt-1">
+              <div className="text-red-500 text-xs font-medium mt-1">
                 {formik.errors.password}
               </div>
             )}
