@@ -123,38 +123,53 @@ export default function AllPatientsReport() {
       Cell: ({ row }) => (
         <ActionMenu>
           {/* <div className="relative"> */}
-          <div className="fixed popover-custom -left-[2px] table-popover absolute py-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10">
-          <ul>
-                <li>
-                  {row.original.file_name && (
-                    <button
-                      onClick={() => handleDownloadReport(row.original)}
-                      className="flex items-center w-full gap-2 px-4 py-2 text-left text-[#5A6A85] hover:bg-gray-100 bg-white border-b border-[#DEE1E7]"
-                    >
-                      <Image width={15} height={15} src="/images/downloadIcon.svg" alt="Download Report" /> Download
-                    </button>
-                  )}
-                </li>
-                <li>
-                  {row.original.file_name && (
-                    <button
-                      onClick={() => handleShareReport(row.original)}
-                      className="flex items-center w-full gap-2 px-4 py-2 text-left text-[#5A6A85] hover:bg-gray-100 bg-white border-b border-[#DEE1E7]"
-                    >
-                      <Image width={15} height={15} src="/images/shareIcon.svg" alt="Share Report" /> Share
-                    </button>
-                  )}
-                </li>
-                <li>
+          <div className='popover-custom -left-[2px] table-popover absolute py-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10'>
+            <ul>
+              <li>
+                {row.original.file_name && (
                   <button
-                    onClick={() => setReportId(row.original.id)}
-                    className="flex items-center w-full gap-2 px-4 py-2 text-left text-textRed hover:bg-gray-100 bg-white"
-                  >
-                    <Image width={15} height={15} src="/images/deleteIcon.svg" alt="Delete Report" /> Delete
+                    onClick={() => handleDownloadReport(row.original)}
+                    className='flex items-center w-full gap-2 px-4 py-2 text-left text-[#5A6A85] hover:bg-gray-100 bg-white border-b border-[#DEE1E7]'>
+                    <Image
+                      width={15}
+                      height={15}
+                      src='/images/downloadIcon.svg'
+                      alt='Download Report'
+                    />{" "}
+                    Download
                   </button>
-                </li>
-              </ul>
-            </div>
+                )}
+              </li>
+              <li>
+                {row.original.file_name && (
+                  <button
+                    onClick={() => handleShareReport(row.original)}
+                    className='flex items-center w-full gap-2 px-4 py-2 text-left text-[#5A6A85] hover:bg-gray-100 bg-white border-b border-[#DEE1E7]'>
+                    <Image
+                      width={15}
+                      height={15}
+                      src='/images/shareIcon.svg'
+                      alt='Share Report'
+                    />{" "}
+                    Share
+                  </button>
+                )}
+              </li>
+              <li>
+                <button
+                  onClick={() => setReportId(row.original.id)}
+                  className='flex items-center w-full gap-2 px-4 py-2 text-left text-textRed hover:bg-gray-100 bg-white'>
+                  <Image
+                    width={15}
+                    height={15}
+                    src='/images/deleteIcon.svg'
+                    alt='Delete Report'
+                  />{" "}
+                  Delete
+                </button>
+              </li>
+            </ul>
+          </div>
           {/* </div> */}
         </ActionMenu>
       ),
@@ -175,17 +190,17 @@ export default function AllPatientsReport() {
 
       // Step 3: Check if Web Share API supports file sharing
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-              title: "Download Report",
-              text: "Here's the report you requested.",
-              files: [file],
-          });
-          console.log("File shared successfully!");
+        await navigator.share({
+          title: "Download Report",
+          text: "Here's the report you requested.",
+          files: [file],
+        });
+        console.log("File shared successfully!");
       } else {
-          // Fallback: Open the file in a new tab if sharing isn't supported
-          const blobUrl = URL.createObjectURL(blob);
-          window.open(blobUrl, "_blank");
-          console.log("Web Share API not supported. Opened file in a new tab.");
+        // Fallback: Open the file in a new tab if sharing isn't supported
+        const blobUrl = URL.createObjectURL(blob);
+        window.open(blobUrl, "_blank");
+        console.log("Web Share API not supported. Opened file in a new tab.");
       }
 
       // const blobUrl = URL.createObjectURL(blob);
@@ -205,7 +220,6 @@ export default function AllPatientsReport() {
       //   console.log('Web Share API not supported or sharing files is not available.');
       // }
 
-
       // toast.success("Report opened successfully!");
     } catch (error) {
       toast.error(error.message || "Failed to open report.");
@@ -213,49 +227,50 @@ export default function AllPatientsReport() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-77px)] bg-gray-100 p-4">
-      <div className="bg-white flex justify-between items-center mb-4 p-2 sm:p-8 rounded-lg">
-        <h1 className="text-xl font-bold text-black">{t("heading")}</h1>
+    <div className='min-h-[calc(100vh-77px)] bg-gray-100 p-4'>
+      <div className='bg-white flex justify-between items-center mb-4 p-2 sm:p-8 rounded-lg'>
+        <h1 className='text-xl font-bold text-black'>{t("heading")}</h1>
       </div>
-      <div className="bg-white rounded-lg p-4 min-h-[calc(100vh-232px)]">
+      <div className='bg-white rounded-lg p-4 min-h-[calc(100vh-232px)]'>
         {isClient && (
-          <div className="flex gap-4 items-center bg-white mb-4 text-black justify-between">
+          <div className='flex gap-4 items-center bg-white mb-4 text-black justify-between'>
             <select
               value={selectedFilter}
               onChange={(e) => setSelectedFilter(e.target.value)}
-              className="text-ms px-3 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer"
-            >
+              className='text-ms px-3 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer'>
               {weekDataOptions.map((item) => {
                 return (
-                  <option key={`week-${item.label}`} value={item.value}>
+                  <option
+                    key={`week-${item.label}`}
+                    value={item.value}>
                     {item.label}
                   </option>
                 );
               })}
             </select>
 
-            <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 pe-5 max-w-[280px] w-full">
+            <div className='flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 pe-5 max-w-[280px] w-full'>
               <Image
-                src="/images/search.svg"
-                alt="search-icon"
+                src='/images/search.svg'
+                alt='search-icon'
                 width={16}
                 height={16}
               />
               <input
-                type="text"
+                type='text'
                 placeholder={t("searchReportText")}
                 value={searchTerm}
                 onChange={(e) => {
                   setSearchTerm(e.target.value);
                   setPageIndex(1);
                 }}
-                className="text-black w-full text-base	pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB]"
+                className='text-black w-full text-base	pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB]'
               />
             </div>
           </div>
         )}
 
-        <div className="bg-white">
+        <div className='bg-white'>
           <TableComponent
             columns={reportColumns}
             data={data}
@@ -269,11 +284,13 @@ export default function AllPatientsReport() {
           />
         </div>
       </div>
-      <Modal show={!!reportId} onClose={() => setReportId(null)}>
+      <Modal
+        show={!!reportId}
+        onClose={() => setReportId(null)}>
         <ConfirmDeleteModal
           onClose={() => setReportId(null)}
           onConfirm={handleDelete}
-          message="report"
+          message='report'
         />
       </Modal>
     </div>

@@ -32,15 +32,14 @@ export default function Dashboard() {
   }, []);
 
   const fetchAdminDashboard = async () => {
-    setLoading(true)
+    setLoading(true);
     try {
       const data = await fetchWrapper(adminApiRoutes.dashboard);
       setData(data);
     } catch (error) {
-      toast.error(error || `${responseTranslation('error.catchError')}`) 
-    }
-    finally {
-      setLoading(false)
+      toast.error(error || `${responseTranslation("error.catchError")}`);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -48,8 +47,7 @@ export default function Dashboard() {
     {
       Header: `${specimenColumnsT("name")}`,
       accessor: "first_name",
-      Cell: ({ value }) =>
-        (value ?? "") || "--",
+      Cell: ({ value }) => (value ?? "") || "--",
     },
     {
       Header: `${specimenColumnsT("phoneNumber")}`,
@@ -77,9 +75,13 @@ export default function Dashboard() {
       Cell: ({ row }) => (
         <div
           onClick={() => handleModalToggle(row?.original)}
-          className="text-green-600 cursor-pointer flex items-center gap-2 justify-start"
-        >
-           <img src="/images/plus-green.svg" alt="Add" Title="Add"/> {t("reportText")}
+          className='text-green-600 cursor-pointer flex items-center gap-2 justify-start'>
+          <img
+            src='/images/plus-green.svg'
+            alt='Add'
+            Title='Add'
+          />{" "}
+          {t("reportText")}
         </div>
       ),
     },
@@ -92,9 +94,11 @@ export default function Dashboard() {
       // Convert the response to a Blob
       const blob = await response.blob();
       downloadBlob(blob, path.fileName);
-      toast.success(`${responseTranslation('success.reportDownload')}`);
+      toast.success(`${responseTranslation("success.reportDownload")}`);
     } catch (error) {
-      toast.error(error.message || `${responseTranslation('error.failedDownloadReport')}`);
+      toast.error(
+        error.message || `${responseTranslation("error.failedDownloadReport")}`
+      );
     }
   };
 
@@ -111,20 +115,22 @@ export default function Dashboard() {
 
       // Step 3: Check if Web Share API supports file sharing
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-              title: "Download Report",
-              text: "Here's the report you requested.",
-              files: [file],
-          });
-          console.log("File shared successfully!");
+        await navigator.share({
+          title: "Download Report",
+          text: "Here's the report you requested.",
+          files: [file],
+        });
+        console.log("File shared successfully!");
       } else {
-          // Fallback: Open the file in a new tab if sharing isn't supported
-          const blobUrl = URL.createObjectURL(blob);
-          window.open(blobUrl, "_blank");
-          console.log("Web Share API not supported. Opened file in a new tab.");
+        // Fallback: Open the file in a new tab if sharing isn't supported
+        const blobUrl = URL.createObjectURL(blob);
+        window.open(blobUrl, "_blank");
+        console.log("Web Share API not supported. Opened file in a new tab.");
       }
     } catch (error) {
-      toast.error(error.message || `${responseTranslation('error.failedOpenReport')}`);
+      toast.error(
+        error.message || `${responseTranslation("error.failedOpenReport")}`
+      );
     }
   };
 
@@ -153,31 +159,57 @@ export default function Dashboard() {
       Header: `${reportColumnsT("action")}`,
       accessor: "action",
       Cell: ({ row }) => (
-        <div className="relative">
-          <ActionMenu>
-            <div className="absolute right-0 mt-1 w-32 bg-white border shadow rounded">
-              {row.original.fileName && (
+        <ActionMenu>
+          {/* <div className="relative"> */}
+          <div className='popover-custom -left-[2px] table-popover absolute py-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10'>
+            <ul>
+              <li>
+                {row.original.file_name && (
+                  <button
+                    onClick={() => handleDownloadReport(row.original)}
+                    className='flex items-center w-full gap-2 px-4 py-2 text-left text-[#5A6A85] hover:bg-gray-100 bg-white border-b border-[#DEE1E7]'>
+                    <Image
+                      width={15}
+                      height={15}
+                      src='/images/downloadIcon.svg'
+                      alt='Download Report'
+                    />{" "}
+                    Download
+                  </button>
+                )}
+              </li>
+              <li>
+                {row.original.file_name && (
+                  <button
+                    onClick={() => handleShareReport(row.original)}
+                    className='flex items-center w-full gap-2 px-4 py-2 text-left text-[#5A6A85] hover:bg-gray-100 bg-white border-b border-[#DEE1E7]'>
+                    <Image
+                      width={15}
+                      height={15}
+                      src='/images/shareIcon.svg'
+                      alt='Share Report'
+                    />{" "}
+                    Share
+                  </button>
+                )}
+              </li>
+              <li>
                 <button
-                  onClick={() => handleDownloadReport(row.original)}
-                  className="block w-full px-4 py-2 text-left hover:bg-gray-100"
-                >
-                  Download
+                  onClick={() => setReportId(row.original.id)}
+                  className='flex items-center w-full gap-2 px-4 py-2 text-left text-textRed hover:bg-gray-100 bg-white'>
+                  <Image
+                    width={15}
+                    height={15}
+                    src='/images/deleteIcon.svg'
+                    alt='Delete Report'
+                  />{" "}
+                  Delete
                 </button>
-              )}
-              {row.original.fileName && <button
-                onClick={() => handleShareReport(row.original)}
-                className="block w-full px-4 py-2 text-left hover:bg-gray-100">
-                Share
-              </button>}
-              <button
-                onClick={() => setReportId(row.original.id)}
-                className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100"
-              >
-                Delete
-              </button>
-            </div>
-          </ActionMenu>
-        </div>
+              </li>
+            </ul>
+          </div>
+          {/* </div> */}
+        </ActionMenu>
       ),
     },
   ];
@@ -192,18 +224,22 @@ export default function Dashboard() {
       await fetchWrapper(`/api/report/${reportId}`, {
         method: "DELETE",
       });
-      toast.success(`${responseTranslation('success.deleted', {name: 'Partner'})}`);
+      toast.success(
+        `${responseTranslation("success.deleted", { name: "Partner" })}`
+      );
       setReportId(null);
       fetchAdminDashboard();
     } catch (error) {
-      toast.error(error.message || `${responseTranslation('error.failedDelete')}`);
+      toast.error(
+        error.message || `${responseTranslation("error.failedDelete")}`
+      );
     }
   };
 
   return (
-    <div className=" bg-gray-100 p-4 space-y-4 ">
+    <div className=' bg-gray-100 p-4 space-y-4 '>
       {/* Stats Section */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-h-fit">
+      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-h-fit'>
         {[
           {
             title: `${t("patientsTitle")}`,
@@ -232,31 +268,29 @@ export default function Dashboard() {
         ].map((item) => (
           <div
             key={item.title}
-            className="flex flex-col gap-2 bg-white p-4 rounded-lg"
-          >
-            <div className="flex  gap-2 justify-between items-center">
+            className='flex flex-col gap-2 bg-white p-4 rounded-lg'>
+            <div className='flex  gap-2 justify-between items-center'>
               <h3
-                className={`text-2xl xl:text-4xl font-semibold ${item.color}`}
-              >
+                className={`text-2xl xl:text-4xl font-semibold ${item.color}`}>
                 {item.value}
               </h3>
               <Image
                 src={item.logoSrc}
-                alt="Logo"
+                alt='Logo'
                 width={60}
                 height={60}
-                className="w-[60px] h-[60px] rounded-full"
+                className='w-[60px] h-[60px] rounded-full'
               />
             </div>
-            <p className="text-[#454F5F] font-medium">{item.title}</p>
+            <p className='text-[#454F5F] font-medium'>{item.title}</p>
           </div>
         ))}
       </div>
 
       {/* Latest Specimens Section */}
-      <div className="rounded-lg  bg-white rounded-lg p-4">
-        <div className="flex justify-between items-center mb-4">
-          <h2 className="text-lg font-bold text-black font-semibold">
+      <div className='rounded-lg  bg-white rounded-lg p-4'>
+        <div className='flex justify-between items-center mb-4'>
+          <h2 className='text-lg font-bold text-black font-semibold'>
             {t("specimensTableheading")}
           </h2>
         </div>
@@ -269,9 +303,9 @@ export default function Dashboard() {
         />
       </div>
 
-      <div className="rounded-lg bg-white rounded-lg p-4 min-h-[calc(100vh-541px)]">
-        <div className="flex justify-between items-center mb-4">
-          <h2 className="text-lg font-bold text-black font-semibold">
+      <div className='rounded-lg bg-white rounded-lg p-4 min-h-[calc(100vh-541px)]'>
+        <div className='flex justify-between items-center mb-4'>
+          <h2 className='text-lg font-bold text-black font-semibold'>
             {t("reportsTableHeading")}
           </h2>
         </div>
@@ -291,7 +325,9 @@ export default function Dashboard() {
           />
         }
       </Modal>
-      <Modal show={!!reportId} onClose={() => setReportId(null)}>
+      <Modal
+        show={!!reportId}
+        onClose={() => setReportId(null)}>
         <ConfirmDeleteModal
           onClose={() => setReportId(null)}
           onConfirm={handleDelete}
