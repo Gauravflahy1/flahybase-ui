@@ -349,6 +349,33 @@
   "enterValidNumber":"Please enter Valid Number. It must contain at least {number} digits.",
   "checktermAndCondition":"Please check terms and condition to proceed."
 
+},
+
+"LAB":{
+  "COMMON":{
+
+  },
+  "LOGIN":{
+    "WELCOME":"Welcome",
+    "LOGIN_TO_LAB_TEXT":"Login to Lab Professional Account"
+  },
+  "VERIFY_2FA":{
+    "HEADING": "Verify Two Factor Authentication",
+    "ENTER_2FA_CODE_TEXT": "Please enter the code",
+    "ENTER_CODE_PLACEHOLDER": "Enter Code",
+    "BUTTON_TEXT_CONTINUE": "Continue"
+  },
+  "LAB_DASHBOARD":{
+
+  },
+  "LAB_PATIENT":{
+
+  },
+  "LAB_SPECIMEN_REPORT":{
+
+  }
+
 }
 
 }
+

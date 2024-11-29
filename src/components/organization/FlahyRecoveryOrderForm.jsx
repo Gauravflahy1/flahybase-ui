@@ -97,39 +97,41 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
 
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center p-4">
-      <div className="bg-white rounded-lg p-6 w-full max-w-3xl">
+    <div className="fixed inset-0 flex items-center justify-center p-4 bg-black bg-opacity-30">
+      <div className="bg-white rounded-lg w-full max-w-3xl p-6 shadow-lg max-h-[90vh] overflow-y-auto">
 
         {/* Header */}
-        <div className="flex justify-between items-center mb-4">
-          <h2 className="text-xl font-semibold">Add Flahy Recovery Order</h2>
+        <div className="flex justify-between items-cente border-b border-[#F3F3F3] pb-4">
+          <h2 className="text-xl text-black font-medium">Add Flahy Recovery Order</h2>
           <button
             onClick={onClose}
-            className="text-green-500 hover:text-green-700 text-xl"
+            className="text-green-600 hover:bg-green-100 rounded-full p-1"
           >
-            &times;
+            <svg width="29" height="29" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14.5" cy="14.5" r="14.5" fill="#D8E8D4"></circle><rect x="10.2363" y="9" width="15.0897" height="1.67664" transform="rotate(45.3023 10.2363 9)" fill="#3B8C27"></rect><rect x="20.9001" y="10.2417" width="15.0897" height="1.67663" transform="rotate(135.302 20.9001 10.2417)" fill="#3B8C27"></rect></svg>
           </button>
         </div>
 
         {/* Form */}
-        <form onSubmit={formik.handleSubmit}>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <form className="space-y-4 mt-4" onSubmit={formik.handleSubmit}>
 
-            {/* Patient Lookup */}
-            <div className="col-span-2 flex items-center">
-              <input
+          {/* Patient Lookup */}
+          <div className='grid grid-cols-1 md:grid-cols-3 md:gap-4'>
+            <div className='col-span-2 mb-4 md:mb-0'>
+              <InputField
                 type="text"
                 placeholder="Enter Patient Phone Number/Flahy ID"
                 className="flex-1 border border-gray-300 p-2 rounded-md mr-4"
                 onChange={(e) => setFlahyID(e.target.value)}
                 value={flahyID}
               />
-              <div className="w-[200px]">
-                <SecondaryButton type="button" onClick={handleLookup}>Look up</SecondaryButton>
-              </div>
             </div>
+            <div className="flex items-end">
+              <SecondaryButton type="button" onClick={handleLookup}>Look up</SecondaryButton>
+            </div>
+          </div>
 
-            {/* Input Fields */}
+          {/* Other fields */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
             <InputField
               name="Source ID"
               type="text"
@@ -144,8 +146,8 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
               value={formik.values.cancer_id}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              error={formik.errors.first_name}
-              touched={formik.touched.first_name}
+              error={formik.errors.cancer_id}
+              touched={formik.touched.cancer_id}
             />
 
             <InputField
@@ -200,7 +202,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             <textarea
               name="description"
               placeholder="Enter Description"
-              className="w-full border border-gray-300 p-2 rounded h-24"
+              className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none h-24"
               {...formik.getFieldProps("description")}
             />
           </div>

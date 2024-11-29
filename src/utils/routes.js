@@ -19,3 +19,11 @@ export const adminRoutes = {
   patients: "/admin/patients",
   uploadReport: "/api/admin/upload-report-file",
 };
+
+export const labRoutes = {
+  dashboard: "/organization/dashboard",
+  login: "/organization/auth/login",
+  verify2fa: "/organization/auth/verify",
+  specimenReports: "/organization/specimen-reports",
+  patients: "/organization/patients",
+}

@@ -72,10 +72,9 @@ export default function Header() {
       <Modal show={showFlahyRecoveryModal}>
         {<AddFlahyRecoveryOrder onClose={handleModalToggle} />}
       </Modal>
-
       <header className="flex justify-between items-center bg-white px-5 py-3">
         <div>
-          {userType === "organization" || userType === "user" ? (
+          {userType === "user" ? (
             <div
               onClick={() => {
                 router.push("/");

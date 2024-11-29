@@ -26,7 +26,7 @@ const Select = ({
         onChange={onChange}
         onBlur={onBlur}
         disabled={disabled}
-        className="appearance-none appearance-none font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none cursor-pointer p-2.5 cursor-pointer"
+        className="bg-white appearance-none font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none p-2.5 cursor-pointer"
       >
         <option value="" disabled>
           {`${t('selectText')} ${label}`}
@@ -38,7 +38,7 @@ const Select = ({
         ))}
       </select>
       {/* Dropdown arrow */}
-      <div className="absolute inset-y-0 right-0 top-4 flex items-center pr-2 pointer-events-none top-[26px]">
+      <div className="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none top-[26px] h-[44px]">
         <Image
           src="/images/select-dropdown-icon.svg"
           alt="Logo"

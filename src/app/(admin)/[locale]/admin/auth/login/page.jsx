@@ -89,10 +89,10 @@ export default function LoginPage() {
           />
         </div>
 
-        <h2 className="text-2xl font-semibold display-style">
+        <h2 className="text-xl font-bold text-black display-style">
           {t("welcomeText1")}
         </h2>
-        <h2 className="text-2xl font-semibold mb-3 display-style">
+        <h2 className="text-xl font-bold text-black mb-3 display-style">
           {t("welcomeText2")}
         </h2>
         <p className="text-sm text-gray-500 mb-6">{t("heading")}</p>

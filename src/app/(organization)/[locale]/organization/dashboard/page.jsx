@@ -5,6 +5,7 @@ import fetchWrapper from "@/api/fetchWrapper";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
 import { toast } from "react-toastify";
 import { labDashboard } from "@/actions/userLogin/checkLoginType";
+import Image from "next/image";
 
 const latestReadyReportsColumns = [
   {
@@ -70,101 +71,145 @@ const pendingReportsColumns = [
 ];
 
 export default function DashboardPage() {
+  const [loading, setLoading] = useState(false);
   const [readyReportsData, setReadyReportsData] = useState([]);
   const [pendingReportsData, setPendingReportsData] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
   const [dashboardData, setDashboardData] = useState({
-    todaySample: 0,
+    todaySample: 10,
     totalReports: 0,
     totalPatients: 0,
   });
-  const [searchTerm, setSearchTerm] = useState("");
-  const [loading, setLoading] = useState(false);
+
   useEffect(() => {
     fetchDashboard();
   }, []);
 
   const fetchDashboard = async () => {
+    setLoading(true)
     try {
       const response = await labDashboard();
-      setDashboardData(response);
-      setReadyReportsData(response?.latestReports || []);
-      setPendingReportsData(response?.latestSample || []);
+      console.log({ response })
+      setDashboardData({
+        todaySample: response.todaySample,
+        totalReports: response.totalReports,
+        totalPatients: response.totalPatients,
+      })
+      setReadyReportsData(response?.latestReports || [])
+      setPendingReportsData(response?.latestSample || [])
     } catch (error) {
-      console.log(error?.errors?.[0]?.message || "An error occurred");
+      toast.error(error?.errors?.[0]?.message || "An error occurred!");
+    } finally {
+      setLoading(false)
     }
   };
+
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-[calc(100vh-77px] bg-gray-50">
       <div className="p-4 mx-auto">
-        {/* Counters Section */}
-        <div className="mb-8 p-4 bg-white rounded-lg shadow-lg">
+        {/* Stats Section */}
+        <div className="mb-4 p-4 bg-white rounded-lg">
           <h2 className="mb-6 text-lg font-semibold text-[#1B2C3F]">
             Dashboard
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-            <div className="p-4 bg-purple-100 rounded-lg text-center">
-              <p className="text-4xl font-bold text-purple-700">
-                {dashboardData?.todaySample}
-              </p>
-              <p className="text-gray-600">Orders Added Today</p>
-            </div>
-            <div className="p-4 bg-yellow-100 rounded-lg text-center">
-              <p className="text-4xl font-bold text-yellow-700">
-                {dashboardData?.totalReports}
-              </p>
-              <p className="text-gray-600">Flahy Recovery Reports</p>
-            </div>
-            <div className="p-4 bg-green-100 rounded-lg text-center">
-              <p className="text-4xl font-bold text-green-700">
-                {dashboardData?.totalPatients}
-              </p>
-              <p className="text-gray-600">Patients</p>
-            </div>
-            <div className="p-4 bg-yellow-200 rounded-lg text-center">
-              <p className="text-4xl font-bold text-yellow-800">----</p>
-              <p className="text-gray-600">Placeholder</p>
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-h-fit">
+            {[
+              {
+                title: `Order Added Today`,
+                value: dashboardData.todaySample,
+                color: "text-[#1BA78F]",
+                logoSrc: "/images/dashboard-specimen.svg",
+              },
+              {
+                title: `Flahy Recovery Reports`,
+                value: dashboardData.totalReports,
+                color: "text-[#EAC51E]",
+                logoSrc: "/images/dashboard-report.svg",
+              },
+              {
+                title: `Patients`,
+                value: dashboardData.totalPatients,
+                color: "text-[#805F08]",
+                logoSrc: "/images/dashboard-partners.svg",
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="flex flex-col gap-2 bg-[#F9FAFC] p-4 rounded-lg"
+              >
+                <div className="flex  gap-2 justify-between items-center">
+                  <h3
+                    className={`text-2xl xl:text-4xl font-semibold ${item.color}`}
+                  >
+                    {item.value}
+                  </h3>
+                  <Image
+                    src={item.logoSrc}
+                    alt="Logo"
+                    width={60}
+                    height={60}
+                    className="w-[60px] h-[60px] rounded-full"
+                  />
+                </div>
+                <p className="text-[#454F5F] font-medium">{item.title}</p>
+              </div>
+            ))}
           </div>
         </div>
 
         {/* Latest Ready Reports Section */}
-        <div className="mb-8 p-4 bg-white rounded-lg shadow-lg">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-xl font-semibold text-[#1B2C3F]">
+        <div className="mb-4 p-4 bg-white rounded-lg">
+          <div className="flex justify-between items-center mb-4">
+            <h2 className="text-lg text-black font-semibold">
               Latest Ready Reports
             </h2>
-            <input
-              type="text"
-              placeholder="Search"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="border rounded-lg px-3 py-1 focus:outline-none focus:ring-2 focus:ring-green-500"
-            />
+            <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 pe-5 max-w-[280px] w-full">
+              <img src="/images/search.svg" alt="Search" title="Search" />
+              <input
+                type="text"
+                placeholder="Search"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="text-black w-full text-base pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB]"
+              />
+            </div>
           </div>
           <TableComponent
             columns={latestReadyReportsColumns}
             data={readyReportsData}
             searchTerm={searchTerm}
+            pageSize={10}
+            showPagination={false}
             loading={loading}
           />
         </div>
 
         {/* Pending Reports Section */}
-        <div className="p-4 bg-white rounded-lg shadow-lg">
+        <div className="p-4 bg-white rounded-lg">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-xl font-semibold">Pending Reports</h2>
-            <input
-              type="text"
-              placeholder="Search"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="border rounded-lg px-3 py-1 focus:outline-none focus:ring-2 focus:ring-green-500"
-            />
+            <h2 className="text-xl font-semibold text-black">Pending Reports</h2>
+            <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 pe-5 max-w-[280px] w-full">
+              <Image
+                src="/images/search.svg"
+                alt="search-icon"
+                width={16}
+                height={16}
+              />
+              <input
+                type="text"
+                placeholder="Search"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="text-black w-full text-base pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB]"
+              />
+            </div>
           </div>
           <TableComponent
             columns={pendingReportsColumns}
             data={pendingReportsData}
             searchTerm={searchTerm}
+            pageSize={10}
+            showPagination={false}
             loading={loading}
           />
         </div>

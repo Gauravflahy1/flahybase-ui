@@ -150,7 +150,7 @@ export default function PatientsList() {
       <div className='bg-white flex justify-between items-center mb-4 p-2 sm:p-8 rounded-lg'>
         <h1 className='text-xl font-bold text-black'>{t('heading')}</h1>
         <div>
-          <button className="bg-primary text-white flex items-center justify-center gap-1 px-4 py-[10px] font-semibold whitespace-nowrap w-full text-sm text-white rounded-md hover:bg-darkGreen" onClick={handleNewPatient}>
+          <button className="bg-primary flex items-center justify-center gap-1 px-4 py-[10px] font-semibold whitespace-nowrap w-full text-sm text-white rounded-md hover:bg-darkGreen" onClick={handleNewPatient}>
             <Image alt="FashyBase" title="FashyBase" width="13" height="13" class="w-[13px]" src="/images/plus.svg" /> {t('addPatient')}
           </button>
 
