@@ -22,7 +22,7 @@ export default function PatientsList() {
   const router = useRouter()
   const [searchTerm, setSearchTerm] = useState("");
   const [data, setData] = useState([]);
-  const initialFilter = JSON.stringify(getCurrentWeekDates()); 
+  const initialFilter = JSON.stringify(getCurrentWeekDates());
   const [selectedFilter, setSelectedFilter] = useState(initialFilter);
   const [isClient, setIsClient] = useState(false);
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
@@ -36,26 +36,25 @@ export default function PatientsList() {
     setIsClient(true);
   }, []);
   const fetchPatients = useCallback(async () => {
-    setPageIndex(1)
     setLoading(true)
-  try {
-    // Parse selectedFilter to get the start and end dates
-    const { start, end } = JSON.parse(selectedFilter);
+    try {
+      // Parse selectedFilter to get the start and end dates
+      const { start, end } = JSON.parse(selectedFilter);
 
-    // Construct the API URL with the start and end dates as query parameters
-    const apiUrl = `${adminApiRoutes.allPatients}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}`;
+      // Construct the API URL with the start and end dates as query parameters
+      const apiUrl = `${adminApiRoutes.allPatients}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}`;
 
-    const response = await fetchWrapper(apiUrl);
-    const data = await response;
-    setData(data?.data ?? []);
-    setTotalRecords(data?.meta?.total ?? 0);
-  } catch (error) {
-    toast.error(error || `${responseTranslation('error.catchError')}`)
-  }
-  finally{
-    setLoading(false)
-  }
-}, [pageIndex, pageSize, searchTerm, selectedFilter]);
+      const response = await fetchWrapper(apiUrl);
+      const data = await response;
+      setData(data?.data ?? []);
+      setTotalRecords(data?.meta?.total ?? 0);
+    } catch (error) {
+      toast.error(error || `${responseTranslation('error.catchError')}`)
+    }
+    finally {
+      setLoading(false)
+    }
+  }, [pageIndex, pageSize, searchTerm, selectedFilter]);
 
   useEffect(() => {
     fetchPatients()
@@ -69,14 +68,14 @@ export default function PatientsList() {
 
   const handleDelete = async () => {
     try {
-     const response = await fetchWrapper(`${adminApiRoutes.deletePatient}${patientId}`, {
+      const response = await fetchWrapper(`${adminApiRoutes.deletePatient}${patientId}`, {
         method: "DELETE",
       });
       if (response.errors) {
         toast.error(response.errors[0]?.message);
         return;
       }
-      toast.success(`${responseTranslation('success.deleted', {name: 'Patient'})}`);
+      toast.success(`${responseTranslation('success.deleted', { name: 'Patient' })}`);
       setPatientId(null);
       fetchPatients()
     } catch (error) {
@@ -131,18 +130,18 @@ export default function PatientsList() {
             <div className="absolute right-0 mt-2 w-32 bg-white border shadow rounded z-10">
               <ul>
                 <li>
-                <button onClick={() => setPatientId(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100 bg-white">
-                Delete
-              </button>
+                  <button onClick={() => setPatientId(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100 bg-white">
+                    Delete
+                  </button>
                 </li>
                 <li>
-                  
+
                 </li>
                 <li>
-                  
+
                 </li>
               </ul>
-              
+
             </div>
           )}
         </div>
@@ -158,9 +157,9 @@ export default function PatientsList() {
       <div className='bg-white flex justify-between items-center mb-6 p-2 sm:p-8 rounded-[10px]'>
         <h1 className='text-xl font-bold text-black'>{t('heading')}</h1>
         <div>
-        <button className="bg-primary text-white flex items-center justify-center gap-1 px-4 py-[10px] font-semibold whitespace-nowrap w-full text-sm text-white rounded-md hover:bg-darkGreen" onClick={handleNewPatient}>
-          <Image alt="FashyBase" title="FashyBase" width="13" height="13" class="w-[13px]" src="/images/plus.svg" /> {t('addPatient')}
-          </button>         
+          <button className="bg-primary text-white flex items-center justify-center gap-1 px-4 py-[10px] font-semibold whitespace-nowrap w-full text-sm text-white rounded-md hover:bg-darkGreen" onClick={handleNewPatient}>
+            <Image alt="FashyBase" title="FashyBase" width="13" height="13" class="w-[13px]" src="/images/plus.svg" /> {t('addPatient')}
+          </button>
 
         </div>
       </div>
@@ -186,7 +185,10 @@ export default function PatientsList() {
                 type='text'
                 placeholder={t('searchPatientText')}
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                onChange={(e) => {
+                  setSearchTerm(e.target.value)
+                  setPageIndex(1)
+                }}
                 className="w-full text-base pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
               />
             </div>

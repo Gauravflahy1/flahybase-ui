@@ -8,6 +8,8 @@ import { toast } from "react-toastify";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
+import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 
 const validationSchema = Yup.object({
   code: Yup.string().required("Code is required"),
@@ -16,12 +18,14 @@ const Verift2fa = () => {
   const router = useRouter();
   const t = useTranslations("AdminVerify2FA-QR");
   const responseTranslation = useTranslations("responses");
+  const [isLoading, setIsLoading] =useState(false)
   const formik = useFormik({
     initialValues: {
       code: "",
     },
     validationSchema,
     onSubmit: async (values) => {
+      setIsLoading(true)
       try {
         const { code } = values;
         const email = sessionStorage.getItem("email");
@@ -36,6 +40,9 @@ const Verift2fa = () => {
         }
       } catch (error) {
         toast.error(error || `${responseTranslation('error.catchError')}`) 
+      }
+      finally{
+        setIsLoading(false)
       }
     },
   });
@@ -77,9 +84,10 @@ const Verift2fa = () => {
 
           <PrimaryButton
             type="submit"
+            disabled={isLoading}
             className="w-full bg-green-600 text-white py-2 rounded-lg"
           >
-            {t("buttonText")}
+            {isLoading ? <CircularProgressLoader /> : `${t("buttonText")}`}
           </PrimaryButton>
         </form>
       </div>
