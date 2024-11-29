@@ -58,7 +58,7 @@ export default function PatientsList() {
 
   const handleDelete = async () => {
     try {
-      await fetchWrapper(`${adminApiRoutes.delete}${partnerId}`, {
+      await fetchWrapper(`${adminApiRoutes.deletePartner}${partnerId}`, {
         method: "DELETE",
       });
       toast.success(`${responseTranslation('success.deleted', { name: 'Partner' })}`);

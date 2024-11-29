@@ -29,6 +29,8 @@ export const adminApiRoutes = {
   createReport: "/api/report/create-user-sample",
   uploadReport: "/api/admin/upload-report-file",
   delete: "/api/user/",
+  deletePartner: "/api/admin/partner/",
+  deletePatient: "/api/admin/patient/",  
   getNotification: "/api/notifications", 
   readNotification: "/api/notifications/read", 
 };

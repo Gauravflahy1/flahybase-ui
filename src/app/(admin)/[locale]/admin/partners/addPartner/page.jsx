@@ -38,7 +38,7 @@ const AddNewPartner = () => {
 
     const validationSchema = Yup.object({
         name: Yup.string().max(50).matches(noSpacesRegex,t("validationMessages.invalid.name") ).required(t("validationMessages.required.name")),
-        email: Yup.string()
+        email: Yup.string().trim()
             .email(t("validationMessages.invalid.email"))
             .required(t("validationMessages.required.email")),
         contact: Yup.string()
