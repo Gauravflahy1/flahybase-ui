@@ -1,6 +1,10 @@
 "use client";
+import { patientApiRoutes } from "@/api/apiRoutes";
 import { useDeviceType } from "@/hooks/useDeviceType";
+import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import Modal from "@/ui/modals/Modal";
+import { imageMaxSize } from "@/utils/constants";
+import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useCallback, useState } from "react";
@@ -17,6 +21,8 @@ const CaptureShot = ({ setImage, image }) => {
   };
   const [facingMode, setFacingMode] = useState(FACING_MODE_USER);
   const [openCamera, setOpenCamera] = useState(false);
+  const [imageSizeInMB, setInSizeInMB] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const handleClick = useCallback(() => {
     setFacingMode((prevState) =>
@@ -26,9 +32,41 @@ const CaptureShot = ({ setImage, image }) => {
     );
   }, []);
 
-  const handleUpload = (e) => {
-    setImage("");
-    setOpenCamera((prev) => !prev);
+  const handleUpload = async (e) => {
+    try {
+      setLoading(true);
+      let formData = new FormData();
+      if (imageSizeInMB > imageMaxSize) {
+        toast.error(`Please select an image of less than ${imageMaxSize}mb`);
+        return;
+      }
+      formData.append("file", image);
+      setLoading(true);
+      await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}${patientApiRoutes.uploadReport}`,
+        {
+          method: "POST",
+          body: formData,
+          headers: {
+            Authorization: `Bearer ${getCookieInClient("auth_token")}`,
+          },
+        }
+      )
+        .then(async (res) => {
+          const result = await res.json();
+          if (result) {
+            setOpenCamera((prev) => !prev);
+            toast.success(result.message);
+          }
+        })
+        .catch((err) => {
+          console.log({ error: err });
+        });
+    } catch (e) {
+      console.log("error Found : ", e);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -110,7 +148,13 @@ const CaptureShot = ({ setImage, image }) => {
             </p>
           </span>
         )}
-      <Modal show={openCamera} onClose={() => setOpenCamera((prev) => !prev)}>
+      <Modal
+        show={openCamera}
+        onClose={() => {
+          setOpenCamera((prev) => !prev);
+          setImage("");
+        }}
+      >
         <span
           className="flex justify-end mb-2"
           onClick={() => setOpenCamera((prev) => !prev)}
@@ -183,7 +227,9 @@ const CaptureShot = ({ setImage, image }) => {
                           imageSrc.length - "data:image/jpeg;base64,".length;
                         const sizeInBytes =
                           4 * Math.ceil(stringLength / 3) * 0.5624896334383812;
-                        const sizeInKb = sizeInBytes / 1000;
+                        // const sizeInKb = sizeInBytes / 1000;
+                        const sizeInMb = sizeInBytes / 1000000;
+                        setInSizeInMB(sizeInMb);
                         setImage(imageSrc);
                       } catch (err) {
                         console.log(t("patientModule.somethingWentWrong"));
@@ -205,7 +251,7 @@ const CaptureShot = ({ setImage, image }) => {
             onClick={handleUpload}
             className="flex gap-2 align-middle justify-center mt-2 hover:bg-white border border-primary text-white bg-primary hover:text-primary rounded-md text-lg text-center font-semibold py-3"
           >
-            {t("patientModule.upload")}
+            {loading ? <CircularProgressLoader /> : t("patientModule.upload")}
           </div>
         )}
       </Modal>

@@ -11,15 +11,12 @@ import { useRouter } from "next/navigation";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 import { useTranslations } from "next-intl";
 
-// Dynamically import react-webcam, disable SSR
-const Webcam = dynamic(() => import("react-webcam"), { ssr: false });
-
 export default function UploadReport() {
   //hooks
   const router = useRouter();
   const t = useTranslations();
   const [image, setImage] = useState();
-  const [imageCapture, setImageCapture] = useState("");
+  const [loading, setLoading] = useState(false);
   const [uploadFile, setUploadFile] = useState({});
 
   const onSelectFile = async (e) => {
@@ -36,9 +33,9 @@ export default function UploadReport() {
         const file = files[0];
         setUploadFile(file);
         formData.append("file", file);
-
+        setLoading(true);
         await fetch(
-          `https://hot-informed-hen.ngrok-free.app${patientApiRoutes.uploadReport}`,
+          `${process.env.NEXT_PUBLIC_API_URL}${patientApiRoutes.uploadReport}`,
           {
             method: "POST",
             body: formData,
@@ -59,6 +56,8 @@ export default function UploadReport() {
       }
     } catch (e) {
       console.log({ fetch_error: e });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -94,7 +93,7 @@ export default function UploadReport() {
 
                 {uploadFile?.name ? (
                   <p className="leading-[18px] text-sm text-primary font-normal">
-                    {uploadFile.name}
+                    {loading ? "Processing...." : uploadFile.name}
                   </p>
                 ) : (
                   <p className="leading-[18px] text-sm text-primary font-normal">
@@ -129,13 +128,6 @@ export default function UploadReport() {
           </div>
         </form>
       </div>
-
-      {/* <Image
-        src={image}
-        alt="Base64 encoded image"
-        width={500} // Set appropriate width
-        height={500} // Set appropriate height
-      /> */}
     </div>
   );
 }

@@ -67,7 +67,7 @@ export default function MyData() {
                   onClick={() => handleDownloadReport(row.original)}
                   className="block w-full px-4 py-2 text-left hover:bg-gray-100"
                 >
-                  {t("patientModule.message")}
+                  {t("patientModule.download")}
                 </button>
               )}
               <button
@@ -182,8 +182,8 @@ export default function MyData() {
             >
               {weeklyFilterDropDownData.map((filter, index) => {
                 return (
-                  <option key={`${index}-weekFilterData`} value={filter}>
-                    {filter}
+                  <option key={`${index}-weekFilterData`} value={filter.value}>
+                    {filter.label}
                   </option>
                 );
               })}

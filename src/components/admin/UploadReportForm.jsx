@@ -16,27 +16,31 @@ import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { fileToBase64 } from "@/utils/functions/convertFileToBase64";
 import { useTranslations } from "next-intl";
 
-
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export default function UploadTestReportForm({ onClose, specimen }) {
-  const t = useTranslations("adminUploadReportForm")
+  const t = useTranslations("adminUploadReportForm");
   const responseT = useTranslations("responses");
   const [files, setFiles] = useState([]);
   const [cancerTypes, setCancerTypes] = useState([]);
   const [reportId, setReportId] = useState("");
   const [lookupFields, setLookupFields] = useState(true);
-  const Authorization = `Bearer ${getCookieInClient("auth_token")}`
+  const Authorization = `Bearer ${getCookieInClient("auth_token")}`;
+  const deviceToken = `${getCookieInClient("deviceToken")}`;
 
   // Validation schema for Personal Info Form
   const personalInfoValidationSchema = Yup.object({
     specimenId: Yup.string().required(`${t("validation.specimenId")}`),
     first_name: Yup.string().required(`${t("validation.firstName")}`),
     last_name: Yup.string().required(`${t("validation.lastName")}`),
-    email: Yup.string().email(`${t("validation.email.invalid")}`).required(`${t("validation.email.required")}`),
+    email: Yup.string()
+      .email(`${t("validation.email.invalid")}`)
+      .required(`${t("validation.email.required")}`),
     gender: Yup.string().required(`${t("validation.gender")}`),
     cancerId: Yup.string().required(`${t("validation.cancerId")}`),
-    date_of_birth: Yup.date().max(new Date(), `${t("validation.dob.valid")}`).required(`${t("validation.dob.required")}`),
+    date_of_birth: Yup.date()
+      .max(new Date(), `${t("validation.dob.valid")}`)
+      .required(`${t("validation.dob.required")}`),
     contact: Yup.string()
       .matches(/^\d{10}$/, `${t("validation.contact.valid")}`)
       .required(`${t("validation.contact.valid")}`),
@@ -53,7 +57,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
         const data = await fetchWrapper(adminApiRoutes.getCancerType);
         setCancerTypes(data?.data || []); // Handle undefined data
       } catch (error) {
-        toast.error(error || `${responseT('error.catchError',)}`)
+        toast.error(error || `${responseT("error.catchError")}`);
       }
     };
     fetchCancerTypes();
@@ -77,15 +81,22 @@ export default function UploadTestReportForm({ onClose, specimen }) {
 
   const handleFileChange = (e) => {
     const selectedFiles = Array.from(e.target.files);
-    personalInfoFormik.setFieldValue("file", selectedFiles);  // Update Formik state
+    personalInfoFormik.setFieldValue("file", selectedFiles); // Update Formik state
     setFiles((prevFiles) => [...selectedFiles]);
   };
 
   const createReport = async (values) => {
-    const { cancerId, specimenId, ...filterValues } = values
+    const { cancerId, specimenId, ...filterValues } = values;
     //convert pdf to base64
     const base64Files = await Promise.all(files.map(fileToBase64));
-    const payload = { ...{ report_type: REPORT_TYPE.userAndReport, cancer_id: cancerId, file: base64Files[0] }, ...filterValues }
+    const payload = {
+      ...{
+        report_type: REPORT_TYPE.userAndReport,
+        cancer_id: cancerId,
+        file: base64Files[0],
+      },
+      ...filterValues,
+    };
     try {
       const response = await fetch(
         `${API_BASE_URL}${adminApiRoutes.createReport}`,
@@ -95,19 +106,20 @@ export default function UploadTestReportForm({ onClose, specimen }) {
           headers: {
             "Content-Type": "application/json",
             Authorization,
+            "device-token": deviceToken,
           },
         }
-      )
+      );
     } catch (error) {
-      toast.error(error || `${responseT('error.catchError',)}`)
+      toast.error(error || `${responseT("error.catchError")}`);
     }
-  }
+  };
 
   const updateReport = async (values) => {
     try {
       const formdata = new FormData();
       formdata.append("file", files[0]);
-      formdata.append('report_type', REPORT_TYPE.onlyReport)
+      formdata.append("report_type", REPORT_TYPE.onlyReport);
       const response = await fetch(
         `${API_BASE_URL}${adminApiRoutes.uploadReport}/${reportId}`,
         {
@@ -117,12 +129,11 @@ export default function UploadTestReportForm({ onClose, specimen }) {
             Authorization,
           },
         }
-      )
+      );
+    } catch (error) {
+      toast.error(error || `${responseT("error.catchError")}`);
     }
-    catch (error) {
-      toast.error(error || `${responseT('error.catchError',)}`)
-    }
-  }
+  };
   // Formik hook for Personal Info form
   const personalInfoFormik = useFormik({
     initialValues: {
@@ -130,21 +141,25 @@ export default function UploadTestReportForm({ onClose, specimen }) {
     },
     validationSchema: personalInfoValidationSchema,
     onSubmit: (values) => {
-      !specimen?.specimenId ? createReport(values) : updateReport(values)
+      updateReport(values);
     },
   });
 
   const handleLookup = async () => {
-    const specimenId = specimen ? specimen?.specimenId : personalInfoFormik.values.specimenId;
+    const specimenId = specimen
+      ? specimen?.specimenId
+      : personalInfoFormik.values.specimenId;
     try {
       // Ensure `Specimen ID` is valid
       if (!specimenId) {
-        throw new Error(`${t('validation.lookUp')}`);
+        throw new Error(`${t("validation.lookUp")}`);
       }
 
       // Await the `fetchWrapper` response
-      const response = await fetchWrapper(`${adminApiRoutes.reportFilter}/${specimenId}`);
-      const data = response.data
+      const response = await fetchWrapper(
+        `${adminApiRoutes.reportFilter}/${specimenId}`
+      );
+      const data = response.data;
       if (response.errors) {
         setLookupFields(false);
         toast.error(response.errors[0]?.message);
@@ -153,7 +168,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
       toast.success(response.message);
       // Ensure response exists and set state accordingly
       if (data) {
-        const userInfo = data?.user?.users_info
+        const userInfo = data?.user?.users_info;
 
         // Use Formik's `setValues` to update form fields
         personalInfoFormik.setValues({
@@ -167,7 +182,7 @@ export default function UploadTestReportForm({ onClose, specimen }) {
           cancerId: data?.sample?.cancerId || "",
           date_of_birth: data?.date_of_birth || "",
         });
-        setReportId(data?.reportId)
+        setReportId(data?.reportId);
       }
       setLookupFields(false);
       // toast.success("Flahy User details fetched successfully");
@@ -178,174 +193,199 @@ export default function UploadTestReportForm({ onClose, specimen }) {
   };
 
   return (
-    <div className='text-black fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4'>
-      <div className='bg-white rounded-lg w-full max-w-3xl p-6 shadow-lg'>
+    <div className="text-black fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4">
+      <div className="bg-white rounded-lg w-full max-w-3xl p-6 shadow-lg">
         {/* Header */}
-        <div className='flex justify-between items-center border-b pb-4'>
-          <h2 className='text-xl font-semibold'>{t('title')}</h2>
+        <div className="flex justify-between items-center border-b pb-4">
+          <h2 className="text-xl font-semibold">{t("title")}</h2>
           <button
             onClick={onClose}
-            className='text-green-600 hover:bg-green-100 rounded-full p-1'>
+            className="text-green-600 hover:bg-green-100 rounded-full p-1"
+          >
             <svg
-              xmlns='http://www.w3.org/2000/svg'
-              fill='none'
-              viewBox='0 0 24 24'
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
               strokeWidth={2}
-              stroke='currentColor'
-              className='w-6 h-6'>
+              stroke="currentColor"
+              className="w-6 h-6"
+            >
               <path
-                strokeLinecap='round'
-                strokeLinejoin='round'
-                d='M6 18L18 6M6 6l12 12'
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M6 18L18 6M6 6l12 12"
               />
             </svg>
           </button>
         </div>
 
         {/* Personal Info Form */}
-        <form onSubmit={personalInfoFormik.handleSubmit} className='space-y-4 mt-4'>
-          <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
-            <div className='col-span-2'>
+        <form
+          onSubmit={personalInfoFormik.handleSubmit}
+          className="space-y-4 mt-4"
+        >
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="col-span-2">
               <InputField
-                name='specimenId'
-                label={t('specimenId')}
-                type='text'
-                placeholder={t('specimenIdPlaceholder')}
+                name="specimenId"
+                label={t("specimenId")}
+                type="text"
+                placeholder={t("specimenIdPlaceholder")}
                 value={personalInfoFormik.values.specimenId}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
-              {personalInfoFormik.touched.specimenId && personalInfoFormik.errors.specimenId && (
-                <div className="text-red-500 text-sm">
-                  {personalInfoFormik.errors.specimenId}
-                </div>
-              )}
+              {personalInfoFormik.touched.specimenId &&
+                personalInfoFormik.errors.specimenId && (
+                  <div className="text-red-500 text-sm">
+                    {personalInfoFormik.errors.specimenId}
+                  </div>
+                )}
             </div>
-            <div className='px-4 py-2 md:mt-3'>
-              <SecondaryButton type="button" onClick={handleLookup}>{t('lookUp')}</SecondaryButton>
+            <div className="px-4 py-2 md:mt-3">
+              <SecondaryButton type="button" onClick={handleLookup}>
+                {t("lookUp")}
+              </SecondaryButton>
             </div>
           </div>
-          <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <Select
                 name="cancerId"
-                label={t('cancerType')}
+                label={t("cancerType")}
                 disabled={lookupFields}
-                options={cancerTypes?.map((item) => { return { label: item.name, value: item.id } })}
+                options={cancerTypes?.map((item) => {
+                  return { label: item.name, value: item.id };
+                })}
                 value={personalInfoFormik.values.cancerId}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
-              {personalInfoFormik.touched.cancerId && personalInfoFormik.errors.cancerId && (
-                <div className='text-red-500 text-sm'>{personalInfoFormik.errors.cancerId}</div>
-              )}
+              {personalInfoFormik.touched.cancerId &&
+                personalInfoFormik.errors.cancerId && (
+                  <div className="text-red-500 text-sm">
+                    {personalInfoFormik.errors.cancerId}
+                  </div>
+                )}
             </div>
             <div>
-
               <InputField
-                name='email'
-                label={t('email')}
-                placeholder={t('email')}
-                type='email'
+                name="email"
+                label={t("email")}
+                placeholder={t("email")}
+                type="email"
                 disabled={lookupFields}
                 value={personalInfoFormik.values.email}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
-              {personalInfoFormik.touched.email && personalInfoFormik.errors.email && (
-                <div className='text-red-500 text-sm'>{personalInfoFormik.errors.email}</div>
-              )}
+              {personalInfoFormik.touched.email &&
+                personalInfoFormik.errors.email && (
+                  <div className="text-red-500 text-sm">
+                    {personalInfoFormik.errors.email}
+                  </div>
+                )}
             </div>
           </div>
-          <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <div
-                className='block text-sm font-medium'>
-                {t('enterContact')}
+              <div className="block text-sm font-medium">
+                {t("enterContact")}
               </div>
-              <div className='flex gap-2'>
+              <div className="flex gap-2">
                 <input
                   name="contact"
-                  label={t('enterContact')}
-                  placeholder={t('phoneNo')}
-                  type='text'
+                  label={t("enterContact")}
+                  placeholder={t("phoneNo")}
+                  type="text"
                   disabled={lookupFields}
-                  className='flex-grow border rounded-r-md px-2 py-2 focus:outline-none'
+                  className="flex-grow border rounded-r-md px-2 py-2 focus:outline-none"
                   value={personalInfoFormik.values.contact}
                   onChange={personalInfoFormik.handleChange}
                   onBlur={personalInfoFormik.handleBlur}
                 />
               </div>
-              {personalInfoFormik.touched.contact && personalInfoFormik.errors.contact && (
-                <div className='text-red-500 text-sm'>{personalInfoFormik.errors.contact}</div>
-              )}
+              {personalInfoFormik.touched.contact &&
+                personalInfoFormik.errors.contact && (
+                  <div className="text-red-500 text-sm">
+                    {personalInfoFormik.errors.contact}
+                  </div>
+                )}
             </div>
             <div>
               <InputField
                 name="first_name"
-                label={t('firstName')}
-                placeholder={t('firstName')}
-                type='text'
+                label={t("firstName")}
+                placeholder={t("firstName")}
+                type="text"
                 disabled={lookupFields}
                 value={personalInfoFormik.values.first_name}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
-              {personalInfoFormik.touched.first_name && personalInfoFormik.errors.first_name && (
-                <div className='text-red-500 text-sm'>{personalInfoFormik.errors.first_name}</div>
-              )}
+              {personalInfoFormik.touched.first_name &&
+                personalInfoFormik.errors.first_name && (
+                  <div className="text-red-500 text-sm">
+                    {personalInfoFormik.errors.first_name}
+                  </div>
+                )}
             </div>
             <div>
               <InputField
-                name='middle_name'
-                label={t('middleName')}
-                placeholder={t('middleName')}
+                name="middle_name"
+                label={t("middleName")}
+                placeholder={t("middleName")}
                 value={personalInfoFormik.values.middle_name}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
                 disabled={lookupFields}
-                type='text'
+                type="text"
               />
             </div>
             <div>
               <InputField
-                name='last_name'
-                label={t('lastName')}
-                placeholder={t('lastName')}
+                name="last_name"
+                label={t("lastName")}
+                placeholder={t("lastName")}
                 disabled={lookupFields}
-                type='text'
+                type="text"
                 value={personalInfoFormik.values.last_name}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
-              {personalInfoFormik.touched.last_name && personalInfoFormik.errors.last_name && (
-                <div className='text-red-500 text-sm'>{personalInfoFormik.errors.last_name}</div>
-              )}
+              {personalInfoFormik.touched.last_name &&
+                personalInfoFormik.errors.last_name && (
+                  <div className="text-red-500 text-sm">
+                    {personalInfoFormik.errors.last_name}
+                  </div>
+                )}
             </div>
           </div>
 
-          <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <Select
                 name="gender"
-                label={t('selectGender')}
+                label={t("selectGender")}
                 disabled={lookupFields}
                 options={gender}
                 value={personalInfoFormik.values.gender}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
-              {personalInfoFormik.touched.gender && personalInfoFormik.errors.gender && (
-                <div className="text-red-500 text-sm">{personalInfoFormik.errors.gender}</div>
-              )}
+              {personalInfoFormik.touched.gender &&
+                personalInfoFormik.errors.gender && (
+                  <div className="text-red-500 text-sm">
+                    {personalInfoFormik.errors.gender}
+                  </div>
+                )}
             </div>
             <div>
               {/* <label className="block text-sm font-medium">DOB</label> */}
               <InputField
                 type="date"
-                label={t('dob')}
-                placeholder={t('dob')}
+                label={t("dob")}
+                placeholder={t("dob")}
                 name="date_of_birth"
                 disabled={lookupFields}
                 value={personalInfoFormik.values.date_of_birth}
@@ -353,9 +393,12 @@ export default function UploadTestReportForm({ onClose, specimen }) {
                 onBlur={personalInfoFormik.handleBlur}
                 className="w-full border rounded-md px-3 py-2"
               />
-              {personalInfoFormik.touched.date_of_birth && personalInfoFormik.errors.date_of_birth && (
-                <div className="text-red-500 text-sm">{personalInfoFormik.errors.date_of_birth}</div>
-              )}
+              {personalInfoFormik.touched.date_of_birth &&
+                personalInfoFormik.errors.date_of_birth && (
+                  <div className="text-red-500 text-sm">
+                    {personalInfoFormik.errors.date_of_birth}
+                  </div>
+                )}
             </div>
           </div>
 
@@ -374,10 +417,13 @@ export default function UploadTestReportForm({ onClose, specimen }) {
               className="hidden"
               id="fileInput"
             />
-            <label htmlFor="fileInput" className="flex flex-col items-center cursor-pointer">
+            <label
+              htmlFor="fileInput"
+              className="flex flex-col items-center cursor-pointer"
+            >
               <Image
-                src='/images/upload-file-icon.svg'
-                alt='Logo'
+                src="/images/upload-file-icon.svg"
+                alt="Logo"
                 width={50}
                 height={50}
               />
@@ -389,19 +435,32 @@ export default function UploadTestReportForm({ onClose, specimen }) {
                     </li>
                   ))}
                 </ul>
-              ) :
-
-                <p className="text-green-700 mt-1">{t('fileUploadPrompt')}</p>
-              }
+              ) : (
+                <p className="text-green-700 mt-1">{t("fileUploadPrompt")}</p>
+              )}
             </label>
           </div>
           {personalInfoFormik.errors.file && personalInfoFormik.errors.file && (
-            <div className="text-red-500 text-sm">{personalInfoFormik.errors.file}</div>
+            <div className="text-red-500 text-sm">
+              {personalInfoFormik.errors.file}
+            </div>
           )}
           {/* Buttons */}
-          <div className='w-full flex justify-end space-x-4 mt-6'>
-            <PrimaryButton disabled={lookupFields} type="submit" className='w-[120px]'>{t('save')}</PrimaryButton>
-            <TertiaryButton disabled={lookupFields} type="submit" className='w-[140px]'>{t('saveAndNotify')}</TertiaryButton>
+          <div className="w-full flex justify-end space-x-4 mt-6">
+            <PrimaryButton
+              disabled={lookupFields}
+              type="submit"
+              className="w-[120px]"
+            >
+              {t("save")}
+            </PrimaryButton>
+            <TertiaryButton
+              disabled={lookupFields}
+              type="submit"
+              className="w-[140px]"
+            >
+              {t("saveAndNotify")}
+            </TertiaryButton>
           </div>
         </form>
       </div>

@@ -5,12 +5,10 @@ import fetchWrapper from "@/api/fetchWrapper";
 import { getServerCookie } from "../setEncryptedCookie";
 
 export async function checkLoginType(reportIdOrPhone) {
-  const deviceToken = (await getServerCookie("deviceToken")) || null;
   try {
     const response = await fetchWrapper(patientApiRoutes.checkRoutes, {
       method: "POST",
       body: JSON.stringify({ login_id: reportIdOrPhone }),
-      deviceToken: deviceToken,
     });
 
     return response;

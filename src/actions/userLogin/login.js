@@ -5,8 +5,6 @@ import fetchWrapper from "@/api/fetchWrapper";
 import { getServerCookie } from "../setEncryptedCookie";
 
 export async function login(username, password, password_type) {
-  console.log("here=====");
-
   const deviceToken = (await getServerCookie("deviceToken")) || null;
   const response = await fetchWrapper(patientApiRoutes.userLogin, {
     method: "POST",

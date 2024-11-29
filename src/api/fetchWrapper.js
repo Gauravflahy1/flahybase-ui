@@ -1,4 +1,3 @@
-import { login } from "@/actions/login";
 import { getServerCookie } from "@/actions/setEncryptedCookie";
 import { decryptData } from "@/utils/functions/encryption";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
@@ -12,7 +11,6 @@ const fetchWrapper = async (url, options = {}) => {
   // Get the authToken from cookies
   const authTokenCookie = getCookieInClient("auth_token");
   const serverAuthToken = await getServerCookie("auth_token");
-  const deviceToken = (await getCookieInClient("deviceToken")) || null;
   const decodedEncryptedToken = decodeURIComponent(authTokenCookie);
   const authToken =
     decodedEncryptedToken && applicationEnvironment === "production"
@@ -28,6 +26,7 @@ const fetchWrapper = async (url, options = {}) => {
     method: "GET", // Default method
     headers: {
       "Content-Type": "application/json",
+      "ngrok-skip-browser-warning": "69420",
       // Add authToken if available
       ...(authToken
         ? { Authorization: `Bearer ${authToken}` }
@@ -39,10 +38,9 @@ const fetchWrapper = async (url, options = {}) => {
   };
 
   const config = { ...defaultOptions, ...options };
-  console.log({ config });
+  console.log({ fullUrl }, { config });
   try {
     const response = await fetch(fullUrl, config);
-    console.log(await response.json());
 
     // Check if the response is ok (status code in the range 200-299)
     if (!response.ok) {
