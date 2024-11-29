@@ -184,10 +184,44 @@ export default function AllPatientsReport() {
       );
       const blob = await response.blob();
 
-      const blobUrl = URL.createObjectURL(blob);
-      window.open(blobUrl, "_blank");
+      // Step 2: Create a file from the Blob
+      const fileName = path.file_name; // Customize the file name as needed
+      const file = new File([blob], fileName, { type: blob.type });
 
-      toast.success("Report opened successfully!");
+      // Step 3: Check if Web Share API supports file sharing
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+              title: "Download Report",
+              text: "Here's the report you requested.",
+              files: [file],
+          });
+          console.log("File shared successfully!");
+      } else {
+          // Fallback: Open the file in a new tab if sharing isn't supported
+          const blobUrl = URL.createObjectURL(blob);
+          window.open(blobUrl, "_blank");
+          console.log("Web Share API not supported. Opened file in a new tab.");
+      }
+
+      // const blobUrl = URL.createObjectURL(blob);
+      // window.open(blobUrl, "_blank");
+
+      // // Check if the Web Share API is supported
+      // if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      //   const file = new File(['Hello World'], 'example.txt', { type: 'text/plain' });
+      //   navigator.share({
+      //     title: 'Share File',
+      //     text: 'Check out this file!',
+      //     files: [file],
+      //   })
+      //   .then(() => console.log('File shared successfully!'))
+      //   .catch((error) => console.error('Error sharing file:', error));
+      // } else {
+      //   console.log('Web Share API not supported or sharing files is not available.');
+      // }
+
+
+      // toast.success("Report opened successfully!");
     } catch (error) {
       toast.error(error.message || "Failed to open report.");
     }
