@@ -37,7 +37,7 @@ export default function Notification({ notificationData }) {
                         ✕
                     </button>
                 </div>
-                {notificationData?.length > 0 ? <div className="text-black">No Notifications</div> : <ul className="p-4 space-y-4">
+                 <ul className="p-4 space-y-4">
                     {notificationData.map((notification, index) => (
                         <>
                             <li key={`notification-${index}`} className="text-black flex items-center space-x-3">
@@ -47,7 +47,7 @@ export default function Notification({ notificationData }) {
                             </li>
                         </>
                     ))}
-                </ul>}
+                </ul>
             </div>
 
             {/* Overlay */}
