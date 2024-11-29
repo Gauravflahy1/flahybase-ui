@@ -113,8 +113,8 @@ export default function AllPatientsReport() {
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: `${reportColumnst("customerFlahyID")}`,
-      accessor: "flahybase_id",
+      Header: `Report ID`,
+      accessor: "report_id",
       Cell: ({ value }) => value || "--",
     },
     {
