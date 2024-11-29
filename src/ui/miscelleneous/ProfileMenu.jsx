@@ -54,7 +54,7 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
       </button>
 
       {isOpen && (
-        <div className="absolute px-3 right-0 mt-2 w-[253px] bg-white rounded-md shadow-lg border border-gray">
+        <div className="popover-custom absolute px-3 right-0 mt-2 w-[253px] bg-white rounded-md shadow-lg border border-gray">
          <div className="flex items-center gap-3 pt-3">
             <span className="text-base text-base font-bold min-w-10 w-10 h-10 rounded-full flex justify-center items-center bg-[#75BAD8] text-white leading-7">W</span>
             <div className="flex flex-col">

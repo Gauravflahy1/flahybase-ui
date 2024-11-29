@@ -196,7 +196,7 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 p-4 space-y-4">
+    <div className=" bg-gray-100 p-4 space-y-4 ">
       {/* Stats Section */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-h-fit">
         {[
@@ -227,7 +227,7 @@ export default function Dashboard() {
         ].map((item) => (
           <div
             key={item.title}
-            className="flex flex-col gap-2 bg-white p-4 rounded-md"
+            className="flex flex-col gap-2 bg-white p-4 rounded-lg"
           >
             <div className="flex  gap-2 justify-between items-center">
               <h3
@@ -249,7 +249,7 @@ export default function Dashboard() {
       </div>
 
       {/* Latest Specimens Section */}
-      <div className="rounded-lg  bg-white rounded-md p-4">
+      <div className="rounded-lg  bg-white rounded-lg p-4">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-bold text-black font-semibold">
             {t("specimensTableheading")}
@@ -264,7 +264,7 @@ export default function Dashboard() {
         />
       </div>
 
-      <div className="rounded-lg bg-white rounded-md p-4">
+      <div className="rounded-lg bg-white rounded-lg p-4 min-h-[calc(100vh-541px)]">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-bold text-black font-semibold">
             {t("reportsTableHeading")}

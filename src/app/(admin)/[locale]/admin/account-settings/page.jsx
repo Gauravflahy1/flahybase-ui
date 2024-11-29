@@ -89,7 +89,7 @@ export default function AccountSettings() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex flex-col gap-4 p-4 flex justify-center items-center text-black">
+    <div className="min-h-[calc(100vh-77px)] bg-gray-100 flex flex-col gap-4 p-4 flex justify-center items-center text-black">
       <div className="flex items-center gap-2 text-black bg-white p-6 rounded-lg w-full">
         <button
           onClick={() => router.back(-1)}
@@ -99,7 +99,7 @@ export default function AccountSettings() {
         </button>
         <div className="text-2xl font-semibold">{t("heading")}</div>
       </div>
-      <div className="flex flex-col h-screen bg-white shadow-lg rounded-lg w-full pt-4">
+      <div className="flex flex-col min-h-[calc(100vh-213px)] bg-white rounded-lg w-full pt-4">
         <div className="pl-4 flex border-b border-[#F3F3F3] mb-4 color-lightBlack gap-5 font-medium">
           <button
             onClick={() => setActiveTab("profile")}
@@ -169,7 +169,7 @@ export default function AccountSettings() {
                     name="first_name"
                     type="text"
                     placeholder={t("Profile.namePlaceholder")}
-                    className="font-medium text-sm border p-2 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
+                    className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
                   />
                   <ErrorMessage
                     name="first_name"
@@ -188,7 +188,7 @@ export default function AccountSettings() {
                     name="contact"
                     type="text"
                     placeholder={t("Profile.phonePlaceholder")}
-                    className="font-medium text-sm border p-2 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
+                    className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
                   />
                   <ErrorMessage
                     name="contact"
@@ -207,7 +207,7 @@ export default function AccountSettings() {
                     name="email"
                     type="email"
                     placeholder={t("Profile.emailPlaceholder")}
-                    className="font-medium text-sm border p-2 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
+                    className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
                   />
                   <ErrorMessage
                     name="email"
@@ -261,7 +261,7 @@ export default function AccountSettings() {
                       placeholder={t(
                         "ChangePassword.currentPasswordPlaceholder"
                       )}
-                      className="font-medium text-sm border p-2 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
+                      className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
                     />
                     <ErrorMessage
                       name="current_password"
@@ -284,7 +284,7 @@ export default function AccountSettings() {
                         name="new_password"
                         type={showNewPassword ? "text" : "password"}
                         placeholder={t("ChangePassword.newPasswordPlaceholder")}
-                        className="font-medium text-sm border p-2 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
+                        className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
                       />
                       <button
                         type="button"
@@ -320,7 +320,7 @@ export default function AccountSettings() {
                         placeholder={t(
                           "ChangePassword.confirmPasswordPlaceholder"
                         )}
-                        className="font-medium text-sm border p-2 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
+                        className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
                       />
                       <button
                         type="button"

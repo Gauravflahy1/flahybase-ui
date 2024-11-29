@@ -196,7 +196,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
 
           {/* Description */}
           <div>
-            <label className="block text-sm font-medium">Description</label>
+            <label className="block text-sm font-medium text-lightBlack pb-2">Description</label>
             <textarea
               name="description"
               placeholder="Enter Description"

@@ -119,18 +119,27 @@ export default function AllPatientsReport() {
               height={2}
             />
           </button>
+
           {displayActionButton === row.index && (
-            <div className="absolute right-0 mt-1 w-32 bg-white border shadow rounded">
-              {row.original.file_name && <button onClick={() => handleDownloadReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
-                Download
-              </button>}
-              {row.original.file_name && <button onClick={() => handleShareReport(row.original)} className="block w-full px-4 py-2 text-left hover:bg-gray-100">
-                Share
-              </button>}
-              <button onClick={() => setReportId(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100">
-                Delete
-              </button>
-            </div>
+             <div className="popover-custom -left-[2px] table-popover absolute py-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10">
+             <ul>
+               <li>
+               {row.original.file_name && <button onClick={() => handleDownloadReport(row.original)} className="flex items-center w-full gap-2 px-4 py-2 text-left text-[#5A6A85] hover:bg-gray-100 bg-white border-b border-[#DEE1E7]">
+               <img src="/images/downloadIcon.svg" /> Download
+               </button>}
+               </li>
+               <li>
+               {row.original.file_name && <button onClick={() => handleShareReport(row.original)} className="flex items-center w-full gap-2 px-4 py-2 text-left text-[#5A6A85] hover:bg-gray-100 bg-white border-b border-[#DEE1E7]">
+               <img src="/images/shareIcon.svg" /> Share
+               </button>}
+               </li>
+               <li>
+               <button onClick={() => setReportId(row.original.id)} className="flex items-center w-full gap-2 px-4 py-2 text-left text-textRed hover:bg-gray-100 bg-white">
+               <img src="/images/deleteIcon.svg" /> Delete
+               </button>
+               </li>
+               </ul>
+             </div>
           )}
         </div>
       ),
@@ -154,11 +163,11 @@ export default function AllPatientsReport() {
 
 
   return (
-    <div className='h-screen bg-gray-100 p-3 sm:p-6'>
-      <div className='bg-white flex justify-between items-center mb-6 p-10 rounded-[10px]'>
+    <div className='min-h-[calc(100vh-77px)] bg-gray-100 p-4'>
+      <div className='bg-white flex justify-between items-center mb-4 p-10 rounded-lg'>
         <h1 className='text-xl font-bold text-black'>{t('heading')}</h1>
       </div>
-      <div className="bg-white rounded-[12px] p-4">
+      <div className="bg-white rounded-lg p-4 min-h-[calc(100vh-232px)]">
         {isClient && (
           <div className='flex gap-4 items-center bg-white mb-4 text-black justify-between'>
             <select

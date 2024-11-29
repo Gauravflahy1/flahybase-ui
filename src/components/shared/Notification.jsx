@@ -28,7 +28,7 @@ export default function Notification({ notificationData }) {
                 className={`fixed top-0 right-0 h-screen w-64 bg-white shadow-lg transform transition-transform duration-300 z-40 ${isOpen ? "translate-x-0" : "translate-x-full"
                     }`}
             >
-                <div className="flex items-center justify-between p-4 border-b">
+                <div className="flex items-center justify-between p-4 border-b border-gray">
                     <h2 className="text-lg font-bold">{t('title')}</h2>
                     <button
                         onClick={() => setIsOpen(false)}

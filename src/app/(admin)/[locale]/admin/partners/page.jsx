@@ -114,9 +114,9 @@ export default function PatientsList() {
             />
           </button>
           {popupVisible === row.index && (
-            <div className="absolute right-0 mt-2 w-32 bg-white border shadow rounded z-10">
-              <button onClick={() => setPartnerId(row.original.id)} className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100 bg-white">
-                Delete
+            <div className="popover-custom -left-[2px] table-popover absolute p-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10">
+              <button onClick={() => setPartnerId(row.original.id)} className="flex items-center w-full gap-2 px-2 py-2 text-left text-textRed hover:bg-gray-100 bg-white">
+                <img src="/images/deleteIcon.svg" /> Delete
               </button>
             </div>
           )}
@@ -133,8 +133,8 @@ export default function PatientsList() {
   const handleNewPartner = () => router.push(adminRoutes.addPartner);
 
   return (
-    <div className='h-screen bg-gray-100 p-3 sm:p-6'>
-      <div className='bg-white flex justify-between items-center mb-6 p-2 sm:p-7 rounded-[10px]'>
+    <div className='min-h-[calc(100vh-77px)] bg-gray-100 p-4'>
+      <div className='bg-white flex justify-between items-center mb-4 p-2 sm:p-7 rounded-lg'>
         <h1 className='text-xl font-bold text-black'>{t('heading')}</h1>
         <div>
           <button className="bg-primary text-white flex items-center justify-center gap-1 px-4 py-[10px] font-semibold whitespace-nowrap w-full text-sm text-white rounded-md hover:bg-darkGreen" onClick={handleNewPartner}>
@@ -142,7 +142,7 @@ export default function PatientsList() {
           </button>
         </div>
       </div>
-      <div className='bg-white rounded-[10px] p-4'>
+      <div className='bg-white rounded-lg p-4 min-h-[calc(100vh-221px)]'>
         {isClient && (
           <div className='flex gap-4 items-center bg-white mb-4 text-black justify-between'>
             <select
