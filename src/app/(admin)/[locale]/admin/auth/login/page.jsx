@@ -21,12 +21,12 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
 
   const validationSchema = Yup.object({
-    email: Yup.string()
-      .test(
-        "no-trimmed-spaces",
-        t('validations.email.noTrimmedSpaces'),
-        (value) => value === value?.trim()
-      )
+    email: Yup.string().trim()
+      // .test(
+      //   "no-trimmed-spaces",
+      //   t('validations.email.noTrimmedSpaces'),
+      //   (value) => value === value?.trim()
+      // )
       .email(t('validations.email.invalid'))
       .required(t('validations.email.required')),
     password: Yup.string()
