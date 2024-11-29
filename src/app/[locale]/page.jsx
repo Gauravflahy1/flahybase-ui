@@ -7,6 +7,7 @@ import { patientRoutes } from "@/utils/routes";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import ProfileMenu from "@/ui/miscelleneous/ProfileMenu";
 import { handleLogout } from "@/utils/functions/helperFunctions";
+import ProfileMenuLandingPage from "./ProfileMenuLandingPage";
 
 const LandingPage = () => {
   const loggedInUser = getCookieInClient("auth_token");
@@ -82,19 +83,13 @@ const LandingPage = () => {
             <div
               style={{ display: "flex", alignItems: "center" }}
               className="logo"
-              onClick={() => {
-                if (loggedInUser) {
-                  router.push(`${patientRoutes.dashboard}`);
-                  return;
-                }
-              }}
             >
               <img src="/flahybaseIcon.png" alt="FlahyRecovery" />
               <p>
                 <b>FLAHY</b>RECOVERY
               </p>
             </div>
-            <ProfileMenu
+            <ProfileMenuLandingPage
               onLogout={handleLogout}
               onAccountSettings={handleAccountSettings}
             />

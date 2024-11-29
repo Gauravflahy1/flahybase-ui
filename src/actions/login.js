@@ -12,7 +12,6 @@ export async function login(email, password, userType = "admin") {
       body: JSON.stringify({ email, password }),
       headers: {
         "Content-Type": "application/json",
-        "ngrok-skip-browser-warning": "69420",
         deviceToken: deviceToken,
       },
     });

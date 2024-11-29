@@ -172,13 +172,13 @@ export default function MyData() {
   return (
     <div className="p-4">
       <HeaderWithBackButton heading={" My Data"} displayAddReport={true} />
-      <div className="bg-white p-4 rounded">
-        <div className="flex items-center mt-4 space-x-4">
+      <div className="bg-white p-4 rounded min-h-[calc(100vh-221px)]">
+        <div className="flex justify-between items-center bg-white mb-2 text-black">
           <div className="flex gap-3 items-center bg-white rounded  text-black">
             <select
               value={selectedFilter}
               onChange={(e) => setSelectedFilter(e.target.value)}
-              className="border rounded px-3 py-2"
+              className="text-ms px-3 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none"
             >
               {weeklyFilterDropDownData.map((filter, index) => {
                 return (
@@ -190,28 +190,26 @@ export default function MyData() {
             </select>
           </div>
 
-          <div className="flex justify-end items-center mb-4">
-            <div className="relative w-full max-w-xs">
-              <input
-                type="text"
-                placeholder="Search"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="rounded-lg pl-10 pr-4 py-2 w-full bg-[#F7F9FB] focus:outline-none focus:ring-2 focus:ring-green-500"
+          <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
+            <svg
+              width="20"
+              height="21"
+              viewBox="0 0 20 21"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M7.49935 2.26367C4.28756 2.26367 1.66602 4.88521 1.66602 8.097C1.66602 11.3088 4.28756 13.9303 7.49935 13.9303C8.95601 13.9303 10.2869 13.387 11.3112 12.498L11.666 12.8529V13.9303L16.666 18.9303L18.3327 17.2637L13.3327 12.2637H12.2552L11.9004 11.9089C12.7894 10.8845 13.3327 9.55367 13.3327 8.097C13.3327 4.88521 10.7111 2.26367 7.49935 2.26367ZM7.49935 3.93034C9.8104 3.93034 11.666 5.78595 11.666 8.097C11.666 10.4081 9.8104 12.2637 7.49935 12.2637C5.18829 12.2637 3.33268 10.4081 3.33268 8.097C3.33268 5.78595 5.18829 3.93034 7.49935 3.93034Z"
+                fill="#454F5F"
               />
-              <svg
-                width="20"
-                height="21"
-                viewBox="0 0 20 21"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M7.49935 2.26367C4.28756 2.26367 1.66602 4.88521 1.66602 8.097C1.66602 11.3088 4.28756 13.9303 7.49935 13.9303C8.95601 13.9303 10.2869 13.387 11.3112 12.498L11.666 12.8529V13.9303L16.666 18.9303L18.3327 17.2637L13.3327 12.2637H12.2552L11.9004 11.9089C12.7894 10.8845 13.3327 9.55367 13.3327 8.097C13.3327 4.88521 10.7111 2.26367 7.49935 2.26367ZM7.49935 3.93034C9.8104 3.93034 11.666 5.78595 11.666 8.097C11.666 10.4081 9.8104 12.2637 7.49935 12.2637C5.18829 12.2637 3.33268 10.4081 3.33268 8.097C3.33268 5.78595 5.18829 3.93034 7.49935 3.93034Z"
-                  fill="#454F5F"
-                />
-              </svg>
-            </div>
+            </svg>
+            <input
+              type="text"
+              placeholder="Search"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full text-base pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
+            />
           </div>
         </div>
         <div className="mt-4">
