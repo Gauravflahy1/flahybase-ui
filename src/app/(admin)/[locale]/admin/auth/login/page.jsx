@@ -21,12 +21,12 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
 
   const validationSchema = Yup.object({
-    email: Yup.string()
-      .test(
-        "no-trimmed-spaces",
-        t('validations.email.noTrimmedSpaces'),
-        (value) => value === value?.trim()
-      )
+    email: Yup.string().trim()
+      // .test(
+      //   "no-trimmed-spaces",
+      //   t('validations.email.noTrimmedSpaces'),
+      //   (value) => value === value?.trim()
+      // )
       .email(t('validations.email.invalid'))
       .required(t('validations.email.required')),
     password: Yup.string()
@@ -55,20 +55,11 @@ export default function LoginPage() {
           toast.error(data.errors[0]?.message);
           return;
         }
-        if (data.is2FaEnableMissing) {
-          sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
+        
+          data.qrCodeDataUrl && sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
           sessionStorage.setItem("email", email);
           router.replace(adminRoutes.verify2fa);
-        } else if (data.token) {
-          toast.success('Login Successful')
-          sessionStorage.setItem("email", email);
-          setCookieInClient("auth_token", data?.token);
-          setCookieInClient("user_type", 'admin');
-          setCookieInClient("user", JSON.stringify(data?.user));
-          setTimeout(() => {
-            window.location.href = "/en/admin/dashboard";
-          }, 500);
-        }
+        
       } catch (err) {
         toast.error(err.message);
       }

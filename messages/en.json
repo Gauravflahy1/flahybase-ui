@@ -5,6 +5,8 @@
   },
   "common": {
     "selectText": "Select"
+  },"notification": {
+    "title": "Notification"
   },
   "responses": {
     "success": {
@@ -64,8 +66,8 @@
     }
   },
   "AdminVerify2FA-QR": {
-    "heading": "Verify",
-    "codeLabel": "Please enter the code from Authenticator",
+    "heading": "Verify Two Factor Authentication",
+    "codeLabel": "Please enter the code",
     "placeholder": "Enter Code",
     "buttonText": "Continue"
   },
@@ -169,6 +171,7 @@
       "changePasswordButton": "Change Password",
       "form": {
         "currentPasswordRequired": "Current Password is required",
+        "currentPasswordNoSpaces": "Current Password cant contain spaces",
         "passwordLength": "Password must be at least 6 characters",
         "newPasswordRequired": "New Password is required",
         "passwordMismatch": "Passwords must match",

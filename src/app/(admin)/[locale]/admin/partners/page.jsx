@@ -36,7 +36,6 @@ export default function PatientsList() {
   }, []);
 
   const fetchPartners = useCallback(async () => {
-    setPageIndex(1)
     setLoading(true)
     const { start, end } = JSON.parse(selectedFilter);
     try {
@@ -58,7 +57,7 @@ export default function PatientsList() {
 
   const handleDelete = async () => {
     try {
-      await fetchWrapper(`${adminApiRoutes.delete}${partnerId}`, {
+      await fetchWrapper(`${adminApiRoutes.deletePartner}${partnerId}`, {
         method: "DELETE",
       });
       toast.success(`${responseTranslation('success.deleted', { name: 'Partner' })}`);
@@ -138,8 +137,8 @@ export default function PatientsList() {
       <div className='bg-white flex justify-between items-center mb-6 p-2 sm:p-7 rounded-[10px]'>
         <h1 className='text-xl font-bold text-black'>{t('heading')}</h1>
         <div>
-          <button className="bg-primary text-white flex items-center justify-center gap-1 px-4 py-[10px] font-semibold whitespace-nowrap w-full text-sm text-white rounded-md hover:bg-darkGreen"  onClick={handleNewPartner}>
-          <Image alt="FashyBase" title="FashyBase" width="13" height="13" class="w-[13px]" src="/images/plus.svg" /> {t('addNewpartnerButtonText')}
+          <button className="bg-primary text-white flex items-center justify-center gap-1 px-4 py-[10px] font-semibold whitespace-nowrap w-full text-sm text-white rounded-md hover:bg-darkGreen" onClick={handleNewPartner}>
+            <Image alt="FashyBase" title="FashyBase" width="13" height="13" class="w-[13px]" src="/images/plus.svg" /> {t('addNewpartnerButtonText')}
           </button>
         </div>
       </div>
@@ -165,7 +164,10 @@ export default function PatientsList() {
                 type='text'
                 placeholder={t('searchPartnersText')}
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                onChange={(e) => {
+                  setSearchTerm(e.target.value)
+                  setPageIndex(1)
+                }}
                 className="w-full text-base	pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
               />
             </div>

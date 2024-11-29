@@ -33,6 +33,10 @@ export default function AccountSettings() {
   const fetchUserDetails = async () => {
     try {
       const data = await fetchWrapper(adminApiRoutes.userProfile);
+      if (data.errors) {
+        toast.error(data.errors[0]?.message);
+        return;
+      }
       setUserData(data?.user);
     } catch (error) {
       toast.error(error || `${responseT('error.catchError',)}`)
