@@ -92,11 +92,10 @@ export default function AccountSettings() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-77px)] bg-gray-100 flex flex-col gap-4 p-4 flex justify-center items-center text-black">
+    <div className="min-h-[calc(100vh-77px)] bg-gray-100 flex-col gap-4 p-4 flex justify-center items-center text-black">
       <div className="flex items-center gap-2 text-black bg-white p-6 rounded-lg w-full">
         <button
           onClick={() => router.back(-1)}
-          // className="bg-gray-100 px-3 py-2 border rounded disabled:opacity-50"
         >
           <Image
             className="cursor-pointer"
@@ -106,7 +105,7 @@ export default function AccountSettings() {
             height={40}
           />
         </button>
-        <div className="text-2xl font-semibold">{t("heading")}</div>
+        <div className="text-xl font-bold text-black">{t("heading")}</div>
       </div>
       <div className="flex flex-col min-h-[calc(100vh-213px)] bg-white rounded-lg w-full pt-4">
         <div className="pl-4 flex border-b border-[#F3F3F3] mb-4 color-lightBlack gap-5 font-medium">

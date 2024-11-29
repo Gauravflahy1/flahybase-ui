@@ -164,7 +164,7 @@ export default function AllPatientsReport() {
 
   return (
     <div className='min-h-[calc(100vh-77px)] bg-gray-100 p-4'>
-      <div className='bg-white flex justify-between items-center mb-4 p-10 rounded-lg'>
+      <div className='bg-white flex justify-between items-center mb-4 p-2 sm:p-8 rounded-lg'>
         <h1 className='text-xl font-bold text-black'>{t('heading')}</h1>
       </div>
       <div className="bg-white rounded-lg p-4 min-h-[calc(100vh-232px)]">
@@ -194,7 +194,7 @@ export default function AllPatientsReport() {
                   setSearchTerm(e.target.value)
                   setPageIndex(1)
                 }}
-                className="text-black w-full text-base	pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
+                className="text-black w-full text-base	pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB]"
               />
             </div>
           </div>

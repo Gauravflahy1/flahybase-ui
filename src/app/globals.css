@@ -172,6 +172,15 @@ nav .menuItem {
 }
 .popover-custom.table-popover {
   box-shadow: 0px 0px 14px #d5d5d5;
+  margin-top: 13px;
+  left: -8px;
+}
+.menuItem.active-tab span {
+  color: #3B8C27;
+}
+
+.menuItem.active-tab img {
+  filter: grayscale(0);
 }
 @media (max-width: 1023px) {
   .admin-sidebar.sidebarClose {
