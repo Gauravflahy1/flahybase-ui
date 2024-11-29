@@ -9,15 +9,14 @@ import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
-
-// Dynamically import react-webcam, disable SSR
-const Webcam = dynamic(() => import("react-webcam"), { ssr: false });
+import { useTranslations } from "next-intl";
 
 export default function UploadReport() {
   //hooks
   const router = useRouter();
+  const t = useTranslations();
   const [image, setImage] = useState();
-  const [imageCapture, setImageCapture] = useState("");
+  const [loading, setLoading] = useState(false);
   const [uploadFile, setUploadFile] = useState({});
 
   const onSelectFile = async (e) => {
@@ -34,9 +33,9 @@ export default function UploadReport() {
         const file = files[0];
         setUploadFile(file);
         formData.append("file", file);
-
+        setLoading(true);
         await fetch(
-          `https://hot-informed-hen.ngrok-free.app${patientApiRoutes.uploadReport}`,
+          `${process.env.NEXT_PUBLIC_API_URL}${patientApiRoutes.uploadReport}`,
           {
             method: "POST",
             body: formData,
@@ -57,16 +56,18 @@ export default function UploadReport() {
       }
     } catch (e) {
       console.log({ fetch_error: e });
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <div className="p-6">
-      <HeaderWithBackButton heading={"Upload Report"} />
+      <HeaderWithBackButton heading={t("patientModule.uploadReport")} />
 
       <div className=" bg-white p-4 rounded min-h-[calc(100vh-214px)]">
         <h2 className="text-lg font-semibold pb-4 text-lightBlack ">
-          You have no data added yet, Click here to upload
+          {t("patientModule.noDataYet")}
         </h2>
         <form className="align-middle flex gap-6 items-center flex-wrap sm:flex-nowrap">
           {/* ==== code for upload report ==== */}
@@ -92,13 +93,15 @@ export default function UploadReport() {
 
                 {uploadFile?.name ? (
                   <p className="leading-[18px] text-sm text-primary font-normal">
-                    {uploadFile.name}
+                    {loading ? "Processing...." : uploadFile.name}
                   </p>
                 ) : (
                   <p className="leading-[18px] text-sm text-primary font-normal">
-                    Drop your files
-                    <br />
-                    here or browse
+                    <span
+                      dangerouslySetInnerHTML={{
+                        __html: t("patientModule.dropFilesHere"),
+                      }}
+                    />
                   </p>
                 )}
               </div>
@@ -125,13 +128,6 @@ export default function UploadReport() {
           </div>
         </form>
       </div>
-
-      {/* <Image
-        src={image}
-        alt="Base64 encoded image"
-        width={500} // Set appropriate width
-        height={500} // Set appropriate height
-      /> */}
     </div>
   );
 }

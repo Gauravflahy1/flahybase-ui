@@ -35,7 +35,6 @@ export default function AllPatientsReport() {
   }, []);
 
   const fetchReports = useCallback(async () => {
-    setPageIndex(1)
     setLoading(true)
     const { start, end } = JSON.parse(selectedFilter);
     try {
@@ -65,7 +64,7 @@ export default function AllPatientsReport() {
       await fetchWrapper(`/api/report/${reportId}`, {
         method: "DELETE",
       });
-      toast.success(`${responseTranslation('success.deleted', {name: 'Report'})}`);
+      toast.success(`${responseTranslation('success.deleted', { name: 'Report' })}`);
       setReportId(null);
       fetchReports()
     } catch (error) {
@@ -191,7 +190,10 @@ export default function AllPatientsReport() {
                 type='text'
                 placeholder={t('searchReportText')}
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                onChange={(e) => {
+                  setSearchTerm(e.target.value)
+                  setPageIndex(1)
+                }}
                 className="text-black w-full text-base	pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
               />
             </div>

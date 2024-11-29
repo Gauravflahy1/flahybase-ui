@@ -5,16 +5,18 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 export default function Dashboard() {
-  const t = useTranslations("Blog");
+  const t = useTranslations("");
 
   return (
     <div className="m-3 p-5 bg-white rounded-lg min-h-[calc(100vh-100px)]">
-      <h1 className="text-xl font-semibold">Dashboard</h1>
+      <h1 className="text-xl font-semibold">
+        {t("AdminSidebarOptions.dashboardTitle")}
+      </h1>
       <div className="grid sm:grid-cols-2 gap-4 mt-4">
         {/* FlahyRecovery Reports Card */}
         <Link
           href="/user/flahy-reports"
-          className="p-6 border rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]"
+          className="p-6  rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]"
         >
           <h4 className="mt-2 text-lg sm:text-xl xl:text-2xl font-semibold md:leading-7">
             Flahy Recovery
@@ -36,7 +38,7 @@ export default function Dashboard() {
         {/* My Data Card */}
         <Link
           href="/user/my-data"
-          className="p-6 border rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]"
+          className="p-6  rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]"
         >
           <h4 className="mt-2 text-lg sm:text-xl xl:text-2xl font-semibold leading-6">
             My Data
@@ -56,10 +58,10 @@ export default function Dashboard() {
         {/* Upload Report Card */}
         <Link
           href="/user/upload-report"
-          className="p-6 border rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]"
+          className="p-6  rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]"
         >
           <h4 className="mt-2 text-lg sm:text-xl xl:text-2xl font-semibold leading-6">
-            Upload Report
+            {t("patientModule.uploadReport")}
           </h4>
           <div className="bg-yellow-200 p-4 rounded-full w-12 h-12 sm:w-20 sm:h-20 xl:w-40 xl:h-40 flex justify-center items-center">
             <Image
@@ -76,7 +78,7 @@ export default function Dashboard() {
         {/* My Account Card */}
         <Link
           href="/user/my-account"
-          className="p-6 border rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]"
+          className="p-6  rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]"
         >
           <h4 className="mt-2 text-lg sm:text-xl xl:text-2xl font-semibold leading-6">
             My Account
@@ -93,8 +95,6 @@ export default function Dashboard() {
           </div>
         </Link>
       </div>
-      {/* <h1>{t("title")}</h1>
-      <p>{t("description")}</p> */}
     </div>
   );
 }

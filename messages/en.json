@@ -5,6 +5,8 @@
   },
   "common": {
     "selectText": "Select"
+  },"notification": {
+    "title": "Notification"
   },
   "responses": {
     "success": {
@@ -32,7 +34,9 @@
   },
   "TableComponent": {
     "show": "Show",
-    "entries": "entries"
+    "entries": "entries",
+  "noDataFound":"No Data Found."
+
   },
   "AdminSidebarOptions": {
     "dashboardTitle": "Dashboard",
@@ -62,8 +66,8 @@
     }
   },
   "AdminVerify2FA-QR": {
-    "heading": "Verify",
-    "codeLabel": "Please enter the code from Authenticator",
+    "heading": "Verify Two Factor Authentication",
+    "codeLabel": "Please enter the code",
     "placeholder": "Enter Code",
     "buttonText": "Continue"
   },
@@ -167,6 +171,7 @@
       "changePasswordButton": "Change Password",
       "form": {
         "currentPasswordRequired": "Current Password is required",
+        "currentPasswordNoSpaces": "Current Password cant contain spaces",
         "passwordLength": "Password must be at least 6 characters",
         "newPasswordRequired": "New Password is required",
         "passwordMismatch": "Passwords must match",
@@ -319,5 +324,31 @@
   },
   "DeleteModalText": {
     "message": "Do you really want to delete this {name}? This action cannot be undone."
-  }
+  },
+"patientModule":{
+  "download":"Download",
+  "delete":"Delete",
+  "clickToCapture":"Click to Capture Report",
+  "upload":"Upload",
+  "checkCameraPermission":"check camera permission",
+  "somethingWentWrong":"something went wrong",
+  "openCameraToClick":"Open Camera to click <br/> and upload reports",
+  "noDataYet":"You have no data added yet, Click here to upload",
+  "dropFilesHere":" Drop your files<br /> here or browse",
+  "uploadReport":"Upload Report",
+  "AddNewReport":"Add New Report",
+  "reportDownloadedSuccessfully":"Report downloaded successfully!",
+  "enterLoginDetails":"Please enter your login details to access the patient panel.",
+  "continue":"Continue",
+  "reportId":"report Id",
+  "phoneNumber":"Phone Number",
+  "enterReportId":"Enter Report ID / Phone Number",
+  "reportIdRequired":"Report ID or Phone Number is required",
+  "enterOtp":"Enter OTP",
+  "enterPhoneNumber":"Please enter phone number.",
+  "enterValidNumber":"Please enter Valid Number. It must contain at least {number} digits.",
+  "checktermAndCondition":"Please check terms and condition to proceed."
+
+}
+
 }

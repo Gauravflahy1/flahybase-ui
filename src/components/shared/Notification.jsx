@@ -4,13 +4,13 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import fetchWrapper from "@/api/fetchWrapper";
+import { useTranslations } from "next-intl";
 
 export default function Notification({ notificationData }) {
     const [isOpen, setIsOpen] = useState(false);
+    const t = useTranslations('notification')
 
-    const readNotifications = async () => {
-        await fetchWrapper(adminApiRoutes.readNotification)
-    }
+    const readNotifications = async () => await fetchWrapper(adminApiRoutes.readNotification)
 
     return (
         <div className="bg-[#FFF8E1] h-9 w-9 rounded-md flex items-center justify-center cursor-pointer">
@@ -29,7 +29,7 @@ export default function Notification({ notificationData }) {
                     }`}
             >
                 <div className="flex items-center justify-between p-4 border-b border-gray">
-                    <h2 className="text-lg font-bold">Notification</h2>
+                    <h2 className="text-lg font-bold">{t('title')}</h2>
                     <button
                         onClick={() => setIsOpen(false)}
                         className="text-gray-500 hover:text-gray-800"
@@ -37,7 +37,7 @@ export default function Notification({ notificationData }) {
                         ✕
                     </button>
                 </div>
-                <ul className="p-4 space-y-4">
+                 <ul className="p-4 space-y-4">
                     {notificationData.map((notification, index) => (
                         <>
                             <li key={`notification-${index}`} className="text-black flex items-center space-x-3">

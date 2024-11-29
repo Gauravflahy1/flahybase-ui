@@ -1,3 +1,4 @@
+"use client";
 import React from "react";
 import { useSyncExternalStore } from "use-sync-external-store/shim";
 
@@ -18,11 +19,11 @@ export function useMediaQuery(query) {
     return window.matchMedia(query).matches;
   };
 
-  const getServerSnapshot = () => {
-    throw Error("useMediaQuery is a client-only hook");
-  };
+  // const getServerSnapshot = () => {
+  //   throw Error("useMediaQuery is a client-only hook");
+  // };
 
-  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  return useSyncExternalStore(subscribe, getSnapshot);
 }
 
 export function useDeviceType() {

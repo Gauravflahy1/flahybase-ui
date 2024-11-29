@@ -25,16 +25,26 @@ export const adminApiRoutes = {
   userUpdate: "/api/user",
   resetPassword: "/api/user/reset-password",
   userProfile: "/api/user/profile",
-  reportFilter:"/api/report/filter",
-  createReport: "/api/report/create-user-sample",
+  reportFilter: "/api/report/filter",
+  createReport: "/api/admin/create-user-sample-report",
   uploadReport: "/api/admin/upload-report-file",
   delete: "/api/user/",
   deletePartner: "/api/admin/partner/",
-  deletePatient: "/api/admin/patient/",  
-  getNotification: "/api/notifications", 
-  readNotification: "/api/notifications/read", 
+  deletePatient: "/api/admin/patient/",
+  getNotification: "/api/notifications",
+  readNotification: "/api/notifications/read",
+  reportFilter: "/api/report/filter",
+  createReport: "/api/admin/create-user-sample-report",
+  uploadReport: "/api/admin/upload-report-file",
+  delete: "/api/user/",
+  getNotification: "/api/notifications",
+  readNotification: "/api/notifications/read",
 };
 
 export const downloadApi = {
   downloadReport: "/api/report/download-report",
+};
+
+export const deleteDevice = {
+  deleteDeviceToken: "/api/user/delete-device-token",
 };

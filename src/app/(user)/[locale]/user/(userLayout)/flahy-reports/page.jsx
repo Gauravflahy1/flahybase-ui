@@ -7,22 +7,28 @@ import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import Image from "next/image";
 import { patientApiRoutes } from "@/api/apiRoutes";
-import { weekData } from "@/utils/constants";
+import { getCurrentWeekDates, weekFilterData } from "@/utils/constants";
 import { useRouter } from "next/navigation";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
+import { useTranslations } from "use-intl";
 
 export default function FlahyRecoveryReports() {
   // local states
   const router = useRouter();
+  const t = useTranslations();
+  const initialFilter = JSON.stringify(getCurrentWeekDates());
+
   const [searchTerm, setSearchTerm] = useState("");
   const [reportList, setreportList] = useState([]);
   const [totalRecords, setTotalRecords] = useState(0);
   const [popupVisible, setPopupVisible] = useState(null);
   const [reportId, setReportId] = useState(null);
-  const [selectedFilter, setSelectedFilter] = useState("Current Week");
+  const [selectedFilter, setSelectedFilter] = useState(initialFilter);
   const [pageSize, setPageSize] = useState(10);
   const [pageIndex, setPageIndex] = useState(1);
   const [loading, setLoading] = useState(false);
+
+  const weeklyFilterDropDownData = weekFilterData(t);
 
   // columns for report list table
   const columns = [
@@ -64,14 +70,14 @@ export default function FlahyRecoveryReports() {
                   onClick={() => handleDownloadReport(row.original)}
                   className="block w-full px-4 py-2 text-left hover:bg-gray-100"
                 >
-                  Download
+                  {t("patientModule.download")}
                 </button>
               )}
               <button
                 onClick={() => setReportId(row.original.id)}
                 className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100"
               >
-                Delete
+                {t("patientModule.delete")}
               </button>
             </div>
           )}
@@ -83,15 +89,19 @@ export default function FlahyRecoveryReports() {
   useEffect(() => {
     fetchReports();
   }, [pageIndex]);
+
   //functions
 
   // function to fecth all reports
   const fetchReports = async () => {
     try {
+      // Parse selectedFilter to get the start and end dates
+      const { start, end } = JSON.parse(selectedFilter);
       setLoading(true);
       const response = await fetchWrapper(
-        `${patientApiRoutes.reportList}?page=${pageIndex}&limit=${pageSize}`
+        `${patientApiRoutes.reportList}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}`
       );
+
       const { data, message, meta } = await response;
       if (data.length > 0) {
         setTotalRecords(meta?.total);
@@ -150,7 +160,7 @@ export default function FlahyRecoveryReports() {
       // Convert the response to a Blob
       const blob = await response.blob();
       downloadBlob(blob, path.fileName);
-      toast.success("Report downloaded successfully!");
+      toast.success(t("patientModule.reportDownloadedSuccessfully"));
     } catch (error) {
       toast.error(error.message || "Failed to delete.");
     }
@@ -167,10 +177,10 @@ export default function FlahyRecoveryReports() {
               onChange={(e) => setSelectedFilter(e.target.value)}
               className="border rounded px-3 py-2"
             >
-              {weekData.map((item) => {
+              {weeklyFilterDropDownData.map((filter, index) => {
                 return (
-                  <option key={item} value={item}>
-                    {item}
+                  <option key={`${index}-weekFilter`} value={filter.value}>
+                    {filter.label}
                   </option>
                 );
               })}

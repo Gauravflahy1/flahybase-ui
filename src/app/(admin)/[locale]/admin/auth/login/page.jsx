@@ -21,22 +21,23 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
 
   const validationSchema = Yup.object({
-    email: Yup.string().trim()
+    email: Yup.string()
+      .trim()
       // .test(
       //   "no-trimmed-spaces",
       //   t('validations.email.noTrimmedSpaces'),
       //   (value) => value === value?.trim()
       // )
-      .email(t('validations.email.invalid'))
-      .required(t('validations.email.required')),
+      .email(t("validations.email.invalid"))
+      .required(t("validations.email.required")),
     password: Yup.string()
       .test(
         "no-trimmed-spaces",
-        t('validations.password.noTrimmedSpaces'),  
+        t("validations.password.noTrimmedSpaces"),
         (value) => value === value?.trim()
       )
-      .min(6, t('validations.password.minLength'))
-      .required(t('validations.password.required'))
+      .min(6, t("validations.password.minLength"))
+      .required(t("validations.password.required")),
   });
 
   const router = useRouter();
@@ -47,7 +48,7 @@ export default function LoginPage() {
     },
     validationSchema,
     onSubmit: async (values) => {
-      setIsLoading(true)
+      setIsLoading(true);
       try {
         const { email, password } = values;
         const data = await login(email, password, "admin");
@@ -55,25 +56,15 @@ export default function LoginPage() {
           toast.error(data.errors[0]?.message);
           return;
         }
-        if (data.is2FaEnableMissing) {
+
+        data.qrCodeDataUrl &&
           sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
-          sessionStorage.setItem("email", email);
-          router.replace(adminRoutes.verify2fa);
-        } else if (data.token) {
-          toast.success('Login Successful')
-          sessionStorage.setItem("email", email);
-          setCookieInClient("auth_token", data?.token);
-          setCookieInClient("user_type", 'admin');
-          setCookieInClient("user", JSON.stringify(data?.user));
-          setTimeout(() => {
-            window.location.href = "/en/admin/dashboard";
-          }, 500);
-        }
+        sessionStorage.setItem("email", email);
+        router.replace(adminRoutes.verify2fa);
       } catch (err) {
         toast.error(err.message);
-      }
-      finally {
-        setIsLoading(false)
+      } finally {
+        setIsLoading(false);
       }
     },
   });
@@ -155,8 +146,11 @@ export default function LoginPage() {
             )}
           </div>
 
-          <PrimaryButton disabled={isLoading || !formik.isValid}
-            type="submit" className="w-full bg-green-600 hover:darkGreen text-white py-2 rounded-lg">
+          <PrimaryButton
+            disabled={isLoading || !formik.isValid}
+            type="submit"
+            className="w-full bg-green-600 hover:darkGreen text-white py-2 rounded-lg"
+          >
             {isLoading ? <CircularProgressLoader /> : `${t("loginButtonText")}`}
           </PrimaryButton>
         </form>
