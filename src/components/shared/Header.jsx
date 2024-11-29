@@ -13,6 +13,7 @@ import { useTranslations } from "next-intl";
 import Notification from "./Notification";
 import fetchWrapper from "@/api/fetchWrapper";
 import { adminApiRoutes } from "@/api/apiRoutes";
+import { handleLogout } from "@/utils/functions/helperFunctions";
 
 const userTypeObj = {
   admin: "admin",
@@ -42,14 +43,14 @@ export default function Header() {
     setUserType(type);
   }, []);
 
-  const getNotification = async () =>{
-    const response = await fetchWrapper(adminApiRoutes.getNotification)
-    setNotificationData(response?.data?.data ?? [])
-  }
+  const getNotification = async () => {
+    const response = await fetchWrapper(adminApiRoutes.getNotification);
+    setNotificationData(response?.data?.data ?? []);
+  };
 
-  useEffect(()=>{
-    getNotification()
-  },[])
+  useEffect(() => {
+    getNotification();
+  }, []);
 
   const handleModalToggle = () => {
     if (userType === userTypeObj.admin) {
@@ -59,19 +60,8 @@ export default function Header() {
     }
   };
 
-  const handleLogout = async () => {
-    sessionStorage.clear();
-    document.cookie =
-      "user_type=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
-    document.cookie =
-      "auth_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
-    document.cookie = "user=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
-    document.cookie =
-      "login_user_id=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
-    window.location.reload();
-  };
-
-  const handleAccountSettings = () => router.push(`/${userType}/account-settings`);
+  const handleAccountSettings = () =>
+    router.push(`/${userType}/account-settings`);
 
   return (
     <>

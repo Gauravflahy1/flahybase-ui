@@ -2,16 +2,13 @@
 
 import { patientApiRoutes } from "@/api/apiRoutes";
 import fetchWrapper from "@/api/fetchWrapper";
+import { getServerCookie } from "../setEncryptedCookie";
 
 export async function checkLoginType(reportIdOrPhone) {
   try {
     const response = await fetchWrapper(patientApiRoutes.checkRoutes, {
       method: "POST",
       body: JSON.stringify({ login_id: reportIdOrPhone }),
-      headers: {
-        "Content-Type": "application/json",
-        "ngrok-skip-browser-warning": "69420",
-      },
     });
 
     return response;

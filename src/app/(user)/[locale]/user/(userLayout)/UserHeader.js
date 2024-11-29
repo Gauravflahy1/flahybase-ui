@@ -7,9 +7,8 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import ProfileMenu from "@/ui/miscelleneous/ProfileMenu";
 import { useTranslations } from "next-intl";
-import UploadTestReportForm from "@/components/admin/UploadReportForm";
-import AddFlahyRecoveryOrder from "@/components/organization/FlahyRecoveryOrderForm";
 import LanguageSwitcher from "@/components/shared/LanguageSwitch";
+import { handleLogout } from "@/utils/functions/helperFunctions";
 
 const userTypeObj = {
   admin: "admin",
@@ -46,19 +45,8 @@ export default function UserHeader() {
     }
   };
 
-  const handleLogout = async () => {
-    sessionStorage.clear();
-    document.cookie =
-      "user_type=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
-    document.cookie =
-      "auth_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
-    document.cookie = "user=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
-    document.cookie =
-      "login_user_id=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
-    window.location.reload();
-  };
-
-  const handleAccountSettings = () => router.push(`/${userType}/account-settings`);
+  const handleAccountSettings = () =>
+    router.push("/" + userType + "/account-settings");
 
   return (
     <>

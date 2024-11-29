@@ -15,5 +15,8 @@ export const handleLogout = async () => {
   document.cookie = "user=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
   document.cookie =
     "login_user_id=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+  document.cookie =
+    "deviceToken=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+
   window.location.reload();
 };

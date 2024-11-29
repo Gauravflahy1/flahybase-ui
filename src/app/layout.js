@@ -9,6 +9,8 @@ import { userTypes } from "@/utils/constants";
 import UserDashboardLayout from "@/components/user/UserDashboardLayout";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
+import FirebaseMessaging, { fetchToken } from "@/firebaseConfig";
+import { login } from "@/actions/login";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -55,6 +57,7 @@ export default async function RootLayout({ children, params }) {
       >
         <NextIntlClientProvider messages={messages}>
           <ToastProvider />
+          <FirebaseMessaging />
           {authToken && userType ? (
             userType !== userTypes.user ? (
               <DashboardLayout userType={userType}>{children}</DashboardLayout>

@@ -4,10 +4,15 @@ export const reportsDurationDropdown = [
   "Current Month",
 ];
 export const pageSizeOptions = [5, 10, 20];
+export const imageMaxSize = 5;
 
 export const loginType = {
   otp: 1,
   password: 2,
+};
+export const phoneNumberValidation = {
+  minLength: 10,
+  maxLength: 13,
 };
 
 export const userTypes = {
@@ -17,6 +22,15 @@ export const userTypes = {
 };
 
 export const weekData = ["Current Week", "Previous Week", "Current Month"];
+export const weekFilterData = (t) => {
+  return [
+    { label: t("AdminPatients.selectOptions.currentWeek"), value: 1 },
+    { label: t("AdminPatients.selectOptions.previousWeek"), value: 2 },
+    { label: t("AdminPatients.selectOptions.currentMonth"), value: 3 },
+
+    ,
+  ];
+};
 export const gender = [
   { label: "Male", value: "male" },
   { label: "Female", value: "female" },

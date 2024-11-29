@@ -78,6 +78,7 @@ export default function DashboardPage() {
     totalPatients: 0,
   });
   const [searchTerm, setSearchTerm] = useState("");
+  const [loading, setLoading] = useState(false);
   useEffect(() => {
     fetchDashboard();
   }, []);
@@ -85,11 +86,11 @@ export default function DashboardPage() {
   const fetchDashboard = async () => {
     try {
       const response = await labDashboard();
-      setDashboardData(response)
-      setReadyReportsData(response?.latestReports || [])
-      setPendingReportsData(response?.latestSample || [])
+      setDashboardData(response);
+      setReadyReportsData(response?.latestReports || []);
+      setPendingReportsData(response?.latestSample || []);
     } catch (error) {
-      console.log(error?.errors?.[0]?.message || "An error occurred")
+      console.log(error?.errors?.[0]?.message || "An error occurred");
     }
   };
   return (
@@ -144,6 +145,7 @@ export default function DashboardPage() {
             columns={latestReadyReportsColumns}
             data={readyReportsData}
             searchTerm={searchTerm}
+            loading={loading}
           />
         </div>
 
@@ -163,6 +165,7 @@ export default function DashboardPage() {
             columns={pendingReportsColumns}
             data={pendingReportsData}
             searchTerm={searchTerm}
+            loading={loading}
           />
         </div>
       </div>

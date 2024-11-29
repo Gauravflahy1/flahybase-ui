@@ -1,4 +1,3 @@
-import { login } from "@/actions/login";
 import { getServerCookie } from "@/actions/setEncryptedCookie";
 import { decryptData } from "@/utils/functions/encryption";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
@@ -27,6 +26,7 @@ const fetchWrapper = async (url, options = {}) => {
     method: "GET", // Default method
     headers: {
       "Content-Type": "application/json",
+      "ngrok-skip-browser-warning": "69420",
       // Add authToken if available
       ...(authToken
         ? { Authorization: `Bearer ${authToken}` }

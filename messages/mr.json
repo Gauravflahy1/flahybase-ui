@@ -167,6 +167,30 @@
           "phone": "फोन नंबर १० अंकांचा असावा"
         }
       }
-    }
+    },
+    "patientModule": {
+    "download": "डाऊनलोड करा",
+    "delete": "हटवा",
+    "clickToCapture": "रिपोर्ट कॅप्चर करण्यासाठी क्लिक करा",
+    "upload": "अपलोड करा",
+    "checkCameraPermission": "कॅमेरा परवानगी तपासा",
+    "somethingWentWrong": "काहीतरी चुकले आहे",
+    "openCameraToClick": "कॅमेरा उघडा <br/> आणि रिपोर्ट अपलोड करा",
+    "noDataYet": "आपण अद्याप कोणतीही डेटा जोडलेली नाही, अपलोड करण्यासाठी येथे क्लिक करा",
+    "dropFilesHere": "आपल्या फाइल्स येथे <br /> ड्रॉप करा किंवा ब्राउज करा",
+    "uploadReport": "रिपोर्ट अपलोड करा",
+    "AddNewReport": "नवीन रिपोर्ट जोडा",
+    "reportDownloadedSuccessfully": "रिपोर्ट यशस्वीरीत्या डाउनलोड झाला!",
+    "enterLoginDetails": "रुग्ण पॅनेलमध्ये प्रवेश करण्यासाठी कृपया आपली लॉगिन माहिती प्रविष्ट करा.",
+    "continue": "सुरू ठेवा",
+    "reportId": "रिपोर्ट आयडी",
+    "phoneNumber": "फोन नंबर",
+    "enterReportId": "रिपोर्ट आयडी / फोन नंबर प्रविष्ट करा",
+    "reportIdRequired": "रिपोर्ट आयडी किंवा फोन नंबर आवश्यक आहे",
+    "enterOtp": "OTP प्रविष्ट करा",
+    "enterPhoneNumber": "कृपया फोन नंबर प्रविष्ट करा.",
+    "enterValidNumber": "कृपया वैध नंबर प्रविष्ट करा. त्यात किमान {number} अंक असणे आवश्यक आहे.",
+    "checktermAndCondition": "कृपया पुढे जाण्यासाठी अटी व शर्ती तपासा."
+  }
   }
   

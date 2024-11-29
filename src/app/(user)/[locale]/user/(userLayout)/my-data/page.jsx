@@ -1,6 +1,6 @@
 "use client";
 import TableComponent from "@/utils/Table";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useTransition } from "react";
 import "../../user.css";
 import fetchWrapper from "@/api/fetchWrapper";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
@@ -8,28 +8,31 @@ import { downloadApi, patientApiRoutes } from "@/api/apiRoutes";
 import Image from "next/image";
 import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
-import { weekData } from "@/utils/constants";
+import { weekFilterData } from "@/utils/constants";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
-import { patientRoutes } from "@/utils/routes";
 import { downloadBlob } from "@/utils/functions/downloadFile";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
+import { useTranslations } from "next-intl";
 
 export default function MyData() {
   //hooks
   const router = useRouter();
+  const t = useTranslations("");
 
   //local states
   const [searchTerm, setSearchTerm] = useState("");
   const [myDataList, setMyDataList] = useState([]);
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
   const [reportId, setReportId] = useState(null);
-  const [selectedFilter, setSelectedFilter] = useState("Current Week");
+  const [selectedFilter, setSelectedFilter] = useState(t(""));
   const [pageSize, setPageSize] = useState(10);
   const [pageIndex, setPageIndex] = useState(1);
   const [totalRecords, setTotalRecords] = useState(0);
   const [loading, setLoading] = useState(false);
+
+  const weeklyFilterDropDownData = weekFilterData(t);
 
   // columns for my data list table
   const columns = [
@@ -64,14 +67,14 @@ export default function MyData() {
                   onClick={() => handleDownloadReport(row.original)}
                   className="block w-full px-4 py-2 text-left hover:bg-gray-100"
                 >
-                  Download
+                  {t("patientModule.download")}
                 </button>
               )}
               <button
                 onClick={() => setReportId(row.original.id)}
                 className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100"
               >
-                Delete
+                {t("patientModule.delete")}
               </button>
             </div>
           )}
@@ -117,7 +120,6 @@ export default function MyData() {
         method: "GET", // Default method
         headers: {
           "Content-Type": "application/json",
-          "ngrok-skip-browser-warning": "69420",
           Authorization: `Bearer ${getCookieInClient("auth_token")}`,
         },
       })
@@ -125,7 +127,7 @@ export default function MyData() {
           // Convert the response to a Blob
           const blob = await res.blob();
           downloadBlob(blob, path.fileName);
-          toast.success("Report downloaded successfully!");
+          toast.success(t("patientModule.reportDownloadedSuccessfully"));
         })
         .catch((err) => {
           console.log(err);
@@ -178,22 +180,39 @@ export default function MyData() {
               onChange={(e) => setSelectedFilter(e.target.value)}
               className="border rounded px-3 py-2"
             >
-              {weekData.map((item) => {
+              {weeklyFilterDropDownData.map((filter, index) => {
                 return (
-                  <option key={item} value={item}>
-                    {item}
+                  <option key={`${index}-weekFilterData`} value={filter.value}>
+                    {filter.label}
                   </option>
                 );
               })}
             </select>
           </div>
-          <input
-            type="text"
-            placeholder="Search"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="border p-2 rounded w-1/3"
-          />
+
+          <div className="flex justify-end items-center mb-4">
+            <div className="relative w-full max-w-xs">
+              <input
+                type="text"
+                placeholder="Search"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="rounded-lg pl-10 pr-4 py-2 w-full bg-[#F7F9FB] focus:outline-none focus:ring-2 focus:ring-green-500"
+              />
+              <svg
+                width="20"
+                height="21"
+                viewBox="0 0 20 21"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M7.49935 2.26367C4.28756 2.26367 1.66602 4.88521 1.66602 8.097C1.66602 11.3088 4.28756 13.9303 7.49935 13.9303C8.95601 13.9303 10.2869 13.387 11.3112 12.498L11.666 12.8529V13.9303L16.666 18.9303L18.3327 17.2637L13.3327 12.2637H12.2552L11.9004 11.9089C12.7894 10.8845 13.3327 9.55367 13.3327 8.097C13.3327 4.88521 10.7111 2.26367 7.49935 2.26367ZM7.49935 3.93034C9.8104 3.93034 11.666 5.78595 11.666 8.097C11.666 10.4081 9.8104 12.2637 7.49935 12.2637C5.18829 12.2637 3.33268 10.4081 3.33268 8.097C3.33268 5.78595 5.18829 3.93034 7.49935 3.93034Z"
+                  fill="#454F5F"
+                />
+              </svg>
+            </div>
+          </div>
         </div>
         <div className="mt-4">
           <TableComponent
