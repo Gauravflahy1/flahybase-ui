@@ -28,18 +28,17 @@ const HeaderWithBackButton = ({ heading, displayAddReport = false }) => {
             onClick={() => router.push(patientRoutes.uploadReport)}
             className="bg-primary  flex items-center justify-center gap-1 px-4 py-[10px] font-semibold whitespace-nowrap w-full text-sm text-white rounded-md hover:bg-darkGreen"
           >
-            <img
+            <Image
               alt="FashyBase"
               title="FashyBase"
-              class="w-[13px]"
+              className="w-[13px]"
               loading="lazy"
-              width="13"
-              height="13"
+              width={13}
+              height={13}
               decoding="async"
               data-nimg="1"
               src="/images/plus.svg"
-              // style="color: transparent;"
-            ></img>
+            />
             {t("patientModule.AddNewReport")}
           </button>
         </div>
