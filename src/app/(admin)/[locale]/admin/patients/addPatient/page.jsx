@@ -119,7 +119,7 @@ const AddNewPatient = () => {
             height={40}
           />
         </button>
-        <div className="text-2xl font-semibold">{t("title")}</div>
+        <div className="text-xl font-bold text-black">{t("title")}</div>
       </div>
       <form
         onSubmit={formik.handleSubmit}

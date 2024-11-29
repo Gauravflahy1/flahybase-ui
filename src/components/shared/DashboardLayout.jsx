@@ -57,12 +57,12 @@ export default function DashboardLayout({ userType, children }) {
       {
         title: `${adminT("patientsTitle")}`,
         path: "/organization/patients",
-        imagePath: "/images/dashboard-icon.svg",
+        imagePath: "/images/lab-patient.svg",
       },
       {
         title: `${adminT("specimenReportTitle")}`,
         path: "/organization/specimen-reports",
-        imagePath: "/images/dashboard-icon.svg",
+        imagePath: "/images/lab-specimen-report.svg",
       },
     ],
   };

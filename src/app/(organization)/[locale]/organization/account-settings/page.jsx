@@ -115,62 +115,43 @@ export default function AccountSettings() {
   });
 
   return (
-    <div className="min-h-screen bg-gray-100 p-4 flex flex-col justify-start">
-      <div className="bg-white shadow-lg rounded-lg w-full">
-        <div className="flex items-center mb-6 p-4">
-          <button className="text-gray-500 hover:text-gray-700 mr-4 text-xl">
-            &#8592;
-          </button>
-          <h2 className="text-2xl font-semibold">Account Settings</h2>
-        </div>
-        <div className="flex border-b mb-4 w-1/3">
+    <div className="bg-gray-100 p-4 flex flex-col justify-start">
+      <div className="flex items-center gap-2 text-black bg-white p-6 rounded-lg w-full mb-4">
+        <button
+          onClick={() => router.back(-1)}
+        >
+          <Image src='/images/back-arrow.svg' alt="back-arrow" width={40} height={40} />
+        </button>
+        <h2 className="text-xl font-bold text-black">Account Settings</h2>
+      </div>
+      <div className="flex flex-col min-h-[calc(100vh-213px)] bg-white rounded-lg w-full pt-4">
+        <div className="pl-4 flex border-b border-[#F3F3F3] mb-4 color-lightBlack gap-5 font-medium">
           <button
             onClick={() => setActiveTab(activeTabs.profile)}
-            className={`flex-1 text-center p-2 ${
-              activeTab === activeTabs.profile
-                ? "border-green-500 border-b-2"
-                : ""
-            }`}
-          >
-            <span
-              className={`inline-flex items-center ${
-                activeTab === activeTabs.profile
-                  ? "text-btnPrimaryBg"
-                  : "text-lightBlack"
+            className={`text-center p-2 ${activeTab === activeTabs.profile ? "border-primary border-b-4" : "border-transparent border-b-4"
               }`}
-            >
+          >
+            <span className="inline-flex items-center">
               <span className="mr-2">
-                <Image
-                  width={20}
-                  height={20}
-                  alt="profile-icon"
-                  src={"/profile.svg"}
-                />
+                <Image src="/images/profile.svg" alt="Logo" width={20} height={20} />
               </span>{" "}
               Profile
             </span>
           </button>
           <button
             onClick={() => setActiveTab(activeTabs.changePassword)}
-            className={`flex-1 text-center p-2 ${
-              activeTab === activeTabs.changePassword
-                ? "border-green-500 border-b-2"
-                : ""
-            }`}
-          >
-            <span
-              className={`inline-flex items-center ${
-                activeTab === activeTabs.changePassword
-                  ? "text-btnPrimaryBg"
-                  : "text-lightBlack"
+            className={`text-center p-2  ${activeTab === activeTabs.changePassword
+              ? "border-primary border-b-4"
+              : "border-transparent border-b-4"
               }`}
-            >
+          >
+            <span className="inline-flex items-center">
               <span className="mr-2">
                 <Image
-                  width={20}
-                  height={20}
-                  alt="password-icon"
-                  src={"/password.svg"}
+                  src="/images/ChangePassword.svg"
+                  alt="Logo"
+                  width={15}
+                  height={15}
                 />
               </span>{" "}
               Change Password
@@ -221,11 +202,7 @@ export default function AccountSettings() {
                 onBlur={profileFormik.handleBlur}
               />
               <div className="md:col-span-2 flex justify-end">
-                <div className="">
-                  <PrimaryButton type="submit">
-                    {loading ? <CircularProgressLoader /> : "Save"}
-                  </PrimaryButton>
-                </div>
+                <button type="submit" className="bg-primary text-white font-semibold px-6 py-3 rounded-md hover:bg-darkGreen">   {loading ? <CircularProgressLoader /> : "Save"}</button>
               </div>
             </form>
           )}
@@ -269,11 +246,7 @@ export default function AccountSettings() {
                 touched={passwordFormik.touched.confirm_password}
               />
               <div className="md:col-span-2 flex justify-end">
-                <div className="w-40">
-                  <PrimaryButton type="submit">
-                    {loading ? <CircularProgressLoader /> : "Change password"}
-                  </PrimaryButton>
-                </div>
+                <button type="submit" className="bg-primary text-white font-semibold px-6 py-3 rounded-md hover:bg-darkGreen"> {loading ? <CircularProgressLoader /> : "Change Password"}</button>
               </div>
             </form>
           )}

@@ -11,6 +11,8 @@ import eyeClosedIcon from "@/ui/icons/eyeClosedIcon.svg";
 import eyeOpenIcon from "@/ui/icons/eyeOpenIcon.svg";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { useRouter } from "next/navigation";
+import { labRoutes } from "@/utils/routes";
+import { useTranslations } from "next-intl";
 
 // Form validation schema
 const validationSchema = Yup.object({
@@ -23,8 +25,10 @@ const validationSchema = Yup.object({
 });
 
 export default function LoginPage() {
+  const t = useTranslations("AdminLogin");
   const [passwordVisible, setPasswordVisible] = useState(false); // State for toggling password visibility
   const router = useRouter(); // Router instance for navigation
+  const [isLoading, setIsLoading] = useState(false);
 
   // Formik for form handling
   const formik = useFormik({
@@ -34,6 +38,7 @@ export default function LoginPage() {
     },
     validationSchema,
     onSubmit: async (values) => {
+      setIsLoading(true)
       try {
         const { email, password } = values;
         const data = await login(email, password, "lab");
@@ -43,22 +48,30 @@ export default function LoginPage() {
           toast.error(data.errors[0]?.message);
           return;
         }
-
+console.log({data})
         // Check for 2FA setup
-        if (data.is2FaEnableMissing) {
-          sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
-          sessionStorage.setItem("email", email);
-          router.replace("/organization/auth/verify");
-        } else if (data.token) {
-          // Successful login
-          sessionStorage.setItem("email", email);
-          toast.success("Login successful");
-          setTimeout(() => {
-            router.replace("/organization/auth/verify");
-          }, 500);
-        }
+        // if (data.is2FaEnableMissing) {
+        //   sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
+        //   sessionStorage.setItem("email", email);
+        //   router.replace("/organization/auth/verify");
+        // } else if (data.token) {
+        //   // Successful login
+        //   sessionStorage.setItem("email", email);
+        //   toast.success("Login successful");
+        //   setTimeout(() => {
+        //     router.replace("/organization/auth/verify");
+        //   }, 500);
+        // }
+
+        //new scenario
+        data.qrCodeDataUrl && sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
+        sessionStorage.setItem("email", email);
+        router.replace(labRoutes.verify2fa);
+
       } catch (err) {
         toast.error(err.message || "Something went wrong"); // Show error notification
+      } finally {
+        setIsLoading(false)
       }
     },
   });
@@ -66,7 +79,7 @@ export default function LoginPage() {
   // Redirect if the user is already logged in
   useEffect(() => {
     if (!getCookieInClient("user_type")) {
-      router.replace("/organization/auth/login");
+      router.replace(labRoutes.login);
     }
   }, [router]);
 

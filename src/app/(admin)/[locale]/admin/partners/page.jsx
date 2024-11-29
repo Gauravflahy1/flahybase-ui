@@ -168,7 +168,7 @@ export default function PatientsList() {
                   setSearchTerm(e.target.value)
                   setPageIndex(1)
                 }}
-                className="w-full text-base	pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
+                className="w-full text-base	pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB]"
               />
             </div>
           </div>

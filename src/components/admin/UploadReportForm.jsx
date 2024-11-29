@@ -211,8 +211,8 @@ export default function UploadTestReportForm({ onClose, specimen }) {
 
         {/* Personal Info Form */}
         <form onSubmit={personalInfoFormik.handleSubmit} className='space-y-4 mt-4'>
-          <div className='grid grid-cols-1 md:grid-cols-3 gap-4 aaa'>
-            <div className='col-span-2'>
+          <div className='grid grid-cols-1 md:grid-cols-3 md:gap-4'>
+            <div className='col-span-2 mb-4 md:mb-0'>
               <InputField
                 name="specimenId"
                 label={t("specimenId")}

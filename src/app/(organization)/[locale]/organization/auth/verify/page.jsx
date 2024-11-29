@@ -8,6 +8,7 @@ import { verify2fa } from "@/actions/userLogin/2faVerification";
 import { toast } from "react-toastify";
 import Image from "next/image";
 import { deleteCookieInClient, setCookieInClient } from "@/utils/functions/getCookieInClient";
+import { useTranslations } from "next-intl";
 
 const validationSchema = Yup.object({
     code: Yup.string().required("Code is required"),
@@ -15,6 +16,9 @@ const validationSchema = Yup.object({
 
 const Verify2fa = () => {
     const router = useRouter();
+    const t = useTranslations("AdminVerify2FA-QR");
+    const responseTranslation = useTranslations("responses");
+
     // Formik setup
     const formik = useFormik({
         initialValues: { code: "" },
@@ -22,16 +26,23 @@ const Verify2fa = () => {
         onSubmit: async (values) => {
             try {
                 const email = sessionStorage.getItem("email");
-
-                if (!email) throw new Error("Email not found in session.");
-
                 const { code } = values;
                 const data = await verify2fa(code, email);
-                setCookieInClient("user_type", "organization");
+                // setCookieInClient("user_type", "organization");
+                // setCookieInClient("auth_token", data.token);
+                // setCookieInClient("user", JSON.stringify(data?.user));
+                // deleteCookieInClient("qrCodeDataUrl");
+                // toast.success("Login successful");
+                console.log({ data })
+                if (data.errors) {
+                    toast.error(data.errors[0].message);
+                    return
+                }
                 setCookieInClient("auth_token", data.token);
-                setCookieInClient("user", JSON.stringify(data?.user));
-                deleteCookieInClient("qrCodeDataUrl");
-                toast.success("Login successful");
+                setCookieInClient("user_type", "organization");
+                toast.success(`${responseTranslation('success.verifySuccesful')}`);
+                // router.push("/admin/dashboard");
+
                 router.replace("/organization/dashboard");
             } catch (err) {
                 console.log("Verification error:", err);
@@ -73,7 +84,7 @@ const Verify2fa = () => {
                             {...formik.getFieldProps("code")}
                         />
                         {formik.touched.code && formik.errors.code && (
-                            <div className="text-red-500 text-xs font-medium mt-1">
+                            <div className="text-red-500 text-xs font-medium mt-1 text-left">
                                 {formik.errors.code}
                             </div>
                         )}

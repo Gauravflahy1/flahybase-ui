@@ -106,7 +106,7 @@ const AddNewPartner = () => {
                 >
                     <Image src='/images/back-arrow.svg' alt="back-arrow" width={40} height={40} />
                 </button>
-                <div className="text-2xl font-semibold">{t("title")}</div>
+                <div className="text-xl font-bold text-black">{t("title")}</div>
             </div>
             <form onSubmit={formik.handleSubmit} className="bg-white p-4 rounded min-h-[calc(100vh-213px)]">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
