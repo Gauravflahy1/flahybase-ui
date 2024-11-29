@@ -15,6 +15,7 @@ import { toast } from "react-toastify";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { fileToBase64 } from "@/utils/functions/convertFileToBase64";
 import { useTranslations } from "next-intl";
+import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -30,6 +31,9 @@ export default function UploadTestReportForm({
   const [reportId, setReportId] = useState("");
   const [lookupFields, setLookupFields] = useState(true);
   const [pushNotification, setPushNotification] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [loadingSave, setLoadingSave] = useState(false);
+  const [loadingNotify, setLoadingNotify] = useState(false);
   const Authorization = `Bearer ${getCookieInClient("auth_token")}`;
   const deviceToken = `${getCookieInClient("deviceToken")}`;
 
@@ -53,7 +57,6 @@ export default function UploadTestReportForm({
     file: Yup.array()
       .min(1, `${t("validation.files.min")}`)
       .required(`${t("validation.files.required")}`),
-    push_notification: pushNotification,
   });
 
   // Fetch cancer types on component mount
@@ -107,7 +110,11 @@ export default function UploadTestReportForm({
       formData.append("middle_name", filterValues.middle_name);
       formData.append("push_notification", false);
       formData.append("cancer_id", cancerId);
-
+      if (loadingSave) {
+        setLoadingNotify(true);
+      } else {
+        setLoading(true);
+      }
       await fetch(`${API_BASE_URL}${adminApiRoutes.createReport}`, {
         method: "POST",
         body: formData,
@@ -122,7 +129,7 @@ export default function UploadTestReportForm({
             toast.error(data.errors[0].message);
             return;
           }
-          toast.success("report Uploaded successfully!");
+          toast.success("Report uploaded successfully!");
           setShowUploadReportModal((prev) => !prev);
         })
         .catch((err) => {
@@ -130,6 +137,10 @@ export default function UploadTestReportForm({
         });
     } catch (error) {
       toast.error(error || `${responseT("error.catchError")}`);
+    } finally {
+      setLoading(false);
+      setLoadingSave(false);
+      setLoadingNotify(false);
     }
   };
 
@@ -138,6 +149,7 @@ export default function UploadTestReportForm({
       const formdata = new FormData();
       formdata.append("file", files[0]);
       formdata.append("report_type", REPORT_TYPE.onlyReport);
+      formdata.append("push_notification", pushNotification);
       const response = await fetch(
         `${API_BASE_URL}${adminApiRoutes.uploadReport}/${reportId}`,
         {
@@ -251,7 +263,7 @@ export default function UploadTestReportForm({
 
         {/* Personal Info Form */}
         <form
-          onSubmit={personalInfoFormik.handleSubmit}
+          // onSubmit={personalInfoFormik.handleSubmit}
           className="space-y-4 mt-4"
         >
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 aaa">
@@ -272,12 +284,11 @@ export default function UploadTestReportForm({
               </SecondaryButton>
             </div>
           </div>
-          {personalInfoFormik.touched.specimenId &&
-            personalInfoFormik.errors.specimenId && (
-              <div className="text-red-500 text-xs font-medium !mt-1">
-                {personalInfoFormik.errors.specimenId}
-              </div>
-            )}
+          {personalInfoFormik.errors.specimenId && (
+            <div className="text-red-500 text-xs font-medium !mt-1">
+              {personalInfoFormik.errors.specimenId}
+            </div>
+          )}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <Select
@@ -303,7 +314,7 @@ export default function UploadTestReportForm({
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
-              {personalInfoFormik.touched.email &&
+              {personalInfoFormik.errors.email &&
                 personalInfoFormik.errors.email && (
                   <div className="text-red-500 text-xs font-medium mt-1">
                     {personalInfoFormik.errors.email}
@@ -329,7 +340,7 @@ export default function UploadTestReportForm({
                   onBlur={personalInfoFormik.handleBlur}
                 />
               </div>
-              {personalInfoFormik.touched.contact &&
+              {personalInfoFormik.errors.contact &&
                 personalInfoFormik.errors.contact && (
                   <div className="text-red-500 text-xs font-medium mt-1">
                     {personalInfoFormik.errors.contact}
@@ -347,7 +358,7 @@ export default function UploadTestReportForm({
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
-              {personalInfoFormik.touched.first_name &&
+              {personalInfoFormik.errors.first_name &&
                 personalInfoFormik.errors.first_name && (
                   <div className="text-red-500 text-xs font-medium mt-1">
                     {personalInfoFormik.errors.first_name}
@@ -377,12 +388,11 @@ export default function UploadTestReportForm({
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
-              {personalInfoFormik.touched.last_name &&
-                personalInfoFormik.errors.last_name && (
-                  <div className="text-red-500 text-xs font-medium mt-1">
-                    {personalInfoFormik.errors.last_name}
-                  </div>
-                )}
+              {personalInfoFormik.errors.last_name && (
+                <div className="text-red-500 text-xs font-medium mt-1">
+                  {personalInfoFormik.errors.last_name}
+                </div>
+              )}
             </div>
           </div>
 
@@ -397,12 +407,11 @@ export default function UploadTestReportForm({
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
-              {personalInfoFormik.touched.gender &&
-                personalInfoFormik.errors.gender && (
-                  <div className="text-red-500 text-xs font-medium mt-1">
-                    {personalInfoFormik.errors.gender}
-                  </div>
-                )}
+              {personalInfoFormik.errors.gender && (
+                <div className="text-red-500 text-xs font-medium mt-1">
+                  {personalInfoFormik.errors.gender}
+                </div>
+              )}
             </div>
             <div>
               {/* <label className="block text-sm font-medium text-lightBlack pb-2">DOB</label> */}
@@ -417,12 +426,12 @@ export default function UploadTestReportForm({
                 onBlur={personalInfoFormik.handleBlur}
                 className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
               />
-              {personalInfoFormik.touched.date_of_birth &&
-                personalInfoFormik.errors.date_of_birth && (
-                  <div className="text-red-500 text-xs font-medium mt-1">
-                    {personalInfoFormik.errors.date_of_birth}
-                  </div>
-                )}
+
+              {personalInfoFormik.errors.date_of_birth && (
+                <div className="text-red-500 text-xs font-medium mt-1">
+                  {personalInfoFormik.errors.date_of_birth}
+                </div>
+              )}
             </div>
           </div>
 
@@ -466,7 +475,7 @@ export default function UploadTestReportForm({
               )}
             </label>
           </div>
-          {personalInfoFormik.errors.file && personalInfoFormik.errors.file && (
+          {personalInfoFormik.errors.file && (
             <div className="text-red-500 text-xs font-medium !mt-1">
               {personalInfoFormik.errors.file}
             </div>
@@ -474,21 +483,42 @@ export default function UploadTestReportForm({
           {/* Buttons */}
           <div className="w-full flex justify-end gap-5 mt-6 pt-3 flex-wrap sm:flex-nowrap">
             <button
-              type="submit"
+              // type="submit"
               name="save"
-              disabled={lookupFields}
-              className="bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen"
+              disabled={lookupFields || loading}
+              onClick={(e) => {
+                e.preventDefault();
+                setPushNotification(false);
+                personalInfoFormik.handleSubmit();
+              }}
+              className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${
+                lookupFields || loading ? "opacity-50 cursor-not-allowed" : ""
+              }`}
             >
-              {t("save")}
+              {loading ? <CircularProgressLoader /> : t("save")}
             </button>
 
             <button
-              type="submit"
+              // type="submit"
               name="saveNotify"
-              disabled={lookupFields}
-              className="bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen"
+              disabled={lookupFields || loadingNotify}
+              onClick={(e) => {
+                e.preventDefault();
+                setLoadingSave(true);
+                setPushNotification(true);
+                personalInfoFormik.handleSubmit();
+              }}
+              className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${
+                lookupFields || loadingNotify
+                  ? "opacity-50 cursor-not-allowed"
+                  : ""
+              }`}
             >
-              {t("saveAndNotify")}
+              {loadingNotify ? (
+                <CircularProgressLoader color="green" />
+              ) : (
+                t("saveAndNotify")
+              )}
             </button>
 
             {/* <PrimaryButton disabled={lookupFields} type="submit" className='w-[120px]'>{t('save')}</PrimaryButton>
