@@ -8,24 +8,41 @@ const HeaderWithBackButton = ({ heading, displayAddReport = false }) => {
   const router = useRouter();
   const t = useTranslations();
   return (
-    <div className="flex align-middle items-center gap-2 bg-white p-4 rounded mb-4">
-      <Image
-        src="/images/back-arrow.svg"
-        alt="back-arrow"
-        width={40}
-        height={40}
-        onClick={() => router.back()}
-      />
-      <span>
-        <h1 className="text-lg font-semibold"> {heading}</h1>
-      </span>
+    <div className="bg-white flex justify-between items-center mb-4 p-2 sm:p-7 rounded-lg">
+      <div className="flex items-center gap-3">
+        <Image
+          className="cursor-pointer"
+          src="/images/back-arrow.svg"
+          alt="back-arrow"
+          width={40}
+          height={40}
+          onClick={() => router.back()}
+        />
+        <span>
+          <h1 className="text-lg font-semibold"> {heading}</h1>
+        </span>
+      </div>
       {displayAddReport && (
-        <button
-          onClick={() => router.push(patientRoutes.uploadReport)}
-          className="ml-auto px-4 py-2 bg-green-600 text-white rounded"
-        >
-          + {t("patientModule.AddNewReport")}
-        </button>
+        <div>
+          <button
+            onClick={() => router.push(patientRoutes.uploadReport)}
+            className="bg-primary  flex items-center justify-center gap-1 px-4 py-[10px] font-semibold whitespace-nowrap w-full text-sm text-white rounded-md hover:bg-darkGreen"
+          >
+            <img
+              alt="FashyBase"
+              title="FashyBase"
+              class="w-[13px]"
+              loading="lazy"
+              width="13"
+              height="13"
+              decoding="async"
+              data-nimg="1"
+              src="/images/plus.svg"
+              // style="color: transparent;"
+            ></img>
+            {t("patientModule.AddNewReport")}
+          </button>
+        </div>
       )}
     </div>
   );

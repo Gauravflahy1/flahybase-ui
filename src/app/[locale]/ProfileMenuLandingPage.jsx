@@ -1,0 +1,99 @@
+import { getCookieInClient } from "@/utils/functions/getCookieInClient";
+import { patientRoutes } from "@/utils/routes";
+import { useTranslations } from "next-intl";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import React, { useState, useRef, useEffect } from "react";
+
+export default function ProfileMenuLandingPage({
+  onLogout,
+  onAccountSettings,
+}) {
+  const loggedInUser = getCookieInClient("auth_token");
+  const t = useTranslations("Header");
+  const menuRef = useRef(null);
+  const router = useRouter();
+  const [isOpen, setIsOpen] = useState(false);
+
+  const toggleMenu = () => setIsOpen((prev) => !prev);
+
+  const handleClickOutside = (event) => {
+    if (menuRef.current && !menuRef.current.contains(event.target)) {
+      setIsOpen(false);
+    }
+  };
+
+  useEffect(() => {
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const handleLogin = () => {
+    router.push(`${patientRoutes.login}`);
+  };
+
+  return (
+    <div className="relative" ref={menuRef}>
+      <button
+        onClick={toggleMenu}
+        className="rounded-full bg-white focus:outline-none h-[52px] w-[92px] border border-[#D8E8D4] p-[6px]"
+      >
+        <div className="flex bg-white justify-between items-center rounded-xl w-full">
+          <Image
+            src={"/profileIcon.png"}
+            alt="profile"
+            width={34}
+            height={34}
+            className="w-9 h-9"
+          />
+          <Image
+            src={"/setting.svg"}
+            alt="settings"
+            width={22}
+            height={22}
+            className="w-[22px] h-[22px] rounded-lg overflow-hidden object-cover"
+          />
+        </div>
+      </button>
+
+      {isOpen && (
+        <div className="popover-custom absolute px-3 right-0 mt-2 w-[253px] bg-white rounded-md shadow-lg border border-gray">
+          <ul className="py-2">
+            <li>
+              <button
+                onClick={() => router.push(`${patientRoutes.dashboard}`)}
+                className="flex items-center py-2 text-sm font-medium text-textLight hover:bg-gray-100 w-full text-left"
+              >
+                {" "}
+                <Image
+                  src="/images/dashboardIcon-grey.svg"
+                  alt="Logout Icon"
+                  width={15}
+                  height={15}
+                  className="mr-2"
+                />
+                {"Dashboard"}
+              </button>
+            </li>
+            <li>
+              <button
+                onClick={loggedInUser ? onLogout : handleLogin}
+                className="flex items-center py-2 text-sm font-medium text-textLight hover:bg-gray-100 w-full text-left"
+              >
+                <Image
+                  src="/logout.svg"
+                  alt="Logout Icon"
+                  width={15}
+                  height={15}
+                  className="mr-2"
+                />
+
+                {loggedInUser ? t("logout") : "login"}
+              </button>
+            </li>
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}

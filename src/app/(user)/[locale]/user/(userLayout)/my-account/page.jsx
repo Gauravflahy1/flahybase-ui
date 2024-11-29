@@ -118,14 +118,16 @@ export default function AccountSettings() {
   });
 
   return (
-    <div className="min-h-screen bg-gray-100 p-4 flex flex-col justify-start">
+    <div className="min-h-[calc(100vh-77px)]  bg-gray-100 p-4 flex flex-col justify-start">
       <HeaderWithBackButton heading={" Account Setting"} />
-      <div className="bg-white shadow-lg rounded-lg w-full">
-        <div className="flex border-b mb-4 w-1/3">
+      <div className="bg-white  rounded-lg min-h-[calc(100vh-197px)] ">
+        <div className="pl-4 flex border-b border-[#F3F3F3] mb-4 color-lightBlack gap-5 font-medium">
           <button
             onClick={() => setActiveTab("profile")}
-            className={`flex-1 text-center p-2 ${
-              activeTab === "profile" ? "border-green-500 border-b-2" : ""
+            className={`text-center p-2 border-primary border-b-4 ${
+              activeTab === "profile"
+                ? ""
+                : "text-center p-2 border-transparent border-b-4"
             }`}
           >
             <span className="inline-flex items-center mt-2">
@@ -134,7 +136,7 @@ export default function AccountSettings() {
                   width={20}
                   height={20}
                   alt="profile-icon"
-                  src={"/profile.svg"}
+                  src={"/images/profile.svg"}
                 />
               </span>{" "}
               Profile
@@ -142,10 +144,10 @@ export default function AccountSettings() {
           </button>
           <button
             onClick={() => setActiveTab("change-password")}
-            className={`flex-1 text-center p-2 ${
+            className={`text-center p-2 border-primary border-b-4${
               activeTab === "change-password"
-                ? "border-green-500 border-b-2"
-                : ""
+                ? ""
+                : "text-center p-2 border-transparent border-b-4"
             }`}
           >
             <span className="inline-flex items-center mt-2">
@@ -154,7 +156,7 @@ export default function AccountSettings() {
                   width={20}
                   height={20}
                   alt="password-icon"
-                  src={"/password.svg"}
+                  src={"/images/ChangePassword.svg"}
                 />
               </span>{" "}
               Change Password
@@ -211,7 +213,7 @@ export default function AccountSettings() {
               <div>
                 <label
                   htmlFor="gender"
-                  className="block text-sm text-13 font-semibold text-lightBlack"
+                  className="block text-sm font-medium text-lightBlack pb-2"
                 >
                   Gender
                 </label>
@@ -221,7 +223,7 @@ export default function AccountSettings() {
                   value={formikProfile.values.gender}
                   onChange={formikProfile.handleChange}
                   onBlur={formikProfile.handleBlur}
-                  className="h-[42px] border text-lightBlack  border-lightGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1 bg-white"
+                  className="font-medium text-sm border py-[11px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none bg-white"
                 >
                   {gender.map((item) => {
                     return (
@@ -249,51 +251,60 @@ export default function AccountSettings() {
               onSubmit={formik.handleSubmit}
               className="grid grid-cols-1 md:grid-cols-2 gap-4"
             >
-              <InputField
-                name="currentPassword"
-                label="Current Password"
-                type="password"
-                value={formik.values.currentPassword}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-              />
-              {formik.touched.currentPassword &&
-              formik.errors.currentPassword ? (
-                <div className="text-red-500 text-xs mt-1">
-                  {formik.errors.currentPassword}
-                </div>
-              ) : null}
-              <InputField
-                name="newPassword"
-                label="New Password"
-                type="password"
-                value={formik.values.newPassword}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-              />
-              {formik.touched.newPassword && formik.errors.newPassword ? (
-                <div className="text-red-500 text-xs mt-1">
-                  {formik.errors.newPassword}
-                </div>
-              ) : null}
-              <InputField
-                name="confirmPassword"
-                label="Confirm Password"
-                type="password"
-                value={formik.values.confirmPassword}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-              />
-              {formik.touched.confirmPassword &&
-              formik.errors.confirmPassword ? (
-                <div className="text-red-500 text-xs mt-1">
-                  {formik.errors.confirmPassword}
-                </div>
-              ) : null}
+              <div className="flex flex-col">
+                <InputField
+                  name="currentPassword"
+                  label="Current Password"
+                  type="password"
+                  value={formik.values.currentPassword}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                />
+                {formik.touched.currentPassword &&
+                formik.errors.currentPassword ? (
+                  <div className="text-red-500 text-xs mt-1">
+                    {formik.errors.currentPassword}
+                  </div>
+                ) : null}
+              </div>
+              <div></div>
+
+              <div className="flex flex-col">
+                <InputField
+                  name="newPassword"
+                  label="New Password"
+                  type="password"
+                  value={formik.values.newPassword}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                />
+                {formik.touched.newPassword && formik.errors.newPassword ? (
+                  <div className="text-red-500 text-xs mt-1">
+                    {formik.errors.newPassword}
+                  </div>
+                ) : null}
+              </div>
+              <div className="flex flex-col">
+                <InputField
+                  name="confirmPassword"
+                  label="Confirm Password"
+                  type="password"
+                  value={formik.values.confirmPassword}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                />
+                {formik.touched.confirmPassword &&
+                formik.errors.confirmPassword ? (
+                  <div className="text-red-500 text-xs mt-1">
+                    {formik.errors.confirmPassword}
+                  </div>
+                ) : null}
+              </div>
+
               <div className="md:col-span-2 flex justify-end">
                 <div className="">
                   <button
-                    className="bg-primary px-5 py-2 text-sm whitespace-nowrap w-full font-semibold text-white rounded-md hover:bg-darkGreen"
+                    className="bg-primary text-white font-semibold px-6 py-3 rounded-md hover:bg-darkGreen"
                     type={"submit"}
                   >
                     {" "}

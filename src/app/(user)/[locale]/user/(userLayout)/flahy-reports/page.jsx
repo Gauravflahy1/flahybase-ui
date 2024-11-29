@@ -167,15 +167,15 @@ export default function FlahyRecoveryReports() {
   };
 
   return (
-    <div className="p-8">
+    <div className="p-4">
       <HeaderWithBackButton heading={"Flahy Recovery Reports"} />
-      <div className="bg-white p-4  rounded">
-        <div className="flex items-center mt-4 space-x-4">
+      <div className="bg-white p-4  rounded min-h-[calc(100vh-197px)]">
+        <div className="flex gap-4 items-center bg-white mb-4 text-black justify-between">
           <div className="flex gap-3 items-center bg-white rounded  text-black">
             <select
               value={selectedFilter}
               onChange={(e) => setSelectedFilter(e.target.value)}
-              className="border rounded px-3 py-2"
+              className="text-ms px-3 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer"
             >
               {weeklyFilterDropDownData.map((filter, index) => {
                 return (
@@ -186,13 +186,16 @@ export default function FlahyRecoveryReports() {
               })}
             </select>
           </div>
-          <input
-            type="text"
-            placeholder="Search"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="border p-2 rounded w-1/3"
-          />
+          <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 pe-5 max-w-[280px] w-full">
+            <img alt="search-icon" src="/images/search.svg" />
+            <input
+              type="text"
+              placeholder="Search"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full text-base pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-black"
+            />
+          </div>
         </div>
         <div className="mt-4">
           <TableComponent

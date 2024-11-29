@@ -8,7 +8,7 @@ export default function DashboardLayout({ userType, children }) {
   const isLoggedInUserToken = getCookieInClient("auth_token");
 
   return (
-    <div className="">
+    <div className="bg-[#EDEEF1]">
       <main>
         <UserHeader />
         {children}

@@ -101,7 +101,7 @@ const CaptureShot = ({ setImage, image }) => {
             </defs>
           </svg>
 
-          <p className="leading-[18px] text-sm text-primary font-normal">
+          <p className="leading-[18px] text-sm text-primary font-medium">
             <span
               dangerouslySetInnerHTML={{
                 __html: t("patientModule.openCameraToClick"),
@@ -114,7 +114,10 @@ const CaptureShot = ({ setImage, image }) => {
       {isSmallDevice &&
         (navigator.platform == "iPhone" ||
           navigator.userAgent.includes("Android")) && (
-          <span className="switch-camera" onTouchStartCapture={handleClick}>
+          <span
+            className="switch-camera flex items-center gap-4 justify-center"
+            onTouchStartCapture={handleClick}
+          >
             <svg
               width="52"
               height="41"
@@ -139,7 +142,7 @@ const CaptureShot = ({ setImage, image }) => {
               </defs>
             </svg>
 
-            <p className="leading-[18px] text-sm text-primary font-normal">
+            <p className="leading-[18px] text-sm text-primary font-medium">
               <span
                 dangerouslySetInnerHTML={{
                   __html: t("patientModule.openCameraToClick"),

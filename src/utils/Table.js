@@ -165,7 +165,7 @@ export default function TableComponent({
               className="next-prev bg-gray rounded-md h-10 w-10 flex justify-center items-center cursor-pointer hover:bg-primary"
             >
               <Image
-                className="invert grayscale hover:filter-none"
+                className="invert grayscale hover:filter-none cursor-pointer"
                 src="/images/prev.svg"
                 alt="back-arrow"
                 width={9}
@@ -198,14 +198,14 @@ export default function TableComponent({
               className="next-prev bg-gray rounded-md h-10 w-10 flex justify-center items-center cursor-pointer hover:bg-primary"
             >
               <Image
-                className="invert grayscale hover:filter-none"
+                className="invert grayscale hover:filter-none cursor-pointer"
                 src="/images/next.svg"
                 alt="back-arrow"
                 width={9}
                 height={5}
               />
             </button>
-          </div> 
+          </div>
         </div>
       )}
     </div>

@@ -62,14 +62,14 @@ export default function UploadReport() {
   };
 
   return (
-    <div className="p-6">
+    <div className="p-4">
       <HeaderWithBackButton heading={t("patientModule.uploadReport")} />
 
-      <div className=" bg-white p-4 rounded min-h-[calc(100vh-214px)]">
-        <h2 className="text-lg font-semibold pb-4 text-lightBlack ">
+      <div className=" bg-white p-4 rounded-lg min-h-[calc(100vh-221px)]">
+        <h2 className="text-lg font-semibold pt-3 pb-4 text-lightBlack ">
           {t("patientModule.noDataYet")}
         </h2>
-        <form className="align-middle flex gap-6 items-center flex-wrap sm:flex-nowrap">
+        <form className="align-middle flex gap-8 items-center flex-wrap sm:flex-nowrap">
           {/* ==== code for upload report ==== */}
 
           <div className="flex items-center justify-center w-full">
@@ -92,11 +92,11 @@ export default function UploadReport() {
                 </svg>
 
                 {uploadFile?.name ? (
-                  <p className="leading-[18px] text-sm text-primary font-normal">
+                  <p className="leading-[18px] text-sm text-primary font-medium">
                     {loading ? "Processing...." : uploadFile.name}
                   </p>
                 ) : (
-                  <p className="leading-[18px] text-sm text-primary font-normal">
+                  <p className="leading-[18px] text-sm text-primary font-medium">
                     <span
                       dangerouslySetInnerHTML={{
                         __html: t("patientModule.dropFilesHere"),
