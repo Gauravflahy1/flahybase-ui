@@ -55,20 +55,11 @@ export default function LoginPage() {
           toast.error(data.errors[0]?.message);
           return;
         }
-        if (data.is2FaEnableMissing) {
-          sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
+        
+          data.qrCodeDataUrl && sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
           sessionStorage.setItem("email", email);
           router.replace(adminRoutes.verify2fa);
-        } else if (data.token) {
-          toast.success('Login Successful')
-          sessionStorage.setItem("email", email);
-          setCookieInClient("auth_token", data?.token);
-          setCookieInClient("user_type", 'admin');
-          setCookieInClient("user", JSON.stringify(data?.user));
-          setTimeout(() => {
-            window.location.href = "/en/admin/dashboard";
-          }, 500);
-        }
+        
       } catch (err) {
         toast.error(err.message);
       }

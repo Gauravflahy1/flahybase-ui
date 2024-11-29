@@ -82,7 +82,6 @@ export default function UploadTestReportForm({ onClose, specimen }) {
   };
 
   const createReport = async (values) => {
-
     const { cancerId, specimenId, ...filterValues } = values
     //convert pdf to base64
     const base64Files = await Promise.all(files.map(fileToBase64));
