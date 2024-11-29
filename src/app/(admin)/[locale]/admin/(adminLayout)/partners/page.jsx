@@ -208,7 +208,7 @@ export default function PatientsList() {
           columns={columns}
           data={data}
           searchTerm={searchTerm}
-          pageSize={10}
+          pageSize={pageSize}
           showPagination={true}
           onPageSizeChange={handlePageSizeChange}
           onPageChange={handlePageChange}

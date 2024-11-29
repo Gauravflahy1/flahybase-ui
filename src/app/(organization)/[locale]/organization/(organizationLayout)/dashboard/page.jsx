@@ -6,6 +6,9 @@ import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
 import { toast } from "react-toastify";
 import { labDashboard } from "@/actions/userLogin/checkLoginType";
 import Image from "next/image";
+import downloadWrapper from "@/api/downloadReport";
+import { adminApiRoutes } from "@/api/apiRoutes";
+import { downloadBlob } from "@/utils/functions/downloadFile";
 
 const latestReadyReportsColumns = [
   {
@@ -38,37 +41,7 @@ const latestReadyReportsColumns = [
     ),
   },
 ];
-const pendingReportsColumns = [
-  {
-    Header: "Phone Number",
-    accessor: "phone",
-    Cell: ({ value }) => value || "--",
-  },
-  {
-    Header: "Source ID",
-    accessor: "id",
-    Cell: ({ value }) => value || "--",
-  },
-  {
-    Header: "Name",
-    accessor: "fileName",
-    Cell: ({ value }) => value || "--",
-  },
-  {
-    Header: "Date",
-    accessor: "createdAt",
-    Cell: ({ value }) => formatDateToDDMMYYYY(value) || "--",
-  },
-  {
-    Header: "Action",
-    accessor: "action",
-    Cell: () => (
-      <a href="#" className="text-green-600">
-        Download Report
-      </a>
-    ),
-  },
-];
+
 
 export default function DashboardPage() {
   const [loading, setLoading] = useState(false);
@@ -85,21 +58,76 @@ export default function DashboardPage() {
     fetchDashboard();
   }, []);
 
+  const pendingReportsColumns = [
+    {
+      Header: "Phone Number",
+      accessor: "phone",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Source ID",
+      accessor: "id",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Name",
+      accessor: "fileName",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Date",
+      accessor: "createdAt",
+      Cell: ({ value }) => formatDateToDDMMYYYY(value) || "--",
+    },
+    {
+      Header: "Action",
+      accessor: "action",
+      Cell: ({row}) => (
+        <button onClick={() => handleDownloadReport(row.original)} className="text-green-600">
+          Download Report
+        </button>
+      ),
+    },
+  ];
+
   const fetchDashboard = async () => {
     setLoading(true);
     try {
-      const response = await labDashboard();
+      const response = await fetchWrapper(`/api/lab/dashboard`);
+      console.log({ dashboard:response })
+      if (response?.errors) {
+        toast.error(response?.errors?.[0]?.message || error.message || "An error occurred!");
+        return;
+      }
+
       setDashboardData({
-        todaySample: response.todaySample,
-        totalReports: response.totalReports,
-        totalPatients: response.totalPatients,
-      });
-      setReadyReportsData(response?.latestReports || []);
-      setPendingReportsData(response?.latestSample || []);
+        todaySample: response.todaySample || 0,
+        totalReports: response.totalReports || 0,
+        totalPatients: response.totalPatients || 0,
+      })
+      setReadyReportsData(response?.latestReports || [])
+      setPendingReportsData(response?.latestSample || [])
     } catch (error) {
-      toast.error(error?.errors?.[0]?.message || "An error occurred!");
+      toast.error(error?.errors?.[0]?.message || error.message || "An error occurred!");
     } finally {
       setLoading(false);
+    }
+  };
+
+
+  const handleDownloadReport = async (path) => {
+    console.log({path})
+    try {
+      const response = await downloadWrapper(
+        `${adminApiRoutes.downloadReport}/${path?.id}`
+      );
+      console.log({response}, "download report")
+      // Convert the response to a Blob
+      const blob = await response.blob();
+      downloadBlob(blob, path.first_name);
+      // toast.success(t('success.reportDownload'));
+    } catch (error) {
+      toast.error(error.message || t("error.failedDelete"));
     }
   };
 
@@ -162,7 +190,7 @@ export default function DashboardPage() {
             <h2 className="text-lg text-black font-semibold">
               Latest Ready Reports
             </h2>
-            <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 pe-5 max-w-[280px] w-full">
+            {/* <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 pe-5 max-w-[280px] w-full">
               <img src="/images/search.svg" alt="Search" title="Search" />
               <input
                 type="text"
@@ -171,7 +199,7 @@ export default function DashboardPage() {
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="text-black w-full text-base pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB]"
               />
-            </div>
+            </div> */}
           </div>
           <TableComponent
             columns={latestReadyReportsColumns}
@@ -186,10 +214,8 @@ export default function DashboardPage() {
         {/* Pending Reports Section */}
         <div className="p-4 bg-white rounded-lg">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-xl font-semibold text-black">
-              Pending Reports
-            </h2>
-            <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 pe-5 max-w-[280px] w-full">
+            <h2 className="text-xl font-semibold text-black">Pending Reports</h2>
+            {/* <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 pe-5 max-w-[280px] w-full">
               <Image
                 src="/images/search.svg"
                 alt="search-icon"
@@ -203,7 +229,7 @@ export default function DashboardPage() {
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="text-black w-full text-base pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB]"
               />
-            </div>
+            </div> */}
           </div>
           <TableComponent
             columns={pendingReportsColumns}

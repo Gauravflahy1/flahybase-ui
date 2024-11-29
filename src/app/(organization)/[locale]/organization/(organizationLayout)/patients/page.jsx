@@ -8,58 +8,74 @@ import Image from "next/image";
 
 const patientsColumns = [
   {
-    Header: "Phone Number", accessor: "patient.contact",
+    Header: "Phone Number", accessor: "contact",
     Cell: ({ value }) => value || "--",
   },
   {
-    Header: "Name", accessor: "patient.first_name",
+    Header: "Name", accessor: "first_name",
     Cell: ({ value }) => value || "--",
   },
   {
-    Header: "Customer/Flahy ID", accessor: "patient.flahybase_id",
+    Header: "Customer/Flahy ID", accessor: "flahybase_id",
     Cell: ({ value }) => value || "--",
   },
   {
-    Header: "Date", accessor: "patient.created_at",
+    Header: "Date", accessor: "created_at",
     Cell: ({ value }) => formatDateToDDMMYYYY(value) || "--",
   },
-  {
-    Header: "Action",
-    accessor: "action",
-    Cell: () => (
-      <a
-        href='#'
-        className='text-green-600'>
-        + Create Order
-      </a>
-    ),
-  },
+  // {
+  //   Header: "Action",
+  //   accessor: "action",
+  //   Cell: () => (
+  //     <a
+  //       href='#'
+  //       className='text-green-600'>
+  //       + Create Order
+  //     </a>
+  //   ),
+  // },
 ];
 
 export default function PatientsPage() {
-  const [searchTerm, setSearchTerm] = useState("");
+  // const [searchTerm, setSearchTerm] = useState("");
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState();
+  const [pageSize, setPageSize] = useState(10);
+  const [pageIndex, setPageIndex] = useState(1);
+  const [totalRecords, setTotalRecords] = useState(0);
 
   useEffect(() => {
     fetchPatients();
-  }, []);
+  }, [pageIndex, pageSize]);
 
   const fetchPatients = async () => {
     setLoading(false)
     try {
-      const response = await labPatients()
-      setData(response?.data?.data)
+      // const response = await labPatients()
+      const response = await fetchWrapper(
+        `/api/lab/all-patient?page=${pageIndex}&limit=${pageSize}`
+    );
+    console.log({totalRecords})
+    console.log({response}, {totalRecords})
+      setData(response?.data)
+      setTotalRecords(response?.meta?.total ?? 0)
     } catch (error) {
-      console.error("Error during fetchPatients:", error); // Handle any errors
+      console.log("Error during fetchPatients:", error); // Handle any errors
     } finally {
       setLoading(false)
     }
   };
   // Filtered data based on search term
-  const filteredData = data && (data ?? []).filter((item) =>
-    item?.first_name?.toLowerCase()?.includes(searchTerm.toLowerCase())
-  );
+  // const filteredData = data && (data ?? []).filter((item) =>
+  //   item?.first_name?.toLowerCase()?.includes(searchTerm.toLowerCase())
+  // );
+
+  const handlePageSizeChange = (newSize) => setPageSize(newSize);
+
+  // Handler for page index change
+  const handlePageChange = (newPageIndex) => setPageIndex(newPageIndex + 1);
+
 
   return (
     <div className='min-h-[calc(100vh-77px)] bg-lightGray p-4'>
@@ -72,7 +88,7 @@ export default function PatientsPage() {
       <div className='p-4 bg-white rounded-lg min-h-[calc(100vh-237px)]'>
         <div className='flex justify-end items-center mb-4'>
 
-          <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
+          {/* <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
             <Image
               src="/images/search.svg"
               alt="search-icon"
@@ -86,16 +102,20 @@ export default function PatientsPage() {
               onChange={(e) => setSearchTerm(e.target.value)}
               className='w-full text-base pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-black'
             />
-          </div>
+          </div> */}
 
         </div>
+        
         <TableComponent
           columns={patientsColumns}
           data={data ?? []}
-          searchTerm={searchTerm}
-          pageSize={10} // Customize page size as needed
+          // searchTerm={searchTerm}
           showPagination={true}
           loading={loading}
+          pageSize={pageSize}
+          totalRecords={totalRecords}
+          onPageSizeChange={handlePageSizeChange}
+          onPageChange={handlePageChange}
         />
       </div>
     </div >
