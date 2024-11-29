@@ -34,27 +34,36 @@ export default function ProfileMenuLandingPage({
 
   return (
     <div className="relative" ref={menuRef}>
-      <button
-        onClick={toggleMenu}
-        className="rounded-full bg-white focus:outline-none h-[52px] w-[92px] border border-[#D8E8D4] p-[6px]"
-      >
-        <div className="flex bg-white justify-between items-center rounded-xl w-full">
-          <Image
-            src={"/profileIcon.png"}
-            alt="profile"
-            width={34}
-            height={34}
-            className="w-9 h-9"
-          />
-          <Image
-            src={"/setting.svg"}
-            alt="settings"
-            width={22}
-            height={22}
-            className="w-[22px] h-[22px] rounded-lg overflow-hidden object-cover"
-          />
-        </div>
-      </button>
+      {loggedInUser ? (
+        <button
+          onClick={toggleMenu}
+          className="rounded-full bg-white focus:outline-none h-[52px] w-[92px] border border-[#D8E8D4] p-[6px]"
+        >
+          <div className="flex bg-white justify-between items-center rounded-xl w-full">
+            <Image
+              src={"/profileIcon.png"}
+              alt="profile"
+              width={34}
+              height={34}
+              className="w-9 h-9"
+            />
+            <Image
+              src={"/setting.svg"}
+              alt="settings"
+              width={22}
+              height={22}
+              className="w-[22px] h-[22px] rounded-lg overflow-hidden object-cover"
+            />
+          </div>
+        </button>
+      ) : (
+        <button
+          className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen `}
+          onClick={handleLogin}
+        >
+          Login
+        </button>
+      )}
 
       {isOpen && (
         <div className="popover-custom absolute px-3 right-0 mt-2 w-[253px] bg-white rounded-md shadow-lg border border-gray">

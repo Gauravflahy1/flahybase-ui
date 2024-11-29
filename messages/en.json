@@ -182,7 +182,7 @@
   "adminUploadReportForm": {
     "title": "Upload Test Report",
     "specimenId": "Specimen ID",
-    "specimenIdPlaceholder": "Specimen ID/Report ID",
+    "specimenIdPlaceholder": "Specimen ID",
     "lookUp": "Look up",
     "cancerType": "Cancer Type",
     "email": "Email",

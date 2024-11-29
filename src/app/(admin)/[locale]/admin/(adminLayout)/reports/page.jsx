@@ -4,7 +4,11 @@ import { useCallback, useEffect, useState } from "react";
 import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
-import { getCurrentWeekDates, weekData, weekDataOptions } from "@/utils/constants";
+import {
+  getCurrentWeekDates,
+  weekData,
+  weekDataOptions,
+} from "@/utils/constants";
 import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { toast } from "react-toastify";
@@ -15,9 +19,9 @@ import { adminApiRoutes } from "@/api/apiRoutes";
 import downloadWrapper from "@/api/downloadReport";
 
 export default function AllPatientsReport() {
-  const t = useTranslations('AdminReports')
+  const t = useTranslations("AdminReports");
   const responseTranslation = useTranslations("responses");
-  const reportColumnst = useTranslations('AdminDashboard.latestReportsColumns')
+  const reportColumnst = useTranslations("AdminDashboard.latestReportsColumns");
   const [searchTerm, setSearchTerm] = useState("");
   const initialFilter = JSON.stringify(getCurrentWeekDates());
   const [selectedFilter, setSelectedFilter] = useState(initialFilter);
@@ -35,23 +39,24 @@ export default function AllPatientsReport() {
   }, []);
 
   const fetchReports = useCallback(async () => {
-    setLoading(true)
+    setLoading(true);
     const { start, end } = JSON.parse(selectedFilter);
     try {
       const response = await fetchWrapper(
         `/api/report/report-list?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}`
       );
       const data = await response;
-      setData(data?.data ?? [])
-      setTotalRecords(data?.meta?.total ?? 0)
+      setData(data?.data ?? []);
+      setTotalRecords(data?.meta?.total ?? 0);
     } catch (error) {
-      toast.error(error || `${responseTranslation('error.catchError',)}`) // Handle any errors
+      toast.error(error || `${responseTranslation("error.catchError")}`); // Handle any errors
+    } finally {
+      setLoading(false);
     }
-    finally { setLoading(false) }
-  }, [pageIndex, pageSize, searchTerm, selectedFilter])
+  }, [pageIndex, pageSize, searchTerm, selectedFilter]);
 
   useEffect(() => {
-    fetchReports()
+    fetchReports();
   }, [fetchReports]);
 
   const handlePageSizeChange = (newSize) => setPageSize(newSize);
@@ -64,51 +69,63 @@ export default function AllPatientsReport() {
       await fetchWrapper(`/api/report/${reportId}`, {
         method: "DELETE",
       });
-      toast.success(`${responseTranslation('success.deleted', { name: 'Report' })}`);
+      toast.success(
+        `${responseTranslation("success.deleted", { name: "Report" })}`
+      );
       setReportId(null);
-      fetchReports()
+      fetchReports();
     } catch (error) {
-      toast.error(error.message || `${responseTranslation('error.failedDelete')}`);
+      toast.error(
+        error.message || `${responseTranslation("error.failedDelete")}`
+      );
     }
   };
 
   const handleDownloadReport = async (path) => {
     try {
-      const response = await downloadWrapper(`${adminApiRoutes.downloadReport}/${path?.id}`);
+      const response = await downloadWrapper(
+        `${adminApiRoutes.downloadReport}/${path?.id}`
+      );
       // Convert the response to a Blob
       const blob = await response.blob();
-      downloadBlob(blob, path.fileName)
-      toast.success(t('success.reportDownload'));
+      downloadBlob(blob, path.file_name);
+      // toast.success(t('success.reportDownload'));
     } catch (error) {
-      toast.error(error.message || t('error.failedDelete'));
+      toast.error(error.message || t("error.failedDelete"));
     }
-  }
+  };
 
   const reportColumns = [
     {
-      Header: `${reportColumnst('reports')}`, accessor: "file_name",
+      Header: `${reportColumnst("reports")}`,
+      accessor: "file_name",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: `${reportColumnst('date')}`, accessor: "created_at",
-      Cell: ({ value }) => value ? formatDate(value) : "--",
+      Header: `${reportColumnst("date")}`,
+      accessor: "created_at",
+      Cell: ({ value }) => (value ? formatDate(value) : "--"),
     },
     {
-      Header: `${reportColumnst('specimenID')}`, accessor: "specimen_id",
+      Header: `${reportColumnst("specimenID")}`,
+      accessor: "specimen_id",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: `${reportColumnst('customerFlahyID')}`, accessor: "flahybase_id",
+      Header: `${reportColumnst("customerFlahyID")}`,
+      accessor: "flahybase_id",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: `${reportColumnst('action')}`,
+      Header: `${reportColumnst("action")}`,
       accessor: "action",
       Cell: ({ row }) => (
         <div className="relative">
           <button
             onClick={() =>
-              setDisplayActionButton((prev) => (prev === row.index ? null : row.index))
+              setDisplayActionButton((prev) =>
+                prev === row.index ? null : row.index
+              )
             }
             className="text-gray-500"
           >
@@ -121,25 +138,38 @@ export default function AllPatientsReport() {
           </button>
 
           {displayActionButton === row.index && (
-             <div className="popover-custom -left-[2px] table-popover absolute py-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10">
-             <ul>
-               <li>
-               {row.original.file_name && <button onClick={() => handleDownloadReport(row.original)} className="flex items-center w-full gap-2 px-4 py-2 text-left text-[#5A6A85] hover:bg-gray-100 bg-white border-b border-[#DEE1E7]">
-               <img src="/images/downloadIcon.svg" /> Download
-               </button>}
-               </li>
-               <li>
-               {row.original.file_name && <button onClick={() => handleShareReport(row.original)} className="flex items-center w-full gap-2 px-4 py-2 text-left text-[#5A6A85] hover:bg-gray-100 bg-white border-b border-[#DEE1E7]">
-               <img src="/images/shareIcon.svg" /> Share
-               </button>}
-               </li>
-               <li>
-               <button onClick={() => setReportId(row.original.id)} className="flex items-center w-full gap-2 px-4 py-2 text-left text-textRed hover:bg-gray-100 bg-white">
-               <img src="/images/deleteIcon.svg" /> Delete
-               </button>
-               </li>
-               </ul>
-             </div>
+            <div className="fixed popover-custom -left-[2px] table-popover absolute py-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10">
+              <ul>
+                <li>
+                  {row.original.file_name && (
+                    <button
+                      onClick={() => handleDownloadReport(row.original)}
+                      className="flex items-center w-full gap-2 px-4 py-2 text-left text-[#5A6A85] hover:bg-gray-100 bg-white border-b border-[#DEE1E7]"
+                    >
+                      <img src="/images/downloadIcon.svg" /> Download
+                    </button>
+                  )}
+                </li>
+                <li>
+                  {row.original.file_name && (
+                    <button
+                      onClick={() => handleShareReport(row.original)}
+                      className="flex items-center w-full gap-2 px-4 py-2 text-left text-[#5A6A85] hover:bg-gray-100 bg-white border-b border-[#DEE1E7]"
+                    >
+                      <img src="/images/shareIcon.svg" /> Share
+                    </button>
+                  )}
+                </li>
+                <li>
+                  <button
+                    onClick={() => setReportId(row.original.id)}
+                    className="flex items-center w-full gap-2 px-4 py-2 text-left text-textRed hover:bg-gray-100 bg-white"
+                  >
+                    <img src="/images/deleteIcon.svg" /> Delete
+                  </button>
+                </li>
+              </ul>
+            </div>
           )}
         </div>
       ),
@@ -149,11 +179,13 @@ export default function AllPatientsReport() {
   const handleShareReport = async (path) => {
     // const pathArray = path.filePath.split('/');
     try {
-      const response = await downloadWrapper(`${adminApiRoutes.downloadReport}/${path.id}`);
+      const response = await downloadWrapper(
+        `${adminApiRoutes.downloadReport}/${path.id}`
+      );
       const blob = await response.blob();
 
       const blobUrl = URL.createObjectURL(blob);
-      window.open(blobUrl, '_blank');
+      window.open(blobUrl, "_blank");
 
       toast.success("Report opened successfully!");
     } catch (error) {
@@ -161,21 +193,25 @@ export default function AllPatientsReport() {
     }
   };
 
-
   return (
-    <div className='min-h-[calc(100vh-77px)] bg-gray-100 p-4'>
-      <div className='bg-white flex justify-between items-center mb-4 p-2 sm:p-8 rounded-lg'>
-        <h1 className='text-xl font-bold text-black'>{t('heading')}</h1>
+    <div className="min-h-[calc(100vh-77px)] bg-gray-100 p-4">
+      <div className="bg-white flex justify-between items-center mb-4 p-2 sm:p-8 rounded-lg">
+        <h1 className="text-xl font-bold text-black">{t("heading")}</h1>
       </div>
       <div className="bg-white rounded-lg p-4 min-h-[calc(100vh-232px)]">
         {isClient && (
-          <div className='flex gap-4 items-center bg-white mb-4 text-black justify-between'>
+          <div className="flex gap-4 items-center bg-white mb-4 text-black justify-between">
             <select
               value={selectedFilter}
               onChange={(e) => setSelectedFilter(e.target.value)}
-              className='text-ms px-3 py-2 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer'>
+              className="text-ms px-3 py-2 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer"
+            >
               {weekDataOptions.map((item) => {
-                return <option key={`week-${item.label}`} value={item.value}>{item.label}</option>
+                return (
+                  <option key={`week-${item.label}`} value={item.value}>
+                    {item.label}
+                  </option>
+                );
               })}
             </select>
 
@@ -187,12 +223,12 @@ export default function AllPatientsReport() {
                 height={16}
               />
               <input
-                type='text'
-                placeholder={t('searchReportText')}
+                type="text"
+                placeholder={t("searchReportText")}
                 value={searchTerm}
                 onChange={(e) => {
-                  setSearchTerm(e.target.value)
-                  setPageIndex(1)
+                  setSearchTerm(e.target.value);
+                  setPageIndex(1);
                 }}
                 className="text-black w-full text-base	pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB]"
               />
@@ -200,7 +236,7 @@ export default function AllPatientsReport() {
           </div>
         )}
 
-        <div className='bg-white'>
+        <div className="bg-white">
           <TableComponent
             columns={reportColumns}
             data={data}
@@ -214,14 +250,11 @@ export default function AllPatientsReport() {
           />
         </div>
       </div>
-      <Modal
-        show={!!reportId}
-        onClose={() => setReportId(null)}
-      >
+      <Modal show={!!reportId} onClose={() => setReportId(null)}>
         <ConfirmDeleteModal
           onClose={() => setReportId(null)}
           onConfirm={handleDelete}
-          message='report'
+          message="report"
         />
       </Modal>
     </div>
