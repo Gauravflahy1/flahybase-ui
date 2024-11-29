@@ -17,6 +17,7 @@ import { downloadBlob } from "@/utils/functions/downloadFile";
 import { formatDate } from "@/utils/functions/dateFormat";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import downloadWrapper from "@/api/downloadReport";
+import ActionMenu from "@/components/shared/ActionMenu";
 
 export default function AllPatientsReport() {
   const t = useTranslations("AdminReports");
@@ -120,33 +121,17 @@ export default function AllPatientsReport() {
       Header: `${reportColumnst("action")}`,
       accessor: "action",
       Cell: ({ row }) => (
-        <div className="relative">
-          <button
-            onClick={() =>
-              setDisplayActionButton((prev) =>
-                prev === row.index ? null : row.index
-              )
-            }
-            className="text-gray-500"
-          >
-            <Image
-              src="/images/three-dots-icon.svg"
-              alt="dots-icon"
-              width={2}
-              height={2}
-            />
-          </button>
-
-          {displayActionButton === row.index && (
-            <div className="fixed popover-custom -left-[2px] table-popover absolute py-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10">
-              <ul>
+        <ActionMenu>
+          {/* <div className="relative"> */}
+          <div className="fixed popover-custom -left-[2px] table-popover absolute py-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10">
+          <ul>
                 <li>
                   {row.original.file_name && (
                     <button
                       onClick={() => handleDownloadReport(row.original)}
                       className="flex items-center w-full gap-2 px-4 py-2 text-left text-[#5A6A85] hover:bg-gray-100 bg-white border-b border-[#DEE1E7]"
                     >
-                      <img src="/images/downloadIcon.svg" /> Download
+                      <Image width={15} height={15} src="/images/downloadIcon.svg" alt="Download Report" /> Download
                     </button>
                   )}
                 </li>
@@ -156,7 +141,7 @@ export default function AllPatientsReport() {
                       onClick={() => handleShareReport(row.original)}
                       className="flex items-center w-full gap-2 px-4 py-2 text-left text-[#5A6A85] hover:bg-gray-100 bg-white border-b border-[#DEE1E7]"
                     >
-                      <img src="/images/shareIcon.svg" /> Share
+                      <Image width={15} height={15} src="/images/shareIcon.svg" alt="Share Report" /> Share
                     </button>
                   )}
                 </li>
@@ -165,13 +150,13 @@ export default function AllPatientsReport() {
                     onClick={() => setReportId(row.original.id)}
                     className="flex items-center w-full gap-2 px-4 py-2 text-left text-textRed hover:bg-gray-100 bg-white"
                   >
-                    <img src="/images/deleteIcon.svg" /> Delete
+                    <Image width={15} height={15} src="/images/deleteIcon.svg" alt="Delete Report" /> Delete
                   </button>
                 </li>
               </ul>
             </div>
-          )}
-        </div>
+          {/* </div> */}
+        </ActionMenu>
       ),
     },
   ];
@@ -238,7 +223,7 @@ export default function AllPatientsReport() {
             <select
               value={selectedFilter}
               onChange={(e) => setSelectedFilter(e.target.value)}
-              className="text-ms px-3 py-2 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer"
+              className="text-ms px-3 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer"
             >
               {weekDataOptions.map((item) => {
                 return (

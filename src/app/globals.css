@@ -164,7 +164,7 @@ nav .menuItem {
   position: absolute;
   content: "";
   top: -17px;
-  right: 30px;
+  left: 10px;
 }
 .popover-custom {
   margin-top: 18px;

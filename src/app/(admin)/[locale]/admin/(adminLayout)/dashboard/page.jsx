@@ -13,6 +13,7 @@ import { formatDate } from "@/utils/functions/dateFormat";
 import { downloadBlob } from "@/utils/functions/downloadFile";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import downloadWrapper from "@/api/downloadReport";
+import ActionMenu from "@/components/shared/ActionMenu";
 
 export default function Dashboard() {
   const [showUploadReportModal, setShowUploadReportModal] = useState(false);
@@ -153,20 +154,7 @@ export default function Dashboard() {
       accessor: "action",
       Cell: ({ row }) => (
         <div className="relative">
-          <button
-            onClick={() =>
-              setPopupVisible((prev) => (prev === row.index ? null : row.index))
-            }
-            className="text-gray-500"
-          >
-            <Image
-              src="/images/three-dots-icon.svg"
-              alt="dots-icon"
-              width={2}
-              height={2}
-            />
-          </button>
-          {popupVisible === row.index && (
+          <ActionMenu>
             <div className="absolute right-0 mt-1 w-32 bg-white border shadow rounded">
               {row.original.fileName && (
                 <button
@@ -188,7 +176,7 @@ export default function Dashboard() {
                 Delete
               </button>
             </div>
-          )}
+          </ActionMenu>
         </div>
       ),
     },
