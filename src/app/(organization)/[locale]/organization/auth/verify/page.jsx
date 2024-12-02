@@ -10,6 +10,7 @@ import Image from "next/image";
 import { deleteCookieInClient, setCookieInClient } from "@/utils/functions/getCookieInClient";
 import { useTranslations } from "next-intl";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
+import { useState } from "react";
 
 const validationSchema = Yup.object({
     code: Yup.string().required("Code is required"),
