@@ -7,8 +7,7 @@ body {
   font-family: "Montserrat", Inter;
   color: #333;
   background-image: url(../../../public/bg.svg);
-  background: radial-gradient(circle at 20% 50%, #ffecb9, transparent 70%),
-    radial-gradient(circle at 80% 50%, #2caea6, transparent 70%);
+  background: radial-gradient(circle at 20% 50%, #FFECB9, transparent 70%), radial-gradient(circle at 80% 50%, #2CAEA6, transparent 70%);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -18,8 +17,8 @@ body {
 .container {
   max-width: 1470px;
   width: calc(100% - 30px);
-  padding-left: 15px;
-  padding-right: 15px;
+  /* padding-left: 15px;
+  padding-right: 15px; */
   display: flex;
   flex-wrap: nowrap;
   gap: 0px;
@@ -35,19 +34,19 @@ body {
 
 /* Header */
 .header {
-  padding: 10px;
+  padding: 24px 10px;
   background-color: #fff;
   z-index: 9999;
   position: sticky;
   top: 0;
 }
-.circle-bg {
-  position: absolute;
-  width: 1200px;
-  z-index: 999;
-  left: 0;
-  top: 0;
-  opacity: 0.85;
+.circle-bg{
+    position: absolute;
+    width: 1200px;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    opacity: 0.85;
 }
 
 .logo img {
@@ -76,13 +75,15 @@ body {
 .text-section {
   z-index: 999;
   text-align: left;
-  background-image: url("/public/shadowBg.png");
+  background-image: url(../../../public/shadowBg.png);
   /* background-color: rgb(255 255 255 / 57%); */
   padding: 45px 25px;
   border-radius: 10px;
   background-size: cover;
   background-repeat: no-repeat;
-  width: 50%;
+  /* width: 50%; */
+  width: 100%;
+    max-width: 785px;
 }
 
 .text-section h1 {
@@ -96,7 +97,7 @@ body {
 .text-section h2 {
   font-size: 45px;
   font-weight: 600;
-  margin-top: 22px;
+  margin-top: 15px;
   margin-bottom: 0px;
 }
 
@@ -108,7 +109,7 @@ body {
 .text-section p {
   font-size: 20px;
   line-height: 28px;
-  margin-top: 10px;
+  margin-top: 3px;
   font-weight: 500;
   color: #000000;
   margin-bottom: 0px;
@@ -165,12 +166,11 @@ body {
 .product-box img {
   padding-top: 175px;
   z-index: 999999;
-  width: 865px;
 }
 
 /* Footer */
 .footer {
-  padding: 20px;
+  padding: 25px 20px 20px 20px;
   background: #f8f8f8;
   text-align: center;
   z-index: 9999;
@@ -229,16 +229,16 @@ body {
 }
 .alert-message {
   display: flex;
-  align-items: center;
-  max-width: 448px;
-  margin: 0 auto;
+    align-items: center;
+    max-width: 448px;
+    margin: 0 auto;
 }
-.alert-message p {
+.alert-message  p {
   margin: 5px 0;
   color: green;
 }
-.alert-message p.error-message {
-  color: red;
+.alert-message  p.error-message {
+  color: red
 }
 .footer-text p {
   font-size: 12px;
@@ -249,11 +249,11 @@ body {
 }
 .alert-message {
   display: flex;
-  align-items: center;
-  max-width: 448px;
-  margin: 0 auto;
+    align-items: center;
+    max-width: 448px;
+    margin: 0 auto;
 }
-.alert-message p {
+.alert-message  p {
   margin: 5px 0;
   color: #007c00;
   font-size: 14px;
@@ -278,8 +278,11 @@ body {
   }
 }
 @media (min-width: 1660px) {
-  .content {
-    height: calc(100vh - 330px);
+  .product-box img {
+    min-width: 865px;
+  }
+.content {
+    height: calc(100vh - 281px);
     min-height: auto;
   }
 }
@@ -314,7 +317,7 @@ body {
   .image-section {
     margin-left: 0;
     justify-content: flex-end;
-  }
+}
   .circle-bg {
     width: 600px;
   }
@@ -323,7 +326,7 @@ body {
   }
   .product-box img {
     max-width: 500px;
-  }
+}
 }
 
 @media all and (max-width: 991px) {
@@ -332,14 +335,21 @@ body {
   }
   .container.coming-soon {
     gap: 50px;
-  }
+}
   .circle-bg {
     width: 700px;
   }
-  .container {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+  .header {
+    padding: 10px 10px;
+}
+.header .container {
+  flex-direction: row;
+}
+.container {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
   .product-box img {
     right: 0px;
     width: 100%;
@@ -359,7 +369,7 @@ body {
     padding-right: 0;
   }
   .text-section {
-    padding: 15px 15px 30px 15px;
+    padding: 15px;
     margin: 0 auto;
   }
   .image-section {
@@ -373,26 +383,26 @@ body {
   body {
     color: #333;
     background-image: url(../../../public/bg.svg);
-  }
-  .circle-bg {
-    display: none;
-  }
-  .content {
-    padding: 50px 0px 0px 0px;
-    align-items: baseline;
-    height: auto;
-    flex-direction: column;
-  }
+}
+.circle-bg{
+  display: none;
+}
+.content {
+  padding: 50px 0px 0px 0px;
+  align-items: baseline;
+  height: auto;
+  flex-direction: column;
+}
   .text-section h1 {
     font-size: 26px;
-  }
+}
   .footer p {
     font-size: 14px;
   }
   .text-section h2 {
     font-size: 24px;
     margin-top: 10px;
-  }
+}
 
   .image-section {
     flex-direction: column;
@@ -406,12 +416,12 @@ body {
 }
 
 @media (max-width: 480px) {
-  .email-input,
+  .email-input, 
   .email-input:focus {
     font-size: 14px;
   }
   .submit-button,
-  .submit-button:hover {
+   .submit-button:hover {
     padding: 13px 13px;
   }
 }

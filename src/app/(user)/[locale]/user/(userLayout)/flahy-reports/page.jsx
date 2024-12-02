@@ -34,7 +34,7 @@ export default function FlahyRecoveryReports() {
   const columns = [
     {
       Header: "Reports",
-      accessor: "fileName",
+      accessor: "file_name",
 
       Cell: ({ value }) => {
         return value ? value : "File not uploaded yet";
@@ -42,7 +42,7 @@ export default function FlahyRecoveryReports() {
     },
     {
       Header: "Date",
-      accessor: "createdAt",
+      accessor: "created_at",
       Cell: ({ value }) => formatDateToDDMMYYYY(value) || "--",
     },
     {
@@ -65,7 +65,7 @@ export default function FlahyRecoveryReports() {
           </button>
           {popupVisible === row.index && (
             <div className="  mt-1 w-32 bg-white border shadow rounded">
-              {row.original.fileName && (
+              {row.original.file_name && (
                 <button
                   onClick={() => handleDownloadReport(row.original)}
                   className="block w-full px-4 py-2 text-left hover:bg-gray-100"
@@ -87,8 +87,10 @@ export default function FlahyRecoveryReports() {
   ];
 
   useEffect(() => {
-    fetchReports();
-  }, [pageIndex]);
+    const debounce = setTimeout(() => {
+      fetchReports();
+    }, 500);
+  }, [pageIndex, searchTerm, pageSize, selectedFilter]);
 
   //functions
 
@@ -116,7 +118,7 @@ export default function FlahyRecoveryReports() {
 
   // handling filterd data for searching
   const filteredData = (reportList ?? []).filter((item) =>
-    item?.fileName?.toLowerCase()?.includes(searchTerm.toLowerCase())
+    item?.file_name?.toLowerCase()?.includes(searchTerm.toLowerCase())
   );
 
   const handlePageSizeChange = (newSize) => setPageSize(newSize);
@@ -159,7 +161,7 @@ export default function FlahyRecoveryReports() {
       );
       // Convert the response to a Blob
       const blob = await response.blob();
-      downloadBlob(blob, path.fileName);
+      downloadBlob(blob, path.file_name);
       toast.success(t("patientModule.reportDownloadedSuccessfully"));
     } catch (error) {
       toast.error(error.message || "Failed to delete.");

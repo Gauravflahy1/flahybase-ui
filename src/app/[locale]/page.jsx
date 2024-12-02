@@ -79,7 +79,7 @@ const LandingPage = () => {
       <HomeEffect />
       <div className="landing-page">
         <header className="header">
-          <div className="container flex justify-between">
+          <div className="container flex justify-between items-center">
             <div
               style={{ display: "flex", alignItems: "center" }}
               className="logo"
@@ -97,7 +97,11 @@ const LandingPage = () => {
         </header>
 
         <div className="content">
-          <img className="circle-bg" src="/bg-circle.png" alt="FlahyRecovery" />
+          <img
+            className="circle-bg"
+            src="/images/bg-circle.png"
+            alt="FlahyRecovery"
+          />
           <div className="container coming-soon">
             <div className="text-section">
               <h1>Coming Soon..</h1>
@@ -126,7 +130,7 @@ const LandingPage = () => {
           </div>
         </div>
 
-        <footer className="footer absolute bottom-0 w-full text-center text-white text-sm">
+        <footer className="footer">
           <p>
             Want to know more or get the FlahyRecovery™ test done? Please enter
             your email and our team will get in touch with details and updates.
