@@ -38,9 +38,10 @@ export default function UploadTestReportForm({
 
   // Validation schema for Personal Info Form
   const personalInfoValidationSchema = Yup.object({
-    specimenId: Yup.string().required(`${t("validation.specimenId")}`),
-    first_name: Yup.string().required(`${t("validation.firstName")}`),
-    last_name: Yup.string().required(`${t("validation.lastName")}`),
+    specimenId: Yup.string().trim().required(`${t("validation.specimenId")}`),
+    first_name: Yup.string().max(50).required(`${t("validation.firstName")}`),
+    last_name: Yup.string().max(50).required(`${t("validation.lastName")}`),
+    middle_name: Yup.string().max(50),
     email: Yup.string()
       .email(`${t("validation.email.invalid")}`)
       .required(`${t("validation.email.required")}`),
@@ -300,7 +301,7 @@ export default function UploadTestReportForm({
             </div>
             <div className="flex items-end">
               <SecondaryButton disabled={loading} type="button" onClick={handleLookup}>
-                {loading ?<CircularProgressLoader /> : `${t("lookUp")}`}
+                {loading ? <CircularProgressLoader /> : `${t("lookUp")}`}
               </SecondaryButton>
             </div>
           </div>
@@ -398,6 +399,10 @@ export default function UploadTestReportForm({
                 disabled={lookupFields || disableInputs}
                 type="text"
               />
+              {personalInfoFormik.errors.middle_name && (
+                <div className="text-red-500 text-xs font-medium mt-1">
+                  {personalInfoFormik.errors.middle_name}
+                </div>)}
             </div>
             <div>
               <InputField
