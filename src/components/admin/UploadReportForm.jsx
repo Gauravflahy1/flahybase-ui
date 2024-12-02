@@ -133,7 +133,7 @@ export default function UploadTestReportForm({
           setShowUploadReportModal((prev) => !prev);
         })
         .catch((err) => {
-          console.log(err);
+          toast.error(err);
         });
     } catch (error) {
       toast.error(error || `${responseT("error.catchError")}`);
@@ -199,18 +199,16 @@ export default function UploadTestReportForm({
       toast.success(response.message);
       // Ensure response exists and set state accordingly
       if (data) {
-        const userInfo = data?.user?.users_info;
-
         // Use Formik's `setValues` to update form fields
         personalInfoFormik.setValues({
           ...personalInfoFormik.values,
-          first_name: userInfo?.first_name || "",
-          middle_name: userInfo?.middle_name || "",
-          last_name: userInfo?.last_name || "",
-          email: data?.user?.email || "",
-          contact: data?.user?.contact || "",
-          gender: userInfo?.gender || "",
-          cancerId: data?.sample?.cancerId || "",
+          first_name: data?.first_name || "",
+          middle_name: data?.middle_name || "",
+          last_name: data?.last_name || "",
+          email: data?.email || "",
+          contact: data?.contact || "",
+          gender: data?.gender || "",
+          cancerId: data?.cancerId || "",
           date_of_birth: data?.date_of_birth || "",
         });
         setReportId(data?.reportId);
@@ -485,14 +483,14 @@ export default function UploadTestReportForm({
             <button
               // type="submit"
               name="save"
-              disabled={lookupFields || loading}
+              disabled={lookupFields || loadingNotify || loading}
               onClick={(e) => {
                 e.preventDefault();
                 setPushNotification(false);
                 personalInfoFormik.handleSubmit();
               }}
               className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${
-                lookupFields || loading ? "opacity-50 cursor-not-allowed" : ""
+                lookupFields || loading ||  loadingNotify ? "opacity-50 cursor-not-allowed" : ""
               }`}
             >
               {loading ? <CircularProgressLoader /> : t("save")}
@@ -501,7 +499,7 @@ export default function UploadTestReportForm({
             <button
               // type="submit"
               name="saveNotify"
-              disabled={lookupFields || loadingNotify}
+              disabled={lookupFields || loadingNotify || loading}
               onClick={(e) => {
                 e.preventDefault();
                 setLoadingSave(true);
@@ -520,9 +518,6 @@ export default function UploadTestReportForm({
                 t("saveAndNotify")
               )}
             </button>
-
-            {/* <PrimaryButton disabled={lookupFields} type="submit" className='w-[120px]'>{t('save')}</PrimaryButton>
-            <TertiaryButton disabled={lookupFields} type="submit" className='w-[140px]'>{t('saveAndNotify')}</TertiaryButton> */}
           </div>
         </form>
       </div>

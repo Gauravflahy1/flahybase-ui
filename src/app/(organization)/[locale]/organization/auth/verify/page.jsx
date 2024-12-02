@@ -10,6 +10,7 @@ import Image from "next/image";
 import { deleteCookieInClient, setCookieInClient } from "@/utils/functions/getCookieInClient";
 import { useTranslations } from "next-intl";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
+import { useState } from "react";
 
 const validationSchema = Yup.object({
     code: Yup.string().required("Code is required"),
@@ -32,12 +33,7 @@ const Verify2fa = () => {
                 const email = sessionStorage.getItem("email");
                 const { code } = values;
                 const data = await verify2fa(code, email);
-                // setCookieInClient("user_type", "organization");
-                // setCookieInClient("auth_token", data.token);
-                // setCookieInClient("user", JSON.stringify(data?.user));
-                // deleteCookieInClient("qrCodeDataUrl");
-                // toast.success("Login successful");
-                console.log({ data })
+
                 if (data.errors) {
                     toast.error(data.errors[0].message);
                     return
@@ -47,7 +43,6 @@ const Verify2fa = () => {
                 toast.success(`${responseTranslation('success.verifySuccesful')}`);
                 router.replace("/organization/dashboard");
             } catch (err) {
-                console.log("Verification error:", err);
                 toast.error("An error occurred. Please try again.");
             } finally {
                 setIsLoading(false)
@@ -55,7 +50,6 @@ const Verify2fa = () => {
         },
     });
     const qrCodeDataUrl = sessionStorage.getItem("qrCodeDataUrl");
-
 
     return (
         <div className="flex h-screen items-center justify-center bg-[url('/bg_img.png')] bg-cover bg-center bg-no-repeat">
