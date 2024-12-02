@@ -221,6 +221,7 @@ export default function AccountSettings() {
                   <Field
                     name="email"
                     type="email"
+                    disabled
                     placeholder={t("Profile.emailPlaceholder")}
                     className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
                   />

@@ -225,7 +225,7 @@ export default function Dashboard() {
         method: "DELETE",
       });
       toast.success(
-        `${responseTranslation("success.deleted", { name: "Partner" })}`
+        `${responseTranslation("success.deleted", { name: "Report" })}`
       );
       setReportId(null);
       fetchAdminDashboard();

@@ -185,6 +185,7 @@ export default function UploadTestReportForm({
   });
 
   const handleLookup = async () => {
+    setLoading(true)
     const specimenId = specimen
       ? specimen?.specimenId
       : personalInfoFormik.values.specimenId;
@@ -239,6 +240,7 @@ export default function UploadTestReportForm({
       // Optionally, display an error message to the user
       toast.error(error.message || "Unable to fetch Flahy User details");
     }
+    finally { setLoading(false) }
   };
 
   return (
@@ -297,8 +299,8 @@ export default function UploadTestReportForm({
               />
             </div>
             <div className="flex items-end">
-              <SecondaryButton type="button" onClick={handleLookup}>
-                {t("lookUp")}
+              <SecondaryButton disabled={loading} type="button" onClick={handleLookup}>
+                {loading ?<CircularProgressLoader /> : `${t("lookUp")}`}
               </SecondaryButton>
             </div>
           </div>

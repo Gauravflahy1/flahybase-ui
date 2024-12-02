@@ -104,7 +104,7 @@ export default function PatientsList() {
       Header: `${partnerColumnT("location")}`,
       accessor: "state",
       Cell: ({ row }) =>
-        row?.original?.city + "," + row?.original?.state || "--",
+        row?.original?.city + ", " + row?.original?.state || "--",
     },
     {
       Header: `${partnerColumnT("action")}`,
