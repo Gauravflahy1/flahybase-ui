@@ -16,6 +16,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
   const [lookupFields, setLookupFields] = useState(false);
   const [flahyID, setFlahyID] = useState("");
   const [loading, setLoading] = useState();
+  const [userID, setUserID] = useState();
 
   // Fetch cancer types on component mount
   useEffect(() => {
@@ -46,7 +47,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
       email: "",
       gender: "",
       date_of_birth: "",
-      description: "",
+      note: "",
     },
     validationSchema: Yup.object({
       first_name: Yup.string().required("First name is required"),
@@ -57,7 +58,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
         setLoading(true);
         const payload = getValidPayload({
           ...values,
-          report_type: lookupFields ? REPORT_TYPE.onlyReport : REPORT_TYPE.userAndReport,
+          user_id: lookupFields && userID ? userID : null,
         });
         const data = await addLabsFlahyRecoveryOrder(payload);
         toast.success('Flahy Recovery order added successfully')
@@ -78,30 +79,31 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
       }
 
       // Await the `fetchWrapper` response
-      const data = await fetchWrapper(`/api/user/${flahyID}`);
-      if (data.message || data.error) {
-        toast.error(data.message || response.errors[0]?.message || "An error occurred!");
+      const response = await fetchWrapper(`/api/report/filter/${flahyID}`);
+      if (response.errors) {
+        toast.error(response.errors[0]?.message || "An error occurred!");
         return;
       }
       // Ensure response exists and set state accordingly
-      if (data.data) {
+      if (response.data) {
 
         // Reset form to ensure no pre-existing data remains
         formik.resetForm();
 
         // Use Formik's `setValues` to update form fields
         formik.setValues({
-          lab_sample_id: data.data.lab_sample_id || '',
-          first_name: data.data.first_name || "",
-          cancer_id: data.data.cancer_id || "",
-          middle_name: data.data.middle_name || "",
-          last_name: data.data.last_name || "",
-          email: data.data.email || "",
-          gender: data.data.gender || "",
-          date_of_birth: data.data.date_of_birth || "",
-          description: data.data.description || "",
+          lab_sample_id: response.data.lab_sample_id || '',
+          first_name: response.data.first_name || "",
+          middle_name: response.data.middle_name || "",
+          last_name: response.data.last_name || "",
+          cancer_id: "",
+          email: response.data.email || "",
+          gender: response.data.gender || "",
+          date_of_birth: response.data.date_of_birth || "",
+          note: response.data.note || "",
         });
       }
+      setUserID(response.data.user_id)
       setLookupFields(true);
       toast.success('Flahy User details fetched successfully')
     } catch (error) {
@@ -170,7 +172,6 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
               error={formik.errors.cancer_id}
               touched={formik.touched.cancer_id}
             />
-
             <InputField
               name="first_name"
               placeholder="First Name"
@@ -231,20 +232,21 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
               value={formik.values.date_of_birth}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
+              error={formik.errors.lab_sample_id}
+              touched={formik.touched.lab_sample_id}
             />
-
           </div>
-
           {/* Description */}
           <div>
             <label className="block text-sm font-medium text-lightBlack pb-2">Description</label>
             <textarea
-              name="description"
+              name="note"
               placeholder="Enter Description"
               className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none h-24"
-              value={formik.values.description}
+              value={formik.values.note}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
+              disabled={lookupFields}
             />
           </div>
 
