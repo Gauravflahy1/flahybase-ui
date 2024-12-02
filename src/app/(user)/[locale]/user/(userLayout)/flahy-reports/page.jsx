@@ -6,11 +6,15 @@ import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
 import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import Image from "next/image";
-import { patientApiRoutes } from "@/api/apiRoutes";
+import { downloadApi, patientApiRoutes } from "@/api/apiRoutes";
 import { getCurrentWeekDates, weekFilterData } from "@/utils/constants";
 import { useRouter } from "next/navigation";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 import { useTranslations } from "use-intl";
+import ActionMenu from "@/components/shared/ActionMenu";
+import { getCookieInClient } from "@/utils/functions/getCookieInClient";
+import { toast } from "react-toastify";
+import { downloadBlob } from "@/utils/functions/downloadFile";
 
 export default function FlahyRecoveryReports() {
   // local states
@@ -49,39 +53,24 @@ export default function FlahyRecoveryReports() {
       Header: "Action",
       accessor: "action",
       Cell: ({ row }) => (
-        <div className="relative">
-          <button
-            onClick={() =>
-              setPopupVisible((prev) => (prev === row.index ? null : row.index))
-            }
-            className="text-gray-500"
-          >
-            <Image
-              src="/images/three-dots-icon.svg"
-              alt="dots-icon"
-              width={2}
-              height={2}
-            />
-          </button>
-          {popupVisible === row.index && (
-            <div className="  mt-1 w-32 bg-white border shadow rounded">
-              {row.original.file_name && (
-                <button
-                  onClick={() => handleDownloadReport(row.original)}
-                  className="block w-full px-4 py-2 text-left hover:bg-gray-100"
-                >
-                  {t("patientModule.download")}
-                </button>
-              )}
+        <ActionMenu>
+          <div className="popover-custom -left-[2px] table-popover absolute py-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10">
+            {row.original.file_name && (
               <button
-                onClick={() => setReportId(row.original.id)}
-                className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100"
+                onClick={() => handleDownloadReport(row.original)}
+                className="block w-full px-4 py-2 text-left hover:bg-gray-100"
               >
-                {t("patientModule.delete")}
+                {t("patientModule.download")}
               </button>
-            </div>
-          )}
-        </div>
+            )}
+            <button
+              onClick={() => setReportId(row.original.id)}
+              className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100"
+            >
+              {t("patientModule.delete")}
+            </button>
+          </div>
+        </ActionMenu>
       ),
     },
   ];
@@ -154,15 +143,25 @@ export default function FlahyRecoveryReports() {
 
   // download report
   const handleDownloadReport = async (path) => {
-    const pathArray = path.filePath.split("/");
     try {
-      const response = await fetchWrapper(
-        `${patientApiRoutes.downloadReports}/${pathArray[pathArray.length - 1]}`
-      );
-      // Convert the response to a Blob
-      const blob = await response.blob();
-      downloadBlob(blob, path.file_name);
-      toast.success(t("patientModule.reportDownloadedSuccessfully"));
+      await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}${downloadApi.downloadReport}/${path?.id}`,
+        {
+          method: "GET", // Default method
+          headers: {
+            Authorization: `Bearer ${getCookieInClient("auth_token")}`,
+          },
+        }
+      )
+        .then(async (res) => {
+          // Convert the response to a Blob
+          const blob = await res.blob();
+          downloadBlob(blob, path.file_name);
+          toast.success(t("patientModule.reportDownloadedSuccessfully"));
+        })
+        .catch((err) => {
+          console.log(err);
+        });
     } catch (error) {
       toast.error(error.message || "Failed to delete.");
     }
