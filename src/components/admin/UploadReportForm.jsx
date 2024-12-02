@@ -38,9 +38,15 @@ export default function UploadTestReportForm({
 
   // Validation schema for Personal Info Form
   const personalInfoValidationSchema = Yup.object({
-    specimenId: Yup.string().trim().required(`${t("validation.specimenId")}`),
-    first_name: Yup.string().max(50).required(`${t("validation.firstName")}`),
-    last_name: Yup.string().max(50).required(`${t("validation.lastName")}`),
+    specimenId: Yup.string()
+      .trim()
+      .required(`${t("validation.specimenId")}`),
+    first_name: Yup.string()
+      .max(50)
+      .required(`${t("validation.firstName")}`),
+    last_name: Yup.string()
+      .max(50)
+      .required(`${t("validation.lastName")}`),
     middle_name: Yup.string().max(50),
     email: Yup.string()
       .email(`${t("validation.email.invalid")}`)
@@ -50,9 +56,9 @@ export default function UploadTestReportForm({
     date_of_birth: Yup.date()
       .max(new Date(), `${t("validation.dob.valid")}`)
       .required(`${t("validation.dob.required")}`),
-    contact: Yup.string()
-      .matches(/^\d{10}$/, `${t("validation.contact.valid")}`)
-      .required(`${t("validation.contact.valid")}`),
+    // contact: Yup.string()
+    //   .matches(/^\d{10}$/, `${t("validation.contact.valid")}`)
+    //   .required(`${t("validation.contact.valid")}`),
     // File validation schema
     file: Yup.array()
       .min(1, `${t("validation.files.min")}`)
@@ -299,57 +305,64 @@ export default function UploadTestReportForm({
                 placeholder={t("specimenIdPlaceholder")}
                 value={personalInfoFormik.values.specimenId}
                 onChange={personalInfoFormik.handleChange}
-              onBlur={personalInfoFormik.handleBlur}
+                onBlur={personalInfoFormik.handleBlur}
               />
             </div>
             <div className="flex items-end">
-              <SecondaryButton disabled={loading} type="button" onClick={handleLookup}>
+              <SecondaryButton
+                disabled={loading}
+                type="button"
+                onClick={handleLookup}
+              >
                 {loading ? <CircularProgressLoader /> : `${t("lookUp")}`}
               </SecondaryButton>
             </div>
           </div>
-          {personalInfoFormik.touched.specimenId && personalInfoFormik.errors.specimenId && (
-            <div className="text-red-500 text-xs font-medium !mt-1">
-              {personalInfoFormik.errors.specimenId}
+          {personalInfoFormik.touched.specimenId &&
+            personalInfoFormik.errors.specimenId && (
+              <div className="text-red-500 text-xs font-medium !mt-1">
+                {personalInfoFormik.errors.specimenId}
+              </div>
+            )}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <Select
+                name="cancerId"
+                label={t("cancerType")}
+                disabled={lookupFields || disableInputs}
+                options={cancerTypes?.map((item) => {
+                  return { label: item.name, value: item.id };
+                })}
+                value={personalInfoFormik.values.cancerId}
+                onChange={personalInfoFormik.handleChange}
+                onBlur={personalInfoFormik.handleBlur}
+              />
+              {personalInfoFormik.touched.cancerId &&
+                personalInfoFormik.errors.cancerId && (
+                  <div className="text-red-500 text-xs font-medium mt-1">
+                    {personalInfoFormik.errors.cancerId}
+                  </div>
+                )}
             </div>
-          )}
-       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <Select
-              name="cancerId"
-              label={t("cancerType")}
-              disabled={lookupFields || disableInputs}
-              options={cancerTypes?.map((item) => {
-                return { label: item.name, value: item.id };
-              })}
-              value={personalInfoFormik.values.cancerId}
-              onChange={personalInfoFormik.handleChange}
-              onBlur={personalInfoFormik.handleBlur}
-            />
-            {personalInfoFormik.touched.cancerId &&  personalInfoFormik.errors.cancerId && (
-              <div className="text-red-500 text-xs font-medium mt-1">
-                {personalInfoFormik.errors.cancerId}
-              </div>
-            )}
+            <div>
+              <InputField
+                name="email"
+                label={t("email")}
+                placeholder={t("email")}
+                type="email"
+                disabled={lookupFields || disableInputs}
+                value={personalInfoFormik.values.email}
+                onChange={personalInfoFormik.handleChange}
+                onBlur={personalInfoFormik.handleBlur}
+              />
+              {personalInfoFormik.touched.email &&
+                personalInfoFormik.errors.email && (
+                  <div className="text-red-500 text-xs font-medium mt-1">
+                    {personalInfoFormik.errors.email}
+                  </div>
+                )}
+            </div>
           </div>
-          <div>
-            <InputField
-              name="email"
-              label={t("email")}
-              placeholder={t("email")}
-              type="email"
-              disabled={lookupFields || disableInputs}
-              value={personalInfoFormik.values.email}
-              onChange={personalInfoFormik.handleChange}
-              onBlur={personalInfoFormik.handleBlur}
-            />
-            {personalInfoFormik.touched.email && personalInfoFormik.errors.email && (
-              <div className="text-red-500 text-xs font-medium mt-1">
-                {personalInfoFormik.errors.email}
-              </div>
-            )}
-          </div>
-        </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <div className="block text-sm font-medium text-lightBlack pb-2">
@@ -368,11 +381,12 @@ export default function UploadTestReportForm({
                   onBlur={personalInfoFormik.handleBlur}
                 />
               </div>
-              {personalInfoFormik.touched.contact && personalInfoFormik.errors.contact && (
-                <div className="text-red-500 text-xs font-medium mt-1">
-                  {personalInfoFormik.errors.contact}
-                </div>
-              )}
+              {personalInfoFormik.touched.contact &&
+                personalInfoFormik.errors.contact && (
+                  <div className="text-red-500 text-xs font-medium mt-1">
+                    {personalInfoFormik.errors.contact}
+                  </div>
+                )}
             </div>
             <div>
               <InputField
@@ -385,11 +399,12 @@ export default function UploadTestReportForm({
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
-              {personalInfoFormik.touched.first_name && personalInfoFormik.errors.first_name && (
-                <div className="text-red-500 text-xs font-medium mt-1">
-                  {personalInfoFormik.errors.first_name}
-                </div>
-              )}
+              {personalInfoFormik.touched.first_name &&
+                personalInfoFormik.errors.first_name && (
+                  <div className="text-red-500 text-xs font-medium mt-1">
+                    {personalInfoFormik.errors.first_name}
+                  </div>
+                )}
             </div>
             <div>
               <InputField
@@ -402,10 +417,12 @@ export default function UploadTestReportForm({
                 disabled={lookupFields || disableInputs}
                 type="text"
               />
-              {personalInfoFormik.touched.middle_name && personalInfoFormik.errors.middle_name && (
-                <div className="text-red-500 text-xs font-medium mt-1">
-                  {personalInfoFormik.errors.middle_name}
-                </div>)}
+              {personalInfoFormik.touched.middle_name &&
+                personalInfoFormik.errors.middle_name && (
+                  <div className="text-red-500 text-xs font-medium mt-1">
+                    {personalInfoFormik.errors.middle_name}
+                  </div>
+                )}
             </div>
             <div>
               <InputField
@@ -418,11 +435,12 @@ export default function UploadTestReportForm({
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
-              {personalInfoFormik.touched.last_name && personalInfoFormik.errors.last_name && (
-                <div className="text-red-500 text-xs font-medium mt-1">
-                  {personalInfoFormik.errors.last_name}
-                </div>
-              )}
+              {personalInfoFormik.touched.last_name &&
+                personalInfoFormik.errors.last_name && (
+                  <div className="text-red-500 text-xs font-medium mt-1">
+                    {personalInfoFormik.errors.last_name}
+                  </div>
+                )}
             </div>
           </div>
 
@@ -437,11 +455,12 @@ export default function UploadTestReportForm({
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
-              {personalInfoFormik.touched.gender && personalInfoFormik.errors.gender && (
-                <div className="text-red-500 text-xs font-medium mt-1">
-                  {personalInfoFormik.errors.gender}
-                </div>
-              )}
+              {personalInfoFormik.touched.gender &&
+                personalInfoFormik.errors.gender && (
+                  <div className="text-red-500 text-xs font-medium mt-1">
+                    {personalInfoFormik.errors.gender}
+                  </div>
+                )}
             </div>
             <div>
               {/* <label className="block text-sm font-medium text-lightBlack pb-2">DOB</label> */}
@@ -457,11 +476,12 @@ export default function UploadTestReportForm({
                 className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
               />
 
-              {personalInfoFormik.touched.date_of_birth && personalInfoFormik.errors.date_of_birth && (
-                <div className="text-red-500 text-xs font-medium mt-1">
-                  {personalInfoFormik.errors.date_of_birth}
-                </div>
-              )}
+              {personalInfoFormik.touched.date_of_birth &&
+                personalInfoFormik.errors.date_of_birth && (
+                  <div className="text-red-500 text-xs font-medium mt-1">
+                    {personalInfoFormik.errors.date_of_birth}
+                  </div>
+                )}
             </div>
           </div>
 
@@ -505,11 +525,12 @@ export default function UploadTestReportForm({
               )}
             </label>
           </div>
-          {personalInfoFormik.touched.file && personalInfoFormik.errors.file && (
-            <div className="text-red-500 text-xs font-medium !mt-1">
-              {personalInfoFormik.errors.file}
-            </div>
-          )}
+          {personalInfoFormik.touched.file &&
+            personalInfoFormik.errors.file && (
+              <div className="text-red-500 text-xs font-medium !mt-1">
+                {personalInfoFormik.errors.file}
+              </div>
+            )}
           {/* Buttons */}
           <div className="w-full flex justify-end gap-5 mt-6 pt-3 flex-wrap sm:flex-nowrap">
             <button

@@ -9,6 +9,7 @@ import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 import { useTranslations } from "next-intl";
+import { imageMaxSize } from "@/utils/constants";
 
 export default function UploadReport() {
   //hooks
@@ -30,10 +31,9 @@ export default function UploadReport() {
       if (files && files[0]) {
         let formData = new FormData();
         const file = files[0];
-
         const sizeInMb = file?.size / 1000000;
-        if (sizeInMb > 5) {
-          toast.error(`Please select an image of less than 5mb`);
+        if (sizeInMb > imageMaxSize) {
+          toast.error(`Please select an image of less than ${imageMaxSize}mb`);
           setUploadFile({});
           return;
         }
