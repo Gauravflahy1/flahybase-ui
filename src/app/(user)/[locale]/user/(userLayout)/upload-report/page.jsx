@@ -46,6 +46,12 @@ export default function UploadReport() {
         )
           .then(async (res) => {
             const result = await res.json();
+            if (result.errors) {
+              toast.error(result.errors[0].message);
+              setUploadFile({});
+              return;
+            }
+
             if (result) {
               toast.success(result.message);
             }

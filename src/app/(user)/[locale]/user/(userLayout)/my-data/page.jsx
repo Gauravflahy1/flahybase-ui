@@ -15,6 +15,7 @@ import { downloadBlob } from "@/utils/functions/downloadFile";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 import { useTranslations } from "next-intl";
+import ActionMenu from "@/components/shared/ActionMenu";
 
 export default function MyData() {
   //hooks
@@ -46,22 +47,9 @@ export default function MyData() {
       Header: "Action",
       accessor: "action",
       Cell: ({ row }) => (
-        <div className="relative">
-          <button
-            onClick={() =>
-              setPopupVisible((prev) => (prev === row.index ? null : row.index))
-            }
-            className="text-gray-500"
-          >
-            <Image
-              src="/images/three-dots-icon.svg"
-              alt="dots-icon"
-              width={2}
-              height={2}
-            />
-          </button>
-          {popupVisible === row.index && (
-            <div className="absolute right-0 mt-1 w-32 bg-white border shadow rounded">
+        <ActionMenu>
+          {
+            <div className="popover-custom -left-[2px] table-popover absolute py-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10">
               {row.original.file_name && (
                 <button
                   onClick={() => handleDownloadReport(row.original)}
@@ -77,8 +65,8 @@ export default function MyData() {
                 {t("patientModule.delete")}
               </button>
             </div>
-          )}
-        </div>
+          }
+        </ActionMenu>
       ),
     },
   ];
@@ -115,17 +103,19 @@ export default function MyData() {
   // functions for download report
   const handleDownloadReport = async (path) => {
     try {
-      await fetch(`${downloadApi.downloadReport}/${path?.id}`, {
-        method: "GET", // Default method
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${getCookieInClient("auth_token")}`,
-        },
-      })
+      await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}${downloadApi.downloadReport}/${path?.id}`,
+        {
+          method: "GET", // Default method
+          headers: {
+            Authorization: `Bearer ${getCookieInClient("auth_token")}`,
+          },
+        }
+      )
         .then(async (res) => {
           // Convert the response to a Blob
           const blob = await res.blob();
-          downloadBlob(blob, path.fileName);
+          downloadBlob(blob, path.file_name);
           toast.success(t("patientModule.reportDownloadedSuccessfully"));
         })
         .catch((err) => {
