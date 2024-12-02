@@ -30,6 +30,13 @@ export default function UploadReport() {
       if (files && files[0]) {
         let formData = new FormData();
         const file = files[0];
+
+        const sizeInMb = file?.size / 1000000;
+        if (sizeInMb > 5) {
+          toast.error(`Please select an image of less than 5mb`);
+          setUploadFile({});
+          return;
+        }
         setUploadFile(file);
         formData.append("file", file);
         setLoading(true);
