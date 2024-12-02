@@ -1,7 +1,7 @@
 "use client";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import InputField from "@/ui/form/InputField";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -14,68 +14,89 @@ import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { toast } from "react-toastify";
 import { activeTabs } from "@/utils/constants";
+import fetchWrapper from "@/api/fetchWrapper";
+import { adminApiRoutes } from "@/api/apiRoutes";
+import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { noSpacesRegex } from "@/utils/regex";
 
 export default function AccountSettings() {
   const [activeTab, setActiveTab] = useState(activeTabs.profile);
-  const [loading, setLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [userData, setUserData] = useState({});
   const loggedInUser = JSON.parse(getCookieInClient("user"));
+  const router = useRouter();
+
+  const t = useTranslations("AdminAccountSettings");
 
   // user profile Validation
   const profileValidationSchema = Yup.object().shape({
-    name: Yup.string().required("Name is required"),
-    phoneNumber: Yup.string()
-      .matches(/^\d+$/, "Phone number must be numeric")
-      .min(10, "Phone number must be at least 10 digits")
-      .required("Phone number is required"),
-    email: Yup.string().email("Invalid email").required("Email is required"),
-    location: Yup.string().required("Location is required"),
+    first_name: Yup.string()
+      .matches(noSpacesRegex, t("Profile.form.nameError"))
+      .required(t("Profile.form.nameRequired")),
+    contact: Yup.string()
+      .matches(/^[0-9]+$/, t("Profile.form.phoneError"))
+      .required(t("Profile.form.phoneRequired"))
+      .max(10, "Phone number must be at least 10 digits")
+      .min(10, "Phone number must be at least 10 digits"),
+    email: Yup.string()
+      .trim()
+      .email(t("Profile.form.emailError"))
+      .required(t("Profile.form.emailRequired")),
   });
 
   //reset password validation
   const passwordValidationSchema = Yup.object().shape({
-    currentPassword: Yup.string().required("Current password is required"),
-    newPassword: Yup.string()
-      .min(8, "Password must be at least 8 characters")
-      .required("New password is required"),
-    confirmPassword: Yup.string()
-      .oneOf([Yup.ref("newPassword")], "Passwords must match")
-      .required("Confirm password is required"),
+    current_password: Yup.string().required(
+      t("ChangePassword.form.currentPasswordRequired")
+    ),
+    new_password: Yup.string()
+      .min(6, t("ChangePassword.form.passwordLength"))
+      .required(t("ChangePassword.form.newPasswordRequired")),
+    confirm_password: Yup.string()
+      .oneOf(
+        [Yup.ref("new_password")],
+        t("ChangePassword.form.passwordMismatch")
+      )
+      .required(t("ChangePassword.form.confirmPasswordRequired")),
   });
+
+  useEffect(() => {
+    activeTab === activeTabs.profile && fetchUserDetails();
+  }, [activeTab]);
+
+  const fetchUserDetails = async () => {
+    try {
+      const data = await fetchWrapper('/api/user/profile');
+      console.log({ data })
+      if (data.errors) {
+        toast.error(data.errors[0]?.message);
+        return;
+      }
+      setUserData(data?.user);
+    } catch (error) {
+      toast.error(error || `An Error occurred! `);
+    }
+  };
 
   // Formik instances
   const profileFormik = useFormik({
     initialValues: {
-      first_name: "",
-      contact: "",
-      email: "",
-      location: "",
+      first_name: userData?.name ?? "",
+      contact: userData?.contact ?? "",
+      email: userData?.email ?? "",
     },
-    // validationSchema: profileValidationSchema,
+    enableReinitialize: true,
+    validationSchema: profileValidationSchema,
     onSubmit: async (values) => {
-      setLoading(true);
-      const payload = getValidPayload(values);
-
-      try {
-        // request for updated user profile
-        const response = await updateUserProfileRequest(
-          payload,
-          loggedInUser.id
-        );
-
-        if (response) {
-          // display errors in toaster
-          if (response.errors) {
-            toast.error(response?.errors[0]?.message);
-            return;
-          }
-          // Show success message or redirect to dashboard
-          toast.success(response.message);
+      const changedValues = Object.keys(values).reduce((acc, key) => {
+        if (values[key] !== userData[key]) {
+          acc[key] = values[key];
         }
-      } catch (error) {
-        // Handle error response
-      } finally {
-        setLoading(false);
-      }
+        return acc;
+      }, {});
+
+      updateUserDetails(changedValues);
     },
   });
 
@@ -87,38 +108,63 @@ export default function AccountSettings() {
     },
     validationSchema: passwordValidationSchema,
     onSubmit: async (values) => {
-      try {
-        const payload = {
-          current_password: values.current_password,
-          new_password: values.new_password,
-          confirm_password: values.confirm_password,
-        };
-
-        const response = await changePasswordRequest(
-          payload.current_password,
-          payload.new_password,
-          payload.confirm_password
-        );
-
-        if (response) {
-          // Show success message or redirect to dashboard
-          if (response.errors) {
-            toast.error(response.errors[0].message);
-            return;
-          }
-          toast.success(response.message);
-        }
-      } catch (error) {
-        console.error("Error changing password:", error);
-      }
+      resetPassword(values);
     },
   });
+
+  const updateUserDetails = async (values) => {
+    setIsLoading(true);
+    try {
+      const response = await fetchWrapper(
+        `${adminApiRoutes.userUpdate}/${userData.id}`,
+        {
+          method: "PUT",
+          body: JSON.stringify(values),
+        }
+      );
+      if (response.errors) {
+        toast.error(response.errors[0]?.message);
+        return;
+      }
+      toast.success(response.message);
+    } catch (error) {
+      toast.error(error || `${responseT("error.catchError")}`);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+  const resetPassword = async (values) => {
+    setIsLoading(true);
+    try {
+      const response = await fetchWrapper(adminApiRoutes.resetPassword, {
+        method: "POST",
+        body: JSON.stringify(values),
+      });
+      if (response.errors) {
+        toast.error(response.errors[0]?.message);
+        return;
+      }
+      toast.success(response.message);
+      setTimeout(() => {
+        sessionStorage.clear();
+        document.cookie =
+          "user_type=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+        document.cookie =
+          "auth_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+        router.refresh();
+      }, 500);
+    } catch (error) {
+      toast.error(error || `${responseT("error.catchError")}`);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <div className="bg-gray-100 p-4 flex flex-col justify-start">
       <div className="flex items-center gap-2 text-black bg-white p-6 rounded-lg w-full mb-4">
         <button
-          onClick={() => router.back(-1)}
+          onClick={() =>  router.push('/organization/dashboard')}
         >
           <Image src='/images/back-arrow.svg' alt="back-arrow" width={40} height={40} />
         </button>
@@ -173,6 +219,7 @@ export default function AccountSettings() {
                 value={profileFormik.values.first_name}
                 onChange={profileFormik.handleChange}
                 onBlur={profileFormik.handleBlur}
+                disabled={userData?.name}
               />
               <InputField
                 name="contact"
@@ -191,6 +238,7 @@ export default function AccountSettings() {
                 value={profileFormik.values.email}
                 onChange={profileFormik.handleChange}
                 onBlur={profileFormik.handleBlur}
+                disabled={userData.email}
               />
               <InputField
                 name="location"
@@ -200,9 +248,10 @@ export default function AccountSettings() {
                 value={profileFormik.values.location}
                 onChange={profileFormik.handleChange}
                 onBlur={profileFormik.handleBlur}
+
               />
               <div className="md:col-span-2 flex justify-end">
-                <button type="submit" className="bg-primary text-white font-semibold px-6 py-3 rounded-md hover:bg-darkGreen">   {loading ? <CircularProgressLoader /> : "Save"}</button>
+                <button type="submit" className="bg-primary text-white font-semibold px-6 py-3 rounded-md hover:bg-darkGreen">   {isLoading ? <CircularProgressLoader /> : "Save"}</button>
               </div>
             </form>
           )}
@@ -246,7 +295,7 @@ export default function AccountSettings() {
                 touched={passwordFormik.touched.confirm_password}
               />
               <div className="md:col-span-2 flex justify-end">
-                <button type="submit" className="bg-primary text-white font-semibold px-6 py-3 rounded-md hover:bg-darkGreen"> {loading ? <CircularProgressLoader /> : "Change Password"}</button>
+                <button type="submit" className="bg-primary text-white font-semibold px-6 py-3 rounded-md hover:bg-darkGreen"> {isLoading ? <CircularProgressLoader /> : "Change Password"}</button>
               </div>
             </form>
           )}
