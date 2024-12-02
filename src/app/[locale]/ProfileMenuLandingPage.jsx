@@ -34,7 +34,7 @@ export default function ProfileMenuLandingPage({
 
   return (
     <div className="relative" ref={menuRef}>
-      {loggedInUser ? (
+      {/* {loggedInUser ? (
         <button
           onClick={toggleMenu}
           className="rounded-full bg-white focus:outline-none h-[52px] w-[92px] border border-[#D8E8D4] p-[6px]"
@@ -56,14 +56,14 @@ export default function ProfileMenuLandingPage({
             />
           </div>
         </button>
-      ) : (
+      ) : ( */}
         <button
           className={`bg-white text-primary font-semibold p-2 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen `}
           onClick={handleLogin}
         >
           Login
         </button>
-      )}
+      {/* )} */}
 
       {isOpen && (
         <div className="popover-custom absolute px-3 right-0 mt-2 w-[253px] bg-white rounded-md shadow-lg border border-gray">

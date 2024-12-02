@@ -1,9 +1,12 @@
+import { adminApiRoutes } from "@/api/apiRoutes";
+import fetchWrapper from "@/api/fetchWrapper";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { patientRoutes } from "@/utils/routes";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useState, useRef, useEffect } from "react";
+import { toast } from "react-toastify";
 
 export default function ProfileMenu({ onLogout, onAccountSettings }) {
   const loggedInUser = getCookieInClient("auth_token");
@@ -11,6 +14,7 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
   const menuRef = useRef(null);
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
+  const [userData, setUserData] = useState({});
 
   const toggleMenu = () => setIsOpen((prev) => !prev);
 
@@ -19,6 +23,9 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
       setIsOpen(false);
     }
   };
+  useEffect(() => {
+    fetchUserDetails()
+  }, [])
 
   useEffect(() => {
     document.addEventListener("mousedown", handleClickOutside);
@@ -26,7 +33,20 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
   }, []);
 
   const handleLogin = () => router.push(`${patientRoutes.login}`);
+  const fetchUserDetails = async () => {
+    try {
+      const data = await fetchWrapper(adminApiRoutes.userProfile);
+      if (data.errors) {
+        toast.error(data.errors[0]?.message);
+        return;
+      }
+      setUserData(data?.user);
+    } catch (error) {
+      toast.error(error || `${responseT("error.catchError")}`);
+    }
+  };
 
+  const firstLetter = userData?.name && userData?.name[0];
   return (
     <div className="relative" ref={menuRef}>
       <button
@@ -34,13 +54,17 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
         className="rounded-full bg-white focus:outline-none h-[52px] w-[92px] border border-[#D8E8D4] p-[6px]"
       >
         <div className="flex bg-white justify-between items-center rounded-xl w-full">
-          <Image
-            src={"/profileIcon.png"}
-            alt="profile"
-            width={34}
-            height={34}
-            className="w-9 h-9"
-          />
+          {userData?.name ?
+            <div className="flex justify-center items-center bg-black text-white w-9 h-9 rounded-full">
+              {firstLetter}
+            </div> :
+            <Image
+              src={"/profileIcon.png"}
+              alt="profile"
+              width={34}
+              height={34}
+              className="w-9 h-9"
+            />}
           <Image
             src={"/setting.svg"}
             alt="settings"

@@ -61,7 +61,8 @@
       "password": {
         "required": "Password is required",
         "minLength": "Password must be at least 6 characters",
-        "noTrimmedSpaces": "Invalid password"
+        "noTrimmedSpaces": "Password cannot have leading or trailing spaces",
+        "incorrectpassword": "Incorrect Password"
       }
     }
   },

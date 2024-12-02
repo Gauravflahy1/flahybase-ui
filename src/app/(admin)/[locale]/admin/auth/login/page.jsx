@@ -33,10 +33,10 @@ export default function LoginPage() {
     password: Yup.string()
       .test(
         "no-trimmed-spaces",
-        t("validations.password.noTrimmedSpaces"),
+        t("validations.password.incorrectpassword"),
         (value) => value === value?.trim()
       )
-      .min(6, t("validations.password.minLength"))
+      .min(6, t("validations.password.incorrectpassword"))
       .required(t("validations.password.required")),
   });
 
