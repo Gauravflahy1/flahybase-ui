@@ -6,6 +6,10 @@ import storageUtils from "@/utils/functions/storageUtils";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
 import { labSpecimenReports } from "@/actions/userLogin/checkLoginType";
 import Image from "next/image";
+import downloadWrapper from "@/api/downloadReport";
+import { downloadBlob } from "@/utils/functions/downloadFile";
+import { toast } from "react-toastify";
+import { adminApiRoutes } from "@/api/apiRoutes";
 
 export default function PatientsPage() {
     const [data, setData] = useState([]);
@@ -40,34 +44,45 @@ export default function PatientsPage() {
     // Handler for page index change
     const handlePageChange = (newPageIndex) => setPageIndex(newPageIndex + 1);
 
+    const handleDownloadReport = async (path) => {
+        try {
+            const response = await downloadWrapper(
+                `${adminApiRoutes.downloadReport}/${path?.id}`
+            );
+            // Convert the response to a Blob
+            const blob = await response.blob();
+            downloadBlob(blob, path.first_name);
+            // toast.success(t('success.reportDownload'));
+        } catch (error) {
+            toast.error(error.message || t("error.failedDelete"));
+        }
+    };
 
     const specimenColumns = [
         {
-            Header: "Phone Number", accessor: "created.contact",
+            Header: "File name", accessor: "file_name",
             Cell: ({ value }) => value || "--",
         },
         {
-            Header: "Name", accessor: "created.first_name",
+            Header: "Name", accessor: "first_name",
             Cell: ({ value }) => value || "--",
 
         },
         {
-            Header: "Customer/Flahy ID", accessor: "created.flahybase_id",
+            Header: "Customer/Flahy ID", accessor: "flahybase_id",
             Cell: ({ value }) => value || "--",
         },
         {
-            Header: "Date", accessor: "createdcreated_at",
+            Header: "Date", accessor: "created_at",
             Cell: ({ value }) => formatDateToDDMMYYYY(value) || "--",
         },
         {
             Header: "Action",
             accessor: "action",
             Cell: ({ row }) => (
-                row.original.file_name && <a
-                    href='#'
-                    className='text-green-600'>
-                    + Create Order
-                </a>
+                row.original.file_name && row.original.file_name && <button onClick={() => handleDownloadReport(row.original)} className="text-green-600">
+                    Download Report
+                </button>
             ),
         },
     ];
