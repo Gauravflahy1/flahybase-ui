@@ -3,7 +3,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
 body {
   margin: 0;
-  /* font-family: "Inter", sans-serif; */
   font-family: "Montserrat", Inter;
   color: #333;
   background-image: url(../../../public/bg.svg);
@@ -17,8 +16,6 @@ body {
 .container {
   max-width: 1470px;
   width: calc(100% - 30px);
-  /* padding-left: 15px;
-  padding-right: 15px; */
   display: flex;
   flex-wrap: nowrap;
   gap: 0px;
@@ -49,12 +46,6 @@ body {
     opacity: 0.85;
 }
 
-.logo img {
-  max-width: 120px;
-  height: 41px;
-  width: 50px;
-}
-
 .logo p {
   margin-left: 20px;
   font-weight: 400;
@@ -76,12 +67,10 @@ body {
   z-index: 999;
   text-align: left;
   background-image: url(../../../public/shadowBg.png);
-  /* background-color: rgb(255 255 255 / 57%); */
   padding: 45px 25px;
   border-radius: 10px;
   background-size: cover;
   background-repeat: no-repeat;
-  /* width: 50%; */
   width: 100%;
     max-width: 785px;
 }
@@ -207,8 +196,10 @@ body {
   width: 100%;
   border: none;
   background: #ffffff;
+  color:#000000;
   outline: none;
   opacity: 0.6;
+  font-weight: 500;
 }
 
 .submit-button,
@@ -216,7 +207,7 @@ body {
   background-color: #2caea6 !important;
   color: #fff;
   border: 2px solid #2caea6 !important;
-  padding: 13px 20px;
+  padding: 10px 20px;
   font-size: 1rem;
   border-radius: 0px 5px 5px 0px;
   cursor: pointer;
@@ -266,9 +257,6 @@ body {
 }
 /* Responsive Styles */
 @media (max-width: 1599px) {
-  /* .product-box img {
-    max-width: 580px;
-  } */
   .content {
     height: 600px;
   }
@@ -282,7 +270,7 @@ body {
     min-width: 865px;
   }
 .content {
-    height: calc(100vh - 281px);
+    height: calc(100vh - 274px);
     min-height: auto;
   }
 }
@@ -330,9 +318,6 @@ body {
 }
 
 @media all and (max-width: 991px) {
-  .text-section {
-    width: calc(100% - 30px);
-  }
   .container.coming-soon {
     gap: 50px;
 }
@@ -344,6 +329,7 @@ body {
 }
 .header .container {
   flex-direction: row;
+  align-items: center;
 }
 .container {
   flex-direction: column;
@@ -416,6 +402,9 @@ body {
 }
 
 @media (max-width: 480px) {
+  .logo img {
+    height: 35px;
+  }
   .email-input, 
   .email-input:focus {
     font-size: 14px;

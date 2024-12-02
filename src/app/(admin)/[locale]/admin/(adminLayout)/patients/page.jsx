@@ -14,6 +14,7 @@ import { formatDate } from "@/utils/functions/dateFormat";
 import Image from "next/image";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import { adminRoutes } from "@/utils/routes";
+import ActionMenu from "@/components/shared/ActionMenu";
 
 export default function PatientsList() {
   const t = useTranslations("AdminPatients");
@@ -119,8 +120,9 @@ export default function PatientsList() {
       Header: `${columnsT("action")}`,
       accessor: "action",
       Cell: ({ row }) => (
+        <ActionMenu>
         <div className="relative">
-          <button
+          {/* <button
             onClick={() =>
               setPopupVisible((prev) => (prev === row.index ? null : row.index))
             }
@@ -132,8 +134,8 @@ export default function PatientsList() {
               width={2}
               height={2}
             />
-          </button>
-          {popupVisible === row.index && (
+          </button> */}
+          {/* {popupVisible === row.index && ( */}
             <div className="popover-custom -left-[2px] table-popover absolute p-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10">
               <ul>
                 <li>
@@ -149,8 +151,9 @@ export default function PatientsList() {
                 </li>
               </ul>
             </div>
-          )}
+          {/* )} */}
         </div>
+        </ActionMenu>
       ),
     },
   ];

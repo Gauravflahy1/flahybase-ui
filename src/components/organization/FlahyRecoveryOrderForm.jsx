@@ -226,7 +226,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
 
             <InputField
               name="date_of_birth"
-              placeholder="Date of birth"
+              placeholder="Date of Birth"
               type="date"
               disabled={lookupFields}
               value={formik.values.date_of_birth}
@@ -254,7 +254,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
           <div className="flex justify-end mt-4">
             <button
               type="submit"
-              className="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded"
+              className="bg-primary hover:bg-green-600 text-white px-6 py-2 rounded"
             >
               {loading ? <CircularProgressLoader /> : "Save"}
             </button>
