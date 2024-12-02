@@ -160,6 +160,12 @@ export default function UploadTestReportForm({
       formdata.append("file", file);
       formdata.append("report_type", REPORT_TYPE.onlyReport);
       formdata.append("push_notification", pushNotification);
+
+      if (loadingSave) {
+        setLoadingNotify(true);
+      } else {
+        setLoading(true);
+      }
       const response = await fetch(
         `${API_BASE_URL}${adminApiRoutes.uploadReport}/${reportId}`,
         {
@@ -175,8 +181,13 @@ export default function UploadTestReportForm({
         toast.error(data.errors[0].message);
         return;
       }
+      setShowUploadReportModal((prev) => !prev);
     } catch (error) {
       toast.error(error || `${responseT("error.catchError")}`);
+    } finally {
+      setLoading(false);
+      setLoadingSave(false);
+      setLoadingNotify(false);
     }
   };
   // Formik hook for Personal Info form
