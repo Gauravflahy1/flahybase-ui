@@ -74,8 +74,10 @@ export default function MyData() {
   ];
 
   useEffect(() => {
-    fetchMyData();
-  }, [pageIndex]);
+    setTimeout(() => {
+      fetchMyData();
+    }, 500);
+  }, [pageIndex, pageSize, searchTerm, selectedFilter]);
 
   // functions
 

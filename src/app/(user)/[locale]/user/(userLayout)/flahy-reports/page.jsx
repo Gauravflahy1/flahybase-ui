@@ -29,7 +29,7 @@ export default function FlahyRecoveryReports() {
   const [selectedFilter, setSelectedFilter] = useState(initialFilter);
   const [pageSize, setPageSize] = useState(10);
   const [pageIndex, setPageIndex] = useState(1);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const weeklyFilterDropDownData = weekFilterData(t);
 
@@ -75,7 +75,7 @@ export default function FlahyRecoveryReports() {
   ];
 
   useEffect(() => {
-    const debounce = setTimeout(() => {
+    setTimeout(() => {
       fetchReports();
     }, 500);
   }, [pageIndex, searchTerm, pageSize, selectedFilter]);
@@ -84,10 +84,10 @@ export default function FlahyRecoveryReports() {
 
   // function to fecth all reports
   const fetchReports = async () => {
+    setLoading(true);
     try {
       // Parse selectedFilter to get the start and end dates
       const { start, end } = JSON.parse(selectedFilter);
-      setLoading(true);
       const response = await fetchWrapper(
         `${patientApiRoutes.reportList}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}`
       );

@@ -37,7 +37,6 @@ export default function AccountSettings() {
   const validationSchemaProfile = Yup.object({
     name: Yup.string().required("Name is required"),
     phoneNumber: Yup.string().required("This field is required"),
-    customerId: Yup.string().required("This field is required"),
   });
 
   const formik = useFormik({
