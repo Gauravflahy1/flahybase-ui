@@ -108,7 +108,7 @@ export default function Header() {
           {userType !== userTypeObj.user && (
             <div>
               <button
-                className="bg-greenPrimary hover:bg-opacity-95 px-1 sm:px-[9px] py-[7px] rounded-md text-sm font-medium text-white flex items-center gap-1 sm:gap-2 justify-center sm:mr-2 md:mr-5"
+                className="bg-greenPrimary hover:bg-opacity-95 px-1 sm:px-[9px] py-[7px] rounded-md text-sm font-medium text-white flex items-center gap-1 sm:gap-2 justify-center"
                 onClick={handleModalToggle}
               >
                 <Image

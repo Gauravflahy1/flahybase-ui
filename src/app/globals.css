@@ -131,6 +131,12 @@ nav .menuItem {
   overflow-x: auto;
   min-height: 200px;
 }
+.table-responsive tr td:nth-child(1), .table-responsive tr th:nth-child(1) {
+  padding-left: 29px;
+}
+.table-responsive td, .table-responsive th {
+  padding: 5px 15px;
+}
 .next-prev:hover img {
   filter: none;
 }
@@ -164,7 +170,7 @@ nav .menuItem {
   position: absolute;
   content: "";
   top: -17px;
-  left: 10px;
+  right: 33px;
 }
 .popover-custom {
   margin-top: 18px;
@@ -173,10 +179,14 @@ nav .menuItem {
 .popover-custom.table-popover {
   box-shadow: 0px 0px 14px #d5d5d5;
   margin-top: 13px;
-  left: -8px;
+  left: 12px;
 }
 .menuItem.active-tab span {
   color: #3B8C27;
+}
+.table-responsive table thead th:nth-last-child(1), .table-responsive table tbody td:nth-last-child(1) {
+  text-align: center;
+  width: 220px;
 }
 
 .menuItem.active-tab img {
