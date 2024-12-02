@@ -62,8 +62,8 @@ export default function PatientsPage() {
         {
             Header: "Action",
             accessor: "action",
-            Cell: () => (
-                <a
+            Cell: ({ row }) => (
+                row.original.file_name && <a
                     href='#'
                     className='text-green-600'>
                     + Create Order

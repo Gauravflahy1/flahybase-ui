@@ -100,7 +100,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
           email: response.data.email || "",
           gender: response.data.gender || "",
           date_of_birth: response.data.date_of_birth || "",
-          note: response.data.note || "",
+          note: "",
         });
       }
       setUserID(response.data.user_id)
