@@ -473,6 +473,7 @@ export default function UploadTestReportForm({
               )}
             </label>
           </div>
+          {console.log('personalInfoFormik.errors', personalInfoFormik.errors)}
           {personalInfoFormik.errors.file && (
             <div className="text-red-500 text-xs font-medium !mt-1">
               {personalInfoFormik.errors.file}
@@ -483,14 +484,14 @@ export default function UploadTestReportForm({
             <button
               // type="submit"
               name="save"
-              disabled={lookupFields || loading}
+              disabled={lookupFields || loadingNotify || loading}
               onClick={(e) => {
                 e.preventDefault();
                 setPushNotification(false);
                 personalInfoFormik.handleSubmit();
               }}
               className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${
-                lookupFields || loading ? "opacity-50 cursor-not-allowed" : ""
+                lookupFields || loading ||  loadingNotify ? "opacity-50 cursor-not-allowed" : ""
               }`}
             >
               {loading ? <CircularProgressLoader /> : t("save")}
@@ -499,7 +500,7 @@ export default function UploadTestReportForm({
             <button
               // type="submit"
               name="saveNotify"
-              disabled={lookupFields || loadingNotify}
+              disabled={lookupFields || loadingNotify || loading}
               onClick={(e) => {
                 e.preventDefault();
                 setLoadingSave(true);
@@ -518,9 +519,6 @@ export default function UploadTestReportForm({
                 t("saveAndNotify")
               )}
             </button>
-
-            {/* <PrimaryButton disabled={lookupFields} type="submit" className='w-[120px]'>{t('save')}</PrimaryButton>
-            <TertiaryButton disabled={lookupFields} type="submit" className='w-[140px]'>{t('saveAndNotify')}</TertiaryButton> */}
           </div>
         </form>
       </div>
