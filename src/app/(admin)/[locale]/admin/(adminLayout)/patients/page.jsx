@@ -81,7 +81,7 @@ export default function PatientsList() {
         `${responseTranslation("success.deleted", { name: "Patient" })}`
       );
       setPatientId(null);
-      setPageIndex(1)
+      setPageIndex(1);
       await fetchPatients();
     } catch (error) {
       toast.error(
@@ -121,8 +121,8 @@ export default function PatientsList() {
       accessor: "action",
       Cell: ({ row }) => (
         <ActionMenu>
-        <div className="relative">
-          {/* <button
+          <div className="relative">
+            {/* <button
             onClick={() =>
               setPopupVisible((prev) => (prev === row.index ? null : row.index))
             }
@@ -135,7 +135,7 @@ export default function PatientsList() {
               height={2}
             />
           </button> */}
-          {/* {popupVisible === row.index && ( */}
+            {/* {popupVisible === row.index && ( */}
             <div className="popover-custom -left-[2px] table-popover absolute p-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10">
               <ul>
                 <li>
@@ -146,13 +146,15 @@ export default function PatientsList() {
                     <Image
                       width={10}
                       height={10}
-                      src="/images/deleteIcon.svg" /> Delete
+                      src="/images/deleteIcon.svg"
+                    />{" "}
+                    Delete
                   </button>
                 </li>
               </ul>
             </div>
-          {/* )} */}
-        </div>
+            {/* )} */}
+          </div>
         </ActionMenu>
       ),
     },
@@ -186,7 +188,10 @@ export default function PatientsList() {
           <div className="flex justify-between items-center bg-white mb-2 text-black">
             <select
               value={selectedFilter}
-              onChange={(e) => setSelectedFilter(e.target.value)}
+              onChange={(e) => {
+                setSelectedFilter(e.target.value);
+                setPageIndex(1);
+              }}
               className="text-ms px-3 py-2 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none"
             >
               {weekDataOptions.map((item) => {

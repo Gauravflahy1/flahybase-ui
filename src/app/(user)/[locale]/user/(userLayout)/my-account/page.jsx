@@ -16,6 +16,7 @@ import { activeTabs, gender } from "@/utils/constants";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { useTranslations } from "next-intl";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
+import dayjs from "dayjs";
 
 export default function AccountSettings() {
   const t = useTranslations("AdminAccountSettings");
@@ -127,12 +128,11 @@ export default function AccountSettings() {
   useEffect(() => {
     formikProfile.setValues({
       ...formikProfile.values,
-      name: loggedInUser.name,
+      name: loggedInUser.first_name,
       phoneNumber: loggedInUser.contact,
-      middleName: "",
-      customerId: "",
-      dob: "",
-      gender: "",
+      middleName: loggedInUser.middle_name,
+      dob: dayjs(loggedInUser.date_of_birth).format("YYYY-MM-DD"),
+      gender: loggedInUser.gender,
     });
   }, []);
 
