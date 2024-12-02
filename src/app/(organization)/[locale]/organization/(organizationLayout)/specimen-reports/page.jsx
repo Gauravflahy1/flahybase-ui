@@ -9,7 +9,7 @@ import Image from "next/image";
 
 export default function PatientsPage() {
     const [data, setData] = useState([]);
-    const [searchSpecimens, setSearchSpecimens] = useState("");
+    // const [searchSpecimens, setSearchSpecimens] = useState("");
     const [loading, setLoading] = useState(false);
     const [pageSize, setPageSize] = useState(10);
     const [pageIndex, setPageIndex] = useState(1);
@@ -24,7 +24,7 @@ export default function PatientsPage() {
         try {
             // const response = await labSpecimenReports();
             const response = await fetchWrapper(
-                `/api/report/report-list?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}`
+                `/api/report/report-list?page=${pageIndex}&limit=${pageSize}`
             );
             setTotalRecords(response?.meta?.total ?? 0)
             setData(response?.data);
@@ -108,7 +108,7 @@ export default function PatientsPage() {
                 <TableComponent
                     columns={specimenColumns}
                     data={data ?? []}
-                    searchTerm={searchSpecimens}
+                    // searchTerm={searchSpecimens}
                     showPagination={true}
                     loading={loading}
                     pageSize={pageSize}
