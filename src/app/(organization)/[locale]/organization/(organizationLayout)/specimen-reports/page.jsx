@@ -69,7 +69,7 @@ export default function PatientsPage() {
 
         },
         {
-            Header: "Customer/Flahy ID", accessor: "flahybase_id",
+            Header: "Specimen ID", accessor: "specimen_id",
             Cell: ({ value }) => value || "--",
         },
         {
