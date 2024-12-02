@@ -10,37 +10,7 @@ import downloadWrapper from "@/api/downloadReport";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import { downloadBlob } from "@/utils/functions/downloadFile";
 
-const latestReadyReportsColumns = [
-  {
-    Header: "Phone Number",
-    accessor: "phone",
-    Cell: ({ value }) => value || "--",
-  },
-  {
-    Header: "Source ID",
-    accessor: "id",
-    Cell: ({ value }) => value || "--",
-  },
-  {
-    Header: "Name",
-    accessor: "fileName",
-    Cell: ({ value }) => value || "--",
-  },
-  {
-    Header: "Date",
-    accessor: "createdAt",
-    Cell: ({ value }) => formatDateToDDMMYYYY(value) || "--",
-  },
-  {
-    Header: "Action",
-    accessor: "action",
-    Cell: () => (
-      <a href="#" className="text-green-600">
-        Download Report
-      </a>
-    ),
-  },
-];
+
 
 
 export default function DashboardPage() {
@@ -58,10 +28,10 @@ export default function DashboardPage() {
     fetchDashboard();
   }, []);
 
-  const pendingReportsColumns = [
+  const latestReadyReportsColumns = [
     {
-      Header: "Phone Number",
-      accessor: "phone",
+      Header: "Name",
+      accessor: "first_name",
       Cell: ({ value }) => value || "--",
     },
     {
@@ -70,8 +40,8 @@ export default function DashboardPage() {
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Name",
-      accessor: "fileName",
+      Header: "Specimen ID",
+      accessor: "specimen_id",
       Cell: ({ value }) => value || "--",
     },
     {
@@ -88,6 +58,38 @@ export default function DashboardPage() {
         </button>
       ),
     },
+  ];
+
+  const pendingReportsColumns = [
+    {
+      Header: "Name",
+      accessor: "first_name",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Source ID",
+      accessor: "lab_sample_id",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Specimen ID",
+      accessor: "specimen_id",
+      Cell: ({ value }) => value || "--",
+    },
+    {
+      Header: "Date",
+      accessor: "createdAt",
+      Cell: ({ value }) => formatDateToDDMMYYYY(value) || "--",
+    },
+    // {
+    //   Header: "Action",
+    //   accessor: "action",
+    //   Cell: ({ row }) => (
+    //     row.original.file_name && <button onClick={() => handleDownloadReport(row.original)} className="text-green-600">
+    //       Download Report
+    //     </button>
+    //   ),
+    // },
   ];
 
   const fetchDashboard = async () => {
