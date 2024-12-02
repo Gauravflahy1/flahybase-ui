@@ -87,7 +87,6 @@ export const getPreviousWeekDates = () => {
 export const getCurrentMonthDates = () => {
   const today = new Date(); // This ensures 'today' is the system's current date.
   const startOfMonth = new Date(today.getFullYear(), today.getMonth(), 1); // First day of the current month
-  console.log('startOfMonth', startOfMonth)
   const endOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0); // Last day of the current month
   return { start: formatDate(startOfMonth), end: formatDate(endOfMonth) };
 };
