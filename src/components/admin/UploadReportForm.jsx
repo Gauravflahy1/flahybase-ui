@@ -536,12 +536,11 @@ export default function UploadTestReportForm({
               )}
             </label>
           </div>
-          {personalInfoFormik.touched.file &&
-            personalInfoFormik.errors.file && (
-              <div className="text-red-500 text-xs font-medium !mt-1">
-                {personalInfoFormik.errors.file}
-              </div>
-            )}
+          {personalInfoFormik.errors.file && (
+            <div className="text-red-500 text-xs font-medium !mt-1">
+              {personalInfoFormik.errors.file}
+            </div>
+          )}
           {/* Buttons */}
           <div className="w-full flex justify-end gap-5 mt-6 pt-3 flex-wrap sm:flex-nowrap">
             <button
