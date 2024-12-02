@@ -137,17 +137,17 @@ export default function Dashboard() {
   const reportColumns = [
     {
       Header: `${reportColumnsT("reports")}`,
-      accessor: "fileName",
+      accessor: "file_name",
       Cell: ({ value }) => value || "--",
     },
     {
       Header: `${reportColumnsT("date")}`,
-      accessor: "createdAt",
+      accessor: "created_at",
       Cell: ({ value }) => (value ? formatDate(value) : "--"),
     },
     {
       Header: `${reportColumnsT("specimenID")}`,
-      accessor: "specimenId",
+      accessor: "specimen_id",
       Cell: ({ value }) => value || "--",
     },
     {
