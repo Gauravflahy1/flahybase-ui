@@ -36,10 +36,10 @@ export default function MyData() {
 
   // columns for my data list table
   const columns = [
-    { Header: "Reports", accessor: "fileName" },
+    { Header: "Reports", accessor: "file_name" },
     {
       Header: "Date",
-      accessor: "createdAt",
+      accessor: "created_at",
       Cell: ({ value }) => formatDateToDDMMYYYY(value) || "--",
     },
     {
@@ -62,7 +62,7 @@ export default function MyData() {
           </button>
           {popupVisible === row.index && (
             <div className="absolute right-0 mt-1 w-32 bg-white border shadow rounded">
-              {row.original.fileName && (
+              {row.original.file_name && (
                 <button
                   onClick={() => handleDownloadReport(row.original)}
                   className="block w-full px-4 py-2 text-left hover:bg-gray-100"
@@ -107,10 +107,9 @@ export default function MyData() {
       setLoading(false);
     }
   };
-
   // handle filtered data  serached by name
   const filteredData = (myDataList ?? []).filter((item) =>
-    item?.fileName?.toLowerCase()?.includes(searchTerm.toLowerCase())
+    item?.file_name?.toLowerCase()?.includes(searchTerm.toLowerCase())
   );
 
   // functions for download report
@@ -168,7 +167,6 @@ export default function MyData() {
   const handlePageChange = (newPageIndex) => {
     setPageIndex(newPageIndex + 1);
   };
-
   return (
     <div className="p-4">
       <HeaderWithBackButton heading={" My Data"} displayAddReport={true} />

@@ -55,7 +55,7 @@ export default async function RootLayout({ children, params }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider messages={messages} locale={locale || "en"}>
           <ToastProvider />
           <FirebaseMessaging />
           {children}

@@ -46,8 +46,7 @@ export default function LoginPage({ setReportLogin }) {
           toast.error(data.errors[0]?.message);
           return;
         }
-        if (data?.token && data?.user) {
-          setCookieInClient("auth_token", data?.token);
+        if (data?.user) {
           setCookieInClient("user", JSON.stringify(data?.user));
           setReportLogin(true);
         }
@@ -75,7 +74,9 @@ export default function LoginPage({ setReportLogin }) {
       <form onSubmit={formik.handleSubmit} className="space-y-4">
         <div className="text-left mb-3">
           <label className="text-13 font-semibold text-lightBlack">
-            {`${t("patientModule.reportId")}/${t("patientModule.phoneNumber")}`}
+            {`${t("patientModule.reportId")}/ ${t(
+              "patientModule.phoneNumber"
+            )}`}
           </label>
           <input
             type="text"
