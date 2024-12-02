@@ -133,7 +133,7 @@ export default function UploadTestReportForm({
           setShowUploadReportModal((prev) => !prev);
         })
         .catch((err) => {
-          console.log(err);
+          toast.error(err);
         });
     } catch (error) {
       toast.error(error || `${responseT("error.catchError")}`);
@@ -199,18 +199,16 @@ export default function UploadTestReportForm({
       toast.success(response.message);
       // Ensure response exists and set state accordingly
       if (data) {
-        const userInfo = data?.user?.users_info;
-
         // Use Formik's `setValues` to update form fields
         personalInfoFormik.setValues({
           ...personalInfoFormik.values,
-          first_name: userInfo?.first_name || "",
-          middle_name: userInfo?.middle_name || "",
-          last_name: userInfo?.last_name || "",
-          email: data?.user?.email || "",
-          contact: data?.user?.contact || "",
-          gender: userInfo?.gender || "",
-          cancerId: data?.sample?.cancerId || "",
+          first_name: data?.first_name || "",
+          middle_name: data?.middle_name || "",
+          last_name: data?.last_name || "",
+          email: data?.email || "",
+          contact: data?.contact || "",
+          gender: data?.gender || "",
+          cancerId: data?.cancerId || "",
           date_of_birth: data?.date_of_birth || "",
         });
         setReportId(data?.reportId);

@@ -141,7 +141,10 @@ export default function PatientsList() {
                     onClick={() => setPatientId(row.original.id)}
                     className="flex items-center w-full gap-2 px-2 py-2 text-left text-textRed hover:bg-gray-100 bg-white"
                   >
-                    <img src="/images/deleteIcon.svg" /> Delete
+                    <Image
+                      width={10}
+                      height={10}
+                      src="/images/deleteIcon.svg" /> Delete
                   </button>
                 </li>
               </ul>
