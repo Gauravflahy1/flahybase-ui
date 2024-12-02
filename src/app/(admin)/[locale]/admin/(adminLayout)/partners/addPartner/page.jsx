@@ -66,6 +66,7 @@ const AddNewPartner = () => {
             );
 
             if (data.errors) {
+                setIsLoading(false)
                 toast.error(data.errors[0]?.message);
                 return;
             }
