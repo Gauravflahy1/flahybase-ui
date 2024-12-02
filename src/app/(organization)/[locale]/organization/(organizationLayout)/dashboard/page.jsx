@@ -49,7 +49,7 @@ export default function DashboardPage() {
   const [pendingReportsData, setPendingReportsData] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [dashboardData, setDashboardData] = useState({
-    todaySample: 10,
+    todaySample: 0,
     totalReports: 0,
     totalPatients: 0,
   });
