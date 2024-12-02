@@ -24,11 +24,16 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
         const data = await fetchWrapper(`/api/user/get-cancer-types`);
         setCancerTypes(data?.data || []); // Handle undefined `data`
       } catch (error) {
-        console.error("Error fetching cancer types:", error);
+        toast.error(error?.message || "Error in fetching cancer types")
       }
     };
     fetchCancerTypes();
   }, []);
+
+  // Dynamically update `lookupFields` when `flahyID` changes
+  useEffect(() => {
+    setLookupFields(Boolean(flahyID.trim())); // Disable fields if `flahyID` has a value
+  }, [flahyID]);
 
   // Formik initial values and validation schema
   const formik = useFormik({
@@ -40,7 +45,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
       last_name: "",
       email: "",
       gender: "",
-      dob: "",
+      date_of_birth: "",
       description: "",
     },
     validationSchema: Yup.object({
@@ -52,7 +57,6 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
         setLoading(true);
         const payload = getValidPayload({
           ...values,
-          // report_type: lookupFields ? REPORT_TYPE.userAndReport : REPORT_TYPE.onlyReport,
           report_type: lookupFields ? REPORT_TYPE.onlyReport : REPORT_TYPE.userAndReport,
         });
         const data = await addLabsFlahyRecoveryOrder(payload);
@@ -65,6 +69,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
       }
     },
   });
+
   const handleLookup = async () => {
     try {
       // Ensure `flahyID` is valid
@@ -73,28 +78,35 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
       }
 
       // Await the `fetchWrapper` response
-      const { data } = await fetchWrapper(`/api/user/${flahyID}`);
-
+      const data = await fetchWrapper(`/api/user/${flahyID}`);
+      if (data.message || data.error) {
+        toast.error(data.message || response.errors[0]?.message || "An error occurred!");
+        return;
+      }
       // Ensure response exists and set state accordingly
-      if (data) {
+      if (data.data) {
+
+        // Reset form to ensure no pre-existing data remains
+        formik.resetForm();
+
         // Use Formik's `setValues` to update form fields
         formik.setValues({
-          lab_sample_id: data.lab_sample_id || '',
-          first_name: data.first_name || "",
-          cancer_id: data.cancer_id || "",
-          middle_name: data.middle_name || "",
-          last_name: data.last_name || "",
-          email: data.email || "",
-          gender: data.gender || "",
-          dob: data.date_of_birth || "",
-          description: data.description || "",
+          lab_sample_id: data.data.lab_sample_id || '',
+          first_name: data.data.first_name || "",
+          cancer_id: data.data.cancer_id || "",
+          middle_name: data.data.middle_name || "",
+          last_name: data.data.last_name || "",
+          email: data.data.email || "",
+          gender: data.data.gender || "",
+          date_of_birth: data.data.date_of_birth || "",
+          description: data.data.description || "",
         });
       }
       setLookupFields(true);
       toast.success('Flahy User details fetched successfully')
     } catch (error) {
       // Optionally, display an error message to the user
-      toast.success(error.message || 'Unable to fetch Flahy User details')
+      toast.error(error.message || 'Unable to fetch Flahy User details')
     }
   };
 
@@ -212,11 +224,11 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             />
 
             <InputField
-              name="dob"
+              name="date_of_birth"
               placeholder="Date of birth"
               type="date"
               disabled={lookupFields}
-              value={formik.values.dob}
+              value={formik.values.date_of_birth}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
             />
