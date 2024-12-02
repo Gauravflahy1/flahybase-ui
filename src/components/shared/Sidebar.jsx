@@ -52,7 +52,7 @@ export default function Sidebar({ menuOptions, className, setClassName }) {
           <Link
             key={item.title + index}
             href={item.path}
-            className={`menuItem flex items-center p-2 mb-4 rounded transition-colors duration-200 
+            className={` menuItem flex items-center p-2 mb-4 rounded transition-colors duration-200 
               ${
                 currentPath === item.path
                   ? "bg-white text-gray-800"
@@ -60,7 +60,7 @@ export default function Sidebar({ menuOptions, className, setClassName }) {
               }
               ${
                 currentPath.includes(item.path) &&
-                "bg-[#D8E8D4] hover:text-primary"
+                "bg-[#D8E8D4] hover:text-primary active-tab"
               }
               
               `}

@@ -58,7 +58,7 @@ export default function ProfileMenuLandingPage({
         </button>
       ) : (
         <button
-          className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen `}
+          className={`bg-white text-primary font-semibold p-2 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen `}
           onClick={handleLogin}
         >
           Login
