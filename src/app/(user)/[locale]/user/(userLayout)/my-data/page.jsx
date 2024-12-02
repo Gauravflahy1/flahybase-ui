@@ -173,7 +173,10 @@ export default function MyData() {
           <div className="flex gap-3 items-center bg-white rounded  text-black">
             <select
               value={selectedFilter}
-              onChange={(e) => setSelectedFilter(e.target.value)}
+              onChange={(e) => {
+                setSelectedFilter(e.target.value);
+                setPageIndex(1);
+              }}
               className="text-ms px-3 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none"
             >
               {weeklyFilterDropDownData.map((filter, index) => {

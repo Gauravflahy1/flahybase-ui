@@ -1,6 +1,6 @@
 import { adminApiRoutes } from "@/api/apiRoutes";
 import fetchWrapper from "@/api/fetchWrapper";
-import { getFirstLetter } from "@/utils/constants";
+import { getFirstLetter, userTypes } from "@/utils/constants";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { patientRoutes } from "@/utils/routes";
 import { useTranslations } from "next-intl";
@@ -11,6 +11,7 @@ import { toast } from "react-toastify";
 
 export default function ProfileMenu({ onLogout, onAccountSettings }) {
   const isLoggedInUser = getCookieInClient("auth_token");
+  const userType = getCookieInClient("user_type");
   const user = JSON.parse(getCookieInClient("user") || null);
   const t = useTranslations("Header");
   const menuRef = useRef(null);
@@ -76,15 +77,17 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
           <ul className="py-2">
             {isLoggedInUser && (
               <div>
-                <li className="">
-                  {" "}
-                  <div className=" text-sm font-medium text-textLight pt-1">
-                    <span>Customer ID: </span>
-                    <b className="text-primary  font-semibold">
-                      {user?.flahybase_id}
-                    </b>
-                  </div>
-                </li>
+                {userType === userTypes.user ? (
+                  <li className="">
+                    {" "}
+                    <div className=" text-sm font-medium text-textLight pt-1">
+                      <span>Customer ID: </span>
+                      <b className="text-primary  font-semibold">
+                        {user?.flahybase_id}
+                      </b>
+                    </div>
+                  </li>
+                ) : null}
                 <li className="border-b border-gray">
                   <button
                     onClick={() => {

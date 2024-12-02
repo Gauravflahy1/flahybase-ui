@@ -5,10 +5,7 @@ import TableComponent from "@/utils/Table"; // Update with the correct path
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
-import {
-  getCurrentWeekDates,
-  weekDataOptions,
-} from "@/utils/constants";
+import { getCurrentWeekDates, weekDataOptions } from "@/utils/constants";
 import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { toast } from "react-toastify";
@@ -126,13 +123,13 @@ export default function PatientsList() {
           </button> */}
           {/* {popupVisible === row.index && ( */}
           <div className="popover-custom -left-[2px] table-popover absolute p-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10">
-              <button
-                onClick={() => setPartnerId(row.original.id)}
-                className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100 bg-white"
-              >
-                Delete
-              </button>
-            </div>
+            <button
+              onClick={() => setPartnerId(row.original.id)}
+              className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100 bg-white"
+            >
+              Delete
+            </button>
+          </div>
           {/* )} */}
         </ActionMenu>
       ),
@@ -172,7 +169,10 @@ export default function PatientsList() {
           <div className="flex gap-4 items-center bg-white mb-4 text-black justify-between">
             <select
               value={selectedFilter}
-              onChange={(e) => setSelectedFilter(e.target.value)}
+              onChange={(e) => {
+                setSelectedFilter(e.target.value);
+                setPageIndex(1);
+              }}
               className="text-ms px-3 py-2 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer"
             >
               {weekDataOptions.map((item) => {
