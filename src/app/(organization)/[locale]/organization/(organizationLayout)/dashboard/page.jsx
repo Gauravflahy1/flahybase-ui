@@ -36,7 +36,7 @@ export default function DashboardPage() {
     },
     {
       Header: "Source ID",
-      accessor: "id",
+      accessor: "lab_sample_id",
       Cell: ({ value }) => value || "--",
     },
     {
