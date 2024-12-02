@@ -1,7 +1,7 @@
 "use client";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import InputField from "@/ui/form/InputField";
 import { useRouter } from "next/navigation";
 import { useFormik } from "formik";
@@ -12,15 +12,16 @@ import {
 } from "@/actions/userLogin/login";
 import { toast } from "react-toastify";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
-import { gender } from "@/utils/constants";
+import { activeTabs, gender } from "@/utils/constants";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { useTranslations } from "next-intl";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
+import dayjs from "dayjs";
 
 export default function AccountSettings() {
   const t = useTranslations("AdminAccountSettings");
-  const loggedInUser = JSON.parse(getCookieInClient("user"));
-  const [activeTab, setActiveTab] = useState("profile");
+  const loggedInUser = JSON.parse(getCookieInClient("user") || null);
+  const [activeTab, setActiveTab] = useState(activeTabs.profile);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
@@ -31,6 +32,12 @@ export default function AccountSettings() {
     confirmPassword: Yup.string()
       .required("Confirm password is required")
       .oneOf([Yup.ref("newPassword"), null], "Passwords must match"),
+  });
+
+  const validationSchemaProfile = Yup.object({
+    name: Yup.string().required("Name is required"),
+    phoneNumber: Yup.string().required("This field is required"),
+    customerId: Yup.string().required("This field is required"),
   });
 
   const formik = useFormik({
@@ -81,6 +88,7 @@ export default function AccountSettings() {
       dob: "",
       gender: "",
     },
+    validationSchema: validationSchemaProfile,
     onSubmit: async (values) => {
       setLoading(true);
       try {
@@ -117,15 +125,26 @@ export default function AccountSettings() {
     },
   });
 
+  useEffect(() => {
+    formikProfile.setValues({
+      ...formikProfile.values,
+      name: loggedInUser.first_name,
+      phoneNumber: loggedInUser.contact,
+      middleName: loggedInUser.middle_name,
+      dob: dayjs(loggedInUser.date_of_birth).format("YYYY-MM-DD"),
+      gender: loggedInUser.gender,
+    });
+  }, []);
+
   return (
     <div className="min-h-[calc(100vh-77px)]  bg-gray-100 p-4 flex flex-col justify-start">
-      <HeaderWithBackButton heading={" Account Setting"} />
+      <HeaderWithBackButton heading={t("heading")} />
       <div className="bg-white  rounded-lg min-h-[calc(100vh-197px)] ">
         <div className="pl-4 flex border-b border-[#F3F3F3] mb-4 color-lightBlack gap-5 font-medium">
           <button
-            onClick={() => setActiveTab("profile")}
+            onClick={() => setActiveTab(activeTabs.profile)}
             className={`text-center p-2 border-primary border-b-4 ${
-              activeTab === "profile"
+              activeTab === activeTabs.profile
                 ? ""
                 : "text-center p-2 border-transparent border-b-4"
             }`}
@@ -143,9 +162,9 @@ export default function AccountSettings() {
             </span>
           </button>
           <button
-            onClick={() => setActiveTab("change-password")}
+            onClick={() => setActiveTab(activeTabs.changePassword)}
             className={`text-center p-2 border-primary border-b-4${
-              activeTab === "change-password"
+              activeTab === activeTabs.changePassword
                 ? ""
                 : "text-center p-2 border-transparent border-b-4"
             }`}
@@ -165,7 +184,7 @@ export default function AccountSettings() {
         </div>
 
         <div className="p-4 flex-1">
-          {activeTab === "profile" && (
+          {activeTab === activeTabs.profile && (
             <form
               onSubmit={formikProfile.handleSubmit}
               className="grid grid-cols-1 md:grid-cols-2 gap-4"
@@ -177,6 +196,8 @@ export default function AccountSettings() {
                 value={formikProfile.values.name}
                 onChange={formikProfile.handleChange}
                 onBlur={formikProfile.handleBlur}
+                error={formikProfile.errors.name}
+                touched={formikProfile.touched.name}
               />
               <InputField
                 label="Middle Name"
@@ -185,23 +206,30 @@ export default function AccountSettings() {
                 value={formikProfile.values.middleName}
                 onChange={formikProfile.handleChange}
                 onBlur={formikProfile.handleBlur}
+                error={formikProfile.errors.middleName}
+                touched={formikProfile.touched.middleName}
               />
               <InputField
                 label="Phone Number"
                 name="phoneNumber"
                 type="text"
+                disabled
                 value={formikProfile.values.phoneNumber}
                 onChange={formikProfile.handleChange}
                 onBlur={formikProfile.handleBlur}
+                error={formikProfile.errors.phoneNumber}
+                touched={formikProfile.touched.phoneNumber}
               />
-              <InputField
+              {/* <InputField
                 name="customerId"
                 label="Customer Id"
                 type="text"
                 value={formikProfile.values.customerId}
                 onChange={formikProfile.handleChange}
                 onBlur={formikProfile.handleBlur}
-              />
+                error={formikProfile.errors.customerId}
+                touched={formikProfile.touched.customerId}
+              /> */}
               <InputField
                 label="Date of Birth"
                 name="dob"
@@ -209,6 +237,8 @@ export default function AccountSettings() {
                 value={formikProfile.values.dob}
                 onChange={formikProfile.handleChange}
                 onBlur={formikProfile.handleBlur}
+                error={formikProfile.errors.dob}
+                touched={formikProfile.touched.dob}
               />
               <div>
                 <label
@@ -223,13 +253,18 @@ export default function AccountSettings() {
                   value={formikProfile.values.gender}
                   onChange={formikProfile.handleChange}
                   onBlur={formikProfile.handleBlur}
+                  error={formikProfile.errors.gender}
+                  touched={formikProfile.touched.gender}
                   className="font-medium text-sm border py-[11px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none bg-white"
                 >
+                  <option className="display-style" value={""} disabled>
+                    {"Select gender"}
+                  </option>
                   {gender.map((item) => {
                     return (
                       <option
                         className="display-style"
-                        key={item}
+                        key={`${item}-gender`}
                         value={item.value}
                       >
                         {item.label}
@@ -246,7 +281,7 @@ export default function AccountSettings() {
             </form>
           )}
 
-          {activeTab === "change-password" && (
+          {activeTab === activeTabs.changePassword && (
             <form
               onSubmit={formik.handleSubmit}
               className="grid grid-cols-1 md:grid-cols-2 gap-4"

@@ -57,6 +57,7 @@ export default function Header() {
     } else if (userType === "organization") {
       setShowFlahyRecoveryModal((prev) => !prev);
     }
+    router.refresh()
   };
 
   const handleAccountSettings = () =>

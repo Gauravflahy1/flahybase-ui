@@ -81,12 +81,9 @@ const LandingPage = () => {
         <header className="header">
           <div className="container flex justify-between items-center">
             <div className="logo">
-              <img src="/images/flahybase-logo.svg" alt="FlahyRecovery" />              
+              <img src="/images/flahybase-logo.svg" alt="FlahyRecovery" />
             </div>
-            <ProfileMenuLandingPage
-              onLogout={handleLogout}
-              onAccountSettings={handleAccountSettings}
-            />
+            <ProfileMenuLandingPage onLogout={handleLogout} />
           </div>
         </header>
 

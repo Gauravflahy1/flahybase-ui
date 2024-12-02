@@ -8,7 +8,7 @@ import { downloadApi, patientApiRoutes } from "@/api/apiRoutes";
 import Image from "next/image";
 import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
-import { weekFilterData } from "@/utils/constants";
+import { getCurrentWeekDates, weekFilterData } from "@/utils/constants";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import { downloadBlob } from "@/utils/functions/downloadFile";
@@ -27,7 +27,9 @@ export default function MyData() {
   const [myDataList, setMyDataList] = useState([]);
   const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
   const [reportId, setReportId] = useState(null);
-  const [selectedFilter, setSelectedFilter] = useState(t(""));
+  const [selectedFilter, setSelectedFilter] = useState(
+    JSON.stringify(getCurrentWeekDates())
+  );
   const [pageSize, setPageSize] = useState(10);
   const [pageIndex, setPageIndex] = useState(1);
   const [totalRecords, setTotalRecords] = useState(0);
@@ -81,8 +83,10 @@ export default function MyData() {
   const fetchMyData = async () => {
     try {
       setLoading(true);
+      const { start, end } = JSON.parse(selectedFilter || "");
+
       const response = await fetchWrapper(
-        `${patientApiRoutes.myData}?page=${pageIndex}&limit=${pageSize}`
+        `${patientApiRoutes.myData}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}`
       );
       const { data, message, meta } = await response;
       if (data.length > 0) {
@@ -135,12 +139,16 @@ export default function MyData() {
           method: "DELETE",
         }
       );
-      const myDataClone = [...myDataList];
+      const myDataClone = [...filteredData];
       const findIndexToBeDeleted = myDataClone.findIndex(
         (report) => report.id === reportId
       );
       if (findIndexToBeDeleted > -1) {
         // only splice array when item is found
+        if (filteredData.length === 1 && pageIndex > 1) {
+          setPageIndex((prev) => prev - 1);
+        }
+
         myDataClone.splice(findIndexToBeDeleted, 1); // 2nd parameter means remove one item only
       }
       setMyDataList(myDataClone);
@@ -165,7 +173,10 @@ export default function MyData() {
           <div className="flex gap-3 items-center bg-white rounded  text-black">
             <select
               value={selectedFilter}
-              onChange={(e) => setSelectedFilter(e.target.value)}
+              onChange={(e) => {
+                setSelectedFilter(e.target.value);
+                setPageIndex(1);
+              }}
               className="text-ms px-3 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none"
             >
               {weeklyFilterDropDownData.map((filter, index) => {

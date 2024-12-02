@@ -38,9 +38,10 @@ export default function UploadTestReportForm({
 
   // Validation schema for Personal Info Form
   const personalInfoValidationSchema = Yup.object({
-    specimenId: Yup.string().required(`${t("validation.specimenId")}`),
-    first_name: Yup.string().required(`${t("validation.firstName")}`),
-    last_name: Yup.string().required(`${t("validation.lastName")}`),
+    specimenId: Yup.string().trim().required(`${t("validation.specimenId")}`),
+    first_name: Yup.string().max(50).required(`${t("validation.firstName")}`),
+    last_name: Yup.string().max(50).required(`${t("validation.lastName")}`),
+    middle_name: Yup.string().max(50),
     email: Yup.string()
       .email(`${t("validation.email.invalid")}`)
       .required(`${t("validation.email.required")}`),
@@ -97,7 +98,7 @@ export default function UploadTestReportForm({
     const { cancerId, specimenId, ...filterValues } = values;
     //convert pdf to base64
     const base64Files = await Promise.all(files.map(fileToBase64));
-    const file = files[0].type.includes('pdf') ? files[0] : base64Files[0];
+    const file = files[0].type.includes("pdf") ? files[0] : base64Files[0];
     try {
       let formData = new FormData();
       formData.append("contact", filterValues.contact);
@@ -107,7 +108,8 @@ export default function UploadTestReportForm({
       formData.append("first_name", filterValues.first_name);
       formData.append("gender", filterValues.gender);
       formData.append("last_name", filterValues.last_name);
-      filterValues.middle_name && formData.append("middle_name", filterValues.middle_name);
+      filterValues.middle_name &&
+        formData.append("middle_name", filterValues.middle_name);
       formData.append("push_notification", false);
       formData.append("cancer_id", cancerId);
       if (loadingSave) {
@@ -147,7 +149,7 @@ export default function UploadTestReportForm({
   const updateReport = async (values) => {
     try {
       const base64Files = await Promise.all(files.map(fileToBase64));
-      const file = files[0].type.includes('pdf') ? files[0] : base64Files[0];
+      const file = files[0].type.includes("pdf") ? files[0] : base64Files[0];
       const formdata = new FormData();
       formdata.append("file", file);
       formdata.append("report_type", REPORT_TYPE.onlyReport);
@@ -162,12 +164,11 @@ export default function UploadTestReportForm({
           },
         }
       );
-      const data = await response.json()
+      const data = await response.json();
       if (data.errors) {
-        toast.error(data.errors[0].message)
-        return
+        toast.error(data.errors[0].message);
+        return;
       }
-
     } catch (error) {
       toast.error(error || `${responseT("error.catchError")}`);
     }
@@ -180,11 +181,14 @@ export default function UploadTestReportForm({
     },
     validationSchema: personalInfoValidationSchema,
     onSubmit: (values) => {
-      !specimen?.specimenId && !disableInputs ? createReport(values) : updateReport(values);
+      !specimen?.specimenId && !disableInputs
+        ? createReport(values)
+        : updateReport(values);
     },
   });
 
   const handleLookup = async () => {
+    setLoading(true);
     const specimenId = specimen
       ? specimen?.specimenId
       : personalInfoFormik.values.specimenId;
@@ -201,7 +205,7 @@ export default function UploadTestReportForm({
       const data = response.data;
       if (response.errors) {
         setLookupFields(false);
-        setDisableInputs(false)
+        setDisableInputs(false);
         personalInfoFormik.setValues({
           ...personalInfoFormik.values,
           first_name: "",
@@ -217,7 +221,7 @@ export default function UploadTestReportForm({
         return;
       }
       toast.success(response.message);
-      setDisableInputs(true)
+      setDisableInputs(true);
       // Ensure response exists and set state accordingly
       if (data) {
         // Use Formik's `setValues` to update form fields
@@ -238,6 +242,8 @@ export default function UploadTestReportForm({
     } catch (error) {
       // Optionally, display an error message to the user
       toast.error(error.message || "Unable to fetch Flahy User details");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -293,57 +299,57 @@ export default function UploadTestReportForm({
                 placeholder={t("specimenIdPlaceholder")}
                 value={personalInfoFormik.values.specimenId}
                 onChange={personalInfoFormik.handleChange}
-                onBlur={personalInfoFormik.handleBlur}
+              onBlur={personalInfoFormik.handleBlur}
               />
             </div>
             <div className="flex items-end">
-              <SecondaryButton type="button" onClick={handleLookup}>
-                {t("lookUp")}
+              <SecondaryButton disabled={loading} type="button" onClick={handleLookup}>
+                {loading ? <CircularProgressLoader /> : `${t("lookUp")}`}
               </SecondaryButton>
             </div>
           </div>
-          {personalInfoFormik.errors.specimenId && (
+          {personalInfoFormik.touched.specimenId && personalInfoFormik.errors.specimenId && (
             <div className="text-red-500 text-xs font-medium !mt-1">
               {personalInfoFormik.errors.specimenId}
             </div>
           )}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <Select
-                name="cancerId"
-                label={t("cancerType")}
-                disabled={lookupFields || disableInputs}
-                options={cancerTypes?.map((item) => {
-                  return { label: item.name, value: item.id };
-                })}
-                value={personalInfoFormik.values.cancerId}
-                onChange={personalInfoFormik.handleChange}
-                onBlur={personalInfoFormik.handleBlur}
-              />
-              {personalInfoFormik.errors.cancerId && (
-                <div className="text-red-500 text-xs font-medium mt-1">
-                  {personalInfoFormik.errors.cancerId}
-                </div>
-              )}
-            </div>
-            <div>
-              <InputField
-                name="email"
-                label={t("email")}
-                placeholder={t("email")}
-                type="email"
-                disabled={lookupFields || disableInputs}
-                value={personalInfoFormik.values.email}
-                onChange={personalInfoFormik.handleChange}
-                onBlur={personalInfoFormik.handleBlur}
-              />
-              {personalInfoFormik.errors.email && (
-                <div className="text-red-500 text-xs font-medium mt-1">
-                  {personalInfoFormik.errors.email}
-                </div>
-              )}
-            </div>
+       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <Select
+              name="cancerId"
+              label={t("cancerType")}
+              disabled={lookupFields || disableInputs}
+              options={cancerTypes?.map((item) => {
+                return { label: item.name, value: item.id };
+              })}
+              value={personalInfoFormik.values.cancerId}
+              onChange={personalInfoFormik.handleChange}
+              onBlur={personalInfoFormik.handleBlur}
+            />
+            {personalInfoFormik.touched.cancerId &&  personalInfoFormik.errors.cancerId && (
+              <div className="text-red-500 text-xs font-medium mt-1">
+                {personalInfoFormik.errors.cancerId}
+              </div>
+            )}
           </div>
+          <div>
+            <InputField
+              name="email"
+              label={t("email")}
+              placeholder={t("email")}
+              type="email"
+              disabled={lookupFields || disableInputs}
+              value={personalInfoFormik.values.email}
+              onChange={personalInfoFormik.handleChange}
+              onBlur={personalInfoFormik.handleBlur}
+            />
+            {personalInfoFormik.touched.email && personalInfoFormik.errors.email && (
+              <div className="text-red-500 text-xs font-medium mt-1">
+                {personalInfoFormik.errors.email}
+              </div>
+            )}
+          </div>
+        </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <div className="block text-sm font-medium text-lightBlack pb-2">
@@ -362,7 +368,7 @@ export default function UploadTestReportForm({
                   onBlur={personalInfoFormik.handleBlur}
                 />
               </div>
-              {personalInfoFormik.errors.contact && (
+              {personalInfoFormik.touched.contact && personalInfoFormik.errors.contact && (
                 <div className="text-red-500 text-xs font-medium mt-1">
                   {personalInfoFormik.errors.contact}
                 </div>
@@ -379,7 +385,7 @@ export default function UploadTestReportForm({
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
-              {personalInfoFormik.errors.first_name && (
+              {personalInfoFormik.touched.first_name && personalInfoFormik.errors.first_name && (
                 <div className="text-red-500 text-xs font-medium mt-1">
                   {personalInfoFormik.errors.first_name}
                 </div>
@@ -396,6 +402,10 @@ export default function UploadTestReportForm({
                 disabled={lookupFields || disableInputs}
                 type="text"
               />
+              {personalInfoFormik.touched.middle_name && personalInfoFormik.errors.middle_name && (
+                <div className="text-red-500 text-xs font-medium mt-1">
+                  {personalInfoFormik.errors.middle_name}
+                </div>)}
             </div>
             <div>
               <InputField
@@ -408,7 +418,7 @@ export default function UploadTestReportForm({
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
-              {personalInfoFormik.errors.last_name && (
+              {personalInfoFormik.touched.last_name && personalInfoFormik.errors.last_name && (
                 <div className="text-red-500 text-xs font-medium mt-1">
                   {personalInfoFormik.errors.last_name}
                 </div>
@@ -427,7 +437,7 @@ export default function UploadTestReportForm({
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
-              {personalInfoFormik.errors.gender && (
+              {personalInfoFormik.touched.gender && personalInfoFormik.errors.gender && (
                 <div className="text-red-500 text-xs font-medium mt-1">
                   {personalInfoFormik.errors.gender}
                 </div>
@@ -447,7 +457,7 @@ export default function UploadTestReportForm({
                 className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
               />
 
-              {personalInfoFormik.errors.date_of_birth && (
+              {personalInfoFormik.touched.date_of_birth && personalInfoFormik.errors.date_of_birth && (
                 <div className="text-red-500 text-xs font-medium mt-1">
                   {personalInfoFormik.errors.date_of_birth}
                 </div>
@@ -495,7 +505,7 @@ export default function UploadTestReportForm({
               )}
             </label>
           </div>
-          {personalInfoFormik.errors.file && (
+          {personalInfoFormik.touched.file && personalInfoFormik.errors.file && (
             <div className="text-red-500 text-xs font-medium !mt-1">
               {personalInfoFormik.errors.file}
             </div>
@@ -511,8 +521,11 @@ export default function UploadTestReportForm({
                 setPushNotification(false);
                 personalInfoFormik.handleSubmit();
               }}
-              className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingNotify || loading ? "opacity-50 cursor-not-allowed" : ""
-                }`}
+              className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${
+                lookupFields || loadingNotify || loading
+                  ? "opacity-50 cursor-not-allowed"
+                  : ""
+              }`}
             >
               {loading ? <CircularProgressLoader /> : t("save")}
             </button>
@@ -527,10 +540,11 @@ export default function UploadTestReportForm({
                 setPushNotification(true);
                 personalInfoFormik.handleSubmit();
               }}
-              className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingSave || loading
-                ? "opacity-50 cursor-not-allowed"
-                : ""
-                }`}
+              className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${
+                lookupFields || loadingSave || loading
+                  ? "opacity-50 cursor-not-allowed"
+                  : ""
+              }`}
             >
               {loadingNotify ? (
                 <CircularProgressLoader color="green" />
