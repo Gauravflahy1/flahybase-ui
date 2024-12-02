@@ -26,7 +26,6 @@ export default function PatientsPage() {
             const response = await fetchWrapper(
                 `/api/report/report-list?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}`
             );
-            console.log({ reports: response })
             setTotalRecords(response?.meta?.total ?? 0)
             setData(response?.data);
         } catch (error) {
@@ -89,7 +88,7 @@ export default function PatientsPage() {
             <div className='p-4 bg-white rounded-lg min-h-[calc(100vh-232px)]'>
                 <div className='flex justify-end items-center mb-4'>
 
-                    <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
+                    {/* <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
                         <Image
                             src="/images/search.svg"
                             alt="search-icon"
@@ -103,7 +102,7 @@ export default function PatientsPage() {
                             onChange={(e) => setSearchSpecimens(e.target.value)}
                             className='w-full text-base pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-black'
                         />
-                    </div>
+                    </div> */}
 
                 </div>
                 <TableComponent

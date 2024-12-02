@@ -55,13 +55,15 @@ export default function PatientsPage() {
       // const response = await labPatients()
       const response = await fetchWrapper(
         `/api/lab/all-patient?page=${pageIndex}&limit=${pageSize}`
-    );
-    console.log({totalRecords})
-    console.log({response}, {totalRecords})
+      );
+      if (response?.errors) {
+        toast.error(response?.errors?.[0]?.message || error.message || "An error occurred!");
+        return;
+      }
       setData(response?.data)
       setTotalRecords(response?.meta?.total ?? 0)
     } catch (error) {
-      console.log("Error during fetchPatients:", error); // Handle any errors
+      toast.errror(error.message || "An error occurred!")
     } finally {
       setLoading(false)
     }
@@ -105,7 +107,7 @@ export default function PatientsPage() {
           </div> */}
 
         </div>
-        
+
         <TableComponent
           columns={patientsColumns}
           data={data ?? []}

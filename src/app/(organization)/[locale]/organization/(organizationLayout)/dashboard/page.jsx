@@ -82,7 +82,7 @@ export default function DashboardPage() {
     {
       Header: "Action",
       accessor: "action",
-      Cell: ({row}) => (
+      Cell: ({ row }) => (
         <button onClick={() => handleDownloadReport(row.original)} className="text-green-600">
           Download Report
         </button>
@@ -94,7 +94,6 @@ export default function DashboardPage() {
     setLoading(true);
     try {
       const response = await fetchWrapper(`/api/lab/dashboard`);
-      console.log({ dashboard:response })
       if (response?.errors) {
         toast.error(response?.errors?.[0]?.message || error.message || "An error occurred!");
         return;
@@ -116,12 +115,10 @@ export default function DashboardPage() {
 
 
   const handleDownloadReport = async (path) => {
-    console.log({path})
     try {
       const response = await downloadWrapper(
         `${adminApiRoutes.downloadReport}/${path?.id}`
       );
-      console.log({response}, "download report")
       // Convert the response to a Blob
       const blob = await response.blob();
       downloadBlob(blob, path.first_name);
@@ -235,7 +232,6 @@ export default function DashboardPage() {
             columns={pendingReportsColumns}
             data={pendingReportsData}
             searchTerm={searchTerm}
-            pageSize={10}
             showPagination={false}
             loading={loading}
           />

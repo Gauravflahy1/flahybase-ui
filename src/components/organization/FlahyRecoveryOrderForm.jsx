@@ -122,7 +122,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             <div className='col-span-2 mb-4 md:mb-0'>
               <InputField
                 type="text"
-                placeholder="Enter Patient Phone Number/Flahy ID"
+                placeholder="Patient Phone Number/Flahy ID"
                 className="flex-1 border border-gray-300 p-2 rounded-md mr-4"
                 onChange={(e) => setFlahyID(e.target.value)}
                 value={flahyID}
