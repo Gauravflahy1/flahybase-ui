@@ -35,6 +35,7 @@ export default function LoginPage({ setReportLogin }) {
         const data = await checkLoginType(reportIdOrPhone);
         if (data?.loginType) {
           if (data.loginType == loginType.otp) {
+            toast.success(`OTP sent successfully : ${data.otp} `);
             setCookieInClient("login_user_id", reportIdOrPhone);
             router.push(patientRoutes.verifyOtp);
             return;

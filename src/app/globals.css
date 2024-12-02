@@ -32,6 +32,7 @@ input,
 }
 .admin-sidebar {
   width: 244px;
+  min-width: 244px;
   position: relative;
   padding: 0 0 17px 0;
   transition: all 0.35s ease-in-out;
@@ -182,7 +183,7 @@ nav .menuItem {
   left: 12px;
 }
 .menuItem.active-tab span {
-  color: #3B8C27;
+  color: #3b8c27;
 }
 .table-responsive table thead th:nth-last-child(1), .table-responsive table tbody td:nth-last-child(1) {
   text-align: center;

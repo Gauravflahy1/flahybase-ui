@@ -23,9 +23,18 @@ export const userTypes = {
 
 export const weekFilterData = (t) => {
   return [
-    { label: t("AdminPatients.selectOptions.currentWeek"), value: 1 },
-    { label: t("AdminPatients.selectOptions.previousWeek"), value: 2 },
-    { label: t("AdminPatients.selectOptions.currentMonth"), value: 3 },
+    {
+      label: t("AdminPatients.selectOptions.currentWeek"),
+      value: JSON.stringify(getCurrentWeekDates()),
+    },
+    {
+      label: t("AdminPatients.selectOptions.previousWeek"),
+      value: JSON.stringify(getPreviousWeekDates()),
+    },
+    {
+      label: t("AdminPatients.selectOptions.currentMonth"),
+      value: JSON.stringify(getCurrentMonthDates()),
+    },
 
     ,
   ];
@@ -55,8 +64,8 @@ export const REPORT_TYPE = {
 
 export const formatDate = (date) => {
   const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
   return `${year}-${month}-${day}`;
 };
 
@@ -106,3 +115,10 @@ export const weekDataOptions = [
     value: JSON.stringify(getCurrentMonthDates()),
   },
 ];
+
+export const getFirstLetter = (name) => {
+  if (name && typeof name === "string") {
+    return name.trim().charAt(0).toUpperCase();
+  }
+  return ""; // Return an empty string if the input is invalid
+};

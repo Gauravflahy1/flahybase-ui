@@ -1,7 +1,6 @@
 "use client";
 import { patientApiRoutes } from "@/api/apiRoutes";
 
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useState } from "react";
 import CaptureShot from "./CaptureShot";

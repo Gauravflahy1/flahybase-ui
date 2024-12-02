@@ -23,7 +23,7 @@ const InputField = ({
         value={value}
         onChange={onChange}
         onBlur={onBlur}
-        placeholder={`Enter ${placeholder ? placeholder : name}`}
+        placeholder={`Enter ${placeholder ? placeholder : label}`}
         className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
         disabled={disabled}
       />

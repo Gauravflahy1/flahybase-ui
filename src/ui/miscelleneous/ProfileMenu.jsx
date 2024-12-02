@@ -1,5 +1,6 @@
 import { adminApiRoutes } from "@/api/apiRoutes";
 import fetchWrapper from "@/api/fetchWrapper";
+import { getFirstLetter } from "@/utils/constants";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { patientRoutes } from "@/utils/routes";
 import { useTranslations } from "next-intl";
@@ -9,7 +10,8 @@ import React, { useState, useRef, useEffect } from "react";
 import { toast } from "react-toastify";
 
 export default function ProfileMenu({ onLogout, onAccountSettings }) {
-  const loggedInUser = getCookieInClient("auth_token");
+  const isLoggedInUser = getCookieInClient("auth_token");
+  const user = JSON.parse(getCookieInClient("user") || null);
   const t = useTranslations("Header");
   const menuRef = useRef(null);
   const router = useRouter();
@@ -24,8 +26,8 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
     }
   };
   useEffect(() => {
-    fetchUserDetails()
-  }, [])
+    fetchUserDetails();
+  }, []);
 
   useEffect(() => {
     document.addEventListener("mousedown", handleClickOutside);
@@ -54,17 +56,11 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
         className="rounded-full bg-white focus:outline-none h-[52px] w-[92px] border border-[#D8E8D4] p-[6px]"
       >
         <div className="flex bg-white justify-between items-center rounded-xl w-full">
-          {userData?.name ?
-            <div className="flex justify-center items-center bg-black text-white w-9 h-9 rounded-full">
-              {firstLetter}
-            </div> :
-            <Image
-              src={"/profileIcon.png"}
-              alt="profile"
-              width={34}
-              height={34}
-              className="w-9 h-9"
-            />}
+          <div className="flex items-center gap-3 ">
+            <span className="text-base font-bold min-w-10 w-10 h-10 rounded-full flex justify-center items-center bg-[#75BAD8] text-white leading-7">
+              {getFirstLetter(user?.name)}
+            </span>
+          </div>
           <Image
             src={"/setting.svg"}
             alt="settings"
@@ -78,29 +74,40 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
       {isOpen && (
         <div className="popover-custom absolute px-3 right-0 mt-2 w-[253px] bg-white rounded-md shadow-lg border border-gray">
           <ul className="py-2">
-            {loggedInUser && (
-              <li className="border-b border-gray">
-                <button
-                  onClick={() => {
-                    setIsOpen(false)
-                    onAccountSettings()
-                  }}
-                  className="flex items-center py-3 text-sm font-medium text-textLight hover:bg-gray-100 w-full text-left"
-                >
-                  <Image
-                    src="/accountSettings.svg"
-                    alt="Account Settings Icon"
-                    width={15}
-                    height={15}
-                    className="mr-2"
-                  />
-                  {t("accountSettings")}
-                </button>
-              </li>
+            {isLoggedInUser && (
+              <div>
+                <li className="">
+                  {" "}
+                  <div className=" text-sm font-medium text-textLight pt-1">
+                    <span>Customer ID: </span>
+                    <b className="text-primary  font-semibold">
+                      {user?.flahybase_id}
+                    </b>
+                  </div>
+                </li>
+                <li className="border-b border-gray">
+                  <button
+                    onClick={() => {
+                      setIsOpen(false);
+                      onAccountSettings();
+                    }}
+                    className="flex items-center py-3 text-sm font-medium text-textLight hover:bg-gray-100 w-full text-left"
+                  >
+                    <Image
+                      src="/accountSettings.svg"
+                      alt="Account Settings Icon"
+                      width={15}
+                      height={15}
+                      className="mr-2"
+                    />
+                    {t("accountSettings")}
+                  </button>
+                </li>
+              </div>
             )}
             <li>
               <button
-                onClick={loggedInUser ? onLogout : handleLogin}
+                onClick={isLoggedInUser ? onLogout : handleLogin}
                 className="flex items-center py-2 text-sm font-medium text-textLight hover:bg-gray-100 w-full text-left"
               >
                 <Image
@@ -111,7 +118,7 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
                   className="mr-2"
                 />
 
-                {loggedInUser ? t("logout") : "login"}
+                {isLoggedInUser ? t("logout") : "login"}
               </button>
             </li>
           </ul>
