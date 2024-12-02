@@ -13,6 +13,7 @@ import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { useRouter } from "next/navigation";
 import { labRoutes } from "@/utils/routes";
 import { useTranslations } from "next-intl";
+import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 
 // Form validation schema
 const validationSchema = Yup.object({
@@ -48,22 +49,7 @@ export default function LoginPage() {
           toast.error(data.errors[0]?.message);
           return;
         }
-console.log({data})
         // Check for 2FA setup
-        // if (data.is2FaEnableMissing) {
-        //   sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
-        //   sessionStorage.setItem("email", email);
-        //   router.replace("/organization/auth/verify");
-        // } else if (data.token) {
-        //   // Successful login
-        //   sessionStorage.setItem("email", email);
-        //   toast.success("Login successful");
-        //   setTimeout(() => {
-        //     router.replace("/organization/auth/verify");
-        //   }, 500);
-        // }
-
-        //new scenario
         data.qrCodeDataUrl && sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
         sessionStorage.setItem("email", email);
         router.replace(labRoutes.verify2fa);
@@ -163,15 +149,11 @@ console.log({data})
           <div className="flex justify-between items-center gap-4 mt-2 flex-wrap sm:flex-nowrap">
             <PrimaryButton
               type="submit"
+              disabled={isLoading || !formik.isValid}
               className="w-full sm:min-w-[172px] bg-green-600 text-white py-2 rounded-lg"
             >
-              Save
+              {isLoading ? <CircularProgressLoader /> : 'Login'}
             </PrimaryButton>
-            {/* <button
-              className="w-full sm:min-w-[172px] h-[45.8px] bg-white whitespace-nowrap border border-primary text-primary text-base rounded-lg px-7 py-2 hover:text-white hover:bg-primary"
-            >
-              Skip for Now
-            </button> */}
           </div>
         </form>
       </div>

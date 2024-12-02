@@ -9,6 +9,7 @@ import { toast } from "react-toastify";
 import Image from "next/image";
 import { deleteCookieInClient, setCookieInClient } from "@/utils/functions/getCookieInClient";
 import { useTranslations } from "next-intl";
+import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 
 const validationSchema = Yup.object({
     code: Yup.string().required("Code is required"),
@@ -18,13 +19,16 @@ const Verify2fa = () => {
     const router = useRouter();
     const t = useTranslations("AdminVerify2FA-QR");
     const responseTranslation = useTranslations("responses");
+    const [isLoading, setIsLoading] = useState(false)
 
     // Formik setup
     const formik = useFormik({
         initialValues: { code: "" },
         validationSchema,
+
         onSubmit: async (values) => {
             try {
+                setIsLoading(true)
                 const email = sessionStorage.getItem("email");
                 const { code } = values;
                 const data = await verify2fa(code, email);
@@ -41,12 +45,12 @@ const Verify2fa = () => {
                 setCookieInClient("auth_token", data.token);
                 setCookieInClient("user_type", "organization");
                 toast.success(`${responseTranslation('success.verifySuccesful')}`);
-                // router.push("/admin/dashboard");
-
                 router.replace("/organization/dashboard");
             } catch (err) {
                 console.log("Verification error:", err);
                 toast.error("An error occurred. Please try again.");
+            } finally {
+                setIsLoading(false)
             }
         },
     });
@@ -57,7 +61,7 @@ const Verify2fa = () => {
         <div className="flex h-screen items-center justify-center bg-[url('/bg_img.png')] bg-cover bg-center bg-no-repeat">
             <div className="border border-gray-200 rounded-lg shadow-lg p-8 w-full max-w-md text-center bg-white/90 backdrop-blur-md">
                 {/* Header */}
-                <h2 className="text-xl font-semibold mb-4">Verify</h2>
+                <h2 className="text-xl font-semibold mb-4">Verify Two Factor Authentication</h2>
 
                 {/* QR Code Section */}
                 <div className="flex items-center justify-center mb-6">
@@ -91,8 +95,8 @@ const Verify2fa = () => {
                     </div>
 
                     {/* Submit Button */}
-                    <PrimaryButton type="submit" className="w-full bg-green-600 text-white py-2 rounded-lg">
-                        Continue
+                    <PrimaryButton type="submit" disabled={isLoading} className="w-full bg-green-600 text-white py-2 rounded-lg">
+                        {isLoading ? <CircularProgressLoader /> : 'Continue'}
                     </PrimaryButton>
                 </form>
             </div>

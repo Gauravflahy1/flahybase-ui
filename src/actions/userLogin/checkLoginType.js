@@ -48,7 +48,7 @@ export async function labSpecimenReports() {
 }
 
 export async function addLabsFlahyRecoveryOrder(payload) {
-  const loginTypeCheckUrl = `/api/report/create-user-sample`;
+  const loginTypeCheckUrl = `/api/lab/create-user-sample`;
   try {
     const response = await fetchWrapper(loginTypeCheckUrl, {
       method: "POST",
