@@ -320,12 +320,11 @@ export default function UploadTestReportForm({
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
-              {personalInfoFormik.errors.cancerId &&
-                personalInfoFormik.errors.cancerId && (
-                  <div className="text-red-500 text-xs font-medium mt-1">
-                    {personalInfoFormik.errors.cancerId}
-                  </div>
-                )}
+              {personalInfoFormik.errors.cancerId && (
+                <div className="text-red-500 text-xs font-medium mt-1">
+                  {personalInfoFormik.errors.cancerId}
+                </div>
+              )}
             </div>
             <div>
               <InputField
@@ -338,12 +337,11 @@ export default function UploadTestReportForm({
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
-              {personalInfoFormik.errors.email &&
-                personalInfoFormik.errors.email && (
-                  <div className="text-red-500 text-xs font-medium mt-1">
-                    {personalInfoFormik.errors.email}
-                  </div>
-                )}
+              {personalInfoFormik.errors.email && (
+                <div className="text-red-500 text-xs font-medium mt-1">
+                  {personalInfoFormik.errors.email}
+                </div>
+              )}
             </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -364,12 +362,11 @@ export default function UploadTestReportForm({
                   onBlur={personalInfoFormik.handleBlur}
                 />
               </div>
-              {personalInfoFormik.errors.contact &&
-                personalInfoFormik.errors.contact && (
-                  <div className="text-red-500 text-xs font-medium mt-1">
-                    {personalInfoFormik.errors.contact}
-                  </div>
-                )}
+              {personalInfoFormik.errors.contact && (
+                <div className="text-red-500 text-xs font-medium mt-1">
+                  {personalInfoFormik.errors.contact}
+                </div>
+              )}
             </div>
             <div>
               <InputField
@@ -382,12 +379,11 @@ export default function UploadTestReportForm({
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
-              {personalInfoFormik.errors.first_name &&
-                personalInfoFormik.errors.first_name && (
-                  <div className="text-red-500 text-xs font-medium mt-1">
-                    {personalInfoFormik.errors.first_name}
-                  </div>
-                )}
+              {personalInfoFormik.errors.first_name && (
+                <div className="text-red-500 text-xs font-medium mt-1">
+                  {personalInfoFormik.errors.first_name}
+                </div>
+              )}
             </div>
             <div>
               <InputField
