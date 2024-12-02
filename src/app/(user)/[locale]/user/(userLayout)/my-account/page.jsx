@@ -203,7 +203,7 @@ export default function AccountSettings() {
                 onBlur={formikProfile.handleBlur}
               />
               <InputField
-                label="Date of birth"
+                label="Date of Birth"
                 name="dob"
                 type="date"
                 value={formikProfile.values.dob}

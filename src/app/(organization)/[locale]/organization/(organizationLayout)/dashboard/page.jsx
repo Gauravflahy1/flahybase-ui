@@ -83,7 +83,7 @@ export default function DashboardPage() {
       Header: "Action",
       accessor: "action",
       Cell: ({ row }) => (
-        <button onClick={() => handleDownloadReport(row.original)} className="text-green-600">
+        row.original.file_name && <button onClick={() => handleDownloadReport(row.original)} className="text-green-600">
           Download Report
         </button>
       ),
@@ -98,7 +98,6 @@ export default function DashboardPage() {
         toast.error(response?.errors?.[0]?.message || error.message || "An error occurred!");
         return;
       }
-
       setDashboardData({
         todaySample: response.todaySample || 0,
         totalReports: response.totalReports || 0,

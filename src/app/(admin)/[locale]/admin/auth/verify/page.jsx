@@ -51,7 +51,7 @@ const Verift2fa = () => {
 
   return (
     <div className='flex min-h-screen items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>
-      <div className="rounded-xl px-8 py-10 w-[calc(100%-30px)] max-w-[441px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
+      <div className="rounded-xl px-8 py-10 w-[calc(100%-30px)] max-w-[487px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
         <h2 className="text-xl text-black font-semibold mb-4">
           {t("heading")}
         </h2>
@@ -72,7 +72,7 @@ const Verift2fa = () => {
               name="code"
               type="text"
               placeholder={t("placeholder")}
-              className="border border-gray-300 rounded-lg px-4 py-2 w-full"
+              className="border border-textGray rounded-md px-4 py-[10px] w-full mt-1 focus:outline-none text-sm text-lightBlack font-medium"
               {...formik.getFieldProps("code")}
             />
             {formik.touched.code && formik.errors.code && (

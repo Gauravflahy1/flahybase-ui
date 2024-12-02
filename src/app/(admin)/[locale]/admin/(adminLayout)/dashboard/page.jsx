@@ -75,7 +75,7 @@ export default function Dashboard() {
       Cell: ({ row }) => (
         <div
           onClick={() => handleModalToggle(row?.original)}
-          className='text-green-600 cursor-pointer flex items-center gap-2 justify-start'>
+          className='w-max text-green-600 cursor-pointer flex items-center gap-2 justify-start'>
           <Image
             width={12}
             height={12}

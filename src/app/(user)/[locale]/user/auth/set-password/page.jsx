@@ -67,7 +67,7 @@ export default function SetPassword() {
       <h2 className="text-2xl font-semibold mb-3 display-style">
         Set Password
       </h2>
-      <p className="text-sm text-gray-500 mb-6 ">
+      <p className="text-sm text-textGray mb-6 ">
         Create a strong password to protect your account
       </p>
       <form onSubmit={formik.handleSubmit} className="space-y-4">
@@ -83,7 +83,7 @@ export default function SetPassword() {
               type={passwordVisible ? "text" : "password"}
               name="newPassword"
               placeholder="New Password"
-              className="px-4 py-2 w-full rounded-l-lg focus:outline-none"
+              className="px-4 py-[10px] w-full text-sm text-lightBlack font-medium focus:outline-none"
               value={formik.values.newPassword}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -120,7 +120,7 @@ export default function SetPassword() {
               name="confirmPassword"
               // value={formData.confirmPassword}
               placeholder="Confirm Password"
-              className="px-4 py-2 w-full rounded-l-lg focus:outline-none"
+              className="px-4 py-[10px] w-full text-sm text-lightBlack font-medium focus:outline-none"
               // onChange={handleChange}
               value={formik.values.confirmPassword}
               onChange={formik.handleChange}

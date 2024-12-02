@@ -16,6 +16,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import { adminRoutes } from "@/utils/routes";
+import ActionMenu from "@/components/shared/ActionMenu";
 
 export default function PatientsList() {
   const router = useRouter();
@@ -109,8 +110,8 @@ export default function PatientsList() {
       Header: `${partnerColumnT("action")}`,
       accessor: "action",
       Cell: ({ row }) => (
-        <div className="relative">
-          <button
+        <ActionMenu>
+          {/* <button
             onClick={() =>
               setPopupVisible((prev) => (prev === row.index ? null : row.index))
             }
@@ -122,9 +123,9 @@ export default function PatientsList() {
               width={2}
               height={2}
             />
-          </button>
-          {popupVisible === row.index && (
-            <div className="absolute right-0 mt-2 w-32 bg-white border shadow rounded z-10">
+          </button> */}
+          {/* {popupVisible === row.index && ( */}
+          <div className="popover-custom -left-[2px] table-popover absolute p-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10">
               <button
                 onClick={() => setPartnerId(row.original.id)}
                 className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100 bg-white"
@@ -132,8 +133,8 @@ export default function PatientsList() {
                 Delete
               </button>
             </div>
-          )}
-        </div>
+          {/* )} */}
+        </ActionMenu>
       ),
     },
   ];
