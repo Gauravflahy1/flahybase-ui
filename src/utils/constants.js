@@ -21,7 +21,6 @@ export const userTypes = {
   user: "user",
 };
 
-export const weekData = ["Current Week", "Previous Week", "Current Month"];
 export const weekFilterData = (t) => {
   return [
     { label: t("AdminPatients.selectOptions.currentWeek"), value: 1 },
