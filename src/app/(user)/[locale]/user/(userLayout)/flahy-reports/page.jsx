@@ -25,7 +25,6 @@ export default function FlahyRecoveryReports() {
   const [searchTerm, setSearchTerm] = useState("");
   const [reportList, setreportList] = useState([]);
   const [totalRecords, setTotalRecords] = useState(0);
-  const [popupVisible, setPopupVisible] = useState(null);
   const [reportId, setReportId] = useState(null);
   const [selectedFilter, setSelectedFilter] = useState(initialFilter);
   const [pageSize, setPageSize] = useState(10);
@@ -131,6 +130,9 @@ export default function FlahyRecoveryReports() {
       // only splice array when item is found
       if (findIndexToBeDeleted > -1) {
         // 2nd parameter means remove one item only
+        if (filteredData.length === 1 && pageIndex > 1) {
+          setPageIndex((prev) => prev - 1);
+        }
         reportListClone.splice(findIndexToBeDeleted, 1);
       }
       setreportList(reportListClone);
@@ -203,7 +205,7 @@ export default function FlahyRecoveryReports() {
             columns={columns}
             data={filteredData}
             searchTerm={searchTerm}
-            pageSize={10}
+            pageSize={pageSize}
             showPagination={true}
             onPageSizeChange={handlePageSizeChange}
             onPageChange={handlePageChange}

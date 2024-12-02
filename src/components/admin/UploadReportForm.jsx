@@ -97,7 +97,7 @@ export default function UploadTestReportForm({
     const { cancerId, specimenId, ...filterValues } = values;
     //convert pdf to base64
     const base64Files = await Promise.all(files.map(fileToBase64));
-    const file = files[0].type.includes('pdf') ? files[0] : base64Files[0];
+    const file = files[0].type.includes("pdf") ? files[0] : base64Files[0];
     try {
       let formData = new FormData();
       formData.append("contact", filterValues.contact);
@@ -107,7 +107,8 @@ export default function UploadTestReportForm({
       formData.append("first_name", filterValues.first_name);
       formData.append("gender", filterValues.gender);
       formData.append("last_name", filterValues.last_name);
-      filterValues.middle_name && formData.append("middle_name", filterValues.middle_name);
+      filterValues.middle_name &&
+        formData.append("middle_name", filterValues.middle_name);
       formData.append("push_notification", false);
       formData.append("cancer_id", cancerId);
       if (loadingSave) {
@@ -147,7 +148,7 @@ export default function UploadTestReportForm({
   const updateReport = async (values) => {
     try {
       const base64Files = await Promise.all(files.map(fileToBase64));
-      const file = files[0].type.includes('pdf') ? files[0] : base64Files[0];
+      const file = files[0].type.includes("pdf") ? files[0] : base64Files[0];
       const formdata = new FormData();
       formdata.append("file", file);
       formdata.append("report_type", REPORT_TYPE.onlyReport);
@@ -162,12 +163,11 @@ export default function UploadTestReportForm({
           },
         }
       );
-      const data = await response.json()
+      const data = await response.json();
       if (data.errors) {
-        toast.error(data.errors[0].message)
-        return
+        toast.error(data.errors[0].message);
+        return;
       }
-
     } catch (error) {
       toast.error(error || `${responseT("error.catchError")}`);
     }
@@ -180,12 +180,14 @@ export default function UploadTestReportForm({
     },
     validationSchema: personalInfoValidationSchema,
     onSubmit: (values) => {
-      !specimen?.specimenId && !disableInputs ? createReport(values) : updateReport(values);
+      !specimen?.specimenId && !disableInputs
+        ? createReport(values)
+        : updateReport(values);
     },
   });
 
   const handleLookup = async () => {
-    setLoading(true)
+    setLoading(true);
     const specimenId = specimen
       ? specimen?.specimenId
       : personalInfoFormik.values.specimenId;
@@ -202,7 +204,7 @@ export default function UploadTestReportForm({
       const data = response.data;
       if (response.errors) {
         setLookupFields(false);
-        setDisableInputs(false)
+        setDisableInputs(false);
         personalInfoFormik.setValues({
           ...personalInfoFormik.values,
           first_name: "",
@@ -218,7 +220,7 @@ export default function UploadTestReportForm({
         return;
       }
       toast.success(response.message);
-      setDisableInputs(true)
+      setDisableInputs(true);
       // Ensure response exists and set state accordingly
       if (data) {
         // Use Formik's `setValues` to update form fields
@@ -239,8 +241,9 @@ export default function UploadTestReportForm({
     } catch (error) {
       // Optionally, display an error message to the user
       toast.error(error.message || "Unable to fetch Flahy User details");
+    } finally {
+      setLoading(false);
     }
-    finally { setLoading(false) }
   };
 
   return (
@@ -299,8 +302,12 @@ export default function UploadTestReportForm({
               />
             </div>
             <div className="flex items-end">
-              <SecondaryButton disabled={loading} type="button" onClick={handleLookup}>
-                {loading ?<CircularProgressLoader /> : `${t("lookUp")}`}
+              <SecondaryButton
+                disabled={loading}
+                type="button"
+                onClick={handleLookup}
+              >
+                {loading ? <CircularProgressLoader /> : `${t("lookUp")}`}
               </SecondaryButton>
             </div>
           </div>
@@ -513,8 +520,11 @@ export default function UploadTestReportForm({
                 setPushNotification(false);
                 personalInfoFormik.handleSubmit();
               }}
-              className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingNotify || loading ? "opacity-50 cursor-not-allowed" : ""
-                }`}
+              className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${
+                lookupFields || loadingNotify || loading
+                  ? "opacity-50 cursor-not-allowed"
+                  : ""
+              }`}
             >
               {loading ? <CircularProgressLoader /> : t("save")}
             </button>
@@ -529,10 +539,11 @@ export default function UploadTestReportForm({
                 setPushNotification(true);
                 personalInfoFormik.handleSubmit();
               }}
-              className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingSave || loading
-                ? "opacity-50 cursor-not-allowed"
-                : ""
-                }`}
+              className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${
+                lookupFields || loadingSave || loading
+                  ? "opacity-50 cursor-not-allowed"
+                  : ""
+              }`}
             >
               {loadingNotify ? (
                 <CircularProgressLoader color="green" />

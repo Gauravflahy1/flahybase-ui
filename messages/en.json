@@ -334,7 +334,7 @@
   "checkCameraPermission":"check camera permission",
   "somethingWentWrong":"something went wrong",
   "openCameraToClick":"Open Camera to click <br/> and upload reports",
-  "noDataYet":"You have no data added yet, Click here to upload",
+  "noDataYet":"Click here to upload",
   "dropFilesHere":" Drop your files<br /> here or browse",
   "uploadReport":"Upload Report",
   "AddNewReport":"Add New Report",
