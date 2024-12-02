@@ -57,19 +57,16 @@ const AddNewPatient = () => {
 
   const addPatient = async (values) => {
     setIsLoading(true);
-
     const roleId = roles.filter((role) => {
       return role.name == userTypes.admin;
     })[0]?.id;
     const payload = { ...values, role_id: roleId };
-    console.log({ payload });
 
     try {
       const data = await fetchWrapper(adminApiRoutes.createPatient, {
         method: "POST",
         body: JSON.stringify(payload),
       });
-      console.log({ data });
 
       if (data.errors) {
         toast.error(data.errors[0]?.message);
@@ -81,9 +78,7 @@ const AddNewPatient = () => {
       }, 500);
     } catch (error) {
       toast.error(error || `${responseTranslation("error.catchError")}`);
-    } finally {
-      setIsLoading(false);
-    }
+    } 
   };
 
   const formik = useFormik({
@@ -109,7 +104,7 @@ const AddNewPatient = () => {
       <div className="flex items-center gap-2 text-black bg-white mb-4 p-6 rounded">
         <button
           onClick={() => router.back(-1)}
-          // className="bg-gray-100 px-3 py-2 border rounded disabled:opacity-50"
+        // className="bg-gray-100 px-3 py-2 border rounded disabled:opacity-50"
         >
           <Image
             className="cursor-pointer"
@@ -138,11 +133,10 @@ const AddNewPatient = () => {
               id="first_name"
               {...formik.getFieldProps("first_name")}
               placeholder={t("form.placeholders.firstName")}
-              className={` ${
-                formik.touched.first_name && formik.errors.first_name
+              className={` ${formik.touched.first_name && formik.errors.first_name
                   ? "border-red-500"
                   : "border-gray-300"
-              } font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none`}
+                } font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none`}
             />
             {formik.touched.first_name && formik.errors.first_name && (
               <p className="text-red-500 text-xs font-medium mt-1">
@@ -177,11 +171,10 @@ const AddNewPatient = () => {
               id="last_name"
               {...formik.getFieldProps("last_name")}
               placeholder={t("form.placeholders.lastName")}
-              className={` ${
-                formik.touched.last_name && formik.errors.last_name
+              className={` ${formik.touched.last_name && formik.errors.last_name
                   ? "border-red-500"
                   : "border-gray-300"
-              } font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none`}
+                } font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none`}
             />
             {formik.touched.last_name && formik.errors.last_name && (
               <p className="text-red-500 text-xs font-medium mt-1">
@@ -201,11 +194,10 @@ const AddNewPatient = () => {
               id="email"
               {...formik.getFieldProps("email")}
               placeholder={t("form.placeholders.email")}
-              className={` ${
-                formik.touched.email && formik.errors.email
+              className={` ${formik.touched.email && formik.errors.email
                   ? "border-red-500"
                   : "border-gray-300"
-              } font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none`}
+                } font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none`}
             />
             {formik.touched.email && formik.errors.email && (
               <p className="text-red-500 text-xs font-medium mt-1">
@@ -226,11 +218,10 @@ const AddNewPatient = () => {
               id="contact"
               {...formik.getFieldProps("contact")}
               placeholder={t("form.placeholders.phone")}
-              className={` ${
-                formik.touched.contact && formik.errors.contact
+              className={` ${formik.touched.contact && formik.errors.contact
                   ? "border-red-500"
                   : "border-gray-300"
-              } font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none`}
+                } font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none`}
             />
             {formik.touched.contact && formik.errors.contact && (
               <p className="text-red-500 text-xs font-medium mt-1">
@@ -250,11 +241,10 @@ const AddNewPatient = () => {
               type="date"
               id="date_of_birth"
               {...formik.getFieldProps("date_of_birth")}
-              className={` ${
-                formik.touched.date_of_birth && formik.errors.date_of_birth
+              className={` ${formik.touched.date_of_birth && formik.errors.date_of_birth
                   ? "border-red-500"
                   : "border-gray-300"
-              } font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none`}
+                } font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none`}
             />
             {formik.touched.date_of_birth && formik.errors.date_of_birth && (
               <p className="text-red-500 text-xs font-medium mt-1">
@@ -273,11 +263,10 @@ const AddNewPatient = () => {
             <select
               id="gender"
               {...formik.getFieldProps("gender")}
-              className={` border ${
-                formik.touched.gender && formik.errors.gender
+              className={` border ${formik.touched.gender && formik.errors.gender
                   ? "border-red-500"
                   : "border-gray-300"
-              } font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none bg-white`}
+                } font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none bg-white`}
             >
               <option value="">{t("form.genderOptions.default")}</option>
               {gender.map((option) => (
@@ -297,7 +286,8 @@ const AddNewPatient = () => {
           <button
             type="submit"
             disabled={isLoading}
-            className="px-6 py-2 bg-green-600 text-white font-semibold rounded-md shadow-sm hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500"
+            className={`${isLoading}? "opacity-50 cursor-not-allowed"
+                : "" px-6 py-2 bg-green-600 text-white font-semibold rounded-md shadow-sm hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500`}
           >
             {isLoading ? (
               <CircularProgressLoader />

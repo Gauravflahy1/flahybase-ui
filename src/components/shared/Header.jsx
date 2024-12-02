@@ -29,7 +29,6 @@ export default function Header() {
   const [userType, setUserType] = useState();
   const t = useTranslations("Header");
   const router = useRouter();
-
   const getUserType = () => {
     const userTypeCookie = getCookieInClient("user_type");
     const decodedEncrypteduserType = decodeURIComponent(userTypeCookie);

@@ -61,7 +61,8 @@
       "password": {
         "required": "Password is required",
         "minLength": "Password must be at least 6 characters",
-        "noTrimmedSpaces": "Invalid password"
+        "noTrimmedSpaces": "Password cannot have leading or trailing spaces",
+        "incorrectpassword": "Incorrect Password"
       }
     }
   },
@@ -340,7 +341,7 @@
   "reportDownloadedSuccessfully":"Report downloaded successfully!",
   "enterLoginDetails":"Please enter your login details to access the patient panel.",
   "continue":"Continue",
-  "reportId":"Report Id",
+  "reportId":"report Id",
   "phoneNumber":"Phone Number",
   "enterReportId":"Enter Report ID / Phone Number",
   "reportIdRequired":"Report ID or Phone Number is required",

@@ -76,8 +76,6 @@ const AddNewPartner = () => {
             }, 500);
         } catch (error) {
             toast.error(error || `${responseT('error.catchError',)}`) // Handle any errors
-        } finally {
-            setIsLoading(false)
         }
     }
 
