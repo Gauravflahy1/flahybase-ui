@@ -6,7 +6,6 @@ import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
 import {
   getCurrentWeekDates,
-  weekData,
   weekDataOptions,
 } from "@/utils/constants";
 import Modal from "@/ui/modals/Modal";

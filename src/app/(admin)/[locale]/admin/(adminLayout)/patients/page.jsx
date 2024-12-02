@@ -80,7 +80,8 @@ export default function PatientsList() {
         `${responseTranslation("success.deleted", { name: "Patient" })}`
       );
       setPatientId(null);
-      fetchPatients();
+      setPageIndex(1)
+      await fetchPatients();
     } catch (error) {
       toast.error(
         error.message || `${responseTranslation("error.failedDelete")}`

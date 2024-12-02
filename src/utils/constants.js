@@ -21,7 +21,6 @@ export const userTypes = {
   user: "user",
 };
 
-export const weekData = ["Current Week", "Previous Week", "Current Month"];
 export const weekFilterData = (t) => {
   return [
     { label: t("AdminPatients.selectOptions.currentWeek"), value: 1 },
@@ -53,7 +52,13 @@ export const REPORT_TYPE = {
 };
 
 // Helper function to format dates
-export const formatDate = (date) => date.toISOString().split("T")[0];
+
+export const formatDate = (date) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
 
 // Get start and end dates for the current week
 export const getCurrentWeekDates = () => {
@@ -80,9 +85,9 @@ export const getPreviousWeekDates = () => {
 
 // Get start and end dates for the current month
 export const getCurrentMonthDates = () => {
-  const today = new Date();
-  const startOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
-  const endOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+  const today = new Date(); // This ensures 'today' is the system's current date.
+  const startOfMonth = new Date(today.getFullYear(), today.getMonth(), 1); // First day of the current month
+  const endOfMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0); // Last day of the current month
   return { start: formatDate(startOfMonth), end: formatDate(endOfMonth) };
 };
 

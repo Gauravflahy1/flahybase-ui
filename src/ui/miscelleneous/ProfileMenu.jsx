@@ -25,9 +25,7 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const handleLogin = () => {
-    router.push(`${patientRoutes.login}`);
-  };
+  const handleLogin = () => router.push(`${patientRoutes.login}`);
 
   return (
     <div className="relative" ref={menuRef}>
@@ -55,24 +53,14 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
 
       {isOpen && (
         <div className="popover-custom absolute px-3 right-0 mt-2 w-[253px] bg-white rounded-md shadow-lg border border-gray">
-          <div className="flex items-center gap-3 pt-3">
-            <span className="text-base font-bold min-w-10 w-10 h-10 rounded-full flex justify-center items-center bg-[#75BAD8] text-white leading-7">
-              W
-            </span>
-            <div className="flex flex-col">
-              <span className="text-textLight text-sm font-semibold pb-0 leading-tight">
-                Good Morning,
-              </span>
-              <span className="text-textLight text-sm font-light leading-tight">
-                West Fresno
-              </span>
-            </div>
-          </div>
           <ul className="py-2">
             {loggedInUser && (
               <li className="border-b border-gray">
                 <button
-                  onClick={onAccountSettings}
+                  onClick={() => {
+                    setIsOpen(false)
+                    onAccountSettings()
+                  }}
                   className="flex items-center py-3 text-sm font-medium text-textLight hover:bg-gray-100 w-full text-left"
                 >
                   <Image
