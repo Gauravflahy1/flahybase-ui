@@ -142,7 +142,7 @@ export default function Signup() {
 
   return (
     <div>
-      <p className="text-sm text-gray-500 mb-6 ">
+      <p className="text-sm text-textGray mb-6 ">
         {t("patientModule.enterLoginDetails")}
       </p>
       {error && <p className="text-sm text-red-500 mb-4 ">{error}</p>}
@@ -162,7 +162,7 @@ export default function Signup() {
               type="text"
               placeholder={t("adminAddNewPatient.form.placeholders.firstName")}
               onChange={handleChange}
-              className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1"
+              className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm font-medium mt-1"
             />
           </div>
 
@@ -180,7 +180,7 @@ export default function Signup() {
               type="text"
               placeholder={t("adminAddNewPatient.form.placeholders.middleName")}
               onChange={handleChange}
-              className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1"
+              className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm font-medium mt-1"
             />
           </div>
         </div>
@@ -200,7 +200,7 @@ export default function Signup() {
               type="text"
               placeholder={t("adminAddNewPatient.form.placeholders.lastName")}
               onChange={handleChange}
-              className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1"
+              className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm font-medium mt-1"
             />
           </div>
           <div className="w-full sm:w-1/2">
@@ -217,7 +217,7 @@ export default function Signup() {
               placeholder={t("adminAddNewPatient.form.placeholders.email")}
               value={formData.email}
               onChange={handleChange}
-              className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1"
+              className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm font-medium mt-1"
             />
           </div>
         </div>
@@ -238,7 +238,7 @@ export default function Signup() {
                 placeholder={t("adminAddNewPatient.form.placeholders.phone")}
                 value={formData.phoneNumber}
                 onChange={handleChange}
-                className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1 pr-20"
+                className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1 font-medium pr-20"
               />
               <span
                 onClick={handleVerifyNumber} // Handle verify action
@@ -277,7 +277,7 @@ export default function Signup() {
               placeholder="DOB"
               value={formData.dob}
               onChange={handleChange}
-              className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1"
+              className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm font-medium mt-1"
             />
           </div>
         </div>
@@ -298,7 +298,7 @@ export default function Signup() {
               placeholder={t("patientModule.enterOtp")}
               value={formData.otp}
               onChange={handleChange}
-              className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1"
+              className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm font-medium mt-1"
             />
           </div>
           <div className="w-full sm:w-1/2">

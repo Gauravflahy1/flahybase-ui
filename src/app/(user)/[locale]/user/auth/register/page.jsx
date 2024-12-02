@@ -68,7 +68,7 @@ export default function LoginPage({ setReportLogin }) {
 
   return (
     <div>
-      <p className="text-sm text-gray-500 mb-6 ">
+      <p className="text-sm text-textGray mb-6 ">
         {t("patientModule.enterLoginDetails")}
       </p>
       <form onSubmit={formik.handleSubmit} className="space-y-4">
@@ -81,7 +81,7 @@ export default function LoginPage({ setReportLogin }) {
           <input
             type="text"
             placeholder={t("patientModule.enterReportId")}
-            className="border border-textGray rounded-md px-4 py-2 w-full mt-1 focus:outline-none"
+            className="border border-textGray rounded-md px-4 py-[10px] w-full mt-1 focus:outline-none text-sm text-lightBlack font-medium"
             {...formik.getFieldProps("reportIdOrPhone")}
           />
           {formik.touched.reportIdOrPhone && formik.errors.reportIdOrPhone && (

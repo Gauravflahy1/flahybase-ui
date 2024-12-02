@@ -99,7 +99,7 @@ export default function PatientDashboardLogin() {
     <div>
       {reportLogin ? (
         <div>
-          <p className="text-sm text-gray-500 mb-6 ">
+          <p className="text-sm text-textGray mb-6 ">
             Please enter your Password
           </p>
           <form className="text-left" onSubmit={formik.handleSubmit}>
@@ -111,7 +111,7 @@ export default function PatientDashboardLogin() {
                 type={passwordVisible ? "text" : "password"}
                 placeholder="Password"
                 name="password"
-                className="px-4 py-2 w-full rounded-l-lg focus:outline-none h-[42px]"
+                className="px-4 py-[10px] w-full text-sm text-lightBlack font-medium focus:outline-none"
                 value={formik.values.password}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}

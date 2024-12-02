@@ -89,7 +89,7 @@ export default function OTPVerification() {
 
   return (
     <>
-      <p className="text-sm text-gray-500 mb-6 ">
+      <p className="text-sm text-textGray mb-6 ">
         Please enter the verification code sent to your Phone Number
       </p>
       {error && <p className="text-sm text-red-500 mb-4 ">{error}</p>}
@@ -100,7 +100,7 @@ export default function OTPVerification() {
             type="text"
             name="otp"
             placeholder="Enter OTP"
-            className="h-[42px] border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1"
+            className="border border-textGray rounded-md px-4 py-[10px] w-full focus:outline-none text-sm text-lightBlack font-medium mt-1"
             value={formik.values.otp}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}

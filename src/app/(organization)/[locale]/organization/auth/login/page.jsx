@@ -75,7 +75,7 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-[url('/images/auth-bg.svg')] bg-cover bg-center bg-no-repeat py-3">
       {/* Login Card */}
-      <div className="rounded-xl px-8 py-10 w-[calc(100%-30px)] max-w-[441px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
+      <div className="rounded-xl px-8 py-10 w-[calc(100%-30px)] max-w-[487px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
         {/* Logo */}
         <div className="flex flex-col items-center mb-6">
           <Image
@@ -88,7 +88,7 @@ export default function LoginPage() {
 
         {/* Welcome Header */}
         <h2 className="text-3xl font-semibold mb-2">Welcome</h2>
-        <p className="text-sm text-gray-500 mb-6">
+        <p className="text-sm text-textGray mb-6">
           Login to Lab Professional Account
         </p>
 
@@ -103,7 +103,7 @@ export default function LoginPage() {
               name="email"
               type="email"
               placeholder="Enter Email"
-              className="border border-textGray rounded-md px-4 py-2 w-full mt-1 focus:outline-none"
+              className="border border-textGray rounded-md px-4 py-[10px] w-full mt-1 focus:outline-none text-sm text-lightBlack font-medium"
               {...formik.getFieldProps("email")}
             />
             {formik.touched.email && formik.errors.email && (
@@ -123,7 +123,7 @@ export default function LoginPage() {
                 name="password"
                 type={passwordVisible ? "text" : "password"}
                 placeholder="Password"
-                className="px-4 py-2 w-full rounded-l-lg focus:outline-none"
+                className="px-4 py-[10px] w-full text-sm text-lightBlack font-medium rounded-l-lg focus:outline-none"
                 {...formik.getFieldProps("password")}
               />
               <span

@@ -52,13 +52,13 @@ const Verify2fa = () => {
     const qrCodeDataUrl = sessionStorage.getItem("qrCodeDataUrl");
 
     return (
-        <div className="flex h-screen items-center justify-center bg-[url('/bg_img.png')] bg-cover bg-center bg-no-repeat">
-            <div className="border border-gray-200 rounded-lg shadow-lg p-8 w-full max-w-md text-center bg-white/90 backdrop-blur-md">
+        <div className="flex h-screen items-center justify-center bg-[url('/images/auth-bg.svg')] bg-cover bg-center bg-no-repeat">
+            <div className="rounded-xl px-8 py-10 w-[calc(100%-30px)] max-w-[487px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
                 {/* Header */}
-                <h2 className="text-xl font-semibold mb-4">Verify Two Factor Authentication</h2>
+                <h2 className="text-xl font-semibold mb-2">Verify Two Factor Authentication</h2>
 
                 {/* QR Code Section */}
-                <div className="flex items-center justify-center mb-6">
+                <div className="flex items-center justify-center mb-2">
                     {qrCodeDataUrl && (
                         <Image
                             src={qrCodeDataUrl}
@@ -70,7 +70,7 @@ const Verify2fa = () => {
                 </div>
 
                 {/* Form */}
-                <p className="text-gray-500 mb-6">Please enter the code</p>
+                <p className="text-sm text-textGray mb-6">Please enter the code</p>
                 <form onSubmit={formik.handleSubmit} className="space-y-4">
                     {/* Input Field */}
                     <div>
@@ -78,7 +78,7 @@ const Verify2fa = () => {
                             name="code"
                             type="text"
                             placeholder="Enter Code"
-                            className="border border-gray-300 rounded-lg px-4 py-2 w-full"
+                            className="border border-textGray rounded-md px-4 py-[10px] w-full mt-1 focus:outline-none text-sm text-lightBlack font-medium"
                             {...formik.getFieldProps("code")}
                         />
                         {formik.touched.code && formik.errors.code && (
