@@ -70,13 +70,15 @@ export default function Dashboard() {
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: `${specimenColumnsT("action")}`,
+      Header: ``,
       accessor: "action",
       Cell: ({ row }) => (
         <div
           onClick={() => handleModalToggle(row?.original)}
           className='text-green-600 cursor-pointer flex items-center gap-2 justify-start'>
-          <img
+          <Image
+            width={12}
+            height={12}
             src='/images/plus-green.svg'
             alt='Add'
             Title='Add'
@@ -120,12 +122,10 @@ export default function Dashboard() {
           text: "Here's the report you requested.",
           files: [file],
         });
-        console.log("File shared successfully!");
       } else {
         // Fallback: Open the file in a new tab if sharing isn't supported
         const blobUrl = URL.createObjectURL(blob);
         window.open(blobUrl, "_blank");
-        console.log("Web Share API not supported. Opened file in a new tab.");
       }
     } catch (error) {
       toast.error(
