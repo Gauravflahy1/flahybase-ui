@@ -33,6 +33,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
   // Formik initial values and validation schema
   const formik = useFormik({
     initialValues: {
+      lab_sample_id: "",
       first_name: "",
       cancer_id: "",
       middle_name: "",
@@ -51,7 +52,8 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
         setLoading(true);
         const payload = getValidPayload({
           ...values,
-          report_type: lookupFields ? REPORT_TYPE.userAndReport : REPORT_TYPE.onlyReport,
+          // report_type: lookupFields ? REPORT_TYPE.userAndReport : REPORT_TYPE.onlyReport,
+          report_type: lookupFields ? REPORT_TYPE.onlyReport : REPORT_TYPE.userAndReport,
         });
         const data = await addLabsFlahyRecoveryOrder(payload);
         toast.success('Flahy Recovery order added successfully')
@@ -77,6 +79,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
       if (data) {
         // Use Formik's `setValues` to update form fields
         formik.setValues({
+          lab_sample_id: data.lab_sample_id || '',
           first_name: data.first_name || "",
           cancer_id: data.cancer_id || "",
           middle_name: data.middle_name || "",
@@ -119,7 +122,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             <div className='col-span-2 mb-4 md:mb-0'>
               <InputField
                 type="text"
-                placeholder="Enter Patient Phone Number/Flahy ID"
+                placeholder="Patient Phone Number/Flahy ID"
                 className="flex-1 border border-gray-300 p-2 rounded-md mr-4"
                 onChange={(e) => setFlahyID(e.target.value)}
                 value={flahyID}
@@ -133,10 +136,16 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
           {/* Other fields */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
             <InputField
-              name="Source ID"
+              name="lab_sample_id"
+              label="Source ID"
               type="text"
               placeholder="Source ID"
-              {...formik.getFieldProps("middle_name")}
+              error={formik.errors.lab_sample_id}
+              touched={formik.touched.lab_sample_id}
+              disabled={lookupFields}
+              value={formik.values.lab_sample_id}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
             />
 
             <Select
@@ -157,42 +166,60 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
               error={formik.errors.first_name}
               touched={formik.touched.first_name}
               disabled={lookupFields}
-              {...formik.getFieldProps("first_name")} />
+              value={formik.values.first_name}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+            />
 
             <InputField
               name="middle_name"
               type="text"
               placeholder="Middle Name"
               disabled={lookupFields}
-              {...formik.getFieldProps("middle_name")} />
+              value={formik.values.middle_name}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+            />
 
             <InputField
               name="last_name"
               type="text"
               placeholder="Last Name"
               disabled={lookupFields}
-              {...formik.getFieldProps("last_name")} />
+              value={formik.values.last_name}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+            />
 
             <InputField
               name="email"
               type="email"
               placeholder="Email"
               disabled={lookupFields}
-              {...formik.getFieldProps("email")} />
+              value={formik.values.email}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+            />
 
             <Select
               name="gender"
               label="Gender"
               options={gender}
               disabled={lookupFields}
-              {...formik.getFieldProps("gender")} />
+              value={formik.values.gender}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+            />
 
             <InputField
               name="dob"
               placeholder="Date of birth"
               type="date"
               disabled={lookupFields}
-              {...formik.getFieldProps("dob")} />
+              value={formik.values.dob}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+            />
 
           </div>
 
@@ -203,7 +230,9 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
               name="description"
               placeholder="Enter Description"
               className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none h-24"
-              {...formik.getFieldProps("description")}
+              value={formik.values.description}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
             />
           </div>
 
