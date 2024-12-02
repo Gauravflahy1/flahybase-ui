@@ -50,7 +50,6 @@
         : userTypeCookie || null;
     // const userType = userTypeCookie;
 
-<<<<<<< HEAD
     return (
       <html lang={locale}>
         <head>
@@ -68,19 +67,3 @@
       </html>
     );
   }
-=======
-  return (
-    <html lang={locale}>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <NextIntlClientProvider messages={messages} locale={locale || "en"}>
-          <ToastProvider />
-          <FirebaseMessaging />
-          {children}
-        </NextIntlClientProvider>
-      </body>
-    </html>
-  );
-}
->>>>>>> 89191c965238e706204cd8c5e091e4566f84d802

@@ -473,7 +473,6 @@ export default function UploadTestReportForm({
               )}
             </label>
           </div>
-          {console.log('personalInfoFormik.errors', personalInfoFormik.errors)}
           {personalInfoFormik.errors.file && (
             <div className="text-red-500 text-xs font-medium !mt-1">
               {personalInfoFormik.errors.file}
