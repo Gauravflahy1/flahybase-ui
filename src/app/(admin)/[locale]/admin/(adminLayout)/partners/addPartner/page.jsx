@@ -13,6 +13,7 @@ import { adminApiRoutes } from "@/api/apiRoutes";
 import { userTypes } from "@/utils/constants";
 import { adminRoutes } from "@/utils/routes";
 import { checkPhoneNoregex, noSpacesRegex } from "@/utils/regex";
+import InputField from "@/ui/form/InputField";
 const AddNewPartner = () => {
   const t = useTranslations("adminAddNewPartner");
   const responseT = useTranslations("responses");
