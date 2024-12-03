@@ -1,6 +1,8 @@
 import { getServerCookie } from "@/actions/setEncryptedCookie";
 import { decryptData } from "@/utils/functions/encryption";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
+import { handleLogout } from "@/utils/functions/helperFunctions";
+import { toast } from "react-toastify";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -42,8 +44,14 @@ const fetchWrapper = async (url, options = {}) => {
 
     // Check if the response is ok (status code in the range 200-299)
     if (!response.ok) {
-      // You can customize the error handling
       const data = await response.json();
+      if (response.status == 401) {
+        // Handle unauthorized access (401 Unauthorized)
+        toast.error(data.errors[0].message);
+        handleLogout();
+        return;
+      }
+      // You can customize the error handling
       return data;
 
       // const error = await response.json();
