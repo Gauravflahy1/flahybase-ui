@@ -38,6 +38,10 @@ export default function LoginPage({ setReportLogin }) {
           toast.error(data.errors[0]?.message);
           return;
         }
+        if (data?.user) {
+          setCookieInClient("user", JSON.stringify(data?.user));
+          // setReportLogin(true);
+        }
         if (data?.isMissingFields) {
           const urlToRedirect = `${
             data?.isMissingFields
@@ -46,10 +50,6 @@ export default function LoginPage({ setReportLogin }) {
           }`;
           router.push(urlToRedirect);
           return;
-        }
-        if (data?.user) {
-          setCookieInClient("user", JSON.stringify(data?.user));
-          // setReportLogin(true);
         }
 
         if (data?.loginType) {
