@@ -322,6 +322,7 @@ export default function Dashboard() {
           <UploadTestReportForm
             onClose={handleModalToggle}
             specimen={specimen}
+            setShowUploadReportModal={setShowUploadReportModal}
           />
         }
       </Modal>
