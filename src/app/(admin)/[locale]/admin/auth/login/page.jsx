@@ -12,7 +12,6 @@ import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { useRouter } from "next/navigation";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { useTranslations } from "next-intl";
-import { setCookieInClient } from "@/utils/functions/getCookieInClient";
 import { adminRoutes } from "@/utils/routes";
 
 export default function LoginPage() {
@@ -23,11 +22,6 @@ export default function LoginPage() {
   const validationSchema = Yup.object({
     email: Yup.string()
       .trim()
-      // .test(
-      //   "no-trimmed-spaces",
-      //   t('validations.email.noTrimmedSpaces'),
-      //   (value) => value === value?.trim()
-      // )
       .email(t("validations.email.invalid"))
       .required(t("validations.email.required")),
     password: Yup.string()

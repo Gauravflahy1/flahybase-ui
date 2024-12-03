@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
-import { getCurrentWeekDates, weekDataOptions } from "@/utils/constants";
+import { getCurrentWeekDates, weekFilterData } from "@/utils/constants";
 import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { toast } from "react-toastify";
@@ -18,6 +18,7 @@ import debounce from "@/utils/debounce";
 
 export default function AllPatientsReport() {
   const t = useTranslations("AdminReports");
+  const selectT = useTranslations("");
   const actionT = useTranslations("common.actionButtons");
   const responseTranslation = useTranslations("responses");
   const reportColumnst = useTranslations("AdminDashboard.latestReportsColumns");
@@ -32,6 +33,7 @@ export default function AllPatientsReport() {
   const [totalRecords, setTotalRecords] = useState(0);
   const [loading, setLoading] = useState(false);
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
+  const weeklyFilterDropDownData = weekFilterData(selectT);
 
   useEffect(() => {
     setIsClient(true);
@@ -250,7 +252,7 @@ export default function AllPatientsReport() {
               }}
               className="text-ms px-3 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer"
             >
-              {weekDataOptions.map((item) => {
+              {weeklyFilterDropDownData.map((item) => {
                 return (
                   <option key={`week-${item.label}`} value={item.value}>
                     {item.label}
@@ -272,7 +274,7 @@ export default function AllPatientsReport() {
                 value={searchTerm}
                 onChange={(e) => {
                   setSearchTerm(e.target.value);
-                  updateSearchTerm(e.target.value);                  
+                  updateSearchTerm(e.target.value);
                   setPageIndex(1);
                 }}
                 className="text-black w-full text-base	pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB]"

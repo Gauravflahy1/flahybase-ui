@@ -100,22 +100,6 @@ export const getCurrentMonthDates = () => {
   return { start: formatDate(startOfMonth), end: formatDate(endOfMonth) };
 };
 
-// Generate the weekData array with labels and values
-export const weekDataOptions = [
-  {
-    label: "Current Week",
-    value: JSON.stringify(getCurrentWeekDates()),
-  },
-  {
-    label: "Previous Week",
-    value: JSON.stringify(getPreviousWeekDates()),
-  },
-  {
-    label: "Current Month",
-    value: JSON.stringify(getCurrentMonthDates()),
-  },
-];
-
 export const getFirstLetter = (name) => {
   if (name && typeof name === "string") {
     return name.trim().charAt(0).toUpperCase();
