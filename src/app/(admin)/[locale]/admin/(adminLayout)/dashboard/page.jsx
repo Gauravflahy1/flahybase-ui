@@ -56,7 +56,7 @@ export default function Dashboard() {
     },
     {
       Header: `${specimenColumnsT("date")}`,
-      accessor: "createdAt",
+      accessor: "created_at",
       Cell: ({ value }) => (value ? formatDate(value) : "--"),
     },
     {
