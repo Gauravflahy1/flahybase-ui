@@ -3,7 +3,12 @@ import "../auth.css";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
-import { gender, phoneNumberValidation } from "@/utils/constants";
+import {
+  gender,
+  localstorageKeys,
+  phoneNumberValidation,
+  userTypes,
+} from "@/utils/constants";
 import { useRouter } from "next/navigation";
 import {
   getCookieInClient,
@@ -12,12 +17,15 @@ import {
 import { isValidPhoneNumber } from "@/utils/functions/helperFunctions";
 import {
   saveMissingFields,
+  verifyContactFistTime,
   verifyNumber,
 } from "@/actions/userLogin/verifyNumber";
 import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { patientRoutes } from "@/utils/routes";
 import { useTranslations } from "next-intl";
+import fetchWrapper from "@/api/fetchWrapper";
+import { patientApiRoutes } from "@/api/apiRoutes";
 
 export default function Signup() {
   // hooks
@@ -40,9 +48,9 @@ export default function Signup() {
   const [otp, setOtp] = useState("");
   const [acceptTerms, setAcceptTerms] = useState("");
   const loggedInUser = JSON.parse(getCookieInClient("user"));
+  const reportId = getCookieInClient(localstorageKeys.loginUserId);
 
   // useEffect
-
   useEffect(() => {
     if (loggedInUser && Object.keys(loggedInUser).length) {
       setFormData({
@@ -73,9 +81,13 @@ export default function Signup() {
     }
     if (formData?.phoneNumber && isValidPhoneNumber(formData.phoneNumber)) {
       try {
-        const sendOtpRequest = await verifyNumber(formData.phoneNumber).then(
-          (res) => {
+        if (!!loggedInUser?.contact) {
+          await fetchWrapper(patientApiRoutes.sendOtp, {
+            method: "POST",
+            body: JSON.stringify({ contact: formData.phoneNumber }),
+          }).then((res) => {
             if (res.errors) {
+              toast.error(res.errors[0].message);
               setError(res.errors[0].message);
               return;
             }
@@ -86,8 +98,29 @@ export default function Signup() {
               otp: res.otp,
             });
             setOtp(res.otp);
+          });
+          return;
+        }
+        await fetchWrapper(patientApiRoutes.verifyContact, {
+          method: "POST",
+          body: JSON.stringify({
+            contact: formData.phoneNumber,
+            report_id: reportId,
+          }),
+        }).then((res) => {
+          if (res.errors) {
+            toast.error(res.errors[0].message);
+            setError(res.errors[0].message);
+            return;
           }
-        );
+
+          setOtpSentStatus(res.message);
+          setFormData({
+            ...formData,
+            otp: res.otp,
+          });
+          setOtp(res.otp);
+        });
       } catch (err) {
         console.log({ err });
       }
@@ -114,25 +147,56 @@ export default function Signup() {
   const handleFormSubmit = async (event) => {
     event.preventDefault();
     // API Call to save user details
+    if (
+      !formData.firstName ||
+      !formData.middleName ||
+      !formData.lastName ||
+      !formData.phoneNumber ||
+      !formData.email ||
+      !formData.dob ||
+      !formData.gender ||
+      !formData.otp
+    ) {
+      toast.error("All fields are required");
+      return;
+    }
     if (!acceptTerms) {
       toast.error(t("patientModule.checktermAndCondition"));
       return;
     }
     try {
       setLoading(true);
-      const saveUserDetailsrequest = await saveMissingFields(formData).then(
-        (response) => {
-          console.log({ response });
+      const requestedPayload = {
+        first_name: formData.firstName,
+        middle_name: formData.middleName,
+        last_name: formData.lastName,
+        email: formData.email,
+        contact: formData.phoneNumber,
+        user_type: userTypes.user,
+        date_of_birth: formData.dob,
+        gender: formData.gender,
+        otp: formData.otp,
+      };
+      await fetchWrapper(patientApiRoutes.saveMissingFields, {
+        method: "POST",
+        body: JSON.stringify(requestedPayload),
+      }).then((response) => {
+        console.log({ response });
 
-          if (response?.errors) {
-            toast.error(response?.errors[0]?.messages[0]?.message);
-            return;
-          }
-          toast.success(response.message);
-          // Redirect to reset password page
-          router.push(patientRoutes.setPassword);
+        if (response?.errors) {
+          toast.error(
+            response?.errors[0]?.messages[0]?.message ||
+              response?.errors[0]?.message
+          );
+          return;
         }
-      );
+        if (response.token) {
+          setCookieInClient(localstorageKeys.token, response.token);
+        }
+        toast.success(response.message);
+        // Redirect to reset password page
+        router.push(patientRoutes.setPassword);
+      });
     } catch (error) {
       console.log({ error });
     } finally {
@@ -153,7 +217,7 @@ export default function Signup() {
               htmlFor="firstName"
               className="block text-sm text-13 font-semibold text-lightBlack"
             >
-              {t("adminUploadReportForm.form.labels.firstName")}
+              {t("adminAddNewPatient.form.labels.firstName")}
             </label>
             <input
               id="firstName"
@@ -171,7 +235,7 @@ export default function Signup() {
               htmlFor="middleName"
               className="block text-sm text-13 font-semibold text-lightBlack"
             >
-              {t("adminUploadReportForm.form.labels.middleName")}
+              {t("adminAddNewPatient.form.labels.middleName")}
             </label>
             <input
               id="middleName"
@@ -191,7 +255,7 @@ export default function Signup() {
               htmlFor="lastName"
               className="block text-sm text-13 font-semibold text-lightBlack"
             >
-              {t("adminUploadReportForm.form.labels.lastName")}
+              {t("adminAddNewPatient.form.labels.lastName")}
             </label>
             <input
               id="lastName"
@@ -235,7 +299,7 @@ export default function Signup() {
                 id="phone"
                 name="phoneNumber"
                 type="tel"
-                placeholder={t("adminAddNewPatient.form.placeholders.phone")}
+                placeholder={"Enter Number"}
                 value={formData.phoneNumber}
                 onChange={handleChange}
                 className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1 font-medium pr-20"
@@ -246,14 +310,14 @@ export default function Signup() {
               >
                 {otp ? (
                   <Image
-                    src="/images/accountSettings.svg"
+                    src="/images/verifiedIcon.svg"
                     alt="Account Settings Icon"
                     width={15}
                     height={15}
                     className="mr-2"
                   />
                 ) : (
-                  t("AdminVerify2FA-QR.heading")
+                  "Verify"
                 )}
               </span>
             </div>

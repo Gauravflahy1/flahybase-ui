@@ -123,6 +123,7 @@ export default function UploadReport() {
               />
             </label>
           </div>
+
           {/* ===== upload report by camera */}
           <div className="flex items-center justify-center w-full">
             <label
@@ -135,6 +136,7 @@ export default function UploadReport() {
             </label>
           </div>
         </form>
+        <span className="text-red-500 font-semibold text-sm">{`*Max file size : ${imageMaxSize}MB`}</span>
       </div>
     </div>
   );

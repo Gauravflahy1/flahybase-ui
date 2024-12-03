@@ -11,7 +11,7 @@ import { toast } from "react-toastify";
 import { useState } from "react";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { patientRoutes } from "@/utils/routes";
-import { loginType } from "@/utils/constants";
+import { localstorageKeys, loginType } from "@/utils/constants";
 import { useTranslations } from "next-intl";
 
 export default function LoginPage({ setReportLogin }) {
@@ -33,23 +33,14 @@ export default function LoginPage({ setReportLogin }) {
       try {
         const { reportIdOrPhone } = values;
         const data = await checkLoginType(reportIdOrPhone);
-        if (data?.loginType) {
-          if (data.loginType == loginType.otp) {
-            toast.success(`OTP sent successfully : ${data.otp} `);
-            setCookieInClient("login_user_id", reportIdOrPhone);
-            router.push(patientRoutes.verifyOtp);
-            return;
-          }
-          setReportLogin(true);
-          return;
-        }
+        setCookieInClient(localstorageKeys.loginUserId, reportIdOrPhone);
         if (data?.errors) {
           toast.error(data.errors[0]?.message);
           return;
         }
         if (data?.user) {
           setCookieInClient("user", JSON.stringify(data?.user));
-          setReportLogin(true);
+          // setReportLogin(true);
         }
         if (data?.isMissingFields) {
           const urlToRedirect = `${
@@ -58,6 +49,17 @@ export default function LoginPage({ setReportLogin }) {
               : patientRoutes.login
           }`;
           router.push(urlToRedirect);
+          return;
+        }
+
+        if (data?.loginType) {
+          if (data.loginType == loginType.otp) {
+            toast.success(`OTP sent successfully : ${data.otp} `);
+            router.push(patientRoutes.verifyOtp);
+            return;
+          }
+          setReportLogin(true);
+          return;
         }
       } catch (err) {
         toast.error(err.message);
