@@ -14,6 +14,7 @@ import { useRouter } from "next/navigation";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import { adminRoutes } from "@/utils/routes";
 import ActionMenu from "@/components/shared/ActionMenu";
+import debounce from "@/utils/debounce";
 
 export default function PatientsList() {
   const router = useRouter();
@@ -33,6 +34,14 @@ export default function PatientsList() {
   const [totalRecords, setTotalRecords] = useState(0);
   const [partnerId, setPartnerId] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
+
+  const updateSearchTerm = useCallback(
+    debounce((term) => {
+      setDebouncedSearchTerm(term);
+    }, 500),
+    []
+  );
 
   useEffect(() => {
     setIsClient(true);
@@ -53,7 +62,7 @@ export default function PatientsList() {
     } finally {
       setLoading(false);
     }
-  }, [pageIndex, pageSize, searchTerm, selectedFilter]);
+  }, [pageIndex, pageSize, debouncedSearchTerm, selectedFilter]);
 
   useEffect(() => {
     fetchPartners();
@@ -196,6 +205,7 @@ export default function PatientsList() {
                 value={searchTerm}
                 onChange={(e) => {
                   setSearchTerm(e.target.value);
+                  updateSearchTerm(e.target.value);
                   setPageIndex(1);
                 }}
                 className="w-full text-base	pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
