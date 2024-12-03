@@ -14,7 +14,7 @@ import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { fileToBase64 } from "@/utils/functions/convertFileToBase64";
 import { useTranslations } from "next-intl";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
-import { checkPhoneNoregex } from "@/utils/regex";
+import { checkPhoneNoregex, noSpacesRegex } from "@/utils/regex";
 import dayjs from "dayjs";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -46,11 +46,14 @@ export default function UploadTestReportForm({
       .required(`${t("validation.specimenId")}`),
     first_name: Yup.string()
       .max(50)
+      .matches(noSpacesRegex, `${t('validation.invalid.firstName')}`)
       .required(`${t("validation.firstName")}`),
     last_name: Yup.string()
       .max(50)
+      .matches(noSpacesRegex, `${t('validation.invalid.lastName')}`)
       .required(`${t("validation.lastName")}`),
-    middle_name: Yup.string().max(50),
+    middle_name: Yup.string().max(50)
+    .matches(noSpacesRegex, `${t('validation.invalid.middleName')}`),
     email: Yup.string()
       .email(`${t("validation.email.invalid")}`)
       .required(`${t("validation.email.required")}`),
@@ -254,7 +257,7 @@ export default function UploadTestReportForm({
           contact: data?.contact || "",
           gender: data?.gender || "",
           cancerId: data?.cancer_id || "",
-          date_of_birth:dayjs(data.date_of_birth).format("YYYY-MM-DD") || "",
+          date_of_birth: dayjs(data.date_of_birth).format("YYYY-MM-DD") || "",
         });
         setReportId(data?.report_id);
       }
@@ -507,7 +510,7 @@ export default function UploadTestReportForm({
           <div
             onDragOver={handleDragOver}
             onDrop={handleDrop}
-            className="flex gap-4 items-center justify-center py-6 bg-[#D8E8D4] rounded-md cursor-pointer hover:bg-green-200"
+            className={`${disableInputs || lookupFields ? 'cursor-not-allowed' : 'cursor-pointer'} flex gap-4 items-center justify-center py-6 bg-[#D8E8D4] rounded-md hover:bg-green-200`}
           >
             <input
               type="file"
@@ -520,7 +523,11 @@ export default function UploadTestReportForm({
             />
             <label
               htmlFor="fileInput"
-              className="flex gap-5 items-center cursor-pointer"
+              onClick={(e) => {
+                (disableInputs || lookupFields) && e.preventDefault(); // Prevent the file dialog from opening
+
+              }}
+              className={`${disableInputs || lookupFields ? 'cursor-not-allowed' : 'cursor-pointer'} flex gap-5 items-center`}
             >
               <Image
                 src="/images/upload-file-icon.svg"
@@ -560,8 +567,8 @@ export default function UploadTestReportForm({
                 personalInfoFormik.handleSubmit();
               }}
               className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingNotify || loading
-                  ? "opacity-50 cursor-not-allowed"
-                  : ""
+                ? "opacity-50 cursor-not-allowed"
+                : ""
                 }`}
             >
               {loading ? <CircularProgressLoader /> : t("save")}
@@ -578,8 +585,8 @@ export default function UploadTestReportForm({
                 personalInfoFormik.handleSubmit();
               }}
               className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingSave || loading
-                  ? "opacity-50 cursor-not-allowed"
-                  : ""
+                ? "opacity-50 cursor-not-allowed"
+                : ""
                 }`}
             >
               {loadingNotify ? (
