@@ -2,10 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import TableComponent from "@/utils/Table"; // Update with the correct path
-import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
-import { getCurrentWeekDates, weekDataOptions } from "@/utils/constants";
+import { getCurrentWeekDates, weekFilterData } from "@/utils/constants";
 import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { toast } from "react-toastify";
@@ -19,6 +18,7 @@ import debounce from "@/utils/debounce";
 export default function PatientsList() {
   const router = useRouter();
   const t = useTranslations("AdminPartners");
+  const selectT = useTranslations("");
   const responseTranslation = useTranslations("responses");
   const partnerColumnT = useTranslations(
     "AdminPartners.AdminPartnersTableColumns"
@@ -28,13 +28,13 @@ export default function PatientsList() {
   const [selectedFilter, setSelectedFilter] = useState(initialFilter);
   const [isClient, setIsClient] = useState(false);
   const [data, setData] = useState([]);
-  const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
   const [pageSize, setPageSize] = useState(10);
   const [pageIndex, setPageIndex] = useState(1);
   const [totalRecords, setTotalRecords] = useState(0);
   const [partnerId, setPartnerId] = useState(null);
   const [loading, setLoading] = useState(false);
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
+  const weeklyFilterDropDownData = weekFilterData(selectT);
 
   const updateSearchTerm = useCallback(
     debounce((term) => {
@@ -184,7 +184,7 @@ export default function PatientsList() {
               }}
               className="text-ms px-3 py-2 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer"
             >
-              {weekDataOptions.map((item) => {
+              {weeklyFilterDropDownData.map((item) => {
                 return (
                   <option key={`week-${item.label}`} value={item.value}>
                     {item.label}
