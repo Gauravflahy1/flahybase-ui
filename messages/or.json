@@ -21,5 +21,72 @@
     "enterPhoneNumber": "ଦୟାକରି ଫୋନ୍ ନମ୍ବର୍ ଦିଅନ୍ତୁ।",
     "enterValidNumber": "ଦୟାକରି ଏକ ବୈଧ ନମ୍ବର୍ ଦିଅନ୍ତୁ। ଏଥିରେ କମ୍ ସେ କମ୍ {number} ଡିଜିଟ୍ ଥିବା ଆବଶ୍ୟକ।",
     "checktermAndCondition": "ଅଗାଗୁ ଯିବା ପାଇଁ ଦୟାକରି ସର୍ତ୍ତ ଏବଂ ନିବନ୍ଧନୀ ଯାଞ୍ଚ କରନ୍ତୁ।"
+  },
+  "LAB": {
+    "COMMON": {},
+    "LOGIN": {
+      "WELCOME": "ସ୍ବାଗତ",
+      "LOGIN_TO_LAB_TEXT": "ପ୍ରଫେସନାଲ ଖାତାକୁ ଲଗିନ କରନ୍ତୁ"
+    },
+    "VERIFY_2FA": {
+      "HEADING": "ଦୁଇ-ସତ୍ୟାପନ ଯାଞ୍ଚ କରନ୍ତୁ",
+      "ENTER_2FA_CODE_TEXT": "ଦୟାକରି କୋଡ୍ ଦିଅନ୍ତୁ",
+      "ENTER_CODE_PLACEHOLDER": "କୋଡ୍ ଦିଅନ୍ତୁ",
+      "BUTTON_TEXT_CONTINUE": "ଚାଲୁ ରଖନ୍ତୁ"
+    },
+    "LAB_DASHBOARD": {
+      "dashboard": "ଡ୍ୟାଶବୋର୍ଡ",
+      "orderAddedToday": "ଆଜି ଯୋଡ଼ା ଅର୍ଡର୍",
+      "flahyRecoveryReports": "ଫ୍ଲାହି ରିକଭେରି ରିପୋର୍ଟ",
+      "patients": "ରୋଗୀ",
+      "latestReadyReports": "ସବୁଠାରୁ ନୂଆ ସଜା ରିପୋର୍ଟଗୁଡିକ",
+      "pendingReports": "ପେଣ୍ଡିଂ ରିପୋର୍ଟଗୁଡିକ",
+      "downloadReport": "ରିପୋର୍ଟ ଡାଉନଲୋଡ୍ କରନ୍ତୁ",
+      "LATEST_READY_REPORTS": {
+        "name": "ନାମ",
+        "sourceID": "ସୋର୍ସ ID",
+        "specimenID": "ନମୁନା ID",
+        "date": "ତାରିଖ",
+        "action": "କାର୍ଯ୍ୟ"
+      },
+      "PENDING_REPORTS": {
+        "name": "ନାମ",
+        "sourceID": "ସୋର୍ସ ID",
+        "specimenID": "ନମୁନା ID",
+        "date": "ତାରିଖ",
+        "action": "କାର୍ଯ୍ୟ"
+      }
+    },
+    "LAB_PATIENT": {
+      "patients": "ରୋଗୀ",
+      "phoneNumber": "ଫୋନ୍ ନମ୍ବର",
+      "name": "ନାମ",
+      "flahyID": "ଗ୍ରାହକ/ଫ୍ଲାହି ID",
+      "date": "ତାରିଖ",
+      "action": "କାର୍ଯ୍ୟ"
+    },
+    "LAB_SPECIMEN_REPORT": {
+      "specimenReports": "ନମୁନା ରିପୋର୍ଟ",
+      "fileName": "ଫାଇଲ୍ ନାମ",
+      "name": "ନାମ",
+      "specimenID": "ନମୁନା ID",
+      "date": "ତାରିଖ",
+      "action": "କାର୍ଯ୍ୟ"
+    },
+    "ADD_FLAHY_RECOVERY_ORDER": {
+      "heading": "ଫ୍ଲାହି ରିକଭେରି ଅର୍ଡର୍ ଯୋଡନ୍ତୁ",
+      "patientPhoneOrFlahyID": "ରୋଗୀଙ୍କ ଫୋନ୍ ନମ୍ବର/ଫ୍ଲାହି ID",
+      "lookUp": "ସନ୍ଧାନ କରନ୍ତୁ",
+      "sourceID": "ସୋର୍ସ ID (ଇଚ୍ଛିକ)",
+      "cancerType": "କ୍ୟାନ୍ସର୍ ପ୍ରକାର",
+      "firstName": "ପ୍ରଥମ ନାମ",
+      "middleName": "ମଧ୍ୟ ନାମ",
+      "lastName": "ଶେଷ ନାମ",
+      "email": "ଇମେଲ୍",
+      "gender": "ଲିଙ୍ଗ",
+      "dateOfBirth": "ଜନ୍ମତାରିଖ",
+      "description": "ବିବରଣୀ",
+      "save": "ସଂରକ୍ଷଣ କରନ୍ତୁ"
+    }
   }
 }

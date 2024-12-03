@@ -21,4 +21,72 @@
     "enterPhoneNumber": "தொலைபேசி எண் உள்ளிடவும்.",
     "enterValidNumber": "ஒரு செல்லுபடியாகும் எண் உள்ளிடவும். அதில் குறைந்தது {number} எண்கள் இருக்க வேண்டும்.",
     "checktermAndCondition": "முன்னேற்றத்திற்கு முன்பு நிபந்தனைகள் மற்றும் விதிமுறைகளை சரிபார்க்கவும்."
-  }}
+  },
+  "LAB": {
+    "COMMON": {},
+    "LOGIN": {
+      "WELCOME": "வரவேற்கின்றேன்",
+      "LOGIN_TO_LAB_TEXT": "இலபு தொழில்முறை கணக்கில் உள்நுழைக"
+    },
+    "VERIFY_2FA": {
+      "HEADING": "இரு படி உறுதிப்படுத்தலை சரிபார்க்கவும்",
+      "ENTER_2FA_CODE_TEXT": "குறியீட்டை உள்ளிடவும்",
+      "ENTER_CODE_PLACEHOLDER": "குறியீட்டை உள்ளிடவும்",
+      "BUTTON_TEXT_CONTINUE": "தொடரவும்"
+    },
+    "LAB_DASHBOARD": {
+      "dashboard": "டாஷ்போர்டு",
+      "orderAddedToday": "இன்று உள்ளிடப்பட்ட ஆர்டர்",
+      "flahyRecoveryReports": "பிளாஹி மீட்டெடுக்கும் அறிக்கைகள்",
+      "patients": "நோயாளிகள்",
+      "latestReadyReports": "புதிய தயாரிப்பு அறிக்கைகள்",
+      "pendingReports": "நிலுவையில் உள்ள அறிக்கைகள்",
+      "downloadReport": "அறிக்கையை பதிவிறக்கவும்",
+      "LATEST_READY_REPORTS": {
+        "name": "பெயர்",
+        "sourceID": "மூல ID",
+        "specimenID": "மாதிரி ID",
+        "date": "தேதி",
+        "action": "செயல்"
+      },
+      "PENDING_REPORTS": {
+        "name": "பெயர்",
+        "sourceID": "மூல ID",
+        "specimenID": "மாதிரி ID",
+        "date": "தேதி",
+        "action": "செயல்"
+      }
+    },
+    "LAB_PATIENT": {
+      "patients": "நோயாளிகள்",
+      "phoneNumber": "பேசி எண்",
+      "name": "பெயர்",
+      "flahyID": "வாடிக்கையாளர்/பிளாஹி ID",
+      "date": "தேதி",
+      "action": "செயல்"
+    },
+    "LAB_SPECIMEN_REPORT": {
+      "specimenReports": "மாதிரி அறிக்கைகள்",
+      "fileName": "கோப்பு பெயர்",
+      "name": "பெயர்",
+      "specimenID": "மாதிரி ID",
+      "date": "தேதி",
+      "action": "செயல்"
+    },
+    "ADD_FLAHY_RECOVERY_ORDER": {
+      "heading": "பிளாஹி மீட்டெடுக்கும் ஆர்டரை சேர்க்கவும்",
+      "patientPhoneOrFlahyID": "நோயாளி தொலைபேசி எண்/பிளாஹி ID",
+      "lookUp": "பாருங்கள்",
+      "sourceID": "சோதனை ஐடி (விருப்பம்)",
+      "cancerType": "புற்றுநோய் வகை",
+      "firstName": "முதல் பெயர்",
+      "middleName": "மத்தியில் பெயர்",
+      "lastName": "கடைசியில் பெயர்",
+      "email": "மின்னஞ்சல்",
+      "gender": "பாலினம்",
+      "dateOfBirth": "பிறந்த தேதி",
+      "description": "விவரணம்",
+      "save": "சேமிக்கவும்"
+    }
+  }
+}

@@ -22,5 +22,73 @@
     "enterPhoneNumber": "કૃપા કરીને ફોન નંબર દાખલ કરો.",
     "enterValidNumber": "કૃપા કરીને માન્ય નંબર દાખલ કરો. તેમાં ઓછામાં ઓછા {number} આંકડાઓ હોવા જોઈએ.",
     "checktermAndCondition": "આગળ વધવા માટે ટર્મ્સ અને શરતો ચકાસો."
+  },
+  "LAB": {
+    "COMMON": {},
+    "LOGIN": {
+      "WELCOME": "સ્વાગત છે",
+      "LOGIN_TO_LAB_TEXT": "લેબ પ્રોફેશનલ અકાઉન્ટમાં લોગિન કરો"
+    },
+    "VERIFY_2FA": {
+      "HEADING": "બે-ઘટક પ્રમાણપત્ર ચકાસો",
+      "ENTER_2FA_CODE_TEXT": "મહેરબાની કરીને કોડ દાખલ કરો",
+      "ENTER_CODE_PLACEHOLDER": "કોડ દાખલ કરો",
+      "BUTTON_TEXT_CONTINUE": "ચાલુ રાખો"
+    },
+    "LAB_DASHBOARD": {
+      "dashboard": "ડેશબોર્ડ",
+      "orderAddedToday": "આજે ઉમેરેલો ઓર્ડર",
+      "flahyRecoveryReports": "ફ્લાહી રિકવરી રિપોર્ટ્સ",
+      "patients": "દવાખાનાના દર્દીઓ",
+      "latestReadyReports": "તાજા તૈયાર રિપોર્ટ્સ",
+      "pendingReports": "મુલતવી રિપોર્ટ્સ",
+      "downloadReport": "રિપોર્ટ ડાઉનલોડ કરો",
+      "LATEST_READY_REPORTS": {
+        "name": "નામ",
+        "sourceID": "સોર્સ આઈડી",
+        "specimenID": "નમૂના આઈડી",
+        "date": "તારીખ",
+        "action": "ક્રિયા"
+      },
+      "PENDING_REPORTS": {
+        "name": "નામ",
+        "sourceID": "સોર્સ આઈડી",
+        "specimenID": "નમૂના આઈડી",
+        "date": "તારીખ",
+        "action": "ક્રિયા"
+      }
+    },
+    "LAB_PATIENT": {
+      "patients": "દવાખાનાના દર્દીઓ",
+      "phoneNumber": "ફોન નંબર",
+      "name": "નામ",
+      "flahyID": "ગ્રાહક/ફ્લાહી આઈડી",
+      "date": "તારીખ",
+      "action": "ક્રિયા"
+    },
+    "LAB_SPECIMEN_REPORT": {
+      "specimenReports": "નમૂના રિપોર્ટ્સ",
+      "fileName": "ફાઇલ નામ",
+      "name": "નામ",
+      "specimenID": "નમૂના આઈડી",
+      "date": "તારીખ",
+      "action": "ક્રિયા"
+    },
+    "ADD_FLAHY_RECOVERY_ORDER": {
+      "heading": "ફ્લાહી રિકવરી ઓર્ડર ઉમેરો",
+      "patientPhoneOrFlahyID": "દર્દી ફોન નંબર/ફ્લાહી આઈડી",
+      "lookUp": "શોધો",
+      "sourceID": "સોર્સ આઈડી (વૈકલ્પિક)",
+      "cancerType": "કેન્સરનો પ્રકાર",
+      "firstName": "પ્રથમ નામ",
+      "middleName": "મધ્ય નામ",
+      "lastName": "છેલ્લું નામ",
+      "email": "ઇમેલ",
+      "gender": "લિંગ",
+      "dateOfBirth": "જન્મ તારીખ",
+      "description": "વર્ણન",
+      "save": "સાચવો"
+    }
   }
+  
 }

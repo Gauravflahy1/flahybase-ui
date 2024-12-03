@@ -9,11 +9,13 @@ import Image from "next/image";
 import downloadWrapper from "@/api/downloadReport";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import { downloadBlob } from "@/utils/functions/downloadFile";
-
-
-
+import { useTranslations } from "next-intl";
 
 export default function DashboardPage() {
+  const t = useTranslations("LAB.LAB_DASHBOARD");
+  const latestReadyReportsT = useTranslations("LAB.LAB_DASHBOARD.LATEST_READY_REPORTS");
+  const pendingReportsT = useTranslations("LAB.LAB_DASHBOARD.PENDING_REPORTS");
+  const responseTranslation = useTranslations("responses");
   const [loading, setLoading] = useState(false);
   const [readyReportsData, setReadyReportsData] = useState([]);
   const [pendingReportsData, setPendingReportsData] = useState([]);
@@ -30,31 +32,31 @@ export default function DashboardPage() {
 
   const latestReadyReportsColumns = [
     {
-      Header: "Name",
+      Header: `${latestReadyReportsT("name")}`,
       accessor: "first_name",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Source ID",
+      Header: `${latestReadyReportsT("sourceID")}`,
       accessor: "lab_sample_id",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Specimen ID",
+      Header: `${latestReadyReportsT("specimenID")}`,
       accessor: "specimen_id",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Date",
+      Header: `${latestReadyReportsT("date")}`,
       accessor: "createdAt",
       Cell: ({ value }) => formatDateToDDMMYYYY(value) || "--",
     },
     {
-      Header: "Action",
+      Header: `${latestReadyReportsT("action")}`,
       accessor: "action",
       Cell: ({ row }) => (
         row.original.file_name && <button onClick={() => handleDownloadReport(row.original)} className="text-green-600">
-          Download Report
+          {t("downloadReport")}
         </button>
       ),
     },
@@ -62,22 +64,22 @@ export default function DashboardPage() {
 
   const pendingReportsColumns = [
     {
-      Header: "Name",
+      Header: `${pendingReportsT("name")}`,
       accessor: "first_name",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Source ID",
+      Header: `${pendingReportsT("sourceID")}`,
       accessor: "lab_sample_id",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Specimen ID",
+      Header: `${pendingReportsT("specimenID")}`,
       accessor: "specimen_id",
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: "Date",
+      Header: `${pendingReportsT("date")}`,
       accessor: "createdAt",
       Cell: ({ value }) => formatDateToDDMMYYYY(value) || "--",
     },
@@ -135,24 +137,24 @@ export default function DashboardPage() {
         {/* Stats Section */}
         <div className="mb-4 p-4 bg-white rounded-lg">
           <h2 className="mb-6 text-lg font-semibold text-[#1B2C3F]">
-            Dashboard
+            {t("dashboard")}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-h-fit">
             {[
               {
-                title: `Order Added Today`,
+                title: t("orderAddedToday"),
                 value: dashboardData.todaySample,
-                color: "text-[#1BA78F]",
+                color: "text-[#3C338C]",
                 logoSrc: "/images/dashboard-specimen.svg",
               },
               {
-                title: `Flahy Recovery Reports`,
+                title: t("flahyRecoveryReports"),
                 value: dashboardData.totalReports,
                 color: "text-[#EAC51E]",
                 logoSrc: "/images/dashboard-report.svg",
               },
               {
-                title: `Patients`,
+                title: t("patients"),
                 value: dashboardData.totalPatients,
                 color: "text-[#805F08]",
                 logoSrc: "/images/dashboard-partners.svg",
@@ -186,7 +188,7 @@ export default function DashboardPage() {
         <div className="mb-4 p-4 bg-white rounded-lg">
           <div className="flex justify-between items-center mb-4">
             <h2 className="text-lg text-black font-semibold">
-              Latest Ready Reports
+              {t("latestReadyReports")}
             </h2>
             {/* <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 pe-5 max-w-[280px] w-full">
               <img src="/images/search.svg" alt="Search" title="Search" />
@@ -212,7 +214,7 @@ export default function DashboardPage() {
         {/* Pending Reports Section */}
         <div className="p-4 bg-white rounded-lg">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-xl font-semibold text-black">Pending Reports</h2>
+            <h2 className="text-xl font-semibold text-black">{t("pendingReports")}</h2>
             {/* <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 pe-5 max-w-[280px] w-full">
               <Image
                 src="/images/search.svg"

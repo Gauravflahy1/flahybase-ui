@@ -15,11 +15,11 @@ import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 import AccountSettingNavTabs from "@/components/shared/AccountSettingNavTabs";
 
 export default function AccountSettings() {
+  const t = useTranslations("AdminAccountSettings");
+  const responseT = useTranslations("responses");
   const [activeTab, setActiveTab] = useState(activeTabs.profile);
   const [isLoading, setIsLoading] = useState(false);
   const [userData, setUserData] = useState({});
-
-  const t = useTranslations("AdminAccountSettings");
 
   // user profile Validation
   const profileValidationSchema = Yup.object().shape({
@@ -113,7 +113,7 @@ export default function AccountSettings() {
             >
               <InputField
                 name="first_name"
-                label="Name"
+                label={t("Profile.form.name")}
                 type="text"
                 placeholder="Name"
                 value={profileFormik.values.first_name}
@@ -124,8 +124,8 @@ export default function AccountSettings() {
               <InputField
                 name="contact"
                 type="text"
-                label="Phone Number"
-                placeholder="Phone Number"
+                label={t("Profile.form.phone")}
+                placeholder={t("Profile.phonePlaceholder")}
                 value={profileFormik.values.contact}
                 onChange={profileFormik.handleChange}
                 onBlur={profileFormik.handleBlur}
@@ -133,8 +133,8 @@ export default function AccountSettings() {
               <InputField
                 name="email"
                 type="email"
-                label="Email"
-                placeholder="Email"
+                label={t("Profile.form.email")}
+                placeholder={t("Profile.emailPlaceholder")}
                 value={profileFormik.values.email}
                 onChange={profileFormik.handleChange}
                 onBlur={profileFormik.handleBlur}
