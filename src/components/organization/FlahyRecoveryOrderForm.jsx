@@ -33,11 +33,6 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
     fetchCancerTypes();
   }, []);
 
-  // Dynamically update `lookupFields` when `flahyID` changes
-  useEffect(() => {
-    setLookupFields(Boolean(flahyID.trim())); // Disable fields if `flahyID` has a value
-  }, [flahyID]);
-
   // Formik initial values and validation schema
   const formik = useFormik({
     initialValues: {
