@@ -232,6 +232,11 @@
         "required": "File is required",
         "min": "At least one file is required"
       },
+      "invalid": {
+        "firstName": "First name is invalid",
+        "lastName": "Last name is invalid",
+        "middleName": "Middle name is invalid"
+      },
       "lookUp": "Specimen ID is required for lookup."
     }
   },

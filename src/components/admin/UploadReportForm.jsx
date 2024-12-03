@@ -14,7 +14,7 @@ import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { fileToBase64 } from "@/utils/functions/convertFileToBase64";
 import { useTranslations } from "next-intl";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
-import { checkPhoneNoregex } from "@/utils/regex";
+import { checkPhoneNoregex, noSpacesRegex } from "@/utils/regex";
 import dayjs from "dayjs";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -46,11 +46,14 @@ export default function UploadTestReportForm({
       .required(`${t("validation.specimenId")}`),
     first_name: Yup.string()
       .max(50)
+      .matches(noSpacesRegex, `${t('validation.invalid.firstName')}`)
       .required(`${t("validation.firstName")}`),
     last_name: Yup.string()
       .max(50)
+      .matches(noSpacesRegex, `${t('validation.invalid.lastName')}`)
       .required(`${t("validation.lastName")}`),
-    middle_name: Yup.string().max(50),
+    middle_name: Yup.string().max(50)
+    .matches(noSpacesRegex, `${t('validation.invalid.middleName')}`),
     email: Yup.string()
       .email(`${t("validation.email.invalid")}`)
       .required(`${t("validation.email.required")}`),
