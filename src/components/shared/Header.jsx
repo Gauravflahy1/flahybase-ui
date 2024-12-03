@@ -57,25 +57,21 @@ export default function Header() {
     } else if (userType === "organization") {
       setShowFlahyRecoveryModal((prev) => !prev);
     }
-    router.refresh()
   };
 
-  const handleAccountSettings = () =>
-    router.push(`/${userType}/account-settings`);
+  const handleAccountSettings = () => router.push(`/${userType}/account-settings`);
 
   return (
     <>
       <Modal show={showUploadReportModal}>
-        {
-          <UploadTestReportForm
-            onClose={handleModalToggle}
-            setShowUploadReportModal={setShowUploadReportModal}
-          />
-        }
+        <UploadTestReportForm
+          onClose={handleModalToggle}
+          setShowUploadReportModal={setShowUploadReportModal}
+        />
       </Modal>
 
       <Modal show={showFlahyRecoveryModal}>
-        {<AddFlahyRecoveryOrder onClose={handleModalToggle} />}
+        <AddFlahyRecoveryOrder onClose={handleModalToggle} />
       </Modal>
       <header className="flex justify-between items-center bg-white px-5 py-3">
         <div>
