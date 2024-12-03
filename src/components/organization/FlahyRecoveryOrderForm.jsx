@@ -9,7 +9,7 @@ import { addLabsFlahyRecoveryOrder } from "@/actions/userLogin/checkLoginType";
 import { getValidPayload } from "@/utils";
 import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
-import { gender, REPORT_TYPE } from "@/utils/constants";
+import { gender, REPORT_TYPE, todayDate } from "@/utils/constants";
 import { useTranslations } from "next-intl";
 
 export default function AddFlahyRecoveryOrder({ onClose }) {
@@ -54,6 +54,8 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
     validationSchema: Yup.object({
       first_name: Yup.string().required("First name is required"),
       cancer_id: Yup.string().required("Please select a cancer type"),
+      dob: Yup.date()
+        .max(new Date(), "Date of birth cannot be in the future") // Ensure the date is not in the future
     }),
     onSubmit: async (values) => {
       try {
@@ -72,7 +74,6 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
       }
     },
   });
-
   const handleLookup = async () => {
     try {
       // Ensure `flahyID` is valid
@@ -138,8 +139,8 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             <div className='col-span-2 mb-4 md:mb-0'>
               <InputField
                 type="text"
-                placeholder={t("patientPhoneOrFlahyID")}
-                className="flex-1 border border-gray-300 p-2 rounded-md mr-4"
+                placeholder={t("patientPhoneOrFlahyIDPlaceholder")}
+                className="flex-1 border border-gray-300 p-2 rounded-md mr-4 w-full"
                 onChange={(e) => setFlahyID(e.target.value)}
                 value={flahyID}
               />
@@ -176,6 +177,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             />
             <InputField
               name="first_name"
+              label={t("firstName")}
               placeholder={t("firstName")}
               type="text"
               error={formik.errors.first_name}
@@ -189,6 +191,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             <InputField
               name="middle_name"
               type="text"
+              label={t("middleName")}
               placeholder={t("middleName")}
               disabled={lookupFields}
               value={formik.values.middle_name}
@@ -199,6 +202,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             <InputField
               name="last_name"
               type="text"
+              label={t("lastName")}
               placeholder={t("lastName")}
               disabled={lookupFields}
               value={formik.values.last_name}
@@ -209,6 +213,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             <InputField
               name="email"
               type="email"
+              label={t("email")}
               placeholder={t("email")}
               disabled={lookupFields}
               value={formik.values.email}
@@ -228,14 +233,16 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
 
             <InputField
               name="date_of_birth"
-              placeholder={t("dateOfBirth")}
               type="date"
+              label={t("dateOfBirth")}
+              placeholder={t("dateOfBirth")}
               disabled={lookupFields}
               value={formik.values.date_of_birth}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              error={formik.errors.lab_sample_id}
-              touched={formik.touched.lab_sample_id}
+              error={formik.errors.date_of_birth}
+              touched={formik.touched.date_of_birth}
+              max={todayDate} // Get today's date in yyyy-mm-dd format (if the type is "date")
             />
           </div>
           {/* Description */}
@@ -243,6 +250,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             <label className="block text-sm font-medium text-lightBlack pb-2">{t("description")}</label>
             <textarea
               name="note"
+              label={t("description")}
               placeholder={t("description")}
               className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none h-24"
               value={formik.values.note}
