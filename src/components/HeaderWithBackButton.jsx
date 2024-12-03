@@ -8,7 +8,7 @@ const HeaderWithBackButton = ({ heading, displayAddReport = false }) => {
   const router = useRouter();
   const t = useTranslations();
   return (
-    <div className="bg-white flex justify-between items-center mb-4 p-2 sm:p-7 rounded-lg">
+    <div className="bg-white flex justify-between items-center mb-4 p-2 sm:p-6 rounded-lg w-full">
       <div className="flex items-center gap-3">
         <Image
           className="cursor-pointer"
@@ -16,10 +16,10 @@ const HeaderWithBackButton = ({ heading, displayAddReport = false }) => {
           alt="back-arrow"
           width={40}
           height={40}
-          onClick={() => router.back()}
+          onClick={() => router.back(-1)}
         />
         <span>
-          <h1 className="text-lg font-semibold"> {heading}</h1>
+          <h1 className="text-xl font-bold text-black"> {heading}</h1>
         </span>
       </div>
       {displayAddReport && (
