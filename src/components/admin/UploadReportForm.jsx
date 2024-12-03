@@ -62,9 +62,19 @@ export default function UploadTestReportForm({
     date_of_birth: Yup.date()
       .max(new Date(), `${t("validation.dob.valid")}`)
       .required(`${t("validation.dob.required")}`),
-    // contact: Yup.string()
-    //   .matches(/^\d{10}$/, `${t("validation.contact.valid")}`)
-    //   .required(`${t("validation.contact.valid")}`),
+    contact: Yup.string()
+      .matches(/^\d{10}$/, `${t("validation.contact.valid")}`)
+      .required(`${t("validation.contact.valid")}`),
+    // File validation schema
+    file: Yup.array()
+      .min(1, `${t("validation.files.min")}`)
+      .required(`${t("validation.files.required")}`),
+  });
+
+  const validationSchema = Yup.object({
+    specimenId: Yup.string()
+      .trim()
+      .required(`${t("validation.specimenId")}`),
     // File validation schema
     file: Yup.array()
       .min(1, `${t("validation.files.min")}`)
@@ -202,7 +212,7 @@ export default function UploadTestReportForm({
       specimenId: specimen ? specimen?.specimenId : "",
       push_notification: false,
     },
-    validationSchema: personalInfoValidationSchema,
+    validationSchema: lookupFields || disableInputs ? validationSchema : personalInfoValidationSchema,
     onSubmit: (values) => {
       !specimen?.specimenId && !disableInputs
         ? createReport(values)
