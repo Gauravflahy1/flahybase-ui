@@ -17,6 +17,7 @@ import ActionMenu from "@/components/shared/ActionMenu";
 
 export default function AllPatientsReport() {
   const t = useTranslations("AdminReports");
+  const actionT = useTranslations("common.actionButtons");
   const responseTranslation = useTranslations("responses");
   const reportColumnst = useTranslations("AdminDashboard.latestReportsColumns");
   const [searchTerm, setSearchTerm] = useState("");
@@ -24,7 +25,6 @@ export default function AllPatientsReport() {
   const [selectedFilter, setSelectedFilter] = useState(initialFilter);
   const [isClient, setIsClient] = useState(false);
   const [data, setData] = useState([]);
-  const [displayActionButton, setDisplayActionButton] = useState(null);
   const [pageSize, setPageSize] = useState(10);
   const [pageIndex, setPageIndex] = useState(1);
   const [reportId, setReportId] = useState(null);
@@ -133,7 +133,7 @@ export default function AllPatientsReport() {
                       src="/images/downloadIcon.svg"
                       alt="Download Report"
                     />{" "}
-                    Download
+                    {actionT('download')}
                   </button>
                 )}
               </li>
@@ -149,7 +149,7 @@ export default function AllPatientsReport() {
                       src="/images/shareIcon.svg"
                       alt="Share Report"
                     />{" "}
-                    Share
+                    {actionT('share')}
                   </button>
                 )}
               </li>
@@ -164,7 +164,7 @@ export default function AllPatientsReport() {
                     src="/images/deleteIcon.svg"
                     alt="Delete Report"
                   />{" "}
-                  Delete
+                  {actionT('delete')}
                 </button>
               </li>
             </ul>

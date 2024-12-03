@@ -14,6 +14,7 @@ import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { fileToBase64 } from "@/utils/functions/convertFileToBase64";
 import { useTranslations } from "next-intl";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
+import { checkPhoneNoregex } from "@/utils/regex";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -137,7 +138,7 @@ export default function UploadTestReportForm({
             toast.error(data.errors[0].message);
             return;
           }
-          toast.success("Report uploaded successfully!");
+          toast.success(`${responseT('success.reportUpload')}`);
           setShowUploadReportModal((prev) => !prev);
         })
         .catch((err) => {
@@ -160,7 +161,6 @@ export default function UploadTestReportForm({
       formdata.append("file", file);
       formdata.append("report_type", REPORT_TYPE.onlyReport);
       formdata.append("push_notification", pushNotification);
-
       if (loadingSave) {
         setLoadingNotify(true);
       } else {
@@ -181,6 +181,7 @@ export default function UploadTestReportForm({
         toast.error(data.errors[0].message);
         return;
       }
+      toast.success(data.message);
       setShowUploadReportModal((prev) => !prev);
     } catch (error) {
       toast.error(error || `${responseT("error.catchError")}`);
@@ -258,7 +259,7 @@ export default function UploadTestReportForm({
       setLookupFields(false);
     } catch (error) {
       // Optionally, display an error message to the user
-      toast.error(error.message || "Unable to fetch Flahy User details");
+      toast.error(error.message || `${responseT("error.catchError")}`);
     } finally {
       setLoading(false);
     }
@@ -385,6 +386,10 @@ export default function UploadTestReportForm({
                   label={t("enterContact")}
                   placeholder={t("phoneNo")}
                   type="text"
+                  maxLength={10}
+                  onInput={(e) => {
+                    e.target.value = e.target.value.replace(checkPhoneNoregex, "").slice(0, 10);
+                  }}
                   disabled={lookupFields || disableInputs}
                   className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
                   value={personalInfoFormik.values.contact}
@@ -552,11 +557,10 @@ export default function UploadTestReportForm({
                 setPushNotification(false);
                 personalInfoFormik.handleSubmit();
               }}
-              className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${
-                lookupFields || loadingNotify || loading
+              className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingNotify || loading
                   ? "opacity-50 cursor-not-allowed"
                   : ""
-              }`}
+                }`}
             >
               {loading ? <CircularProgressLoader /> : t("save")}
             </button>
@@ -571,11 +575,10 @@ export default function UploadTestReportForm({
                 setPushNotification(true);
                 personalInfoFormik.handleSubmit();
               }}
-              className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${
-                lookupFields || loadingSave || loading
+              className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingSave || loading
                   ? "opacity-50 cursor-not-allowed"
                   : ""
-              }`}
+                }`}
             >
               {loadingNotify ? (
                 <CircularProgressLoader color="green" />

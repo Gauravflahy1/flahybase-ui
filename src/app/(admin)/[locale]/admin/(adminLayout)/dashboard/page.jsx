@@ -18,11 +18,11 @@ import ActionMenu from "@/components/shared/ActionMenu";
 export default function Dashboard() {
   const [showUploadReportModal, setShowUploadReportModal] = useState(false);
   const [data, setData] = useState([]);
-  const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
   const [reportId, setReportId] = useState(null);
   const [loading, setLoading] = useState(false);
   const [specimen, setSpecimen] = useState("");
   const t = useTranslations("AdminDashboard");
+  const actionT = useTranslations("common.actionButtons");
   const responseTranslation = useTranslations("responses");
   const specimenColumnsT = useTranslations("AdminDashboard.specimenColumns");
   const reportColumnsT = useTranslations("AdminDashboard.latestReportsColumns");
@@ -95,7 +95,7 @@ export default function Dashboard() {
       );
       // Convert the response to a Blob
       const blob = await response.blob();
-      downloadBlob(blob, path.fileName);
+      downloadBlob(blob, path.file_name);
       toast.success(`${responseTranslation("success.reportDownload")}`);
     } catch (error) {
       toast.error(
@@ -174,7 +174,7 @@ export default function Dashboard() {
                       src='/images/downloadIcon.svg'
                       alt='Download Report'
                     />{" "}
-                    Download
+                    {actionT('download')}
                   </button>
                 )}
               </li>
@@ -189,7 +189,7 @@ export default function Dashboard() {
                       src='/images/shareIcon.svg'
                       alt='Share Report'
                     />{" "}
-                    Share
+                    {actionT('share')}
                   </button>
                 )}
               </li>
@@ -203,7 +203,7 @@ export default function Dashboard() {
                     src='/images/deleteIcon.svg'
                     alt='Delete Report'
                   />{" "}
-                  Delete
+                  {actionT('delete')}
                 </button>
               </li>
             </ul>

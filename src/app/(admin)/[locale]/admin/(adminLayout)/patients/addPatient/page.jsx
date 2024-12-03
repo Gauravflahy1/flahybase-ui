@@ -12,7 +12,7 @@ import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import Image from "next/image";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import { adminRoutes } from "@/utils/routes";
-import { noSpacesRegex } from "@/utils/regex";
+import { checkPhoneNoregex, noSpacesRegex } from "@/utils/regex";
 const AddNewPatient = () => {
   const t = useTranslations("adminAddNewPatient");
   const responseTranslation = useTranslations("responses");
@@ -79,7 +79,7 @@ const AddNewPatient = () => {
       }, 500);
     } catch (error) {
       toast.error(error || `${responseTranslation("error.catchError")}`);
-    } 
+    }
   };
 
   const formik = useFormik({
@@ -135,8 +135,8 @@ const AddNewPatient = () => {
               {...formik.getFieldProps("first_name")}
               placeholder={t("form.placeholders.firstName")}
               className={` ${formik.touched.first_name && formik.errors.first_name
-                  ? "border-red-500"
-                  : "border-gray-300"
+                ? "border-red-500"
+                : "border-gray-300"
                 } font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none`}
             />
             {formik.touched.first_name && formik.errors.first_name && (
@@ -173,8 +173,8 @@ const AddNewPatient = () => {
               {...formik.getFieldProps("last_name")}
               placeholder={t("form.placeholders.lastName")}
               className={` ${formik.touched.last_name && formik.errors.last_name
-                  ? "border-red-500"
-                  : "border-gray-300"
+                ? "border-red-500"
+                : "border-gray-300"
                 } font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none`}
             />
             {formik.touched.last_name && formik.errors.last_name && (
@@ -196,8 +196,8 @@ const AddNewPatient = () => {
               {...formik.getFieldProps("email")}
               placeholder={t("form.placeholders.email")}
               className={` ${formik.touched.email && formik.errors.email
-                  ? "border-red-500"
-                  : "border-gray-300"
+                ? "border-red-500"
+                : "border-gray-300"
                 } font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none`}
             />
             {formik.touched.email && formik.errors.email && (
@@ -219,15 +219,17 @@ const AddNewPatient = () => {
               id="contact"
               {...formik.getFieldProps("contact")}
               placeholder={t("form.placeholders.phone")}
-              className={` ${formik.touched.contact && formik.errors.contact
-                  ? "border-red-500"
-                  : "border-gray-300"
-                } font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none`}
+              maxLength={10}
+              onInput={(e) => {
+                e.target.value = e.target.value.replace(checkPhoneNoregex, "").slice(0, 10);
+              }}
+              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.contact && formik.errors.contact
+                ? "border-red-500"
+                : "border-gray-300"
+                }`}
             />
             {formik.touched.contact && formik.errors.contact && (
-              <p className="text-red-500 text-xs font-medium mt-1">
-                {formik.errors.contact}
-              </p>
+              <p className="text-red-500 text-xs font-medium mt-1">{formik.errors.contact}</p>
             )}
           </div>
 
@@ -243,8 +245,8 @@ const AddNewPatient = () => {
               id="date_of_birth"
               {...formik.getFieldProps("date_of_birth")}
               className={` ${formik.touched.date_of_birth && formik.errors.date_of_birth
-                  ? "border-red-500"
-                  : "border-gray-300"
+                ? "border-red-500"
+                : "border-gray-300"
                 } font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none`}
             />
             {formik.touched.date_of_birth && formik.errors.date_of_birth && (
@@ -265,8 +267,8 @@ const AddNewPatient = () => {
               id="gender"
               {...formik.getFieldProps("gender")}
               className={` border ${formik.touched.gender && formik.errors.gender
-                  ? "border-red-500"
-                  : "border-gray-300"
+                ? "border-red-500"
+                : "border-gray-300"
                 } font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none bg-white`}
             >
               <option value="">{t("form.genderOptions.default")}</option>

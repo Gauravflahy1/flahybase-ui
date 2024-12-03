@@ -4,8 +4,20 @@
     "description": "Stay updated with our latest news."
   },
   "common": {
+    "deleteModal": {
+      "message": "Do you really want to delete this {name}? This action cannot be undone.",
+      "title": "Are you sure?",
+      "cancelButton": "Cancel",
+      "okButton": "OK"
+    },
+    "actionButtons": {
+      "delete": "Delete",
+      "share": "Share",
+      "download": "Download"
+    },
     "selectText": "Select"
-  },"notification": {
+  },
+  "notification": {
     "title": "Notification"
   },
   "responses": {
@@ -13,6 +25,7 @@
       "loginSuccesful": "Verification successful",
       "verifySuccesful": "Login Successful",
       "reportDownload": "Report downloaded successfully!",
+      "reportUpload": "Report uploaded successfully!",
       "reportOpen": "Report opened successfully!",
       "deleted": "{name} deleted successfully!"
     },
@@ -35,8 +48,7 @@
   "TableComponent": {
     "show": "Show",
     "entries": "entries",
-  "noDataFound":"No Data Found."
-
+    "noDataFound": "No Data Found."
   },
   "AdminSidebarOptions": {
     "dashboardTitle": "Dashboard",
@@ -326,57 +338,44 @@
   "DeleteModalText": {
     "message": "Do you really want to delete this {name}? This action cannot be undone."
   },
-"patientModule":{
-  "download":"Download",
-  "delete":"Delete",
-  "clickToCapture":"Click to Capture Report",
-  "upload":"Upload",
-  "checkCameraPermission":"check camera permission",
-  "somethingWentWrong":"something went wrong",
-  "openCameraToClick":"Open Camera to click <br/> and upload reports",
-  "noDataYet":"Click here to upload",
-  "dropFilesHere":" Drop your files<br /> here or browse",
-  "uploadReport":"Upload Report",
-  "AddNewReport":"Add New Report",
-  "reportDownloadedSuccessfully":"Report downloaded successfully!",
-  "enterLoginDetails":"Please enter your login details to access the patient panel.",
-  "continue":"Continue",
-  "reportId":"Report ID",
-  "phoneNumber":"Phone Number",
-  "enterReportId":"Enter Report ID / Phone Number",
-  "reportIdRequired":"Report ID or Phone Number is required",
-  "enterOtp":"Enter OTP",
-  "enterPhoneNumber":"Please enter phone number.",
-  "enterValidNumber":"Please enter Valid Number. It must contain at least {number} digits.",
-  "checktermAndCondition":"Please check terms and condition to proceed."
-
-},
-
-"LAB":{
-  "COMMON":{
-
+  "patientModule": {
+    "download": "Download",
+    "delete": "Delete",
+    "clickToCapture": "Click to Capture Report",
+    "upload": "Upload",
+    "checkCameraPermission": "check camera permission",
+    "somethingWentWrong": "something went wrong",
+    "openCameraToClick": "Open Camera to click <br/> and upload reports",
+    "noDataYet": "Click here to upload",
+    "dropFilesHere": " Drop your files<br /> here or browse",
+    "uploadReport": "Upload Report",
+    "AddNewReport": "Add New Report",
+    "reportDownloadedSuccessfully": "Report downloaded successfully!",
+    "enterLoginDetails": "Please enter your login details to access the patient panel.",
+    "continue": "Continue",
+    "reportId": "Report ID",
+    "phoneNumber": "Phone Number",
+    "enterReportId": "Enter Report ID / Phone Number",
+    "reportIdRequired": "Report ID or Phone Number is required",
+    "enterOtp": "Enter OTP",
+    "enterPhoneNumber": "Please enter phone number.",
+    "enterValidNumber": "Please enter Valid Number. It must contain at least {number} digits.",
+    "checktermAndCondition": "Please check terms and condition to proceed."
   },
-  "LOGIN":{
-    "WELCOME":"Welcome",
-    "LOGIN_TO_LAB_TEXT":"Login to Lab Professional Account"
-  },
-  "VERIFY_2FA":{
-    "HEADING": "Verify Two Factor Authentication",
-    "ENTER_2FA_CODE_TEXT": "Please enter the code",
-    "ENTER_CODE_PLACEHOLDER": "Enter Code",
-    "BUTTON_TEXT_CONTINUE": "Continue"
-  },
-  "LAB_DASHBOARD":{
-
-  },
-  "LAB_PATIENT":{
-
-  },
-  "LAB_SPECIMEN_REPORT":{
-
+  "LAB": {
+    "COMMON": {},
+    "LOGIN": {
+      "WELCOME": "Welcome",
+      "LOGIN_TO_LAB_TEXT": "Login to Lab Professional Account"
+    },
+    "VERIFY_2FA": {
+      "HEADING": "Verify Two Factor Authentication",
+      "ENTER_2FA_CODE_TEXT": "Please enter the code",
+      "ENTER_CODE_PLACEHOLDER": "Enter Code",
+      "BUTTON_TEXT_CONTINUE": "Continue"
+    },
+    "LAB_DASHBOARD": {},
+    "LAB_PATIENT": {},
+    "LAB_SPECIMEN_REPORT": {}
   }
-
 }
-
-}
-

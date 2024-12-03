@@ -12,7 +12,7 @@ import Image from "next/image";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import { userTypes } from "@/utils/constants";
 import { adminRoutes } from "@/utils/routes";
-import { noSpacesRegex } from "@/utils/regex";
+import { checkPhoneNoregex, noSpacesRegex } from "@/utils/regex";
 const AddNewPartner = () => {
     const t = useTranslations("adminAddNewPartner");
     const responseT = useTranslations("responses");
@@ -37,7 +37,7 @@ const AddNewPartner = () => {
     };
 
     const validationSchema = Yup.object({
-        name: Yup.string().max(50).matches(noSpacesRegex,t("validationMessages.invalid.name") ).required(t("validationMessages.required.name")),
+        name: Yup.string().max(50).matches(noSpacesRegex, t("validationMessages.invalid.name")).required(t("validationMessages.required.name")),
         email: Yup.string().trim()
             .email(t("validationMessages.invalid.email"))
             .required(t("validationMessages.required.email")),
@@ -163,6 +163,10 @@ const AddNewPartner = () => {
                             id="contact"
                             {...formik.getFieldProps("contact")}
                             placeholder={t("form.placeholders.phone")}
+                            maxLength={10}
+                            onInput={(e) => {
+                                e.target.value = e.target.value.replace(checkPhoneNoregex, "").slice(0, 10);
+                            }}
                             className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.contact && formik.errors.contact
                                 ? "border-red-500"
                                 : "border-gray-300"
@@ -206,6 +210,10 @@ const AddNewPartner = () => {
                             id="postal_code"
                             placeholder={t("form.placeholders.postal_code")}
                             {...formik.getFieldProps("postal_code")}
+                            maxLength={6}
+                            onInput={(e) => {
+                                e.target.value = e.target.value.replace(/[^0-9]/g, "").slice(0, 6);
+                            }}
                             className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.postal_code && formik.errors.postal_code
                                 ? "border-red-500"
                                 : "border-gray-300"
@@ -257,33 +265,6 @@ const AddNewPartner = () => {
                             <p className="text-red-500 text-xs font-medium mt-1">{formik.errors.city}</p>
                         )}
                     </div>
-
-                    {/* <div>
-                        <label
-                            htmlFor="gender"
-                            className="block text-sm font-medium text-lightBlack pb-2"
-                        >
-                            {t("form.labels.gender")}
-                        </label>
-                        <select
-                            id="gender"
-                            {...formik.getFieldProps("gender")}
-                            className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.gender && formik.errors.gender
-                                ? "border-red-500"
-                                : "border-gray-300"
-                                } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500`}
-                        >
-                            <option value="">{t("form.genderOptions.default")}</option>
-                            {gender.map((option) => (
-                                <option key={option.value} value={option.value}>
-                                    {t(`form.genderOptions.${option.label.toLowerCase()}`)}
-                                </option>
-                            ))}
-                        </select>
-                        {formik.touched.gender && formik.errors.gender && (
-                            <p className="text-red-500 text-xs font-medium mt-1">{formik.errors.gender}</p>
-                        )}
-                    </div> */}
                 </div>
                 <div className="mt-6 text-right">
                     <button
