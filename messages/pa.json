@@ -66,6 +66,73 @@
     "enterPhoneNumber": "ਕਿਰਪਾ ਕਰਕੇ ਫੋਨ ਨੰਬਰ ਦਾਖਲ ਕਰੋ।",
     "enterValidNumber": "ਕਿਰਪਾ ਕਰਕੇ ਇੱਕ ਵੈਧ ਨੰਬਰ ਦਾਖਲ ਕਰੋ। ਇਸ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ {number} ਅੰਕ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।",
     "checktermAndCondition": "ਆਗੇ ਵਧਣ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਟਰਮਸ ਅਤੇ ਸ਼ਰਤਾਂ ਦੀ ਜਾਂਚ ਕਰੋ।"
+  },
+  "LAB": {
+    "COMMON": {},
+    "LOGIN": {
+      "WELCOME": "ਸਵਾਗਤ ਹੈ",
+      "LOGIN_TO_LAB_TEXT": "ਲੈਬ ਪ੍ਰੋਫੈਸ਼ਨਲ ਖਾਤੇ ਵਿੱਚ ਲੌਗਿਨ ਕਰੋ"
+    },
+    "VERIFY_2FA": {
+      "HEADING": "ਦੁਹਰੇ ਪ੍ਰਮਾਣਿਕਤਾ ਦੀ ਜਾਂਚ ਕਰੋ",
+      "ENTER_2FA_CODE_TEXT": "ਕਿਰਪਾ ਕਰਕੇ ਕੋਡ ਦਿਓ",
+      "ENTER_CODE_PLACEHOLDER": "ਕੋਡ ਦਿਓ",
+      "BUTTON_TEXT_CONTINUE": "ਜਾਰੀ ਰੱਖੋ"
+    },
+    "LAB_DASHBOARD": {
+      "dashboard": "ਡੈਸ਼ਬੋਰਡ",
+      "orderAddedToday": "ਅੱਜ ਆਰਡਰ ਜੋੜਿਆ ਗਿਆ",
+      "flahyRecoveryReports": "ਫਲਾਹੀ ਰਿਕਵਰੀ ਰਿਪੋਰਟ",
+      "patients": "ਮਰੀਜ਼",
+      "latestReadyReports": "ਤਾਜ਼ਾ ਤਿਆਰ ਰਿਪੋਰਟਾਂ",
+      "pendingReports": "ਪੇਂਡਿੰਗ ਰਿਪੋਰਟਾਂ",
+      "downloadReport": "ਰਿਪੋਰਟ ਡਾਊਨਲੋਡ ਕਰੋ",
+      "LATEST_READY_REPORTS": {
+        "name": "ਨਾਮ",
+        "sourceID": "ਸੋਸ ID",
+        "specimenID": "ਨਮੂਨਾ ID",
+        "date": "ਤਾਰੀਖ",
+        "action": "ਕਾਰਵਾਈ"
+      },
+      "PENDING_REPORTS": {
+        "name": "ਨਾਮ",
+        "sourceID": "ਸੋਸ ID",
+        "specimenID": "ਨਮੂਨਾ ID",
+        "date": "ਤਾਰੀਖ",
+        "action": "ਕਾਰਵਾਈ"
+      }
+    },
+    "LAB_PATIENT": {
+      "patients": "ਮਰੀਜ਼",
+      "phoneNumber": "ਫੋਨ ਨੰਬਰ",
+      "name": "ਨਾਮ",
+      "flahyID": "ਗਾਹਕ/ਫਲਾਹੀ ID",
+      "date": "ਤਾਰੀਖ",
+      "action": "ਕਾਰਵਾਈ"
+    },
+    "LAB_SPECIMEN_REPORT": {
+      "specimenReports": "ਨਮੂਨਾ ਰਿਪੋਰਟ",
+      "fileName": "ਫਾਇਲ ਨਾਮ",
+      "name": "ਨਾਮ",
+      "specimenID": "ਨਮੂਨਾ ID",
+      "date": "ਤਾਰੀਖ",
+      "action": "ਕਾਰਵਾਈ"
+    },
+    "ADD_FLAHY_RECOVERY_ORDER": {
+      "heading": "ਫਲਾਹੀ ਰਿਕਵਰੀ ਆਰਡਰ ਜੋੜੋ",
+      "patientPhoneOrFlahyID": "ਮਰੀਜ਼ ਦਾ ਫੋਨ ਨੰਬਰ/ਫਲਾਹੀ ID",
+      "lookUp": "ਲੁੱਕ ਅੱਪ",
+      "sourceID": "ਸੋਸ ID",
+      "cancerType": "ਕੈਂਸਰ ਦੀ ਕਿਸਮ",
+      "firstName": "ਪਹਿਲਾ ਨਾਮ",
+      "middleName": "ਮੱਧਲਾ ਨਾਮ",
+      "lastName": "ਆਖਰੀ ਨਾਮ",
+      "email": "ਈਮੇਲ",
+      "gender": "ਲਿੰਗ",
+      "dateOfBirth": "ਜਨਮ ਤਾਰੀਖ",
+      "description": "ਵਰਨਨ",
+      "save": "ਸੰਭਾਲੋ"
+    }
   }
   }
   

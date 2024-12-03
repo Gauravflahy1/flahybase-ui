@@ -191,8 +191,73 @@
       "enterPhoneNumber": "অনুগ্রহ করে ফোন নম্বর দিন।",
       "enterValidNumber": "অনুগ্রহ করে বৈধ নম্বর দিন। এতে অন্তত {number} সংখ্যা থাকতে হবে।",
       "checktermAndCondition": "অগ্রসর হতে টার্মস এবং কন্ডিশন চেক করুন।"
-      }
-    
-    
+      },
+      "LAB": {
+        "COMMON": {},
+        "LOGIN": {
+          "WELCOME": "স্বাগতম",
+          "LOGIN_TO_LAB_TEXT": "ল্যাব পেশাদার অ্যাকাউন্টে লগইন করুন"
+        },
+        "VERIFY_2FA": {
+          "HEADING": "দ্বি-ফ্যাক্টর প্রমাণীকরণ যাচাই করুন",
+          "ENTER_2FA_CODE_TEXT": "অনুগ্রহ করে কোডটি প্রবেশ করান",
+          "ENTER_CODE_PLACEHOLDER": "কোড লিখুন",
+          "BUTTON_TEXT_CONTINUE": "চালিয়ে যান"
+        },
+        "LAB_DASHBOARD": {
+          "dashboard": "ড্যাশবোর্ড",
+          "orderAddedToday": "আজকের অর্ডার যোগ করা হয়েছে",
+          "flahyRecoveryReports": "ফ্লাহী পুনরুদ্ধার রিপোর্ট",
+          "patients": "রোগীরা",
+          "latestReadyReports": "সর্বশেষ প্রস্তুত রিপোর্ট",
+          "pendingReports": "মুলতুবি রিপোর্ট",
+          "downloadReport": "রিপোর্ট ডাউনলোড করুন",
+          "LATEST_READY_REPORTS": {
+            "name": "নাম",
+            "sourceID": "সোর্স আইডি",
+            "specimenID": "নমুনা আইডি",
+            "date": "তারিখ",
+            "action": "কর্ম"
+          },
+          "PENDING_REPORTS": {
+            "name": "নাম",
+            "sourceID": "সোর্স আইডি",
+            "specimenID": "নমুনা আইডি",
+            "date": "তারিখ",
+            "action": "কর্ম"
+          }
+        },
+        "LAB_PATIENT": {
+          "patients": "রোগীরা",
+          "phoneNumber": "ফোন নম্বর",
+          "name": "নাম",
+          "flahyID": "গ্রাহক/ফ্লাহী আইডি",
+          "date": "তারিখ",
+          "action": "কর্ম"
+        },
+        "LAB_SPECIMEN_REPORT": {
+          "specimenReports": "নমুনা রিপোর্ট",
+          "fileName": "ফাইলের নাম",
+          "name": "নাম",
+          "specimenID": "নমুনা আইডি",
+          "date": "তারিখ",
+          "action": "কর্ম"
+        },
+        "ADD_FLAHY_RECOVERY_ORDER": {
+          "heading": "ফ্লাহী পুনরুদ্ধার অর্ডার যোগ করুন",
+          "patientPhoneOrFlahyID": "রোগীর ফোন নম্বর/ফ্লাহী আইডি",
+          "lookUp": "অনুসন্ধান",
+          "sourceID": "সোর্স আইডি",
+          "cancerType": "ক্যান্সারের ধরন",
+          "firstName": "প্রথম নাম",
+          "middleName": "মধ্য নাম",
+          "lastName": "শেষ নাম",
+          "email": "ইমেল",
+          "gender": "লিঙ্গ",
+          "dateOfBirth": "জন্ম তারিখ",
+          "description": "বিবরণ",
+          "save": "সংরক্ষণ করুন"
+        }
+      }    
   }
   

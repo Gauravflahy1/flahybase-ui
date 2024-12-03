@@ -10,6 +10,7 @@ import { getValidPayload } from "@/utils";
 import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { gender, REPORT_TYPE } from "@/utils/constants";
+import { useTranslations } from "next-intl";
 
 export default function AddFlahyRecoveryOrder({ onClose }) {
   const [cancerTypes, setCancerTypes] = useState([]);
@@ -17,6 +18,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
   const [flahyID, setFlahyID] = useState("");
   const [loading, setLoading] = useState();
   const [userID, setUserID] = useState();
+  const t = useTranslations("LAB.ADD_FLAHY_RECOVERY_ORDER")
 
   // Fetch cancer types on component mount
   useEffect(() => {
@@ -119,7 +121,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
 
         {/* Header */}
         <div className="flex justify-between items-cente border-b border-[#F3F3F3] pb-4">
-          <h2 className="text-xl text-black font-medium">Add Flahy Recovery Order</h2>
+          <h2 className="text-xl text-black font-medium">{t("heading")}</h2>
           <button
             onClick={onClose}
             className="text-green-600 hover:bg-green-100 rounded-full p-1"
@@ -136,14 +138,14 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             <div className='col-span-2 mb-4 md:mb-0'>
               <InputField
                 type="text"
-                placeholder="Patient Phone Number/Flahy ID"
+                placeholder={t("patientPhoneOrFlahyID")}
                 className="flex-1 border border-gray-300 p-2 rounded-md mr-4"
                 onChange={(e) => setFlahyID(e.target.value)}
                 value={flahyID}
               />
             </div>
             <div className="flex items-end">
-              <SecondaryButton type="button" onClick={handleLookup}>Look up</SecondaryButton>
+              <SecondaryButton type="button" onClick={handleLookup}>{t("lookUp")}</SecondaryButton>
             </div>
           </div>
 
@@ -151,9 +153,9 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
             <InputField
               name="lab_sample_id"
-              label="Source ID"
+              label={t("sourceID")}
               type="text"
-              placeholder="Source ID"
+              placeholder={t("sourceID")}
               error={formik.errors.lab_sample_id}
               touched={formik.touched.lab_sample_id}
               disabled={lookupFields}
@@ -164,7 +166,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
 
             <Select
               name="cancer_id"
-              label="Cancer Type"
+              label={t("cancerType")}
               options={cancerTypes?.map(({ name, id }) => { return { label: name, value: id } })}
               value={formik.values.cancer_id}
               onChange={formik.handleChange}
@@ -174,7 +176,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             />
             <InputField
               name="first_name"
-              placeholder="First Name"
+              placeholder={t("firstName")}
               type="text"
               error={formik.errors.first_name}
               touched={formik.touched.first_name}
@@ -187,7 +189,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             <InputField
               name="middle_name"
               type="text"
-              placeholder="Middle Name"
+              placeholder={t("middleName")}
               disabled={lookupFields}
               value={formik.values.middle_name}
               onChange={formik.handleChange}
@@ -197,7 +199,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             <InputField
               name="last_name"
               type="text"
-              placeholder="Last Name"
+              placeholder={t("lastName")}
               disabled={lookupFields}
               value={formik.values.last_name}
               onChange={formik.handleChange}
@@ -207,7 +209,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             <InputField
               name="email"
               type="email"
-              placeholder="Email"
+              placeholder={t("email")}
               disabled={lookupFields}
               value={formik.values.email}
               onChange={formik.handleChange}
@@ -216,7 +218,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
 
             <Select
               name="gender"
-              label="Gender"
+              label={t("gender")}
               options={gender}
               disabled={lookupFields}
               value={formik.values.gender}
@@ -226,7 +228,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
 
             <InputField
               name="date_of_birth"
-              placeholder="Date of Birth"
+              placeholder={t("dateOfBirth")}
               type="date"
               disabled={lookupFields}
               value={formik.values.date_of_birth}
@@ -238,10 +240,10 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
           </div>
           {/* Description */}
           <div>
-            <label className="block text-sm font-medium text-lightBlack pb-2">Description</label>
+            <label className="block text-sm font-medium text-lightBlack pb-2">{t("description")}</label>
             <textarea
               name="note"
-              placeholder="Enter Description"
+              placeholder={t("description")}
               className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none h-24"
               value={formik.values.note}
               onChange={formik.handleChange}
@@ -256,7 +258,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
               type="submit"
               className="bg-primary hover:bg-green-600 text-white px-6 py-2 rounded"
             >
-              {loading ? <CircularProgressLoader /> : "Save"}
+              {loading ? <CircularProgressLoader /> : t("save")}
             </button>
           </div>
         </form>

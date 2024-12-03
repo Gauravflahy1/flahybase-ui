@@ -374,8 +374,59 @@
       "ENTER_CODE_PLACEHOLDER": "Enter Code",
       "BUTTON_TEXT_CONTINUE": "Continue"
     },
-    "LAB_DASHBOARD": {},
-    "LAB_PATIENT": {},
-    "LAB_SPECIMEN_REPORT": {}
+    "LAB_DASHBOARD":{
+      "dashboard":"Dashboard",
+      "orderAddedToday":"Order Added Today",
+      "flahyRecoveryReports":"Flahy Recovery Reports",
+      "patients":"Patients",
+      "latestReadyReports":"Latest Ready Reports",
+      "pendingReports":"Pending Reports",
+      "downloadReport":"Download Report",
+      "LATEST_READY_REPORTS": {
+        "name": "Name",
+        "sourceID": "Source ID",
+        "specimenID": "Specimen ID",
+        "date": "Date",
+        "action": "Action"
+      },
+      "PENDING_REPORTS": {
+        "name": "Name",
+        "sourceID": "Source ID",
+        "specimenID": "Specimen ID",
+        "date": "Date",
+        "action": "Action"
+      }
+    },
+    "LAB_PATIENT":{
+      "patients":"Patients",
+      "phoneNumber":"Phone Number",
+      "name":"Name",
+      "flahyID":"Customer/Flahy ID",
+      "date":"Date",
+      "action": "Action"
+    },
+    "LAB_SPECIMEN_REPORT":{
+      "specimenReports":"Specimen Reports",
+      "fileName":"File Name",
+      "name":"Name",
+      "specimenID": "Specimen ID",
+      "date":"Date",
+      "action": "Action"
+    },
+    "ADD_FLAHY_RECOVERY_ORDER":{
+      "heading":"Add Flahy Recovery Order",
+      "patientPhoneOrFlahyID":"Patient Phone Number/Flahy ID",
+      "lookUp":"Look up",
+      "sourceID":"Source ID",
+      "cancerType":"Cancer Type",
+      "firstName":"First Name",
+      "middleName":"Middle Name",
+      "lastName":"Last Name",
+      "email":"Email",
+      "gender":"Gender",
+      "dateOfBirth":"Date of Birth",
+      "description":"Description",
+      "save":"Save"
+    }
   }
 }

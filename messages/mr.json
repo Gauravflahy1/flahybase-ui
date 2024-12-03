@@ -191,6 +191,73 @@
     "enterPhoneNumber": "कृपया फोन नंबर प्रविष्ट करा.",
     "enterValidNumber": "कृपया वैध नंबर प्रविष्ट करा. त्यात किमान {number} अंक असणे आवश्यक आहे.",
     "checktermAndCondition": "कृपया पुढे जाण्यासाठी अटी व शर्ती तपासा."
+  },
+  "LAB": {
+    "COMMON": {},
+    "LOGIN": {
+      "WELCOME": "स्वागत आहे",
+      "LOGIN_TO_LAB_TEXT": "प्रयोगशाळा व्यावसायिक खात्यात लॉगिन करा"
+    },
+    "VERIFY_2FA": {
+      "HEADING": "दुहेरी प्रमाणीकरण सत्यापित करा",
+      "ENTER_2FA_CODE_TEXT": "कृपया कोड प्रविष्ट करा",
+      "ENTER_CODE_PLACEHOLDER": "कोड प्रविष्ट करा",
+      "BUTTON_TEXT_CONTINUE": "सुरू ठेवा"
+    },
+    "LAB_DASHBOARD": {
+      "dashboard": "डॅशबोर्ड",
+      "orderAddedToday": "आजची ऑर्डर जोडली",
+      "flahyRecoveryReports": "फ्लाही पुनर्प्राप्ती अहवाल",
+      "patients": "रुग्ण",
+      "latestReadyReports": "ताजे तयार अहवाल",
+      "pendingReports": "प्रलंबित अहवाल",
+      "downloadReport": "अहवाल डाउनलोड करा",
+      "LATEST_READY_REPORTS": {
+        "name": "नाव",
+        "sourceID": "स्रोत आयडी",
+        "specimenID": "नमुना आयडी",
+        "date": "तारीख",
+        "action": "क्रिया"
+      },
+      "PENDING_REPORTS": {
+        "name": "नाव",
+        "sourceID": "स्रोत आयडी",
+        "specimenID": "नमुना आयडी",
+        "date": "तारीख",
+        "action": "क्रिया"
+      }
+    },
+    "LAB_PATIENT": {
+      "patients": "रुग्ण",
+      "phoneNumber": "फोन क्रमांक",
+      "name": "नाव",
+      "flahyID": "ग्राहक/फ्लाही आयडी",
+      "date": "तारीख",
+      "action": "क्रिया"
+    },
+    "LAB_SPECIMEN_REPORT": {
+      "specimenReports": "नमुना अहवाल",
+      "fileName": "फाईलचे नाव",
+      "name": "नाव",
+      "specimenID": "नमुना आयडी",
+      "date": "तारीख",
+      "action": "क्रिया"
+    },
+    "ADD_FLAHY_RECOVERY_ORDER": {
+      "heading": "फ्लाही पुनर्प्राप्ती ऑर्डर जोडा",
+      "patientPhoneOrFlahyID": "रुग्णाचा फोन नंबर/फ्लाही आयडी",
+      "lookUp": "शोधा",
+      "sourceID": "स्रोत आयडी",
+      "cancerType": "कर्करोगाचा प्रकार",
+      "firstName": "पहिले नाव",
+      "middleName": "मधले नाव",
+      "lastName": "आडनाव",
+      "email": "ईमेल",
+      "gender": "लिंग",
+      "dateOfBirth": "जन्मतारीख",
+      "description": "वर्णन",
+      "save": "जतन करा"
+    }
   }
   }
   

@@ -21,13 +21,13 @@ import { useTranslations } from "next-intl";
 import { noSpacesRegex } from "@/utils/regex";
 
 export default function AccountSettings() {
+  const t = useTranslations("AdminAccountSettings");
+  const responseT = useTranslations("responses");
   const [activeTab, setActiveTab] = useState(activeTabs.profile);
   const [isLoading, setIsLoading] = useState(false);
   const [userData, setUserData] = useState({});
   const loggedInUser = JSON.parse(getCookieInClient("user"));
   const router = useRouter();
-
-  const t = useTranslations("AdminAccountSettings");
 
   // user profile Validation
   const profileValidationSchema = Yup.object().shape({
@@ -164,11 +164,11 @@ export default function AccountSettings() {
     <div className="bg-gray-100 p-4 flex flex-col justify-start">
       <div className="flex items-center gap-2 text-black bg-white p-6 rounded-lg w-full mb-4">
         <button
-          onClick={() =>  router.push('/organization/dashboard')}
+          onClick={() => router.push('/organization/dashboard')}
         >
           <Image src='/images/back-arrow.svg' alt="back-arrow" width={40} height={40} />
         </button>
-        <h2 className="text-xl font-bold text-black">Account Settings</h2>
+        <h2 className="text-xl font-bold text-black">{t("heading")}</h2>
       </div>
       <div className="flex flex-col min-h-[calc(100vh-213px)] bg-white rounded-lg w-full pt-4">
         <div className="pl-4 flex border-b border-[#F3F3F3] mb-4 color-lightBlack gap-5 font-medium">
@@ -181,7 +181,7 @@ export default function AccountSettings() {
               <span className="mr-2">
                 <Image src="/images/profile.svg" alt="Logo" width={20} height={20} />
               </span>{" "}
-              Profile
+              {t("Profile.heading")}
             </span>
           </button>
           <button
@@ -200,7 +200,7 @@ export default function AccountSettings() {
                   height={15}
                 />
               </span>{" "}
-              Change Password
+              {t("ChangePassword.heading")}
             </span>
           </button>
         </div>
@@ -213,7 +213,7 @@ export default function AccountSettings() {
             >
               <InputField
                 name="first_name"
-                label="Name"
+                label={t("Profile.form.name")}
                 type="text"
                 placeholder="Name"
                 value={profileFormik.values.first_name}
@@ -224,8 +224,8 @@ export default function AccountSettings() {
               <InputField
                 name="contact"
                 type="text"
-                label="Phone Number"
-                placeholder="Phone Number"
+                label={t("Profile.form.phone")}
+                placeholder={t("Profile.phonePlaceholder")}
                 value={profileFormik.values.contact}
                 onChange={profileFormik.handleChange}
                 onBlur={profileFormik.handleBlur}
@@ -233,8 +233,8 @@ export default function AccountSettings() {
               <InputField
                 name="email"
                 type="email"
-                label="Email"
-                placeholder="Email"
+                label={t("Profile.form.email")}
+                placeholder={t("Profile.emailPlaceholder")}
                 value={profileFormik.values.email}
                 onChange={profileFormik.handleChange}
                 onBlur={profileFormik.handleBlur}
@@ -251,7 +251,7 @@ export default function AccountSettings() {
 
               />
               <div className="md:col-span-2 flex justify-end">
-                <button type="submit" className="bg-primary text-white font-semibold px-6 py-3 rounded-md hover:bg-darkGreen">   {isLoading ? <CircularProgressLoader /> : "Save"}</button>
+                <button type="submit" className="bg-primary text-white font-semibold px-6 py-3 rounded-md hover:bg-darkGreen">   {isLoading ? <CircularProgressLoader /> : `${t("Profile.saveButton")}`}</button>
               </div>
             </form>
           )}
@@ -264,8 +264,8 @@ export default function AccountSettings() {
               <InputField
                 name="current_password"
                 type="password"
-                label="Current Password"
-                placeholder="Current Password"
+                label={t("ChangePassword.currentPasswordPlaceholder")}
+                placeholder={t("ChangePassword.currentPasswordPlaceholder")}
                 value={passwordFormik.values.current_password}
                 onChange={passwordFormik.handleChange}
                 onBlur={passwordFormik.handleBlur}
@@ -275,8 +275,8 @@ export default function AccountSettings() {
               <InputField
                 name="new_password"
                 type="password"
-                label="New Password"
-                placeholder="New Password"
+                label={t("ChangePassword.newPasswordPlaceholder")}
+                placeholder={t("ChangePassword.newPasswordPlaceholder")}
                 value={passwordFormik.values.new_password}
                 onChange={passwordFormik.handleChange}
                 onBlur={passwordFormik.handleBlur}
@@ -286,8 +286,8 @@ export default function AccountSettings() {
               <InputField
                 name="confirm_password"
                 type="password"
-                label="Confirm Password"
-                placeholder="Confirm Password"
+                label={t("ChangePassword.confirmPasswordPlaceholder")}
+                placeholder={t("ChangePassword.confirmPasswordPlaceholder")}
                 value={passwordFormik.values.confirm_password}
                 onChange={passwordFormik.handleChange}
                 onBlur={passwordFormik.handleBlur}
@@ -295,7 +295,7 @@ export default function AccountSettings() {
                 touched={passwordFormik.touched.confirm_password}
               />
               <div className="md:col-span-2 flex justify-end">
-                <button type="submit" className="bg-primary text-white font-semibold px-6 py-3 rounded-md hover:bg-darkGreen"> {isLoading ? <CircularProgressLoader /> : "Change Password"}</button>
+                <button type="submit" className="bg-primary text-white font-semibold px-6 py-3 rounded-md hover:bg-darkGreen"> {isLoading ? (<CircularProgressLoader />) : (`${t("ChangePassword.changePasswordButton")}`)}</button>
               </div>
             </form>
           )}

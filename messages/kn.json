@@ -21,4 +21,72 @@
     "enterPhoneNumber": "ದಯವಿಟ್ಟು ಫೋನ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.",
     "enterValidNumber": "ದಯವಿಟ್ಟು ಮಾನ್ಯ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ. ಇದರಲ್ಲಿ ಕನಿಷ್ಠ {number} ಅಂಕೆಗಳು ಇರಬೇಕು.",
     "checktermAndCondition": "ಮುಂದುವರಿಯಲು ದಯವಿಟ್ಟು ನಿಯಮ ಮತ್ತು ಶರತ್ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ."
-  }}
+  },
+  "LAB": {
+    "COMMON": {},
+    "LOGIN": {
+      "WELCOME": "ಸ್ವಾಗತ",
+      "LOGIN_TO_LAB_TEXT": "ಲ್ಯಾಬ್ ವೃತ್ತಿಪರ ಖಾತೆಗೆ ಲಾಗಿನ್ ಮಾಡಿ"
+    },
+    "VERIFY_2FA": {
+      "HEADING": "ಎರಡುಕಾರಕ ಪ್ರಾಮಾಣೀಕರಣವನ್ನು ಪರಿಶೀಲಿಸಿ",
+      "ENTER_2FA_CODE_TEXT": "ದಯವಿಟ್ಟು ಕೋಡ್ ನಮೂದಿಸಿ",
+      "ENTER_CODE_PLACEHOLDER": "ಕೋಡ್ ನಮೂದಿಸಿ",
+      "BUTTON_TEXT_CONTINUE": "ಮುಂದುವರಿಸಿ"
+    },
+    "LAB_DASHBOARD": {
+      "dashboard": "ಡ್ಯಾಶ್ಬೋರ್ಡ್",
+      "orderAddedToday": "ಇಂದು ಆರ್ಡರ್ ಸೇರಿಸಲಾಗಿದೆ",
+      "flahyRecoveryReports": "ಫ್ಲಾಹಿ ಪುನಃಪ್ರಾಪ್ತಿ ವರದಿಗಳು",
+      "patients": "ರೋಗಿಗಳು",
+      "latestReadyReports": "ಇತ್ತೀಚಿನ ತಯಾರಾದ ವರದಿಗಳು",
+      "pendingReports": "ಬಾಕಿ ಇರುವ ವರದಿಗಳು",
+      "downloadReport": "ವರದಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+      "LATEST_READY_REPORTS": {
+        "name": "ಹೆಸರು",
+        "sourceID": "ಮೂಲ ಐಡಿ",
+        "specimenID": "ನಮೂನೆಯ ಐಡಿ",
+        "date": "ದಿನಾಂಕ",
+        "action": "ಕ್ರಿಯೆ"
+      },
+      "PENDING_REPORTS": {
+        "name": "ಹೆಸರು",
+        "sourceID": "ಮೂಲ ಐಡಿ",
+        "specimenID": "ನಮೂನೆಯ ಐಡಿ",
+        "date": "ದಿನಾಂಕ",
+        "action": "ಕ್ರಿಯೆ"
+      }
+    },
+    "LAB_PATIENT": {
+      "patients": "ರೋಗಿಗಳು",
+      "phoneNumber": "ಫೋನ್ ಸಂಖ್ಯೆ",
+      "name": "ಹೆಸರು",
+      "flahyID": "ಗ್ರಾಹಕ/ಫ್ಲಾಹಿ ಐಡಿ",
+      "date": "ದಿನಾಂಕ",
+      "action": "ಕ್ರಿಯೆ"
+    },
+    "LAB_SPECIMEN_REPORT": {
+      "specimenReports": "ನಮೂನೆಯ ವರದಿಗಳು",
+      "fileName": "ಫೈಲ್ ಹೆಸರು",
+      "name": "ಹೆಸರು",
+      "specimenID": "ನಮೂನೆಯ ಐಡಿ",
+      "date": "ದಿನಾಂಕ",
+      "action": "ಕ್ರಿಯೆ"
+    },
+    "ADD_FLAHY_RECOVERY_ORDER": {
+      "heading": "ಫ್ಲಾಹಿ ಪುನಃಪ್ರಾಪ್ತಿ ಆದೇಶವನ್ನು ಸೇರಿಸಿ",
+      "patientPhoneOrFlahyID": "ರೋಗಿಯ ಫೋನ್ ಸಂಖ್ಯೆ/ಫ್ಲಾಹಿ ಐಡಿ",
+      "lookUp": "ಹುಡುಕಿ",
+      "sourceID": "ಮೂಲ ಐಡಿ",
+      "cancerType": "ಕ್ಯಾನ್ಸರ್ ಪ್ರಕಾರ",
+      "firstName": "ಮೊದಲ ಹೆಸರು",
+      "middleName": "ಮಧ್ಯ ಹೆಸರು",
+      "lastName": "ಕೊನೆಯ ಹೆಸರು",
+      "email": "ಇಮೇಲ್",
+      "gender": "ಲಿಂಗ",
+      "dateOfBirth": "ಹುಟ್ಟಿದ ದಿನಾಂಕ",
+      "description": "ವಿವರಣೆ",
+      "save": "ಸೇರ್ ಮಾಡಿ"
+    }
+  }  
+}

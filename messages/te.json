@@ -21,4 +21,72 @@
     "enterPhoneNumber": "దయచేసి ఫోన్ నంబర్ నమోదు చేయండి.",
     "enterValidNumber": "దయచేసి ఒక సరైన నంబర్ నమోదు చేయండి. ఇందులో కనీసం {number} అంకెలు ఉండాలి.",
     "checktermAndCondition": "ముందుకు వెళ్లడానికి దయచేసి నిబంధనలు మరియు షరతులు తనిఖీ చేయండి."
-  }}
+  },
+  "LAB": {
+    "COMMON": {},
+    "LOGIN": {
+      "WELCOME": "స్వాగతం",
+      "LOGIN_TO_LAB_TEXT": "ల్యాబ్ ప్రొఫెషనల్ ఖాతాలో లాగిన్ చేయండి"
+    },
+    "VERIFY_2FA": {
+      "HEADING": "రెండు దశల ధృవీకరణను నిర్ధారించండి",
+      "ENTER_2FA_CODE_TEXT": "కోడ్‌ను ఎంటర్ చేయండి",
+      "ENTER_CODE_PLACEHOLDER": "కోడ్ ఎంటర్ చేయండి",
+      "BUTTON_TEXT_CONTINUE": "కొనసాగించండి"
+    },
+    "LAB_DASHBOARD": {
+      "dashboard": "డాష్‌బోర్డ్",
+      "orderAddedToday": "ఈ రోజు ఆర్డర్ జోడించబడింది",
+      "flahyRecoveryReports": "ఫ్లాహీ రికవరీ రిపోర్టులు",
+      "patients": "రోగులు",
+      "latestReadyReports": "తాజా సిద్ధమైన రిపోర్టులు",
+      "pendingReports": "పెండింగ్ రిపోర్టులు",
+      "downloadReport": "రిపోర్ట్ డౌన్లోడ్ చేయండి",
+      "LATEST_READY_REPORTS": {
+        "name": "పేరు",
+        "sourceID": "నాటి ID",
+        "specimenID": "నమూనా ID",
+        "date": "తేదీ",
+        "action": "చర్య"
+      },
+      "PENDING_REPORTS": {
+        "name": "పేరు",
+        "sourceID": "నాటి ID",
+        "specimenID": "నమూనా ID",
+        "date": "తేదీ",
+        "action": "చర్య"
+      }
+    },
+    "LAB_PATIENT": {
+      "patients": "రోగులు",
+      "phoneNumber": "ఫోన్ నెంబర్",
+      "name": "పేరు",
+      "flahyID": "కస్టమర్/ఫ్లాహీ ID",
+      "date": "తేదీ",
+      "action": "చర్య"
+    },
+    "LAB_SPECIMEN_REPORT": {
+      "specimenReports": "నమూనా రిపోర్టులు",
+      "fileName": "ఫైల్ పేరు",
+      "name": "పేరు",
+      "specimenID": "నమూనా ID",
+      "date": "తేదీ",
+      "action": "చర్య"
+    },
+    "ADD_FLAHY_RECOVERY_ORDER": {
+      "heading": "ఫ్లాహీ రికవరీ ఆర్డర్ జోడించండి",
+      "patientPhoneOrFlahyID": "పేషెంట్ ఫోన్ నెంబర్/ఫ్లాహీ ID",
+      "lookUp": "చూసుకోండి",
+      "sourceID": "నాటి ID",
+      "cancerType": "కేన్సర్ రకం",
+      "firstName": "మొదటి పేరు",
+      "middleName": "మధ్య పేరు",
+      "lastName": "చివరి పేరు",
+      "email": "ఇమెయిల్",
+      "gender": "లింగం",
+      "dateOfBirth": "పుట్టిన తేదీ",
+      "description": "వివరణ",
+      "save": "సేవ్"
+    }
+  }
+}

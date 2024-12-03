@@ -247,5 +247,72 @@
     "enterPhoneNumber": "कृपया फ़ोन नंबर दर्ज करें।",
     "enterValidNumber": "कृपया एक वैध नंबर दर्ज करें। इसमें कम से कम {number} अंक होने चाहिए।",
     "checktermAndCondition": "आगे बढ़ने के लिए कृपया शर्तें और नियम चेक करें।"
-  }
+  },
+  "LAB": {
+    "COMMON": {},
+    "LOGIN": {
+      "WELCOME": "स्वागत है",
+      "LOGIN_TO_LAB_TEXT": "लैब प्रोफेशनल खाता में लॉगिन करें"
+    },
+    "VERIFY_2FA": {
+      "HEADING": "दो-कारक प्रमाणीकरण सत्यापित करें",
+      "ENTER_2FA_CODE_TEXT": "कृपया कोड दर्ज करें",
+      "ENTER_CODE_PLACEHOLDER": "कोड दर्ज करें",
+      "BUTTON_TEXT_CONTINUE": "जारी रखें"
+    },
+    "LAB_DASHBOARD": {
+      "dashboard": "डैशबोर्ड",
+      "orderAddedToday": "आज जोड़ा गया ऑर्डर",
+      "flahyRecoveryReports": "फ्लाही रिकवरी रिपोर्ट्स",
+      "patients": "मरीज",
+      "latestReadyReports": "नवीनतम तैयार रिपोर्ट्स",
+      "pendingReports": "लंबित रिपोर्ट्स",
+      "downloadReport": "रिपोर्ट डाउनलोड करें",
+      "LATEST_READY_REPORTS": {
+        "name": "नाम",
+        "sourceID": "स्रोत आईडी",
+        "specimenID": "नमूना आईडी",
+        "date": "तारीख",
+        "action": "क्रिया"
+      },
+      "PENDING_REPORTS": {
+        "name": "नाम",
+        "sourceID": "स्रोत आईडी",
+        "specimenID": "नमूना आईडी",
+        "date": "तारीख",
+        "action": "क्रिया"
+      }
+    },
+    "LAB_PATIENT": {
+      "patients": "मरीज",
+      "phoneNumber": "फ़ोन नंबर",
+      "name": "नाम",
+      "flahyID": "ग्राहक/फ्लाही आईडी",
+      "date": "तारीख",
+      "action": "क्रिया"
+    },
+    "LAB_SPECIMEN_REPORT": {
+      "specimenReports": "नमूना रिपोर्ट्स",
+      "fileName": "फ़ाइल नाम",
+      "name": "नाम",
+      "specimenID": "नमूना आईडी",
+      "date": "तारीख",
+      "action": "क्रिया"
+    },
+    "ADD_FLAHY_RECOVERY_ORDER": {
+      "heading": "फ्लाही रिकवरी ऑर्डर जोड़ें",
+      "patientPhoneOrFlahyID": "मरीज का फ़ोन नंबर/फ्लाही आईडी",
+      "lookUp": "खोजें",
+      "sourceID": "स्रोत आईडी",
+      "cancerType": "कैंसर का प्रकार",
+      "firstName": "प्रथम नाम",
+      "middleName": "मध्य नाम",
+      "lastName": "अंतिम नाम",
+      "email": "ईमेल",
+      "gender": "लिंग",
+      "dateOfBirth": "जन्म तिथि",
+      "description": "विवरण",
+      "save": "सहेजें"
+    }
+  }  
 }
