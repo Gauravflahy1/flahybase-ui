@@ -24,7 +24,7 @@ const InputField = ({
         onChange={onChange}
         onBlur={onBlur}
         placeholder={`${placeholder ? placeholder : label}`}
-        className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
+        className={`${disabled ? 'cursor-not-allowed' : 'cursor-pointer'} font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none`}
         disabled={disabled}
       />
       {error && touched && <p className="text-sm text-red-500 mt-1">{error}</p>}

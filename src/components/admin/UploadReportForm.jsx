@@ -254,7 +254,7 @@ export default function UploadTestReportForm({
           contact: data?.contact || "",
           gender: data?.gender || "",
           cancerId: data?.cancer_id || "",
-          date_of_birth:dayjs(data.date_of_birth).format("YYYY-MM-DD") || "",
+          date_of_birth: dayjs(data.date_of_birth).format("YYYY-MM-DD") || "",
         });
         setReportId(data?.report_id);
       }
@@ -507,7 +507,7 @@ export default function UploadTestReportForm({
           <div
             onDragOver={handleDragOver}
             onDrop={handleDrop}
-            className="flex gap-4 items-center justify-center py-6 bg-[#D8E8D4] rounded-md cursor-pointer hover:bg-green-200"
+            className={`${disableInputs || lookupFields ? 'cursor-not-allowed' : 'cursor-pointer'} flex gap-4 items-center justify-center py-6 bg-[#D8E8D4] rounded-md hover:bg-green-200`}
           >
             <input
               type="file"
@@ -520,7 +520,11 @@ export default function UploadTestReportForm({
             />
             <label
               htmlFor="fileInput"
-              className="flex gap-5 items-center cursor-pointer"
+              onClick={(e) => {
+                (disableInputs || lookupFields) && e.preventDefault(); // Prevent the file dialog from opening
+
+              }}
+              className={`${disableInputs || lookupFields ? 'cursor-not-allowed' : 'cursor-pointer'} flex gap-5 items-center`}
             >
               <Image
                 src="/images/upload-file-icon.svg"
@@ -560,8 +564,8 @@ export default function UploadTestReportForm({
                 personalInfoFormik.handleSubmit();
               }}
               className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingNotify || loading
-                  ? "opacity-50 cursor-not-allowed"
-                  : ""
+                ? "opacity-50 cursor-not-allowed"
+                : ""
                 }`}
             >
               {loading ? <CircularProgressLoader /> : t("save")}
@@ -578,8 +582,8 @@ export default function UploadTestReportForm({
                 personalInfoFormik.handleSubmit();
               }}
               className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingSave || loading
-                  ? "opacity-50 cursor-not-allowed"
-                  : ""
+                ? "opacity-50 cursor-not-allowed"
+                : ""
                 }`}
             >
               {loadingNotify ? (

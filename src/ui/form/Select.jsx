@@ -26,7 +26,7 @@ const Select = ({
         onChange={onChange}
         onBlur={onBlur}
         disabled={disabled}
-        className="bg-white appearance-none font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none p-2.5 cursor-pointer"
+        className={`${disabled ? 'cursor-not-allowed' : 'cursor-pointer'} bg-white appearance-none font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none p-2.5`}
       >
         <option value="" disabled>
           {`${t('selectText')} ${label}`}
