@@ -14,6 +14,7 @@ import { formatDate } from "@/utils/functions/dateFormat";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import downloadWrapper from "@/api/downloadReport";
 import ActionMenu from "@/components/shared/ActionMenu";
+import debounce from "@/utils/debounce";
 
 export default function AllPatientsReport() {
   const t = useTranslations("AdminReports");
@@ -30,10 +31,18 @@ export default function AllPatientsReport() {
   const [reportId, setReportId] = useState(null);
   const [totalRecords, setTotalRecords] = useState(0);
   const [loading, setLoading] = useState(false);
+  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
 
   useEffect(() => {
     setIsClient(true);
   }, []);
+
+  const updateSearchTerm = useCallback(
+    debounce((term) => {
+      setDebouncedSearchTerm(term);
+    }, 500),
+    []
+  );
 
   const fetchReports = useCallback(async () => {
     setLoading(true);
@@ -50,7 +59,7 @@ export default function AllPatientsReport() {
     } finally {
       setLoading(false);
     }
-  }, [pageIndex, pageSize, searchTerm, selectedFilter]);
+  }, [pageIndex, pageSize, debouncedSearchTerm, selectedFilter]);
 
   useEffect(() => {
     fetchReports();
@@ -263,6 +272,7 @@ export default function AllPatientsReport() {
                 value={searchTerm}
                 onChange={(e) => {
                   setSearchTerm(e.target.value);
+                  updateSearchTerm(e.target.value);                  
                   setPageIndex(1);
                 }}
                 className="text-black w-full text-base	pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB]"

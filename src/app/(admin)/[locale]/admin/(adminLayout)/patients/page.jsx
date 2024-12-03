@@ -15,6 +15,7 @@ import Image from "next/image";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import { adminRoutes } from "@/utils/routes";
 import ActionMenu from "@/components/shared/ActionMenu";
+import debounce from "@/utils/debounce";
 
 export default function PatientsList() {
   const t = useTranslations("AdminPatients");
@@ -26,12 +27,19 @@ export default function PatientsList() {
   const initialFilter = JSON.stringify(getCurrentWeekDates());
   const [selectedFilter, setSelectedFilter] = useState(initialFilter);
   const [isClient, setIsClient] = useState(false);
-  const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
   const [loading, setLoading] = useState(false);
   const [pageSize, setPageSize] = useState(10);
   const [pageIndex, setPageIndex] = useState(1);
   const [totalRecords, setTotalRecords] = useState(0);
   const [patientId, setPatientId] = useState(null);
+  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
+
+  const updateSearchTerm = useCallback(
+    debounce((term) => {
+      setDebouncedSearchTerm(term);
+    }, 500),
+    []
+  );
 
   useEffect(() => {
     setIsClient(true);
@@ -54,7 +62,7 @@ export default function PatientsList() {
     } finally {
       setLoading(false);
     }
-  }, [pageIndex, pageSize, searchTerm, selectedFilter]);
+  }, [pageIndex, pageSize, debouncedSearchTerm, selectedFilter]);
 
   useEffect(() => {
     fetchPatients();
@@ -214,7 +222,8 @@ export default function PatientsList() {
                 placeholder={t("searchPatientText")}
                 value={searchTerm}
                 onChange={(e) => {
-                  setSearchTerm(e.target.value);
+                  setSearchTerm(e.target.value)
+                  updateSearchTerm(e.target.value);
                   setPageIndex(1);
                 }}
                 className="w-full text-base pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
