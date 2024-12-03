@@ -43,6 +43,7 @@ const Verify2fa = () => {
                 }
                 setCookieInClient("auth_token", data.token);
                 setCookieInClient("user_type", "organization");
+                setCookieInClient("user", JSON.stringify(data.user));
                 toast.success(`${responseTranslation("success.verifySuccesful")}`);
                 router.replace("/organization/dashboard");
             } catch (err) {
