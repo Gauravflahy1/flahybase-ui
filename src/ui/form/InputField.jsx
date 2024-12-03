@@ -11,22 +11,37 @@ const InputField = ({
   touched = false,
   onChange = () => { },
   onBlur = () => { },
+  renderProps, // Render props for custom content like icons or additional buttons
+  ...otherProps
 }) => {
+
+  // Get today's date in yyyy-mm-dd format
+  const today = new Date().toISOString().split("T")[0];
+
   return (
     <div>
       <label className="block text-sm font-medium text-lightBlack pb-2">
-        {label || placeholder || name}
+        {label}
       </label>
-      <input
-        type={type}
-        name={name}
-        value={value}
-        onChange={onChange}
-        onBlur={onBlur}
-        placeholder={`${placeholder ? placeholder : label}`}
-        className={`${disabled ? 'cursor-not-allowed' : 'cursor-pointer'} font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none`}
-        disabled={disabled}
-      />
+      <div className="relative">
+        <input
+          type={type}
+          name={name}
+          value={value}
+          onChange={onChange}
+          onBlur={onBlur}
+          placeholder={`${placeholder ? placeholder : label}`}
+          className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
+          disabled={disabled}
+          {...otherProps}
+        />
+        {/* If renderProps is provided, render it (i.e., icon or button) */}
+        {renderProps && (
+          <div className="absolute right-0 top-0 flex items-center space-x-2">
+            {renderProps()}
+          </div>
+        )}
+      </div>
       {error && touched && <p className="text-sm text-red-500 mt-1">{error}</p>}
     </div>
   );
