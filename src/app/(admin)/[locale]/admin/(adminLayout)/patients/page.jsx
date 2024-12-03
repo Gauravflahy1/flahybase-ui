@@ -2,11 +2,10 @@
 
 import { useCallback, useEffect, useState } from "react";
 import TableComponent from "@/utils/Table";
-import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { getCurrentWeekDates, weekDataOptions } from "@/utils/constants";
+import { getCurrentWeekDates, weekFilterData } from "@/utils/constants";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import Modal from "@/ui/modals/Modal";
 import { toast } from "react-toastify";
@@ -19,6 +18,7 @@ import debounce from "@/utils/debounce";
 
 export default function PatientsList() {
   const t = useTranslations("AdminPatients");
+  const selectT = useTranslations("");
   const columnsT = useTranslations("AdminPatients.AdminPatientsTableColumns");
   const responseTranslation = useTranslations("responses");
   const router = useRouter();
@@ -33,6 +33,7 @@ export default function PatientsList() {
   const [totalRecords, setTotalRecords] = useState(0);
   const [patientId, setPatientId] = useState(null);
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
+  const weeklyFilterDropDownData = weekFilterData(selectT);
 
   const updateSearchTerm = useCallback(
     debounce((term) => {
@@ -202,7 +203,7 @@ export default function PatientsList() {
               }}
               className="text-ms px-3 py-2 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none"
             >
-              {weekDataOptions.map((item) => {
+              {weeklyFilterDropDownData.map((item) => {
                 return (
                   <option key={`week-${item.label}`} value={item.value}>
                     {item.label}

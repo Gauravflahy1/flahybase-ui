@@ -62,9 +62,19 @@ export default function UploadTestReportForm({
     date_of_birth: Yup.date()
       .max(new Date(), `${t("validation.dob.valid")}`)
       .required(`${t("validation.dob.required")}`),
-    // contact: Yup.string()
-    //   .matches(/^\d{10}$/, `${t("validation.contact.valid")}`)
-    //   .required(`${t("validation.contact.valid")}`),
+    contact: Yup.string()
+      .matches(/^\d{10}$/, `${t("validation.contact.valid")}`)
+      .required(`${t("validation.contact.valid")}`),
+    // File validation schema
+    file: Yup.array()
+      .min(1, `${t("validation.files.min")}`)
+      .required(`${t("validation.files.required")}`),
+  });
+
+  const validationSchema = Yup.object({
+    specimenId: Yup.string()
+      .trim()
+      .required(`${t("validation.specimenId")}`),
     // File validation schema
     file: Yup.array()
       .min(1, `${t("validation.files.min")}`)
@@ -202,7 +212,7 @@ export default function UploadTestReportForm({
       specimenId: specimen ? specimen?.specimenId : "",
       push_notification: false,
     },
-    validationSchema: personalInfoValidationSchema,
+    validationSchema: lookupFields || disableInputs ? validationSchema : personalInfoValidationSchema,
     onSubmit: (values) => {
       !specimen?.specimenId && !disableInputs
         ? createReport(values)
@@ -510,7 +520,7 @@ export default function UploadTestReportForm({
           <div
             onDragOver={handleDragOver}
             onDrop={handleDrop}
-            className={`${disableInputs || lookupFields ? 'cursor-not-allowed' : 'cursor-pointer'} flex gap-4 items-center justify-center py-6 bg-[#D8E8D4] rounded-md hover:bg-green-200`}
+            className={`flex gap-4 items-center justify-center py-6 bg-[#D8E8D4] rounded-md hover:bg-green-200`}
           >
             <input
               type="file"
@@ -523,11 +533,7 @@ export default function UploadTestReportForm({
             />
             <label
               htmlFor="fileInput"
-              onClick={(e) => {
-                (disableInputs || lookupFields) && e.preventDefault(); // Prevent the file dialog from opening
-
-              }}
-              className={`${disableInputs || lookupFields ? 'cursor-not-allowed' : 'cursor-pointer'} flex gap-5 items-center`}
+              className={`cursor-pointer flex gap-5 items-center`}
             >
               <Image
                 src="/images/upload-file-icon.svg"
