@@ -33,7 +33,9 @@ export default function UploadReport() {
         const file = files[0];
         const sizeInMb = file?.size / 1000000;
         if (sizeInMb > imageMaxSize) {
-          toast.error(`Please select an image of less than ${imageMaxSize}mb`);
+          toast.error(
+            `File size exceeds ${imageMaxSize}MB. please upload a smaller file.`
+          );
           setUploadFile({});
           return;
         }

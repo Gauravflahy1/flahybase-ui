@@ -21,6 +21,13 @@ export const userTypes = {
   user: "user",
 };
 
+export const localstorageKeys = {
+  user: "user",
+  token: "auth_token",
+  userType: "user_type",
+  loginUserId: "login_user_id",
+};
+
 export const weekFilterData = (t) => {
   return [
     {

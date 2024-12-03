@@ -37,7 +37,9 @@ const CaptureShot = ({ setImage, image }) => {
       setLoading(true);
       let formData = new FormData();
       if (imageSizeInMB > imageMaxSize) {
-        toast.error(`Please select an image of less than ${imageMaxSize}mb`);
+        toast.error(
+          `File size exceeds ${imageMaxSize}MB. please upload a smaller file.`
+        );
         return;
       }
       formData.append("file", image);
