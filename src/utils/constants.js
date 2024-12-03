@@ -113,5 +113,3 @@ export const getFirstLetter = (name) => {
   }
   return ""; // Return an empty string if the input is invalid
 };
-
-export const todayDate = new Date().toISOString().split("T")[0] // Get today's date in yyyy-mm-dd format (if the type is "date")

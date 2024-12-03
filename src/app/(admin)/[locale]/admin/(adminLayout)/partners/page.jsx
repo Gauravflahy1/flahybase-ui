@@ -18,6 +18,7 @@ import debounce from "@/utils/debounce";
 export default function PatientsList() {
   const router = useRouter();
   const t = useTranslations("AdminPartners");
+  const actionT = useTranslations("common.actionButtons");
   const selectT = useTranslations("");
   const responseTranslation = useTranslations("responses");
   const partnerColumnT = useTranslations(
@@ -133,10 +134,15 @@ export default function PatientsList() {
           {/* {popupVisible === row.index && ( */}
           <div className="popover-custom -left-[2px] table-popover absolute p-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10">
             <button
-              onClick={() => setPartnerId(row.original.id)}
-              className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100 bg-white"
-            >
-              Delete
+              onClick={() => setReportId(row.original.id)}
+              className='flex items-center w-full gap-2 px-4 py-2 text-left text-textRed hover:bg-gray-100 bg-white'>
+              <Image
+                width={15}
+                height={15}
+                src='/images/deleteIcon.svg'
+                alt='Delete Report'
+              />{" "}
+              {actionT('delete')}
             </button>
           </div>
           {/* )} */}
