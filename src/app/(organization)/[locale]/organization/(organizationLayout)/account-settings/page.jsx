@@ -98,7 +98,7 @@ export default function AccountSettings() {
   };
   return (
     <div className="bg-gray-100 p-4 flex flex-col justify-start">
-      <HeaderWithBackButton heading={"Account Settings"} />
+      <HeaderWithBackButton heading={t("heading")} />
       <div className="flex flex-col min-h-[calc(100vh-213px)] bg-white rounded-lg w-full pt-4">
         <AccountSettingNavTabs
           setActiveTab={setActiveTab}
@@ -155,7 +155,11 @@ export default function AccountSettings() {
                   className="bg-primary text-white font-semibold px-6 py-3 rounded-md hover:bg-darkGreen"
                 >
                   {" "}
-                  {isLoading ? <CircularProgressLoader /> : "Save"}
+                  {isLoading ? (
+                    <CircularProgressLoader />
+                  ) : (
+                    t("Profile.saveButton")
+                  )}
                 </button>
               </div>
             </form>

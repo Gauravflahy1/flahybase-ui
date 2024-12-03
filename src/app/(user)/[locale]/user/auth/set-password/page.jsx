@@ -45,10 +45,9 @@ export default function SetPassword() {
           // Show success message or redirect to dashboard
           // Reset form
           if (response.errors) {
-            toast.error(res.errors[0].message);
+            toast.error(response.errors[0].message);
             return;
           }
-
           toast.success(response.message);
           router.push(patientRoutes.login);
         }
@@ -56,6 +55,7 @@ export default function SetPassword() {
         // Reset form
       } catch (error) {
         // Handle error response
+        console.log({ error });
       } finally {
         setLoading(false);
       }

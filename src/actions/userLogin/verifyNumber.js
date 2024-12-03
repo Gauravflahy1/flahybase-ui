@@ -10,6 +10,14 @@ export async function verifyNumber(payload) {
   return response;
 }
 
+export async function verifyContactFistTime(conatact, reportId) {
+  const response = await fetchWrapper(patientApiRoutes.verifyContact, {
+    method: "POST",
+    body: JSON.stringify({ contact: conatact, report_id: reportId }),
+  });
+  return response;
+}
+
 export async function saveMissingFields(payload) {
   const requestedPayload = {
     first_name: payload.firstName,
