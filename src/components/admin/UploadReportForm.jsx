@@ -15,6 +15,7 @@ import { fileToBase64 } from "@/utils/functions/convertFileToBase64";
 import { useTranslations } from "next-intl";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { checkPhoneNoregex } from "@/utils/regex";
+import dayjs from "dayjs";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -31,6 +32,7 @@ export default function UploadTestReportForm({
   const [lookupFields, setLookupFields] = useState(true);
   const [pushNotification, setPushNotification] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [loadingLookUp, setLoadingLookup] = useState(false);
   const [loadingSave, setLoadingSave] = useState(false);
   const [loadingNotify, setLoadingNotify] = useState(false);
   const [disableInputs, setDisableInputs] = useState(false);
@@ -206,7 +208,7 @@ export default function UploadTestReportForm({
   });
 
   const handleLookup = async () => {
-    setLoading(true);
+    setLoadingLookup(true);
     const specimenId = specimen
       ? specimen?.specimenId
       : personalInfoFormik.values.specimenId;
@@ -252,7 +254,7 @@ export default function UploadTestReportForm({
           contact: data?.contact || "",
           gender: data?.gender || "",
           cancerId: data?.cancer_id || "",
-          date_of_birth: data?.date_of_birth || "",
+          date_of_birth:dayjs(data.date_of_birth).format("YYYY-MM-DD") || "",
         });
         setReportId(data?.report_id);
       }
@@ -261,7 +263,7 @@ export default function UploadTestReportForm({
       // Optionally, display an error message to the user
       toast.error(error.message || `${responseT("error.catchError")}`);
     } finally {
-      setLoading(false);
+      setLoadingLookup(false);
     }
   };
 
@@ -326,7 +328,7 @@ export default function UploadTestReportForm({
                 type="button"
                 onClick={handleLookup}
               >
-                {loading ? <CircularProgressLoader /> : `${t("lookUp")}`}
+                {loadingLookUp ? <CircularProgressLoader /> : `${t("lookUp")}`}
               </SecondaryButton>
             </div>
           </div>
@@ -541,9 +543,9 @@ export default function UploadTestReportForm({
               )}
             </label>
           </div>
-          {personalInfoFormik.errors.file && (
+          {files.length == 0 && (
             <div className="text-red-500 text-xs font-medium !mt-1">
-              {personalInfoFormik.errors.file}
+              * File max limit is 5MB
             </div>
           )}
           {/* Buttons */}
