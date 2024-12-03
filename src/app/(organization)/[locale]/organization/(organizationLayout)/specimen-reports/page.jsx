@@ -10,6 +10,7 @@ import downloadWrapper from "@/api/downloadReport";
 import { downloadBlob } from "@/utils/functions/downloadFile";
 import { toast } from "react-toastify";
 import { adminApiRoutes } from "@/api/apiRoutes";
+import { useTranslations } from "next-intl";
 
 export default function PatientsPage() {
     const [data, setData] = useState([]);
@@ -18,6 +19,8 @@ export default function PatientsPage() {
     const [pageSize, setPageSize] = useState(10);
     const [pageIndex, setPageIndex] = useState(1);
     const [totalRecords, setTotalRecords] = useState(0);
+    const t = useTranslations("LAB.LAB_SPECIMEN_REPORT");
+    const dashboardT = useTranslations("LAB.LAB_DASHBOARD");
 
     useEffect(() => {
         fetchSpecimenReports();
@@ -60,28 +63,28 @@ export default function PatientsPage() {
 
     const specimenColumns = [
         {
-            Header: "File name", accessor: "file_name",
+            Header: t("fileName"), accessor: "file_name",
             Cell: ({ value }) => value || "--",
         },
         {
-            Header: "Name", accessor: "first_name",
+            Header: t("name"), accessor: "first_name",
             Cell: ({ value }) => value || "--",
 
         },
         {
-            Header: "Specimen ID", accessor: "specimen_id",
+            Header: t("specimenID"), accessor: "specimen_id",
             Cell: ({ value }) => value || "--",
         },
         {
-            Header: "Date", accessor: "created_at",
+            Header: t("date"), accessor: "created_at",
             Cell: ({ value }) => formatDateToDDMMYYYY(value) || "--",
         },
         {
-            Header: "Action",
+            Header: t("action"),
             accessor: "action",
             Cell: ({ row }) => (
                 row.original.file_name && row.original.file_name && <button onClick={() => handleDownloadReport(row.original)} className="text-green-600">
-                    Download Report
+                    {dashboardT("downloadReport")}
                 </button>
             ),
         },
@@ -96,7 +99,7 @@ export default function PatientsPage() {
             {/* <div className='mx-auto'> */}
             {/* Header Section */}
             <div className='bg-white flex justify-between items-center mb-4 p-2 sm:p-8 rounded-lg'>
-                <h1 className='text-xl font-bold text-black'>Specimen Reports</h1>
+                <h1 className='text-xl font-bold text-black'>{t("specimenReports")}</h1>
             </div>
 
             {/* Table Section */}

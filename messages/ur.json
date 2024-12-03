@@ -21,4 +21,72 @@
     "enterPhoneNumber": "براہ کرم فون نمبر درج کریں۔",
     "enterValidNumber": "براہ کرم ایک درست نمبر درج کریں۔ اس میں کم از کم {number} اعداد ہونے چاہئیں۔",
     "checktermAndCondition": "آگے بڑھنے کے لئے براہ کرم شرائط و ضوابط چیک کریں۔"
-  }}
+  },
+  "LAB": {
+    "COMMON": {},
+    "LOGIN": {
+      "WELCOME": "خوش آمدید",
+      "LOGIN_TO_LAB_TEXT": "لیب پروفیشنل اکاؤنٹ میں لاگ ان کریں"
+    },
+    "VERIFY_2FA": {
+      "HEADING": "دو قدمی توثیق کی تصدیق کریں",
+      "ENTER_2FA_CODE_TEXT": "کوڈ درج کریں",
+      "ENTER_CODE_PLACEHOLDER": "کوڈ درج کریں",
+      "BUTTON_TEXT_CONTINUE": "جاری رکھیں"
+    },
+    "LAB_DASHBOARD": {
+      "dashboard": "ڈیش بورڈ",
+      "orderAddedToday": "آج کا آرڈر شامل کیا گیا",
+      "flahyRecoveryReports": "فلاہی بازیابی رپورٹس",
+      "patients": "مریض",
+      "latestReadyReports": "تازہ تیار رپورٹس",
+      "pendingReports": "زیر التوا رپورٹس",
+      "downloadReport": "رپورٹ ڈاؤن لوڈ کریں",
+      "LATEST_READY_REPORTS": {
+        "name": "نام",
+        "sourceID": "ذریعہ ID",
+        "specimenID": "نمونہ ID",
+        "date": "تاریخ",
+        "action": "عمل"
+      },
+      "PENDING_REPORTS": {
+        "name": "نام",
+        "sourceID": "ذریعہ ID",
+        "specimenID": "نمونہ ID",
+        "date": "تاریخ",
+        "action": "عمل"
+      }
+    },
+    "LAB_PATIENT": {
+      "patients": "مریض",
+      "phoneNumber": "فون نمبر",
+      "name": "نام",
+      "flahyID": "کسٹمر/فلاہی ID",
+      "date": "تاریخ",
+      "action": "عمل"
+    },
+    "LAB_SPECIMEN_REPORT": {
+      "specimenReports": "نمونہ رپورٹس",
+      "fileName": "فائل کا نام",
+      "name": "نام",
+      "specimenID": "نمونہ ID",
+      "date": "تاریخ",
+      "action": "عمل"
+    },
+    "ADD_FLAHY_RECOVERY_ORDER": {
+      "heading": "فلاہی بازیابی آرڈر شامل کریں",
+      "patientPhoneOrFlahyID": "مریض کا فون نمبر/فلاہی ID",
+      "lookUp": "دیکھیں",
+      "sourceID": "ذریعہ آئی ڈی (اختیاری)",
+      "cancerType": "کینسر کی قسم",
+      "firstName": "پہلا نام",
+      "middleName": "درمیانہ نام",
+      "lastName": "آخری نام",
+      "email": "ای میل",
+      "gender": "جنس",
+      "dateOfBirth": "پیدائش کی تاریخ",
+      "description": "تفصیل",
+      "save": "محفوظ کریں"
+    }
+  }  
+}

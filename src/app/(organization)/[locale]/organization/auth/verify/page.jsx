@@ -59,7 +59,7 @@ const Verify2fa = () => {
             <div className="rounded-xl px-8 py-10 w-[calc(100%-30px)] max-w-[487px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
                 {/* Header */}
                 <h2 className="text-xl font-semibold mb-2">
-                    Verify Two Factor Authentication
+                    {t("heading")}
                 </h2>
 
                 {/* QR Code Section */}
@@ -70,14 +70,14 @@ const Verify2fa = () => {
                 </div>
 
                 {/* Form */}
-                <p className="text-sm text-textGray mb-6">Please enter the code</p>
+                <p className="text-sm text-textGray mb-6"> {t("codeLabel")}</p>
                 <form onSubmit={formik.handleSubmit} className="space-y-4">
                     {/* Input Field */}
                     <div>
                         <input
                             name="code"
                             type="text"
-                            placeholder="Enter Code"
+                            placeholder={t("placeholder")}
                             className="border border-textGray rounded-md px-4 py-[10px] w-full mt-1 focus:outline-none text-sm text-lightBlack font-medium"
                             {...formik.getFieldProps("code")}
                         />
@@ -94,7 +94,7 @@ const Verify2fa = () => {
                         disabled={isLoading}
                         className="w-full bg-green-600 text-white py-2 rounded-lg"
                     >
-                        {isLoading ? <CircularProgressLoader /> : "Continue"}
+                        {isLoading ? <CircularProgressLoader /> : `${t("buttonText")}`}
                     </PrimaryButton>
                 </form>
             </div>
