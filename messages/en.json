@@ -80,9 +80,13 @@
   },
   "AdminVerify2FA-QR": {
     "heading": "Verify Two Factor Authentication",
-    "codeLabel": "Please enter the code",
+    "scanQRText":"Using an authenticator app like <googleAuthenticator>Google Authenticator</googleAuthenticator>, <microsoftAuthenticator>Microsoft Authenticator</microsoftAuthenticator>, <authyAuthenticator>Authy</authyAuthenticator> or <iPasswordAuthenticator>iPassword</iPasswordAuthenticator>. scan this QR code, it will generate a 6 didgit code for you to enter below.",
+    "codeLabel": "Enter the 6-digit code from authenticator.",
     "placeholder": "Enter Code",
-    "buttonText": "Continue"
+    "buttonText": "Continue",
+    "scanNotWorking":"Scan not working?",
+    "copyAuthKey":"Copy this code key and enter it manually in your authentication app",
+    "copyCode":"Copy code"
   },
   "AdminDashboard": {
     "patientsTitle": "Patients",

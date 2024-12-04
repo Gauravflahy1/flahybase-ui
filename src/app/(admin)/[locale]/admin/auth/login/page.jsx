@@ -52,7 +52,8 @@ export default function LoginPage() {
         }
 
         data.qrCodeDataUrl &&
-          sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
+        sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
+        data.authSecret && sessionStorage.setItem("authSecret", data.authSecret); //for temporary
         sessionStorage.setItem("email", email);
         router.replace(adminRoutes.verify2fa);
       } catch (err) {

@@ -10,6 +10,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
+import { isValidNumber } from "@/utils/regex";
 
 const validationSchema = Yup.object({
   code: Yup.string().required("Code is required"),
@@ -47,7 +48,16 @@ const Verift2fa = () => {
     },
   });
 
+  const handleCopyCode = async () => {
+    try {
+      await navigator.clipboard.writeText(setupCode)
+    } catch (err) {
+      console.error("Failed to copy code:", err)
+    }
+  }
+
   const qrCodeDataUrl = sessionStorage.getItem("qrCodeDataUrl");
+  const authSecret = sessionStorage.getItem("authSecret"); //for temporary
 
   return (
     <div className='flex min-h-screen items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>
@@ -55,6 +65,13 @@ const Verift2fa = () => {
         <h2 className="text-xl text-black font-semibold mb-4">
           {t("heading")}
         </h2>
+        {qrCodeDataUrl &&
+          <p className="text-sm text-textGray mb-6"> {t.rich('scanQRText', {
+            googleAuthenticator: (chunks) => <b>{chunks}</b>,
+            microsoftAuthenticator: (chunks) => <b>{chunks}</b>,
+            authyAuthenticator: (chunks) => <b>{chunks}</b>,
+            iPasswordAuthenticator: (chunks) => <b>{chunks}</b>
+          })}</p>}
         <div className="flex items-center justify-center">
           {qrCodeDataUrl && (
             <Image src={qrCodeDataUrl} alt="QR Code" width={200} height={200} />
@@ -72,6 +89,12 @@ const Verift2fa = () => {
               name="code"
               type="text"
               placeholder={t("placeholder")}
+              maxLength={6}
+              onInput={(e) => {
+                e.target.value = e.target.value
+                  .replace(isValidNumber, "")
+                  .slice(0, 6);
+              }}
               className="border border-textGray rounded-md px-4 py-[10px] w-full mt-1 focus:outline-none text-sm text-lightBlack font-medium"
               {...formik.getFieldProps("code")}
             />
@@ -81,6 +104,32 @@ const Verift2fa = () => {
               </div>
             )}
           </div>
+
+          {(qrCodeDataUrl && authSecret) && (<div className="space-y-2 rounded-md bg-green-50 p-4">
+            <p className="text-sm font-medium text-green-800">{t("scanNotWorking")}</p>
+            <p className="text-xs text-green-700">
+              {t("copyAuthKey")}
+            </p>
+            <div className="flex items-center justify-between rounded-md bg-white px-3 py-2">
+              <code className="text-sm font-mono">{authSecret}</code>
+              <button
+                variant="ghost"
+                size="sm"
+                className="h-8 px-2"
+                onClick={handleCopyCode}
+              >
+                <Image
+                  layout="fixed"
+                  width={88}
+                  height={88}
+                  src="/public/copy.svg"
+                  alt="Upload Icon"
+                  className="min-w-8 h-8 sm:w-[88px] sm:h-[88px]"
+                />
+                <span className="sr-only">Copy code</span>
+              </button>
+            </div>
+          </div>)}
 
           <PrimaryButton
             type="submit"
