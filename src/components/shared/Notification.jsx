@@ -90,7 +90,7 @@ export default function Notification({
             ))
           ) : (
             <li className="text-gray-500 text-center p-4">
-              {t("noNotifications")}
+              {"No notification yet."}
             </li>
           )}
         </ul>

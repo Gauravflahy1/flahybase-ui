@@ -54,7 +54,7 @@ export default function LoginPage({ setReportLogin }) {
 
         if (data?.loginType) {
           if (data.loginType == loginType.otp) {
-            toast.success(`OTP sent successfully : ${data.otp} `);
+            toast.success(`OTP sent to your registered number. `);
             router.push(patientRoutes.verifyOtp);
             return;
           }
