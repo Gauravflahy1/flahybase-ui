@@ -13,11 +13,13 @@ import { useRouter } from "next/navigation";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { useTranslations } from "next-intl";
 import { adminRoutes } from "@/utils/routes";
+import { useAppContext } from "@/context";
 
 export default function LoginPage() {
   const t = useTranslations("AdminLogin");
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const {setAuthSecret} = useAppContext();
 
   const validationSchema = Yup.object({
     email: Yup.string()
@@ -50,10 +52,9 @@ export default function LoginPage() {
           toast.error(data.errors[0]?.message);
           return;
         }
-
+        setAuthSecret(data?.authSecret)
         data.qrCodeDataUrl &&
         sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
-        data.authSecret && sessionStorage.setItem("authSecret", data.authSecret); //for temporary
         sessionStorage.setItem("email", email);
         router.replace(adminRoutes.verify2fa);
       } catch (err) {

@@ -14,6 +14,7 @@ import { useRouter } from "next/navigation";
 import { labRoutes } from "@/utils/routes";
 import { useTranslations } from "next-intl";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
+import { useAppContext } from "@/context";
 
 // Form validation schema
 const validationSchema = Yup.object({
@@ -31,6 +32,7 @@ export default function LoginPage() {
   const [passwordVisible, setPasswordVisible] = useState(false); // State for toggling password visibility
   const router = useRouter(); // Router instance for navigation
   const [isLoading, setIsLoading] = useState(false);
+  const {setAuthSecret} = useAppContext();
 
   // Formik for form handling
   const formik = useFormik({
@@ -50,9 +52,9 @@ export default function LoginPage() {
           toast.error(data.errors[0]?.message);
           return;
         }
+        setAuthSecret(data?.authSecret)
         // Check for 2FA setup
         data.qrCodeDataUrl && sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
-        data.authSecret && sessionStorage.setItem("authSecret", data.authSecret);// for temporary
         sessionStorage.setItem("email", email);
         router.replace(labRoutes.verify2fa);
 
