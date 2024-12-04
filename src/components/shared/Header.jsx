@@ -12,7 +12,7 @@ import LanguageSwitcher from "./LanguageSwitch";
 import { useTranslations } from "next-intl";
 import Notification from "./Notification";
 import fetchWrapper from "@/api/fetchWrapper";
-import { adminApiRoutes } from "@/api/apiRoutes";
+import { notifications } from "@/api/apiRoutes";
 import { handleLogout } from "@/utils/functions/helperFunctions";
 
 const userTypeObj = {
@@ -25,6 +25,7 @@ export default function Header() {
   const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
   const [showUploadReportModal, setShowUploadReportModal] = useState(false);
   const [showFlahyRecoveryModal, setShowFlahyRecoveryModal] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(0);
   const [notificationData, setNotificationData] = useState([]);
   const [userType, setUserType] = useState();
   const t = useTranslations("Header");
@@ -43,8 +44,14 @@ export default function Header() {
   }, []);
 
   const getNotification = async () => {
-    const response = await fetchWrapper(adminApiRoutes.getNotification);
+    const response = await fetchWrapper(notifications.getNotification);
     setNotificationData(response?.data?.data ?? []);
+    const unreadMessages = response?.data?.data.filter(
+      (message) => !message.isRead
+    );
+    if (unreadMessages.length > 0) {
+      setUnreadCount(unreadMessages.length);
+    }
   };
 
   useEffect(() => {
@@ -59,7 +66,8 @@ export default function Header() {
     }
   };
 
-  const handleAccountSettings = () => router.push(`/${userType}/account-settings`);
+  const handleAccountSettings = () =>
+    router.push(`/${userType}/account-settings`);
 
   return (
     <>
@@ -124,7 +132,11 @@ export default function Header() {
 
           <LanguageSwitcher />
 
-          <Notification notificationData={notificationData} />
+          <Notification
+            notificationData={notificationData}
+            unreadCount={unreadCount}
+            setUnreadCount={setUnreadCount}
+          />
           <ProfileMenu
             onLogout={handleLogout}
             onAccountSettings={handleAccountSettings}

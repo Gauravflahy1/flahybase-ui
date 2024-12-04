@@ -91,10 +91,9 @@ export default function MyData() {
         `${patientApiRoutes.myData}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}`
       );
       const { data, message, meta } = await response;
-      if (data.length > 0) {
-        setMyDataList(data);
-        setTotalRecords(meta?.total);
-      }
+
+      setMyDataList(data || []);
+      setTotalRecords(meta?.total);
     } catch (e) {
       console.log(e);
     } finally {

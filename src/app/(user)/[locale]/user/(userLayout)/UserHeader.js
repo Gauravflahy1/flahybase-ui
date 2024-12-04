@@ -9,6 +9,9 @@ import ProfileMenu from "@/ui/miscelleneous/ProfileMenu";
 import { useTranslations } from "next-intl";
 import LanguageSwitcher from "@/components/shared/LanguageSwitch";
 import { handleLogout } from "@/utils/functions/helperFunctions";
+import fetchWrapper from "@/api/fetchWrapper";
+import { notifications } from "@/api/apiRoutes";
+import Notification from "@/components/shared/Notification";
 
 const userTypeObj = {
   admin: "admin",
@@ -18,11 +21,12 @@ const userTypeObj = {
 
 export default function UserHeader() {
   const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
-  const [showUploadReportModal, setShowUploadReportModal] = useState(false);
-  const [showFlahyRecoveryModal, setShowFlahyRecoveryModal] = useState(false);
   const [userType, setUserType] = useState();
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [notificationData, setNotificationData] = useState([]);
   const t = useTranslations("Header");
   const router = useRouter();
+  const [isOpen, setIsOpen] = useState(false);
 
   const getUserType = () => {
     const userTypeCookie = getCookieInClient("user_type");
@@ -37,16 +41,32 @@ export default function UserHeader() {
     setUserType(type);
   }, []);
 
-  const handleModalToggle = () => {
-    if (userType === userTypeObj.admin) {
-      setShowUploadReportModal((prev) => !prev);
-    } else if (userType === "organization") {
-      setShowFlahyRecoveryModal((prev) => !prev);
-    }
-  };
-
   const handleAccountSettings = () =>
     router.push("/" + userType + "/my-account");
+
+  useEffect(async () => {
+    try {
+      const notificationRequest = await fetchWrapper(
+        `${notifications.getNotification}`
+      );
+      if (notificationRequest && notificationRequest.data.data.length) {
+        const unreadMessages = notificationRequest.data.data.filter(
+          (message) => !message.isRead
+        );
+        if (unreadMessages.length) {
+          setUnreadCount(unreadMessages.length);
+        }
+        setNotificationData(notificationRequest?.data?.data || []);
+      }
+    } catch (e) {
+      console.log({ e });
+    }
+  }, []);
+
+  const readNotifications = async () =>
+    await fetchWrapper(notifications.readNotification);
+
+  console.log({ notificationData });
 
   return (
     <>
@@ -76,15 +96,27 @@ export default function UserHeader() {
 
         <div className="flex items-center gap-2 sm:gap-4 md:gap-8">
           <LanguageSwitcher />
-          {/* <span className="bg-[#D8E8D4] h-9 w-9 rounded-md flex items-center justify-center cursor-pointer">
-            <Image src={"/bellIcon.svg"} alt="bell" width={17} height={21} />
-          </span> */}
+
+          <Notification
+            notificationData={notificationData || []}
+            unreadCount={unreadCount}
+            setUnreadCount={setUnreadCount}
+          />
+
           <ProfileMenu
             onLogout={handleLogout}
             onAccountSettings={handleAccountSettings}
           />
         </div>
       </header>
+
+      {/* Overlay */}
+      {isOpen && (
+        <div
+          className="fixed inset-0 bg-black bg-opacity-30 z-30"
+          onClick={() => setIsOpen(false)}
+        ></div>
+      )}
     </>
   );
 }

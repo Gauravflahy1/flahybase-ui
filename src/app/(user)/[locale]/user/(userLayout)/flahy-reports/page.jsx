@@ -93,10 +93,9 @@ export default function FlahyRecoveryReports() {
       );
 
       const { data, message, meta } = await response;
-      if (data.length > 0) {
-        setTotalRecords(meta?.total);
-        setreportList(data);
-      }
+
+      setTotalRecords(meta?.total);
+      setreportList(data || []);
     } catch (e) {
       console.log(e);
     } finally {
