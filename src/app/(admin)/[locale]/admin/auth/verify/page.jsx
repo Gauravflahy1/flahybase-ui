@@ -122,7 +122,7 @@ const Verift2fa = () => {
                   layout="fixed"
                   width={88}
                   height={88}
-                  src="/public/copy.svg"
+                  src="/copy.svg"
                   alt="Upload Icon"
                   className="min-w-8 h-8 sm:w-[88px] sm:h-[88px]"
                 />
