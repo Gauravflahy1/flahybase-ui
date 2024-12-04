@@ -11,12 +11,14 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { isValidNumber } from "@/utils/regex";
+import { useAppContext } from "@/context";
 
 const Verift2fa = () => {
   const router = useRouter();
   const t = useTranslations("AdminVerify2FA-QR");
   const responseTranslation = useTranslations("responses");
   const [isLoading, setIsLoading] = useState(false);
+  const {authSecret} = useAppContext();
 
   const validationSchema = Yup.object({
     code: Yup.string().required(t("codeRequired")),
@@ -50,14 +52,13 @@ const Verift2fa = () => {
 
   const handleCopyCode = async () => {
     try {
-      await navigator.clipboard.writeText(setupCode);
+      await navigator.clipboard.writeText(authSecret);
     } catch (err) {
       console.error("Failed to copy code:", err);
     }
   };
 
   const qrCodeDataUrl = sessionStorage.getItem("qrCodeDataUrl");
-  const authSecret = sessionStorage.getItem("authSecret"); //for temporary
 
   return (
     <div className='flex min-h-screen items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>

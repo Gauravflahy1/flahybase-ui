@@ -11,6 +11,7 @@
   import { getLocale, getMessages } from "next-intl/server";
   import FirebaseMessaging, { fetchToken } from "@/firebaseConfig";
   import { login } from "@/actions/login";
+import { AppContextWrapper } from "@/context";
 
   const geistSans = localFont({
     src: "./fonts/GeistVF.woff",
@@ -58,11 +59,13 @@
         <body
           className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         >
-          <NextIntlClientProvider messages={messages} locale={locale || "en"}>
-            <ToastProvider />
-            <FirebaseMessaging />
-            {children}
-          </NextIntlClientProvider>
+          <AppContextWrapper>
+            <NextIntlClientProvider messages={messages} locale={locale || "en"}>
+              <ToastProvider />
+              <FirebaseMessaging />
+              {children}
+            </NextIntlClientProvider>
+          </AppContextWrapper>
         </body>
       </html>
     );
