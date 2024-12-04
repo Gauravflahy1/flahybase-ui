@@ -11,7 +11,7 @@ import {
 } from "@/actions/userLogin/login";
 import { toast } from "react-toastify";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
-import { activeTabs, gender } from "@/utils/constants";
+import { activeTabs, gender, localstorageKeys } from "@/utils/constants";
 import { useTranslations } from "next-intl";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 import dayjs from "dayjs";
@@ -21,61 +21,17 @@ import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 
 export default function AccountSettings() {
   const t = useTranslations("AdminAccountSettings");
-  const loggedInUser = JSON.parse(getCookieInClient("user") || null);
+  const patientT = useTranslations("adminAddNewPatient");
+  const loggedInUser = JSON.parse(
+    getCookieInClient(localstorageKeys.user) || null
+  );
   const [activeTab, setActiveTab] = useState(activeTabs.profile);
   const [loading, setLoading] = useState(false);
 
   // Formik validation schema for change password form
-  const validationSchema = Yup.object({
-    currentPassword: Yup.string().required("Current password is required"),
-    newPassword: Yup.string().required("New password is required"),
-    confirmPassword: Yup.string()
-      .required("Confirm password is required")
-      .oneOf([Yup.ref("newPassword"), null], "Passwords must match"),
-  });
-
   const validationSchemaProfile = Yup.object({
-    name: Yup.string().required("Name is required"),
-    phoneNumber: Yup.string().required("This field is required"),
-  });
-
-  const formik = useFormik({
-    initialValues: {
-      currentPassword: "",
-      newPassword: "",
-      confirmPassword: "",
-    },
-    validationSchema: validationSchema,
-    onSubmit: async (values) => {
-      setLoading(true);
-
-      try {
-        const response = await changePasswordRequest(
-          values.currentPassword,
-          values.newPassword,
-          values.confirmPassword
-        );
-
-        if (response) {
-          // Show success message or redirect to dashboard
-          if (response.errors) {
-            toast.error(response.errors[0].message);
-            return;
-          }
-          // Reset form after successful update password
-          toast.success(response.message);
-          formik.resetForm();
-        }
-
-        // Reset form
-      } catch (error) {
-        // Handle error response
-        console.log({ error });
-        toast.error("An error occurred while changing password.");
-      } finally {
-        setLoading(false);
-      }
-    },
+    name: Yup.string().required(t("Profile.form.nameRequired")),
+    phoneNumber: Yup.string().required(t("Profile.form.phoneRequired")),
   });
 
   const formikProfile = useFormik({
@@ -196,7 +152,7 @@ export default function AccountSettings() {
                   htmlFor="gender"
                   className="block text-sm font-medium text-lightBlack pb-2"
                 >
-                  Gender
+                  {patientT("form.labels.gender")}
                 </label>
                 <select
                   id="gender"
@@ -209,7 +165,7 @@ export default function AccountSettings() {
                   className="font-medium text-sm border py-[11px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none bg-white"
                 >
                   <option className="display-style" value={""} disabled>
-                    {"Select gender"}
+                    {patientT("form.genderOptions.default")}
                   </option>
                   {gender.map((item) => {
                     return (

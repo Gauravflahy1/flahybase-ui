@@ -86,7 +86,8 @@
     "buttonText": "Continue",
     "scanNotWorking":"Scan not working?",
     "copyAuthKey":"Copy this code key and enter it manually in your authentication app",
-    "copyCode":"Copy code"
+    "copyCode":"Copy code",
+    "codeRequired":"Code is required."
   },
   "AdminDashboard": {
     "patientsTitle": "Patients",
@@ -369,13 +370,16 @@
     "enterOtp": "Enter OTP",
     "enterPhoneNumber": "Please enter phone number.",
     "enterValidNumber": "Please enter Valid Number. It must contain at least {number} digits.",
-    "checktermAndCondition": "Please check terms and condition to proceed."
+    "checktermAndCondition": "Please check terms and condition to proceed.",
+    "myData":"My Data",
+    "fileSizeExceeds":" File size exceeds {imageSize}MB. please upload a smaller file.",
+    "fileMaxSize":"File max limit is {imageSize}MB"
   },
   "LAB": {
     "COMMON": {},
     "LOGIN": {
       "WELCOME": "Welcome",
-      "LOGIN_TO_LAB_TEXT": "Login to Lab Professional Account"
+      "LOGIN_TO_LAB_TEXT": "Login to Commercial Partner Account"
     },
     "VERIFY_2FA": {
       "HEADING": "Verify Two Factor Authentication",

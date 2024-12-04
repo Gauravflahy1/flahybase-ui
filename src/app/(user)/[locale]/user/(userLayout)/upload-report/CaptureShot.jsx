@@ -3,7 +3,7 @@ import { patientApiRoutes } from "@/api/apiRoutes";
 import { useDeviceType } from "@/hooks/useDeviceType";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import Modal from "@/ui/modals/Modal";
-import { imageMaxSize } from "@/utils/constants";
+import { imageMaxSize, localstorageKeys } from "@/utils/constants";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
@@ -38,7 +38,9 @@ const CaptureShot = ({ setImage, image }) => {
       let formData = new FormData();
       if (imageSizeInMB > imageMaxSize) {
         toast.error(
-          `File size exceeds ${imageMaxSize}MB. please upload a smaller file.`
+          t("patientModule.fileSizeExceeds", {
+            imageMaxSize: imageMaxSize,
+          })
         );
         return;
       }
@@ -50,7 +52,9 @@ const CaptureShot = ({ setImage, image }) => {
           method: "POST",
           body: formData,
           headers: {
-            Authorization: `Bearer ${getCookieInClient("auth_token")}`,
+            Authorization: `Bearer ${getCookieInClient(
+              localstorageKeys.token
+            )}`,
           },
         }
       )
