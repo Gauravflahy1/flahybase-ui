@@ -65,7 +65,7 @@ const Verift2fa = () => {
           {t("heading")}
         </h2>
         {qrCodeDataUrl && (
-          <p className="text-sm text-textGray mb-6">
+          <p className="text-sm font-normal mb-6">
             {" "}
             {t.rich("scanQRText", {
               googleAuthenticator: (chunks) => <b>{chunks}</b>,
@@ -126,7 +126,7 @@ const Verift2fa = () => {
                     layout="fixed"
                     width={25}
                     height={25}
-                    src="/public/copy.svg"
+                    src="/copy.svg"
                     alt="Upload Icon"
                     // className="min-w-8 h-8 sm:w-[88px] sm:h-[88px]"
                   />
