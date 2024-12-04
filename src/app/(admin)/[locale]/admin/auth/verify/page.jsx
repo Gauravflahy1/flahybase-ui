@@ -116,7 +116,7 @@ const Verift2fa = () => {
               </p>
               <p className="text-xs text-green-700">{t("copyAuthKey")}</p>
               <div className="flex items-center justify-between rounded-md bg-white px-3 py-2">
-                <code className="text-sm text-left font-mono">
+                <code className="text-sm text-left font-mono break-all">
                   {authSecret}
                 </code>
                 <button
