@@ -73,7 +73,7 @@ const Verify2fa = () => {
                     {t("heading")}
                 </h2>
                 {qrCodeDataUrl &&
-                    <p className="text-sm text-textGray mb-6"> {t.rich('scanQRText', {
+                    <p className="text-sm font-normal mb-6"> {t.rich('scanQRText', {
                         googleAuthenticator: (chunks) => <b>{chunks}</b>,
                         microsoftAuthenticator: (chunks) => <b>{chunks}</b>,
                         authyAuthenticator: (chunks) => <b>{chunks}</b>,
@@ -87,7 +87,7 @@ const Verify2fa = () => {
                 </div>
 
                 {/* Form */}
-                <p className="text-sm text-textGray mb-6"> {t("codeLabel")}</p>
+                <p className="text-sm font-normal mb-6"> {t("codeLabel")}</p>
                 <form onSubmit={formik.handleSubmit} className="space-y-4">
                     {/* Input Field */}
                     <div>
@@ -118,7 +118,7 @@ const Verify2fa = () => {
                             {t("copyAuthKey")}
                         </p>
                         <div className="flex items-center justify-between rounded-md bg-white px-3 py-2">
-                            <code className="text-sm font-mono">{authSecret}</code>
+                            <code className="text-sm font-mono break-all">{authSecret}</code>
                             <button
                                 variant="ghost"
                                 size="sm"

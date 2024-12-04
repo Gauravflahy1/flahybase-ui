@@ -16,6 +16,7 @@ import { useTranslations } from "next-intl";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { isValidNumber, noSpacesRegex } from "@/utils/regex";
 import dayjs from "dayjs";
+import { useRouter } from "next/navigation";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -24,6 +25,7 @@ export default function UploadTestReportForm({
   specimen,
   setShowUploadReportModal,
 }) {
+  const router = useRouter();
   const t = useTranslations("adminUploadReportForm");
   const responseT = useTranslations("responses");
   const [files, setFiles] = useState([]);
@@ -155,6 +157,7 @@ export default function UploadTestReportForm({
           }
           toast.success(`${responseT('success.reportUpload')}`);
           setShowUploadReportModal((prev) => !prev);
+          router.refresh();
         })
         .catch((err) => {
           toast.error(err);
@@ -198,6 +201,7 @@ export default function UploadTestReportForm({
       }
       toast.success(data.message);
       setShowUploadReportModal((prev) => !prev);
+      router.refresh();
     } catch (error) {
       toast.error(error || `${responseT("error.catchError")}`);
     } finally {
