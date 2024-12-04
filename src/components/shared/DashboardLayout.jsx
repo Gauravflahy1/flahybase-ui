@@ -69,7 +69,7 @@ export default function DashboardLayout({ userType, children }) {
 
   // Get menu options based on user type
   const options = menuOptions[userType] || [];
-  const [className, setClassName] = useState("sidebarClose");
+  const [className, setClassName] = useState("sidebarOpen");
 
   return (
     <div className="lg:flex">

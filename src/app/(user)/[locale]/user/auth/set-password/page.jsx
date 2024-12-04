@@ -10,6 +10,7 @@ import { setPasswordApiRequest } from "@/actions/userLogin/setPassword";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import { patientRoutes } from "@/utils/routes";
+import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 
 export default function SetPassword() {
   const router = useRouter();
@@ -150,7 +151,7 @@ export default function SetPassword() {
             type="submit"
             className="w-full sm:min-w-[172px] bg-green-600 text-white py-2 rounded-lg"
           >
-            Save
+            {loading ? <CircularProgressLoader /> : "Save"}
           </PrimaryButton>
 
           <button

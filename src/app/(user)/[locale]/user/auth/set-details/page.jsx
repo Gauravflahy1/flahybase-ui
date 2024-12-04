@@ -45,7 +45,7 @@ export default function Signup() {
   });
   const [error, setError] = useState("");
   const [otpSentStatus, setOtpSentStatus] = useState("");
-  const [otp, setOtp] = useState("");
+  const [otp, setOtp] = useState(false);
   const [acceptTerms, setAcceptTerms] = useState("");
   const loggedInUser = JSON.parse(getCookieInClient("user"));
   const reportId = getCookieInClient(localstorageKeys.loginUserId);
@@ -93,11 +93,11 @@ export default function Signup() {
             }
 
             setOtpSentStatus(res.message);
-            setFormData({
-              ...formData,
-              otp: res.otp,
-            });
-            setOtp(res.otp);
+            // setFormData({
+            //   ...formData,
+            //   // otp: res.otp,
+            // });
+            setOtp(true);
           });
           return;
         }
@@ -119,7 +119,7 @@ export default function Signup() {
             ...formData,
             otp: res.otp,
           });
-          setOtp(res.otp);
+          setOtp(true);
         });
       } catch (err) {
         console.log({ err });
@@ -149,7 +149,6 @@ export default function Signup() {
     // API Call to save user details
     if (
       !formData.firstName ||
-      !formData.middleName ||
       !formData.lastName ||
       !formData.phoneNumber ||
       !formData.email ||
@@ -157,7 +156,7 @@ export default function Signup() {
       !formData.gender ||
       !formData.otp
     ) {
-      toast.error("All fields are required");
+      toast.error("All fields are required.");
       return;
     }
     if (!acceptTerms) {
@@ -181,8 +180,6 @@ export default function Signup() {
         method: "POST",
         body: JSON.stringify(requestedPayload),
       }).then((response) => {
-        console.log({ response });
-
         if (response?.errors) {
           toast.error(
             response?.errors[0]?.messages[0]?.message ||

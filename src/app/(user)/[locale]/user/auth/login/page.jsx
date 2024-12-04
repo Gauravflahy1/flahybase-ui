@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import eyeClosedIcon from "@/ui/icons/eyeClosedIcon.svg";
 import eyeOpenIcon from "@/ui/icons/eyeOpenIcon.svg";
 import "../auth.css";
@@ -12,22 +12,22 @@ import {
   getCookieInClient,
   setCookieInClient,
 } from "@/utils/functions/getCookieInClient";
-import { loginType } from "@/utils/constants";
+import { localstorageKeys, loginType } from "@/utils/constants";
 import { toast } from "react-toastify";
 import { verifyNumber } from "@/actions/userLogin/verifyNumber";
 import LoginPage from "../register/page";
 import { patientRoutes } from "@/utils/routes";
+import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 
 export default function PatientDashboardLogin() {
   const loggedInUser = JSON.parse(getCookieInClient("user") || null);
+  const isloggedIn = getCookieInClient(localstorageKeys.token);
   const userId = getCookieInClient("login_user_id") || null;
   const router = useRouter();
   const [passwordVisible, setPasswordVisible] = useState(false);
-  const [reportLogin, setReportLogin] = useState(false);
-  const [loadin, setLoading] = useState(false);
-  const searchParams = useSearchParams();
-  const currentYear = new Date().getFullYear();
-  const username = searchParams.get("username");
+  const [reportLogin, setReportLogin] = useState(isloggedIn ? true : false);
+  const [loading, setLoading] = useState(false);
+  const [userData, setUserData] = useState({});
 
   const formik = useFormik({
     initialValues: {
@@ -137,7 +137,7 @@ export default function PatientDashboardLogin() {
               type="submit"
               className="w-full bg-green-600 text-white py-2 rounded-md font-semibold hover:bg-green-700 transition"
             >
-              Login
+              {loading ? <CircularProgressLoader /> : "Login"}
             </button>
             <div className="flex items-center justify-between my-5">
               <hr className="w-1/3 border-gray-300" />
@@ -147,7 +147,9 @@ export default function PatientDashboardLogin() {
             <button
               disabled={!loggedInUser?.contact}
               onClick={(e) => handleLoginWithOtp(e)}
-              className="w-full border border-lightBlack text-lightBlack py-2 rounded-md font-semibold hover:bg-lightBlack hover:text-white transition"
+              className={`w-full cursor-pointer border border-lightBlack text-lightBlack py-2 rounded-md font-semibold hover:bg-lightBlack hover:text-white transition${
+                !loggedInUser?.contact ? "opacity-50 cursor-not-allowed" : ""
+              }`}
             >
               Login with OTP
             </button>

@@ -128,10 +128,9 @@ const AddNewPartner = () => {
             label={t("form.labels.name")}
             type="text"
             placeholder={t("form.placeholders.name")}
-            value={formik.values.first_name}
+            value={formik.values.name}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
-            disabled={userData?.name}
             error={formik.errors.name}
             touched={formik.touched.name}
             className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
