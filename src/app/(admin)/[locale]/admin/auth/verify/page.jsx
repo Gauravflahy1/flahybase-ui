@@ -19,14 +19,14 @@ const Verift2fa = () => {
   const router = useRouter();
   const t = useTranslations("AdminVerify2FA-QR");
   const responseTranslation = useTranslations("responses");
-  const [isLoading, setIsLoading] =useState(false)
+  const [isLoading, setIsLoading] = useState(false);
   const formik = useFormik({
     initialValues: {
       code: "",
     },
     validationSchema,
     onSubmit: async (values) => {
-      setIsLoading(true)
+      setIsLoading(true);
       try {
         const { code } = values;
         const email = sessionStorage.getItem("email");
@@ -36,25 +36,24 @@ const Verift2fa = () => {
         } else {
           await setEncryptedCookie("auth_token", data.token);
           await setEncryptedCookie("user_type", "admin");
-          toast.success(`${responseTranslation('success.verifySuccesful')}`);
+          toast.success(`${responseTranslation("success.verifySuccesful")}`);
           router.push("/admin/dashboard");
         }
       } catch (error) {
-        toast.error(error || `${responseTranslation('error.catchError')}`) 
-      }
-      finally{
-        setIsLoading(false)
+        toast.error(error || `${responseTranslation("error.catchError")}`);
+      } finally {
+        setIsLoading(false);
       }
     },
   });
 
   const handleCopyCode = async () => {
     try {
-      await navigator.clipboard.writeText(setupCode)
+      await navigator.clipboard.writeText(setupCode);
     } catch (err) {
-      console.error("Failed to copy code:", err)
+      console.error("Failed to copy code:", err);
     }
-  }
+  };
 
   const qrCodeDataUrl = sessionStorage.getItem("qrCodeDataUrl");
   const authSecret = sessionStorage.getItem("authSecret"); //for temporary
@@ -65,13 +64,17 @@ const Verift2fa = () => {
         <h2 className="text-xl text-black font-semibold mb-4">
           {t("heading")}
         </h2>
-        {qrCodeDataUrl &&
-          <p className="text-sm text-textGray mb-6"> {t.rich('scanQRText', {
-            googleAuthenticator: (chunks) => <b>{chunks}</b>,
-            microsoftAuthenticator: (chunks) => <b>{chunks}</b>,
-            authyAuthenticator: (chunks) => <b>{chunks}</b>,
-            iPasswordAuthenticator: (chunks) => <b>{chunks}</b>
-          })}</p>}
+        {qrCodeDataUrl && (
+          <p className="text-sm font-normal mb-6">
+            {" "}
+            {t.rich("scanQRText", {
+              googleAuthenticator: (chunks) => <b>{chunks}</b>,
+              microsoftAuthenticator: (chunks) => <b>{chunks}</b>,
+              authyAuthenticator: (chunks) => <b>{chunks}</b>,
+              iPasswordAuthenticator: (chunks) => <b>{chunks}</b>,
+            })}
+          </p>
+        )}
         <div className="flex items-center justify-center">
           {qrCodeDataUrl && (
             <Image src={qrCodeDataUrl} alt="QR Code" width={200} height={200} />
@@ -105,31 +108,33 @@ const Verift2fa = () => {
             )}
           </div>
 
-          {(qrCodeDataUrl && authSecret) && (<div className="space-y-2 rounded-md bg-green-50 p-4">
-            <p className="text-sm font-medium text-green-800">{t("scanNotWorking")}</p>
-            <p className="text-xs text-green-700">
-              {t("copyAuthKey")}
-            </p>
-            <div className="flex items-center justify-between rounded-md bg-white px-3 py-2">
-              <code className="text-sm font-mono">{authSecret}</code>
-              <button
-                variant="ghost"
-                size="sm"
-                className="h-8 px-2"
-                onClick={handleCopyCode}
-              >
-                <Image
-                  layout="fixed"
-                  width={88}
-                  height={88}
-                  src="/copy.svg"
-                  alt="Upload Icon"
-                  className="min-w-8 h-8 sm:w-[88px] sm:h-[88px]"
-                />
-                <span className="sr-only">Copy code</span>
-              </button>
+          {qrCodeDataUrl && authSecret && (
+            <div className="space-y-2 rounded-md bg-green-50 p-4">
+              <p className="text-sm font-medium text-green-800">
+                {t("scanNotWorking")}
+              </p>
+              <p className="text-xs text-green-700">{t("copyAuthKey")}</p>
+              <div className="flex items-center justify-between rounded-md bg-white px-3 py-2">
+                <code className="text-sm font-mono">{authSecret}</code>
+                <button
+                  variant="ghost"
+                  size="sm"
+                  className="h-8 px-2"
+                  onClick={handleCopyCode}
+                >
+                  <Image
+                    layout="fixed"
+                    width={25}
+                    height={25}
+                    src="/copy.svg"
+                    alt="Upload Icon"
+                    // className="min-w-8 h-8 sm:w-[88px] sm:h-[88px]"
+                  />
+                  <span className="sr-only">Copy code</span>
+                </button>
+              </div>
             </div>
-          </div>)}
+          )}
 
           <PrimaryButton
             type="submit"
