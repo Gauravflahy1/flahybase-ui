@@ -45,7 +45,7 @@ export default function Signup() {
   });
   const [error, setError] = useState("");
   const [otpSentStatus, setOtpSentStatus] = useState("");
-  const [otp, setOtp] = useState("");
+  const [otp, setOtp] = useState(false);
   const [acceptTerms, setAcceptTerms] = useState("");
   const loggedInUser = JSON.parse(getCookieInClient("user"));
   const reportId = getCookieInClient(localstorageKeys.loginUserId);
@@ -93,11 +93,11 @@ export default function Signup() {
             }
 
             setOtpSentStatus(res.message);
-            setFormData({
-              ...formData,
-              otp: res.otp,
-            });
-            setOtp(res.otp);
+            // setFormData({
+            //   ...formData,
+            //   // otp: res.otp,
+            // });
+            setOtp(true);
           });
           return;
         }
@@ -119,7 +119,7 @@ export default function Signup() {
             ...formData,
             otp: res.otp,
           });
-          setOtp(res.otp);
+          setOtp(true);
         });
       } catch (err) {
         console.log({ err });
