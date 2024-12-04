@@ -9,7 +9,10 @@ export async function login(username, password, password_type) {
   const response = await fetchWrapper(patientApiRoutes.userLogin, {
     method: "POST",
     body: JSON.stringify({ username, password, password_type }),
-    deviceToken: deviceToken,
+    headers: {
+      "Content-Type": "application/json",
+      "device-token": deviceToken,
+    },
   });
   return response;
 }
