@@ -128,7 +128,7 @@ const AddNewPartner = () => {
             label={t("form.labels.name")}
             type="text"
             placeholder={t("form.placeholders.name")}
-            value={formik.values.first_name}
+            value={formik.values.name}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
             error={formik.errors.name}
