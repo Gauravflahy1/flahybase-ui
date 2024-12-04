@@ -18,7 +18,7 @@ const Verift2fa = () => {
   const t = useTranslations("AdminVerify2FA-QR");
   const responseTranslation = useTranslations("responses");
   const [isLoading, setIsLoading] = useState(false);
-  const {authSecret} = useAppContext();
+  const { authSecret } = useAppContext();
 
   const validationSchema = Yup.object({
     code: Yup.string().required(t("codeRequired")),
@@ -40,6 +40,7 @@ const Verift2fa = () => {
           await setEncryptedCookie("auth_token", data.token);
           await setEncryptedCookie("user_type", "admin");
           toast.success(`${responseTranslation("success.verifySuccesful")}`);
+          sessionStorage.removeItem("qrCodeDataUrl");
           router.push("/admin/dashboard");
         }
       } catch (error) {

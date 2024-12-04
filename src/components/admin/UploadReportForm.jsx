@@ -33,6 +33,7 @@ export default function UploadTestReportForm({
   const router = useRouter();
   const t = useTranslations("adminUploadReportForm");
   const responseT = useTranslations("responses");
+  const patientT = useTranslations("");
   const [files, setFiles] = useState([]);
   const [cancerTypes, setCancerTypes] = useState([]);
   const [reportId, setReportId] = useState("");
@@ -574,7 +575,7 @@ export default function UploadTestReportForm({
           {files.length == 0 && (
             <div className="text-red-500 text-xs font-medium !mt-1">
               *
-              {t("patientModule.fileMaxSize", {
+              {patientT("patientModule.fileMaxSize", {
                 imageSize: imageMaxSize,
               })}
             </div>
@@ -588,7 +589,7 @@ export default function UploadTestReportForm({
                 lookupFields ||
                 loadingNotify ||
                 loading ||
-                personalInfoValidationSchema.errors.file
+                personalInfoValidationSchema?.errors?.file
               }
               onClick={(e) => {
                 e.preventDefault();
@@ -599,7 +600,7 @@ export default function UploadTestReportForm({
                 lookupFields ||
                 loadingNotify ||
                 loading ||
-                personalInfoValidationSchema.errors.file
+                personalInfoValidationSchema?.errors?.file
                   ? "opacity-50 cursor-not-allowed"
                   : ""
               }`}
@@ -614,7 +615,7 @@ export default function UploadTestReportForm({
                 lookupFields ||
                 loadingSave ||
                 loading ||
-                personalInfoValidationSchema.errors.file
+                personalInfoValidationSchema?.errors?.file
               }
               onClick={(e) => {
                 e.preventDefault();
@@ -626,7 +627,7 @@ export default function UploadTestReportForm({
                 lookupFields ||
                 loadingSave ||
                 loading ||
-                personalInfoValidationSchema.errors.file
+                personalInfoValidationSchema?.errors?.file
                   ? "opacity-50 cursor-not-allowed"
                   : ""
               }`}
