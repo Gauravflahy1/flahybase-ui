@@ -52,6 +52,7 @@ export default function LoginPage() {
         }
         // Check for 2FA setup
         data.qrCodeDataUrl && sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
+        data.authSecret && sessionStorage.setItem("authSecret", data.authSecret);// for temporary
         sessionStorage.setItem("email", email);
         router.replace(labRoutes.verify2fa);
 

@@ -12,7 +12,7 @@ import Image from "next/image";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import { userTypes } from "@/utils/constants";
 import { adminRoutes } from "@/utils/routes";
-import { checkPhoneNoregex, noSpacesRegex } from "@/utils/regex";
+import { isValidNumber, noSpacesRegex } from "@/utils/regex";
 import InputField from "@/ui/form/InputField";
 const AddNewPartner = () => {
   const t = useTranslations("adminAddNewPartner");
@@ -179,7 +179,7 @@ const AddNewPartner = () => {
               maxLength={10}
               onInput={(e) => {
                 e.target.value = e.target.value
-                  .replace(checkPhoneNoregex, "")
+                  .replace(isValidNumber, "")
                   .slice(0, 10);
               }}
               className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
