@@ -11,6 +11,7 @@ import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { gender, REPORT_TYPE } from "@/utils/constants";
 import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
 
 export default function AddFlahyRecoveryOrder({ onClose }) {
   const [cancerTypes, setCancerTypes] = useState([]);
@@ -19,7 +20,8 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
   const [loading, setLoading] = useState();
   const [userID, setUserID] = useState();
   const t = useTranslations("LAB.ADD_FLAHY_RECOVERY_ORDER")
-
+  const router = useRouter();  
+  
   // Fetch cancer types on component mount
   useEffect(() => {
     const fetchCancerTypes = async () => {
@@ -65,6 +67,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
         const data = await addLabsFlahyRecoveryOrder(payload);
         toast.success('Flahy Recovery order added successfully')
         setTimeout(() => (onClose()), 500);
+        router.refresh();
       } catch (err) {
         toast.error(err.message); // Show error notification
       } finally {
