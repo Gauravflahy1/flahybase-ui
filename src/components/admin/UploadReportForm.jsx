@@ -14,7 +14,7 @@ import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { fileToBase64 } from "@/utils/functions/convertFileToBase64";
 import { useTranslations } from "next-intl";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
-import { checkPhoneNoregex, noSpacesRegex } from "@/utils/regex";
+import { isValidNumber, noSpacesRegex } from "@/utils/regex";
 import dayjs from "dayjs";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -403,7 +403,7 @@ export default function UploadTestReportForm({
                   type="text"
                   maxLength={10}
                   onInput={(e) => {
-                    e.target.value = e.target.value.replace(checkPhoneNoregex, "").slice(0, 10);
+                    e.target.value = e.target.value.replace(isValidNumber, "").slice(0, 10);
                   }}
                   disabled={lookupFields || disableInputs}
                   className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"

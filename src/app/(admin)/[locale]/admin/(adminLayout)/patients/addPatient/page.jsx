@@ -12,7 +12,7 @@ import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import Image from "next/image";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import { adminRoutes } from "@/utils/routes";
-import { checkPhoneNoregex, noSpacesRegex } from "@/utils/regex";
+import { isValidNumber, noSpacesRegex } from "@/utils/regex";
 const AddNewPatient = () => {
   const t = useTranslations("adminAddNewPatient");
   const responseTranslation = useTranslations("responses");
@@ -221,7 +221,7 @@ const AddNewPatient = () => {
               placeholder={t("form.placeholders.phone")}
               maxLength={10}
               onInput={(e) => {
-                e.target.value = e.target.value.replace(checkPhoneNoregex, "").slice(0, 10);
+                e.target.value = e.target.value.replace(isValidNumber, "").slice(0, 10);
               }}
               className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.contact && formik.errors.contact
                 ? "border-red-500"
