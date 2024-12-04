@@ -12,14 +12,15 @@ import { useState } from "react";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { isValidNumber } from "@/utils/regex";
 
-const validationSchema = Yup.object({
-  code: Yup.string().required("Code is required"),
-});
 const Verift2fa = () => {
   const router = useRouter();
   const t = useTranslations("AdminVerify2FA-QR");
   const responseTranslation = useTranslations("responses");
   const [isLoading, setIsLoading] = useState(false);
+
+  const validationSchema = Yup.object({
+    code: Yup.string().required(t("codeRequired")),
+  });
   const formik = useFormik({
     initialValues: {
       code: "",
@@ -29,7 +30,7 @@ const Verift2fa = () => {
       setIsLoading(true);
       try {
         const { code } = values;
-        const email = sessionStorage.getItem("email");
+        const email = sessionStorage.getItem("email") || "";
         const data = await verify2fa(code, email);
         if (data.errors) {
           toast.error(data.errors[0].message);
@@ -115,7 +116,9 @@ const Verift2fa = () => {
               </p>
               <p className="text-xs text-green-700">{t("copyAuthKey")}</p>
               <div className="flex items-center justify-between rounded-md bg-white px-3 py-2">
-                <code className="text-sm font-mono">{authSecret}</code>
+                <code className="text-sm text-left font-mono">
+                  {authSecret}
+                </code>
                 <button
                   variant="ghost"
                   size="sm"

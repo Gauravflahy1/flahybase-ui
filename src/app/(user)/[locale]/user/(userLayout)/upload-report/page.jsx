@@ -34,7 +34,9 @@ export default function UploadReport() {
         const sizeInMb = file?.size / 1000000;
         if (sizeInMb > imageMaxSize) {
           toast.error(
-            `File size exceeds ${imageMaxSize}MB. please upload a smaller file.`
+            t("patientModule.fileSizeExceeds", {
+              imageSize: imageMaxSize,
+            })
           );
           setUploadFile({});
           return;

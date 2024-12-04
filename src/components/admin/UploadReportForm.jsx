@@ -4,7 +4,12 @@ import InputField from "@/ui/form/InputField";
 import SecondaryButton from "@/ui/buttons/SecondaryButton";
 import Select from "@/ui/form/Select";
 import Image from "next/image";
-import { gender, REPORT_TYPE } from "@/utils/constants";
+import {
+  gender,
+  imageMaxSize,
+  localstorageKeys,
+  REPORT_TYPE,
+} from "@/utils/constants";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import fetchWrapper from "@/api/fetchWrapper";
@@ -48,14 +53,15 @@ export default function UploadTestReportForm({
       .required(`${t("validation.specimenId")}`),
     first_name: Yup.string()
       .max(50)
-      .matches(noSpacesRegex, `${t('validation.invalid.firstName')}`)
+      .matches(noSpacesRegex, `${t("validation.invalid.firstName")}`)
       .required(`${t("validation.firstName")}`),
     last_name: Yup.string()
       .max(50)
-      .matches(noSpacesRegex, `${t('validation.invalid.lastName')}`)
+      .matches(noSpacesRegex, `${t("validation.invalid.lastName")}`)
       .required(`${t("validation.lastName")}`),
-    middle_name: Yup.string().max(50)
-    .matches(noSpacesRegex, `${t('validation.invalid.middleName')}`),
+    middle_name: Yup.string()
+      .max(50)
+      .matches(noSpacesRegex, `${t("validation.invalid.middleName")}`),
     email: Yup.string()
       .email(`${t("validation.email.invalid")}`)
       .required(`${t("validation.email.required")}`),
@@ -145,7 +151,7 @@ export default function UploadTestReportForm({
         method: "POST",
         body: formData,
         headers: {
-          Authorization: `Bearer ${getCookieInClient("auth_token")}`,
+          Authorization: `Bearer ${getCookieInClient(localstorageKeys.token)}`,
           "device-token": deviceToken,
         },
       })
@@ -155,7 +161,7 @@ export default function UploadTestReportForm({
             toast.error(data.errors[0].message);
             return;
           }
-          toast.success(`${responseT('success.reportUpload')}`);
+          toast.success(`${responseT("success.reportUpload")}`);
           setShowUploadReportModal((prev) => !prev);
           router.refresh();
         })
@@ -216,7 +222,10 @@ export default function UploadTestReportForm({
       specimenId: specimen ? specimen?.specimenId : "",
       push_notification: false,
     },
-    validationSchema: lookupFields || disableInputs ? validationSchema : personalInfoValidationSchema,
+    validationSchema:
+      lookupFields || disableInputs
+        ? validationSchema
+        : personalInfoValidationSchema,
     onSubmit: (values) => {
       !specimen?.specimenId && !disableInputs
         ? createReport(values)
@@ -407,7 +416,9 @@ export default function UploadTestReportForm({
                   type="text"
                   maxLength={10}
                   onInput={(e) => {
-                    e.target.value = e.target.value.replace(isValidNumber, "").slice(0, 10);
+                    e.target.value = e.target.value
+                      .replace(isValidNumber, "")
+                      .slice(0, 10);
                   }}
                   disabled={lookupFields || disableInputs}
                   className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
@@ -562,7 +573,10 @@ export default function UploadTestReportForm({
           </div>
           {files.length == 0 && (
             <div className="text-red-500 text-xs font-medium !mt-1">
-              * File max limit is 5MB
+              *
+              {t("patientModule.fileMaxSize", {
+                imageSize: imageMaxSize,
+              })}
             </div>
           )}
           {/* Buttons */}
@@ -570,16 +584,25 @@ export default function UploadTestReportForm({
             <button
               // type="submit"
               name="save"
-              disabled={lookupFields || loadingNotify || loading}
+              disabled={
+                lookupFields ||
+                loadingNotify ||
+                loading ||
+                personalInfoValidationSchema.errors.file
+              }
               onClick={(e) => {
                 e.preventDefault();
                 setPushNotification(false);
                 personalInfoFormik.handleSubmit();
               }}
-              className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingNotify || loading
-                ? "opacity-50 cursor-not-allowed"
-                : ""
-                }`}
+              className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${
+                lookupFields ||
+                loadingNotify ||
+                loading ||
+                personalInfoValidationSchema.errors.file
+                  ? "opacity-50 cursor-not-allowed"
+                  : ""
+              }`}
             >
               {loading ? <CircularProgressLoader /> : t("save")}
             </button>
@@ -587,17 +610,26 @@ export default function UploadTestReportForm({
             <button
               // type="submit"
               name="saveNotify"
-              disabled={lookupFields || loadingSave || loading}
+              disabled={
+                lookupFields ||
+                loadingSave ||
+                loading ||
+                personalInfoValidationSchema.errors.file
+              }
               onClick={(e) => {
                 e.preventDefault();
                 setLoadingSave(true);
                 setPushNotification(true);
                 personalInfoFormik.handleSubmit();
               }}
-              className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingSave || loading
-                ? "opacity-50 cursor-not-allowed"
-                : ""
-                }`}
+              className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${
+                lookupFields ||
+                loadingSave ||
+                loading ||
+                personalInfoValidationSchema.errors.file
+                  ? "opacity-50 cursor-not-allowed"
+                  : ""
+              }`}
             >
               {loadingNotify ? (
                 <CircularProgressLoader color="green" />

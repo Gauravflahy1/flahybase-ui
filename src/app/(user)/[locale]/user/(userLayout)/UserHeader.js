@@ -1,5 +1,4 @@
 "use client";
-import Modal from "@/ui/modals/Modal";
 import { decryptData } from "@/utils/functions/encryption";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { useEffect, useState } from "react";
@@ -12,12 +11,7 @@ import { handleLogout } from "@/utils/functions/helperFunctions";
 import fetchWrapper from "@/api/fetchWrapper";
 import { notifications } from "@/api/apiRoutes";
 import Notification from "@/components/shared/Notification";
-
-const userTypeObj = {
-  admin: "admin",
-  organization: "lab",
-  user: "user",
-};
+import { localstorageKeys } from "@/utils/constants";
 
 export default function UserHeader() {
   const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
@@ -29,7 +23,7 @@ export default function UserHeader() {
   const [isOpen, setIsOpen] = useState(false);
 
   const getUserType = () => {
-    const userTypeCookie = getCookieInClient("user_type");
+    const userTypeCookie = getCookieInClient(localstorageKeys.userType);
     const decodedEncrypteduserType = decodeURIComponent(userTypeCookie);
     return decodedEncrypteduserType && applicationEnvironment === "production"
       ? decryptData(decodedEncrypteduserType)
@@ -41,8 +35,7 @@ export default function UserHeader() {
     setUserType(type);
   }, []);
 
-  const handleAccountSettings = () =>
-    router.push("/" + userType + "/my-account");
+  const handleAccountSettings = () => router.push(`/${userType}/my-account`);
 
   useEffect(async () => {
     try {
@@ -65,8 +58,6 @@ export default function UserHeader() {
 
   const readNotifications = async () =>
     await fetchWrapper(notifications.readNotification);
-
-  console.log({ notificationData });
 
   return (
     <>

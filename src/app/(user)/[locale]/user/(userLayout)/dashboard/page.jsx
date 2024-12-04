@@ -41,7 +41,7 @@ export default function Dashboard() {
           className="p-6  rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]"
         >
           <h4 className="mt-2 text-lg sm:text-xl xl:text-2xl font-semibold leading-6">
-            My Data
+            {t("patientModule.myData")}
           </h4>
           <div className="bg-yellow-100 p-4 rounded-full w-12 h-12 sm:w-20 sm:h-20 xl:w-40 xl:h-40 flex justify-center items-center">
             <Image

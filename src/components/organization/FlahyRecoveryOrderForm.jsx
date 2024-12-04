@@ -12,6 +12,7 @@ import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { gender, REPORT_TYPE } from "@/utils/constants";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
+import dayjs from "dayjs";
 
 export default function AddFlahyRecoveryOrder({ onClose }) {
   const [cancerTypes, setCancerTypes] = useState([]);
@@ -19,9 +20,9 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
   const [flahyID, setFlahyID] = useState("");
   const [loading, setLoading] = useState();
   const [userID, setUserID] = useState();
-  const t = useTranslations("LAB.ADD_FLAHY_RECOVERY_ORDER")
-  const router = useRouter();  
-  
+  const t = useTranslations("LAB.ADD_FLAHY_RECOVERY_ORDER");
+  const router = useRouter();
+
   // Fetch cancer types on component mount
   useEffect(() => {
     const fetchCancerTypes = async () => {
@@ -29,7 +30,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
         const data = await fetchWrapper(`/api/user/get-cancer-types`);
         setCancerTypes(data?.data || []); // Handle undefined `data`
       } catch (error) {
-        toast.error(error?.message || "Error in fetching cancer types")
+        toast.error(error?.message || "Error in fetching cancer types");
       }
     };
     fetchCancerTypes();
@@ -65,8 +66,8 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
           user_id: lookupFields && userID ? userID : null,
         });
         const data = await addLabsFlahyRecoveryOrder(payload);
-        toast.success('Flahy Recovery order added successfully')
-        setTimeout(() => (onClose()), 500);
+        toast.success("Flahy Recovery order added successfully");
+        setTimeout(() => onClose(), 500);
         router.refresh();
       } catch (err) {
         toast.error(err.message); // Show error notification
@@ -91,37 +92,37 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
       }
       // Ensure response exists and set state accordingly
       if (response.data) {
-
         // Reset form to ensure no pre-existing data remains
         formik.resetForm();
 
         // Use Formik's `setValues` to update form fields
         formik.setValues({
-          lab_sample_id: response.data.lab_sample_id || '',
+          lab_sample_id: response.data.lab_sample_id || "",
           first_name: response.data.first_name || "",
           middle_name: response.data.middle_name || "",
           last_name: response.data.last_name || "",
           cancer_id: "",
           email: response.data.email || "",
           gender: response.data.gender || "",
-          date_of_birth: response.data.date_of_birth || "",
+          date_of_birth:
+            dayjs(response.data.date_of_birth).format("YYYY-MM-DD") || "",
           note: "",
         });
       }
-      setUserID(response.data.user_id)
+      setUserID(response.data.user_id);
       setLookupFields(true);
-      toast.success('Flahy User details fetched successfully')
+      toast.success("Flahy User details fetched successfully");
     } catch (error) {
       // Optionally, display an error message to the user
-      toast.error(error.message || 'Unable to fetch Flahy User details')
+      toast.error(error.message || "Unable to fetch Flahy User details");
+    } finally {
+      setFlahyID("");
     }
   };
-
 
   return (
     <div className="fixed inset-0 flex items-center justify-center p-4 bg-black bg-opacity-30">
       <div className="bg-white rounded-lg w-full max-w-3xl p-6 shadow-lg max-h-[90vh] overflow-y-auto">
-
         {/* Header */}
         <div className="flex justify-between items-cente border-b border-[#F3F3F3] pb-4">
           <h2 className="text-xl text-black font-medium">{t("heading")}</h2>
@@ -129,16 +130,39 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             onClick={onClose}
             className="text-green-600 hover:bg-green-100 rounded-full p-1"
           >
-            <svg width="29" height="29" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14.5" cy="14.5" r="14.5" fill="#D8E8D4"></circle><rect x="10.2363" y="9" width="15.0897" height="1.67664" transform="rotate(45.3023 10.2363 9)" fill="#3B8C27"></rect><rect x="20.9001" y="10.2417" width="15.0897" height="1.67663" transform="rotate(135.302 20.9001 10.2417)" fill="#3B8C27"></rect></svg>
+            <svg
+              width="29"
+              height="29"
+              viewBox="0 0 29 29"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle cx="14.5" cy="14.5" r="14.5" fill="#D8E8D4"></circle>
+              <rect
+                x="10.2363"
+                y="9"
+                width="15.0897"
+                height="1.67664"
+                transform="rotate(45.3023 10.2363 9)"
+                fill="#3B8C27"
+              ></rect>
+              <rect
+                x="20.9001"
+                y="10.2417"
+                width="15.0897"
+                height="1.67663"
+                transform="rotate(135.302 20.9001 10.2417)"
+                fill="#3B8C27"
+              ></rect>
+            </svg>
           </button>
         </div>
 
         {/* Form */}
         <form className="space-y-4 mt-4" onSubmit={formik.handleSubmit}>
-
           {/* Patient Lookup */}
-          <div className='grid grid-cols-1 md:grid-cols-3 md:gap-4'>
-            <div className='col-span-2 mb-4 md:mb-0'>
+          <div className="grid grid-cols-1 md:grid-cols-3 md:gap-4">
+            <div className="col-span-2 mb-4 md:mb-0">
               <InputField
                 type="text"
                 placeholder={t("patientPhoneOrFlahyID")}
@@ -148,7 +172,9 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
               />
             </div>
             <div className="flex items-end">
-              <SecondaryButton type="button" onClick={handleLookup}>{t("lookUp")}</SecondaryButton>
+              <SecondaryButton type="button" onClick={handleLookup}>
+                {t("lookUp")}
+              </SecondaryButton>
             </div>
           </div>
 
@@ -170,7 +196,9 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             <Select
               name="cancer_id"
               label={t("cancerType")}
-              options={cancerTypes?.map(({ name, id }) => { return { label: name, value: id } })}
+              options={cancerTypes?.map(({ name, id }) => {
+                return { label: name, value: id };
+              })}
               value={formik.values.cancer_id}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -243,7 +271,9 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
           </div>
           {/* Description */}
           <div>
-            <label className="block text-sm font-medium text-lightBlack pb-2">{t("description")}</label>
+            <label className="block text-sm font-medium text-lightBlack pb-2">
+              {t("description")}
+            </label>
             <textarea
               name="note"
               placeholder={t("description")}

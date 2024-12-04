@@ -39,14 +39,17 @@ export default function MyData() {
 
   // columns for my data list table
   const columns = [
-    { Header: "Reports", accessor: "file_name" },
     {
-      Header: "Date",
+      Header: t("AdminDashboard.latestReportsColumns.reports"),
+      accessor: "file_name",
+    },
+    {
+      Header: t("AdminDashboard.latestReportsColumns.date"),
       accessor: "created_at",
       Cell: ({ value }) => formatDateToDDMMYYYY(value) || "--",
     },
     {
-      Header: "Action",
+      Header: t("AdminDashboard.latestReportsColumns.action"),
       accessor: "action",
       Cell: ({ row }) => (
         <ActionMenu>
@@ -168,7 +171,10 @@ export default function MyData() {
   };
   return (
     <div className="p-4">
-      <HeaderWithBackButton heading={" My Data"} displayAddReport={true} />
+      <HeaderWithBackButton
+        heading={t("patientModule.myData")}
+        displayAddReport={true}
+      />
       <div className="bg-white p-4 rounded min-h-[calc(100vh-221px)]">
         <div className="flex justify-between items-center bg-white mb-2 text-black">
           <div className="flex gap-3 items-center bg-white rounded  text-black">
@@ -205,7 +211,7 @@ export default function MyData() {
             </svg>
             <input
               type="text"
-              placeholder="Search"
+              placeholder={t("AdminDashboard.searchText")}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full text-base pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"

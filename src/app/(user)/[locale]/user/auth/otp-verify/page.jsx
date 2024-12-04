@@ -15,8 +15,10 @@ import {
 import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { patientRoutes } from "@/utils/routes";
+import { useTranslations } from "next-intl";
 
 export default function OTPVerification() {
+  const t = useTranslations();
   const loggedInUser = JSON.parse(getCookieInClient("user"));
   const userId = getCookieInClient("login_user_id") || null;
   const currentYear = new Date().getFullYear();
@@ -72,15 +74,11 @@ export default function OTPVerification() {
       const reSendOtpRequest = await verifyNumber(
         loggedInUser?.contact || userId
       ).then((res) => {
-        console.log({ res });
-
-        if (res?.otp) {
-          toast.success(`${res?.message} : ${res?.otp}`);
-        }
         if (res.errors) {
           toast.error(res.errors[0].message);
           return;
         }
+        toast.success(`${res?.message} `);
       });
     } catch (err) {
       console.log({ err });
