@@ -90,7 +90,9 @@ export default function PatientsList() {
         `${responseTranslation("success.deleted", { name: "Patient" })}`
       );
       setPatientId(null);
-      setPageIndex(1);
+      if (data.length === 1 && pageIndex > 1) {
+        setPageIndex((prev) => prev - 1);
+      }
       await fetchPatients();
     } catch (error) {
       toast.error(
@@ -131,20 +133,6 @@ export default function PatientsList() {
       Cell: ({ row }) => (
         <ActionMenu>
           <div className="relative">
-            {/* <button
-            onClick={() =>
-              setPopupVisible((prev) => (prev === row.index ? null : row.index))
-            }
-            className="text-gray-500"
-          >
-            <Image
-              src="/images/three-dots-icon.svg"
-              alt="dots-icon"
-              width={2}
-              height={2}
-            />
-          </button> */}
-            {/* {popupVisible === row.index && ( */}
             <div className="popover-custom -left-[2px] table-popover absolute p-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10">
               <ul>
                 <li>
@@ -156,13 +144,12 @@ export default function PatientsList() {
                       width={10}
                       height={10}
                       src="/images/deleteIcon.svg"
-                    />{" "}
+                    />
                     Delete
                   </button>
                 </li>
               </ul>
             </div>
-            {/* )} */}
           </div>
         </ActionMenu>
       ),
@@ -198,8 +185,8 @@ export default function PatientsList() {
             <select
               value={selectedFilter}
               onChange={(e) => {
-                setSelectedFilter(e.target.value);
                 setPageIndex(1);
+                setSelectedFilter(e.target.value);
               }}
               className="text-ms px-3 py-2 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none"
             >
