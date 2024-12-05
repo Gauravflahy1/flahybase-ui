@@ -19,7 +19,7 @@ export default function LoginPage() {
   const t = useTranslations("AdminLogin");
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const {setAuthSecret} = useAppContext();
+  const {setAuthData} = useAppContext();
 
   const validationSchema = Yup.object({
     email: Yup.string()
@@ -52,10 +52,12 @@ export default function LoginPage() {
           toast.error(data.errors[0]?.message);
           return;
         }
-        setAuthSecret(data?.authSecret)
-        data.qrCodeDataUrl &&
-        sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
-        sessionStorage.setItem("email", email);
+       
+        setAuthData({
+          authSecret: data.authSecret,
+          qrCodeDataUrl: data.qrCodeDataUrl,
+          email: email
+        })
         router.replace(adminRoutes.verify2fa);
       } catch (err) {
         toast.error(err.message);

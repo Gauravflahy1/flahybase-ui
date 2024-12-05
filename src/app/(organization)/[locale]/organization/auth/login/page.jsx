@@ -32,7 +32,7 @@ export default function LoginPage() {
   const [passwordVisible, setPasswordVisible] = useState(false); // State for toggling password visibility
   const router = useRouter(); // Router instance for navigation
   const [isLoading, setIsLoading] = useState(false);
-  const {setAuthSecret} = useAppContext();
+  const {setAuthData} = useAppContext();
 
   // Formik for form handling
   const formik = useFormik({
@@ -52,10 +52,12 @@ export default function LoginPage() {
           toast.error(data.errors[0]?.message);
           return;
         }
-        setAuthSecret(data?.authSecret)
-        // Check for 2FA setup
-        data.qrCodeDataUrl && sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
-        sessionStorage.setItem("email", email);
+
+        setAuthData({
+          authSecret: data.authSecret,
+          qrCodeDataUrl: data.qrCodeDataUrl,
+          email: email
+        })
         router.replace(labRoutes.verify2fa);
 
       } catch (err) {

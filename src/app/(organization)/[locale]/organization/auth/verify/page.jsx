@@ -14,7 +14,7 @@ import {
 import { useTranslations } from "next-intl";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { useState } from "react";
-import { isValidNumber } from "@/utils/regex";
+import { addSpacesToText, isValidNumber } from "@/utils/regex";
 import { useAppContext } from "@/context";
 
 const Verify2fa = () => {
@@ -22,7 +22,9 @@ const Verify2fa = () => {
   const t = useTranslations("AdminVerify2FA-QR");
   const responseTranslation = useTranslations("responses");
   const [isLoading, setIsLoading] = useState(false);
-  const { authSecret } = useAppContext();
+  const { authData, setAuthData } = useAppContext();
+  const formattedSecretCode = addSpacesToText(authData.authSecret)
+
   const validationSchema = Yup.object({
     code: Yup.string().required(t("codeRequired")),
   });
@@ -34,17 +36,18 @@ const Verify2fa = () => {
     onSubmit: async (values) => {
       try {
         setIsLoading(true);
-        const email = sessionStorage.getItem("email");
         const { code } = values;
-        const data = await verify2fa(code, email);
+        const data = await verify2fa(code, authData.email);
 
         if (data.errors) {
           toast.error(data.errors[0].message);
           return;
         }
+
         setCookieInClient("auth_token", data.token);
         setCookieInClient("user_type", "organization");
         setCookieInClient("user", JSON.stringify(data.user));
+        setAuthData({}) //empty authData after login
         toast.success(`${responseTranslation("success.verifySuccesful")}`);
         sessionStorage.removeItem("qrCodeDataUrl");
         router.replace("/organization/dashboard");
@@ -58,20 +61,18 @@ const Verify2fa = () => {
 
   const handleCopyCode = async () => {
     try {
-      await navigator.clipboard.writeText(authSecret);
+      await navigator.clipboard.writeText(authData.authSecret);
     } catch (err) {
       console.error("Failed to copy code:", err);
     }
   };
-
-  const qrCodeDataUrl = sessionStorage.getItem("qrCodeDataUrl");
 
   return (
     <div className="flex h-screen items-center justify-center bg-[url('/images/auth-bg.svg')] bg-cover bg-center bg-no-repeat">
       <div className="rounded-xl px-8 py-10 w-[calc(100%-30px)] max-w-[487px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
         {/* Header */}
         <h2 className="text-xl font-semibold mb-2">{t("heading")}</h2>
-        {qrCodeDataUrl && (
+        {authData.qrCodeDataUrl && (
           <p className="text-sm font-normal mb-6">
             {" "}
             {t.rich("scanQRText", {
@@ -84,8 +85,8 @@ const Verify2fa = () => {
         )}
         {/* QR Code Section */}
         <div className="flex items-center justify-center mb-2">
-          {qrCodeDataUrl && (
-            <Image src={qrCodeDataUrl} alt="QR Code" width={200} height={200} />
+          {authData.qrCodeDataUrl && (
+            <Image src={authData.qrCodeDataUrl} alt="QR Code" width={200} height={200} />
           )}
         </div>
 
@@ -115,7 +116,7 @@ const Verify2fa = () => {
           </div>
 
           {/* OR manually enter the code below */}
-          {qrCodeDataUrl && authSecret && (
+          {(authData.qrCodeDataUrl && authData.authSecret) && (
             <div className="space-y-2 rounded-md bg-green-50 p-4">
               <p className="text-sm font-medium text-green-800">
                 {t("scanNotWorking")}
@@ -123,9 +124,10 @@ const Verify2fa = () => {
               <p className="text-xs text-green-700">{t("copyAuthKey")}</p>
               <div className="flex items-center justify-between rounded-md bg-white px-3 py-2">
                 <code className="text-sm text-left font-mono break-all">
-                  {authSecret}
+                  {formattedSecretCode || authData.authSecret}
                 </code>
                 <button
+                  type="button"
                   variant="ghost"
                   size="sm"
                   className="h-8 px-2"
