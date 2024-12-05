@@ -6,13 +6,15 @@ import fetchWrapper from "@/api/fetchWrapper";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { addLabsFlahyRecoveryOrder } from "@/actions/userLogin/checkLoginType";
-import { getValidPayload } from "@/utils";
+import { getValidPayload, todayDate } from "@/utils";
 import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { gender, REPORT_TYPE } from "@/utils/constants";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import dayjs from "dayjs";
+import { labRoutes } from "@/utils/routes";
+import { isValidNumber } from "@/utils/regex";
 
 export default function AddFlahyRecoveryOrder({ onClose }) {
   const [cancerTypes, setCancerTypes] = useState([]);
@@ -21,7 +23,9 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
   const [loading, setLoading] = useState();
   const [userID, setUserID] = useState();
   const t = useTranslations("LAB.ADD_FLAHY_RECOVERY_ORDER");
+  const uploadT = useTranslations("adminUploadReportForm");
   const router = useRouter();
+  const pathname = usePathname();
 
   // Fetch cancer types on component mount
   useEffect(() => {
@@ -36,11 +40,6 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
     fetchCancerTypes();
   }, []);
 
-  // Dynamically update `lookupFields` when `flahyID` changes
-  useEffect(() => {
-    setLookupFields(Boolean(flahyID.trim())); // Disable fields if `flahyID` has a value
-  }, [flahyID]);
-
   // Formik initial values and validation schema
   const formik = useFormik({
     initialValues: {
@@ -49,6 +48,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
       cancer_id: "",
       middle_name: "",
       last_name: "",
+      contact: "",
       email: "",
       gender: "",
       date_of_birth: "",
@@ -57,6 +57,8 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
     validationSchema: Yup.object({
       first_name: Yup.string().required("First name is required"),
       cancer_id: Yup.string().required("Please select a cancer type"),
+      dob: Yup.date()
+        .max(new Date(), "Date of birth cannot be in the future") // Ensure the date is not in the future
     }),
     onSubmit: async (values) => {
       try {
@@ -65,10 +67,11 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
           ...values,
           user_id: lookupFields && userID ? userID : null,
         });
-        const data = await addLabsFlahyRecoveryOrder(payload);
+        
+        await addLabsFlahyRecoveryOrder(payload);
         toast.success("Flahy Recovery order added successfully");
         setTimeout(() => onClose(), 500);
-        router.refresh();
+        router.push(pathname.includes(labRoutes.dashboard) ? labRoutes.specimenReports : labRoutes.dashboard )
       } catch (err) {
         toast.error(err.message); // Show error notification
       } finally {
@@ -165,8 +168,8 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             <div className="col-span-2 mb-4 md:mb-0">
               <InputField
                 type="text"
-                placeholder={t("patientPhoneOrFlahyID")}
-                className="flex-1 border border-gray-300 p-2 rounded-md mr-4"
+                placeholder={t("patientPhoneOrFlahyIDPlaceholder")}
+                className="flex-1 border border-gray-300 p-2 rounded-md mr-4 w-full"
                 onChange={(e) => setFlahyID(e.target.value)}
                 value={flahyID}
               />
@@ -208,6 +211,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             <InputField
               name="first_name"
               placeholder={t("firstName")}
+              label={t("firstName")}
               type="text"
               error={formik.errors.first_name}
               touched={formik.touched.first_name}
@@ -220,6 +224,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             <InputField
               name="middle_name"
               type="text"
+              label={t("middleName")}
               placeholder={t("middleName")}
               disabled={lookupFields}
               value={formik.values.middle_name}
@@ -231,6 +236,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
               name="last_name"
               type="text"
               placeholder={t("lastName")}
+              label={t("lastName")}
               disabled={lookupFields}
               value={formik.values.last_name}
               onChange={formik.handleChange}
@@ -241,6 +247,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
               name="email"
               type="email"
               placeholder={t("email")}
+              label={t("email")}
               disabled={lookupFields}
               value={formik.values.email}
               onChange={formik.handleChange}
@@ -258,15 +265,35 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             />
 
             <InputField
+              name="contact"
+              label={uploadT("enterContact")}
+              placeholder={uploadT("phoneNo")}
+              type="text"
+              maxLength={10}
+              onInput={(e) => {
+                e.target.value = e.target.value
+                  .replace(isValidNumber, "")
+                  .slice(0, 10);
+              }}
+              disabled={lookupFields}
+              className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
+              value={formik.values.contact}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+            />
+
+            <InputField
               name="date_of_birth"
+              label={t("dateOfBirth")}
               placeholder={t("dateOfBirth")}
               type="date"
               disabled={lookupFields}
               value={formik.values.date_of_birth}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              error={formik.errors.lab_sample_id}
-              touched={formik.touched.lab_sample_id}
+              error={formik.errors.date_of_birth}
+              touched={formik.touched.date_of_birth}
+              max={todayDate} // Get today's date in yyyy-mm-dd format (if the type is "date")
             />
           </div>
           {/* Description */}
@@ -276,6 +303,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             </label>
             <textarea
               name="note"
+              label={t("description")}
               placeholder={t("description")}
               className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none h-24"
               value={formik.values.note}

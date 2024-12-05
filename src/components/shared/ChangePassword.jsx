@@ -8,11 +8,15 @@ import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { useTranslations } from "next-intl";
 import { passwordValidationSchema } from "@/utils/validationSchemas/account-settings-schema";
 import { useDeviceType } from "@/hooks/useDeviceType";
+import eyeClosedIcon from "@/ui/icons/eyeClosedIcon.svg";
+import eyeOpenIcon from "@/ui/icons/eyeOpenIcon.svg";
+import Image from "next/image";
 
 export default function ChangePassword() {
   const t = useTranslations("AdminAccountSettings");
   const [isSmallDevice] = useDeviceType();
-
+  const [newPasswordVisible, setNewPasswordVisible] = useState(false);
+  const [confirmNewPasswordVisible, setConfirmNewPasswordVisible] = useState(false);
   const [loading, setLoading] = useState(false);
 
   // Formik validation schema for change password form
@@ -55,6 +59,14 @@ export default function ChangePassword() {
     },
   });
 
+  const togglePasswordVisibility = () => {
+    setNewPasswordVisible((prevState) => !prevState);
+  };
+
+  const toggleConfirmPasswordVisibility = () => {
+    setConfirmNewPasswordVisible((prevState) => !prevState);
+  };
+
   return (
     <div>
       <form
@@ -75,24 +87,38 @@ export default function ChangePassword() {
         {!isSmallDevice && <div></div>}
 
         <InputField
-          name="newPassword"
-          label="New Password"
-          type="password"
+          name="new_password"
+          type={newPasswordVisible ? "text" : "password"}
+          label={t("ChangePassword.newPasswordPlaceholder")}
+          placeholder={t("ChangePassword.newPasswordPlaceholder")}
           value={formik.values.newPassword}
           onChange={formik.handleChange}
           onBlur={formik.handleBlur}
           error={formik.errors.newPassword}
           touched={formik.touched.newPassword}
+          renderProps={() => (
+            <PasswordVisibilityToggle
+              onClick={togglePasswordVisibility}
+              isVisible={newPasswordVisible}
+            />
+          )}
         />
         <InputField
-          name="confirmPassword"
-          label="Confirm Password"
-          type="password"
+          name="confirm_password"
+          type={confirmNewPasswordVisible ? "text" : "password"}
+          label={t("ChangePassword.confirmPasswordPlaceholder")}
+          placeholder={t("ChangePassword.confirmPasswordPlaceholder")}
           value={formik.values.confirmPassword}
           onChange={formik.handleChange}
           onBlur={formik.handleBlur}
           error={formik.errors.confirmPassword}
           touched={formik.touched.confirmPassword}
+          renderProps={() => (
+            <PasswordVisibilityToggle
+              onClick={toggleConfirmPasswordVisibility}
+              isVisible={confirmNewPasswordVisible}
+            />
+          )}
         />
 
         <div className="md:col-span-2 flex justify-end">
@@ -114,3 +140,18 @@ export default function ChangePassword() {
     </div>
   );
 }
+
+
+const PasswordVisibilityToggle = ({ onClick, isVisible }) => (
+  <span
+    onClick={onClick}
+    className="p-3 cursor-pointer border-textGray"
+  >
+    <Image
+      src={isVisible ? eyeOpenIcon : eyeClosedIcon}
+      alt="Toggle Password Visibility"
+      width={18}
+      height={18}
+    />
+  </span>
+);

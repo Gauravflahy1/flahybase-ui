@@ -17,6 +17,7 @@ import ChangePassword from "@/components/shared/ChangePassword";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 import AccountSettingNavTabs from "@/components/shared/AccountSettingNavTabs";
 import { deleteCookieInClient } from "@/utils/functions/getCookieInClient";
+import { isValidNumber } from "@/utils/regex";
 
 export default function AccountSettings() {
   const t = useTranslations("AdminAccountSettings");
@@ -103,7 +104,7 @@ export default function AccountSettings() {
           {activeTab === profileTab && (
             <Formik
               initialValues={{
-                first_name: userData?.name ?? "",
+                first_name: userData?.first_name ?? "",
                 contact: userData?.contact ?? "",
                 email: userData?.email ?? "",
               }}
@@ -151,6 +152,12 @@ export default function AccountSettings() {
                     <Field
                       name="contact"
                       type="text"
+                      maxLength={10}
+                      onInput={(e) => {
+                        e.target.value = e.target.value
+                          .replace(isValidNumber, "")
+                          .slice(0, 10);
+                      }}
                       placeholder={t("Profile.phonePlaceholder")}
                       className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
                     />

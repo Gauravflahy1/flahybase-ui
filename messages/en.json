@@ -341,7 +341,9 @@
         "name": "Name cant contain special characters or spaces",
         "email": "Invalid email address",
         "postal_code": "Invalid postal code",
-        "phone": "Phone number must be 10 digits"
+        "phone": "Phone number must be 10 digits",
+        "state": "Invalid State",
+        "city": "Invalid City"
       }
     }
   },
@@ -429,6 +431,7 @@
     "ADD_FLAHY_RECOVERY_ORDER":{
       "heading":"Add Flahy Recovery Order",
       "patientPhoneOrFlahyID":"Patient Phone Number/Flahy ID",
+      "patientPhoneOrFlahyIDPlaceholder":"Enter Patient Phone No./Flahy ID to Search",
       "lookUp":"Look up",
       "sourceID":"Source ID (optional)",
       "cancerType":"Cancer Type",

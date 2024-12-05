@@ -16,23 +16,28 @@ import { useTranslations } from "next-intl";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { useAppContext } from "@/context";
 
-// Form validation schema
-const validationSchema = Yup.object({
-  email: Yup.string()
-    .email("Invalid email address")
-    .required("Email is required"),
-  password: Yup.string()
-    .min(6, "Password must be at least 6 characters")
-    .required("Password is required"),
-});
-
 export default function LoginPage() {
   const t = useTranslations("AdminLogin");
   const lab_t = useTranslations("LAB");
   const [passwordVisible, setPasswordVisible] = useState(false); // State for toggling password visibility
   const router = useRouter(); // Router instance for navigation
   const [isLoading, setIsLoading] = useState(false);
-  const {setAuthSecret} = useAppContext();
+  const {setAuthData} = useAppContext();
+
+  // Form validation schema
+  const validationSchema = Yup.object({
+    email: Yup.string()
+      .email(t("validations.email.invalid"))
+      .required(t("validations.email.required")),
+    password: Yup.string()
+      .test(
+        "no-trimmed-spaces",
+        t("validations.password.incorrectpassword"),
+        (value) => value === value?.trim()
+      )
+      .min(6, t("validations.password.incorrectpassword"))
+      .required(t("validations.password.required")),
+  });
 
   // Formik for form handling
   const formik = useFormik({
@@ -52,10 +57,12 @@ export default function LoginPage() {
           toast.error(data.errors[0]?.message);
           return;
         }
-        setAuthSecret(data?.authSecret)
-        // Check for 2FA setup
-        data.qrCodeDataUrl && sessionStorage.setItem("qrCodeDataUrl", data.qrCodeDataUrl);
-        sessionStorage.setItem("email", email);
+
+        setAuthData({
+          authSecret: data.authSecret,
+          qrCodeDataUrl: data.qrCodeDataUrl,
+          email: email
+        })
         router.replace(labRoutes.verify2fa);
 
       } catch (err) {

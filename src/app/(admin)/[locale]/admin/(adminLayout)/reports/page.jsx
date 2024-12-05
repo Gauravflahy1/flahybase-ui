@@ -81,7 +81,10 @@ export default function AllPatientsReport() {
         `${responseTranslation("success.deleted", { name: "Report" })}`
       );
       setReportId(null);
-      fetchReports();
+      if (data.length === 1 && pageIndex > 1) {
+        setPageIndex((prev) => prev - 1);
+      }
+      await fetchReports();
     } catch (error) {
       toast.error(
         error.message || `${responseTranslation("error.failedDelete")}`

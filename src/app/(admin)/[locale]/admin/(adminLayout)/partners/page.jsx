@@ -78,6 +78,9 @@ export default function PatientsList() {
         `${responseTranslation("success.deleted", { name: "Partner" })}`
       );
       setPartnerId(null);
+      if (data.length === 1 && pageIndex > 1) {
+        setPageIndex((prev) => prev - 1);
+      }
       fetchPartners();
     } catch (error) {
       toast.error(
@@ -118,23 +121,9 @@ export default function PatientsList() {
       accessor: "action",
       Cell: ({ row }) => (
         <ActionMenu>
-          {/* <button
-            onClick={() =>
-              setPopupVisible((prev) => (prev === row.index ? null : row.index))
-            }
-            className="text-gray-500"
-          >
-            <Image
-              src="/images/three-dots-icon.svg"
-              alt="dots-icon"
-              width={2}
-              height={2}
-            />
-          </button> */}
-          {/* {popupVisible === row.index && ( */}
           <div className="popover-custom -left-[2px] table-popover absolute p-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10">
             <button
-              onClick={() => setReportId(row.original.id)}
+              onClick={() => setPartnerId(row.original.id)}
               className='flex items-center w-full gap-2 px-4 py-2 text-left text-textRed hover:bg-gray-100 bg-white'>
               <Image
                 width={15}
@@ -145,7 +134,6 @@ export default function PatientsList() {
               {actionT('delete')}
             </button>
           </div>
-          {/* )} */}
         </ActionMenu>
       ),
     },

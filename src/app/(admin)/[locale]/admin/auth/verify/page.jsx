@@ -10,7 +10,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
-import { isValidNumber } from "@/utils/regex";
+import { addSpacesToText, isValidNumber } from "@/utils/regex";
 import { useAppContext } from "@/context";
 
 const Verift2fa = () => {
@@ -18,7 +18,8 @@ const Verift2fa = () => {
   const t = useTranslations("AdminVerify2FA-QR");
   const responseTranslation = useTranslations("responses");
   const [isLoading, setIsLoading] = useState(false);
-  const { authSecret } = useAppContext();
+  const { authData, setAuthData } = useAppContext();
+  const formattedSecretCode = addSpacesToText(authData.authSecret)
 
   const validationSchema = Yup.object({
     code: Yup.string().required(t("codeRequired")),
@@ -32,13 +33,14 @@ const Verift2fa = () => {
       setIsLoading(true);
       try {
         const { code } = values;
-        const email = sessionStorage.getItem("email") || "";
-        const data = await verify2fa(code, email);
+        const data = await verify2fa(code, authData.email);
+
         if (data.errors) {
           toast.error(data.errors[0].message);
         } else {
           await setEncryptedCookie("auth_token", data.token);
           await setEncryptedCookie("user_type", "admin");
+          setAuthData({}) //empty authData after login
           toast.success(`${responseTranslation("success.verifySuccesful")}`);
           sessionStorage.removeItem("qrCodeDataUrl");
           router.push("/admin/dashboard");
@@ -53,13 +55,11 @@ const Verift2fa = () => {
 
   const handleCopyCode = async () => {
     try {
-      await navigator.clipboard.writeText(authSecret);
+      await navigator.clipboard.writeText(authData.authSecret);
     } catch (err) {
       console.error("Failed to copy code:", err);
     }
   };
-
-  const qrCodeDataUrl = sessionStorage.getItem("qrCodeDataUrl");
 
   return (
     <div className='flex min-h-screen items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>
@@ -67,7 +67,7 @@ const Verift2fa = () => {
         <h2 className="text-xl text-black font-semibold mb-4">
           {t("heading")}
         </h2>
-        {qrCodeDataUrl && (
+        {authData.qrCodeDataUrl && (
           <p className="text-sm font-normal mb-6">
             {" "}
             {t.rich("scanQRText", {
@@ -79,8 +79,8 @@ const Verift2fa = () => {
           </p>
         )}
         <div className="flex items-center justify-center">
-          {qrCodeDataUrl && (
-            <Image src={qrCodeDataUrl} alt="QR Code" width={200} height={200} />
+          {authData.qrCodeDataUrl && (
+            <Image src={authData.qrCodeDataUrl} alt="QR Code" width={200} height={200} />
           )}
         </div>
         <form onSubmit={formik.handleSubmit} className="space-y-4">
@@ -111,17 +111,18 @@ const Verift2fa = () => {
             )}
           </div>
 
-          {qrCodeDataUrl && authSecret && (
+          {(authData.qrCodeDataUrl && authData.authSecret) && (
             <div className="space-y-2 rounded-md bg-green-50 p-4">
               <p className="text-sm font-medium text-green-800">
                 {t("scanNotWorking")}
               </p>
               <p className="text-xs text-green-700">{t("copyAuthKey")}</p>
               <div className="flex items-center justify-between rounded-md bg-white px-3 py-2">
-                <code className="text-sm text-left font-mono break-all">
-                  {authSecret}
+                <code className="text-sm text-left font-mono break-words whitespace-pre-wrap">
+                  {formattedSecretCode || authData.authSecret}
                 </code>
                 <button
+                  type="button"
                   variant="ghost"
                   size="sm"
                   className="h-8 px-2"
@@ -133,7 +134,6 @@ const Verift2fa = () => {
                     height={25}
                     src="/copy.svg"
                     alt="Upload Icon"
-                    // className="min-w-8 h-8 sm:w-[88px] sm:h-[88px]"
                   />
                   <span className="sr-only">Copy code</span>
                 </button>
