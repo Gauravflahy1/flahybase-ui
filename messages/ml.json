@@ -1,92 +1,449 @@
-{"patientModule": {
-    "download": "ഡൗൺലോഡ് ചെയ്യുക",
-    "delete": "ഡിലീറ്റ് ചെയ്യുക",
-    "clickToCapture": "റിപ്പോർട്ട് പിടിക്കാൻ ക്ലിക്ക് ചെയ്യുക",
-    "upload": "അപ്‌ലോഡ് ചെയ്യുക",
-    "checkCameraPermission": "ക്യാമറ അനുമതി പരിശോധിക്കുക",
-    "somethingWentWrong": "ഒന്നുകിൽ തകരാറാണ് സംഭവിച്ചത്",
-    "openCameraToClick": "ക്ലിക്കുചെയ്യാൻ ക്യാമറ തുറക്കുക <br/> അതിനും റിപ്പോർട്ട് അപ്‌ലോഡ് ചെയ്യാനും",
-    "noDataYet": "ഇതുവരെ നിങ്ങൾക്ക് ഡാറ്റ ചേർക്കാനായിട്ടില്ല, അപ്‌ലോഡ് ചെയ്യാൻ ഇവിടെ ക്ലിക്കുചെയ്യുക",
-    "dropFilesHere": "നിങ്ങളുടെ ഫയലുകൾ ഇവിടെ <br /> ഇടുക അല്ലെങ്കിൽ ബ്രൗസ് ചെയ്യുക",
-    "uploadReport": "റിപ്പോർട്ട് അപ്‌ലോഡ് ചെയ്യുക",
-    "AddNewReport": "പുതിയ റിപ്പോർട്ട് ചേർക്കുക",
-    "reportDownloadedSuccessfully": "റിപ്പോർട്ട് വിജയകരമായി ഡൗൺലോഡ് ചെയ്തു!",
-    "enterLoginDetails": "രോഗി പാനലിൽ പ്രവേശിക്കാൻ ദയവായി നിങ്ങളുടെ ലോഗിൻ വിശദാംശങ്ങൾ നൽകുക.",
-    "continue": "തുടരുക",
-    "reportId": "റിപ്പോർട്ട് ഐഡി",
-    "phoneNumber": "ഫോൺ നമ്പർ",
-    "enterReportId": "റിപ്പോർട്ട് ഐഡി / ഫോൺ നമ്പർ നൽകുക",
-    "reportIdRequired": "റിപ്പോർട്ട് ഐഡി അല്ലെങ്കിൽ ഫോൺ നമ്പർ ആവശ്യമാണ്",
-    "enterOtp": "OTP നൽകുക",
-    "enterPhoneNumber": "ദയവായി ഫോൺ നമ്പർ നൽകുക.",
-    "enterValidNumber": "ദയവായി ഒരു സാധുവായ നമ്പർ നൽകുക. അതിൽ കുറഞ്ഞത് {number} അക്കങ്ങൾ ഉണ്ടാകണം.",
-    "checktermAndCondition": "തുടരാൻ ദയവായി നിബന്ധനകളും വ്യവസ്ഥകളും പരിശോധിക്കുക."
+{
+  "Blog": {
+  "title": "ഞങ്ങളുടെ ബ്ലോഗിലേക്ക് സ്വാഗതം",
+  "description": "ഞങ്ങളുടെ പുതിയ വാർത്തകളുമായി അപ്‌ഡേറ്റ് ചെയ്യുക."
+},
+"common": {
+  "deleteModal": {
+    "message": "നിങ്ങൾ ഈ {name} നീക്കംചെയ്യണമെന്ന് ശരിയായി ആലോചിക്കുന്നുണ്ടോ? ഈ പ്രവർത്തനം മാറ്റാനാകില്ല.",
+    "title": "നിങ്ങൾ ഉറപ്പാണോ?",
+    "cancelButton": "റദ്ദാക്കുക",
+    "okButton": "ശരി"
   },
-  "LAB": {
-    "COMMON": {},
-    "LOGIN": {
-      "WELCOME": "സ്വാഗതം",
-      "LOGIN_TO_LAB_TEXT": "ലാബ് പ്രൊഫഷണൽ അക്കൗണ്ടിലേക്ക് ലോഗിൻ ചെയ്യുക"
+  "actionButtons": {
+    "delete": "നീക്കം ചെയ്യുക",
+    "share": "പങ്കിടുക",
+    "download": "ഡൗൺലോഡ് ചെയ്യുക"
+  },
+  "selectText": "തിരഞ്ഞെടുക്കുക"
+},
+"notification": {
+  "title": "അधിസൂചനം"
+},
+"responses": {
+  "success": {
+    "loginSuccesful": "വെരിഫിക്കേഷൻ വിജയിച്ചു",
+    "verifySuccesful": "ലോഗിൻ വിജയിച്ചു",
+    "reportDownload": "റിപ്പോർട്ട് വിജയകരമായി ഡൗൺലോഡ് ചെയ്തു!",
+    "reportUpload": "റിപ്പോർട്ട് വിജയകരമായി അപ്‌ലോഡ് ചെയ്തു!",
+    "reportOpen": "റിപ്പോർട്ട് വിജയകരമായി തുറന്നു!",
+    "deleted": "{name} വിജയകരമായി നീക്കം ചെയ്തു!"
+  },
+  "error": {
+    "failedDownloadReport": "റിപ്പോർട്ട് ഡൗൺലോഡ് ചെയ്യാനായില്ല.",
+    "failedOpenReport": "റിപ്പോർട്ട് തുറക്കാനായില്ല.",
+    "failedDelete": "നീക്കം ചെയ്യാനായില്ല.",
+    "catchError": "വിശ്ദിശല്ഛെ: "
+  }
+},
+"LanguageSwitch": {
+  "name": "ഭാഷ"
+},
+"Header": {
+  "orderText": "ഫ്ലാഹി റികവറി ഓർഡർ",
+  "reportText": "റിപ്പോർട്ട് അപ്‌ലോഡ് ചെയ്യുക",
+  "accountSettings": "അക്കൗണ്ട് ക്രമീകരണങ്ങൾ",
+  "logout": "ലോഗ്ആൗട്ട്"
+},
+"TableComponent": {
+  "show": "കാണിക്കുക",
+  "entries": "പ്രവേശനങ്ങൾ",
+  "noDataFound": "ഡാറ്റ കണ്ടെത്തിയില്ല."
+},
+"AdminSidebarOptions": {
+  "dashboardTitle": "ഡാഷ്ബോർഡ്",
+  "reportsTitle": "റിപ്പോർട്ടുകൾ",
+  "patientsTitle": "രോഗികൾ",
+  "partnersTitle": "വാണിജ്യ പങ്കാളികൾ",
+  "specimenReportTitle": "സാമ്പിള്‍ റിപ്പോര്ട്ടുകൾ"
+},  "AdminLogin": {
+  "welcomeText1": "സ്വാഗതം",
+  "welcomeText2": "ആഡ്മിൻ ഡാഷ്ബോർഡിലേക്ക്",
+  "heading": "ആഡ്മിൻ പാനലിൽ പ്രവേശിക്കാൻ ദയവായി നിങ്ങളുടെ ലോഗിൻ വിവരങ്ങൾ നൽകുക.",
+  "emailLabel": "ഇമെയിൽ",
+  "passwordLabel": "പാസ്വേഡ്",
+  "loginButtonText": "ലോഗിൻ ചെയ്യുക",
+  "validations": {
+    "email": {
+      "required": "ഇമെയിൽ ആവശ്യമാണ്",
+      "invalid": "അസാധുവായ ഇമെയിൽ വിലാസം",
+      "noTrimmedSpaces": "ഇമെയിലിന് മുൻവശത്തും അവസാനം മുടിയുള്ള സ്പേസ് വക്കുന്നത് അനുവദിക്കില്ല"
     },
-    "VERIFY_2FA": {
-      "HEADING": "രണ്ടാം ഘട്ട പ്രാമാണീകരണം സ്ഥിരീകരിക്കുക",
-      "ENTER_2FA_CODE_TEXT": "ദയവായി കോഡ് നൽകുക",
-      "ENTER_CODE_PLACEHOLDER": "കോഡ് നൽകുക",
-      "BUTTON_TEXT_CONTINUE": "തുടരുക"
-    },
-    "LAB_DASHBOARD": {
-      "dashboard": "ഡാഷ്ബോർഡ്",
-      "orderAddedToday": "ഇന്ന് ഓർഡർ ചേർത്തു",
-      "flahyRecoveryReports": "ഫ്ലാഹി റിക്കവറി റിപ്പോര്ട്ടുകൾ",
-      "patients": "രോഗികൾ",
-      "latestReadyReports": "സമീപകാലത്ത് തയാറായ റിപ്പോര്ട്ടുകൾ",
-      "pendingReports": "അവശേഷിക്കുന്ന റിപ്പോര്ട്ടുകൾ",
-      "downloadReport": "റിപ്പോർട്ട് ഡൗൺലോഡ് ചെയ്യുക",
-      "LATEST_READY_REPORTS": {
-        "name": "പേര്",
-        "sourceID": "മൂല ഐഡി",
-        "specimenID": "നമൂന ഐഡി",
-        "date": "തീയതി",
-        "action": "നടപടി"
-      },
-      "PENDING_REPORTS": {
-        "name": "പേര്",
-        "sourceID": "മൂല ഐഡി",
-        "specimenID": "നമൂന ഐഡി",
-        "date": "തീയതി",
-        "action": "നടപടി"
-      }
-    },
-    "LAB_PATIENT": {
-      "patients": "രോഗികൾ",
-      "phoneNumber": "ഫോൺ നമ്പർ",
-      "name": "പേര്",
-      "flahyID": "ഉപഭോക്താവ്/ഫ്ലാഹി ഐഡി",
-      "date": "തീയതി",
-      "action": "നടപടി"
-    },
-    "LAB_SPECIMEN_REPORT": {
-      "specimenReports": "നമൂന റിപ്പോര്ട്ടുകൾ",
-      "fileName": "ഫയൽ പേര്",
-      "name": "പേര്",
-      "specimenID": "നമൂന ഐഡി",
-      "date": "തീയതി",
-      "action": "നടപടി"
-    },
-    "ADD_FLAHY_RECOVERY_ORDER": {
-      "heading": "ഫ്ലാഹി റിക്കവറി ഓർഡർ ചേർക്കുക",
-      "patientPhoneOrFlahyID": "രോഗിയുടെ ഫോൺ നമ്പർ/ഫ്ലാഹി ഐഡി",
-      "lookUp": "തിരയുക",
-      "sourceID": "സോഴ്സ് ഐഡി (ഐച്ഛികം)",
-      "cancerType": "കാൻസർ തരം",
-      "firstName": "ആദ്യ പേര്",
-      "middleName": "ഇടയിലുള്ള പേര്",
-      "lastName": "അവസാന പേര്",
-      "email": "ഇമെയിൽ",
-      "gender": "ലിംഗം",
-      "dateOfBirth": "ജനന തീയതി",
-      "description": "വിവരണം",
-      "save": "സേവ് ചെയ്യുക"
+    "password": {
+      "required": "പാസ്വേഡ് ആവശ്യമാണ്",
+      "minLength": "പാസ്വേഡ് കുറഞ്ഞത് 6 അക്ഷരങ്ങളായിരിക്കണം",
+      "noTrimmedSpaces": "പാസ്വേഡിൽ മുൻവശത്തും അവസാനം മുടിയുള്ള സ്പേസ് വക്കുന്നത് അനുവദിക്കില്ല",
+      "incorrectpassword": "തെറ്റായ പാസ്വേഡ്"
     }
   }
+},
+"AdminVerify2FA-QR": {
+  "heading": "രണ്ടാമത്തെ ഘട്ട പ്രാമണികത പരിശോധന",
+  "scanQRText": "ഒരു ഓത്തന്റിക്കേറ്റർ ആപ്പിനെ ഉപയോഗിച്ച് <googleAuthenticator>ഗൂഗിൾ ഓത്തന്റിക്കേറ്റർ</googleAuthenticator>, <microsoftAuthenticator>മൈക്രോസോഫ്റ്റ് ഓത്തന്റിക്കേറ്റർ</microsoftAuthenticator>, <authyAuthenticator>ആഥി</authyAuthenticator> അല്ലെങ്കിൽ <iPasswordAuthenticator>ഐപാസ്‌വേഡ്</iPasswordAuthenticator> ഈ QR കോഡ് സ്കാൻ ചെയ്യുക, ഇത് നിങ്ങളെ താഴെയുള്ള 6 അംക കോഡ് നൽകാൻ ഉൽപാദിപ്പിക്കും.",
+  "codeLabel": "ഓത്തന്റിക്കേറ്ററിൽ നിന്ന് 6-അംക കോഡ് നൽകുക.",
+  "placeholder": "കോഡ് നൽകുക",
+  "buttonText": "തുടരുക",
+  "scanNotWorking": "സ്കാൻ ചെയ്യാൻ കഴിയുന്നില്ല?",
+  "copyAuthKey": "ഈ കോഡ് കീ പകർത്തി നിങ്ങളുടെ ഓത്തന്റിക്കേഷൻ ആപ്പിൽ manuൽ ആയി നൽകുക",
+  "copyCode": "കോഡ് പകർത്തുക",
+  "codeRequired": "കോഡ് ആവശ്യമാണ്."
+},
+"AdminDashboard": {
+  "patientsTitle": "രോഗികൾ",
+  "reportsTitle": "ഫ്ലാഹി റിക്കവറി റിപ്പോർട്ടുകൾ",
+  "partnersTitle": "വാണിജ്യ പങ്കാളികൾ",
+  "specimenTodayTitle": "ഇന്ന് ശേഖരിച്ച സാമ്പിളുകൾ",
+  "specimensTableheading": "പുതിയ സാമ്പിളുകൾ",
+  "reportsTableHeading": "പുതിയ അപ്ലോഡ് ചെയ്ത പരിശോധന റിപ്പോർട്ടുകൾ",
+  "searchText": "തിരച്ചിൽ",
+  "reportText": "റിപ്പോർട്ട് അപ്ലോഡ് ചെയ്യുക",
+  "specimenColumns": {
+    "name": "പേര്",
+    "phoneNumber": "ഫോൺ നമ്പർ",
+    "date": "തിയതി",
+    "customerFlahyID": "കസ്റ്റമർ/ഫ്ലാഹി ഐഡി",
+    "specimenID": "സാമ്പിൾ ഐഡി",
+    "action": "പ്രവൃത്തി"
+  },
+  "latestReportsColumns": {
+    "reports": "റിപ്പോർട്ടുകൾ",
+    "date": "തിയതി",
+    "customerFlahyID": "കസ്റ്റമർ/ഫ്ലാഹി ഐഡി",
+    "specimenID": "സാമ്പിൾ ഐഡി",
+    "action": "പ്രവൃത്തി"
+  }
+},
+"AdminPatients": {
+  "heading": "എല്ലാ രോഗികളും",
+  "addPatient": "രോഗി ചേർക്കുക",
+  "searchPatientText": "ഫ്ലാഹി ഐഡി തിരയുക",
+  "selectOptions": {
+    "currentWeek": "ഇന്നത്തെ ആഴ്ച",
+    "previousWeek": "മുൻപത്തെ ആഴ്ച",
+    "currentMonth": "ഈ മാസം"
+  },
+  "AdminPatientsTableColumns": {
+    "name": "പേര്",
+    "joinedDate": "ചേരാനുള്ള തീയതി",
+    "customerFlahyID": "കസ്റ്റമർ/ഫ്ലാഹി ഐഡി",
+    "phone": "ഫോൺ നമ്പർ",
+    "dob": "ജനനതിയതി",
+    "gender": "ലിംഗം",
+    "reports": "റിപ്പോർട്ടുകൾ",
+    "action": "പ്രവൃത്തി"
+  }
+},
+"AdminReports": {
+  "heading": "എല്ലാ രോഗികളുടെ റിപ്പോർട്ടുകൾ",
+  "selectOptions": {
+    "currentWeek": "ഇന്നത്തെ ആഴ്ച",
+    "previousWeek": "മുൻപത്തെ ആഴ്ച",
+    "currentMonth": "ഈ മാസം"
+  },
+  "searchReportText": "സാമ്പിൾ ഐഡി തിരയുക"
+},
+"AdminPartners": {
+  "heading": "എല്ലാ വാണിജ്യ പങ്കാളികൾ",
+  "selectOptions": {
+    "currentWeek": "ഇന്നത്തെ ആഴ്ച",
+    "previousWeek": "മുൻപത്തെ ആഴ്ച",
+    "currentMonth": "ഈ മാസം"
+  },
+  "searchPartnersText": "ഫോൺ നമ്പർ തിരയുക",
+  "addNewpartnerButtonText": "പുതിയ പങ്കാളി ചേർക്കുക",
+  "AdminPartnersTableColumns": {
+    "partner": "പങ്കാളി",
+    "patients": "രോഗികൾ",
+    "phone": "ഫോൺ നമ്പർ",
+    "email": "ഇമെയിൽ",
+    "location": "സ്ഥലം",
+    "action": "പ്രവൃത്തി"
+  }
+},
+"AdminAccountSettings": {
+  "heading": "അക്കൗണ്ട് ക്രമീകരണങ്ങൾ",
+  "Profile": {
+    "heading": "പ്രൊഫൈൽ",
+    "namePlaceholder": "പേര് നൽകുക",
+    "phonePlaceholder": "ഫോൺ നമ്പർ നൽകുക",
+    "emailPlaceholder": "ഇമെയിൽ നൽകുക",
+    "saveButton": "സംരക്ഷിക്കുക",
+    "form": {
+      "name": "പേര്",
+      "nameError": "പേര് പ്രത്യേക ചിഹ്നങ്ങളോ, സ്പേസ് ഒഴിപ്പിക്കുന്നവയോ olm ഇല്ല",
+      "nameRequired": "പേര് ആവശ്യമാണ്",
+      "phone": "ഫോൺ നമ്പർ",
+      "phoneError": "ഫോൺ നമ്പർ ഒരു സംഖ്യയായിരിക്കണം",
+      "phoneRequired": "ഫോൺ നമ്പർ ആവശ്യമാണ്",
+      "email": "ഇമെയിൽ",
+      "emailError": "അസാധുവായ ഇമെയിൽ വിലാസം",
+      "emailRequired": "ഇമെയിൽ ആവശ്യമാണ്"
+    }
+  },
+  "ChangePassword": {
+    "heading": "പാസ്വേഡ് മാറ്റുക",
+    "currentPasswordPlaceholder": "നിലവിലെ പാസ്വേഡ്",
+    "confirmPasswordPlaceholder": "പാസ്വേഡ് സ്ഥിരീകരിക്കുക",
+    "newPasswordPlaceholder": "പുതിയ പാസ്വേഡ്",
+    "changePasswordButton": "പാസ്വേഡ് മാറ്റുക",
+    "form": {
+      "currentPasswordRequired": "നിലവിലെ പാസ്വേഡ് ആവശ്യമാണ്",
+      "currentPasswordNoSpaces": "നിലവിലെ പാസ്വേഡിൽ സ്പേസ് ഉണ്ടാകരുത്",
+      "passwordLength": "പാസ്വേഡ് കുറഞ്ഞത് 6 അക്ഷരങ്ങളായിരിക്കണം",
+      "newPasswordRequired": "പുതിയ പാസ്വേഡ് ആവശ്യമാണ്",
+      "passwordMismatch": "പാസ്വേഡുകൾ പൊരുത്തപ്പെടുന്നില്ല",
+      "confirmPasswordRequired": "പാസ്വേഡ് സ്ഥിരീകരണം ആവശ്യമാണ്"
+    }
+  }
+},"adminUploadReportForm": {
+  "title": "ടെസ്റ്റ് റിപ്പോർട്ട് അപ്‌ലോഡ് ചെയ്യുക",
+  "specimenId": "സാമ്ബിൾ ഐഡി",
+  "specimenIdPlaceholder": "സാമ്ബിൾ ഐഡി",
+  "lookUp": "തിരയുക",
+  "cancerType": "കാൻസർ തരം",
+  "email": "ഇമെയിൽ",
+  "phoneNo": "ഫോൺ നമ്പർ",
+  "enterContact": "ഫോൺ നമ്പർ നൽകുക",
+  "firstName": "ആദ്യ പേര്",
+  "middleName": "മദ്ധ്യ പേര്",
+  "lastName": "അവസാന പേര്",
+  "selectGender": "ലിംഗം തിരഞ്ഞെടുക്കുക",
+  "dob": "ജനന തീയതി",
+  "commercialPartner": "വാണിജ്യ പങ്കാളി",
+  "fileUploadPrompt": "നിങ്ങളുടെ ഫയലുകൾ ഇവിടെ ഡ്രോപ് ചെയ്യുക അല്ലെങ്കിൽ ബ്രൗസ് ചെയ്യുക",
+  "save": "സംരക്ഷിക്കുക",
+  "saveAndNotify": "സംരക്ഷിക്കുകയും അറിയിക്കുകയും ചെയ്യുക",
+  "validation": {
+    "specimenId": "സാമ്ബിൾ ഐഡി ആവശ്യമാണ്",
+    "firstName": "ആദ്യ പേര് ആവശ്യമാണ്",
+    "lastName": "അവസാന പേര് ആവശ്യമാണ്",
+    "email": {
+      "invalid": "അവ്യക്തമായ ഇമെയിൽ വിലാസം",
+      "required": "ഇമെയിൽ ആവശ്യമാണ്"
+    },
+    "gender": "ലിംഗം ആവശ്യമാണ്",
+    "cancerId": "കാൻസർ തരം ആവശ്യമാണ്",
+    "dob": {
+      "valid": "ദയവായി ഒരു സാധുവായ തീയതി തിരഞ്ഞെടുക്കുക",
+      "required": "ദയവായി ഒരു സാധുവായ തീയതി തിരഞ്ഞെടുക്കുക"
+    },
+    "contact": {
+      "valid": "സാധുവായ ഫോൺ നമ്പർ നൽകുക",
+      "required": "ഫോൺ നമ്പർ ആവശ്യമാണ്"
+    },
+    "files": {
+      "required": "ഫയൽ ആവശ്യമാണ്",
+      "min": "കനിഷ്‌ടം ഒരു ഫയൽ ആവശ്യമാണ്"
+    },
+    "invalid": {
+      "firstName": "ആദ്യ പേര് അസാധുവാണ്",
+      "lastName": "അവസാന പേര് അസാധുവാണ്",
+      "middleName": "മദ്ധ്യ പേര് അസാധുവാണ്"
+    },
+    "lookUp": "തിരയാനുള്ള സമ്പിൾ ഐഡി ആവശ്യമാണ്"
+  }
+},
+"adminAddNewPatient": {
+  "title": "പുതിയ രോഗി ചേർക്കുക",
+  "backButton": "പിന്മേലേക്ക്",
+  "form": {
+    "labels": {
+      "firstName": "ആദ്യ പേര്",
+      "middleName": "മദ്ധ്യ പേര്",
+      "lastName": "അവസാന പേര്",
+      "email": "ഇമെയിൽ",
+      "phone": "ഫോൺ നമ്പർ",
+      "customerId": "കസ്റ്റമർ/ഫ്ലാഹി ഐഡി",
+      "dob": "ജനന തീയതി",
+      "gender": "ലിംഗം"
+    },
+    "placeholders": {
+      "firstName": "ആദ്യ പേര് നൽകുക",
+      "middleName": "മദ്ധ്യ പേര് നൽകുക",
+      "lastName": "അവസാന പേര് നൽകുക",
+      "email": "ഇമെയിൽ നൽകുക",
+      "phone": "ഫോൺ നമ്പർ നൽകുക",
+      "customerId": "കസ്റ്റമർ/ഫ്ലാഹി ഐഡി നൽകുക"
+    },
+    "genderOptions": {
+      "default": "ലിംഗം തിരഞ്ഞെടുക്കുക",
+      "male": "പുരുഷൻ",
+      "female": "സമ്മർദ്ദം",
+      "other": "മറ്റ്"
+    },
+    "submitButton": "സംരക്ഷിക്കുക"
+  },
+  "validationMessages": {
+    "required": {
+      "firstName": "ആദ്യ പേര് ആവശ്യമാണ്",
+      "lastName": "അവസാന പേര് ആവശ്യമാണ്",
+      "email": "ഇമെയിൽ ആവശ്യമാണ്",
+      "phone": "ഫോൺ നമ്പർ ആവശ്യമാണ്",
+      "dob": "ജനന തീയതി ആവശ്യമാണ്",
+      "gender": "ലിംഗം ആവശ്യമാണ്"
+    },
+    "invalid": {
+      "firstName": "ആദ്യ പേര് പ്രത്യേക ചിഹ്നങ്ങൾ അല്ലെങ്കിൽ സ്ഥലം അടങ്ങിയിരിക്കരുത്",
+      "lastName": "അവസാന പേര് പ്രത്യേക ചിഹ്നങ്ങൾ അല്ലെങ്കിൽ സ്ഥലം അടങ്ങിയിരിക്കരുത്",
+      "email": "അവ്യക്തമായ ഇമെയിൽ വിലാസം",
+      "phone": "ഫോൺ നമ്പർ 10 അക്കങ്ങൾ ഉള്ളത് വേണം",
+      "dob": "ജനന തീയതി ഭാവിയിലല്ലാത്തതാണ്"
+    },
+    "max": {
+      "firstName": "ആദ്യ പേര് 50 അക്ഷരങ്ങളിൽ കൂടുതൽ ആവശ്യമില്ല",
+      "lastName": "അവസാന പേര് 50 അക്ഷരങ്ങളിൽ കൂടുതൽ ആവശ്യമില്ല"
+    }
+  }
+},
+"adminAddNewPartner": {
+  "title": "പുതിയ പങ്കാളി ചേർക്കുക",
+  "backButton": "പിന്മേലേക്ക്",
+  "form": {
+    "labels": {
+      "name": "പേര്",
+      "email": "ഇമെയിൽ",
+      "phone": "ഫോൺ നമ്പർ",
+      "address_line": "വിലാസം",
+      "postal_code": "പോസ്റ്റൽ കോഡ്",
+      "state": "സംസ്ഥാനം",
+      "city": "നഗരം"
+    },
+    "placeholders": {
+      "name": "പേര് നൽകുക",
+      "email": "ഇമെയിൽ നൽകുക",
+      "phone": "ഫോൺ നമ്പർ നൽകുക",
+      "address_line": "വിലാസം നൽകുക",
+      "postal_code": "പോസ്റ്റൽ കോഡ് നൽകുക",
+      "state": "സംസ്ഥാനം നൽകുക",
+      "city": "നഗരം നൽകുക"
+    },
+    "genderOptions": {
+      "default": "ലിംഗം തിരഞ്ഞെടുക്കുക",
+      "male": "പുരുഷൻ",
+      "female": "സമ്മർദ്ദം",
+      "other": "മറ്റ്"
+    },
+    "submitButton": "സംരക്ഷിക്കുക"
+  },
+  "validationMessages": {
+    "required": {
+      "name": "പേര് ആവശ്യമാണ്",
+      "email": "ഇമെയിൽ ആവശ്യമാണ്",
+      "phone": "ഫോൺ നമ്പർ ആവശ്യമാണ്",
+      "address_line": "വിലാസം ആവശ്യമാണ്",
+      "postal_code": "പോസ്റ്റൽ കോഡ് ആവശ്യമാണ്",
+      "state": "സംസ്ഥാനം ആവശ്യമാണ്",
+      "city": "നഗരം ആവശ്യമാണ്"
+    },
+    "invalid": {
+      "name": "പേര് പ്രത്യേക ചിഹ്നങ്ങൾ അല്ലെങ്കിൽ സ്ഥലം അടങ്ങിയിരിക്കരുത്",
+      "email": "അവ്യക്തമായ ഇമെയിൽ വിലാസം",
+      "postal_code": "അവ്യക്തമായ പോസ്റ്റൽ കോഡ്",
+      "phone": "ഫോൺ നമ്പർ 10 അക്കങ്ങൾ ഉള്ളത് വേണം",
+      "state": "അവ്യക്തമായ സംസ്ഥാനം",
+      "city": "അവ്യക്തമായ നഗരം"
+    }
+  }
+},
+"DeleteModalText": {
+  "message": "നിങ്ങൾ ഈ {name} അവരേയും തീർച്ചയായും ഇല്ലാതാക്കാൻ ആഗ്രഹിക്കുന്നുവോ? ഈ പ്രവർത്തനം തിരിച്ചു നടത്താൻ കഴിയില്ല."
+},
+"patientModule": {
+  "download": "ഡൗൺലോഡ് ചെയ്യുക",
+  "delete": "ഇല്ലാതാക്കുക",
+  "clickToCapture": "റിപ്പോർട്ട് പിടിക്കാൻ ക്ലിക്ക് ചെയ്യുക",
+  "upload": "അപ്‌ലോഡ് ചെയ്യുക",
+  "checkCameraPermission": "ക്യാമറ അനുവാദം പരിശോധിക്കുക",
+  "somethingWentWrong": "ഊരായില്ല",
+  "openCameraToClick": "റിപ്പോർട്ട് ക്ലിക്ക് ചെയ്യാൻ ക്യാമറ തുറക്കുക",
+  "noDataYet": "അപ്‌ലോഡ് ചെയ്യാൻ ഇവിടെ ക്ലിക്ക് ചെയ്യുക",
+  "dropFilesHere": "നിങ്ങളുടെ ഫയലുകൾ ഇവിടെ ഡ്രോപ് ചെയ്യുക അല്ലെങ്കിൽ ബ്രൗസ് ചെയ്യുക",
+  "uploadReport": "റിപ്പോർട്ട് അപ്‌ലോഡ് ചെയ്യുക",
+  "AddNewReport": "പുതിയ റിപ്പോർട്ട് ചേർക്കുക",
+  "reportDownloadedSuccessfully": "റിപ്പോർട്ട് വിജയകരമായി ഡൗൺലോഡ് ചെയ്യപ്പെട്ടു!",
+  "enterLoginDetails": "ദയവായി നിങ്ങളുടെ ലോഗിൻ വിവരങ്ങൾ നൽകുക",
+  "continue": "മുന്നോട്ട് പോവുക",
+  "reportId": "റിപ്പോർട്ട് ഐഡി",
+  "phoneNumber": "ഫോൺ നമ്പർ",
+  "enterReportId": "റിപ്പോർട്ട് ഐഡി / ഫോൺ നമ്പർ നൽകുക",
+  "reportIdRequired": "റിപ്പോർട്ട് ഐഡി അല്ലെങ്കിൽ ഫോൺ നമ്പർ ആവശ്യമാണ്",
+  "enterOtp": "OTP നൽകുക",
+  "enterPhoneNumber": "ഫോൺ നമ്പർ നൽകുക",
+  "enterValidNumber": "ദയവായി സാധുവായ ഫോൺ നമ്പർ നൽകുക",
+  "checktermAndCondition": "മുന്നോട്ട് പോവാൻ ദയവായി വ്യവസ്ഥകൾ പരിശോധിക്കുക",
+  "myData": "എന്റെ ഡാറ്റ",
+  "fileSizeExceeds": "ഫയൽ സൈസ് {imageSize}MB കവിയായി. ദയവായി ചെറിയ ഫയൽ അപ്‌ലോഡ് ചെയ്യുക.",
+  "fileMaxSize": "ഫയലിന്റെ പരമാവധി സൈസ് {imageSize}MB ആണ്"
+}
+,
+
+  "LAB": {
+  "COMMON": {},
+  "LOGIN": {
+    "WELCOME": "സ്വാഗതം",
+    "LOGIN_TO_LAB_TEXT": "വാണിജ്യ പങ്കാളി അക്കൗണ്ടിലേക്ക് ലോഗിൻ ചെയ്യുക"
+  },
+  "VERIFY_2FA": {
+    "HEADING": "രണ്ട് ഘട്ട പരിശോധന സാധൂകരിക്കുക",
+    "ENTER_2FA_CODE_TEXT": "ദയവായി കോഡ് നൽകുക",
+    "ENTER_CODE_PLACEHOLDER": "കോഡ് നൽകുക",
+    "BUTTON_TEXT_CONTINUE": "തുടരുക"
+  },
+  "LAB_DASHBOARD": {
+    "dashboard": "ഡാഷ്ബോർഡ്",
+    "orderAddedToday": "ഇന്ന് ഓർഡർ ചേർത്തു",
+    "flahyRecoveryReports": "ഫ്ലാഹി പുനരുദ്ധാരണ റിപ്പോർട്ടുകൾ",
+    "patients": "രോഗികൾ",
+    "latestReadyReports": "എടുത്ത് തയ്യാറായ റിപ്പോർട്ടുകൾ",
+    "pendingReports": "പെൻഡിംഗ് റിപ്പോർട്ടുകൾ",
+    "downloadReport": "റിപ്പോർട്ട് ഡൗൺലോഡ് ചെയ്യുക",
+    "LATEST_READY_REPORTS": {
+      "name": "പേര്",
+      "sourceID": "സ്രോതസ്സ് ഐഡി",
+      "specimenID": "സാമ്പിള് ഐഡി",
+      "date": "തീയതി",
+      "action": "പ്രവൃത്തി"
+    },
+    "PENDING_REPORTS": {
+      "name": "പേര്",
+      "sourceID": "സ്രോതസ്സ് ഐഡി",
+      "specimenID": "സാമ്പിള് ഐഡി",
+      "date": "തീയതി",
+      "action": "പ്രവൃത്തി"
+    }
+  },
+  "LAB_PATIENT": {
+    "patients": "രോഗികൾ",
+    "phoneNumber": "ഫോൺ നമ്പർ",
+    "name": "പേര്",
+    "flahyID": "ഗ്രാഹക/ഫ്ലാഹി ഐഡി",
+    "date": "തീയതി",
+    "action": "പ്രവൃത്തി"
+  },
+  "LAB_SPECIMEN_REPORT": {
+    "specimenReports": "സാമ്പിള് റിപ്പോർട്ടുകൾ",
+    "fileName": "ഫയൽ പേര്",
+    "name": "പേര്",
+    "specimenID": "സാമ്പിള് ഐഡി",
+    "date": "തീയതി",
+    "action": "പ്രവൃത്തി"
+  },
+  "ADD_FLAHY_RECOVERY_ORDER": {
+    "heading": "ഫ്ലാഹി പുനരുദ്ധാരണ ഓർഡർ ചേർക്കുക",
+    "patientPhoneOrFlahyID": "രോഗിയുടെ ഫോൺ നമ്പർ/ഫ്ലാഹി ഐഡി",
+    "patientPhoneOrFlahyIDPlaceholder": "രോഗിയുടെ ഫോൺ നമ്പർ/ഫ്ലാഹി ഐഡി തിരയുക",
+    "lookUp": "തിരയുക",
+    "sourceID": "സ്രോതസ്സ് ഐഡി (ഓപ്ഷണൽ)",
+    "cancerType": "കാൻസർ തരം",
+    "firstName": "ആദ്യ പേര്",
+    "middleName": "മധ്യ പേര്",
+    "lastName": "അവസാന പേര്",
+    "email": "ഇമെയിൽ",
+    "gender": "ലിംഗം",
+    "dateOfBirth": "ജനന തീയതി",
+    "description": "വിവരണം",
+    "save": "സേവ് ചെയ്യുക"
+  }
+}
+
 }

@@ -378,71 +378,72 @@
     "fileMaxSize":"File max limit is {imageSize}MB"
   },
   "LAB": {
-    "COMMON": {},
-    "LOGIN": {
-      "WELCOME": "Welcome",
-      "LOGIN_TO_LAB_TEXT": "Login to Commercial Partner Account"
+  "COMMON": {},
+  "LOGIN": {
+    "WELCOME": "خوش آمدید",
+    "LOGIN_TO_LAB_TEXT": "کمرشل پارٹنر اکاؤنٹ میں لاگ ان کریں"
+  },
+  "VERIFY_2FA": {
+    "HEADING": "دوہری توثیق کی تصدیق کریں",
+    "ENTER_2FA_CODE_TEXT": "براہ کرم کوڈ درج کریں",
+    "ENTER_CODE_PLACEHOLDER": "کوڈ درج کریں",
+    "BUTTON_TEXT_CONTINUE": "جاری رکھیں"
+  },
+  "LAB_DASHBOARD": {
+    "dashboard": "ڈیش بورڈ",
+    "orderAddedToday": "آج کا آرڈر شامل کیا گیا",
+    "flahyRecoveryReports": "فلہی ریکوری رپورٹس",
+    "patients": "مریض",
+    "latestReadyReports": "آخری تیار رپورٹس",
+    "pendingReports": "زیر التوا رپورٹس",
+    "downloadReport": "رپورٹ ڈاؤن لوڈ کریں",
+    "LATEST_READY_REPORTS": {
+      "name": "نام",
+      "sourceID": "ذرائع آئی ڈی",
+      "specimenID": "نمونہ آئی ڈی",
+      "date": "تاریخ",
+      "action": "عمل"
     },
-    "VERIFY_2FA": {
-      "HEADING": "Verify Two Factor Authentication",
-      "ENTER_2FA_CODE_TEXT": "Please enter the code",
-      "ENTER_CODE_PLACEHOLDER": "Enter Code",
-      "BUTTON_TEXT_CONTINUE": "Continue"
-    },
-    "LAB_DASHBOARD":{
-      "dashboard":"Dashboard",
-      "orderAddedToday":"Order Added Today",
-      "flahyRecoveryReports":"Flahy Recovery Reports",
-      "patients":"Patients",
-      "latestReadyReports":"Latest Ready Reports",
-      "pendingReports":"Pending Reports",
-      "downloadReport":"Download Report",
-      "LATEST_READY_REPORTS": {
-        "name": "Name",
-        "sourceID": "Source ID",
-        "specimenID": "Specimen ID",
-        "date": "Date",
-        "action": "Action"
-      },
-      "PENDING_REPORTS": {
-        "name": "Name",
-        "sourceID": "Source ID",
-        "specimenID": "Specimen ID",
-        "date": "Date",
-        "action": "Action"
-      }
-    },
-    "LAB_PATIENT":{
-      "patients":"Patients",
-      "phoneNumber":"Phone Number",
-      "name":"Name",
-      "flahyID":"Customer/Flahy ID",
-      "date":"Date",
-      "action": "Action"
-    },
-    "LAB_SPECIMEN_REPORT":{
-      "specimenReports":"Specimen Reports",
-      "fileName":"File Name",
-      "name":"Name",
-      "specimenID": "Specimen ID",
-      "date":"Date",
-      "action": "Action"
-    },
-    "ADD_FLAHY_RECOVERY_ORDER":{
-      "heading":"Add Flahy Recovery Order",
-      "patientPhoneOrFlahyID":"Patient Phone Number/Flahy ID",
-      "patientPhoneOrFlahyIDPlaceholder":"Enter Patient Phone No./Flahy ID to Search",
-      "lookUp":"Look up",
-      "sourceID":"Source ID (optional)",
-      "cancerType":"Cancer Type",
-      "firstName":"First Name",
-      "middleName":"Middle Name",
-      "lastName":"Last Name",
-      "email":"Email",
-      "gender":"Gender",
-      "dateOfBirth":"Date of Birth",
-      "description":"Description",
-      "save":"Save"
+    "PENDING_REPORTS": {
+      "name": "نام",
+      "sourceID": "ذرائع آئی ڈی",
+      "specimenID": "نمونہ آئی ڈی",
+      "date": "تاریخ",
+      "action": "عمل"
     }
+  },
+  "LAB_PATIENT": {
+    "patients": "مریض",
+    "phoneNumber": "فون نمبر",
+    "name": "نام",
+    "flahyID": "کسٹمر/فلہی آئی ڈی",
+    "date": "تاریخ",
+    "action": "عمل"
+  },
+  "LAB_SPECIMEN_REPORT": {
+    "specimenReports": "نمونہ رپورٹس",
+    "fileName": "فائل کا نام",
+    "name": "نام",
+    "specimenID": "نمونہ آئی ڈی",
+    "date": "تاریخ",
+    "action": "عمل"
+  },
+  "ADD_FLAHY_RECOVERY_ORDER": {
+    "heading": "فلہی ریکوری آرڈر شامل کریں",
+    "patientPhoneOrFlahyID": "مریض کا فون نمبر/فلہی آئی ڈی",
+    "patientPhoneOrFlahyIDPlaceholder": "مریض کا فون نمبر/فلہی آئی ڈی تلاش کریں",
+    "lookUp": "تلاش کریں",
+    "sourceID": "ذرائع آئی ڈی (اختیاری)",
+    "cancerType": "کینسر کی قسم",
+    "firstName": "پہلا نام",
+    "middleName": "درمیانی نام",
+    "lastName": "آخری نام",
+    "email": "ای میل",
+    "gender": "جنس",
+    "dateOfBirth": "تاریخ پیدائش",
+    "description": "تفصیل",
+    "save": "محفوظ کریں"
   }
+}
+
 }

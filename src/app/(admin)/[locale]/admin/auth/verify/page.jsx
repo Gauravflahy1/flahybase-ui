@@ -19,7 +19,7 @@ const Verift2fa = () => {
   const responseTranslation = useTranslations("responses");
   const [isLoading, setIsLoading] = useState(false);
   const { authData, setAuthData } = useAppContext();
-  const formattedSecretCode = addSpacesToText(authData.authSecret)
+  const formattedSecretCode = addSpacesToText(authData.authSecret);
 
   const validationSchema = Yup.object({
     code: Yup.string().required(t("codeRequired")),
@@ -40,7 +40,7 @@ const Verift2fa = () => {
         } else {
           await setEncryptedCookie("auth_token", data.token);
           await setEncryptedCookie("user_type", "admin");
-          setAuthData({}) //empty authData after login
+          setAuthData({}); //empty authData after login
           toast.success(`${responseTranslation("success.verifySuccesful")}`);
           sessionStorage.removeItem("qrCodeDataUrl");
           router.push("/admin/dashboard");
@@ -63,7 +63,7 @@ const Verift2fa = () => {
 
   return (
     <div className='flex min-h-screen items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>
-      <div className="rounded-xl px-8 py-10 w-[calc(100%-30px)] max-h-[80vh] overflow-y-auto ax-w-[487px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
+      <div className="rounded-xl px-8 py-10 w-[calc(100%-30px)] max-h-[80vh] overflow-y-auto max-w-[487px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
         <h2 className="text-xl text-black font-semibold mb-4">
           {t("heading")}
         </h2>
@@ -80,7 +80,13 @@ const Verift2fa = () => {
         )}
         <div className="flex items-center justify-center">
           {authData.qrCodeDataUrl && (
-            <Image src={authData.qrCodeDataUrl} alt="QR Code" width={200} height={200} className="w-[150px] h-[150px] m-auto sm:w-[200px] sm:h-[200px] border-2 border-textGray" />
+            <Image
+              src={authData.qrCodeDataUrl}
+              alt="QR Code"
+              width={200}
+              height={200}
+              className="w-[150px] h-[150px] m-auto sm:w-[200px] sm:h-[200px] border-2 border-textGray"
+            />
           )}
         </div>
         <form onSubmit={formik.handleSubmit} className="space-y-4">
@@ -111,7 +117,7 @@ const Verift2fa = () => {
             )}
           </div>
 
-          {(authData.qrCodeDataUrl && authData.authSecret) && (
+          {authData.qrCodeDataUrl && authData.authSecret && (
             <div className="space-y-2 rounded-md bg-green-50 p-4">
               <p className="text-sm font-medium text-green-800">
                 {t("scanNotWorking")}

@@ -55,10 +55,15 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
       note: "",
     },
     validationSchema: Yup.object({
-      first_name: Yup.string().required("First name is required"),
-      cancer_id: Yup.string().required("Please select a cancer type"),
-      dob: Yup.date()
-        .max(new Date(), "Date of birth cannot be in the future") // Ensure the date is not in the future
+      first_name: Yup.string()
+        .max(50)
+        .matches(noSpacesRegex, `${uploadT("validation.invalid.firstName")}`)
+        .required(`${uploadT("validation.firstName")}`),
+      cancer_id: Yup.string().required(`${uploadT("validation.cancerId")}`),
+      contact: Yup.string()
+        .matches(/^\d{10}$/, `${uploadT("validation.contact.valid")}`)
+        .required(`${uploadT("validation.contact.valid")}`),
+      dob: Yup.date().max(new Date(), "Date of birth cannot be in the future"), // Ensure the date is not in the future
     }),
     onSubmit: async (values) => {
       try {
@@ -67,11 +72,21 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
           ...values,
           user_id: lookupFields && userID ? userID : null,
         });
-        
-        await addLabsFlahyRecoveryOrder(payload);
+
+        const response = await addLabsFlahyRecoveryOrder(payload);
+
+        if (response.errors) {
+          toast.error(data.errors[0].message);
+          return;
+        }
+
         toast.success("Flahy Recovery order added successfully");
         setTimeout(() => onClose(), 500);
-        router.push(pathname.includes(labRoutes.dashboard) ? labRoutes.specimenReports : labRoutes.dashboard )
+        router.push(
+          pathname.includes(labRoutes.dashboard)
+            ? labRoutes.specimenReports
+            : labRoutes.dashboard
+        );
       } catch (err) {
         toast.error(err.message); // Show error notification
       } finally {
@@ -280,6 +295,8 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
               value={formik.values.contact}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
+              error={formik.errors.contact}
+              touched={formik.touched.contact}
             />
 
             <InputField

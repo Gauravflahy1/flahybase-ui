@@ -1,92 +1,453 @@
-{"patientModule": {
-    "download": "ଡାଉନଲୋଡ୍ କରନ୍ତୁ",
-    "delete": "ଡିଲିଟ୍ କରନ୍ତୁ",
-    "clickToCapture": "ରିପୋର୍ଟ କ୍ୟାପଚର୍ କରିବାକୁ କ୍ଲିକ୍ କରନ୍ତୁ",
-    "upload": "ଅପଲୋଡ୍ କରନ୍ତୁ",
-    "checkCameraPermission": "କ୍ୟାମେରା ପରିସ୍ଥିତି ଯାଞ୍ଚ କରନ୍ତୁ",
-    "somethingWentWrong": "କିଛି ଭୁଲ୍ ଘଟିଛି",
-    "openCameraToClick": "କ୍ଲିକ୍ କରିବାକୁ କ୍ୟାମେରା ଖୋଲନ୍ତୁ <br/> ଏବଂ ରିପୋର୍ଟ ଅପଲୋଡ୍ କରନ୍ତୁ",
-    "noDataYet": "ଆପଣ ଏପର୍ଯ୍ୟନ୍ତ କ any ଣସି ତଥ୍ୟ ଯୋଡିନାହିଁ, ଅପଲୋଡ୍ କରିବାକୁ ଏଠାରେ କ୍ଲିକ୍ କରନ୍ତୁ",
-    "dropFilesHere": "ଆପଣଙ୍କ ଫାଇଲ୍ଗୁଡିକ ଏଠାରେ <br /> ଛାଡନ୍ତୁ କିମ୍ବା ବ୍ରାଉଜ୍ କରନ୍ତୁ",
-    "uploadReport": "ରିପୋର୍ଟ ଅପଲୋଡ୍ କରନ୍ତୁ",
-    "AddNewReport": "ନୂତନ ରିପୋର୍ଟ ଯୋଡନ୍ତୁ",
-    "reportDownloadedSuccessfully": "ରିପୋର୍ଟ ସଫଳତାର ସହିତ ଡାଉନଲୋଡ୍ ହୋଇଛି!",
-    "enterLoginDetails": "ରୋଗୀ ପ୍ୟାନେଲ୍ ପ୍ରବେଶ କରିବା ପାଇଁ ଦୟାକରି ଆପଣଙ୍କର ଲଗଇନ୍ ବିବରଣୀ ଦିଅନ୍ତୁ।",
-    "continue": "ଚାଲୁ ରଖନ୍ତୁ",
-    "reportId": "ରିପୋର୍ଟ ID",
-    "phoneNumber": "ଫୋନ୍ ନମ୍ବର୍",
-    "enterReportId": "ରିପୋର୍ଟ ID / ଫୋନ୍ ନମ୍ବର୍ ଦିଅନ୍ତୁ",
-    "reportIdRequired": "ରିପୋର୍ଟ ID କିମ୍ବା ଫୋନ୍ ନମ୍ବର୍ ଆବଶ୍ୟକ।",
-    "enterOtp": "OTP ଦିଅନ୍ତୁ",
-    "enterPhoneNumber": "ଦୟାକରି ଫୋନ୍ ନମ୍ବର୍ ଦିଅନ୍ତୁ।",
-    "enterValidNumber": "ଦୟାକରି ଏକ ବୈଧ ନମ୍ବର୍ ଦିଅନ୍ତୁ। ଏଥିରେ କମ୍ ସେ କମ୍ {number} ଡିଜିଟ୍ ଥିବା ଆବଶ୍ୟକ।",
-    "checktermAndCondition": "ଅଗାଗୁ ଯିବା ପାଇଁ ଦୟାକରି ସର୍ତ୍ତ ଏବଂ ନିବନ୍ଧନୀ ଯାଞ୍ଚ କରନ୍ତୁ।"
+{
+  "Blog": {
+  "title": "ଆମ ତଥ୍ୟବଲୀରେ ସ୍ବାଗତ",
+  "description": "ଆମର ସମ୍ପ୍ରତିକ ଖବର ସହିତ ଅଦ୍ୟତିତ ରୁହନ୍ତୁ।"
+},
+"common": {
+  "deleteModal": {
+    "message": "ଆପଣ ସତିକ ଭାବରେ {name} ନିଶ୍ଚିତ ଭାବେ ମିଟାଇବେ କି? ଏହି କାର୍ଯ୍ୟକୁ ପୂର୍ବବର୍ତ୍ତୀ ରୂପେ ପୁନର୍ବାର ନିର୍ବାଚିତ କରାଯିବ ନାହିଁ।",
+    "title": "ଆପଣ ନିଶ୍ଚିତ କି?",
+    "cancelButton": "ବାତିଲ କରନ୍ତୁ",
+    "okButton": "ହଁ"
   },
-  "LAB": {
-    "COMMON": {},
-    "LOGIN": {
-      "WELCOME": "ସ୍ବାଗତ",
-      "LOGIN_TO_LAB_TEXT": "ପ୍ରଫେସନାଲ ଖାତାକୁ ଲଗିନ କରନ୍ତୁ"
+  "actionButtons": {
+    "delete": "ମିଟାନ୍ତୁ",
+    "share": "ସେୟାର୍ କରନ୍ତୁ",
+    "download": "ଡାଉନଲୋଡ୍ କରନ୍ତୁ"
+  },
+  "selectText": "ଚୟନ କରନ୍ତୁ"
+},
+"notification": {
+  "title": "ସୂଚନା"
+},
+"responses": {
+  "success": {
+    "loginSuccesful": "ସଂଖ୍ୟା ଯାଞ୍ଚ ସଫଳ",
+    "verifySuccesful": "ଲଗଇନ୍ ସଫଳ",
+    "reportDownload": "ରିପୋର୍ଟ ସଫଳତାରେ ଡାଉନଲୋଡ୍ ହେଲା!",
+    "reportUpload": "ରିପୋର୍ଟ ସଫଳତାରେ ଅପଲୋଡ୍ ହେଲା!",
+    "reportOpen": "ରିପୋର୍ଟ ସଫଳତାରେ ଖୋଲିଛି!",
+    "deleted": "{name} ସଫଳତାରେ ମିଟାଗଲା!"
+  },
+  "error": {
+    "failedDownloadReport": "ରିପୋର୍ଟ ଡାଉନଲୋଡ୍ କରିବାରେ ବିଫଳ।",
+    "failedOpenReport": "ରିପୋର୍ଟ ଖୋଲିବାରେ ବିଫଳ।",
+    "failedDelete": "ମିଟାଇବାରେ ବିଫଳ।",
+    "catchError": "ଅନୁରୋଧ ସମୟରେ ତ୍ରୁଟି:"
+  }
+},
+"LanguageSwitch": {
+  "name": "ଭାଷା"
+},
+"Header": {
+  "orderText": "ଫ୍ଲାହି ରିକଭରୀ ଅର୍ଡର",
+  "reportText": "ରିପୋର୍ଟ ଅପଲୋଡ୍ କରନ୍ତୁ",
+  "accountSettings": "ଆକାଉଣ୍ଟ ସେଟିଂସ୍",
+  "logout": "ଲଗଆଉଟ୍"
+},
+"TableComponent": {
+  "show": "ଦେଖାନ୍ତୁ",
+  "entries": "ଏଣ୍ଟ୍ରୀସ୍",
+  "noDataFound": "କୌଣସି ତଥ୍ୟ ମିଳିଲା ନାହିଁ।"
+},
+
+ 
+"AdminSidebarOptions": {
+  "dashboardTitle": "ଡ୍ୟାଶବୋର୍ଡ",
+  "reportsTitle": "ରିପୋର୍ଟସ୍",
+  "patientsTitle": "ରୋଗୀ",
+  "partnersTitle": "ବାଣିଜ୍ୟିକ ସହଯୋଗୀ",
+  "specimenReportTitle": "ନମୁନା ରିପୋର୍ଟସ୍"
+},
+"AdminLogin": {
+  "welcomeText1": "ସ୍ବାଗତମ୍",
+  "welcomeText2": "ଏହି ଏଡମିନ୍ ଡ୍ୟାଶବୋର୍ଡକୁ",
+  "heading": "ଆପଣଙ୍କର ଲଗଇନ୍ ବିବରଣୀ ଦାଖଲ କରନ୍ତୁ ଯାହା ସହିତ ଏଡମିନ୍ ପ୍ୟାନେଲ୍ ଆକ୍ସେସ୍ କରିପାରିବେ।",
+  "emailLabel": "ଇମେଲ୍",
+  "passwordLabel": "ପାସ୍ୱାର୍ଡ",
+  "loginButtonText": "ଲଗଇନ୍",
+  "validations": {
+    "email": {
+      "required": "ଇମେଲ୍ ଆବଶ୍ୟକ",
+      "invalid": "ଅବୈଧ ଇମେଲ୍ ଠିକଣା",
+      "noTrimmedSpaces": "ଇମେଲ୍ ଆଗେ କିମ୍ବା ଶେଷରେ କିଛି ସ୍ଥାନ ନଥାଏ"
     },
-    "VERIFY_2FA": {
-      "HEADING": "ଦୁଇ-ସତ୍ୟାପନ ଯାଞ୍ଚ କରନ୍ତୁ",
-      "ENTER_2FA_CODE_TEXT": "ଦୟାକରି କୋଡ୍ ଦିଅନ୍ତୁ",
-      "ENTER_CODE_PLACEHOLDER": "କୋଡ୍ ଦିଅନ୍ତୁ",
-      "BUTTON_TEXT_CONTINUE": "ଚାଲୁ ରଖନ୍ତୁ"
-    },
-    "LAB_DASHBOARD": {
-      "dashboard": "ଡ୍ୟାଶବୋର୍ଡ",
-      "orderAddedToday": "ଆଜି ଯୋଡ଼ା ଅର୍ଡର୍",
-      "flahyRecoveryReports": "ଫ୍ଲାହି ରିକଭେରି ରିପୋର୍ଟ",
-      "patients": "ରୋଗୀ",
-      "latestReadyReports": "ସବୁଠାରୁ ନୂଆ ସଜା ରିପୋର୍ଟଗୁଡିକ",
-      "pendingReports": "ପେଣ୍ଡିଂ ରିପୋର୍ଟଗୁଡିକ",
-      "downloadReport": "ରିପୋର୍ଟ ଡାଉନଲୋଡ୍ କରନ୍ତୁ",
-      "LATEST_READY_REPORTS": {
-        "name": "ନାମ",
-        "sourceID": "ସୋର୍ସ ID",
-        "specimenID": "ନମୁନା ID",
-        "date": "ତାରିଖ",
-        "action": "କାର୍ଯ୍ୟ"
-      },
-      "PENDING_REPORTS": {
-        "name": "ନାମ",
-        "sourceID": "ସୋର୍ସ ID",
-        "specimenID": "ନମୁନା ID",
-        "date": "ତାରିଖ",
-        "action": "କାର୍ଯ୍ୟ"
-      }
-    },
-    "LAB_PATIENT": {
-      "patients": "ରୋଗୀ",
-      "phoneNumber": "ଫୋନ୍ ନମ୍ବର",
-      "name": "ନାମ",
-      "flahyID": "ଗ୍ରାହକ/ଫ୍ଲାହି ID",
-      "date": "ତାରିଖ",
-      "action": "କାର୍ଯ୍ୟ"
-    },
-    "LAB_SPECIMEN_REPORT": {
-      "specimenReports": "ନମୁନା ରିପୋର୍ଟ",
-      "fileName": "ଫାଇଲ୍ ନାମ",
-      "name": "ନାମ",
-      "specimenID": "ନମୁନା ID",
-      "date": "ତାରିଖ",
-      "action": "କାର୍ଯ୍ୟ"
-    },
-    "ADD_FLAHY_RECOVERY_ORDER": {
-      "heading": "ଫ୍ଲାହି ରିକଭେରି ଅର୍ଡର୍ ଯୋଡନ୍ତୁ",
-      "patientPhoneOrFlahyID": "ରୋଗୀଙ୍କ ଫୋନ୍ ନମ୍ବର/ଫ୍ଲାହି ID",
-      "lookUp": "ସନ୍ଧାନ କରନ୍ତୁ",
-      "sourceID": "ସୋର୍ସ ID (ଇଚ୍ଛିକ)",
-      "cancerType": "କ୍ୟାନ୍ସର୍ ପ୍ରକାର",
-      "firstName": "ପ୍ରଥମ ନାମ",
-      "middleName": "ମଧ୍ୟ ନାମ",
-      "lastName": "ଶେଷ ନାମ",
-      "email": "ଇମେଲ୍",
-      "gender": "ଲିଙ୍ଗ",
-      "dateOfBirth": "ଜନ୍ମତାରିଖ",
-      "description": "ବିବରଣୀ",
-      "save": "ସଂରକ୍ଷଣ କରନ୍ତୁ"
+    "password": {
+      "required": "ପାସ୍ୱାର୍ଡ ଆବଶ୍ୟକ",
+      "minLength": "ପାସ୍ୱାର୍ଡକୁ କମ ସେକମ 6 ଅକ୍ଷର ହେବା ଆବଶ୍ୟକ",
+      "noTrimmedSpaces": "ପାସ୍ୱାର୍ଡରେ ଆଗେ କିମ୍ବା ଶେଷରେ ସ୍ଥାନ ନଥାଏ",
+      "incorrectpassword": "ଅବୈଧ ପାସ୍ୱାର୍ଡ"
     }
   }
+},
+"AdminVerify2FA-QR": {
+  "heading": "ଦୁଇ ତତ୍ତ୍ୱିକ ସତ୍ୟାପନ କରନ୍ତୁ",
+  "scanQRText": "ଏକ ଥର୍ ଅଥେଣ୍ଟିକେଟର୍ ଆପ୍ ବ୍ୟବହାର କରି, ଯଥା <googleAuthenticator>ଗୁଗୁଲ୍ ଅଥେଣ୍ଟିକେଟର୍</googleAuthenticator>, <microsoftAuthenticator>ମାଇକ୍ରୋସଫ୍ଟ ଅଥେଣ୍ଟିକେଟର୍</microsoftAuthenticator>, <authyAuthenticator>ଆଥି</authyAuthenticator> କିମ୍ବା <iPasswordAuthenticator>ଆଇପାସ୍ୱାର୍ଡ</iPasswordAuthenticator> ଏହି QR କୋଡକୁ ସ୍କ୍ୟାନ୍ କରନ୍ତୁ, ଏହା 6 ଡିଜିଟ୍ କୋଡ୍ ଜେନେରେଟ୍ କରିବ ଯାହାକି ନିମ୍ନରେ ଦାଖଲ କରିବେ।",
+  "codeLabel": "ଅଥେଣ୍ଟିକେଟର୍ରୁ 6-ଡିଜିଟ୍ କୋଡ୍ ଦାଖଲ କରନ୍ତୁ।",
+  "placeholder": "କୋଡ୍ ଦାଖଲ କରନ୍ତୁ",
+  "buttonText": "ଚାଲୁ କରନ୍ତୁ",
+  "scanNotWorking": "ସ୍କ୍ୟାନ୍ କାମ କରୁନାହିଁ?",
+  "copyAuthKey": "ଏହି କୋଡ୍ କୀକୁ କପି କରନ୍ତୁ ଏବଂ ଆପଣଙ୍କର ଅଥେଣ୍ଟିକେଟର୍ ଆପ୍ରେ ମାନୁଆଲି ଦାଖଲ କରନ୍ତୁ",
+  "copyCode": "କୋଡ୍ କପି କରନ୍ତୁ",
+  "codeRequired": "କୋଡ୍ ଆବଶ୍ୟକ।"
+},
+"AdminDashboard": {
+  "patientsTitle": "ରୋଗୀ",
+  "reportsTitle": "ଫ୍ଲାହି ରିକଭେରି ରିପୋର୍ଟସ୍",
+  "partnersTitle": "ବ୍ୟବସାୟିକ ସହଯୋଗୀ",
+  "specimenTodayTitle": "ଆଜି ନମୁନା ସଂଗ୍ରହିତ",
+  "specimensTableheading": "ସବୁତା ନମୁନା",
+  "reportsTableHeading": "ସବୁତା ଅପଲୋଡ୍ କରାଯାଇଥିବା ଟେସ୍ଟ ରିପୋର୍ଟସ୍",
+  "searchText": "ସନ୍ଧାନ କରନ୍ତୁ",
+  "reportText": "ରିପୋର୍ଟ ଅପଲୋଡ୍ କରନ୍ତୁ",
+  "specimenColumns": {
+    "name": "ନାମ",
+    "phoneNumber": "ଫୋନ୍ ନମ୍ବର",
+    "date": "ତାରିଖ",
+    "customerFlahyID": "ଗ୍ରାହକ/ଫ୍ଲାହି ID",
+    "specimenID": "ନମୁନା ID",
+    "action": "କାର୍ଯ୍ୟ"
+  },
+  "latestReportsColumns": {
+    "reports": "ରିପୋର୍ଟସ୍",
+    "date": "ତାରିଖ",
+    "customerFlahyID": "ଗ୍ରାହକ/ଫ୍ଲାହି ID",
+    "specimenID": "ନମୁନା ID",
+    "action": "କାର୍ଯ୍ୟ"
+  }
+},
+"AdminPatients": {
+  "heading": "ସମସ୍ତ ରୋଗୀ",
+  "addPatient": "ରୋଗୀ ଯୋଗ କରନ୍ତୁ",
+  "searchPatientText": "ଫ୍ଲାହି ID ସନ୍ଧାନ କରନ୍ତୁ",
+  "selectOptions": {
+    "currentWeek": "ବର୍ତ୍ତମାନ ସପ୍ତାହ",
+    "previousWeek": "ପୂର୍ବତନ ସପ୍ତାହ",
+    "currentMonth": "ବର୍ତ୍ତମାନ ମାସ"
+  },
+  "AdminPatientsTableColumns": {
+    "name": "ନାମ",
+    "joinedDate": "ଯୋଡିବା ତାରିଖ",
+    "customerFlahyID": "ଗ୍ରାହକ/ଫ୍ଲାହି ID",
+    "phone": "ଫୋନ୍ ନମ୍ବର",
+    "dob": "ଜନ୍ମତାରିଖ",
+    "gender": "ଲିଙ୍ଗ",
+    "reports": "ରିପୋର୍ଟସ୍",
+    "action": "କାର୍ଯ୍ୟ"
+  }
+},
+"AdminReports": {
+  "heading": "ସମସ୍ତ ରୋଗୀ ରିପୋର୍ଟ",
+  "selectOptions": {
+    "currentWeek": "ବର୍ତ୍ତମାନ ସପ୍ତାହ",
+    "previousWeek": "ପୂର୍ବତନ ସପ୍ତାହ",
+    "currentMonth": "ବର୍ତ୍ତମାନ ମାସ"
+  },
+  "searchReportText": "ନମୁନା ID ସନ୍ଧାନ କରନ୍ତୁ"
+},
+"AdminPartners": {
+  "heading": "ସମସ୍ତ ବ୍ୟବସାୟିକ ସହଯୋଗୀ",
+  "selectOptions": {
+    "currentWeek": "ବର୍ତ୍ତମାନ ସପ୍ତାହ",
+    "previousWeek": "ପୂର୍ବତନ ସପ୍ତାହ",
+    "currentMonth": "ବର୍ତ୍ତମାନ ମାସ"
+  },
+  "searchPartnersText": "ଫୋନ୍ ନମ୍ବର ସନ୍ଧାନ କରନ୍ତୁ",
+  "addNewpartnerButtonText": "ନୂତନ ସହଯୋଗୀ ଯୋଗ କରନ୍ତୁ",
+  "AdminPartnersTableColumns": {
+    "partner": "ସହଯୋଗୀ",
+    "patients": "ରୋଗୀ",
+    "phone": "ଫୋନ୍ ନମ୍ବର",
+    "email": "ଇମେଲ୍",
+    "location": "ସ୍ଥାନ",
+    "action": "କାର୍ଯ୍ୟ"
+  }
+},
+"AdminAccountSettings": {
+  "heading": "ଖାତା ସେଟିଙ୍ଗସ୍",
+  "Profile": {
+    "heading": "ପ୍ରୋଫାଇଲ୍",
+    "namePlaceholder": "ନାମ ଦାଖଲ କରନ୍ତୁ",
+    "phonePlaceholder": "ଫୋନ୍ ନମ୍ବର ଦାଖଲ କରନ୍ତୁ",
+    "emailPlaceholder": "ଇମେଲ୍ ଦାଖଲ କରନ୍ତୁ",
+    "saveButton": "ସେଭ୍ କରନ୍ତୁ",
+    "form": {
+      "name": "ନାମ",
+      "nameError": "ନାମରେ ବିଶେଷ ଚିହ୍ନ କିମ୍ବା ସ୍ଥାନ ନଥାଏ",
+      "nameRequired": "ନାମ ଆବଶ୍ୟକ",
+      "phone": "ଫୋନ୍ ନମ୍ବର",
+      "phoneError": "ଫୋନ୍ ନମ୍ବର ସଂଖ୍ୟା ହେବା ଆବଶ୍ୟକ",
+      "phoneRequired": "ଫୋନ୍ ନମ୍ବର ଆବଶ୍ୟକ",
+      "email": "ଇମେଲ୍",
+      "emailError": "ଅବୈଧ ଇମେଲ୍ ଠିକଣା",
+      "emailRequired": "ଇମେଲ୍ ଆବଶ୍ୟକ"
+    }
+  },
+  "ChangePassword": {
+    "heading": "ପାସ୍ୱାର୍ଡ ବଦଳାନ୍ତୁ",
+    "currentPasswordPlaceholder": "ବର୍ତ୍ତମାନ ପାସ୍ୱାର୍ଡ",
+    "confirmPasswordPlaceholder": "ପୁଣିର୍ ନିଶ୍ଚିତ ପାସ୍ୱାର୍ଡ",
+    "newPasswordPlaceholder": "ନୂତନ ପାସ୍ୱାର୍ଡ",
+    "changePasswordButton": "ପାସ୍ୱାର୍ଡ ବଦଳାନ୍ତୁ",
+    "form": {
+      "currentPasswordRequired": "ବର୍ତ୍ତମାନ ପାସ୍ୱାର୍ଡ ଆବଶ୍ୟକ",
+      "currentPasswordNoSpaces": "ବର୍ତ୍ତମାନ ପାସ୍ୱାର୍ଡରେ ସ୍ଥାନ ନଥାଏ",
+      "passwordLength": "ପାସ୍ୱାର୍ଡ କମ ସେକମ 6 ଅକ୍ଷର ହେବା ଆବଶ୍ୟକ",
+      "newPasswordRequired": "ନୂତନ ପାସ୍ୱାର୍ଡ ଆବଶ୍ୟକ",
+      "passwordMismatch": "ପାସ୍ୱାର୍ଡଗୁଡିକ ସମାନ ହେବା ଆବଶ୍ୟକ",
+      "confirmPasswordRequired": "ପୁଣି ନିଶ୍ଚିତ ପାସ୍ୱାର୍ଡ ଆବଶ୍ୟକ"
+    }
+  }
+},
+
+  "adminUploadReportForm": {
+    "title": "ଟେସ୍ଟ ରିପୋର୍ଟ ଅପଲୋଡ୍ କରନ୍ତୁ",
+    "specimenId": "ନମୁନା ID",
+    "specimenIdPlaceholder": "ନମୁନା ID",
+    "lookUp": "ଲୁକ୍ ଅପ୍",
+    "cancerType": "କ୍ୟାନ୍ସର ପ୍ରକାର",
+    "email": "ଇମେଲ୍",
+    "phoneNo": "ଫୋନ୍ ନମ୍ବର",
+    "enterContact": "ଫୋନ୍ ନମ୍ବର ଦାଖଲ କରନ୍ତୁ",
+    "firstName": "ପ୍ରଥମ ନାମ",
+    "middleName": "ମଧ୍ୟମ ନାମ",
+    "lastName": "ଅନ୍ତିମ ନାମ",
+    "selectGender": "ଲିଙ୍ଗ",
+    "dob": "ଜନ୍ମତାରିଖ",
+    "commercialPartner": "ବ୍ୟବସାୟିକ ସହଯୋଗୀ",
+    "fileUploadPrompt": "ଆପଣଙ୍କର ଫାଇଲ୍ଗୁଡିକ ଏଠାରେ ଛାଡନ୍ତୁ କିମ୍ବା ଖୋଜନ୍ତୁ",
+    "save": "ସେଭ୍ କରନ୍ତୁ",
+    "saveAndNotify": "ସେଭ୍ ଏବଂ ନୋଟିଫାଇ କରନ୍ତୁ",
+    "validation": {
+      "specimenId": "ନମୁନା ID ଆବଶ୍ୟକ",
+      "firstName": "ପ୍ରଥମ ନାମ ଆବଶ୍ୟକ",
+      "lastName": "ଅନ୍ତିମ ନାମ ଆବଶ୍ୟକ",
+      "email": {
+        "invalid": "ଅବৈଧ ଇମେଲ୍ ଠିକଣା",
+        "required": "ଇମେଲ୍ ଆବଶ୍ୟକ"
+      },
+      "gender": "ଲିଙ୍ଗ ଆବଶ୍ୟକ",
+      "cancerId": "କ୍ୟାନ୍ସର ପ୍ରକାର ଆବଶ୍ୟକ",
+      "dob": {
+        "valid": "ଦୟାକରି ଏକ ବୈଧ ତାରିଖ ଚୟନ କରନ୍ତୁ",
+        "required": "ଦୟାକରି ଏକ ବୈଧ ତାରିଖ ଚୟନ କରନ୍ତୁ"
+      },
+      "contact": {
+        "valid": "ଠିକ ଫୋନ୍ ନମ୍ବର ଦାଖଲ କରନ୍ତୁ",
+        "required": "ଫୋନ୍ ନମ୍ବର ଆବଶ୍ୟକ"
+      },
+      "files": {
+        "required": "ଫାଇଲ୍ ଆବଶ୍ୟକ",
+        "min": "କମ ସେକମ ଏକ ଫାଇଲ୍ ଆବଶ୍ୟକ"
+      },
+      "invalid": {
+        "firstName": "ପ୍ରଥମ ନାମ ଅବৈଧ",
+        "lastName": "ଅନ୍ତିମ ନାମ ଅବৈଧ",
+        "middleName": "ମଧ୍ୟମ ନାମ ଅବୈଧ"
+      },
+      "lookUp": "ଲୁକ୍ ଅପ୍ ପାଇଁ ନମୁନା ID ଆବଶ୍ୟକ"
+    }
+  },
+  "adminAddNewPatient": {
+    "title": "ନୂତନ ରୋଗୀ ଯୋଗ କରନ୍ତୁ",
+    "backButton": "ପଛକୁ",
+    "form": {
+      "labels": {
+        "firstName": "ପ୍ରଥମ ନାମ",
+        "middleName": "ମଧ୍ୟମ ନାମ",
+        "lastName": "ଅନ୍ତିମ ନାମ",
+        "email": "ଇମେଲ୍",
+        "phone": "ଫୋନ୍ ନମ୍ବର",
+        "customerId": "ଗ୍ରାହକ/ଫ୍ଲାହି ID",
+        "dob": "ଜନ୍ମତାରିଖ",
+        "gender": "ଲିଙ୍ଗ"
+      },
+      "placeholders": {
+        "firstName": "ପ୍ରଥମ ନାମ ଦାଖଲ କରନ୍ତୁ",
+        "middleName": "ମଧ୍ୟମ ନାମ ଦାଖଲ କରନ୍ତୁ",
+        "lastName": "ଅନ୍ତିମ ନାମ ଦାଖଲ କରନ୍ତୁ",
+        "email": "ଇମେଲ୍ ଦାଖଲ କରନ୍ତୁ",
+        "phone": "ଫୋନ୍ ନମ୍ବର ଦାଖଲ କରନ୍ତୁ",
+        "customerId": "ଗ୍ରାହକ/ଫ୍ଲାହି ID ଦାଖଲ କରନ୍ତୁ"
+      },
+      "genderOptions": {
+        "default": "ଲିଙ୍ଗ ଚୟନ କରନ୍ତୁ",
+        "male": "ପୁରୁଷ",
+        "female": "ମହିଳା",
+        "other": "ଅନ୍ୟ"
+      },
+      "submitButton": "ସେଭ୍ କରନ୍ତୁ"
+    },
+    "validationMessages": {
+      "required": {
+        "firstName": "ପ୍ରଥମ ନାମ ଆବଶ୍ୟକ",
+        "lastName": "ଅନ୍ତିମ ନାମ ଆବଶ୍ୟକ",
+        "email": "ଇମେଲ୍ ଆବଶ୍ୟକ",
+        "phone": "ଫୋନ୍ ନମ୍ବର ଆବଶ୍ୟକ",
+        "dob": "ଜନ୍ମତାରିଖ ଆବଶ୍ୟକ",
+        "gender": "ଲିଙ୍ଗ ଆବଶ୍ୟକ"
+      },
+      "invalid": {
+        "firstName": "ପ୍ରଥମ ନାମରେ ବିଶେଷ ଚିହ୍ନ କିମ୍ବା ଶୂନ୍ୟ ସ୍ଥାନ ନହେଁ",
+        "lastName": "ଅନ୍ତିମ ନାମରେ ବିଶେଷ ଚିହ୍ନ କିମ୍ବା ଶୂନ୍ୟ ସ୍ଥାନ ନହେଁ",
+        "email": "ଅବୈଧ ଇମେଲ୍ ଠିକଣା",
+        "phone": "ଫୋନ୍ ନମ୍ବର 10 ଡିଜିଟ୍ ହେବା ଆବଶ୍ୟକ",
+        "dob": "ଜନ୍ମତାରିଖ ଭବିଷ୍ୟତର ନହେବା ଉଚିତ"
+      },
+      "max": {
+        "firstName": "ପ୍ରଥମ ନାମ 50 ଅକ୍ଷରରୁ ଅଧିକ ନହେଁ",
+        "lastName": "ଅନ୍ତିମ ନାମ 50 ଅକ୍ଷରରୁ ଅଧିକ ନହେଁ"
+      }
+    }
+  },
+
+"adminAddNewPartner": {
+    "title": "ନୂତନ ସାଥୀ ଯୋଗ କରନ୍ତୁ",
+    "backButton": "ପୃଷ୍ଠାରେ ଫେରିବେ",
+    "form": {
+      "labels": {
+        "name": "ନାମ",
+        "email": "ଇମେଲ୍",
+        "phone": "ଫୋନ୍ ନମ୍ବର",
+        "address_line": "ଠିକଣା ରେଖା",
+        "postal_code": "ପୋଷ୍ଟାଲ୍ କୋଡ୍",
+        "state": "ରାଜ୍ୟ",
+        "city": "ସହର"
+      },
+      "placeholders": {
+        "name": "ନାମ ପ୍ରବେଶ କରନ୍ତୁ",
+        "email": "ଇମେଲ୍ ପ୍ରବେଶ କରନ୍ତୁ",
+        "phone": "ଫୋନ୍ ନମ୍ବର ପ୍ରବେଶ କରନ୍ତୁ",
+        "address_line": "ଠିକଣା ରେଖା ପ୍ରବେଶ କରନ୍ତୁ",
+        "postal_code": "ପୋଷ୍ଟାଲ୍ କୋଡ୍ ପ୍ରବେଶ କରନ୍ତୁ",
+        "state": "ରାଜ୍ୟ ପ୍ରବେଶ କରନ୍ତୁ",
+        "city": "ସହର ପ୍ରବେଶ କରନ୍ତୁ"
+      },
+      "genderOptions": {
+        "default": "ଲିଙ୍ଗ ବାଛନ୍ତୁ",
+        "male": "ପୁରୁଷ",
+        "female": "ସ୍ତ୍ରୀ",
+        "other": "ଅନ୍ୟ"
+      },
+      "submitButton": "ସଂରକ୍ଷିତ କରନ୍ତୁ"
+    },
+    "validationMessages": {
+      "required": {
+        "name": "ନାମ ଆବଶ୍ୟକ",
+        "email": "ଇମେଲ୍ ଆବଶ୍ୟକ",
+        "phone": "ଫୋନ୍ ନମ୍ବର ଆବଶ୍ୟକ",
+        "address_line": "ଠିକଣା ଆବଶ୍ୟକ",
+        "postal_code": "ପୋଷ୍ଟାଲ୍ କୋଡ୍ ଆବଶ୍ୟକ",
+        "state": "ରାଜ୍ୟ ଆବଶ୍ୟକ",
+        "city": "ସହର ଆବଶ୍ୟକ"
+      },
+      "invalid": {
+        "name": "ନାମରେ ବିଶେଷ ଚିହ୍ନ କିମ୍ବା ଖାଲି ସ୍ଥାନ ନହେବା ଉଚିତ",
+        "email": "ଅବୈଧ ଇମେଲ୍ ଠିକଣା",
+        "postal_code": "ଅବୈଧ ପୋଷ୍ଟାଲ୍ କୋଡ୍",
+        "phone": "ଫୋନ୍ ନମ୍ବର ୧୦ ଅଙ୍କର ହେବା ଚାହିଁଦି",
+        "state": "ଅବୈଧ ରାଜ୍ୟ",
+        "city": "ଅବୈଧ ସହର"
+      }
+    }
+  },
+  "DeleteModalText": {
+    "message": "ଆପଣ କି {name}କୁ ବାସ୍ତବିକରଣ କରିବାକୁ ଚାହାନ୍ତି? ଏହି କାର୍ଯ୍ୟ ପୁନଃ ସଂପାଦିତ ହେବ ନାହିଁ।"
+  },
+  "patientModule": {
+    "download": "ଡାଉନଲୋଡ୍",
+    "delete": "ଡିଲିଟ୍",
+    "clickToCapture": "ରିପୋର୍ଟ ଧରିବାକୁ ଚାପନ୍ତୁ",
+    "upload": "ଅପଲୋଡ୍",
+    "checkCameraPermission": "କ୍ୟାମେରା ଅନୁମତି ଯାଞ୍ଚ କରନ୍ତୁ",
+    "somethingWentWrong": "କିଛି ଭୁଲ ଘଟିଛି",
+    "openCameraToClick": "କ୍ୟାମେରା ଖୋଲି ପ୍ରତିବେଦନ ସ୍ଥାପନ କରନ୍ତୁ",
+    "noDataYet": "ଅପଲୋଡ୍ କରିବାକୁ ଏଠାରେ ଚାପନ୍ତୁ",
+    "dropFilesHere": "ଏଠାରେ ଆପଣଙ୍କର ଫାଇଲ୍ ପତା ପଡ଼ାଇ ଦିଅନ୍ତୁ କିମ୍ବା ବ୍ରାଉଜ୍ କରନ୍ତୁ",
+    "uploadReport": "ରିପୋର୍ଟ ଅପଲୋଡ୍ କରନ୍ତୁ",
+    "AddNewReport": "ନୂତନ ରିପୋର୍ଟ ଯୋଗ କରନ୍ତୁ",
+    "reportDownloadedSuccessfully": "ରିପୋର୍ଟ ସଫଳତାର ସହିତ ଡାଉନଲୋଡ୍ ହୋଇଛି!",
+    "enterLoginDetails": "ଦୟାକରି ରୋଗୀ ପ୍ୟାନେଲ୍ ପ୍ରବେଶ ପାଇଁ ଆପଣଙ୍କର ଲଗଇନ୍ ବିବରଣୀ ପ୍ରବେଶ କରନ୍ତୁ।",
+    "continue": "ଜାରୀ ରଖନ୍ତୁ",
+    "reportId": "ରିପୋର୍ଟ ଆଇଡି",
+    "phoneNumber": "ଫୋନ୍ ନମ୍ବର",
+    "enterReportId": "ରିପୋର୍ଟ ଆଇଡି / ଫୋନ୍ ନମ୍ବର ପ୍ରବେଶ କରନ୍ତୁ",
+    "reportIdRequired": "ରିପୋର୍ଟ ଆଇଡି କିମ୍ବା ଫୋନ୍ ନମ୍ବର ଆବଶ୍ୟକ",
+    "enterOtp": "ଓଟିପି ପ୍ରବେଶ କରନ୍ତୁ",
+    "enterPhoneNumber": "ଦୟାକରି ଫୋନ୍ ନମ୍ବର ପ୍ରବେଶ କରନ୍ତୁ।",
+    "enterValidNumber": "ଦୟାକରି ବୈଧ ନମ୍ବର ପ୍ରବେଶ କରନ୍ତୁ। ଏହାରେ କମରୁ କମ {number} ଅଙ୍କ ଥିବା ଚାହିଁଦି।",
+    "checktermAndCondition": "ଆଗକୁ ବଢିବାକୁ ଦୟାକରି ଶର୍ତ୍ତଗୁଡିକୁ ପ୍ରମାଣିତ କରନ୍ତୁ।",
+    "myData": "ମୋର ତଥ୍ୟ",
+    "fileSizeExceeds": "ଫାଇଲ୍ ସାଇଜ୍ {imageSize}MB ଠାରୁ ଅଧିକ ଅଟେ। ଦୟାକରି ଛୋଟ ଫାଇଲ୍ ଅପଲୋଡ୍ କରନ୍ତୁ।",
+    "fileMaxSize": "ଫାଇଲ୍ ମାକ୍ସ ସୀମା {imageSize}MB"
+  },
+ "LAB": {
+  "COMMON": {},
+  "LOGIN": {
+    "WELCOME": "ସ୍ୱାଗତ",
+    "LOGIN_TO_LAB_TEXT": "ବଣିଜ୍ୟ ସାଥୀ ଖାତାରେ ଲଗଇନ୍ କରନ୍ତୁ"
+  },
+  "VERIFY_2FA": {
+    "HEADING": "ଦୁଇ ଫ୍ୟାକ୍ଟର ପ୍ରମାଣିକରଣ ଯାଞ୍ଚ କରନ୍ତୁ",
+    "ENTER_2FA_CODE_TEXT": "ଦୟାକରି କୋଡ୍ ଦାଖଲ କରନ୍ତୁ",
+    "ENTER_CODE_PLACEHOLDER": "କୋଡ୍ ଦାଖଲ କରନ୍ତୁ",
+    "BUTTON_TEXT_CONTINUE": "ଆଗକୁ ଯାଆନ୍ତୁ"
+  },
+  "LAB_DASHBOARD": {
+    "dashboard": "ଡ୍ୟାଶବୋର୍ଡ",
+    "orderAddedToday": "ଆଜି ଆର୍ଡର୍ ଯୋଡାଯାଇଛି",
+    "flahyRecoveryReports": "ଫ୍ଲାହୀ ପୁନରୁଦ୍ଧାର ରିପୋର୍ଟ୍",
+    "patients": "ରୋଗୀ",
+    "latestReadyReports": "ସବୁଠାରୁ ନୂତନ ପ୍ରସ୍ତୁତ ରିପୋର୍ଟ୍",
+    "pendingReports": "ପେଣ୍ଡିଂ ରିପୋର୍ଟ୍",
+    "downloadReport": "ରିପୋର୍ଟ୍ ଡାଉନଲୋଡ୍ କରନ୍ତୁ",
+    "LATEST_READY_REPORTS": {
+      "name": "ନାମ",
+      "sourceID": "ସରୋତ ID",
+      "specimenID": "ନମୂନା ID",
+      "date": "ତାରିଖ",
+      "action": "କାର୍ଯ୍ୟ"
+    },
+    "PENDING_REPORTS": {
+      "name": "ନାମ",
+      "sourceID": "ସରୋତ ID",
+      "specimenID": "ନମୂନା ID",
+      "date": "ତାରିଖ",
+      "action": "କାର୍ଯ୍ୟ"
+    }
+  },
+  "LAB_PATIENT": {
+    "patients": "ରୋଗୀ",
+    "phoneNumber": "ଫୋନ୍ ନମ୍ବର",
+    "name": "ନାମ",
+    "flahyID": "ଗ୍ରାହକ/ଫ୍ଲାହୀ ID",
+    "date": "ତାରିଖ",
+    "action": "କାର୍ଯ୍ୟ"
+  },
+  "LAB_SPECIMEN_REPORT": {
+    "specimenReports": "ନମୂନା ରିପୋର୍ଟ୍",
+    "fileName": "ଫାଇଲ୍ ନାମ",
+    "name": "ନାମ",
+    "specimenID": "ନମୂନା ID",
+    "date": "ତାରିଖ",
+    "action": "କାର୍ଯ୍ୟ"
+  },
+  "ADD_FLAHY_RECOVERY_ORDER": {
+    "heading": "ଫ୍ଲାହୀ ପୁନରୁଦ୍ଧାର ଆର୍ଡର୍ ଯୋଡନ୍ତୁ",
+    "patientPhoneOrFlahyID": "ରୋଗୀ ଫୋନ୍ ନମ୍ବର/ଫ୍ଲାହୀ ID",
+    "patientPhoneOrFlahyIDPlaceholder": "ରୋଗୀ ଫୋନ୍ ନମ୍ବର/ଫ୍ଲାହୀ ID ଖୋଜନ୍ତୁ",
+    "lookUp": "ଖୋଜନ୍ତୁ",
+    "sourceID": "ସରୋତ ID (ବିକଳ୍ପ)",
+    "cancerType": "କ୍ୟାନସର ପ୍ରକାର",
+    "firstName": "ପ୍ରଥମ ନାମ",
+    "middleName": "ମଧ୍ୟମ ନାମ",
+    "lastName": "ଶେଷ ନାମ",
+    "email": "ଇମେଲ୍",
+    "gender": "ଲିଙ୍ଗ",
+    "dateOfBirth": "ଜନ୍ମ ତାରିଖ",
+    "description": "ବିବରଣୀ",
+    "save": "ସେଭ୍"
+  }
+}
+
 }

@@ -1,138 +1,372 @@
 {
-    "Blog": {
-      "title": "ਸਾਡੇ ਬਲਾਗ ਵਿੱਚ ਤੁਹਾਡਾ ਸਵਾਗਤ ਹੈ",
-      "description": "ਸਾਡੇ ਨਵੀਆਂ ਖ਼ਬਰਾਂ ਨਾਲ ਅੱਪਡੇਟ ਰਹੋ।"
-    },
-    "Header": {
-      "orderText": "ਫਲਾਹੀ ਰਿਕਵਰੀ ਆਰਡਰ",
-      "reportText": "ਟੈਸਟ ਰਿਪੋਰਟ ਅਪਲੋਡ ਕਰੋ",
-      "accountSettings": "ਖਾਤਾ ਸੈਟਿੰਗਾਂ",
-      "logout": "ਲੌਗ ਆਉਟ"
-    },
-    "AdminSidebarOptions": {
-      "dashboardTitle": "ਡੈਸ਼ਬੋਰਡ",
-      "dashboardPath": "/admin/dashboard",
-      "reportsTitle": "ਰਿਪੋਰਟਾਂ",
-      "reportsPath": "/admin/reports",
-      "patientsTitle": "ਮਰੀਜ਼",
-      "patientsPath": "/admin/patients",
-      "partnersTitle": "ਵਪਾਰਕ ਸਾਥੀ",
-      "partnersPath": "/admin/partners",
-      "specimenReportTitle": "ਨਮੂਨਾ ਰਿਪੋਰਟਾਂ"
-    },
-    "AdminLogin": {
-      "welcomeText1": "ਸਵਾਗਤ ਹੈ",
-      "welcomeText2": "ਐਡਮਿਨ ਡੈਸ਼ਬੋਰਡ",
-      "heading": "ਐਡਮਿਨ ਪੈਨਲ ਤੱਕ ਪਹੁੰਚ ਕਰਨ ਲਈ ਆਪਣੇ ਲਾਗਿਨ ਵੇਰਵੇ ਦਰਜ ਕਰੋ।",
-      "emailLabel": "ਈਮੇਲ",
-      "passwordLabel": "ਪਾਸਵਰਡ",
-      "loginButtonText": "ਲਾਗਿਨ"
-    },
-    "AdminVerify2FA-QR": {
-      "heading": "ਜਾਂਚੋ",
-      "codeLabel": "ਕਿਰਪਾ ਕਰਕੇ ਕੋਡ ਦਰਜ ਕਰੋ",
-      "placeholder": "ਕੋਡ ਦਰਜ ਕਰੋ",
-      "buttonText": "ਜਾਰੀ ਰੱਖੋ"
-    },
-    "AdminDashboard": {
-      "patientsTitle": "ਮਰੀਜ਼",
-      "reportsTitle": "ਫਲਾਹੀ ਰਿਕਵਰੀ ਰਿਪੋਰਟਾਂ",
-      "partnersTitle": "ਵਪਾਰਕ ਸਾਥੀ",
-      "specimenTodayTitle": "ਅੱਜ ਇਕੱਠੇ ਕੀਤੇ ਨਮੂਨੇ",
-      "specimensTableheading": "ਨਵੀਂ ਨਮੂਨੇ",
-      "reportsTableHeading": "ਤਾਜ਼ਾ ਅਪਲੋਡ ਟੈਸਟ ਰਿਪੋਰਟਾਂ",
-      "searchText": "ਖੋਜੋ"
-    },
-    "patientModule": {
-    "download": "ਡਾਊਨਲੋਡ ਕਰੋ",
-    "delete": "ਹਟਾਓ",
-    "clickToCapture": "ਰਿਪੋਰਟ ਕੈਪਚਰ ਕਰਨ ਲਈ ਕਲਿੱਕ ਕਰੋ",
-    "upload": "ਅਪਲੋਡ ਕਰੋ",
-    "checkCameraPermission": "ਕੈਮਰਾ ਪਰਵਾਨਗੀ ਦੀ ਜਾਂਚ ਕਰੋ",
-    "somethingWentWrong": "ਕੁਝ ਗਲਤ ਹੋਇਆ ਹੈ",
-    "openCameraToClick": "ਕੈਮਰਾ ਖੋਲ੍ਹੋ <br/> ਅਤੇ ਰਿਪੋਰਟ ਅਪਲੋਡ ਕਰੋ",
-    "noDataYet": "ਤੁਹਾਡੇ ਕੋਲ ਹੁਣ ਤੱਕ ਕੋਈ ਡਾਟਾ ਨਹੀਂ ਹੈ, ਅਪਲੋਡ ਕਰਨ ਲਈ ਇੱਥੇ ਕਲਿੱਕ ਕਰੋ",
-    "dropFilesHere": "ਆਪਣੀਆਂ ਫਾਈਲਾਂ ਇੱਥੇ <br /> ਛੱਡੋ ਜਾਂ ਬ੍ਰਾਊਜ਼ ਕਰੋ",
-    "uploadReport": "ਰਿਪੋਰਟ ਅਪਲੋਡ ਕਰੋ",
-    "AddNewReport": "ਨਵੀਂ ਰਿਪੋਰਟ ਜੋੜੋ",
-    "reportDownloadedSuccessfully": "ਰਿਪੋਰਟ ਸਫਲਤਾਪੂਰਵਕ ਡਾਊਨਲੋਡ ਹੋ ਗਈ!",
-    "enterLoginDetails": "ਪੇਸ਼ੈਂਟ ਪੈਨਲ ਤੱਕ ਪਹੁੰਚ ਕਰਨ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੀ ਲੌਗਿਨ ਜਾਣਕਾਰੀ ਦਾਖਲ ਕਰੋ।",
-    "continue": "ਜਾਰੀ ਰੱਖੋ",
-    "reportId": "ਰਿਪੋਰਟ ਆਈਡੀ",
-    "phoneNumber": "ਫੋਨ ਨੰਬਰ",
-    "enterReportId": "ਰਿਪੋਰਟ ਆਈਡੀ / ਫੋਨ ਨੰਬਰ ਦਾਖਲ ਕਰੋ",
-    "reportIdRequired": "ਰਿਪੋਰਟ ਆਈਡੀ ਜਾਂ ਫੋਨ ਨੰਬਰ ਲਾਜ਼ਮੀ ਹੈ",
-    "enterOtp": "ਓਟੀਪੀ ਦਾਖਲ ਕਰੋ",
-    "enterPhoneNumber": "ਕਿਰਪਾ ਕਰਕੇ ਫੋਨ ਨੰਬਰ ਦਾਖਲ ਕਰੋ।",
-    "enterValidNumber": "ਕਿਰਪਾ ਕਰਕੇ ਇੱਕ ਵੈਧ ਨੰਬਰ ਦਾਖਲ ਕਰੋ। ਇਸ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ {number} ਅੰਕ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।",
-    "checktermAndCondition": "ਆਗੇ ਵਧਣ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਟਰਮਸ ਅਤੇ ਸ਼ਰਤਾਂ ਦੀ ਜਾਂਚ ਕਰੋ।"
+   "Blog": {
+  "title": "ਸਾਡੇ ਬਲੌਗ ਵਿੱਚ ਸਵਾਗਤ ਹੈ",
+  "description": "ਸਾਡੇ ਨਵੀਂ ਖਬਰਾਂ ਨਾਲ ਅਪਡੇਟ ਰਹੋ।"
+},
+"common": {
+  "deleteModal": {
+    "message": "ਕੀ ਤੁਸੀਂ ਸੱਚਮੁੱਚ {name} ਨੂੰ ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ? ਇਹ ਕਦਮ ਵਾਪਸ ਨਹੀਂ ਲਿਆ ਜਾ ਸਕਦਾ।",
+    "title": "ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਹੋ?",
+    "cancelButton": "ਰੱਦ ਕਰੋ",
+    "okButton": "ਠੀਕ ਹੈ"
   },
-  "LAB": {
-    "COMMON": {},
-    "LOGIN": {
-      "WELCOME": "ਸਵਾਗਤ ਹੈ",
-      "LOGIN_TO_LAB_TEXT": "ਲੈਬ ਪ੍ਰੋਫੈਸ਼ਨਲ ਖਾਤੇ ਵਿੱਚ ਲੌਗਿਨ ਕਰੋ"
+  "actionButtons": {
+    "delete": "ਮਿਟਾਓ",
+    "share": "ਸਾਂਝਾ ਕਰੋ",
+    "download": "ਡਾਊਨਲੋਡ ਕਰੋ"
+  },
+  "selectText": "ਚੁਣੋ"
+},
+"notification": {
+  "title": "ਸੂਚਨਾ"
+},
+"responses": {
+  "success": {
+    "loginSuccesful": "ਪਛਾਣ ਸਫਲ",
+    "verifySuccesful": "ਲੌਗਿਨ ਸਫਲ",
+    "reportDownload": "ਰਿਪੋਰਟ ਸਫਲਤਾਪੂਰਵਕ ਡਾਊਨਲੋਡ ਹੋ ਗਈ!",
+    "reportUpload": "ਰਿਪੋਰਟ ਸਫਲਤਾਪੂਰਵਕ ਅਪਲੋਡ ਹੋ ਗਈ!",
+    "reportOpen": "ਰਿਪੋਰਟ ਸਫਲਤਾਪੂਰਵਕ ਖੁੱਲੀ!",
+    "deleted": "{name} ਸਫਲਤਾਪੂਰਵਕ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ!"
+  },
+  "error": {
+    "failedDownloadReport": "ਰਿਪੋਰਟ ਡਾਊਨਲੋਡ ਕਰਨ ਵਿੱਚ ਫੇਲ੍ਹ!",
+    "failedOpenReport": "ਰਿਪੋਰਟ ਖੋਲ੍ਹਣ ਵਿੱਚ ਫੇਲ੍ਹ!",
+    "failedDelete": "ਮਿਟਾਉਣ ਵਿੱਚ ਫੇਲ੍ਹ!",
+    "catchError": "ਦਰਅਸਲ ਅਨੁਰੋਧ ਵਿੱਚ ਗਲਤੀ:"
+  }
+},
+"LanguageSwitch": {
+  "name": "ਭਾਸ਼ਾ"
+},
+"Header": {
+  "orderText": "ਫਲਾਹੀ ਰੀਕਵਰੀ ਆਰਡਰ",
+  "reportText": "ਰਿਪੋਰਟ ਅਪਲੋਡ ਕਰੋ",
+  "accountSettings": "ਅਕਾਊਂਟ ਸੈਟਿੰਗਜ਼",
+  "logout": "ਲੌਗ ਆਉਟ"
+},
+"TableComponent": {
+  "show": "ਦਿਖਾਓ",
+  "entries": "ਐਂਟਰੀਜ਼",
+  "noDataFound": "ਕੋਈ ਡੇਟਾ ਨਹੀਂ ਮਿਲਿਆ।"
+},
+"AdminSidebarOptions": {
+  "dashboardTitle": "ਡੈਸ਼ਬੋਰਡ",
+  "reportsTitle": "ਰਿਪੋਰਟਸ",
+  "patientsTitle": "ਪੈਸ਼ੈਂਟਸ",
+  "partnersTitle": "ਵਪਾਰਕ ਭਾਗੀਦਾਰ",
+  "specimenReportTitle": "ਨਮੂਨਾ ਰਿਪੋਰਟਸ"
+},
+
+"AdminLogin": {
+  "welcomeText1": "ਸਵਾਗਤ ਹੈ",
+  "welcomeText2": "ਐਡਮਿਨ ਡੈਸ਼ਬੋਰਡ 'ਤੇ",
+  "heading": "ਕਿਰਪਾ ਕਰਕੇ ਐਡਮਿਨ ਪੈਨਲ ਤੱਕ ਪਹੁੰਚਣ ਲਈ ਆਪਣੀਆਂ ਲਾਗਿਨ ਵੇਰਵੇ ਦਾਖਲ ਕਰੋ।",
+  "emailLabel": "ਈਮੇਲ",
+  "passwordLabel": "ਪਾਸਵਰਡ",
+  "loginButtonText": "ਲਾਗਿਨ",
+  "validations": {
+    "email": {
+      "required": "ਈਮੇਲ ਜਰੂਰੀ ਹੈ",
+      "invalid": "ਗਲਤ ਈਮੇਲ ਪਤਾ",
+      "noTrimmedSpaces": "ਈਮੇਲ ਵਿੱਚ ਅਗਲੇ ਜਾਂ ਪਿਛਲੇ ਸਥਾਨ ਨਹੀਂ ਹੋਣੇ ਚਾਹੀਦੇ"
     },
-    "VERIFY_2FA": {
-      "HEADING": "ਦੁਹਰੇ ਪ੍ਰਮਾਣਿਕਤਾ ਦੀ ਜਾਂਚ ਕਰੋ",
-      "ENTER_2FA_CODE_TEXT": "ਕਿਰਪਾ ਕਰਕੇ ਕੋਡ ਦਿਓ",
-      "ENTER_CODE_PLACEHOLDER": "ਕੋਡ ਦਿਓ",
-      "BUTTON_TEXT_CONTINUE": "ਜਾਰੀ ਰੱਖੋ"
-    },
-    "LAB_DASHBOARD": {
-      "dashboard": "ਡੈਸ਼ਬੋਰਡ",
-      "orderAddedToday": "ਅੱਜ ਆਰਡਰ ਜੋੜਿਆ ਗਿਆ",
-      "flahyRecoveryReports": "ਫਲਾਹੀ ਰਿਕਵਰੀ ਰਿਪੋਰਟ",
-      "patients": "ਮਰੀਜ਼",
-      "latestReadyReports": "ਤਾਜ਼ਾ ਤਿਆਰ ਰਿਪੋਰਟਾਂ",
-      "pendingReports": "ਪੇਂਡਿੰਗ ਰਿਪੋਰਟਾਂ",
-      "downloadReport": "ਰਿਪੋਰਟ ਡਾਊਨਲੋਡ ਕਰੋ",
-      "LATEST_READY_REPORTS": {
-        "name": "ਨਾਮ",
-        "sourceID": "ਸੋਸ ID",
-        "specimenID": "ਨਮੂਨਾ ID",
-        "date": "ਤਾਰੀਖ",
-        "action": "ਕਾਰਵਾਈ"
-      },
-      "PENDING_REPORTS": {
-        "name": "ਨਾਮ",
-        "sourceID": "ਸੋਸ ID",
-        "specimenID": "ਨਮੂਨਾ ID",
-        "date": "ਤਾਰੀਖ",
-        "action": "ਕਾਰਵਾਈ"
-      }
-    },
-    "LAB_PATIENT": {
-      "patients": "ਮਰੀਜ਼",
-      "phoneNumber": "ਫੋਨ ਨੰਬਰ",
-      "name": "ਨਾਮ",
-      "flahyID": "ਗਾਹਕ/ਫਲਾਹੀ ID",
-      "date": "ਤਾਰੀਖ",
-      "action": "ਕਾਰਵਾਈ"
-    },
-    "LAB_SPECIMEN_REPORT": {
-      "specimenReports": "ਨਮੂਨਾ ਰਿਪੋਰਟ",
-      "fileName": "ਫਾਇਲ ਨਾਮ",
-      "name": "ਨਾਮ",
-      "specimenID": "ਨਮੂਨਾ ID",
-      "date": "ਤਾਰੀਖ",
-      "action": "ਕਾਰਵਾਈ"
-    },
-    "ADD_FLAHY_RECOVERY_ORDER": {
-      "heading": "ਫਲਾਹੀ ਰਿਕਵਰੀ ਆਰਡਰ ਜੋੜੋ",
-      "patientPhoneOrFlahyID": "ਮਰੀਜ਼ ਦਾ ਫੋਨ ਨੰਬਰ/ਫਲਾਹੀ ID",
-      "lookUp": "ਲੁੱਕ ਅੱਪ",
-      "sourceID": "ਸੋর্স ਆਈਡੀ (ਚੁਣੀਦਾ)",
-      "cancerType": "ਕੈਂਸਰ ਦੀ ਕਿਸਮ",
-      "firstName": "ਪਹਿਲਾ ਨਾਮ",
-      "middleName": "ਮੱਧਲਾ ਨਾਮ",
-      "lastName": "ਆਖਰੀ ਨਾਮ",
-      "email": "ਈਮੇਲ",
-      "gender": "ਲਿੰਗ",
-      "dateOfBirth": "ਜਨਮ ਤਾਰੀਖ",
-      "description": "ਵਰਨਨ",
-      "save": "ਸੰਭਾਲੋ"
+    "password": {
+      "required": "ਪਾਸਵਰਡ ਜਰੂਰੀ ਹੈ",
+      "minLength": "ਪਾਸਵਰਡ ਘੱਟੋ-ਘੱਟ 6 ਅੱਖਰਾਂ ਦਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ",
+      "noTrimmedSpaces": "ਪਾਸਵਰਡ ਵਿੱਚ ਅਗਲੇ ਜਾਂ ਪਿਛਲੇ ਸਥਾਨ ਨਹੀਂ ਹੋਣੇ ਚਾਹੀਦੇ",
+      "incorrectpassword": "ਗਲਤ ਪਾਸਵਰਡ"
     }
   }
+},
+"AdminVerify2FA-QR": {
+  "heading": "ਦੋਹਰੀ ਪਰਿਚਯ ਪੁਸ਼ਟੀਕਰਨ",
+  "scanQRText": "ਇੱਕ ਅਥੇੰਟੀਕੇਟਰ ਐਪ ਜਿਵੇਂ ਕਿ <googleAuthenticator>ਗੂਗਲ ਅਥੇੰਟੀਕੇਟਰ</googleAuthenticator>, <microsoftAuthenticator>ਮਾਈਕ੍ਰੋਸਾਫਟ ਅਥੇੰਟੀਕੇਟਰ</microsoftAuthenticator>, <authyAuthenticator>ਆਥੀ</authyAuthenticator> ਜਾਂ <iPasswordAuthenticator>ਆਈਪਾਸਵਰਡ</iPasswordAuthenticator> ਨਾਲ ਇਸ QR ਕੋਡ ਨੂੰ ਸਕੈਨ ਕਰੋ, ਇਹ ਤੁਹਾਨੂੰ ਇੱਕ 6 ਅੰਕਾਂ ਦਾ ਕੋਡ ਦੇਵੇਗਾ ਜਿਸ ਨੂੰ ਤੁਸੀਂ ਹੇਠਾਂ ਦਿੱਤੇ ਕੋਡ ਫੀਲਡ ਵਿੱਚ ਦਾਖਲ ਕਰ ਸਕਦੇ ਹੋ।",
+  "codeLabel": "ਅਥੇੰਟੀਕੇਟਰ ਤੋਂ 6-ਅੰਕਾਂ ਦਾ ਕੋਡ ਦਾਖਲ ਕਰੋ।",
+  "placeholder": "ਕੋਡ ਦਾਖਲ ਕਰੋ",
+  "buttonText": "ਅਗੇ ਵਧੋ",
+  "scanNotWorking": "ਸਕੈਨ ਨਹੀਂ ਹੋ ਰਿਹਾ?",
+  "copyAuthKey": "ਇਸ ਕੋਡ ਕੀ ਨੂੰ ਕਾਪੀ ਕਰੋ ਅਤੇ ਆਪਣੇ ਅਥੇੰਟੀਕੇਟਰ ਐਪ ਵਿੱਚ ਹੱਥ ਨਾਲ ਦਾਖਲ ਕਰੋ",
+  "copyCode": "ਕੋਡ ਕਾਪੀ ਕਰੋ",
+  "codeRequired": "ਕੋਡ ਜਰੂਰੀ ਹੈ"
+},
+"AdminDashboard": {
+  "patientsTitle": "ਰੋਗੀ",
+  "reportsTitle": "ਫਲਾਹੀ ਰਿਕਵਰੀ ਰਿਪੋਰਟਸ",
+  "partnersTitle": "ਵਪਾਰਕ ਭਾਗੀਦਾਰ",
+  "specimenTodayTitle": "ਅੱਜ ਇਕੱਠਾ ਕੀਤਾ ਗਿਆ ਨਮੂਨਾ",
+  "specimensTableheading": "ਆਖਰੀ ਨਮੂਨੇ",
+  "reportsTableHeading": "ਆਖਰੀ ਅਪਲੋਡ ਕੀਤੀਆਂ ਟੈਸਟ ਰਿਪੋਰਟਸ",
+  "searchText": "ਖੋਜੋ",
+  "reportText": "ਰਿਪੋਰਟ ਅਪਲੋਡ ਕਰੋ",
+  "specimenColumns": {
+    "name": "ਨਾਮ",
+    "phoneNumber": "ਫੋਨ ਨੰਬਰ",
+    "date": "ਤਾਰੀਖ",
+    "customerFlahyID": "ਗਾਹਕ/ਫਲਾਹੀ ਆਈਡੀ",
+    "specimenID": "ਨਮੂਨਾ ਆਈਡੀ",
+    "action": "ਕਾਰਵਾਈ"
+  },
+  "latestReportsColumns": {
+    "reports": "ਰਿਪੋਰਟਸ",
+    "date": "ਤਾਰੀਖ",
+    "customerFlahyID": "ਗਾਹਕ/ਫਲਾਹੀ ਆਈਡੀ",
+    "specimenID": "ਨਮੂਨਾ ਆਈਡੀ",
+    "action": "ਕਾਰਵਾਈ"
+  }
+},
+"AdminPatients": {
+  "heading": "ਸਾਰੇ ਰੋਗੀ",
+  "addPatient": "ਰੋਗੀ ਸ਼ਾਮਲ ਕਰੋ",
+  "searchPatientText": "ਫਲਾਹੀ ਆਈਡੀ ਖੋਜੋ",
+  "selectOptions": {
+    "currentWeek": "ਮੌਜੂਦਾ ਹਫਤਾ",
+    "previousWeek": "ਪਿਛਲਾ ਹਫਤਾ",
+    "currentMonth": "ਮੌਜੂਦਾ ਮਹੀਨਾ"
+  },
+  "AdminPatientsTableColumns": {
+    "name": "ਨਾਮ",
+    "joinedDate": "ਸ਼ਾਮਲ ਹੋਣ ਦੀ ਤਾਰੀਖ",
+    "customerFlahyID": "ਗਾਹਕ/ਫਲਾਹੀ ਆਈਡੀ",
+    "phone": "ਫੋਨ ਨੰਬਰ",
+    "dob": "ਜਨਮ ਤਾਰੀਖ",
+    "gender": "ਲਿੰਗ",
+    "reports": "ਰਿਪੋਰਟਸ",
+    "action": "ਕਾਰਵਾਈ"
+  }
+},
+"AdminReports": {
+  "heading": "ਸਾਰੇ ਰੋਗੀ ਰਿਪੋਰਟਸ",
+  "selectOptions": {
+    "currentWeek": "ਮੌਜੂਦਾ ਹਫਤਾ",
+    "previousWeek": "ਪਿਛਲਾ ਹਫਤਾ",
+    "currentMonth": "ਮੌਜੂਦਾ ਮਹੀਨਾ"
+  },
+  "searchReportText": "ਨਮੂਨਾ ਆਈਡੀ ਖੋਜੋ"
+},
+"AdminPartners": {
+  "heading": "ਸਾਰੇ ਵਪਾਰਕ ਭਾਗੀਦਾਰ",
+  "selectOptions": {
+    "currentWeek": "ਮੌਜੂਦਾ ਹਫਤਾ",
+    "previousWeek": "ਪਿਛਲਾ ਹਫਤਾ",
+    "currentMonth": "ਮੌਜੂਦਾ ਮਹੀਨਾ"
+  },
+  "searchPartnersText": "ਫੋਨ ਨੰਬਰ ਖੋਜੋ",
+  "addNewpartnerButtonText": "ਨਵਾਂ ਭਾਗੀਦਾਰ ਸ਼ਾਮਲ ਕਰੋ",
+  "AdminPartnersTableColumns": {
+    "partner": "ਭਾਗੀਦਾਰ",
+    "patients": "ਰੋਗੀ",
+    "phone": "ਫੋਨ ਨੰਬਰ",
+    "email": "ਈਮੇਲ",
+    "location": "ਸਥਾਨ",
+    "action": "ਕਾਰਵਾਈ"
+  }
+},
+"AdminAccountSettings": {
+    "heading": "ਖਾਤਾ ਸੈਟਿੰਗਾਂ",
+    "Profile": {
+      "heading": "ਪ੍ਰੋਫਾਈਲ",
+      "namePlaceholder": "ਨਾਮ ਦਰਜ ਕਰੋ",
+      "phonePlaceholder": "ਫੋਨ ਨੰਬਰ ਦਰਜ ਕਰੋ",
+      "emailPlaceholder": "ਈਮੇਲ ਦਰਜ ਕਰੋ",
+      "saveButton": "ਸੇਵ",
+      "form": {
+        "name": "ਨਾਮ",
+        "nameError": "ਨਾਮ ਵਿੱਚ ਖਾਸ ਅੱਖਰ ਜਾਂ ਖਾਲੀਆਂ ਨਹੀਂ ਹੋ ਸਕਦੀਆਂ",
+        "nameRequired": "ਨਾਮ ਲੋੜੀਂਦਾ ਹੈ",
+        "phone": "ਫੋਨ ਨੰਬਰ",
+        "phoneError": "ਫੋਨ ਨੰਬਰ ਇੱਕ ਨੰਬਰ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ",
+        "phoneRequired": "ਫੋਨ ਲੋੜੀਂਦਾ ਹੈ",
+        "email": "ਈਮੇਲ",
+        "emailError": "ਗਲਤ ਈਮੇਲ ਐਡਰਸ",
+        "emailRequired": "ਈਮੇਲ ਲੋੜੀਂਦਾ ਹੈ"
+      }
+    },
+    "ChangePassword": {
+      "heading": "ਪਾਸਵਰਡ ਬਦਲੋ",
+      "currentPasswordPlaceholder": "ਮੌਜੂਦਾ ਪਾਸਵਰਡ",
+      "confirmPasswordPlaceholder": "ਪਾਸਵਰਡ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ",
+      "newPasswordPlaceholder": "ਨਵਾਂ ਪਾਸਵਰਡ",
+      "changePasswordButton": "ਪਾਸਵਰਡ ਬਦਲੋ",
+      "form": {
+        "currentPasswordRequired": "ਮੌਜੂਦਾ ਪਾਸਵਰਡ ਲੋੜੀਂਦਾ ਹੈ",
+        "currentPasswordNoSpaces": "ਮੌਜੂਦਾ ਪਾਸਵਰਡ ਵਿੱਚ ਖਾਲੀਆਂ ਨਹੀਂ ਹੋਣੀਆਂ ਚਾਹੀਦੀਆਂ",
+        "passwordLength": "ਪਾਸਵਰਡ ਘੱਟੋ ਘੱਟ 6 ਅੱਖਰਾਂ ਦਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ",
+        "newPasswordRequired": "ਨਵਾਂ ਪਾਸਵਰਡ ਲੋੜੀਂਦਾ ਹੈ",
+        "passwordMismatch": "ਪਾਸਵਰਡ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ",
+        "confirmPasswordRequired": "ਪਾਸਵਰਡ ਦੀ ਪੁਸ਼ਟੀ ਲੋੜੀਂਦੀ ਹੈ"
+      }
+    }
+  },
+  "adminUploadReportForm": {
+    "title": "ਟੈਸਟ ਰਿਪੋਰਟ ਅੱਪਲੋਡ ਕਰੋ",
+    "specimenId": "ਨਮੂਨਾ ID",
+    "specimenIdPlaceholder": "ਨਮੂਨਾ ID",
+    "lookUp": "ਖੋਜੋ",
+    "cancerType": "ਕੈਂਸਰ ਦੀ ਕਿਸਮ",
+    "email": "ਈਮੇਲ",
+    "phoneNo": "ਫੋਨ ਨੰਬਰ",
+    "enterContact": "ਫੋਨ ਨੰਬਰ ਦਰਜ ਕਰੋ",
+    "firstName": "ਪਹਿਲਾ ਨਾਮ",
+    "middleName": "ਦਰਮਿਆਨਾ ਨਾਮ",
+    "lastName": "ਆਖਰੀ ਨਾਮ",
+    "selectGender": "ਲਿੰਗ ਚੁਣੋ",
+    "dob": "ਜਨਮ ਤਾਰੀਖ",
+    "commercialPartner": "ਵਪਾਰਕ ਸਾਥੀ",
+    "fileUploadPrompt": "ਆਪਣੇ ਫਾਈਲਾਂ ਇੱਥੇ ਡ੍ਰੈਗ ਕਰੋ ਜਾਂ ਬਰਾਊਜ਼ ਕਰੋ",
+    "save": "ਸੇਵ",
+    "saveAndNotify": "ਸੇਵ ਅਤੇ ਸੂਚਿਤ ਕਰੋ",
+    "validation": {
+      "specimenId": "ਨਮੂਨਾ ID ਲੋੜੀਂਦਾ ਹੈ",
+      "firstName": "ਪਹਿਲਾ ਨਾਮ ਲੋੜੀਂਦਾ ਹੈ",
+      "lastName": "ਆਖਰੀ ਨਾਮ ਲੋੜੀਂਦਾ ਹੈ",
+      "email": {
+        "invalid": "ਗਲਤ ਈਮੇਲ ਐਡਰਸ",
+        "required": "ਈਮੇਲ ਲੋੜੀਂਦਾ ਹੈ"
+      },
+      "gender": "ਲਿੰਗ ਲੋੜੀਂਦਾ ਹੈ",
+      "cancerId": "ਕੈਂਸਰ ਦੀ ਕਿਸਮ ਲੋੜੀਂਦੀ ਹੈ",
+      "dob": {
+        "valid": "ਸਹੀ ਤਾਰੀਖ ਚੁਣੋ",
+        "required": "ਸਹੀ ਤਾਰੀਖ ਚੁਣੋ"
+      },
+      "contact": {
+        "valid": "ਸਹੀ ਫੋਨ ਨੰਬਰ ਦਰਜ ਕਰੋ",
+        "required": "ਫੋਨ ਨੰਬਰ ਲੋੜੀਂਦਾ ਹੈ"
+      },
+      "files": {
+        "required": "ਫਾਈਲ ਲੋੜੀਂਦੀ ਹੈ",
+        "min": "ਘੱਟੋ ਘੱਟ ਇੱਕ ਫਾਈਲ ਲੋੜੀਂਦੀ ਹੈ"
+      },
+      "invalid": {
+        "firstName": "ਪਹਿਲਾ ਨਾਮ ਗਲਤ ਹੈ",
+        "lastName": "ਆਖਰੀ ਨਾਮ ਗਲਤ ਹੈ",
+        "middleName": "ਦਰਮਿਆਨਾ ਨਾਮ ਗਲਤ ਹੈ"
+      },
+      "lookUp": "ਖੋਜ ਲਈ ਨਮੂਨਾ ID ਲੋੜੀਂਦੀ ਹੈ"
+    }
+  },
+  "adminAddNewPatient": {
+    "title": "ਨਵਾਂ ਮਰੀਜ਼ ਸ਼ਾਮਲ ਕਰੋ",
+    "backButton": "ਪਿੱਛੇ",
+    "form": {
+      "labels": {
+        "firstName": "ਪਹਿਲਾ ਨਾਮ",
+        "middleName": "ਦਰਮਿਆਨਾ ਨਾਮ",
+        "lastName": "ਆਖਰੀ ਨਾਮ",
+        "email": "ਈਮੇਲ",
+        "phone": "ਫੋਨ ਨੰਬਰ",
+        "customerId": "ਗਾਹਕ/ਫਲਾਹੀ ID",
+        "dob": "ਜਨਮ ਤਾਰੀਖ",
+        "gender": "ਲਿੰਗ"
+      },
+      "placeholders": {
+        "firstName": "ਪਹਿਲਾ ਨਾਮ ਦਰਜ ਕਰੋ",
+        "middleName": "ਦਰਮਿਆਨਾ ਨਾਮ ਦਰਜ ਕਰੋ",
+        "lastName": "ਆਖਰੀ ਨਾਮ ਦਰਜ ਕਰੋ",
+        "email": "ਈਮੇਲ ਦਰਜ ਕਰੋ",
+        "phone": "ਫੋਨ ਨੰਬਰ ਦਰਜ ਕਰੋ",
+        "customerId": "ਗਾਹਕ/ਫਲਾਹੀ ID ਦਰਜ ਕਰੋ"
+      },
+      "genderOptions": {
+        "default": "ਲਿੰਗ ਚੁਣੋ",
+        "male": "ਪੁਰਸ਼",
+        "female": "ਔਰਤ",
+        "other": "ਹੋਰ"
+      },
+      "submitButton": "ਸੇਵ"
+    },
+    "validationMessages": {
+      "required": {
+        "firstName": "ਪਹਿਲਾ ਨਾਮ ਲੋੜੀਂਦਾ ਹੈ",
+        "lastName": "ਆਖਰੀ ਨਾਮ ਲੋੜੀਂਦਾ ਹੈ",
+        "email": "ਈਮੇਲ ਲੋੜੀਂਦਾ ਹੈ",
+        "phone": "ਫੋਨ ਨੰਬਰ ਲੋੜੀਂਦਾ ਹੈ",
+        "dob": "ਜਨਮ ਤਾਰੀਖ ਲੋੜੀਂਦੀ ਹੈ",
+        "gender": "ਲਿੰਗ ਲੋੜੀਂਦਾ ਹੈ"
+      },
+      "invalid": {
+        "firstName": "ਪਹਿਲੇ ਨਾਮ ਵਿੱਚ ਖਾਸ ਅੱਖਰ ਜਾਂ ਖਾਲੀ ਸਪੇਸ ਨਹੀਂ ਹੋਣੇ ਚਾਹੀਦੇ",
+        "lastName": "ਆਖਰੀ ਨਾਮ ਵਿੱਚ ਖਾਸ ਅੱਖਰ ਜਾਂ ਖਾਲੀ ਸਪੇਸ ਨਹੀਂ ਹੋਣੇ ਚਾਹੀਦੇ",
+        "email": "ਗਲਤ ਈਮੇਲ ਐਡਰਸ",
+        "phone": "ਫੋਨ ਨੰਬਰ ਵਿੱਚ 10 ਅੰਕ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ",
+        "dob": "ਜਨਮ ਤਾਰੀਖ ਭਵਿੱਖ ਵਿੱਚ ਨਹੀਂ ਹੋ ਸਕਦੀ"
+      },
+      "max": {
+        "firstName": "ਪਹਿਲਾ ਨਾਮ 50 ਅੱਖਰਾਂ ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦਾ",
+        "lastName": "ਆਖਰੀ ਨਾਮ 50 ਅੱਖਰਾਂ ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦਾ"
+      }
+    }
+  },
+
+ "LAB": {
+  "COMMON": {},
+  "LOGIN": {
+    "WELCOME": "ਸੁਆਗਤ ਹੈ",
+    "LOGIN_TO_LAB_TEXT": "ਵਪਾਰਿਕ ਸਾਥੀ ਖਾਤੇ ਵਿੱਚ ਲੌਗਿਨ ਕਰੋ"
+  },
+  "VERIFY_2FA": {
+    "HEADING": "ਦੋ ਫੈਕਟਰ ਪ੍ਰਮਾਣੀਕਰਨ ਦੀ ਜਾਂਚ ਕਰੋ",
+    "ENTER_2FA_CODE_TEXT": "ਕ੍ਰਿਪਾ ਕਰਕੇ ਕੋਡ ਦਰਜ ਕਰੋ",
+    "ENTER_CODE_PLACEHOLDER": "ਕੋਡ ਦਰਜ ਕਰੋ",
+    "BUTTON_TEXT_CONTINUE": "ਅਗੇ ਵਧੋ"
+  },
+  "LAB_DASHBOARD": {
+    "dashboard": "ਡੈਸ਼ਬੋਰਡ",
+    "orderAddedToday": "ਅੱਜ ਆਰਡਰ ਜੋੜਿਆ ਗਿਆ",
+    "flahyRecoveryReports": "ਫਲਾਹੀ ਰੀਕਵਰੀ ਰਿਪੋਰਟਾਂ",
+    "patients": "ਰੋਗੀ",
+    "latestReadyReports": "ਨਵੀਆਂ ਤਿਆਰ ਰਿਪੋਰਟਾਂ",
+    "pendingReports": "ਬਾਕੀ ਰਿਪੋਰਟਾਂ",
+    "downloadReport": "ਰਿਪੋਰਟ ਡਾਊਨਲੋਡ ਕਰੋ",
+    "LATEST_READY_REPORTS": {
+      "name": "ਨਾਮ",
+      "sourceID": "ਸਰੋਤ ID",
+      "specimenID": "ਨਮੂਨਾ ID",
+      "date": "ਤਾਰੀਖ",
+      "action": "ਕਿਰਿਆ"
+    },
+    "PENDING_REPORTS": {
+      "name": "ਨਾਮ",
+      "sourceID": "ਸਰੋਤ ID",
+      "specimenID": "ਨਮੂਨਾ ID",
+      "date": "ਤਾਰੀਖ",
+      "action": "ਕਿਰਿਆ"
+    }
+  },
+  "LAB_PATIENT": {
+    "patients": "ਰੋਗੀ",
+    "phoneNumber": "ਫੋਨ ਨੰਬਰ",
+    "name": "ਨਾਮ",
+    "flahyID": "ਗਾਹਕ/ਫਲਾਹੀ ID",
+    "date": "ਤਾਰੀਖ",
+    "action": "ਕਿਰਿਆ"
+  },
+  "LAB_SPECIMEN_REPORT": {
+    "specimenReports": "ਨਮੂਨਾ ਰਿਪੋਰਟਾਂ",
+    "fileName": "ਫਾਇਲ ਦਾ ਨਾਮ",
+    "name": "ਨਾਮ",
+    "specimenID": "ਨਮੂਨਾ ID",
+    "date": "ਤਾਰੀਖ",
+    "action": "ਕਿਰਿਆ"
+  },
+  "ADD_FLAHY_RECOVERY_ORDER": {
+    "heading": "ਫਲਾਹੀ ਰੀਕਵਰੀ ਆਰਡਰ ਜੋੜੋ",
+    "patientPhoneOrFlahyID": "ਰੋਗੀ ਫੋਨ ਨੰਬਰ/ਫਲਾਹੀ ID",
+    "patientPhoneOrFlahyIDPlaceholder": "ਰੋਗੀ ਫੋਨ ਨੰਬਰ/ਫਲਾਹੀ ID ਨੂੰ ਖੋਜੋ",
+    "lookUp": "ਖੋਜੋ",
+    "sourceID": "ਸਰੋਤ ID (ਵਿਕਲਪਿਕ)",
+    "cancerType": "ਕੈਂਸਰ ਦੀ ਕਿਸਮ",
+    "firstName": "ਪਹਿਲਾ ਨਾਮ",
+    "middleName": "ਦੂਜਾ ਨਾਮ",
+    "lastName": "ਆਖਰੀ ਨਾਮ",
+    "email": "ਈਮੇਲ",
+    "gender": "ਲਿੰਗ",
+    "dateOfBirth": "ਜਨਮ ਤਾਰੀਖ",
+    "description": "ਵਰਣਨ",
+    "save": "ਸੇਵ ਕਰੋ"
+  }
+}
+
   }
   
