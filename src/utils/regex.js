@@ -5,7 +5,7 @@ export const isValidNumber = /[^0-9]/g
 export const addSpacesToText = (text, chunkSize = 4) => {
     // Ensure text is a valid string
     if (typeof text !== 'string') {
-        throw new Error('Input must be a string');
+        return false
     }
 
     // Match chunks and join with spaces

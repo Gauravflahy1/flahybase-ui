@@ -431,6 +431,7 @@
     "ADD_FLAHY_RECOVERY_ORDER":{
       "heading":"Add Flahy Recovery Order",
       "patientPhoneOrFlahyID":"Patient Phone Number/Flahy ID",
+      "patientPhoneOrFlahyIDPlaceholder":"Enter Patient Phone No./Flahy ID to Search",
       "lookUp":"Look up",
       "sourceID":"Source ID (optional)",
       "cancerType":"Cancer Type",
