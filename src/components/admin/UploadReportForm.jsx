@@ -165,8 +165,8 @@ export default function UploadTestReportForm({
       })
         .then(async (res) => {
           const data = await res.json();
-          if (data?.errors?.length > 0) {
-            toast.error(data.errors[0].message);
+          if (data.status >= 400 || data?.errors?.length > 0) {
+            toast.error(data.message || data.errors[0].message);
             return;
           }
           toast.success(`${responseT("success.reportUpload")}`);
@@ -209,8 +209,7 @@ export default function UploadTestReportForm({
         }
       );
       const data = await response.json();
-
-      if (data.status != 200 || data.errors) {
+      if (data.status >= 400 || data.errors) {
         toast.error(data.message || data.errors[0].message);
         return;
       }
