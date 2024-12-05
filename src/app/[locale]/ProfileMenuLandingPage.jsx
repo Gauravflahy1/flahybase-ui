@@ -24,7 +24,9 @@ export default function ProfileMenuLandingPage({ onLogout }) {
 
   useEffect(() => {
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
   }, []);
 
   const handleLogin = () => {
@@ -35,6 +37,7 @@ export default function ProfileMenuLandingPage({ onLogout }) {
     <div className="relative" ref={menuRef}>
       {loggedInUser ? (
         <button
+          aria-label="Open profile menu"
           onClick={toggleMenu}
           className="rounded-full bg-white focus:outline-none h-[52px] w-[92px] border border-[#D8E8D4] p-[6px]"
         >
