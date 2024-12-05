@@ -114,9 +114,18 @@ const page = () => {
           <footer className="mt-8">
             <p className="text-gray-600 text-sm">
               If you have any questions or concerns, please contact us at{" "}
-              <a href="mailto:contact@flahybase.com">
-                <strong>contact@flahybase.com</strong>
+              <a
+                href={`mailto:${
+                  process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL ||
+                  "contact@flahybase.com"
+                }`}
+              >
+                <strong>{`${
+                  process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL ||
+                  "contact@flahybase.com"
+                }`}</strong>
               </a>{" "}
+              .
             </p>
           </footer>
         </div>
