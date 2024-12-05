@@ -133,7 +133,7 @@ export default function PatientsPage() {
                     totalRecords={totalRecords}
                     onPageSizeChange={handlePageSizeChange}
                     onPageChange={handlePageChange}
-
+                    pageIndexx={pageIndex}
                 />
             </div>
             {/* </div> */}
