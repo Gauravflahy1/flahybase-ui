@@ -49,7 +49,7 @@ input,
   top: 20px;
   right: -50px;
 }
-.sidebarClose.admin-sidebar .sidebar-collapse-btn img {
+.sidebarOpen.admin-sidebar .sidebar-collapse-btn img {
   transform: rotate(180deg);
 }
 .sidebarOpen .logo-icon {

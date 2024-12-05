@@ -55,8 +55,11 @@ const AddNewPartner = () => {
       .required(t("validationMessages.required.postal_code")),
     state: Yup.string()
       .max(20)
-      .required(t("validationMessages.required.state")),
-    city: Yup.string().max(20).required(t("validationMessages.required.city")),
+      .required(t("validationMessages.required.state"))
+      .matches(noSpacesRegex, t("validationMessages.invalid.state")),
+    city: Yup.string().max(20).required(t("validationMessages.required.city"))
+    .matches(noSpacesRegex, t("validationMessages.invalid.city"))
+    ,
   });
 
   const createPartner = async (values) => {
@@ -234,7 +237,7 @@ const AddNewPartner = () => {
               maxLength={6}
               onInput={(e) => {
                 e.target.value = e.target.value
-                  .replace(/[^0-9]/g, "")
+                  .replace(isValidNumber, "")
                   .slice(0, 6);
               }}
               className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${

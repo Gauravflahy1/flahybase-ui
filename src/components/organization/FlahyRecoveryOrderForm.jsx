@@ -11,8 +11,9 @@ import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { gender, REPORT_TYPE } from "@/utils/constants";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import dayjs from "dayjs";
+import { labRoutes } from "@/utils/routes";
 
 export default function AddFlahyRecoveryOrder({ onClose }) {
   const [cancerTypes, setCancerTypes] = useState([]);
@@ -22,6 +23,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
   const [userID, setUserID] = useState();
   const t = useTranslations("LAB.ADD_FLAHY_RECOVERY_ORDER");
   const router = useRouter();
+  const pathname = usePathname(); 
 
   // Fetch cancer types on component mount
   useEffect(() => {
@@ -68,7 +70,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
         const data = await addLabsFlahyRecoveryOrder(payload);
         toast.success("Flahy Recovery order added successfully");
         setTimeout(() => onClose(), 500);
-        router.refresh();
+        router.push(pathname.includes(labRoutes.dashboard) ? labRoutes.specimenReports : labRoutes.dashboard )
       } catch (err) {
         toast.error(err.message); // Show error notification
       } finally {

@@ -21,7 +21,8 @@ import { useTranslations } from "next-intl";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { isValidNumber, noSpacesRegex } from "@/utils/regex";
 import dayjs from "dayjs";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { adminRoutes } from "@/utils/routes";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -31,6 +32,7 @@ export default function UploadTestReportForm({
   setShowUploadReportModal,
 }) {
   const router = useRouter();
+  const pathname = usePathname(); 
   const t = useTranslations("adminUploadReportForm");
   const responseT = useTranslations("responses");
   const patientT = useTranslations("");
@@ -118,12 +120,13 @@ export default function UploadTestReportForm({
       e.dataTransfer.clearData();
     }
   };
-
   const handleFileChange = (e) => {
+    if (lookupFields) { return }
     const selectedFiles = Array.from(e.target.files);
     personalInfoFormik.setFieldValue("file", selectedFiles); // Update Formik state
     setFiles((prevFiles) => [...selectedFiles]);
   };
+  const goToReport = pathname.includes(adminRoutes.dashboard) ? adminRoutes.reports : adminRoutes.dashboard
 
   const createReport = async (values) => {
     const { cancerId, specimenId, ...filterValues } = values;
@@ -163,8 +166,8 @@ export default function UploadTestReportForm({
             return;
           }
           toast.success(`${responseT("success.reportUpload")}`);
+          router.push(goToReport)
           setShowUploadReportModal((prev) => !prev);
-          router.refresh();
         })
         .catch((err) => {
           toast.error(err);
@@ -208,7 +211,7 @@ export default function UploadTestReportForm({
       }
       toast.success(data.message);
       setShowUploadReportModal((prev) => !prev);
-      router.refresh();
+      router.push(goToReport)
     } catch (error) {
       toast.error(error || `${responseT("error.catchError")}`);
     } finally {
@@ -541,6 +544,7 @@ export default function UploadTestReportForm({
             <input
               type="file"
               name="file"
+              disabled={lookupFields}
               // multiple
               accept=".pdf,.jpg,.jpeg,.png"
               onChange={handleFileChange}
@@ -589,33 +593,31 @@ export default function UploadTestReportForm({
                 lookupFields ||
                 loadingNotify ||
                 loading ||
-                personalInfoValidationSchema?.errors?.file
+                personalInfoFormik?.errors?.file
               }
               onClick={(e) => {
                 e.preventDefault();
                 setPushNotification(false);
                 personalInfoFormik.handleSubmit();
               }}
-              className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${
-                lookupFields ||
+              className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields ||
                 loadingNotify ||
                 loading ||
-                personalInfoValidationSchema?.errors?.file
-                  ? "opacity-50 cursor-not-allowed"
-                  : ""
-              }`}
+                personalInfoFormik?.errors?.file
+                ? "opacity-50 cursor-not-allowed"
+                : ""
+                }`}
             >
               {loading ? <CircularProgressLoader /> : t("save")}
             </button>
 
             <button
-              // type="submit"
               name="saveNotify"
               disabled={
                 lookupFields ||
                 loadingSave ||
                 loading ||
-                personalInfoValidationSchema?.errors?.file
+                personalInfoFormik?.errors?.file
               }
               onClick={(e) => {
                 e.preventDefault();
@@ -623,14 +625,13 @@ export default function UploadTestReportForm({
                 setPushNotification(true);
                 personalInfoFormik.handleSubmit();
               }}
-              className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${
-                lookupFields ||
+              className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields ||
                 loadingSave ||
                 loading ||
-                personalInfoValidationSchema?.errors?.file
-                  ? "opacity-50 cursor-not-allowed"
-                  : ""
-              }`}
+                personalInfoFormik?.errors?.file
+                ? "opacity-50 cursor-not-allowed"
+                : ""
+                }`}
             >
               {loadingNotify ? (
                 <CircularProgressLoader color="green" />
