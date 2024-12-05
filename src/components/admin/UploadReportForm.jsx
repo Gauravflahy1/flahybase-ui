@@ -425,7 +425,7 @@ export default function UploadTestReportForm({
                       .slice(0, 10);
                   }}
                   disabled={lookupFields || disableInputs}
-                  className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
+                  className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none  ${lookupFields || disableInputs ? 'bg-[#efefef] border-[#efefef] text-gray-300 cursor-not-allowed' : 'bg-white border-inputBorder cursor-pointer'}`}
                   value={personalInfoFormik.values.contact}
                   onChange={personalInfoFormik.handleChange}
                   onBlur={personalInfoFormik.handleBlur}
@@ -503,8 +503,7 @@ export default function UploadTestReportForm({
                 options={gender}
                 value={personalInfoFormik.values.gender}
                 onChange={personalInfoFormik.handleChange}
-                onBlur={personalInfoFormik.handleBlur}
-              />
+                onBlur={personalInfoFormik.handleBlur}              />
               {personalInfoFormik.touched.gender &&
                 personalInfoFormik.errors.gender && (
                   <div className="text-red-500 text-xs font-medium mt-1">
@@ -513,7 +512,6 @@ export default function UploadTestReportForm({
                 )}
             </div>
             <div>
-              {/* <label className="block text-sm font-medium text-lightBlack pb-2">DOB</label> */}
               <InputField
                 type="date"
                 label={t("dob")}
@@ -523,7 +521,7 @@ export default function UploadTestReportForm({
                 value={personalInfoFormik.values.date_of_birth}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
-                className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
+                // className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
               />
 
               {personalInfoFormik.touched.date_of_birth &&

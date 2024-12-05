@@ -194,6 +194,10 @@ nav .menuItem {
   filter: grayscale(0);
 }
 @media (max-width: 1023px) {
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
   .admin-sidebar.sidebarClose {
     min-width: 0;
     width: 0;

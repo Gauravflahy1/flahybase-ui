@@ -215,6 +215,7 @@ export default function FlahyRecoveryReports() {
             onPageChange={handlePageChange}
             totalRecords={totalRecords}
             loading={loading}
+            pageSizeIndex={pageIndex}
           />
         </div>
       </div>

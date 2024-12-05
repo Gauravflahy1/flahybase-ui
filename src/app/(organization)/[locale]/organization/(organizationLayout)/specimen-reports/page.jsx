@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
 import storageUtils from "@/utils/functions/storageUtils";
@@ -11,27 +11,29 @@ import { downloadBlob } from "@/utils/functions/downloadFile";
 import { toast } from "react-toastify";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import { useTranslations } from "next-intl";
+import debounce from "@/utils/debounce";
 
 export default function PatientsPage() {
     const [data, setData] = useState([]);
-    // const [searchSpecimens, setSearchSpecimens] = useState("");
+    const [searchSpecimens, setSearchSpecimens] = useState("");
     const [loading, setLoading] = useState(false);
     const [pageSize, setPageSize] = useState(10);
     const [pageIndex, setPageIndex] = useState(1);
     const [totalRecords, setTotalRecords] = useState(0);
     const t = useTranslations("LAB.LAB_SPECIMEN_REPORT");
     const dashboardT = useTranslations("LAB.LAB_DASHBOARD");
+    const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
 
     useEffect(() => {
         fetchSpecimenReports();
-    }, [pageIndex, pageSize]);
+    }, [pageIndex, pageSize, debouncedSearchTerm]);
 
     const fetchSpecimenReports = async () => {
         setLoading(true);
         try {
             // const response = await labSpecimenReports();
             const response = await fetchWrapper(
-                `/api/report/report-list?page=${pageIndex}&limit=${pageSize}`
+                `/api/report/report-list?page=${pageIndex}&limit=${pageSize}&search=${searchSpecimens}`
             );
             setTotalRecords(response?.meta?.total ?? 0)
             setData(response?.data);
@@ -41,6 +43,13 @@ export default function PatientsPage() {
             setLoading(false)
         }
     };
+
+    const updateSearchTerm = useCallback(
+        debounce((term) => {
+            setDebouncedSearchTerm(term);
+        }, 500),
+        []
+    );
 
     const handlePageSizeChange = (newSize) => setPageSize(newSize);
 
@@ -90,6 +99,12 @@ export default function PatientsPage() {
         },
     ];
 
+    const handleSearchChange = (e) => {
+        setSearchSpecimens(e.target.value);
+        updateSearchTerm(e.target.value);
+        setPageIndex(1);
+    }
+
     // Filtered data based on search term
     // const filteredData = data && (data ?? []).filter((item) =>
     //     item?.first_name?.toLowerCase()?.includes(searchTerm.toLowerCase())
@@ -106,7 +121,7 @@ export default function PatientsPage() {
             <div className='p-4 bg-white rounded-lg min-h-[calc(100vh-232px)]'>
                 <div className='flex justify-end items-center mb-4'>
 
-                    {/* <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
+                    <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
                         <Image
                             src="/images/search.svg"
                             alt="search-icon"
@@ -117,23 +132,23 @@ export default function PatientsPage() {
                             type='text'
                             placeholder='Search phone no./flahy id'
                             value={searchSpecimens}
-                            onChange={(e) => setSearchSpecimens(e.target.value)}
+                            onChange={handleSearchChange}
                             className='w-full text-base pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-black'
                         />
-                    </div> */}
+                    </div>
 
                 </div>
                 <TableComponent
                     columns={specimenColumns}
                     data={data ?? []}
-                    // searchTerm={searchSpecimens}
+                    searchTerm={searchSpecimens}
                     showPagination={true}
                     loading={loading}
                     pageSize={pageSize}
                     totalRecords={totalRecords}
                     onPageSizeChange={handlePageSizeChange}
                     onPageChange={handlePageChange}
-
+                    pageSizeIndex={pageIndex}
                 />
             </div>
             {/* </div> */}
