@@ -15,7 +15,7 @@ import { localstorageKeys } from "@/utils/constants";
 
 export default function UserHeader() {
   const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
-  const [userType, setUserType] = useState();
+  const [userType, setUserType] = useState(null);
   const [unreadCount, setUnreadCount] = useState(0);
   const [notificationData, setNotificationData] = useState([]);
   const t = useTranslations("Header");
@@ -37,7 +37,7 @@ export default function UserHeader() {
 
   const handleAccountSettings = () => router.push(`/${userType}/my-account`);
 
-  useEffect(async () => {
+  useEffect(() => {
     const fetchNotifications = async () => {
       try {
         const notificationRequest = await fetchWrapper(
