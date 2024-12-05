@@ -11,7 +11,7 @@ export async function login(username, password, password_type) {
     body: JSON.stringify({ username, password, password_type }),
     headers: {
       "Content-Type": "application/json",
-      "device-token": deviceToken,
+      "device-token": deviceToken || "",
     },
   });
   return response;
