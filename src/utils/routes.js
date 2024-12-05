@@ -26,4 +26,9 @@ export const labRoutes = {
   verify2fa: "/organization/auth/verify",
   specimenReports: "/organization/specimen-reports",
   patients: "/organization/patients",
-}
+};
+
+export const publicRoutes = {
+  terms: "/terms-condition",
+  privacy: "/privacy-policy",
+};

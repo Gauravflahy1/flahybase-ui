@@ -100,5 +100,7 @@ export const config = {
     "/user/:path*",
     "/organization/:path*",
     "/auth/otp-verify",
+    "/terms-condition",
+    "/privacy-policy",
   ],
 };

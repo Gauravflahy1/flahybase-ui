@@ -15,7 +15,7 @@ import { localstorageKeys } from "@/utils/constants";
 
 export default function UserHeader() {
   const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
-  const [userType, setUserType] = useState();
+  const [userType, setUserType] = useState(null);
   const [unreadCount, setUnreadCount] = useState(0);
   const [notificationData, setNotificationData] = useState([]);
   const t = useTranslations("Header");
@@ -37,36 +37,35 @@ export default function UserHeader() {
 
   const handleAccountSettings = () => router.push(`/${userType}/my-account`);
 
-  useEffect(async () => {
-    try {
-      const notificationRequest = await fetchWrapper(
-        `${notifications.getNotification}`
-      );
-      if (notificationRequest && notificationRequest.data.data.length) {
-        const unreadMessages = notificationRequest.data.data.filter(
-          (message) => !message.isRead
+  useEffect(() => {
+    const fetchNotifications = async () => {
+      try {
+        const notificationRequest = await fetchWrapper(
+          `${notifications.getNotification}`
         );
-        if (unreadMessages.length) {
+        if (notificationRequest && notificationRequest.data.data.length) {
+          const unreadMessages = notificationRequest.data.data.filter(
+            (message) => !message.isRead
+          );
           setUnreadCount(unreadMessages.length);
+          setNotificationData(notificationRequest.data.data || []);
         }
-        setNotificationData(notificationRequest?.data?.data || []);
+      } catch (e) {
+        console.error("Error fetching notifications:", e);
       }
-    } catch (e) {
-      console.log({ e });
-    }
+    };
+
+    fetchNotifications();
   }, []);
 
-  const readNotifications = async () =>
-    await fetchWrapper(notifications.readNotification);
+  const handleRouting = () => {
+    router.push("/");
+  };
 
   return (
     <>
       <header className="flex justify-between items-center bg-white px-5 py-3">
-        <div
-          onClick={() => {
-            router.push("/");
-          }}
-        >
+        <div onClick={handleRouting}>
           <Image
             src="/images/flahybase-logo.svg"
             alt="FashyBase"

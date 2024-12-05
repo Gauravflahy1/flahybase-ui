@@ -170,7 +170,9 @@ export default function FlahyRecoveryReports() {
 
   return (
     <div className="p-4">
-      <HeaderWithBackButton heading={t("LAB_DASHBOARD.flahyRecoveryReports")} />
+      <HeaderWithBackButton
+        heading={t("LAB.LAB_DASHBOARD.flahyRecoveryReports")}
+      />
       <div className="bg-white p-4  rounded min-h-[calc(100vh-197px)]">
         <div className="flex gap-4 items-center bg-white mb-4 text-black justify-between">
           <div className="flex gap-3 items-center bg-white rounded  text-black">
