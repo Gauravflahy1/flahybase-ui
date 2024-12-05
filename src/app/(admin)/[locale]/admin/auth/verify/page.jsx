@@ -10,7 +10,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
-import { isValidNumber } from "@/utils/regex";
+import { addSpacesToText, isValidNumber } from "@/utils/regex";
 import { useAppContext } from "@/context";
 
 const Verift2fa = () => {
