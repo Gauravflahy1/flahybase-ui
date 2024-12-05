@@ -28,6 +28,14 @@ export const AppContextWrapper = ({ children }) => {
         if (authData.authSecret) sessionStorage.setItem('authSecret', authData.authSecret);
         if (authData.qrCodeDataUrl) sessionStorage.setItem('qrCodeDataUrl', authData.qrCodeDataUrl);
         if (authData.email) sessionStorage.setItem('email', authData.email);
+
+        // If authData is empty, clear everything
+        if (Object.keys(authData).length === 0) {
+            sessionStorage.removeItem('authSecret');
+            sessionStorage.removeItem('qrCodeDataUrl');
+            sessionStorage.removeItem('email');
+        }
+
     }, [authData.authSecret, authData.qrCodeDataUrl, authData.email]);
 
     return (
