@@ -14,7 +14,7 @@ import { useTranslations } from "next-intl";
 import { usePathname, useRouter } from "next/navigation";
 import dayjs from "dayjs";
 import { labRoutes } from "@/utils/routes";
-import { isValidNumber } from "@/utils/regex";
+import { isValidNumber, noSpacesRegex } from "@/utils/regex";
 
 export default function AddFlahyRecoveryOrder({ onClose }) {
   const [cancerTypes, setCancerTypes] = useState([]);
@@ -119,6 +119,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
           first_name: response.data.first_name || "",
           middle_name: response.data.middle_name || "",
           last_name: response.data.last_name || "",
+          contact: response.data.contact || "",
           cancer_id: "",
           email: response.data.email || "",
           gender: response.data.gender || "",
