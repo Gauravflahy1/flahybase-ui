@@ -69,7 +69,7 @@ const Verify2fa = () => {
 
   return (
     <div className="flex h-screen items-center justify-center bg-[url('/images/auth-bg.svg')] bg-cover bg-center bg-no-repeat">
-      <div className="rounded-xl px-8 py-10 w-[calc(100%-30px)] max-w-[487px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
+      <div className="rounded-xl px-8 py-10 w-[calc(100%-30px)] max-h-[80vh] overflow-y-auto ax-w-[487px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
         {/* Header */}
         <h2 className="text-xl font-semibold mb-2">{t("heading")}</h2>
         {authData.qrCodeDataUrl && (
@@ -86,7 +86,7 @@ const Verify2fa = () => {
         {/* QR Code Section */}
         <div className="flex items-center justify-center mb-2">
           {authData.qrCodeDataUrl && (
-            <Image src={authData.qrCodeDataUrl} alt="QR Code" width={200} height={200} />
+            <Image src={authData.qrCodeDataUrl} alt="QR Code" width={200} height={200} className="w-[150px] h-[150px] m-auto sm:w-[200px] sm:h-[200px] border-2 border-textGray" />
           )}
         </div>
 
@@ -134,6 +134,7 @@ const Verify2fa = () => {
                   onClick={handleCopyCode}
                 >
                   <Image
+                    className="min-w-[25px]"
                     width={25}
                     height={25}
                     src="/copy.svg"
