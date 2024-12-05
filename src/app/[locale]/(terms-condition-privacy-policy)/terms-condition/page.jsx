@@ -26,9 +26,13 @@ const page = () => {
               1. Introduction
             </h2>
             <p className="text-gray-700 leading-relaxed">
-              Welcome to <strong>FlahyRecovery</strong>. By accessing or using
-              our services, you agree to be bound by the following terms and
-              conditions. Please read them carefully.
+              Welcome to{" "}
+              <a href={"/"}>
+                {" "}
+                <strong className="text-primary">FlahyRecovery</strong>
+              </a>{" "}
+              . By accessing or using our services, you agree to be bound by the
+              following terms and conditions. Please read them carefully.
             </p>
           </section>
 
@@ -54,7 +58,11 @@ const page = () => {
             <p className="text-gray-700 leading-relaxed">
               All content, trademarks, and data on this website, including text,
               graphics, logos, and software, are the intellectual property of{" "}
-              <strong>flahyRecovery</strong>.
+              <a href={"/"}>
+                {" "}
+                <strong className="text-primary">flahyRecovery</strong>
+              </a>{" "}
+              .
             </p>
           </section>
 
@@ -79,9 +87,9 @@ const page = () => {
               5. Limitation of Liability
             </h2>
             <p className="text-gray-700 leading-relaxed">
-              <strong>Flahyrecovery</strong> will not be held liable for any
-              direct, indirect, incidental, or consequential damages arising
-              from the use of our services.
+              <strong>Flahy</strong> will not be held liable for any direct,
+              indirect, incidental, or consequential damages arising from the
+              use of our services.
             </p>
           </section>
 
@@ -117,7 +125,7 @@ const page = () => {
                   "contact@flahybase.com"
                 }`}
               >
-                <strong>{`${
+                <strong className="text-primary">{`${
                   process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL ||
                   "contact@flahybase.com"
                 }`}</strong>

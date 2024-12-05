@@ -24,9 +24,13 @@ const page = () => {
               1. Introduction
             </h2>
             <p className="text-gray-700 leading-relaxed">
-              At <strong>Flahyrecovery</strong>, your privacy is our priority.
-              This Privacy Policy explains how we handle your personal
-              information when you use our services.
+              At{" "}
+              <a href={"/"}>
+                {" "}
+                <strong className="text-primary">FlahyRecovery</strong>
+              </a>{" "}
+              , your privacy is our priority. This Privacy Policy explains how
+              we handle your personal information when you use our services.
             </p>
           </section>
 
@@ -120,7 +124,7 @@ const page = () => {
                   "contact@flahybase.com"
                 }`}
               >
-                <strong>{`${
+                <strong className="text-primary">{`${
                   process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL ||
                   "contact@flahybase.com"
                 }`}</strong>
