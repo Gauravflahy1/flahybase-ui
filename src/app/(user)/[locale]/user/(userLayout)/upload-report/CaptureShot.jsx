@@ -72,45 +72,61 @@ const CaptureShot = ({ setImage, image }) => {
     const file = event.target.files[0];
     if (file) {
       const imageUrl = URL.createObjectURL(file);
-      try {
-        setLoading(true);
-        let formData = new FormData();
-        if (imageSizeInMB > imageMaxSize) {
-          toast.error(
-            t("patientModule.fileSizeExceeds", {
-              imageMaxSize: imageMaxSize,
-            })
-          );
-          return;
-        }
-        formData.append("file", file);
-        setLoading(true);
-        await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL}${patientApiRoutes.uploadReport}`,
-          {
-            method: "POST",
-            body: formData,
-            headers: {
-              Authorization: `Bearer ${getCookieInClient(
-                localstorageKeys.token
-              )}`,
-            },
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        const base64String = e.target.result; // This is the Base64 string
+        setImage(base64String);
+        try {
+          setLoading(true);
+          let formData = new FormData();
+          const stringLength =
+            base64String.length - "data:image/jpeg;base64,".length;
+          const sizeInBytes =
+            4 * Math.ceil(stringLength / 3) * 0.5624896334383812;
+          const sizeInMb = sizeInBytes / 1000000;
+          if (sizeInMb > imageMaxSize) {
+            toast.error(
+              t("patientModule.fileSizeExceeds", {
+                imageMaxSize: imageMaxSize,
+              })
+            );
+            return;
           }
-        )
-          .then(async (res) => {
-            const result = await res.json();
-            if (result) {
-              toast.success(result.message);
+          formData.append("file", base64String);
+          setLoading(true);
+          await fetch(
+            `${process.env.NEXT_PUBLIC_API_URL}${patientApiRoutes.uploadReport}`,
+            {
+              method: "POST",
+              body: formData,
+              headers: {
+                Authorization: `Bearer ${getCookieInClient(
+                  localstorageKeys.token
+                )}`,
+              },
             }
-          })
-          .catch((err) => {
-            console.log({ error: err });
-          });
-      } catch (e) {
-        console.log("error Found : ", e);
-      } finally {
-        setLoading(false);
-      }
+          )
+            .then(async (res) => {
+              const result = await res.json();
+              if (result) {
+                toast.success(result.message);
+              }
+            })
+            .catch((err) => {
+              console.log({ error: err });
+            });
+        } catch (e) {
+          console.log("error Found : ", e);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      reader.onerror = (error) => {
+        console.error("Error reading file as Base64: ", error);
+      };
+
+      reader.readAsDataURL(file); // Converts the file to a Base64 string
     }
   };
 
