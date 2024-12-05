@@ -167,7 +167,7 @@ export default function TableComponent({
             <button
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 0}
-              className="next-prev bg-gray rounded-md h-10 w-10 flex justify-center items-center cursor-pointer hover:bg-primary"
+              className={`next-prev bg-gray rounded-md h-10 w-10 flex justify-center items-center ${currentPage === 0 ? "" : "cursor-pointer hover:bg-primary"}`}
             >
               <Image
                 className="invert grayscale hover:filter-none cursor-pointer"
@@ -199,7 +199,7 @@ export default function TableComponent({
             <button
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === totalPages - 1}
-              className="next-prev bg-gray rounded-md h-10 w-10 flex justify-center items-center cursor-pointer hover:bg-primary"
+              className={`next-prev bg-gray rounded-md h-10 w-10 flex justify-center items-center ${currentPage === totalPages - 1 ? "" :'cursor-pointer hover:bg-primary'}`}
             >
               <Image
                 className="invert grayscale hover:filter-none cursor-pointer"
