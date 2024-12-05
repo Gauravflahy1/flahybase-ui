@@ -277,7 +277,7 @@ export default function AllPatientsReport() {
             showPagination={true}
             totalRecords={totalRecords}
             loading={loading}
-            pageIndexx={pageIndex}
+            pageSizeIndex={pageIndex}
           />
         </div>
       </div>

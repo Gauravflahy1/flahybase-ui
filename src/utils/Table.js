@@ -16,14 +16,14 @@ export default function TableComponent({
   onPageChange, // Handler to notify parent of page change
   totalRecords, // Total number of records passed from the parent
   loading = true,
-  pageIndexx = 1,
+  pageSizeIndex = 1,
 }) {
   const t = useTranslations("TableComponent");
   const [currentPage, setCurrentPage] = useState(0);
 
   useEffect(() => {
-    setCurrentPage(pageIndexx - 1)
-  }, [pageIndexx])
+    setCurrentPage(pageSizeIndex - 1)
+  }, [pageSizeIndex])
 
   // Apply search filter
   const filteredData = useMemo(() => {

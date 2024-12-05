@@ -230,7 +230,7 @@ export default function PatientsList() {
             showPagination={true}
             loading={loading}
             totalRecords={totalRecords}
-            pageIndexx={pageIndex}
+            pageSizeIndex={pageIndex}
           />
         </div>
       </div>
