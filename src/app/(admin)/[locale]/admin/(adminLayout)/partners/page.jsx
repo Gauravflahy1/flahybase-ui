@@ -217,6 +217,7 @@ export default function PatientsList() {
           onPageChange={handlePageChange}
           totalRecords={totalRecords}
           loading={loading}
+          pageSizeIndex={pageIndex}
         />
       </div>
       <Modal show={!!partnerId} onClose={() => setPartnerId(null)}>

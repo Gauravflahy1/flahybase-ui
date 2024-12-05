@@ -229,6 +229,7 @@ export default function MyData() {
             onPageChange={handlePageChange}
             totalRecords={totalRecords}
             loading={loading}
+            pageSizeIndex={pageIndex}
           />
         </div>
       </div>

@@ -11,6 +11,7 @@ import { useDeviceType } from "@/hooks/useDeviceType";
 import eyeClosedIcon from "@/ui/icons/eyeClosedIcon.svg";
 import eyeOpenIcon from "@/ui/icons/eyeOpenIcon.svg";
 import Image from "next/image";
+import { handleLogout } from "@/utils/functions/helperFunctions";
 
 export default function ChangePassword() {
   const t = useTranslations("AdminAccountSettings");
@@ -46,6 +47,7 @@ export default function ChangePassword() {
           // Reset form after successful update password
           toast.success(response.message);
           formik.resetForm();
+          handleLogout();
         }
 
         // Reset form
@@ -87,7 +89,7 @@ export default function ChangePassword() {
         {!isSmallDevice && <div></div>}
 
         <InputField
-          name="new_password"
+          name="newPassword"
           type={newPasswordVisible ? "text" : "password"}
           label={t("ChangePassword.newPasswordPlaceholder")}
           placeholder={t("ChangePassword.newPasswordPlaceholder")}
@@ -104,7 +106,7 @@ export default function ChangePassword() {
           )}
         />
         <InputField
-          name="confirm_password"
+          name="confirmPassword"
           type={confirmNewPasswordVisible ? "text" : "password"}
           label={t("ChangePassword.confirmPasswordPlaceholder")}
           placeholder={t("ChangePassword.confirmPasswordPlaceholder")}
