@@ -592,8 +592,7 @@ export default function UploadTestReportForm({
               disabled={
                 lookupFields ||
                 loadingNotify ||
-                loading ||
-                personalInfoFormik?.errors?.file
+                loading 
               }
               onClick={(e) => {
                 e.preventDefault();
@@ -602,33 +601,31 @@ export default function UploadTestReportForm({
               }}
               className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields ||
                 loadingNotify ||
-                loading ||
-                personalInfoFormik?.errors?.file
+                loading 
                 ? "opacity-50 cursor-not-allowed"
                 : ""
                 }`}
             >
               {loading ? <CircularProgressLoader /> : t("save")}
             </button>
-
             <button
               name="saveNotify"
               disabled={
                 lookupFields ||
                 loadingSave ||
-                loading ||
-                personalInfoFormik?.errors?.file
+                loading 
               }
               onClick={(e) => {
                 e.preventDefault();
-                setLoadingSave(true);
+                if (Object.keys(personalInfoFormik.errors).length === 0) {
+                  setLoadingSave(true);
+                }
                 setPushNotification(true);
                 personalInfoFormik.handleSubmit();
               }}
               className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields ||
                 loadingSave ||
-                loading ||
-                personalInfoFormik?.errors?.file
+                loading 
                 ? "opacity-50 cursor-not-allowed"
                 : ""
                 }`}
