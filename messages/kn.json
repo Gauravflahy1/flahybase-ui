@@ -1,92 +1,450 @@
-{"patientModule": {
-    "download": "ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
-    "delete": "ಅಳಿಸಿ",
-    "clickToCapture": "ರಿಪೋರ್ಟ್ ಸೆರೆಹಿಡಿಯಲು ಕ್ಲಿಕ್ ಮಾಡಿ",
-    "upload": "ಅಪ್‌ಲೋಡ್ ಮಾಡಿ",
-    "checkCameraPermission": "ಕ್ಯಾಮೆರಾ ಅನುಮತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ",
-    "somethingWentWrong": "ಏನೋ ತಪ್ಪಾಗಿದೆ",
-    "openCameraToClick": "ಕ್ಲಿಕ್ ಮಾಡಲು ಕ್ಯಾಮೆರಾ ತೆರೆಯಿರಿ <br/> ಮತ್ತು ರಿಪೋರ್ಟ್‌ಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ",
-    "noDataYet": "ನೀವು ಇನ್ನೂ ಯಾವುದೇ ಡೇಟಾವನ್ನು ಸೇರಿಸಿಲ್ಲ, ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಇಲ್ಲಿ ಕ್ಲಿಕ್ ಮಾಡಿ",
-    "dropFilesHere": "ನಿಮ್ಮ ಫೈಲ್‌ಗಳನ್ನು ಇಲ್ಲಿ <br /> ಬಿಡಿ ಅಥವಾ ಬ್ರೌಸ್ ಮಾಡಿ",
-    "uploadReport": "ರಿಪೋರ್ಟ್ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ",
-    "AddNewReport": "ಹೊಸ ರಿಪೋರ್ಟ್ ಸೇರಿಸಿ",
-    "reportDownloadedSuccessfully": "ರಿಪೋರ್ಟ್ ಯಶಸ್ವಿಯಾಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗಿದೆ!",
-    "enterLoginDetails": "ರೋಗಿ ಪ್ಯಾನೆಲ್‌ ಪ್ರವೇಶಿಸಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ ಲಾಗಿನ್ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ.",
-    "continue": "ಮುಂದುವರಿಸಿ",
-    "reportId": "ರಿಪೋರ್ಟ್ ಐಡಿ",
-    "phoneNumber": "ಫೋನ್ ಸಂಖ್ಯೆ",
-    "enterReportId": "ರಿಪೋರ್ಟ್ ಐಡಿ / ಫೋನ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ",
-    "reportIdRequired": "ರಿಪೋರ್ಟ್ ಐಡಿ ಅಥವಾ ಫೋನ್ ಸಂಖ್ಯೆ ಅಗತ್ಯವಿದೆ",
-    "enterOtp": "OTP ನಮೂದಿಸಿ",
-    "enterPhoneNumber": "ದಯವಿಟ್ಟು ಫೋನ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.",
-    "enterValidNumber": "ದಯವಿಟ್ಟು ಮಾನ್ಯ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ. ಇದರಲ್ಲಿ ಕನಿಷ್ಠ {number} ಅಂಕೆಗಳು ಇರಬೇಕು.",
-    "checktermAndCondition": "ಮುಂದುವರಿಯಲು ದಯವಿಟ್ಟು ನಿಯಮ ಮತ್ತು ಶರತ್ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ."
+{
+ "Blog": {
+  "title": "ನಮ್ಮ ಬ್ಲಾಗ್‌ಗೆ ಸ್ವಾಗತ",
+  "description": "ನಮ್ಮ ತಾಜಾ ಸುದ್ದಿಗಳೊಂದಿಗೆ ಅಪ್‌ಡೇಟ್ ಆಗಿ."
+},
+"common": {
+  "deleteModal": {
+    "message": "ನೀವು ಈ {name} ಅನ್ನು ನಿಜವಾಗಿಯೂ ಅಳಿಸಲು ಇಚ್ಛಿಸುವುದೇ? ಈ ಕ್ರಮವನ್ನು ಹಿಂತಿರುಗಿಸಲಾಗುವುದಿಲ್ಲ.",
+    "title": "ನೀವು ಖಚಿತವೇ?",
+    "cancelButton": "ರದ್ದುಗೊಳಿಸಿ",
+    "okButton": "ಒಪ್ಪಿಗೆ"
   },
-  "LAB": {
-    "COMMON": {},
-    "LOGIN": {
-      "WELCOME": "ಸ್ವಾಗತ",
-      "LOGIN_TO_LAB_TEXT": "ಲ್ಯಾಬ್ ವೃತ್ತಿಪರ ಖಾತೆಗೆ ಲಾಗಿನ್ ಮಾಡಿ"
+  "actionButtons": {
+    "delete": "ಅಳಿಸಿ",
+    "share": "ಹಂಚಿಕೊಳ್ಳಿ",
+    "download": "ಡೌನ್ಲೋಡ್ ಮಾಡಿ"
+  },
+  "selectText": "ಆಯ್ಕೆಮಾಡಿ"
+},
+"notification": {
+  "title": "ಅಧಿಸೂಚನೆ"
+},
+"responses": {
+  "success": {
+    "loginSuccesful": "ಪರಿಶೀಲನೆ ಯಶಸ್ವಿ",
+    "verifySuccesful": "ಲಾಗಿನ್ ಯಶಸ್ವಿ",
+    "reportDownload": "ರಿಪೋರ್ಟ್ ಯಶಸ್ವಿಯಾಗಿ ಡೌನ್ಲೋಡ್ ಮಾಡಲಾಗಿದೆ!",
+    "reportUpload": "ರಿಪೋರ್ಟ್ ಯಶಸ್ವಿಯಾಗಿ ಅಪ್ಲೋಡ್ ಮಾಡಲಾಗಿದೆ!",
+    "reportOpen": "ರಿಪೋರ್ಟ್ ಯಶಸ್ವಿಯಾಗಿ ತೆರೆಯಲಾಗಿದೆ!",
+    "deleted": "{name} ಯಶಸ್ವಿಯಾಗಿ ಅಳಿಸಲಾಗಿದೆ!"
+  },
+  "error": {
+    "failedDownloadReport": "ರಿಪೋರ್ಟ್ ಡೌನ್ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ.",
+    "failedOpenReport": "ರಿಪೋರ್ಟ್ ತೆರೆಯಲು ವಿಫಲವಾಗಿದೆ.",
+    "failedDelete": "ಅಳಿಸಲು ವಿಫಲವಾಗಿದೆ.",
+    "catchError": "ಅನುರೋಧದಲ್ಲಿ ದೋಷ:"
+  }
+},
+"LanguageSwitch": {
+  "name": "ಭಾಷೆ"
+},
+"Header": {
+  "orderText": "ಫ್ಲಾಹಿ ರಿಕವರಿ ಆರ್ಡರ್",
+  "reportText": "ರಿಪೋರ್ಟ್ ಅಪ್ಲೋಡ್ ಮಾಡಿ",
+  "accountSettings": "ಖಾತೆ ಸೆಟ್ಟಿಂಗ್ಗಳು",
+  "logout": "ಲಾಗ್ಆ웃್"
+},
+"TableComponent": {
+  "show": "ದರ್ಶಿಸು",
+  "entries": "ಪ್ರವೇಶಗಳು",
+  "noDataFound": "ಯಾವುದೇ ಡೇಟಾ ದೊರಕಲಿಲ್ಲ."
+},
+"AdminSidebarOptions": {
+  "dashboardTitle": "ಡ್ಯಾಶ್ಬೋರ್ಡ್",
+  "reportsTitle": "ರಿಪೋರ್ಟ್ಗಳು",
+  "patientsTitle": "ರೋಗಿಗಳು",
+  "partnersTitle": "ವಾಣಿಜ್ಯ ಸಹಭಾಗಿಗಳು",
+  "specimenReportTitle": "ನಮೂನಾ ರಿಪೋರ್ಟ್ಗಳು"
+},"AdminLogin": {
+  "welcomeText1": "ಸ್ವಾಗತ",
+  "welcomeText2": "ಆಡ್ಮಿನ್ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ",
+  "heading": "ಆಡ್ಮಿನ್ ಪ್ಯಾನೆಲ್‌ಗೆ ಪ್ರವೇಶಿಸಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ ಲಾಗಿನ್ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ.",
+  "emailLabel": "ಇಮೇಲ್",
+  "passwordLabel": "ಪಾಸ್ವರ್ಡ್",
+  "loginButtonText": "ಲಾಗಿನ್",
+  "validations": {
+    "email": {
+      "required": "ಇಮೇಲ್ ಅಗತ್ಯವಿದೆ",
+      "invalid": "ಅಮಾನ್ಯ ಇಮೇಲ್ ವಿಳಾಸ",
+      "noTrimmedSpaces": "ಇಮೇಲ್‌ನಲ್ಲಿ ಪ್ರಾರಂಭ ಅಥವಾ ಅಂತ್ಯವಾದ ಖಾಲಿ ಜಾಗಗಳನ್ನು ಇರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ"
     },
-    "VERIFY_2FA": {
-      "HEADING": "ಎರಡುಕಾರಕ ಪ್ರಾಮಾಣೀಕರಣವನ್ನು ಪರಿಶೀಲಿಸಿ",
-      "ENTER_2FA_CODE_TEXT": "ದಯವಿಟ್ಟು ಕೋಡ್ ನಮೂದಿಸಿ",
-      "ENTER_CODE_PLACEHOLDER": "ಕೋಡ್ ನಮೂದಿಸಿ",
-      "BUTTON_TEXT_CONTINUE": "ಮುಂದುವರಿಸಿ"
-    },
-    "LAB_DASHBOARD": {
-      "dashboard": "ಡ್ಯಾಶ್ಬೋರ್ಡ್",
-      "orderAddedToday": "ಇಂದು ಆರ್ಡರ್ ಸೇರಿಸಲಾಗಿದೆ",
-      "flahyRecoveryReports": "ಫ್ಲಾಹಿ ಪುನಃಪ್ರಾಪ್ತಿ ವರದಿಗಳು",
-      "patients": "ರೋಗಿಗಳು",
-      "latestReadyReports": "ಇತ್ತೀಚಿನ ತಯಾರಾದ ವರದಿಗಳು",
-      "pendingReports": "ಬಾಕಿ ಇರುವ ವರದಿಗಳು",
-      "downloadReport": "ವರದಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
-      "LATEST_READY_REPORTS": {
-        "name": "ಹೆಸರು",
-        "sourceID": "ಮೂಲ ಐಡಿ",
-        "specimenID": "ನಮೂನೆಯ ಐಡಿ",
-        "date": "ದಿನಾಂಕ",
-        "action": "ಕ್ರಿಯೆ"
-      },
-      "PENDING_REPORTS": {
-        "name": "ಹೆಸರು",
-        "sourceID": "ಮೂಲ ಐಡಿ",
-        "specimenID": "ನಮೂನೆಯ ಐಡಿ",
-        "date": "ದಿನಾಂಕ",
-        "action": "ಕ್ರಿಯೆ"
-      }
-    },
-    "LAB_PATIENT": {
-      "patients": "ರೋಗಿಗಳು",
-      "phoneNumber": "ಫೋನ್ ಸಂಖ್ಯೆ",
+    "password": {
+      "required": "ಪಾಸ್ವರ್ಡ್ ಅಗತ್ಯವಿದೆ",
+      "minLength": "ಪಾಸ್ವರ್ಡ್ ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳನ್ನು ಹೊಂದಿರಬೇಕು",
+      "noTrimmedSpaces": "ಪಾಸ್ವರ್ಡ್‌ನಲ್ಲಿ ಪ್ರಾರಂಭ ಅಥವಾ ಅಂತ್ಯವಾದ ಖಾಲಿ ಜಾಗಗಳನ್ನು ಇರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ",
+      "incorrectpassword": "ತಪ್ಪಾದ ಪಾಸ್ವರ್ಡ್"
+    }
+  }
+},
+"AdminVerify2FA-QR": {
+  "heading": "ಎರಡು-ಕಾರಕ ಪ್ರಮಾಣೀಕರಣವನ್ನು ಪರಿಶೀಲಿಸಿ",
+  "scanQRText": "ಪ್ರಮಾಣೀಕರಣ ಆಪ್ ಅನ್ನು ಬಳಸಿಕೊಂಡು <googleAuthenticator>ಗೂಗಲ್ ಆಥೆಂಟಿಕೇಟರ್</googleAuthenticator>, <microsoftAuthenticator>ಮೈಕ್ರೋಸಾಫ್ಟ್ ಆಥೆಂಟಿಕೇಟರ್</microsoftAuthenticator>, <authyAuthenticator>ಆಥಿ</authyAuthenticator> ಅಥವಾ <iPasswordAuthenticator>ಐಪಾಸ್‌ವರ್ಡ್</iPasswordAuthenticator> ಈ QR ಕೋಡ್ ಅನ್ನು სკ್ಯಾನ್ ಮಾಡಿ, ಇದು ನೀವು ಕೆಳಗಿನ ಕೋಡ್ ಅನ್ನು ನಮೂದಿಸಲು 6 ಅಂಕಗಳನ್ನು ಉತ್ಪತ್ತಿ ಮಾಡುತ್ತದೆ.",
+  "codeLabel": "ಆಥೆಂಟಿಕೇಟರ್‌ನಿಂದ 6-ಅಂಕಗಳ ಕೋಡ್ ಅನ್ನು ನಮೂದಿಸಿ.",
+  "placeholder": "ಕೋಡ್ ನಮೂದಿಸಿ",
+  "buttonText": "ಮುಂದುವರೆಯಿರಿ",
+  "scanNotWorking": "ಸ್ಕ್ಯಾನ್ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿಲ್ಲ?",
+  "copyAuthKey": "ಈ ಕೋಡ್ ಕೀವನ್ನು ನಕಲಿಸಿ ಮತ್ತು ಅದನ್ನು ನಿಮ್ಮ ಆಥೆಂಟಿಕೇಶನ್ ಆಪ್ನಲ್ಲಿ ಕೈಯಿಂದ ನಮೂದಿಸಿ",
+  "copyCode": "ಕೋಡ್ ನಕಲಿಸಿ",
+  "codeRequired": "ಕೋಡ್ ಅಗತ್ಯವಿದೆ."
+},
+"AdminDashboard": {
+  "patientsTitle": "ರೋಗಿಗಳು",
+  "reportsTitle": "ಫ್ಲಾಹಿ ರಿಕವರಿ ವರದಿಗಳು",
+  "partnersTitle": "ವಾಣಿಜ್ಯ ಪಾಲುದಾರರು",
+  "specimenTodayTitle": "ಇಂದು ಸಂಗ್ರಹಿಸಿದ ಮಾದರಿಗಳು",
+  "specimensTableheading": "ಹೊಸ ಮಾದರಿಗಳು",
+  "reportsTableHeading": "ಹೊಸ ಅಪ್ಲೋಡ್ ಮಾಡಲಾದ ಪರೀಕ್ಷಾ ವರದಿಗಳು",
+  "searchText": "ಹುಡುಕು",
+  "reportText": "ವರದಿ ಅಪ್ಲೋಡ್ ಮಾಡಿ",
+  "specimenColumns": {
+    "name": "ಹೆಸರು",
+    "phoneNumber": "ಫೋನ್ ನಂಬರ್",
+    "date": "ತಾರೀಕು",
+    "customerFlahyID": "ಗ್ರಾಹಕ/ಫ್ಲಾಹಿ ಐಡಿ",
+    "specimenID": "ಮಾದರಿ ಐಡಿ",
+    "action": "ಕ್ರಿಯಾ"
+  },
+  "latestReportsColumns": {
+    "reports": "ವರದಿಗಳು",
+    "date": "ತಾರೀಕು",
+    "customerFlahyID": "ಗ್ರಾಹಕ/ಫ್ಲಾಹಿ ಐಡಿ",
+    "specimenID": "ಮಾದರಿ ಐಡಿ",
+    "action": "ಕ್ರಿಯಾ"
+  }
+},
+"AdminPatients": {
+  "heading": "ಎಲ್ಲಾ ರೋಗಿಗಳು",
+  "addPatient": "ರೋಗಿಯನ್ನು ಸೇರಿಸಿ",
+  "searchPatientText": "ಫ್ಲಾಹಿ ಐಡಿ ಹುಡುಕು",
+  "selectOptions": {
+    "currentWeek": "ಈ ವಾರ",
+    "previousWeek": "ಹಿಂದಿನ ವಾರ",
+    "currentMonth": "ಈ ತಿಂಗಳು"
+  },
+  "AdminPatientsTableColumns": {
+    "name": "ಹೆಸರು",
+    "joinedDate": "ಸೇರಿದ ದಿನಾಂಕ",
+    "customerFlahyID": "ಗ್ರಾಹಕ/ಫ್ಲಾಹಿ ಐಡಿ",
+    "phone": "ಫೋನ್ ನಂಬರ್",
+    "dob": "ಹುಟ್ಟಿದ ದಿನಾಂಕ",
+    "gender": "ಲಿಂಗ",
+    "reports": "ವರದಿಗಳು",
+    "action": "ಕ್ರಿಯಾ"
+  }
+},
+"AdminReports": {
+  "heading": "ಎಲ್ಲಾ ರೋಗಿಗಳ ವರದಿಗಳು",
+  "selectOptions": {
+    "currentWeek": "ಈ ವಾರ",
+    "previousWeek": "ಹಿಂದಿನ ವಾರ",
+    "currentMonth": "ಈ ತಿಂಗಳು"
+  },
+  "searchReportText": "ಮಾದರಿ ಐಡಿ ಹುಡುಕು"
+},
+"AdminPartners": {
+  "heading": "ಎಲ್ಲಾ ವಾಣಿಜ್ಯ ಪಾಲುದಾರರು",
+  "selectOptions": {
+    "currentWeek": "ಈ ವಾರ",
+    "previousWeek": "ಹಿಂದಿನ ವಾರ",
+    "currentMonth": "ಈ ತಿಂಗಳು"
+  },
+  "searchPartnersText": "ಫೋನ್ ನಂಬರ್ ಹುಡುಕು",
+  "addNewpartnerButtonText": "ಹೊಸ ಪಾಲುದಾರರನ್ನು ಸೇರಿಸಿ",
+  "AdminPartnersTableColumns": {
+    "partner": "ಪಾಲುದಾರ",
+    "patients": "ರೋಗಿಗಳು",
+    "phone": "ಫೋನ್ ನಂಬರ್",
+    "email": "ಇಮೇಲ್",
+    "location": "ಸ್ಥಳ",
+    "action": "ಕ್ರಿಯಾ"
+  }
+},
+"AdminAccountSettings": {
+  "heading": "ಖಾತೆ ಸೆಟ್ಟಿಂಗ್ಗಳು",
+  "Profile": {
+    "heading": "ಪ್ರೊಫೈಲ್",
+    "namePlaceholder": "ಹೆಸರು ನಮೂದಿಸಿ",
+    "phonePlaceholder": "ಫೋನ್ ನಂಬರ್ ನಮೂದಿಸಿ",
+    "emailPlaceholder": "ಇಮೇಲ್ ನಮೂದಿಸಿ",
+    "saveButton": "ಉಳಿಸಿ",
+    "form": {
       "name": "ಹೆಸರು",
-      "flahyID": "ಗ್ರಾಹಕ/ಫ್ಲಾಹಿ ಐಡಿ",
-      "date": "ದಿನಾಂಕ",
-      "action": "ಕ್ರಿಯೆ"
+      "nameError": "ಹೆಸರಿನಲ್ಲಿ ವಿಶೇಷ ಚಿಹ್ನೆಗಳು ಅಥವಾ ಖಾಲಿ ಜಾಗಗಳು ಇರಬಾರದು",
+      "nameRequired": "ಹೆಸರು ಅಗತ್ಯವಿದೆ",
+      "phone": "ಫೋನ್ ನಂಬರ್",
+      "phoneError": "ಫೋನ್ ಸಂಖ್ಯೆ ಸಂಖ್ಯೆಯಾಗಿ ಇರಬೇಕು",
+      "phoneRequired": "ಫೋನ್ ಅಗತ್ಯವಿದೆ",
+      "email": "ಇಮೇಲ್",
+      "emailError": "ಅಮಾನ್ಯ ಇಮೇಲ್ ವಿಳಾಸ",
+      "emailRequired": "ಇಮೇಲ್ ಅಗತ್ಯವಿದೆ"
+    }
+  },
+  "ChangePassword": {
+    "heading": "ಪಾಸ್ವರ್ಡ್ ಬದಲಾಯಿಸಿ",
+    "currentPasswordPlaceholder": "ಪ್ರಸ್ತುತ ಪಾಸ್ವರ್ಡ್",
+    "confirmPasswordPlaceholder": "ಪಾಸ್ವರ್ಡ್ ದೃಢೀಕರಿಸಿ",
+    "newPasswordPlaceholder": "ಹೊಸ ಪಾಸ್ವರ್ಡ್",
+    "changePasswordButton": "ಪಾಸ್ವರ್ಡ್ ಬದಲಾಯಿಸಿ",
+    "form": {
+      "currentPasswordRequired": "ಪ್ರಸ್ತುತ ಪಾಸ್ವರ್ಡ್ ಅಗತ್ಯವಿದೆ",
+      "currentPasswordNoSpaces": "ಪ್ರಸ್ತುತ ಪಾಸ್ವರ್ಡ್ ನಲ್ಲಿ ಖಾಲಿ ಜಾಗಗಳು ಇರಬಾರದು",
+      "passwordLength": "ಪಾಸ್ವರ್ಡ್ ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳನ್ನು ಹೊಂದಿರಬೇಕು",
+      "newPasswordRequired": "ಹೊಸ ಪಾಸ್ವರ್ಡ್ ಅಗತ್ಯವಿದೆ",
+      "passwordMismatch": "ಪಾಸ್ವರ್ಡ್ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ",
+      "confirmPasswordRequired": "ಪಾಸ್ವರ್ಡ್ ದೃಢೀಕರಣ ಅಗತ್ಯವಿದೆ"
+    }
+  }
+}
+,"adminUploadReportForm": {
+  "title": "ಟೆಸ್ಟ್ ವರದಿ ಅಪ್ಲೋಡ್ ಮಾಡಿ",
+  "specimenId": "ನಮೂನೆಯ ಐಡಿ",
+  "specimenIdPlaceholder": "ನಮೂನೆಯ ಐಡಿ",
+  "lookUp": "ಹುಡುಕಿ ನೋಡಿ",
+  "cancerType": "ಕ್ಯಾನ್ಸರ್ ಪ್ರಕಾರ",
+  "email": "ಇಮೇಲ್",
+  "phoneNo": "ಫೋನ್ ನಂಬರ್",
+  "enterContact": "ಫೋನ್ ನಂಬರ್ ನಮೂದಿಸಿ",
+  "firstName": "ಮೊದಲ ಹೆಸರು",
+  "middleName": "ಮಧ್ಯ ಹೆಸರು",
+  "lastName": "ಅಂತಿಮ ಹೆಸರು",
+  "selectGender": "ಲಿಂಗವನ್ನು ಆಯ್ಕೆ ಮಾಡಿ",
+  "dob": "ಜನ್ಮ ದಿನಾಂಕ",
+  "commercialPartner": "ವಾಣಿಜ್ಯ ಭಾಗಿತ್ವ",
+  "fileUploadPrompt": "ನಿಮ್ಮ ಫೈಲುಗಳನ್ನು ಇಲ್ಲಿ ಬಿಡಿ ಅಥವಾ ಬ್ರೌಸ್ ಮಾಡಿ",
+  "save": "ಉಳಿಸಿ",
+  "saveAndNotify": "ಉಳಿಸಿ ಮತ್ತು ಸೂಚಿಸಿ",
+  "validation": {
+    "specimenId": "ನಮೂನೆಯ ಐಡಿ ಅಗತ್ಯವಾಗಿದೆ",
+    "firstName": "ಮೊದಲ ಹೆಸರು ಅಗತ್ಯವಿದೆ",
+    "lastName": "ಅಂತಿಮ ಹೆಸರು ಅಗತ್ಯವಿದೆ",
+    "email": {
+      "invalid": "ಅಮಾನ್ಯ ಇಮೇಲ್ ವಿಳಾಸ",
+      "required": "ಇಮೇಲ್ ಅಗತ್ಯವಾಗಿದೆ"
     },
-    "LAB_SPECIMEN_REPORT": {
-      "specimenReports": "ನಮೂನೆಯ ವರದಿಗಳು",
-      "fileName": "ಫೈಲ್ ಹೆಸರು",
-      "name": "ಹೆಸರು",
-      "specimenID": "ನಮೂನೆಯ ಐಡಿ",
-      "date": "ದಿನಾಂಕ",
-      "action": "ಕ್ರಿಯೆ"
+    "gender": "ಲಿಂಗ ಅಗತ್ಯವಿದೆ",
+    "cancerId": "ಕ್ಯಾನ್ಸರ್ ಪ್ರಕಾರ ಅಗತ್ಯವಾಗಿದೆ",
+    "dob": {
+      "valid": "ದಯವಿಟ್ಟು ಮಾನ್ಯ ದಿನಾಂಕವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+      "required": "ದಯವಿಟ್ಟು ಮಾನ್ಯ ದಿನಾಂಕವನ್ನು ಆಯ್ಕೆಮಾಡಿ"
     },
-    "ADD_FLAHY_RECOVERY_ORDER": {
-      "heading": "ಫ್ಲಾಹಿ ಪುನಃಪ್ರಾಪ್ತಿ ಆದೇಶವನ್ನು ಸೇರಿಸಿ",
-      "patientPhoneOrFlahyID": "ರೋಗಿಯ ಫೋನ್ ಸಂಖ್ಯೆ/ಫ್ಲಾಹಿ ಐಡಿ",
-      "lookUp": "ಹುಡುಕಿ",
-      "sourceID": "ಸೋರ್ಸ್ ಐಡಿ (ಐಚ್ಛಿಕ)",
-      "cancerType": "ಕ್ಯಾನ್ಸರ್ ಪ್ರಕಾರ",
+    "contact": {
+      "valid": "ಮಾನ್ಯ ಫೋನ್ ನಂಬರ್ ನಮೂದಿಸಿ",
+      "required": "ಫೋನ್ ನಂಬರ್ ಅಗತ್ಯವಿದೆ"
+    },
+    "files": {
+      "required": "ಫೈಲ್ ಅಗತ್ಯವಿದೆ",
+      "min": "ಕನಿಷ್ಠ ಒಂದು ಫೈಲ್ ಅಗತ್ಯವಿದೆ"
+    },
+    "invalid": {
+      "firstName": "ಮೊದಲ ಹೆಸರು ಅಮಾನ್ಯವಾಗಿದೆ",
+      "lastName": "ಅಂತಿಮ ಹೆಸರು ಅಮಾನ್ಯವಾಗಿದೆ",
+      "middleName": "ಮಧ್ಯ ಹೆಸರು ಅಮಾನ್ಯವಾಗಿದೆ"
+    },
+    "lookUp": "ಹುಡುಕಿಗಾಗಿ ನಮೂನೆಯ ಐಡಿ ಅಗತ್ಯವಾಗಿದೆ"
+  }
+},
+"adminAddNewPatient": {
+  "title": "ಹೆಚ್ಚುವರಿ ರೋಗಿಯನ್ನು ಸೇರಿಸಿ",
+  "backButton": "ಹಿಂದು",
+  "form": {
+    "labels": {
       "firstName": "ಮೊದಲ ಹೆಸರು",
       "middleName": "ಮಧ್ಯ ಹೆಸರು",
-      "lastName": "ಕೊನೆಯ ಹೆಸರು",
+      "lastName": "ಅಂತಿಮ ಹೆಸರು",
       "email": "ಇಮೇಲ್",
-      "gender": "ಲಿಂಗ",
-      "dateOfBirth": "ಹುಟ್ಟಿದ ದಿನಾಂಕ",
-      "description": "ವಿವರಣೆ",
-      "save": "ಸೇರ್ ಮಾಡಿ"
+      "phone": "ಫೋನ್ ನಂಬರ್",
+      "customerId": "ಗ್ರಾಹಕ/ಫ್ಲಾಹಿ ಐಡಿ",
+      "dob": "ಜನ್ಮ ದಿನಾಂಕ",
+      "gender": "ಲಿಂಗ"
+    },
+    "placeholders": {
+      "firstName": "ಮೊದಲ ಹೆಸರು ನಮೂದಿಸಿ",
+      "middleName": "ಮಧ್ಯ ಹೆಸರು ನಮೂದಿಸಿ",
+      "lastName": "ಅಂತಿಮ ಹೆಸರು ನಮೂದಿಸಿ",
+      "email": "ಇಮೇಲ್ ನಮೂದಿಸಿ",
+      "phone": "ಫೋನ್ ನಂಬರ್ ನಮೂದಿಸಿ",
+      "customerId": "ಗ್ರಾಹಕ/ಫ್ಲಾಹಿ ಐಡಿ ನಮೂದಿಸಿ"
+    },
+    "genderOptions": {
+      "default": "ಲಿಂಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+      "male": "ಪುರುಷ",
+      "female": "ಹೆಣ್ಣು",
+      "other": "ಇತರ"
+    },
+    "submitButton": "ಉಳಿಸಿ"
+  },
+  "validationMessages": {
+    "required": {
+      "firstName": "ಮೊದಲ ಹೆಸರು ಅಗತ್ಯವಿದೆ",
+      "lastName": "ಅಂತಿಮ ಹೆಸರು ಅಗತ್ಯವಿದೆ",
+      "email": "ಇಮೇಲ್ ಅಗತ್ಯವಿದೆ",
+      "phone": "ಫೋನ್ ನಂಬರ್ ಅಗತ್ಯವಿದೆ",
+      "dob": "ಜನ್ಮ ದಿನಾಂಕ ಅಗತ್ಯವಿದೆ",
+      "gender": "ಲಿಂಗ ಅಗತ್ಯವಿದೆ"
+    },
+    "invalid": {
+      "firstName": "ಮೊದಲ ಹೆಸರು ವಿಶೇಷ ಅಕ್ಷರಗಳು ಅಥವಾ ಸ್ಥಳಗಳನ್ನು ಒಳಗೊಂಡಿರಬಾರದು",
+      "lastName": "ಅಂತಿಮ ಹೆಸರು ವಿಶೇಷ ಅಕ್ಷರಗಳು ಅಥವಾ ಸ್ಥಳಗಳನ್ನು ಒಳಗೊಂಡಿರಬಾರದು",
+      "email": "ಅಮಾನ್ಯ ಇಮೇಲ್ ವಿಳಾಸ",
+      "phone": "ಫೋನ್ ನಂಬರ್ 10 ಅಂಕೆಗಳನ್ನು ಹೊಂದಿರಬೇಕು",
+      "dob": "ಜನ್ಮ ದಿನಾಂಕ ಭವಿಷ್ಯದಲ್ಲಿ ಇರಬಾರದು"
+    },
+    "max": {
+      "firstName": "ಮೊದಲ ಹೆಸರು 50 ಅಕ್ಷರಗಳನ್ನು ಮೀರುವುದಿಲ್ಲ",
+      "lastName": "ಅಂತಿಮ ಹೆಸರು 50 ಅಕ್ಷರಗಳನ್ನು ಮೀರುವುದಿಲ್ಲ"
     }
-  }  
+  }
+},
+"adminAddNewPartner": {
+  "title": "ಹೆಚ್ಚುವರಿ ಪಾಲುದಾರರನ್ನು ಸೇರಿಸಿ",
+  "backButton": "ಹಿಂದು",
+  "form": {
+    "labels": {
+      "name": "ಹೆಸರು",
+      "email": "ಇಮೇಲ್",
+      "phone": "ಫೋನ್ ನಂಬರ್",
+      "address_line": "ವಿಳಾಸ",
+      "postal_code": "ಪೋಸ್ಟಲ್ ಕೋಡ್",
+      "state": "ರಾಜ್ಯ",
+      "city": "ನಗರ"
+    },
+    "placeholders": {
+      "name": "ಹೆಸರು ನಮೂದಿಸಿ",
+      "email": "ಇಮೇಲ್ ನಮೂದಿಸಿ",
+      "phone": "ಫೋನ್ ನಂಬರ್ ನಮೂದಿಸಿ",
+      "address_line": "ವಿಳಾಸ ನಮೂದಿಸಿ",
+      "postal_code": "ಪೋಸ್ಟಲ್ ಕೋಡ್ ನಮೂದಿಸಿ",
+      "state": "ರಾಜ್ಯ ನಮೂದಿಸಿ",
+      "city": "ನಗರ ನಮೂದಿಸಿ"
+    },
+    "genderOptions": {
+      "default": "ಲಿಂಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+      "male": "ಪುರುಷ",
+      "female": "ಹೆಣ್ಣು",
+      "other": "ಇತರ"
+    },
+    "submitButton": "ಉಳಿಸಿ"
+  },
+  "validationMessages": {
+    "required": {
+      "name": "ಹೆಸರು ಅಗತ್ಯವಿದೆ",
+      "email": "ಇಮೇಲ್ ಅಗತ್ಯವಿದೆ",
+      "phone": "ಫೋನ್ ನಂಬರ್ ಅಗತ್ಯವಿದೆ",
+      "address_line": "ವಿಳಾಸ ಅಗತ್ಯವಿದೆ",
+      "postal_code": "ಪೋಸ್ಟಲ್ ಕೋಡ್ ಅಗತ್ಯವಿದೆ",
+      "state": "ರಾಜ್ಯ ಅಗತ್ಯವಿದೆ",
+      "city": "ನಗರ ಅಗತ್ಯವಿದೆ"
+    },
+    "invalid": {
+      "name": "ಹೆಸರು ವಿಶೇಷ ಅಕ್ಷರಗಳು ಅಥವಾ ಸ್ಥಳಗಳನ್ನು ಒಳಗೊಂಡಿರಬಾರದು",
+      "email": "ಅಮಾನ್ಯ ಇಮೇಲ್ ವಿಳಾಸ",
+      "postal_code": "ಅಮಾನ್ಯ ಪೋಸ್ಟಲ್ ಕೋಡ್",
+      "phone": "ಫೋನ್ ನಂಬರ್ 10 ಅಂಕೆಗಳನ್ನು ಹೊಂದಿರಬೇಕು",
+      "state": "ಅಮಾನ್ಯ ರಾಜ್ಯ",
+      "city": "ಅಮಾನ್ಯ ನಗರ"
+    }
+  }
+},
+"DeleteModalText": {
+  "message": "ನೀವು ಈ {name} ಅನ್ನು ನಿಜವಾಗಿಯೂ ಅಳಿಸಲು ಬಯಸುತ್ತೀರಾ? ಈ ಕಾರ್ಯವನ್ನು ಹಿಂತಿರುಗಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ."
+},
+"patientModule": {
+  "download": "ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+  "delete": "ಅಳಿಸಿ",
+  "clickToCapture": "ರಿಪೋರ್ಟ್ ಕ್ಯಾಪ್ಚರ್ ಮಾಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ",
+  "upload": "ಅಪ್ಲೋಡ್ ಮಾಡಿ",
+  "checkCameraPermission": "ಕ್ಯಾಮೆರಾ ಅನುಮತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ",
+  "somethingWentWrong": "ಊರ ಹೋಯಿತು",
+  "openCameraToClick": "ರಿಪೋರ್ಟ್ ಕ್ಲಿಕ್ಕಿಸಲು ಕ್ಯಾಮೆರಾವನ್ನು ತೆರೆಯಿರಿ",
+  "noDataYet": "ಅಪ್ಲೋಡ್ ಮಾಡಲು ಇಲ್ಲಿ ಕ್ಲಿಕ್ ಮಾಡಿ",
+  "dropFilesHere": "ನಿಮ್ಮ ಫೈಲ್‌ಗಳನ್ನು ಇಲ್ಲಿ ಬಿಡಿ ಅಥವಾ ಬ್ರೌಸ್ ಮಾಡಿ",
+  "uploadReport": "ರಿಪೋರ್ಟ್ ಅಪ್ಲೋಡ್ ಮಾಡಿ",
+  "AddNewReport": "ಹೊಸ ವರದಿ ಸೇರಿಸಿ",
+  "reportDownloadedSuccessfully": "ರಿಪೋರ್ಟ್ ಯಶಸ್ವಿಯಾಗಿ ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ!",
+  "enterLoginDetails": "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಲಾಗಿನ್ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ",
+  "continue": "ಮುಂದುವರಿಯಿರಿ",
+  "reportId": "ರಿಪೋರ್ಟ್ ಐಡಿ",
+  "phoneNumber": "ಫೋನ್ ನಂಬರ್",
+  "enterReportId": "ರಿಪೋರ್ಟ್ ಐಡಿ / ಫೋನ್ ನಂಬರ್ ನಮೂದಿಸಿ",
+  "reportIdRequired": "ರಿಪೋರ್ಟ್ ಐಡಿ ಅಥವಾ ಫೋನ್ ನಂಬರ್ ಅಗತ್ಯವಿದೆ",
+  "enterOtp": "OTP ನಮೂದಿಸಿ",
+  "enterPhoneNumber": "ಫೋನ್ ನಂಬರ್ ನಮೂದಿಸಿ",
+  "enterValidNumber": "ದಯವಿಟ್ಟು ಮಾನ್ಯ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ",
+  "checktermAndCondition": "ಮುಂದುವರಿಯಲು ದಯವಿಟ್ಟು ನಿಯಮ ಮತ್ತು ಶರತ್ತಗಳನ್ನು ಪರಿಶೀಲಿಸಿ",
+  "myData": "ನನ್ನ ಡೇಟಾ",
+  "fileSizeExceeds": "ಫೈಲ್ ಗಾತ್ರ {imageSize}MB ನಿಂದ ಹೆಚ್ಚಿದೆ. ದಯವಿಟ್ಟು ಚಿಕ್ಕ ಫೈಲ್ ಅನ್ನು ಅಪ್ಲೋಡ್ ಮಾಡಿ",
+  "fileMaxSize": "ಫೈಲ್ ಗಾತ್ರದ ಗರಿಷ್ಠ ಮಿತಿ {imageSize}MB ಆಗಿದೆ"
+}
+,
+
+  "LAB": {
+  "COMMON": {},
+  "LOGIN": {
+    "WELCOME": "ಸ್ವಾಗತ",
+    "LOGIN_TO_LAB_TEXT": "ವಾಣಿಜ್ಯ ಪಾಲುದಾರ ಖಾತೆಗೆ ಲಾಗಿನ್ ಮಾಡಿ"
+  },
+  "VERIFY_2FA": {
+    "HEADING": "ಎರಡು ಹಂತದ ಪರಿಶೀಲನೆಯನ್ನು ಪರಿಶೀಲಿಸಿ",
+    "ENTER_2FA_CODE_TEXT": "ದಯವಿಟ್ಟು ಕೋಡ್ ಅನ್ನು ನಮೂದಿಸಿ",
+    "ENTER_CODE_PLACEHOLDER": "ಕೋಡ್ ನಮೂದಿಸಿ",
+    "BUTTON_TEXT_CONTINUE": "ಮುಂದೆ ಹೋಗಿ"
+  },
+  "LAB_DASHBOARD": {
+    "dashboard": "ಡ್ಯಾಶ್ಬೋರ್ಡ್",
+    "orderAddedToday": "ಈ ದಿನ ಆದೇಶ ಸೇರಿಸಲಾಗಿದೆ",
+    "flahyRecoveryReports": "ಫ್ಲಾಹಿ ಪುನರುತ್ಪಾದನೆ ವರದಿಗಳು",
+    "patients": "ರೋಗಿಗಳು",
+    "latestReadyReports": "ಇತ್ತೀಚೆಗೆ ಸಿದ್ಧವಾದ ವರದಿಗಳು",
+    "pendingReports": "ಮತ್ತೆ ಬಾಕಿ ವರದಿಗಳು",
+    "downloadReport": "ವರದಿಯನ್ನು ಡೌನ್ಲೋಡ್ ಮಾಡಿ",
+    "LATEST_READY_REPORTS": {
+      "name": "ಹೆಸರು",
+      "sourceID": "ಮೂಲ ಐಡಿ",
+      "specimenID": "ನಮೂನೆ ಐಡಿ",
+      "date": "ದಿನಾಂಕ",
+      "action": "ಚಟುವಟಿಕೆ"
+    },
+    "PENDING_REPORTS": {
+      "name": "ಹೆಸರು",
+      "sourceID": "ಮೂಲ ಐಡಿ",
+      "specimenID": "ನಮೂನೆ ಐಡಿ",
+      "date": "ದಿನಾಂಕ",
+      "action": "ಚಟುವಟಿಕೆ"
+    }
+  },
+  "LAB_PATIENT": {
+    "patients": "ರೋಗಿಗಳು",
+    "phoneNumber": "ಫೋನ್ ಸಂಖ್ಯೆ",
+    "name": "ಹೆಸರು",
+    "flahyID": "ಗ್ರಾಹಕ/ಫ್ಲಾಹಿ ಐಡಿ",
+    "date": "ದಿನಾಂಕ",
+    "action": "ಚಟುವಟಿಕೆ"
+  },
+  "LAB_SPECIMEN_REPORT": {
+    "specimenReports": "ನಮೂನೆ ವರದಿಗಳು",
+    "fileName": "ಫೈಲ್ ಹೆಸರು",
+    "name": "ಹೆಸರು",
+    "specimenID": "ನಮೂನೆ ಐಡಿ",
+    "date": "ದಿನಾಂಕ",
+    "action": "ಚಟುವಟಿಕೆ"
+  },
+  "ADD_FLAHY_RECOVERY_ORDER": {
+    "heading": "ಫ್ಲಾಹಿ ಪುನರುತ್ಪಾದನೆ ಆದೇಶವನ್ನು ಸೇರಿಸಿ",
+    "patientPhoneOrFlahyID": "ರೋಗಿಯ ಫೋನ್ ಸಂಖ್ಯೆ/ಫ್ಲಾಹಿ ಐಡಿ",
+    "patientPhoneOrFlahyIDPlaceholder": "ರೋಗಿಯ ಫೋನ್ ಸಂಖ್ಯೆ/ಫ್ಲಾಹಿ ಐಡಿ ಹುಡುಕಲು ನಮೂದಿಸಿ",
+    "lookUp": "ಹುಡುಕಿ",
+    "sourceID": "ಮೂಲ ಐಡಿ (ಐಚ್ಛಿಕ)",
+    "cancerType": "ಕ್ಯಾಂಸರಿನ ಪ್ರಕಾರ",
+    "firstName": "ಮೊದಲ ಹೆಸರು",
+    "middleName": "ಮಧ್ಯ ಹೆಸರು",
+    "lastName": "ಕಳೆದ ಹೆಸರು",
+    "email": "ಇಮೇಲ್",
+    "gender": "ಲಿಂಗ",
+    "dateOfBirth": "ಹುಟ್ಟು ದಿನಾಂಕ",
+    "description": "ವಿವರಣೆ",
+    "save": "ಉಳಿಸು"
+  }
+}
+
 }

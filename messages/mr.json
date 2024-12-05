@@ -1,263 +1,451 @@
 {
     "Blog": {
-      "title": "आमच्या ब्लॉगमध्ये स्वागत आहे",
-      "description": "आमच्या ताज्या बातम्यांसह अपडेट राहा."
-    },
-    "Header": {
-      "orderText": "फ्लाही रिकव्हरी ऑर्डर",
-      "reportText": "रिपोर्ट अपलोड करा",
-      "accountSettings": "खाता सेटिंग्ज",
-      "logout": "लॉगआउट"
-    },
-    "TableComponent": {
-      "show": "दाखवा",
-      "entries": "एंट्रीज"
-    },
-    "AdminSidebarOptions": {
-      "dashboardTitle": "डॅशबोर्ड",
-      "reportsTitle": "रिपोर्ट्स",
-      "patientsTitle": "रुग्ण",
-      "partnersTitle": "व्यावसायिक भागीदार",
-      "specimenReportTitle": "नमुना रिपोर्ट्स"
-    },
-    "AdminLogin": {
-      "welcomeText1": "स्वागत आहे",
-      "welcomeText2": "एडमिन डॅशबोर्डमध्ये",
-      "heading": "कृपया एडमिन पॅनेलमध्ये प्रवेश करण्यासाठी आपली लॉगिन माहिती प्रविष्ट करा.",
-      "emailLabel": "ईमेल",
-      "passwordLabel": "पासवर्ड",
-      "loginButtonText": "लॉगिन"
-    },
-    "AdminVerify2FA-QR": {
-      "heading": "सत्यापित करा",
-      "codeLabel": "कृपया कोड प्रविष्ट करा",
-      "placeholder": "कोड प्रविष्ट करा",
-      "buttonText": "सुरू ठेवा"
-    },
-    "AdminDashboard": {
-      "patientsTitle": "रुग्ण",
-      "reportsTitle": "फ्लाही रिकव्हरी रिपोर्ट्स",
-      "partnersTitle": "व्यावसायिक भागीदार",
-      "specimenTodayTitle": "आज संकलित नमुने",
-      "specimensTableheading": "ताजे नमुने",
-      "reportsTableHeading": "ताजे अपलोड केलेले टेस्ट रिपोर्ट्स",
-      "searchText": "शोधा",
-      "reportText": "रिपोर्ट अपलोड करा",
-      "specimenColumns": {
-        "name": "नाव",
-        "phoneNumber": "फोन नंबर",
-        "date": "तारीख",
-        "customerFlahyID": "ग्राहक/फ्लाही आयडी",
-        "specimenID": "नमुना आयडी",
-        "action": "क्रिया"
-      },
-      "latestReportsColumns": {
-        "reports": "रिपोर्ट्स",
-        "date": "तारीख",
-        "customerFlahyID": "ग्राहक/फ्लाही आयडी",
-        "specimenID": "नमुना आयडी",
-        "action": "क्रिया"
-      }
-    },
-    "AdminPatients": {
-      "heading": "सर्व रुग्ण",
-      "addPatient": "रुग्ण जोडा",
-      "searchPatientText": "रुग्णाचे नाव शोधा...",
-      "selectOptions": {
-        "currentWeek": "सध्याचा आठवडा",
-        "previousWeek": "मागील आठवडा",
-        "currentMonth": "सद्याचा महिना"
-      },
-      "AdminPatientsTableColumns": {
-        "name": "नाव",
-        "joinedDate": "जोडलेली तारीख",
-        "customerFlahyID": "ग्राहक/फ्लाही आयडी",
-        "phoen": "फोन नंबर",
-        "dob": "जन्मतारीख",
-        "gender": "लिंग",
-        "reports": "रिपोर्ट्स",
-        "action": "क्रिया"
-      }
-    },
-    "AdminReports": {
-      "heading": "सर्व रुग्ण रिपोर्ट्स",
-      "selectOptions": {
-        "currentWeek": "सध्याचा आठवडा",
-        "previousWeek": "मागील आठवडा",
-        "currentMonth": "सद्याचा महिना"
-      },
-      "searchReportText": "नमुना आयडी शोधा..."
-    },
-    "AdminPartners": {
-      "heading": "सर्व व्यावसायिक भागीदार",
-      "selectOptions": {
-        "currentWeek": "सध्याचा आठवडा",
-        "previousWeek": "मागील आठवडा",
-        "currentMonth": "सद्याचा महिना"
-      },
-      "searchPartnersText": "फोन नंबर शोधा...",
-      "addNewpartnerButtonText": "नवा भागीदार जोडा"
-    },
-    "AdminAccountSettings": {
-      "heading": "खाता सेटिंग्ज",
-      "Profile": {
-        "heading": "प्रोफाइल",
-        "namePlaceholder": "नाव प्रविष्ट करा",
-        "phonePlaceholder": "फोन नंबर प्रविष्ट करा",
-        "emailPlaceholder": "ईमेल प्रविष्ट करा",
-        "saveButton": "जतन करा",
-        "form": {
-          "name": "नाव",
-          "phone": "फोन नंबर",
-          "email": "ईमेल"
-        }
-      },
-      "ChangePassword": {
-        "heading": "पासवर्ड बदलावा",
-        "currentPasswordPlaceholder": "वर्तमान पासवर्ड",
-        "confirmPasswordPlaceholder": "पासवर्ड पुष्टी करा",
-        "newPasswordPlaceholder": "नवीन पासवर्ड",
-        "changePasswordButton": "पासवर्ड बदलावा"
-      }
-    },
-    "adminUploadReportForm": {
-      "heading": "टेस्ट रिपोर्ट अपलोड करा"
-    },
-    "adminAddNewPatient": {
-      "title": "नवा रुग्ण जोडा",
-      "backButton": "मागे जा",
-      "form": {
-        "labels": {
-          "firstName": "पहिले नाव",
-          "middleName": "मध्य नाव",
-          "lastName": "आखिरी नाव",
-          "email": "ईमेल",
-          "phone": "फोन नंबर",
-          "customerId": "ग्राहक/फ्लाही आयडी",
-          "dob": "जन्मतारीख",
-          "gender": "लिंग"
-        },
-        "placeholders": {
-          "firstName": "पहिले नाव प्रविष्ट करा",
-          "middleName": "मध्य नाव प्रविष्ट करा",
-          "lastName": "आखिरी नाव प्रविष्ट करा",
-          "email": "ईमेल प्रविष्ट करा",
-          "phone": "फोन नंबर प्रविष्ट करा",
-          "customerId": "ग्राहक/फ्लाही आयडी प्रविष्ट करा"
-        },
-        "genderOptions": {
-          "default": "लिंग निवडा",
-          "male": "पुरुष",
-          "female": "महिला",
-          "other": "इतर"
-        },
-        "submitButton": "जतन करा"
-      },
-      "validationMessages": {
-        "required": {
-          "firstName": "पहिले नाव आवश्यक आहे",
-          "lastName": "आखिरी नाव आवश्यक आहे",
-          "email": "ईमेल आवश्यक आहे",
-          "phone": "फोन नंबर आवश्यक आहे",
-          "dob": "जन्मतारीख आवश्यक आहे",
-          "gender": "लिंग आवश्यक आहे"
-        },
-        "invalid": {
-          "email": "अवैध ईमेल पत्ता",
-          "phone": "फोन नंबर १० अंकांचा असावा"
-        }
-      }
-    },
-    "patientModule": {
-    "download": "डाऊनलोड करा",
-    "delete": "हटवा",
-    "clickToCapture": "रिपोर्ट कॅप्चर करण्यासाठी क्लिक करा",
-    "upload": "अपलोड करा",
-    "checkCameraPermission": "कॅमेरा परवानगी तपासा",
-    "somethingWentWrong": "काहीतरी चुकले आहे",
-    "openCameraToClick": "कॅमेरा उघडा <br/> आणि रिपोर्ट अपलोड करा",
-    "noDataYet": "आपण अद्याप कोणतीही डेटा जोडलेली नाही, अपलोड करण्यासाठी येथे क्लिक करा",
-    "dropFilesHere": "आपल्या फाइल्स येथे <br /> ड्रॉप करा किंवा ब्राउज करा",
-    "uploadReport": "रिपोर्ट अपलोड करा",
-    "AddNewReport": "नवीन रिपोर्ट जोडा",
-    "reportDownloadedSuccessfully": "रिपोर्ट यशस्वीरीत्या डाउनलोड झाला!",
-    "enterLoginDetails": "रुग्ण पॅनेलमध्ये प्रवेश करण्यासाठी कृपया आपली लॉगिन माहिती प्रविष्ट करा.",
-    "continue": "सुरू ठेवा",
-    "reportId": "रिपोर्ट आयडी",
-    "phoneNumber": "फोन नंबर",
-    "enterReportId": "रिपोर्ट आयडी / फोन नंबर प्रविष्ट करा",
-    "reportIdRequired": "रिपोर्ट आयडी किंवा फोन नंबर आवश्यक आहे",
-    "enterOtp": "OTP प्रविष्ट करा",
-    "enterPhoneNumber": "कृपया फोन नंबर प्रविष्ट करा.",
-    "enterValidNumber": "कृपया वैध नंबर प्रविष्ट करा. त्यात किमान {number} अंक असणे आवश्यक आहे.",
-    "checktermAndCondition": "कृपया पुढे जाण्यासाठी अटी व शर्ती तपासा."
+  "title": "आमच्या ब्लॉगमध्ये स्वागत आहे",
+  "description": "आमच्या नवीनतम बातम्यांसह अपडेट राहा."
+},
+"common": {
+  "deleteModal": {
+    "message": "तुम्ही हे {name} विलोपित करायचं आहे का? हा क्रिया पूर्ववत केली जाऊ शकत नाही.",
+    "title": "तुम्ही खूप खात्री आहे का?",
+    "cancelButton": "रद्द करा",
+    "okButton": "हो"
   },
-  "LAB": {
-    "COMMON": {},
-    "LOGIN": {
-      "WELCOME": "स्वागत आहे",
-      "LOGIN_TO_LAB_TEXT": "प्रयोगशाळा व्यावसायिक खात्यात लॉगिन करा"
+  "actionButtons": {
+    "delete": "विलोपित करा",
+    "share": "सामायिक करा",
+    "download": "डाउनलोड करा"
+  },
+  "selectText": "चयन करा"
+},
+"notification": {
+  "title": "सूचना"
+},
+"responses": {
+  "success": {
+    "loginSuccesful": "पुष्टीकरण यशस्वी",
+    "verifySuccesful": "लॉगिन यशस्वी",
+    "reportDownload": "रिपोर्ट यशस्वीपणे डाउनलोड झाला!",
+    "reportUpload": "रिपोर्ट यशस्वीपणे अपलोड झाला!",
+    "reportOpen": "रिपोर्ट यशस्वीपणे उघडला!",
+    "deleted": "{name} यशस्वीपणे विलोपित केला!"
+  },
+  "error": {
+    "failedDownloadReport": "रिपोर्ट डाउनलोड करण्यात अयशस्वी.",
+    "failedOpenReport": "रिपोर्ट उघडण्यात अयशस्वी.",
+    "failedDelete": "विलोपित करण्यात अयशस्वी.",
+    "catchError": "विनंतीदरम्यान त्रुटी:"
+  }
+},
+"LanguageSwitch": {
+  "name": "भाषा"
+},
+"Header": {
+  "orderText": "फ्लाही रिकव्हरी ऑर्डर",
+  "reportText": "रिपोर्ट अपलोड करा",
+  "accountSettings": "अकाऊंट सेटिंग्ज",
+  "logout": "लॉगआउट"
+},
+"TableComponent": {
+  "show": "दाखवा",
+  "entries": "एंट्रीज",
+  "noDataFound": "कोणतीही डेटा आढळला नाही"
+},
+"AdminSidebarOptions": {
+  "dashboardTitle": "डॅशबोर्ड",
+  "reportsTitle": "रिपोर्ट्स",
+  "patientsTitle": "रुग्ण",
+  "partnersTitle": "वाणिज्यिक भागीदार",
+  "specimenReportTitle": "नमुना रिपोर्ट्स"
+},
+   "AdminLogin": {
+  "welcomeText1": "स्वागत आहे",
+  "welcomeText2": "आडमिन डॅशबोर्डवर",
+  "heading": "आडमिन पॅनेलमध्ये प्रवेश करण्यासाठी कृपया आपली लॉगिन माहिती भरा.",
+  "emailLabel": "ईमेल",
+  "passwordLabel": "पासवर्ड",
+  "loginButtonText": "लॉगिन करा",
+  "validations": {
+    "email": {
+      "required": "ईमेल आवश्यक आहे",
+      "invalid": "अवैध ईमेल पत्ता",
+      "noTrimmedSpaces": "ईमेलमध्ये सुरुवातीला किंवा शेवटी जागा असू नयेत"
     },
-    "VERIFY_2FA": {
-      "HEADING": "दुहेरी प्रमाणीकरण सत्यापित करा",
-      "ENTER_2FA_CODE_TEXT": "कृपया कोड प्रविष्ट करा",
-      "ENTER_CODE_PLACEHOLDER": "कोड प्रविष्ट करा",
-      "BUTTON_TEXT_CONTINUE": "सुरू ठेवा"
-    },
-    "LAB_DASHBOARD": {
-      "dashboard": "डॅशबोर्ड",
-      "orderAddedToday": "आजची ऑर्डर जोडली",
-      "flahyRecoveryReports": "फ्लाही पुनर्प्राप्ती अहवाल",
-      "patients": "रुग्ण",
-      "latestReadyReports": "ताजे तयार अहवाल",
-      "pendingReports": "प्रलंबित अहवाल",
-      "downloadReport": "अहवाल डाउनलोड करा",
-      "LATEST_READY_REPORTS": {
-        "name": "नाव",
-        "sourceID": "स्रोत आयडी",
-        "specimenID": "नमुना आयडी",
-        "date": "तारीख",
-        "action": "क्रिया"
-      },
-      "PENDING_REPORTS": {
-        "name": "नाव",
-        "sourceID": "स्रोत आयडी",
-        "specimenID": "नमुना आयडी",
-        "date": "तारीख",
-        "action": "क्रिया"
-      }
-    },
-    "LAB_PATIENT": {
-      "patients": "रुग्ण",
-      "phoneNumber": "फोन क्रमांक",
-      "name": "नाव",
-      "flahyID": "ग्राहक/फ्लाही आयडी",
-      "date": "तारीख",
-      "action": "क्रिया"
-    },
-    "LAB_SPECIMEN_REPORT": {
-      "specimenReports": "नमुना अहवाल",
-      "fileName": "फाईलचे नाव",
-      "name": "नाव",
-      "specimenID": "नमुना आयडी",
-      "date": "तारीख",
-      "action": "क्रिया"
-    },
-    "ADD_FLAHY_RECOVERY_ORDER": {
-      "heading": "फ्लाही पुनर्प्राप्ती ऑर्डर जोडा",
-      "patientPhoneOrFlahyID": "रुग्णाचा फोन नंबर/फ्लाही आयडी",
-      "lookUp": "शोधा",
-      "sourceID": "स्रोत आयडी (ऐच्छिक)",
-      "cancerType": "कर्करोगाचा प्रकार",
-      "firstName": "पहिले नाव",
-      "middleName": "मधले नाव",
-      "lastName": "आडनाव",
-      "email": "ईमेल",
-      "gender": "लिंग",
-      "dateOfBirth": "जन्मतारीख",
-      "description": "वर्णन",
-      "save": "जतन करा"
+    "password": {
+      "required": "पासवर्ड आवश्यक आहे",
+      "minLength": "पासवर्ड किमान ६ अक्षरे असावा",
+      "noTrimmedSpaces": "पासवर्डमध्ये सुरुवातीला किंवा शेवटी जागा असू नयेत",
+      "incorrectpassword": "चुकीचा पासवर्ड"
     }
   }
+},
+"AdminVerify2FA-QR": {
+  "heading": "दुसऱ्या टप्प्याची प्रमाणीकरण तपासणी",
+  "scanQRText": "ऑथेंटिकेटर अ‍ॅप वापरून, जसे की <googleAuthenticator>गूगल ऑथेंटिकेटर</googleAuthenticator>, <microsoftAuthenticator>मायक्रोसॉफ्ट ऑथेंटिकेटर</microsoftAuthenticator>, <authyAuthenticator>आथी</authyAuthenticator> किंवा <iPasswordAuthenticator>आयपासवर्ड</iPasswordAuthenticator>, या QR कोडला स्कॅन करा, तो आपल्यासाठी एक ६ अंकी कोड तयार करेल जो आपण खाली दिलेल्या बॉक्समध्ये प्रविष्ट करावा.",
+  "codeLabel": "ऑथेंटिकेटरमधून ६ अंकी कोड प्रविष्ट करा.",
+  "placeholder": "कोड प्रविष्ट करा",
+  "buttonText": "सुरू ठेवा",
+  "scanNotWorking": "स्कॅन काम करत नाही?",
+  "copyAuthKey": "हा कोड की कॉपी करा आणि आपल्याच्या ऑथेंटिकेटर अ‍ॅपमध्ये manually पेस्ट करा",
+  "copyCode": "कोड कॉपी करा",
+  "codeRequired": "कोड आवश्यक आहे."
+},
+"AdminDashboard": {
+  "patientsTitle": "रोगी",
+  "reportsTitle": "फ्लाही रिकव्हरी रिपोर्ट्स",
+  "partnersTitle": "व्यावसायिक भागीदार",
+  "specimenTodayTitle": "आज गोळा केलेली नमुने",
+  "specimensTableheading": "ताजे नमुने",
+  "reportsTableHeading": "ताजे अपलोड केलेले टेस्ट रिपोर्ट्स",
+  "searchText": "शोधा",
+  "reportText": "रिपोर्ट अपलोड करा",
+  "specimenColumns": {
+    "name": "नाव",
+    "phoneNumber": "फोन नंबर",
+    "date": "तारीख",
+    "customerFlahyID": "ग्राहक/फ्लाही आयडी",
+    "specimenID": "नमुना आयडी",
+    "action": "कृती"
+  },
+  "latestReportsColumns": {
+    "reports": "रिपोर्ट्स",
+    "date": "तारीख",
+    "customerFlahyID": "ग्राहक/फ्लाही आयडी",
+    "specimenID": "नमुना आयडी",
+    "action": "कृती"
+  }
+},
+"AdminPatients": {
+  "heading": "सर्व रोगी",
+  "addPatient": "रोगी जोडा",
+  "searchPatientText": "फ्लाही आयडी शोधा",
+  "selectOptions": {
+    "currentWeek": "सध्याचा आठवडा",
+    "previousWeek": "मागील आठवडा",
+    "currentMonth": "हा महिना"
+  },
+  "AdminPatientsTableColumns": {
+    "name": "नाव",
+    "joinedDate": "सामील झाल्याची तारीख",
+    "customerFlahyID": "ग्राहक/फ्लाही आयडी",
+    "phone": "फोन नंबर",
+    "dob": "जन्मतारीख",
+    "gender": "लिंग",
+    "reports": "रिपोर्ट्स",
+    "action": "कृती"
+  }
+},
+"AdminReports": {
+  "heading": "सर्व रोगी रिपोर्ट्स",
+  "selectOptions": {
+    "currentWeek": "सध्याचा आठवडा",
+    "previousWeek": "मागील आठवडा",
+    "currentMonth": "हा महिना"
+  },
+  "searchReportText": "नमुना आयडी शोधा"
+},
+"AdminPartners": {
+  "heading": "सर्व व्यावसायिक भागीदार",
+  "selectOptions": {
+    "currentWeek": "सध्याचा आठवडा",
+    "previousWeek": "मागील आठवडा",
+    "currentMonth": "हा महिना"
+  },
+  "searchPartnersText": "फोन नंबर शोधा",
+  "addNewpartnerButtonText": "नवीन भागीदार जोडा",
+  "AdminPartnersTableColumns": {
+    "partner": "भागीदार",
+    "patients": "रोगी",
+    "phone": "फोन नंबर",
+    "email": "ईमेल",
+    "location": "स्थान",
+    "action": "कृती"
+  }
+},
+"AdminAccountSettings": {
+  "heading": "अकाऊंट सेटिंग्ज",
+  "Profile": {
+    "heading": "प्रोफाइल",
+    "namePlaceholder": "नाव प्रविष्ट करा",
+    "phonePlaceholder": "फोन नंबर प्रविष्ट करा",
+    "emailPlaceholder": "ईमेल प्रविष्ट करा",
+    "saveButton": "संचयित करा",
+    "form": {
+      "name": "नाव",
+      "nameError": "नावात विशेष चिन्ह किंवा जागा असू नयेत",
+      "nameRequired": "नाव आवश्यक आहे",
+      "phone": "फोन नंबर",
+      "phoneError": "फोन नंबर संख्या असावा",
+      "phoneRequired": "फोन नंबर आवश्यक आहे",
+      "email": "ईमेल",
+      "emailError": "अवैध ईमेल पत्ता",
+      "emailRequired": "ईमेल आवश्यक आहे"
+    }
+  },
+  "ChangePassword": {
+    "heading": "पासवर्ड बदलवा",
+    "currentPasswordPlaceholder": "सध्याचा पासवर्ड",
+    "confirmPasswordPlaceholder": "पासवर्ड पुष्टी करा",
+    "newPasswordPlaceholder": "नवा पासवर्ड",
+    "changePasswordButton": "पासवर्ड बदलवा",
+    "form": {
+      "currentPasswordRequired": "सध्याचा पासवर्ड आवश्यक आहे",
+      "currentPasswordNoSpaces": "सध्याचा पासवर्ड मध्ये जागा असू नयेत",
+      "passwordLength": "पासवर्ड किमान ६ अक्षरे असावा",
+      "newPasswordRequired": "नवा पासवर्ड आवश्यक आहे",
+      "passwordMismatch": "पासवर्ड जुळत नाहीत",
+      "confirmPasswordRequired": "पासवर्ड पुष्टीकरण आवश्यक आहे"
+    }
+  }
+}
+,"adminUploadReportForm": {
+  "title": "चाचणी अहवाल अपलोड करा",
+  "specimenId": "नमुना आयडी",
+  "specimenIdPlaceholder": "नमुना आयडी",
+  "lookUp": "शोधा",
+  "cancerType": "कर्करोग प्रकार",
+  "email": "ईमेल",
+  "phoneNo": "फोन नंबर",
+  "enterContact": "फोन नंबर प्रविष्ट करा",
+  "firstName": "पहिले नाव",
+  "middleName": "मधले नाव",
+  "lastName": "आखिरी नाव",
+  "selectGender": "लिंग निवडा",
+  "dob": "जन्म तारीख",
+  "commercialPartner": "वाणिज्य भागीदार",
+  "fileUploadPrompt": "तुमचे फायली येथे ड्रॉप करा किंवा ब्राउझ करा",
+  "save": "जतन करा",
+  "saveAndNotify": "जतन करा आणि सूचित करा",
+  "validation": {
+    "specimenId": "नमुना आयडी आवश्यक आहे",
+    "firstName": "पहिले नाव आवश्यक आहे",
+    "lastName": "आखिरी नाव आवश्यक आहे",
+    "email": {
+      "invalid": "अवैध ईमेल पत्ता",
+      "required": "ईमेल आवश्यक आहे"
+    },
+    "gender": "लिंग आवश्यक आहे",
+    "cancerId": "कर्करोग प्रकार आवश्यक आहे",
+    "dob": {
+      "valid": "कृपया वैध तारीख निवडा",
+      "required": "कृपया वैध तारीख निवडा"
+    },
+    "contact": {
+      "valid": "कृपया वैध फोन नंबर प्रविष्ट करा",
+      "required": "फोन नंबर आवश्यक आहे"
+    },
+    "files": {
+      "required": "फाईल आवश्यक आहे",
+      "min": "कमीत कमी एक फाईल आवश्यक आहे"
+    },
+    "invalid": {
+      "firstName": "पहिले नाव अवैध आहे",
+      "lastName": "आखिरी नाव अवैध आहे",
+      "middleName": "मधले नाव अवैध आहे"
+    },
+    "lookUp": "शोधण्यासाठी नमुना आयडी आवश्यक आहे"
+  }
+},
+"adminAddNewPatient": {
+  "title": "नवा रुग्ण जोडा",
+  "backButton": "पुढे जा",
+  "form": {
+    "labels": {
+      "firstName": "पहिले नाव",
+      "middleName": "मधले नाव",
+      "lastName": "आखिरी नाव",
+      "email": "ईमेल",
+      "phone": "फोन नंबर",
+      "customerId": "ग्राहक/फ्लाही आयडी",
+      "dob": "जन्म तारीख",
+      "gender": "लिंग"
+    },
+    "placeholders": {
+      "firstName": "पहिले नाव प्रविष्ट करा",
+      "middleName": "मधले नाव प्रविष्ट करा",
+      "lastName": "आखिरी नाव प्रविष्ट करा",
+      "email": "ईमेल प्रविष्ट करा",
+      "phone": "फोन नंबर प्रविष्ट करा",
+      "customerId": "ग्राहक/फ्लाही आयडी प्रविष्ट करा"
+    },
+    "genderOptions": {
+      "default": "लिंग निवडा",
+      "male": "पुरुष",
+      "female": "स्त्री",
+      "other": "इतर"
+    },
+    "submitButton": "जतन करा"
+  },
+  "validationMessages": {
+    "required": {
+      "firstName": "पहिले नाव आवश्यक आहे",
+      "lastName": "आखिरी नाव आवश्यक आहे",
+      "email": "ईमेल आवश्यक आहे",
+      "phone": "फोन नंबर आवश्यक आहे",
+      "dob": "जन्म तारीख आवश्यक आहे",
+      "gender": "लिंग आवश्यक आहे"
+    },
+    "invalid": {
+      "firstName": "पहिले नाव विशेष चिन्हे किंवा स्पेस असू नये",
+      "lastName": "आखिरी नाव विशेष चिन्हे किंवा स्पेस असू नये",
+      "email": "अवैध ईमेल पत्ता",
+      "phone": "फोन नंबर १० अंकांचा असावा",
+      "dob": "जन्म तारीख भविष्यकालीन असू नये"
+    },
+    "max": {
+      "firstName": "पहिले नाव ५० अ‍ॅक्झक्तर्स पेक्षा जास्त असू नये",
+      "lastName": "आखिरी नाव ५० अ‍ॅक्झक्तर्स पेक्षा जास्त असू नये"
+    }
+  }
+},
+"adminAddNewPartner": {
+  "title": "नवीन भागीदार जोडा",
+  "backButton": "पुढे जा",
+  "form": {
+    "labels": {
+      "name": "नाव",
+      "email": "ईमेल",
+      "phone": "फोन नंबर",
+      "address_line": "पत्ता",
+      "postal_code": "पिनकोड",
+      "state": "राज्य",
+      "city": "शहर"
+    },
+    "placeholders": {
+      "name": "नाव प्रविष्ट करा",
+      "email": "ईमेल प्रविष्ट करा",
+      "phone": "फोन नंबर प्रविष्ट करा",
+      "address_line": "पत्ता प्रविष्ट करा",
+      "postal_code": "पिनकोड प्रविष्ट करा",
+      "state": "राज्य प्रविष्ट करा",
+      "city": "शहर प्रविष्ट करा"
+    },
+    "genderOptions": {
+      "default": "लिंग निवडा",
+      "male": "पुरुष",
+      "female": "स्त्री",
+      "other": "इतर"
+    },
+    "submitButton": "जतन करा"
+  },
+  "validationMessages": {
+    "required": {
+      "name": "नाव आवश्यक आहे",
+      "email": "ईमेल आवश्यक आहे",
+      "phone": "फोन नंबर आवश्यक आहे",
+      "address_line": "पत्ता आवश्यक आहे",
+      "postal_code": "पिनकोड आवश्यक आहे",
+      "state": "राज्य आवश्यक आहे",
+      "city": "शहर आवश्यक आहे"
+    },
+    "invalid": {
+      "name": "नाव विशेष चिन्हे किंवा स्पेस असू नये",
+      "email": "अवैध ईमेल पत्ता",
+      "postal_code": "अवैध पिनकोड",
+      "phone": "फोन नंबर १० अंकांचा असावा",
+      "state": "अवैध राज्य",
+      "city": "अवैध शहर"
+    }
+  }
+},
+"DeleteModalText": {
+  "message": "तुम्ही हे {name} निश्चितपणे हटवू इच्छिता का? ही क्रिया मागे घेता येणार नाही."
+},
+"patientModule": {
+  "download": "डाउनलोड करा",
+  "delete": "हटवा",
+  "clickToCapture": "रिपोर्ट पकडण्यासाठी क्लिक करा",
+  "upload": "अ‍ॅपलोड करा",
+  "checkCameraPermission": "कॅमेरा परवानगी तपासा",
+  "somethingWentWrong": "काहीतरी चुकले",
+  "openCameraToClick": "रिपोर्ट क्लिक करण्यासाठी कॅमेरा उघडा",
+  "noDataYet": "अ‍ॅपलोड करण्यासाठी येथे क्लिक करा",
+  "dropFilesHere": "तुमचे फायली येथे ड्रॉप करा किंवा ब्राउझ करा",
+  "uploadReport": "रिपोर्ट अपलोड करा",
+  "AddNewReport": "नवीन रिपोर्ट जोडा",
+  "reportDownloadedSuccessfully": "रिपोर्ट यशस्वीरित्या डाउनलोड झाला!",
+  "enterLoginDetails": "कृपया आपल्या लॉगिन तपशीलांसह पुढे जा",
+  "continue": "सुरू ठेवा",
+  "reportId": "रिपोर्ट आयडी",
+  "phoneNumber": "फोन नंबर",
+  "enterReportId": "रिपोर्ट आयडी / फोन नंबर प्रविष्ट करा",
+  "reportIdRequired": "रिपोर्ट आयडी किंवा फोन नंबर आवश्यक आहे",
+  "enterOtp": "OTP प्रविष्ट करा",
+  "enterPhoneNumber": "फोन नंबर प्रविष्ट करा",
+  "enterValidNumber": "कृपया वैध फोन नंबर प्रविष्ट करा",
+  "checktermAndCondition": "कृपया पुढे जाण्यापूर्वी अटी वाचा",
+  "myData": "माझे डेटा",
+  "fileSizeExceeds": "फाइल आकार {imageSize}MB पेक्षा जास्त आहे. कृपया एक लहान फाइल अपलोड करा.",
+  "fileMaxSize": "फाइलची कमाल मर्यादा {imageSize}MB आहे"
+}
+,
+  "LAB": {
+  "COMMON": {},
+  "LOGIN": {
+    "WELCOME": "स्वागत आहे",
+    "LOGIN_TO_LAB_TEXT": "व्यावसायिक भागीदार खात्यात लॉगिन करा"
+  },
+  "VERIFY_2FA": {
+    "HEADING": "द्वि-घटक प्रमाणीकरण सत्यापित करा",
+    "ENTER_2FA_CODE_TEXT": "कृपया कोड प्रविष्ट करा",
+    "ENTER_CODE_PLACEHOLDER": "कोड प्रविष्ट करा",
+    "BUTTON_TEXT_CONTINUE": "सुरू ठेवा"
+  },
+  "LAB_DASHBOARD": {
+    "dashboard": "डॅशबोर्ड",
+    "orderAddedToday": "आज ऑर्डर जोडली गेली",
+    "flahyRecoveryReports": "फ्लाही पुनर्प्राप्ती अहवाल",
+    "patients": "रुग्ण",
+    "latestReadyReports": "ताजे तयार अहवाल",
+    "pendingReports": "प्रलंबित अहवाल",
+    "downloadReport": "अहवाल डाउनलोड करा",
+    "LATEST_READY_REPORTS": {
+      "name": "नाव",
+      "sourceID": "स्रोत आयडी",
+      "specimenID": "नमूना आयडी",
+      "date": "तारीख",
+      "action": "कृती"
+    },
+    "PENDING_REPORTS": {
+      "name": "नाव",
+      "sourceID": "स्रोत आयडी",
+      "specimenID": "नमूना आयडी",
+      "date": "तारीख",
+      "action": "कृती"
+    }
+  },
+  "LAB_PATIENT": {
+    "patients": "रुग्ण",
+    "phoneNumber": "फोन नंबर",
+    "name": "नाव",
+    "flahyID": "ग्राहक/फ्लाही आयडी",
+    "date": "तारीख",
+    "action": "कृती"
+  },
+  "LAB_SPECIMEN_REPORT": {
+    "specimenReports": "नमूना अहवाल",
+    "fileName": "फाईलचे नाव",
+    "name": "नाव",
+    "specimenID": "नमूना आयडी",
+    "date": "तारीख",
+    "action": "कृती"
+  },
+  "ADD_FLAHY_RECOVERY_ORDER": {
+    "heading": "फ्लाही पुनर्प्राप्ती ऑर्डर जोडा",
+    "patientPhoneOrFlahyID": "रुग्ण फोन नंबर/फ्लाही आयडी",
+    "patientPhoneOrFlahyIDPlaceholder": "रुग्ण फोन नंबर/फ्लाही आयडी शोधा",
+    "lookUp": "शोधा",
+    "sourceID": "स्रोत आयडी (ऐच्छिक)",
+    "cancerType": "कॅन्सर प्रकार",
+    "firstName": "पहिला नाव",
+    "middleName": "मधले नाव",
+    "lastName": "आखिरी नाव",
+    "email": "ईमेल",
+    "gender": "लिंग",
+    "dateOfBirth": "जन्म तारीख",
+    "description": "वर्णन",
+    "save": "जतन करा"
+  }
+}
+
   }
   
