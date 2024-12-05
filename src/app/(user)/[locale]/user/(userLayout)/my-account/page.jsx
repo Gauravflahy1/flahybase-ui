@@ -162,7 +162,7 @@ export default function AccountSettings() {
                   onBlur={formikProfile.handleBlur}
                   error={formikProfile.errors.gender}
                   touched={formikProfile.touched.gender}
-                  className="font-medium text-sm border py-[11px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none bg-white"
+                  className="w-full text-ms px-3 py-2 bg-[#F7F9FB]  rounded h-10 focus:outline-none cursor-pointer border border-inputBorder"
                 >
                   <option className="display-style" value={""} disabled>
                     {patientT("form.genderOptions.default")}

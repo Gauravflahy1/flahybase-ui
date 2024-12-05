@@ -22,7 +22,7 @@ import {
 } from "@/actions/userLogin/verifyNumber";
 import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
-import { patientRoutes } from "@/utils/routes";
+import { patientRoutes, publicRoutes } from "@/utils/routes";
 import { useTranslations } from "next-intl";
 import fetchWrapper from "@/api/fetchWrapper";
 import { patientApiRoutes } from "@/api/apiRoutes";
@@ -406,11 +406,11 @@ export default function Signup() {
           />
           <label htmlFor="terms" className="text-sm text-[#818995]">
             I accept all the{" "}
-            <a href="#" className="text-primary">
+            <a href={`${publicRoutes.terms}`} className="text-primary">
               Terms & Conditions
             </a>{" "}
             and{" "}
-            <a href="#" className="text-primary">
+            <a href={publicRoutes.privacy} className="text-primary">
               Privacy Policy
             </a>
             .
