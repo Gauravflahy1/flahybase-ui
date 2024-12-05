@@ -32,7 +32,7 @@ export default function UploadTestReportForm({
   setShowUploadReportModal,
 }) {
   const router = useRouter();
-  const pathname = usePathname(); 
+  const pathname = usePathname();
   const t = useTranslations("adminUploadReportForm");
   const responseT = useTranslations("responses");
   const patientT = useTranslations("");
@@ -121,12 +121,16 @@ export default function UploadTestReportForm({
     }
   };
   const handleFileChange = (e) => {
-    if (lookupFields) { return }
+    if (lookupFields) {
+      return;
+    }
     const selectedFiles = Array.from(e.target.files);
     personalInfoFormik.setFieldValue("file", selectedFiles); // Update Formik state
     setFiles((prevFiles) => [...selectedFiles]);
   };
-  const goToReport = pathname.includes(adminRoutes.dashboard) ? adminRoutes.reports : adminRoutes.dashboard
+  const goToReport = pathname.includes(adminRoutes.dashboard)
+    ? adminRoutes.reports
+    : adminRoutes.dashboard;
 
   const createReport = async (values) => {
     const { cancerId, specimenId, ...filterValues } = values;
@@ -166,7 +170,7 @@ export default function UploadTestReportForm({
             return;
           }
           toast.success(`${responseT("success.reportUpload")}`);
-          router.push(goToReport)
+          router.push(goToReport);
           setShowUploadReportModal((prev) => !prev);
         })
         .catch((err) => {
@@ -205,13 +209,15 @@ export default function UploadTestReportForm({
         }
       );
       const data = await response.json();
-      if (data.errors) {
-        toast.error(data.errors[0].message);
+
+      if (data.status != 200 || data.errors) {
+        toast.error(data.message || data.errors[0].message);
         return;
       }
+
       toast.success(data.message);
       setShowUploadReportModal((prev) => !prev);
-      router.push(goToReport)
+      router.push(goToReport);
     } catch (error) {
       toast.error(error || `${responseT("error.catchError")}`);
     } finally {
@@ -425,7 +431,11 @@ export default function UploadTestReportForm({
                       .slice(0, 10);
                   }}
                   disabled={lookupFields || disableInputs}
-                  className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none  ${lookupFields || disableInputs ? 'bg-[#efefef] border-[#efefef] text-gray-300 cursor-not-allowed' : 'bg-white border-inputBorder cursor-pointer'}`}
+                  className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none  ${
+                    lookupFields || disableInputs
+                      ? "bg-[#efefef] border-[#efefef] text-gray-300 cursor-not-allowed"
+                      : "bg-white border-inputBorder cursor-pointer"
+                  }`}
                   value={personalInfoFormik.values.contact}
                   onChange={personalInfoFormik.handleChange}
                   onBlur={personalInfoFormik.handleBlur}
@@ -503,7 +513,8 @@ export default function UploadTestReportForm({
                 options={gender}
                 value={personalInfoFormik.values.gender}
                 onChange={personalInfoFormik.handleChange}
-                onBlur={personalInfoFormik.handleBlur}              />
+                onBlur={personalInfoFormik.handleBlur}
+              />
               {personalInfoFormik.touched.gender &&
                 personalInfoFormik.errors.gender && (
                   <div className="text-red-500 text-xs font-medium mt-1">
@@ -587,32 +598,23 @@ export default function UploadTestReportForm({
             <button
               // type="submit"
               name="save"
-              disabled={
-                lookupFields ||
-                loadingNotify ||
-                loading 
-              }
+              disabled={lookupFields || loadingNotify || loading}
               onClick={(e) => {
                 e.preventDefault();
                 setPushNotification(false);
                 personalInfoFormik.handleSubmit();
               }}
-              className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields ||
-                loadingNotify ||
-                loading 
-                ? "opacity-50 cursor-not-allowed"
-                : ""
-                }`}
+              className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${
+                lookupFields || loadingNotify || loading
+                  ? "opacity-50 cursor-not-allowed"
+                  : ""
+              }`}
             >
               {loading ? <CircularProgressLoader /> : t("save")}
             </button>
             <button
               name="saveNotify"
-              disabled={
-                lookupFields ||
-                loadingSave ||
-                loading 
-              }
+              disabled={lookupFields || loadingSave || loading}
               onClick={(e) => {
                 e.preventDefault();
                 if (Object.keys(personalInfoFormik.errors).length === 0) {
@@ -621,12 +623,11 @@ export default function UploadTestReportForm({
                 setPushNotification(true);
                 personalInfoFormik.handleSubmit();
               }}
-              className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields ||
-                loadingSave ||
-                loading 
-                ? "opacity-50 cursor-not-allowed"
-                : ""
-                }`}
+              className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${
+                lookupFields || loadingSave || loading
+                  ? "opacity-50 cursor-not-allowed"
+                  : ""
+              }`}
             >
               {loadingNotify ? (
                 <CircularProgressLoader color="green" />
