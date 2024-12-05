@@ -341,7 +341,9 @@
         "name": "Name cant contain special characters or spaces",
         "email": "Invalid email address",
         "postal_code": "Invalid postal code",
-        "phone": "Phone number must be 10 digits"
+        "phone": "Phone number must be 10 digits",
+        "state": "Invalid State",
+        "city": "Invalid City"
       }
     }
   },
