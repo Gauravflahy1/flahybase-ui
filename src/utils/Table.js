@@ -1,6 +1,6 @@
 "use client";
 import { useTable, usePagination } from "react-table";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { pageSizeOptions } from "./constants";
 import Image from "next/image";
@@ -16,9 +16,14 @@ export default function TableComponent({
   onPageChange, // Handler to notify parent of page change
   totalRecords, // Total number of records passed from the parent
   loading = true,
+  pageIndexx = 1,
 }) {
   const t = useTranslations("TableComponent");
   const [currentPage, setCurrentPage] = useState(0);
+
+  useEffect(() => {
+    setCurrentPage(pageIndexx - 1)
+  }, [pageIndexx])
 
   // Apply search filter
   const filteredData = useMemo(() => {
@@ -58,16 +63,16 @@ export default function TableComponent({
     rows, // All rows (used if pagination is disabled)
     prepareRow,
     setPageSize,
+    setPage,
     state: { pageIndex },
   } = useTable(
     {
       columns,
       data: filteredData,
-      initialState: { pageIndex: 0, pageSize }, // Default page index and page size
+      // initialState: { pageIndex: 0, pageSize }, // Default page index and page size
     },
     usePagination
   );
-
   const tableRows = showPagination ? page : rows;
 
   return (
@@ -180,11 +185,10 @@ export default function TableComponent({
                   <button
                     key={`pagenumber-${pageNumber}`}
                     onClick={() => handlePageChange(pageNumber)}
-                    className={`rounded-md h-10 w-10 flex justify-center items-center cursor-pointer hover:bg-primary hover:text-white font-medium ${
-                      currentPage === pageNumber
+                    className={`rounded-md h-10 w-10 flex justify-center items-center cursor-pointer hover:bg-primary hover:text-white font-medium ${currentPage === pageNumber
                         ? "bg-primary text-white"
                         : "bg-gray text:gray-700"
-                    }`}
+                      }`}
                   >
                     {pageNumber + 1}
                   </button>
