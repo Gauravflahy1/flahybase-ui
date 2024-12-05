@@ -123,9 +123,11 @@ export default function Header() {
                   height={13}
                   className="w-[13px]"
                 />
-                {userType === "organization"
-                  ? ` ${t("orderText")}`
-                  : ` ${t("reportText")}`}
+                <span className="hidden md:inline">
+                  {userType === "organization"
+                    ? ` ${t("orderText")}`
+                    : ` ${t("reportText")}`}
+                </span>
               </button>
             </div>
           )}
