@@ -9,7 +9,7 @@ import { addLabsFlahyRecoveryOrder } from "@/actions/userLogin/checkLoginType";
 import { getValidPayload, todayDate } from "@/utils";
 import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
-import { gender, REPORT_TYPE } from "@/utils/constants";
+import { gender } from "@/utils/constants";
 import { useTranslations } from "next-intl";
 import { usePathname, useRouter } from "next/navigation";
 import dayjs from "dayjs";
@@ -76,11 +76,11 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
         const response = await addLabsFlahyRecoveryOrder(payload);
 
         if (response.errors) {
-          toast.error(data.errors[0].message);
+          toast.error(response.errors[0].message);
           return;
         }
 
-        toast.success("Flahy Recovery order added successfully");
+        toast.success("FlahyRecovery order added successfully");
         setTimeout(() => onClose(), 500);
         router.push(
           pathname.includes(labRoutes.dashboard)
@@ -179,7 +179,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
 
         {/* Form */}
         <form className="space-y-4 mt-4" onSubmit={formik.handleSubmit}>
-          {/* Patient Lookup */}
+          {/* FR User Lookup */}
           <div className="grid grid-cols-1 md:grid-cols-3 md:gap-4">
             <div className="col-span-2 mb-4 md:mb-0">
               <InputField

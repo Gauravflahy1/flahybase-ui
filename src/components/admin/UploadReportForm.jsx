@@ -48,6 +48,56 @@ export default function UploadTestReportForm({
   const [disableInputs, setDisableInputs] = useState(false);
   const Authorization = `Bearer ${getCookieInClient("auth_token")}`;
   const deviceToken = `${getCookieInClient("deviceToken")}`;
+  useEffect(() => {
+    const fetchSpecimen = async () => {
+      try {
+        const response = await fetchWrapper(
+          `${adminApiRoutes.reportFilter}/${specimen.specimenId}`
+        );
+        const data = response.data;
+        if (response.errors) {
+          setLookupFields(false);
+          setDisableInputs(false);
+          personalInfoFormik.setValues({
+            ...personalInfoFormik.values,
+            first_name: "",
+            middle_name: "",
+            last_name: "",
+            email: "",
+            contact: "",
+            gender: "",
+            cancerId: "",
+            date_of_birth: "",
+          });
+          toast.error(response.errors[0]?.message);
+          return;
+        }
+        setDisableInputs(true);
+        // Ensure response exists and set state accordingly
+        if (data) {
+          // Use Formik's `setValues` to update form fields
+          personalInfoFormik.setValues({
+            ...personalInfoFormik.values,
+            first_name: data?.first_name || "",
+            middle_name: data?.middle_name || "",
+            last_name: data?.last_name || "",
+            email: data?.email || "",
+            contact: data?.contact || "",
+            gender: data?.gender || "",
+            cancerId: data?.cancer_id || "",
+            date_of_birth: dayjs(data.date_of_birth).format("YYYY-MM-DD") || "",
+          });
+          setReportId(data?.report_id);
+        }
+        setLookupFields(false);
+      } catch (error) {
+        toast.error(error.message || `${responseT("error.catchError")}`);
+      } finally {
+        setLoadingLookup(false);
+      }
+    }
+   specimen && fetchSpecimen()
+  }, [specimen])
 
   // Validation schema for Personal Info Form
   const personalInfoValidationSchema = Yup.object({
@@ -116,6 +166,7 @@ export default function UploadTestReportForm({
 
     if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
       const droppedFiles = Array.from(e.dataTransfer.files);
+      personalInfoFormik.setFieldValue("file", droppedFiles);
       setFiles((prevFiles) => [...droppedFiles]);
       e.dataTransfer.clearData();
     }
@@ -349,33 +400,33 @@ export default function UploadTestReportForm({
             </svg>
           </button>
         </div>
-
         {/* Personal Info Form */}
         <form
           // onSubmit={personalInfoFormik.handleSubmit}
           className="space-y-4 mt-4"
         >
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 aaa">
+          <div className={specimen?.specimenId ? "": `grid grid-cols-1 md:grid-cols-3 gap-4 aaa`}>
             <div className="col-span-2">
               <InputField
                 name="specimenId"
                 label={t("specimenId")}
                 type="text"
+                disabled={specimen?.specimenId}
                 placeholder={t("specimenIdPlaceholder")}
                 value={personalInfoFormik.values.specimenId}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
               />
             </div>
-            <div className="flex items-end">
+            {!specimen?.specimenId && <div className="flex items-end">
               <SecondaryButton
-                disabled={loading}
+                disabled={loading || specimen?.specimenId}
                 type="button"
                 onClick={handleLookup}
               >
                 {loadingLookUp ? <CircularProgressLoader /> : `${t("lookUp")}`}
               </SecondaryButton>
-            </div>
+            </div>}
           </div>
           {personalInfoFormik.touched.specimenId &&
             personalInfoFormik.errors.specimenId && (
@@ -441,8 +492,8 @@ export default function UploadTestReportForm({
                   }}
                   disabled={lookupFields || disableInputs}
                   className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none  ${lookupFields || disableInputs
-                      ? "bg-[#efefef] border-[#efefef] text-gray-300 cursor-not-allowed"
-                      : "bg-white border-inputBorder cursor-pointer"
+                    ? "bg-[#efefef] border-[#efefef] text-gray-300 cursor-not-allowed"
+                    : "bg-white border-inputBorder cursor-pointer"
                     }`}
                   value={personalInfoFormik.values.contact}
                   onChange={personalInfoFormik.handleChange}
@@ -613,8 +664,8 @@ export default function UploadTestReportForm({
                 personalInfoFormik.handleSubmit();
               }}
               className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingNotify || loading
-                  ? "opacity-50 cursor-not-allowed"
-                  : ""
+                ? "opacity-50 cursor-not-allowed"
+                : ""
                 }`}
             >
               {loading ? <CircularProgressLoader /> : t("save")}
@@ -631,8 +682,8 @@ export default function UploadTestReportForm({
                 personalInfoFormik.handleSubmit();
               }}
               className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingSave || loading
-                  ? "opacity-50 cursor-not-allowed"
-                  : ""
+                ? "opacity-50 cursor-not-allowed"
+                : ""
                 }`}
             >
               {loadingNotify ? (

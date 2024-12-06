@@ -68,8 +68,8 @@ const Verify2fa = () => {
   };
 
   return (
-    <div className="flex h-screen items-center justify-center bg-[url('/images/auth-bg.svg')] bg-cover bg-center bg-no-repeat">
-      <div className="rounded-xl px-8 py-10 w-[calc(100%-30px)] xs:max-h-[80vh] sm:max-h-[90vh] overflow-y-auto max-w-[487px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
+    <div className="flex min-h-screen items-center justify-center bg-[url('/images/auth-bg.svg')] bg-cover bg-center bg-no-repeat">
+      <div className="rounded-xl xs:my-20 px-8 py-10 w-[calc(100%-30px)] max-w-[487px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
         {/* Header */}
         <h2 className="text-xl font-semibold mb-2">{t("heading")}</h2>
         {authData.qrCodeDataUrl && (

@@ -17,7 +17,7 @@ export default function AuthLayout({ children }) {
         </div>
         <h2 className="text-2xl font-semibold display-style">Welcome to</h2>
         <h2 className="text-2xl font-semibold mb-3 display-style">
-          the Patient Dashboard
+          the FR User Dashboard
         </h2>
         {children}
       </div>

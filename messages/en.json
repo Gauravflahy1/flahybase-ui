@@ -40,7 +40,7 @@
     "name": "Language"
   },
   "Header": {
-    "orderText": "Flahy Recovery Order",
+    "orderText": "FlahyRecovery Order",
     "reportText": "Upload Report",
     "accountSettings": "Account Settings",
     "logout": "Logout"
@@ -53,7 +53,7 @@
   "AdminSidebarOptions": {
     "dashboardTitle": "Dashboard",
     "reportsTitle": "Reports",
-    "patientsTitle": "Patients",
+    "patientsTitle": "FR Users",
     "partnersTitle": "Commercial Partners",
     "specimenReportTitle": "Specimen Reports"
   },
@@ -90,8 +90,8 @@
     "codeRequired":"Code is required."
   },
   "AdminDashboard": {
-    "patientsTitle": "Patients",
-    "reportsTitle": "Flahy Recovery Reports",
+    "patientsTitle": "FR Users",
+    "reportsTitle": "FlahyRecovery Reports",
     "partnersTitle": "Commercial Partners",
     "specimenTodayTitle": "Specimen Collected Today",
     "specimensTableheading": "Latest Specimens",
@@ -115,8 +115,8 @@
     }
   },
   "AdminPatients": {
-    "heading": "All Patients",
-    "addPatient": "Add Patient",
+    "heading": "All FR Users",
+    "addPatient": "Add FR User",
     "searchPatientText": "Search Flahy ID",
     "selectOptions": {
       "currentWeek": "Current Week",
@@ -135,7 +135,7 @@
     }
   },
   "AdminReports": {
-    "heading": "All Patients Report",
+    "heading": "All FR Users Report",
     "selectOptions": {
       "currentWeek": "Current Week",
       "previousWeek": "Previous Week",
@@ -154,7 +154,7 @@
     "addNewpartnerButtonText": "Add New Partner",
     "AdminPartnersTableColumns": {
       "partner": "Partner",
-      "patients": "Patients",
+      "patients": "FR Users",
       "phone": "Phone No.",
       "email": "Email",
       "location": "Location",
@@ -246,7 +246,7 @@
     }
   },
   "adminAddNewPatient": {
-    "title": "Add New Patient",
+    "title": "Add New FR User",
     "backButton": "Back",
     "form": {
       "labels": {
@@ -360,7 +360,7 @@
     "openCameraToClick": "Open Camera to click <br/> and upload reports",
     "noDataYet": "Click here to upload",
     "dropFilesHere": " Drop your files<br /> here or browse",
-    "uploadReport": "Upload Report",
+    "uploadReport": "Upload",
     "AddNewReport": "Add New Report",
     "reportDownloadedSuccessfully": "Report downloaded successfully!",
     "enterLoginDetails": "Please enter your login details to access the patient panel.",
@@ -373,7 +373,7 @@
     "enterPhoneNumber": "Please enter phone number.",
     "enterValidNumber": "Please enter Valid Number. It must contain at least {number} digits.",
     "checktermAndCondition": "Please check terms and condition to proceed.",
-    "myData":"My Data",
+    "myData":"Data",
     "fileSizeExceeds":" File size exceeds {imageSize}MB. please upload a smaller file.",
     "fileMaxSize":"File max limit is {imageSize}MB"
   },
@@ -392,8 +392,8 @@
     "LAB_DASHBOARD":{
       "dashboard":"Dashboard",
       "orderAddedToday":"Order Added Today",
-      "flahyRecoveryReports":"Flahy Recovery Reports",
-      "patients":"Patients",
+      "flahyRecoveryReports":"FlahyRecovery Reports",
+      "patients":"FR Users",
       "latestReadyReports":"Latest Ready Reports",
       "pendingReports":"Pending Reports",
       "downloadReport":"Download Report",
@@ -413,7 +413,7 @@
       }
     },
     "LAB_PATIENT":{
-      "patients":"Patients",
+      "patients":"FR Users",
       "phoneNumber":"Phone Number",
       "name":"Name",
       "flahyID":"Customer/Flahy ID",
@@ -429,9 +429,9 @@
       "action": "Action"
     },
     "ADD_FLAHY_RECOVERY_ORDER":{
-      "heading":"Add Flahy Recovery Order",
-      "patientPhoneOrFlahyID":"Patient Phone Number/Flahy ID",
-      "patientPhoneOrFlahyIDPlaceholder":"Enter Patient Phone No./Flahy ID to Search",
+      "heading":"Add FlahyRecovery Order",
+      "patientPhoneOrFlahyID":"FR User Phone Number/Flahy ID",
+      "patientPhoneOrFlahyIDPlaceholder":"Enter FR User Phone No./Flahy ID to Search",
       "lookUp":"Look up",
       "sourceID":"Source ID (optional)",
       "cancerType":"Cancer Type",
