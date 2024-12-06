@@ -100,7 +100,6 @@ export default function AllPatientsReport() {
       // Convert the response to a Blob
       const blob = await response.blob();
       downloadBlob(blob, path.file_name);
-      // toast.success(t('success.reportDownload'));
     } catch (error) {
       toast.error(error.message || t("error.failedDelete"));
     }
@@ -132,7 +131,6 @@ export default function AllPatientsReport() {
       accessor: "action",
       Cell: ({ row }) => (
         <ActionMenu>
-          {/* <div className="relative"> */}
           <div className="popover-custom -left-[2px] table-popover absolute py-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10">
             <ul>
               <li>
@@ -183,7 +181,6 @@ export default function AllPatientsReport() {
               </li>
             </ul>
           </div>
-          {/* </div> */}
         </ActionMenu>
       ),
     },

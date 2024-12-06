@@ -89,7 +89,6 @@ const AddNewPatient = () => {
       last_name: "",
       email: "",
       contact: "",
-      // customerId: "",
       date_of_birth: "",
       gender: "",
       created_by: "",
@@ -105,7 +104,6 @@ const AddNewPatient = () => {
       <div className="flex items-center gap-2 text-black bg-white mb-4 p-6 rounded">
         <button
           onClick={() => router.back(-1)}
-        // className="bg-gray-100 px-3 py-2 border rounded disabled:opacity-50"
         >
           <Image
             className="cursor-pointer"

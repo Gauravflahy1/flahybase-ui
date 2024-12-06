@@ -3,7 +3,11 @@ export const reportsDurationDropdown = [
   "Today",
   "Current Month",
 ];
+
 export const pageSizeOptions = [5, 10, 20];
+
+export const fileType = ['pdf', 'png', 'jpeg','jpg'];
+
 export const imageMaxSize = 15;
 
 export const loginType = {

@@ -5,6 +5,7 @@ import SecondaryButton from "@/ui/buttons/SecondaryButton";
 import Select from "@/ui/form/Select";
 import Image from "next/image";
 import {
+  fileType,
   gender,
   imageMaxSize,
   localstorageKeys,
@@ -16,7 +17,6 @@ import fetchWrapper from "@/api/fetchWrapper";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import { toast } from "react-toastify";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
-import { fileToBase64 } from "@/utils/functions/convertFileToBase64";
 import { useTranslations } from "next-intl";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { isValidNumber, noSpacesRegex } from "@/utils/regex";
@@ -96,7 +96,7 @@ export default function UploadTestReportForm({
         setLoadingLookup(false);
       }
     }
-   specimen && fetchSpecimen()
+    specimen && fetchSpecimen()
   }, [specimen])
 
   // Validation schema for Personal Info Form
@@ -163,9 +163,18 @@ export default function UploadTestReportForm({
   const handleDrop = (e) => {
     e.preventDefault();
     e.stopPropagation();
+    const droppedFiles = Array.from(e.dataTransfer.files);
+    if (droppedFiles[0].size > imageMaxSize * 1024 * 1024) {
+      toast.error(`File size exceeds ${imageMaxSize} MB. Please upload a smaller file.`);
+      return;
+    }
 
     if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
       const droppedFiles = Array.from(e.dataTransfer.files);
+      if (!fileType.includes(droppedFiles[0].type.split('/')[1])) {
+        toast.error('File format not supported.')
+        return
+      }
       personalInfoFormik.setFieldValue("file", droppedFiles);
       setFiles((prevFiles) => [...droppedFiles]);
       e.dataTransfer.clearData();
@@ -176,6 +185,10 @@ export default function UploadTestReportForm({
       return;
     }
     const selectedFiles = Array.from(e.target.files);
+    if (selectedFiles[0].size > imageMaxSize * 1024 * 1024) {
+      toast.error(`File size exceeds ${imageMaxSize} MB. Please upload a smaller file.`);
+      return;
+    }
     personalInfoFormik.setFieldValue("file", selectedFiles); // Update Formik state
     setFiles((prevFiles) => [...selectedFiles]);
   };
@@ -185,14 +198,12 @@ export default function UploadTestReportForm({
 
   const createReport = async (values) => {
     const { cancerId, specimenId, ...filterValues } = values;
-    //convert pdf to base64
     //check the imageMaxSize of image/pdf
     if (files[0].size > imageMaxSize * 1024 * 1024) {
       toast.error(`File size exceeds ${imageMaxSize} MB. Please upload a smaller file.`);
-      return; // Exit the function
+      return;
     }
-    const base64Files = await Promise.all(files.map(fileToBase64));
-    const file = files[0].type.includes("pdf") ? files[0] : base64Files[0];
+    
     try {
       let formData = new FormData();
       formData.append("contact", filterValues.contact);
@@ -245,11 +256,9 @@ export default function UploadTestReportForm({
     //check the imageMaxSize of image/pdf
     if (files[0].size > imageMaxSize * 1024 * 1024) {
       toast.error(`File size exceeds ${imageMaxSize} MB. Please upload a smaller file.`);
-      return; // Exit the function
+      return;
     }
     try {
-      const base64Files = await Promise.all(files.map(fileToBase64));
-      const file = files[0].type.includes("pdf") ? files[0] : base64Files[0];
       const formdata = new FormData();
       formdata.append("file", files[0]);
       formdata.append("report_type", REPORT_TYPE.onlyReport);
@@ -402,10 +411,9 @@ export default function UploadTestReportForm({
         </div>
         {/* Personal Info Form */}
         <form
-          // onSubmit={personalInfoFormik.handleSubmit}
           className="space-y-4 mt-4"
         >
-          <div className={specimen?.specimenId ? "": `grid grid-cols-1 md:grid-cols-3 gap-4 aaa`}>
+          <div className={specimen?.specimenId ? "" : `grid grid-cols-1 md:grid-cols-3 gap-4 aaa`}>
             <div className="col-span-2">
               <InputField
                 name="specimenId"
@@ -591,7 +599,6 @@ export default function UploadTestReportForm({
                 value={personalInfoFormik.values.date_of_birth}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
-              // className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
               />
 
               {personalInfoFormik.touched.date_of_birth &&
@@ -636,11 +643,17 @@ export default function UploadTestReportForm({
                       {file.name}
                     </li>
                   ))}
+
+
+
                 </ul>
               ) : (
-                <p className="text-primary font-medium w-[150px] leading-5">
-                  {t("fileUploadPrompt")}
-                </p>
+                <div className="text-primary leading-5">
+                  <p className="font-medium">
+                    {t("fileUploadPrompt")}
+                  </p>
+                  <p className="font-small text-xs"> {patientT("patientModule.fileSupported")}</p>
+                </div>
               )}
             </label>
           </div>
@@ -655,7 +668,6 @@ export default function UploadTestReportForm({
           {/* Buttons */}
           <div className="w-full flex justify-end gap-5 mt-6 pt-3 flex-wrap sm:flex-nowrap">
             <button
-              // type="submit"
               name="save"
               disabled={lookupFields || loadingNotify || loading}
               onClick={(e) => {

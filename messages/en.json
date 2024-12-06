@@ -375,7 +375,8 @@
     "checktermAndCondition": "Please check terms and condition to proceed.",
     "myData":"Data",
     "fileSizeExceeds":" File size exceeds {imageSize}MB. please upload a smaller file.",
-    "fileMaxSize":"File max limit is {imageSize}MB"
+    "fileMaxSize":"File max limit is {imageSize}MB",
+    "fileSupported":"Supported file formats: PDF, PNG, JPEG, and JPG."
   },
   "LAB": {
     "COMMON": {},
