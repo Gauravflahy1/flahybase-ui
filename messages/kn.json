@@ -182,6 +182,7 @@
   },
   "ChangePassword": {
     "heading": "ಪಾಸ್ವರ್ಡ್ ಬದಲಾಯಿಸಿ",
+    "twoFactorAuthText": "ದ್ವಿ-ಕಾರಕ ದೃಢೀಕರಣ",
     "currentPasswordPlaceholder": "ಪ್ರಸ್ತುತ ಪಾಸ್ವರ್ಡ್",
     "confirmPasswordPlaceholder": "ಪಾಸ್ವರ್ಡ್ ದೃಢೀಕರಿಸಿ",
     "newPasswordPlaceholder": "ಹೊಸ ಪಾಸ್ವರ್ಡ್",

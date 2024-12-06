@@ -182,6 +182,7 @@
   },
   "ChangePassword": {
     "heading": "పాస్వర్డ్ను మార్చండి",
+    "twoFactorAuthText": "రెండు ఫ్యాక్టర్ ప్రమాణీకరణ",
     "currentPasswordPlaceholder": "ప్రస్తుత పాస్వర్డ్",
     "confirmPasswordPlaceholder": "పాస్వర్డ్ నిర్ధారించండి",
     "newPasswordPlaceholder": "కొత్త పాస్వర్డ్",
