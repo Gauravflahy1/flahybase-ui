@@ -5,6 +5,7 @@ import SecondaryButton from "@/ui/buttons/SecondaryButton";
 import Select from "@/ui/form/Select";
 import Image from "next/image";
 import {
+  fileType,
   gender,
   imageMaxSize,
   localstorageKeys,
@@ -96,7 +97,7 @@ export default function UploadTestReportForm({
         setLoadingLookup(false);
       }
     }
-   specimen && fetchSpecimen()
+    specimen && fetchSpecimen()
   }, [specimen])
 
   // Validation schema for Personal Info Form
@@ -405,7 +406,7 @@ export default function UploadTestReportForm({
           // onSubmit={personalInfoFormik.handleSubmit}
           className="space-y-4 mt-4"
         >
-          <div className={specimen?.specimenId ? "": `grid grid-cols-1 md:grid-cols-3 gap-4 aaa`}>
+          <div className={specimen?.specimenId ? "" : `grid grid-cols-1 md:grid-cols-3 gap-4 aaa`}>
             <div className="col-span-2">
               <InputField
                 name="specimenId"
@@ -636,8 +637,15 @@ export default function UploadTestReportForm({
                       {file.name}
                     </li>
                   ))}
+                  {(!fileType.includes(files[0]?.type.split('/')[1]) || files.length == 0) && (
+                    <div className="text-primary text-xs font-medium !mt-1">
+                      *
+                      {patientT("patientModule.fileSupported")}
+                    </div>
+                  )}
                 </ul>
               ) : (
+
                 <p className="text-primary font-medium w-[150px] leading-5">
                   {t("fileUploadPrompt")}
                 </p>
@@ -652,6 +660,7 @@ export default function UploadTestReportForm({
               })}
             </div>
           )}
+
           {/* Buttons */}
           <div className="w-full flex justify-end gap-5 mt-6 pt-3 flex-wrap sm:flex-nowrap">
             <button
