@@ -17,7 +17,6 @@ import fetchWrapper from "@/api/fetchWrapper";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import { toast } from "react-toastify";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
-import { fileToBase64 } from "@/utils/functions/convertFileToBase64";
 import { useTranslations } from "next-intl";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { isValidNumber, noSpacesRegex } from "@/utils/regex";
@@ -186,14 +185,11 @@ export default function UploadTestReportForm({
 
   const createReport = async (values) => {
     const { cancerId, specimenId, ...filterValues } = values;
-    //convert pdf to base64
     //check the imageMaxSize of image/pdf
     if (files[0].size > imageMaxSize * 1024 * 1024) {
       toast.error(`File size exceeds ${imageMaxSize} MB. Please upload a smaller file.`);
-      return; // Exit the function
+      return; 
     }
-    const base64Files = await Promise.all(files.map(fileToBase64));
-    const file = files[0].type.includes("pdf") ? files[0] : base64Files[0];
     try {
       let formData = new FormData();
       formData.append("contact", filterValues.contact);
@@ -246,11 +242,10 @@ export default function UploadTestReportForm({
     //check the imageMaxSize of image/pdf
     if (files[0].size > imageMaxSize * 1024 * 1024) {
       toast.error(`File size exceeds ${imageMaxSize} MB. Please upload a smaller file.`);
-      return; // Exit the function
+      return; 
     }
     try {
-      const base64Files = await Promise.all(files.map(fileToBase64));
-      const file = files[0].type.includes("pdf") ? files[0] : base64Files[0];
+
       const formdata = new FormData();
       formdata.append("file", files[0]);
       formdata.append("report_type", REPORT_TYPE.onlyReport);
@@ -403,7 +398,6 @@ export default function UploadTestReportForm({
         </div>
         {/* Personal Info Form */}
         <form
-          // onSubmit={personalInfoFormik.handleSubmit}
           className="space-y-4 mt-4"
         >
           <div className={specimen?.specimenId ? "" : `grid grid-cols-1 md:grid-cols-3 gap-4 aaa`}>
@@ -664,7 +658,6 @@ export default function UploadTestReportForm({
           {/* Buttons */}
           <div className="w-full flex justify-end gap-5 mt-6 pt-3 flex-wrap sm:flex-nowrap">
             <button
-              // type="submit"
               name="save"
               disabled={lookupFields || loadingNotify || loading}
               onClick={(e) => {
