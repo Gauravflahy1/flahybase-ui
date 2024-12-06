@@ -163,9 +163,18 @@ export default function UploadTestReportForm({
   const handleDrop = (e) => {
     e.preventDefault();
     e.stopPropagation();
+    const droppedFiles = Array.from(e.dataTransfer.files);
+    if (droppedFiles[0].size > imageMaxSize * 1024 * 1024) {
+      toast.error(`File size exceeds ${imageMaxSize} MB. Please upload a smaller file.`);
+      return;
+    }
 
     if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
       const droppedFiles = Array.from(e.dataTransfer.files);
+      if (!fileType.includes(droppedFiles[0].type.split('/')[1])) {
+        toast.error('File format not supported.')
+        return
+      }
       personalInfoFormik.setFieldValue("file", droppedFiles);
       setFiles((prevFiles) => [...droppedFiles]);
       e.dataTransfer.clearData();
@@ -176,6 +185,10 @@ export default function UploadTestReportForm({
       return;
     }
     const selectedFiles = Array.from(e.target.files);
+    if (selectedFiles[0].size > imageMaxSize * 1024 * 1024) {
+      toast.error(`File size exceeds ${imageMaxSize} MB. Please upload a smaller file.`);
+      return;
+    }
     personalInfoFormik.setFieldValue("file", selectedFiles); // Update Formik state
     setFiles((prevFiles) => [...selectedFiles]);
   };
@@ -188,8 +201,9 @@ export default function UploadTestReportForm({
     //check the imageMaxSize of image/pdf
     if (files[0].size > imageMaxSize * 1024 * 1024) {
       toast.error(`File size exceeds ${imageMaxSize} MB. Please upload a smaller file.`);
-      return; 
+      return;
     }
+    
     try {
       let formData = new FormData();
       formData.append("contact", filterValues.contact);
@@ -242,10 +256,9 @@ export default function UploadTestReportForm({
     //check the imageMaxSize of image/pdf
     if (files[0].size > imageMaxSize * 1024 * 1024) {
       toast.error(`File size exceeds ${imageMaxSize} MB. Please upload a smaller file.`);
-      return; 
+      return;
     }
     try {
-
       const formdata = new FormData();
       formdata.append("file", files[0]);
       formdata.append("report_type", REPORT_TYPE.onlyReport);
@@ -630,18 +643,17 @@ export default function UploadTestReportForm({
                       {file.name}
                     </li>
                   ))}
-                  {(!fileType.includes(files[0]?.type.split('/')[1]) || files.length == 0) && (
-                    <div className="text-primary text-xs font-medium !mt-1">
-                      *
-                      {patientT("patientModule.fileSupported")}
-                    </div>
-                  )}
+
+
+
                 </ul>
               ) : (
-
-                <p className="text-primary font-medium w-[150px] leading-5">
-                  {t("fileUploadPrompt")}
-                </p>
+                <div className="text-primary leading-5">
+                  <p className="font-medium">
+                    {t("fileUploadPrompt")}
+                  </p>
+                  <p className="font-small text-xs"> {patientT("patientModule.fileSupported")}</p>
+                </div>
               )}
             </label>
           </div>
@@ -653,7 +665,6 @@ export default function UploadTestReportForm({
               })}
             </div>
           )}
-
           {/* Buttons */}
           <div className="w-full flex justify-end gap-5 mt-6 pt-3 flex-wrap sm:flex-nowrap">
             <button
