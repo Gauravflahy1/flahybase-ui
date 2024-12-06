@@ -11,15 +11,14 @@ export default function Sidebar({ menuOptions, className, setClassName }) {
 
   // Handle screen resizing
   useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768); // Change breakpoint as needed
-    };
-
     handleResize(); // Set the initial state
     window.addEventListener("resize", handleResize);
-
     return () => window.removeEventListener("resize", handleResize);
   }, []);
+
+  const handleResize = () => {
+    setIsMobile(window.innerWidth <= 768); // Change breakpoint as needed
+  };
 
   // Update className for mobile
   useEffect(() => {
@@ -27,6 +26,7 @@ export default function Sidebar({ menuOptions, className, setClassName }) {
       setClassName("sidebarClose"); // Default class for mobile
     }
   }, [isMobile, setClassName]);
+
   const handleClassName = () => {
     setClassName((prev) =>
       prev == "sidebarOpen" ? "sidebarClose" : "sidebarOpen"
