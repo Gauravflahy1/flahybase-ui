@@ -20,3 +20,17 @@ export async function login(email, password, userType = "admin") {
     throw err;
   }
 }
+
+export async function twoFaSettings(isAuth) {
+  const loginUrl = `/api/user/update-two-fa`;
+  try {
+    const response = await fetchWrapper(loginUrl, {
+      method: "POST",
+      body: JSON.stringify({ two_fa: !isAuth}),
+    });
+    return response;
+  } catch (err) {
+    throw err;
+  }
+}
+

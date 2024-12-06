@@ -9,7 +9,7 @@ import * as Yup from "yup";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import eyeClosedIcon from "@/ui/icons/eyeClosedIcon.svg";
 import eyeOpenIcon from "@/ui/icons/eyeOpenIcon.svg";
-import { getCookieInClient } from "@/utils/functions/getCookieInClient";
+import { getCookieInClient, setCookieInClient } from "@/utils/functions/getCookieInClient";
 import { useRouter } from "next/navigation";
 import { labRoutes } from "@/utils/routes";
 import { useTranslations } from "next-intl";
@@ -23,6 +23,7 @@ export default function LoginPage() {
   const router = useRouter(); // Router instance for navigation
   const [isLoading, setIsLoading] = useState(false);
   const {setAuthData} = useAppContext();
+  const responseTranslation = useTranslations("responses");
 
   // Form validation schema
   const validationSchema = Yup.object({
@@ -58,13 +59,20 @@ export default function LoginPage() {
           return;
         }
 
-        setAuthData({
-          authSecret: data.authSecret,
-          qrCodeDataUrl: data.qrCodeDataUrl,
-          email: email
-        })
-        router.replace(labRoutes.verify2fa);
-
+        if (data.token) {
+          setCookieInClient("auth_token", data.token);
+          setCookieInClient("user_type", "organization");
+          setCookieInClient("user", JSON.stringify(data.user));
+          toast.success(data.message || `${responseTranslation("success.verifySuccesful")}`);
+          router.replace(labRoutes.dashboard);
+        } else{
+          setAuthData({
+            authSecret: data.authSecret,
+            qrCodeDataUrl: data.qrCodeDataUrl,
+            email: email
+          })
+          router.replace(labRoutes.verify2fa);
+        }
       } catch (err) {
         toast.error(err.message || "Something went wrong"); // Show error notification
       } finally {

@@ -19,7 +19,7 @@ export default function CircularProgressLoader({
           cx="50"
           cy="50"
           r="45"
-          stroke="currentColor"
+          stroke={color}
           strokeWidth={strokeWidth}
           strokeDasharray="283"
           strokeDashoffset="75"

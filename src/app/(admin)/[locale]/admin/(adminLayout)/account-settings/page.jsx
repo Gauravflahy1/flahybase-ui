@@ -9,6 +9,7 @@ import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import {
+  activeTabs,
   changePassswordTab,
   localstorageKeys,
   profileTab,
@@ -18,6 +19,7 @@ import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 import AccountSettingNavTabs from "@/components/shared/AccountSettingNavTabs";
 import { deleteCookieInClient } from "@/utils/functions/getCookieInClient";
 import { isValidNumber } from "@/utils/regex";
+import TwoFactorAuthSettings from "@/components/shared/TwoFactorAuthSetings";
 
 export default function AccountSettings() {
   const t = useTranslations("AdminAccountSettings");
@@ -206,6 +208,7 @@ export default function AccountSettings() {
           )}
 
           {activeTab === changePassswordTab && <ChangePassword />}
+          {activeTab === activeTabs.twoFactorAuthentication && <TwoFactorAuthSettings />}
         </div>
       </div>
     </div>

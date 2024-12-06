@@ -12,6 +12,7 @@ import { useState } from "react";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { addSpacesToText, isValidNumber } from "@/utils/regex";
 import { useAppContext } from "@/context";
+import { setCookieInClient } from "@/utils/functions/getCookieInClient";
 
 const Verift2fa = () => {
   const router = useRouter();
@@ -38,8 +39,9 @@ const Verift2fa = () => {
         if (data.errors) {
           toast.error(data.errors[0].message);
         } else {
-          await setEncryptedCookie("auth_token", data.token);
-          await setEncryptedCookie("user_type", "admin");
+          setCookieInClient("auth_token", data.token);
+          setCookieInClient("user_type", "admin");
+          setCookieInClient("user", JSON.stringify(data.user));
           setAuthData({}); //empty authData after login
           toast.success(`${responseTranslation("success.verifySuccesful")}`);
           sessionStorage.removeItem("qrCodeDataUrl");

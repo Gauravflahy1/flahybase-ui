@@ -59,6 +59,7 @@ export const gender = [
 export const activeTabs = {
   profile: "profile",
   changePassword: "change-password",
+  twoFactorAuthentication: "two-factor-authentication",
 };
 
 export const profileTab = "profile";
