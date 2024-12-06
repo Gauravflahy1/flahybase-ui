@@ -586,7 +586,6 @@ export default function UploadTestReportForm({
                 value={personalInfoFormik.values.date_of_birth}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
-              // className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
               />
 
               {personalInfoFormik.touched.date_of_birth &&
