@@ -87,7 +87,7 @@ export default function PatientsList() {
         return;
       }
       toast.success(
-        `${responseTranslation("success.deleted", { name: "Patient" })}`
+        `${responseTranslation("success.deleted", { name: "FR User" })}`
       );
       setPatientId(null);
       if (data.length === 1 && pageIndex > 1) {

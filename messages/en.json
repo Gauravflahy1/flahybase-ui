@@ -53,7 +53,7 @@
   "AdminSidebarOptions": {
     "dashboardTitle": "Dashboard",
     "reportsTitle": "Reports",
-    "patientsTitle": "Patients",
+    "patientsTitle": "FR Users",
     "partnersTitle": "Commercial Partners",
     "specimenReportTitle": "Specimen Reports"
   },
@@ -90,7 +90,7 @@
     "codeRequired":"Code is required."
   },
   "AdminDashboard": {
-    "patientsTitle": "Patients",
+    "patientsTitle": "FR Users",
     "reportsTitle": "FlahyRecovery Reports",
     "partnersTitle": "Commercial Partners",
     "specimenTodayTitle": "Specimen Collected Today",
@@ -115,8 +115,8 @@
     }
   },
   "AdminPatients": {
-    "heading": "All Patients",
-    "addPatient": "Add Patient",
+    "heading": "All FR Users",
+    "addPatient": "Add FR User",
     "searchPatientText": "Search Flahy ID",
     "selectOptions": {
       "currentWeek": "Current Week",
@@ -135,7 +135,7 @@
     }
   },
   "AdminReports": {
-    "heading": "All Patients Report",
+    "heading": "All FR Users Report",
     "selectOptions": {
       "currentWeek": "Current Week",
       "previousWeek": "Previous Week",
@@ -154,7 +154,7 @@
     "addNewpartnerButtonText": "Add New Partner",
     "AdminPartnersTableColumns": {
       "partner": "Partner",
-      "patients": "Patients",
+      "patients": "FR Users",
       "phone": "Phone No.",
       "email": "Email",
       "location": "Location",
@@ -246,7 +246,7 @@
     }
   },
   "adminAddNewPatient": {
-    "title": "Add New Patient",
+    "title": "Add New FR User",
     "backButton": "Back",
     "form": {
       "labels": {
@@ -393,7 +393,7 @@
       "dashboard":"Dashboard",
       "orderAddedToday":"Order Added Today",
       "flahyRecoveryReports":"FlahyRecovery Reports",
-      "patients":"Patients",
+      "patients":"FR Users",
       "latestReadyReports":"Latest Ready Reports",
       "pendingReports":"Pending Reports",
       "downloadReport":"Download Report",
@@ -413,7 +413,7 @@
       }
     },
     "LAB_PATIENT":{
-      "patients":"Patients",
+      "patients":"FR Users",
       "phoneNumber":"Phone Number",
       "name":"Name",
       "flahyID":"Customer/Flahy ID",
@@ -430,8 +430,8 @@
     },
     "ADD_FLAHY_RECOVERY_ORDER":{
       "heading":"Add FlahyRecovery Order",
-      "patientPhoneOrFlahyID":"Patient Phone Number/Flahy ID",
-      "patientPhoneOrFlahyIDPlaceholder":"Enter Patient Phone No./Flahy ID to Search",
+      "patientPhoneOrFlahyID":"FR User Phone Number/Flahy ID",
+      "patientPhoneOrFlahyIDPlaceholder":"Enter FR User Phone No./Flahy ID to Search",
       "lookUp":"Look up",
       "sourceID":"Source ID (optional)",
       "cancerType":"Cancer Type",

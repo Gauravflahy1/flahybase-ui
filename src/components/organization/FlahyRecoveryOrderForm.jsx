@@ -179,7 +179,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
 
         {/* Form */}
         <form className="space-y-4 mt-4" onSubmit={formik.handleSubmit}>
-          {/* Patient Lookup */}
+          {/* FR User Lookup */}
           <div className="grid grid-cols-1 md:grid-cols-3 md:gap-4">
             <div className="col-span-2 mb-4 md:mb-0">
               <InputField
