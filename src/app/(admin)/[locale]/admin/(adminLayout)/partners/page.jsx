@@ -148,7 +148,7 @@ export default function PatientsList() {
 
   return (
     <div className="h-screen bg-gray-100 p-3 sm:p-6">
-      <div className="bg-white flex justify-between items-center mb-6 p-2 sm:p-7 rounded-[10px]">
+      <div className="bg-white flex flex-wrap justify-between items-center mb-6 p-2 gap-2 sm:p-7 rounded-[10px]">
         <h1 className="text-xl font-bold text-black">{t("heading")}</h1>
         <div>
           <button
@@ -169,7 +169,7 @@ export default function PatientsList() {
       </div>
       <div className="bg-white rounded-[10px] p-4">
         {isClient && (
-          <div className="flex gap-4 items-center bg-white mb-4 text-black justify-between">
+          <div className="flex flex-wrap gap-4 items-center bg-white mb-4 text-black justify-between">
             <select
               value={selectedFilter}
               onChange={(e) => {

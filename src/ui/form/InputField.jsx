@@ -27,7 +27,7 @@ const InputField = ({
           onChange={onChange}
           onBlur={onBlur}
           placeholder={`${placeholder ? placeholder : label}`}
-          className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${disabled ? 'bg-[#efefef] border-[#efefef] text-gray-300 cursor-not-allowed' : 'bg-white border-inputBorder'} `}
+          className={`font-medium text-sm border py-[10px] px-3 rounded min-w-full w-full h-[44px] min-h-[44px] border-inputBorder text-lightBlack focus:outline-none ${disabled ? 'bg-[#efefef] border-[#efefef] text-gray-300 cursor-not-allowed' : 'bg-white border-inputBorder'} `}
           disabled={disabled}
           {...otherProps}
         />

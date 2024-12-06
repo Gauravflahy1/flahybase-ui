@@ -181,7 +181,7 @@ export default function PatientsList() {
       </div>
       <div className="bg-white rounded-lg p-4 min-h-[calc(100vh-228px)]">
         {isClient && (
-          <div className="flex justify-between items-center bg-white mb-2 text-black">
+          <div className="flex flex-wrap justify-between items-center bg-white mb-2 text-black">
             <select
               value={selectedFilter}
               onChange={(e) => {

@@ -91,7 +91,7 @@ export default function TableComponent({
                     <th
                       {...column.getHeaderProps()}
                       key={`column-${column.id}`}
-                      className={`p-2 font-medium text-[14px] leading-[17.07px] text-[#4B5564]`}
+                      className={`p-2 font-medium text-[14px] leading-[17.07px] text-[#4B5564] whitespace-nowrap`}
                     >
                       {column.render("Header")}
                     </th>

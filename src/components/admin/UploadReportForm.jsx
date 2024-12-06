@@ -374,7 +374,7 @@ export default function UploadTestReportForm({
 
   return (
     <div className="text-black fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center p-4">
-      <div className="bg-white rounded-lg w-full max-w-3xl p-6 shadow-lg max-h-[90vh] overflow-y-auto">
+      <div className="bg-white rounded-lg w-full max-w-3xl p-6 shadow-lg max-h-[80vh] md:max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="flex justify-between items-cente  border-b border-[#F3F3F3] pb-4">
           <h2 className="text-xl text-black font-medium">{t("title")}</h2>

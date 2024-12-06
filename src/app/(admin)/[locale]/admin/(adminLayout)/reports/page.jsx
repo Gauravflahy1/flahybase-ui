@@ -223,7 +223,7 @@ export default function AllPatientsReport() {
       </div>
       <div className="bg-white rounded-lg p-4 min-h-[calc(100vh-232px)]">
         {isClient && (
-          <div className="flex gap-4 items-center bg-white mb-4 text-black justify-between">
+          <div className="flex flex-wrap gap-4 items-center bg-white mb-4 text-black justify-between">
             <select
               value={selectedFilter}
               onChange={(e) => {
