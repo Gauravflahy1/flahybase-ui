@@ -137,7 +137,7 @@ export default function LoginPage() {
             <label className="text-13 font-semibold text-lightBlack">
               {t("passwordLabel")}
             </label>
-            <div className="flex items-center border border-textGray rounded-md mt-1">
+            <div className="flex items-center border border-textGray rounded-md mt-1 overflow-hidden">
               <input
                 name="password"
                 type={passwordVisible ? "text" : "password"}

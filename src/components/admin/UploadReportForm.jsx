@@ -614,7 +614,7 @@ export default function UploadTestReportForm({
           <div
             onDragOver={handleDragOver}
             onDrop={handleDrop}
-            className={`flex gap-4 items-center justify-center py-6 bg-[#D8E8D4] rounded-md hover:bg-green-200`}
+            className={`flex flex-wrap sm:flex-nowrap gap-4 items-center justify-center py-6 bg-[#D8E8D4] rounded-md hover:bg-green-200 px-2`}
           >
             <input
               type="file"
