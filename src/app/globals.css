@@ -193,6 +193,11 @@ nav .menuItem {
 .menuItem.active-tab img {
   filter: grayscale(0);
 }
+
+select, input{
+  height: 44px;
+  width: 100%;
+}
 @media (max-width: 1023px) {
   ::-webkit-scrollbar {
     width: 4px;

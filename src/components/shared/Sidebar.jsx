@@ -2,12 +2,31 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function Sidebar({ menuOptions, className, setClassName }) {
   const pathname = usePathname();
   const currentPath = pathname.slice(0);
+  const [isMobile, setIsMobile] = useState(false);
 
+  // Handle screen resizing
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 768); // Change breakpoint as needed
+    };
+
+    handleResize(); // Set the initial state
+    window.addEventListener("resize", handleResize);
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  // Update className for mobile
+  useEffect(() => {
+    if (isMobile) {
+      setClassName("sidebarClose"); // Default class for mobile
+    }
+  }, [isMobile, setClassName]);
   const handleClassName = () => {
     setClassName((prev) =>
       prev == "sidebarOpen" ? "sidebarClose" : "sidebarOpen"
