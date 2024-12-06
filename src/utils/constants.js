@@ -4,7 +4,7 @@ export const reportsDurationDropdown = [
   "Current Month",
 ];
 export const pageSizeOptions = [5, 10, 20];
-export const imageMaxSize = 20;
+export const imageMaxSize = 15;
 
 export const loginType = {
   otp: 1,

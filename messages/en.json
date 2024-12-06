@@ -40,7 +40,7 @@
     "name": "Language"
   },
   "Header": {
-    "orderText": "Flahy Recovery Order",
+    "orderText": "FlahyRecovery Order",
     "reportText": "Upload Report",
     "accountSettings": "Account Settings",
     "logout": "Logout"
@@ -91,7 +91,7 @@
   },
   "AdminDashboard": {
     "patientsTitle": "Patients",
-    "reportsTitle": "Flahy Recovery Reports",
+    "reportsTitle": "FlahyRecovery Reports",
     "partnersTitle": "Commercial Partners",
     "specimenTodayTitle": "Specimen Collected Today",
     "specimensTableheading": "Latest Specimens",
@@ -360,7 +360,7 @@
     "openCameraToClick": "Open Camera to click <br/> and upload reports",
     "noDataYet": "Click here to upload",
     "dropFilesHere": " Drop your files<br /> here or browse",
-    "uploadReport": "Upload Report",
+    "uploadReport": "Upload",
     "AddNewReport": "Add New Report",
     "reportDownloadedSuccessfully": "Report downloaded successfully!",
     "enterLoginDetails": "Please enter your login details to access the patient panel.",
@@ -373,7 +373,7 @@
     "enterPhoneNumber": "Please enter phone number.",
     "enterValidNumber": "Please enter Valid Number. It must contain at least {number} digits.",
     "checktermAndCondition": "Please check terms and condition to proceed.",
-    "myData":"My Data",
+    "myData":"Data",
     "fileSizeExceeds":" File size exceeds {imageSize}MB. please upload a smaller file.",
     "fileMaxSize":"File max limit is {imageSize}MB"
   },
@@ -392,7 +392,7 @@
     "LAB_DASHBOARD":{
       "dashboard":"Dashboard",
       "orderAddedToday":"Order Added Today",
-      "flahyRecoveryReports":"Flahy Recovery Reports",
+      "flahyRecoveryReports":"FlahyRecovery Reports",
       "patients":"Patients",
       "latestReadyReports":"Latest Ready Reports",
       "pendingReports":"Pending Reports",
@@ -429,7 +429,7 @@
       "action": "Action"
     },
     "ADD_FLAHY_RECOVERY_ORDER":{
-      "heading":"Add Flahy Recovery Order",
+      "heading":"Add FlahyRecovery Order",
       "patientPhoneOrFlahyID":"Patient Phone Number/Flahy ID",
       "patientPhoneOrFlahyIDPlaceholder":"Enter Patient Phone No./Flahy ID to Search",
       "lookUp":"Look up",

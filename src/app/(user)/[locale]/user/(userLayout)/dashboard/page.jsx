@@ -19,7 +19,7 @@ export default function Dashboard() {
           className="p-6  rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]"
         >
           <h4 className="mt-2 text-lg sm:text-xl xl:text-2xl font-semibold md:leading-7">
-            Flahy Recovery
+            FlahyRecovery
             <br />
             Reports
           </h4>
