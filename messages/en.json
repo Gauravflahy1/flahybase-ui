@@ -183,6 +183,7 @@
     },
     "ChangePassword": {
       "heading": "Change Password",
+      "twoFactorAuthText": "Two-factor Authentication",
       "currentPasswordPlaceholder": "Current Password",
       "confirmPasswordPlaceholder": "Confirm Password",
       "newPasswordPlaceholder": "New Password",
