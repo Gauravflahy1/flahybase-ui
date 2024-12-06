@@ -79,7 +79,7 @@ const LandingPage = () => {
       <HomeEffect />
       <div className="landing-page">
         <header className="header">
-          <div className="container flex justify-between items-center">
+          <div className="container flex justify-between items-center gap-2">
             <div className="logo">
               <img src="/images/flahybase-logo.svg" alt="FlahyRecovery" />
             </div>

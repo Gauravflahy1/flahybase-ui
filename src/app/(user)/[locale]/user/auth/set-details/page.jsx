@@ -303,7 +303,7 @@ export default function Signup() {
               />
               <span
                 onClick={handleVerifyNumber} // Handle verify action
-                className="absolute right-1 top-1/2 transform -translate-y-1/2 px-2 py-2 mt-1 text-blue-500 text-sm rounded-md focus:outline-none cursor-pointer"
+                className="absolute right-1 top-1/2 transform -translate-y-1/2 px-2 py-2 mt-[2px] text-primary text-sm rounded-md focus:outline-none cursor-pointer"
               >
                 {otp ? (
                   <Image

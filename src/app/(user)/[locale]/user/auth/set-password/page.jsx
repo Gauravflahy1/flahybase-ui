@@ -79,7 +79,7 @@ export default function SetPassword() {
           >
             New Password
           </label>
-          <div className="flex items-center border border-textGray rounded-md mt-1">
+          <div className="flex items-center border border-textGray rounded-md mt-1 overflow-hidden">
             <input
               type={passwordVisible ? "text" : "password"}
               name="newPassword"
@@ -115,7 +115,7 @@ export default function SetPassword() {
           >
             Confirm Password
           </label>
-          <div className="flex items-center border border-textGray rounded-md mt-1">
+          <div className="flex items-center border border-textGray rounded-md mt-1 overflow-hidden">
             <input
               type={cnfrmPasswordVisible ? "text" : "password"}
               name="confirmPassword"

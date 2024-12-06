@@ -185,6 +185,7 @@
   },
   "ChangePassword": {
     "heading": "ପାସ୍ୱାର୍ଡ ବଦଳାନ୍ତୁ",
+    "twoFactorAuthText": "ଦୁଇ-ଘଟକ ପ୍ରମାଣିକରଣ",
     "currentPasswordPlaceholder": "ବର୍ତ୍ତମାନ ପାସ୍ୱାର୍ଡ",
     "confirmPasswordPlaceholder": "ପୁଣିର୍ ନିଶ୍ଚିତ ପାସ୍ୱାର୍ଡ",
     "newPasswordPlaceholder": "ନୂତନ ପାସ୍ୱାର୍ଡ",

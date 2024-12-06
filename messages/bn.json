@@ -183,6 +183,7 @@
   },
   "ChangePassword": {
     "heading": "পাসওয়ার্ড পরিবর্তন করুন",
+    "twoFactorAuthText": "দুই-স্তরের প্রমাণীকরণ",
     "currentPasswordPlaceholder": "বর্তমান পাসওয়ার্ড",
     "confirmPasswordPlaceholder": "পাসওয়ার্ড নিশ্চিত করুন",
     "newPasswordPlaceholder": "নতুন পাসওয়ার্ড",

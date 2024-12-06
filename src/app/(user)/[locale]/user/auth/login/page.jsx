@@ -104,7 +104,7 @@ export default function PatientDashboardLogin() {
             <label className="text-13 font-semibold text-lightBlack">
               Password
             </label>
-            <div className="flex items-center border border-textGray rounded-md mt-1 mb-2">
+            <div className="flex items-center border border-textGray rounded-md mt-1 mb-2 overflow-hidden">
               <input
                 type={passwordVisible ? "text" : "password"}
                 placeholder="Password"

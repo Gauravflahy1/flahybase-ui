@@ -182,6 +182,7 @@
   },
   "ChangePassword": {
     "heading": "پاس ورڈ تبدیل کریں",
+    "twoFactorAuthText": "دو قدمی تصدیق",
     "currentPasswordPlaceholder": "موجودہ پاس ورڈ",
     "confirmPasswordPlaceholder": "پاس ورڈ کی تصدیق کریں",
     "newPasswordPlaceholder": "نیا پاس ورڈ",

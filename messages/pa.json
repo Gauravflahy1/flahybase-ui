@@ -184,6 +184,7 @@
     },
     "ChangePassword": {
       "heading": "ਪਾਸਵਰਡ ਬਦਲੋ",
+      "twoFactorAuthText": "ਦੋ-ਤੱਤ ਪਰਮਾਣੀਕਰਣ",
       "currentPasswordPlaceholder": "ਮੌਜੂਦਾ ਪਾਸਵਰਡ",
       "confirmPasswordPlaceholder": "ਪਾਸਵਰਡ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ",
       "newPasswordPlaceholder": "ਨਵਾਂ ਪਾਸਵਰਡ",

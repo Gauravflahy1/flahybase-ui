@@ -11,7 +11,7 @@ export const Switch = ({ checked, onClick, ariaLabel, isLoading }) => {
             aria-checked={checked}
             aria-label={ariaLabel}
             onClick={handleChange}
-            className={`bg-[#d0e0cc] relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#3b8c27] ${checked ? 'bg-[#3b8c27]' : 'bg-gray-200'
+            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#3b8c27] ${checked ? 'bg-[#3b8c27]' : 'bg-[#d0e0cc]'
                 }`}
         >
             {isLoading ?
