@@ -183,6 +183,7 @@
   },
   "ChangePassword": {
     "heading": "पासवर्ड बदलवा",
+    "twoFactorAuthText": "दोन-घटक प्रमाणीकरण",
     "currentPasswordPlaceholder": "सध्याचा पासवर्ड",
     "confirmPasswordPlaceholder": "पासवर्ड पुष्टी करा",
     "newPasswordPlaceholder": "नवा पासवर्ड",

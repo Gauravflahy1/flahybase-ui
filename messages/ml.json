@@ -182,6 +182,7 @@
   },
   "ChangePassword": {
     "heading": "പാസ്വേഡ് മാറ്റുക",
+    "twoFactorAuthText": "രണ്ട് ഘട്ട അംഗീകാരം",
     "currentPasswordPlaceholder": "നിലവിലെ പാസ്വേഡ്",
     "confirmPasswordPlaceholder": "പാസ്വേഡ് സ്ഥിരീകരിക്കുക",
     "newPasswordPlaceholder": "പുതിയ പാസ്വേഡ്",

@@ -182,6 +182,7 @@
   },
   "ChangePassword": {
     "heading": "பாஸ்வேர்டை மாற்று",
+    "twoFactorAuthText": "இரண்டு காரணி அங்கீகாரம்",
     "currentPasswordPlaceholder": "தற்போதைய பாஸ்வேர்ட்",
     "confirmPasswordPlaceholder": "பாஸ்வேர்ட் உறுதிப்படுத்தவும்",
     "newPasswordPlaceholder": "புதிய பாஸ்வேர்ட்",

@@ -182,6 +182,7 @@
   },
   "ChangePassword": {
     "heading": "પાસવર્ડ બદલો",
+    "twoFactorAuthText": "બહુ-સ્તરીય પ્રામાણિકતા",
     "currentPasswordPlaceholder": "વર્તમાન પાસવર્ડ",
     "confirmPasswordPlaceholder": "પાસવર્ડ પુષ્ટિ કરો",
     "newPasswordPlaceholder": "નવો પાસવર્ડ",
