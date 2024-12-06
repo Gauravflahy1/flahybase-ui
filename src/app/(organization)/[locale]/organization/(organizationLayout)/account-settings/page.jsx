@@ -13,6 +13,7 @@ import { noSpacesRegex } from "@/utils/regex";
 import ChangePassword from "@/components/shared/ChangePassword";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 import AccountSettingNavTabs from "@/components/shared/AccountSettingNavTabs";
+import TwoFactorAuthSetings from "@/components/shared/TwoFactorAuthSetings";
 
 export default function AccountSettings() {
   const t = useTranslations("AdminAccountSettings");
@@ -165,6 +166,7 @@ export default function AccountSettings() {
             </form>
           )}
           {activeTab === activeTabs.changePassword && <ChangePassword />}
+          {activeTab === activeTabs.twoFactorAuthentication && <TwoFactorAuthSetings />}
         </div>
       </div>
     </div>

@@ -10,16 +10,17 @@ import eyeClosedIcon from "@/ui/icons/eyeClosedIcon.svg";
 import eyeOpenIcon from "@/ui/icons/eyeOpenIcon.svg";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { useRouter } from "next/navigation";
-import { getCookieInClient } from "@/utils/functions/getCookieInClient";
+import { getCookieInClient, setCookieInClient } from "@/utils/functions/getCookieInClient";
 import { useTranslations } from "next-intl";
 import { adminRoutes } from "@/utils/routes";
 import { useAppContext } from "@/context";
 
 export default function LoginPage() {
   const t = useTranslations("AdminLogin");
+  const responseTranslation = useTranslations("responses");
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const {setAuthData} = useAppContext();
+  const { setAuthData } = useAppContext();
 
   const validationSchema = Yup.object({
     email: Yup.string()
@@ -52,13 +53,20 @@ export default function LoginPage() {
           toast.error(data.errors[0]?.message);
           return;
         }
-       
-        setAuthData({
-          authSecret: data.authSecret,
-          qrCodeDataUrl: data.qrCodeDataUrl,
-          email: email
-        })
-        router.replace(adminRoutes.verify2fa);
+        if (data.token) {
+          setCookieInClient("auth_token", data.token);
+          setCookieInClient("user_type", "admin");
+          setCookieInClient("user", JSON.stringify(data.user));
+          toast.success(data.message || `${responseTranslation("success.verifySuccesful")}`);
+          router.replace(adminRoutes.dashboard);
+        } else {
+          setAuthData({
+            authSecret: data.authSecret,
+            qrCodeDataUrl: data.qrCodeDataUrl,
+            email: email
+          })
+          router.replace(adminRoutes.verify2fa);
+        }
       } catch (err) {
         toast.error(err.message);
       } finally {

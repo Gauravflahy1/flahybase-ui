@@ -6,7 +6,7 @@ import { useTranslations } from "use-intl";
 const AccountSettingNavTabs = ({ setActiveTab, activeTab }) => {
   const t = useTranslations();
   return (
-    <div className="pl-4 flex border-b border-[#F3F3F3] mb-4 color-lightBlack gap-5 font-medium">
+    <div className="pl-4 flex border-b border-[#F3F3F3] mb-4 color-lightBlack gap-5 font-medium justify-center sm:justify-start flex-wrap xs:flex-nowrap">
       <button
         onClick={() => setActiveTab(activeTabs.profile)}
         className={`text-center p-2 ${activeTab === activeTabs.profile
@@ -14,17 +14,17 @@ const AccountSettingNavTabs = ({ setActiveTab, activeTab }) => {
           : "border-transparent border-b-4"
           }`}
       >
-        <span className="inline-flex items-center">
+        <span className={`inline-flex items-center ${activeTab === activeTabs.profile ? "text-primary" : ""}`}>
           <span className="mr-2">
             <Image
               src={
                 activeTab === activeTabs.profile
-                  ? "/images/profile-icon-active.svg"
-                  : "/images/profile.svg"
+                  ? "/images/profile_new_icon_active.svg"
+                  : "/images/profile_new_icon.svg"
               }
               alt="Logo"
-              width={20}
-              height={20}
+              width={26}
+              height={26}
             />
           </span>
           {t("AdminAccountSettings.Profile.heading")}
@@ -38,20 +38,44 @@ const AccountSettingNavTabs = ({ setActiveTab, activeTab }) => {
           }`}
       >
 
-        <span className="inline-flex items-center">
+        <span className={`inline-flex items-center ${activeTab === activeTabs.changePassword ? "text-primary" : ""}`}>
           <span className="mr-2">
             <Image
               src={
                 activeTab === activeTabs.changePassword
-                  ? "/images/password-icon-active.svg"
-                  : "/images/ChangePassword.svg"
+                  ? "/images/update_password_icon_active.svg"
+                  : "/images/update_password_icon.svg"
               }
               alt="Logo"
-              width={15}
-              height={15}
+              width={26}
+              height={26}
             />
           </span>
           {t("AdminAccountSettings.ChangePassword.heading")}
+        </span>
+      </button>
+      <button
+        onClick={() => setActiveTab(activeTabs.twoFactorAuthentication)}
+        className={`text-center p-2  ${activeTab === activeTabs.twoFactorAuthentication
+          ? "border-primary border-b-4"
+          : "border-transparent border-b-4"
+          }`}
+      >
+
+        <span className={`inline-flex items-center ${activeTab === activeTabs.twoFactorAuthentication ? "text-primary" : ""}`}>
+          <span className="mr-2">
+            <Image
+              src={
+                activeTab === activeTabs.twoFactorAuthentication
+                  ? "/images/two-fa-icon-active.svg"
+                  : "/images/two-fa-icon.svg"
+              }
+              alt="Logo"
+              width={26}
+              height={26}
+            />
+          </span>
+          {t("AdminAccountSettings.ChangePassword.twoFactorAuthText")}
         </span>
       </button>
     </div>
