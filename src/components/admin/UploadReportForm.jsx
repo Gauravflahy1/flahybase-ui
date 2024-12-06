@@ -135,6 +135,11 @@ export default function UploadTestReportForm({
   const createReport = async (values) => {
     const { cancerId, specimenId, ...filterValues } = values;
     //convert pdf to base64
+    //check the imageMaxSize of image/pdf
+    if (files[0].size > imageMaxSize * 1024 * 1024) {
+      toast.error(`File size exceeds ${imageMaxSize} MB. Please upload a smaller file.`);
+      return; // Exit the function
+    }
     const base64Files = await Promise.all(files.map(fileToBase64));
     const file = files[0].type.includes("pdf") ? files[0] : base64Files[0];
     try {
@@ -142,7 +147,7 @@ export default function UploadTestReportForm({
       formData.append("contact", filterValues.contact);
       formData.append("date_of_birth", filterValues.date_of_birth);
       formData.append("email", filterValues.email);
-      formData.append("file", file);
+      formData.append("file", files[0]);
       formData.append("first_name", filterValues.first_name);
       formData.append("gender", filterValues.gender);
       formData.append("last_name", filterValues.last_name);
@@ -185,12 +190,17 @@ export default function UploadTestReportForm({
     }
   };
 
-  const updateReport = async (values) => {
+  const updateReport = async () => {
+    //check the imageMaxSize of image/pdf
+    if (files[0].size > imageMaxSize * 1024 * 1024) {
+      toast.error(`File size exceeds ${imageMaxSize} MB. Please upload a smaller file.`);
+      return; // Exit the function
+    }
     try {
       const base64Files = await Promise.all(files.map(fileToBase64));
       const file = files[0].type.includes("pdf") ? files[0] : base64Files[0];
       const formdata = new FormData();
-      formdata.append("file", file);
+      formdata.append("file", files[0]);
       formdata.append("report_type", REPORT_TYPE.onlyReport);
       formdata.append("push_notification", pushNotification);
       if (loadingSave) {
@@ -430,11 +440,10 @@ export default function UploadTestReportForm({
                       .slice(0, 10);
                   }}
                   disabled={lookupFields || disableInputs}
-                  className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none  ${
-                    lookupFields || disableInputs
+                  className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none  ${lookupFields || disableInputs
                       ? "bg-[#efefef] border-[#efefef] text-gray-300 cursor-not-allowed"
                       : "bg-white border-inputBorder cursor-pointer"
-                  }`}
+                    }`}
                   value={personalInfoFormik.values.contact}
                   onChange={personalInfoFormik.handleChange}
                   onBlur={personalInfoFormik.handleBlur}
@@ -531,7 +540,7 @@ export default function UploadTestReportForm({
                 value={personalInfoFormik.values.date_of_birth}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
-                // className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
+              // className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
               />
 
               {personalInfoFormik.touched.date_of_birth &&
@@ -603,11 +612,10 @@ export default function UploadTestReportForm({
                 setPushNotification(false);
                 personalInfoFormik.handleSubmit();
               }}
-              className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${
-                lookupFields || loadingNotify || loading
+              className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingNotify || loading
                   ? "opacity-50 cursor-not-allowed"
                   : ""
-              }`}
+                }`}
             >
               {loading ? <CircularProgressLoader /> : t("save")}
             </button>
@@ -622,11 +630,10 @@ export default function UploadTestReportForm({
                 setPushNotification(true);
                 personalInfoFormik.handleSubmit();
               }}
-              className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${
-                lookupFields || loadingSave || loading
+              className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingSave || loading
                   ? "opacity-50 cursor-not-allowed"
                   : ""
-              }`}
+                }`}
             >
               {loadingNotify ? (
                 <CircularProgressLoader color="green" />
