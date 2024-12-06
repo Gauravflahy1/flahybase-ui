@@ -63,12 +63,12 @@ const Verift2fa = () => {
 
   return (
     <div className='flex min-h-screen items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>
-      <div className="rounded-xl px-8 py-10 w-[calc(100%-30px)] max-h-[80vh] overflow-y-auto max-w-[487px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
+      <div className="rounded-xl px-8 py-10 w-[calc(100%-30px)] xs:max-h-[80vh] sm:max-h-[90vh] overflow-y-auto max-w-[487px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
         <h2 className="text-xl text-black font-semibold mb-4">
           {t("heading")}
         </h2>
         {authData.qrCodeDataUrl && (
-          <p className="text-sm font-normal mb-6">
+          <p className="text-sm font-normal">
             {" "}
             {t.rich("scanQRText", {
               googleAuthenticator: (chunks) => <b>{chunks}</b>,
@@ -78,15 +78,9 @@ const Verift2fa = () => {
             })}
           </p>
         )}
-        <div className="flex items-center justify-center">
+        <div className="flex items-center justify-center my-5">
           {authData.qrCodeDataUrl && (
-            <Image
-              src={authData.qrCodeDataUrl}
-              alt="QR Code"
-              width={200}
-              height={200}
-              className="w-[150px] h-[150px] m-auto sm:w-[200px] sm:h-[200px] border-2 border-textGray"
-            />
+            <Image src={authData.qrCodeDataUrl} alt="QR Code" width={150} height={150} className="w-[150px] h-[150px] m-auto sm:w-[150px] sm:h-[150px] border-2 border-textGray" />
           )}
         </div>
         <form onSubmit={formik.handleSubmit} className="space-y-4">
