@@ -33,8 +33,10 @@
     "failedDownloadReport": "ರಿಪೋರ್ಟ್ ಡೌನ್ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ.",
     "failedOpenReport": "ರಿಪೋರ್ಟ್ ತೆರೆಯಲು ವಿಫಲವಾಗಿದೆ.",
     "failedDelete": "ಅಳಿಸಲು ವಿಫಲವಾಗಿದೆ.",
-    "catchError": "ಅನುರೋಧದಲ್ಲಿ ದೋಷ:"
-  }
+    "catchError": "ಅನುರೋಧದಲ್ಲಿ ದೋಷ:",
+    "formatNotSupported": "ಫೈಲ್ ಫಾರ್ಮಾಟ್ ಬೆಂಬಲಿಸಲಾಗುವುದಿಲ್ಲ.",
+    "fileSizeExceeds": "ಫೈಲ್ ಗಾತ್ರ {imageMaxSize} MB ಗಿಂತ ಹೆಚ್ಚು. ದಯವಿಟ್ಟು ಸಣ್ಣ ಫೈಲ್ ಅಪ್ಲೋಡ್ ಮಾಡಿ."
+   }
 },
 "LanguageSwitch": {
   "name": "ಭಾಷೆ"

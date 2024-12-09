@@ -33,8 +33,10 @@
     "failedDownloadReport": "રિપોર્ટ ડાઉનલોડ કરવામાં નિષ્ફળ થયું.",
     "failedOpenReport": "રિપોર્ટ ખોલવામાં નિષ્ફળ થયું.",
     "failedDelete": "દૂર કરવામાં નિષ્ફળ થયું.",
-    "catchError": "વિશિષ્ટ માગણીમાં ભૂલ:"
-  }
+    "catchError": "વિશિષ્ટ માગણીમાં ભૂલ:",
+    "formatNotSupported": "ફાઇલ ફોર્મેટ સમર્થિત નથી.",
+    "fileSizeExceeds": "ફાઇલનું કદ {imageMaxSize} MB કરતા વધુ છે. કૃપા કરીને નાની ફાઇલ અપલોડ કરો."
+    }
 },
 "LanguageSwitch": {
   "name": "ભાષા"

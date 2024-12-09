@@ -33,7 +33,9 @@
     "failedDownloadReport": "রিপোর্ট ডাউনলোড করতে ব্যর্থ হয়েছে।",
     "failedOpenReport": "রিপোর্ট খুলতে ব্যর্থ হয়েছে।",
     "failedDelete": "মুছে ফেলতে ব্যর্থ হয়েছে।",
-    "catchError": "অনুরোধের সময় ত্রুটি:"
+    "catchError": "অনুরোধের সময় ত্রুটি:",
+    "formatNotSupported": "ফাইল ফরম্যাট সমর্থিত নয়।",
+    "fileSizeExceeds": "ফাইলের আকার {imageMaxSize} MB-এর বেশি। দয়া করে একটি ছোট ফাইল আপলোড করুন।"
   }
 },
 "LanguageSwitch": {

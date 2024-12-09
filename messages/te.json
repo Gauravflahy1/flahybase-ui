@@ -32,8 +32,10 @@
     "failedDownloadReport": "రిపోర్ట్ డౌన్లోడ్ చేయడం విఫలమైంది.",
     "failedOpenReport": "రిపోర్ట్ తెరచడం విఫలమైంది.",
     "failedDelete": "తొలగించడం విఫలమైంది.",
-    "catchError": "అనురోదం సమయంలో పొరపాటు:"
-  }
+    "catchError": "అనురోదం సమయంలో పొరపాటు:",
+    "formatNotSupported": "ఫైల్ ఫార్మాట్ మద్దతు ఇవ్వబడలేదు.",
+    "fileSizeExceeds": "ఫైల్ పరిమాణం {imageMaxSize} MB కంటే ఎక్కువ. దయచేసి చిన్న ఫైల్‌ను అప్లోడ్ చేయండి."
+   }
 },
 "LanguageSwitch": {
   "name": "భాష"
