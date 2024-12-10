@@ -248,6 +248,7 @@
   }
 },
 "adminAddNewPatient": {
+  "welCome":"ડેશબોર્ડ પર આપનું સ્વાગત છે",
   "title": "નવો દર્દી ઉમેરો",
   "backButton": "પાછળ",
   "form": {

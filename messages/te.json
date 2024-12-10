@@ -248,6 +248,7 @@
   }
 },
 "adminAddNewPatient": {
+  "welCome":"డాష్‌బోర్డ్‌కి స్వాగతం",
   "title": "కొత్త రోగి జోడించండి",
   "backButton": "తిరిగి",
   "form": {

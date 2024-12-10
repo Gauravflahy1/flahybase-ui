@@ -248,6 +248,7 @@
   }
 },
 "adminAddNewPatient": {
+  "welCome":"ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಸುಸ್ವಾಗತ",
   "title": "ಹೆಚ್ಚುವರಿ ರೋಗಿಯನ್ನು ಸೇರಿಸಿ",
   "backButton": "ಹಿಂದು",
   "form": {

@@ -248,6 +248,7 @@
   }
 },
 "adminAddNewPatient": {
+  "welCome":"ড্যাশবোর্ডে স্বাগতম",
   "title": "নতুন রোগী যোগ করুন",
   "backButton": "পেছনে",
   "form": {

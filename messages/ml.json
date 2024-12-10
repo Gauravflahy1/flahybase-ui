@@ -247,6 +247,7 @@
   }
 },
 "adminAddNewPatient": {
+  "welCome":"ഡാഷ്‌ബോർഡിലേക്ക് സ്വാഗതം",
   "title": "പുതിയ രോഗി ചേർക്കുക",
   "backButton": "പിന്മേലേക്ക്",
   "form": {

@@ -249,6 +249,7 @@
   }
 },
 "adminAddNewPatient": {
+  "welCome":"डॅशबोर्डवर आपले स्वागत आहे",
   "title": "नवा रुग्ण जोडा",
   "backButton": "पुढे जा",
   "form": {

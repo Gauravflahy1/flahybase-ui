@@ -248,6 +248,7 @@
   }
 },
 "adminAddNewPatient": {
+  "welCome":"ڈیش بورڈ میں خوش آمدید",
   "title": "نیا مریض شامل کریں",
   "backButton": "پیچھے جائیں",
   "form": {

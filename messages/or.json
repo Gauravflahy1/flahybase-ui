@@ -252,6 +252,7 @@
     }
   },
   "adminAddNewPatient": {
+    "welCome":"ଡ୍ୟାସବୋର୍ଡକୁ ସ୍ୱାଗତ |",
     "title": "ନୂତନ ରୋଗୀ ଯୋଗ କରନ୍ତୁ",
     "backButton": "ପଛକୁ",
     "form": {

@@ -20,6 +20,7 @@ import * as Yup from "yup";
 import { useFormik } from "formik";
 import InputField from "@/ui/form/InputField";
 import { noSpacesRegex } from "@/utils/regex";
+import { todayDate } from "@/utils";
 
 export default function Signup() {
   // hooks
@@ -340,6 +341,7 @@ export default function Signup() {
           <div className="w-full sm:w-1/2">
             <InputField
               name="dob"
+              max={todayDate}
               label={t("adminAddNewPatient.form.labels.dob")}
               type="date"
               value={formik.values.dob}
@@ -367,14 +369,15 @@ export default function Signup() {
               value={formik.values.otp}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              error={formik.errors.otp}
-              touched={formik.touched.otp}
               className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
-                formik.touched.otp && formik.errors.otp
-                  ? "border-red-500"
-                  : "border-gray-300"
+                formik.errors.otp ? "border-red-500" : "border-gray-300"
               } `}
             />
+            {formik.errors.otp && (
+              <p className={`text-sm text-red-500 mt-1 `}>
+                {formik.errors.otp}
+              </p>
+            )}
           </div>
           <div className="w-full sm:w-1/2">
             <label

@@ -1,8 +1,10 @@
 "use client";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useState } from "react";
 
 export default function AuthLayout({ children }) {
+  const t = useTranslations();
   return (
     <div className='flex min-h-screen h-auto items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>
       <div className="rounded-xl px-8 py-10 w-[calc(100%-30px)] max-w-[487px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
@@ -16,7 +18,7 @@ export default function AuthLayout({ children }) {
           />
         </div>
         <h2 className="text-2xl font-semibold display-style mb-2">
-          Welcome to Dashboard
+          {t("adminAddNewPatient.welCome")}
         </h2>
         {children}
       </div>
