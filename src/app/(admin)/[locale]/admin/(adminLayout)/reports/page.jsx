@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
-import { filterReport, getCurrentWeekDates, weekFilterData } from "@/utils/constants";
+import { activeFilterType, filterReport, getCurrentWeekDates, weekFilterData } from "@/utils/constants";
 import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { toast } from "react-toastify";
@@ -16,6 +16,8 @@ import downloadWrapper from "@/api/downloadReport";
 import ActionMenu from "@/components/shared/ActionMenu";
 import debounce from "@/utils/debounce";
 import FilterIcon from "@/components/shared/Filter";
+import SelectFilter from "@/ui/form/SelectFilter";
+import PrimaryButton from "@/ui/buttons/PrimaryButton";
 
 export default function AllPatientsReport() {
   const t = useTranslations("AdminReports");
@@ -246,67 +248,61 @@ export default function AllPatientsReport() {
           <div className="flex flex-wrap gap-4 items-center bg-white mb-4 text-black justify-between">
             <div className="flex flex-wrap gap-2 items-center">
               <FilterIcon />
-              <select
-                value={selectedFilter}
-                onChange={(e) => {
-                  setSelectedFilter(e.target.value);
+              <SelectFilter
+                options={weeklyFilterDropDownData}
+                selectedValue={selectedFilter}
+                onChange={(value) => {
+                  setSelectedFilter(value);
                   setPageIndex(1);
                 }}
-                className="text-ms px-3 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer"
-              >
-                {weeklyFilterDropDownData.map((item) => {
-                  return (
-                    <option key={`week-${item.label}`} value={item.value}>
-                      {item.label}
-                    </option>
-                  );
-                })}
-              </select>
-              <select
-                value={reportFilter}
-                onChange={(e) => {
-                  setReportFilter(e.target.value);
+              />
+              <SelectFilter
+                options={filterReportData}
+                selectedValue={reportFilter}
+                onChange={(value) => {
+                  setReportFilter(value);
                   setPageIndex(1);
                 }}
-                className="text-ms px-3 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer"
-              >
-                {filterReportData.map((item) => {
-                  return (
-                    <option key={`report-filter-${item.label}`}
-                      value={item.value}>
-                      {item.label}
-                    </option>
-                  );
-                })}
-              </select>
-              <div onClick={handleExportReport} className="flex items-center text-ms px-3 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer">
+              />
+
+            </div>
+            <div className="flex gap-2">
+              {reportFilter == activeFilterType[reportFilter] && 
+                <PrimaryButton onClick={handleExportReport} >
+                  <div className="flex gap-2">
+                    <Image
+                      src='/images/download-report-icon.svg'
+                      width={20}
+                      height={20}
+                    />
+                    <div>
+                      All Pending Reports
+                    </div>
+                  </div>
+                </PrimaryButton>
+}
+              <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 pe-5 max-w-[280px] w-full">
                 <Image
-                  src='/images/download-icon.svg'
-                  width={20}
-                  height={20}
+                  src="/images/search.svg"
+                  alt="search-icon"
+                  width={16}
+                  height={16}
+                />
+                <input
+                  type="text"
+                  placeholder={t("searchReportText")}
+                  value={searchTerm}
+                  onChange={(e) => {
+                    setSearchTerm(e.target.value);
+                    updateSearchTerm(e.target.value);
+                    setPageIndex(1);
+                  }}
+                  className="text-black w-full text-base	pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB]"
                 />
               </div>
             </div>
 
-            <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 pe-5 max-w-[280px] w-full">
-              <Image
-                src="/images/search.svg"
-                alt="search-icon"
-                width={16}
-                height={16}
-              />
-              <input
-                type="text"
-                placeholder={t("searchReportText")}
-                value={searchTerm}
-                onChange={(e) => {
-                  setSearchTerm(e.target.value);
-                  updateSearchTerm(e.target.value);
-                  setPageIndex(1);
-                }}
-                className="text-black w-full text-base	pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB]"
-              />
-            </div>
+
           </div>
         )}
 

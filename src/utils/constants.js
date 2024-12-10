@@ -4,9 +4,13 @@ export const reportsDurationDropdown = [
   "Current Month",
 ];
 
+export const activeFilterType = {
+  pending: "pending"
+}
+
 export const pageSizeOptions = [5, 10, 20];
 
-export const fileType = ['pdf', 'png', 'jpeg','jpg', 'dcm'];
+export const fileType = ['pdf', 'png', 'jpeg', 'jpg', 'dcm'];
 
 export const imageMaxSize = 15;
 
