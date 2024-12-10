@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
-import { getCurrentWeekDates, weekFilterData } from "@/utils/constants";
+import { filterReport, getCurrentWeekDates, weekFilterData } from "@/utils/constants";
 import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { toast } from "react-toastify";
@@ -34,6 +34,7 @@ export default function AllPatientsReport() {
   const [loading, setLoading] = useState(false);
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
   const weeklyFilterDropDownData = weekFilterData(selectT);
+  const filterReportData = filterReport(selectT);
 
   useEffect(() => {
     setIsClient(true);
@@ -224,22 +225,36 @@ export default function AllPatientsReport() {
       <div className="bg-white rounded-lg p-4 min-h-[calc(100vh-232px)]">
         {isClient && (
           <div className="flex flex-wrap gap-4 items-center bg-white mb-4 text-black justify-between">
-            <select
-              value={selectedFilter}
-              onChange={(e) => {
-                setSelectedFilter(e.target.value);
-                setPageIndex(1);
-              }}
-              className="text-ms px-3 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer"
-            >
-              {weeklyFilterDropDownData.map((item) => {
-                return (
-                  <option key={`week-${item.label}`} value={item.value}>
-                    {item.label}
-                  </option>
-                );
-              })}
-            </select>
+            <div className="flex flex-wrap gap-2 items-center">
+              <select
+                value={selectedFilter}
+                onChange={(e) => {
+                  setSelectedFilter(e.target.value);
+                  setPageIndex(1);
+                }}
+                className="text-ms px-3 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer"
+              >
+                {weeklyFilterDropDownData.map((item) => {
+                  return (
+                    <option key={`week-${item.label}`} value={item.value}>
+                      {item.label}
+                    </option>
+                  );
+                })}
+              </select>
+              <select
+                className="text-ms px-3 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer"
+              >
+                {filterReportData.map((item) => {
+                  return (
+                    <option key={`week-${item.label}`}
+                      value={item.value}>
+                      {item.label}
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
 
             <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 pe-5 max-w-[280px] w-full">
               <Image

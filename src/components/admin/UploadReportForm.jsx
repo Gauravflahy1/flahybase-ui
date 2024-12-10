@@ -623,7 +623,7 @@ export default function UploadTestReportForm({
               name="file"
               disabled={lookupFields}
               // multiple
-              accept=".pdf,.jpg,.jpeg,.png"
+              accept=".pdf,.jpg,.jpeg,.png,.dcm"
               onChange={handleFileChange}
               className="hidden"
               id="fileInput"
@@ -645,9 +645,6 @@ export default function UploadTestReportForm({
                       {file.name}
                     </li>
                   ))}
-
-
-
                 </ul>
               ) : (
                 <div className="text-primary leading-5">
