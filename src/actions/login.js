@@ -12,7 +12,7 @@ export async function login(email, password, userType = "admin") {
       body: JSON.stringify({ email, password, userType }),
       headers: {
         "Content-Type": "application/json",
-        deviceToken: deviceToken,
+        "device-token": deviceToken || "",
       },
     });
     return response;
@@ -26,11 +26,10 @@ export async function twoFaSettings(isAuth) {
   try {
     const response = await fetchWrapper(loginUrl, {
       method: "POST",
-      body: JSON.stringify({ two_fa: !isAuth}),
+      body: JSON.stringify({ two_fa: !isAuth }),
     });
     return response;
   } catch (err) {
     throw err;
   }
 }
-

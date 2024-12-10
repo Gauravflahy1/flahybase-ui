@@ -5,14 +5,14 @@ import fetchWrapper from "@/api/fetchWrapper";
 import { getServerCookie } from "../setEncryptedCookie";
 
 export async function login(username, password, password_type) {
-  const deviceToken = (await getServerCookie("deviceToken")) || null;
+  const deviceToken = await getServerCookie("deviceToken");
   const response = await fetchWrapper(patientApiRoutes.userLogin, {
     method: "POST",
     body: JSON.stringify({ username, password, password_type }),
-    headers: {
-      "Content-Type": "application/json",
-      "device-token": deviceToken || "",
-    },
+    // headers: {
+    //   "Content-Type": "application/json",
+    //   "device-token": deviceToken || "",
+    // },
   });
   return response;
 }
