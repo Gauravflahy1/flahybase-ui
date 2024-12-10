@@ -95,7 +95,7 @@
   "patientsTitle": "रोगी",
   "reportsTitle": "फ्लाही रिकवरी रिपोर्ट",
   "partnersTitle": "वाणिज्यिक साझेदार",
-  "specimenTodayTitle": "आज एकत्रित नमूने",
+  "specimenTodayTitle": "ऑर्डर आज जनरेट हुआ",
   "specimensTableheading": "हाल के नमूने",
   "reportsTableHeading": "हाल के अपलोड किए गए परीक्षण रिपोर्ट",
   "searchText": "खोजें",
@@ -250,6 +250,7 @@
   }
 },
 "adminAddNewPatient": {
+  "welCome":"डैशबोर्ड में आपका स्वागत है",
   "title": "नया मरीज जोड़ें",
   "backButton": "वापस",
   "form": {
@@ -261,14 +262,16 @@
       "phone": "फोन नंबर",
       "customerId": "ग्राहक/फ्लाही आईडी",
       "dob": "जन्म तिथि",
-      "gender": "लिंग"
+      "gender": "लिंग",   
+      "otp": "OTP"
     },
     "placeholders": {
       "firstName": "पहला नाम दर्ज करें",
       "middleName": "मध्य नाम दर्ज करें",
       "lastName": "अंतिम नाम दर्ज करें",
       "email": "ईमेल दर्ज करें",
-      "phone": "फोन नंबर दर्ज करें",
+        "otp": "ओटीपी दर्ज करें ",
+        "phone": "फोन नंबर दर्ज करें",
       "customerId": "ग्राहक/फ्लाही आईडी दर्ज करें"
     },
     "genderOptions": {
@@ -286,7 +289,8 @@
       "email": "ईमेल आवश्यक है",
       "phone": "फोन नंबर आवश्यक है",
       "dob": "जन्म तिथि आवश्यक है",
-      "gender": "लिंग आवश्यक है"
+      "gender": "लिंग आवश्यक है",
+      "otp":"ओटीपी आवश्यक है"
     },
     "invalid": {
       "firstName": "पहला नाम में विशेष वर्ण या स्थान नहीं होना चाहिए",

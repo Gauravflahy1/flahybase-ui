@@ -75,7 +75,7 @@ const LandingPage = () => {
   };
 
   return (
-    <>
+    <div className="coming-soon-main">
       <HomeEffect />
       <div className="landing-page">
         <header className="header">
@@ -161,7 +161,7 @@ const LandingPage = () => {
           </div>
         </footer>
       </div>
-    </>
+    </div>
   );
 };
 

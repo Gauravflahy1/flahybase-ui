@@ -97,7 +97,7 @@
   "patientsTitle": "ରୋଗୀ",
   "reportsTitle": "ଫ୍ଲାହି ରିକଭେରି ରିପୋର୍ଟସ୍",
   "partnersTitle": "ବ୍ୟବସାୟିକ ସହଯୋଗୀ",
-  "specimenTodayTitle": "ଆଜି ନମୁନା ସଂଗ୍ରହିତ",
+  "specimenTodayTitle": "ଅର୍ଡର ଆଜି ସୃଷ୍ଟି |",
   "specimensTableheading": "ସବୁତା ନମୁନା",
   "reportsTableHeading": "ସବୁତା ଅପଲୋଡ୍ କରାଯାଇଥିବା ଟେସ୍ଟ ରିପୋର୍ଟସ୍",
   "searchText": "ସନ୍ଧାନ କରନ୍ତୁ",
@@ -252,6 +252,7 @@
     }
   },
   "adminAddNewPatient": {
+    "welCome":"ଡ୍ୟାସବୋର୍ଡକୁ ସ୍ୱାଗତ |",
     "title": "ନୂତନ ରୋଗୀ ଯୋଗ କରନ୍ତୁ",
     "backButton": "ପଛକୁ",
     "form": {
@@ -263,13 +264,15 @@
         "phone": "ଫୋନ୍ ନମ୍ବର",
         "customerId": "ଗ୍ରାହକ/ଫ୍ଲାହି ID",
         "dob": "ଜନ୍ମତାରିଖ",
-        "gender": "ଲିଙ୍ଗ"
+        "gender": "ଲିଙ୍ଗ",       
+        "otp": "OTP"
       },
       "placeholders": {
         "firstName": "ପ୍ରଥମ ନାମ ଦାଖଲ କରନ୍ତୁ",
         "middleName": "ମଧ୍ୟମ ନାମ ଦାଖଲ କରନ୍ତୁ",
         "lastName": "ଅନ୍ତିମ ନାମ ଦାଖଲ କରନ୍ତୁ",
         "email": "ଇମେଲ୍ ଦାଖଲ କରନ୍ତୁ",
+        "otp": "OTP ପ୍ରବେଶ କରନ୍ତୁ |",
         "phone": "ଫୋନ୍ ନମ୍ବର ଦାଖଲ କରନ୍ତୁ",
         "customerId": "ଗ୍ରାହକ/ଫ୍ଲାହି ID ଦାଖଲ କରନ୍ତୁ"
       },
@@ -288,7 +291,8 @@
         "email": "ଇମେଲ୍ ଆବଶ୍ୟକ",
         "phone": "ଫୋନ୍ ନମ୍ବର ଆବଶ୍ୟକ",
         "dob": "ଜନ୍ମତାରିଖ ଆବଶ୍ୟକ",
-        "gender": "ଲିଙ୍ଗ ଆବଶ୍ୟକ"
+        "gender": "ଲିଙ୍ଗ ଆବଶ୍ୟକ",
+        "otp":"OTP ଆବଶ୍ୟକ |"
       },
       "invalid": {
         "firstName": "ପ୍ରଥମ ନାମରେ ବିଶେଷ ଚିହ୍ନ କିମ୍ବା ଶୂନ୍ୟ ସ୍ଥାନ ନହେଁ",

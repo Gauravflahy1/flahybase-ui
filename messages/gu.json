@@ -94,7 +94,7 @@
   "patientsTitle": "રોગી",
   "reportsTitle": "ફ્લાહી રિકવરી રિપોર્ટ",
   "partnersTitle": "કમર્શિયલ પાર્ટનર",
-  "specimenTodayTitle": "આજના સેમ્પલ સંગ્રહિત",
+  "specimenTodayTitle": "આજે જનરેટ થયેલો ઓર્ડર",
   "specimensTableheading": "સર્વશ્રેષ્ઠ સેમ્પલ",
   "reportsTableHeading": "સર્વશ્રેષ્ઠ અપલોડ કરેલા પરીક્ષણ રિપોર્ટ",
   "searchText": "શોધો",
@@ -248,6 +248,7 @@
   }
 },
 "adminAddNewPatient": {
+  "welCome":"ડેશબોર્ડ પર આપનું સ્વાગત છે",
   "title": "નવો દર્દી ઉમેરો",
   "backButton": "પાછળ",
   "form": {
@@ -259,7 +260,8 @@
       "phone": "ફોન નંબર",
       "customerId": "ગ્રાહક/ફ્લાહી ID",
       "dob": "જન્મ તારીખ",
-      "gender": "જાતિ"
+      "gender": "જાતિ",  
+      "otp": "OTP"
     },
     "placeholders": {
       "firstName": "પ્રથમ નામ દાખલ કરો",
@@ -267,6 +269,7 @@
       "lastName": "છેલ્લું નામ દાખલ કરો",
       "email": "ઇમેલ દાખલ કરો",
       "phone": "ફોન નંબર દાખલ કરો",
+      "otp": "OTP દાખલ કરો ",
       "customerId": "ગ્રાહક/ફ્લાહી ID દાખલ કરો"
     },
     "genderOptions": {
@@ -284,7 +287,8 @@
       "email": "ઇમેલ આવશ્યક છે",
       "phone": "ફોન નંબર આવશ્યક છે",
       "dob": "જન્મ તારીખ આવશ્યક છે",
-      "gender": "જાતિ જરૂરી છે"
+      "gender": "જાતિ જરૂરી છે",
+      "otp":"OTP જરૂરી છે"
     },
     "invalid": {
       "firstName": "પ્રથમ નામમાં વિશિષ્ટ અક્ષર અથવા સ્પેસ નથી હોવું જોઈએ",

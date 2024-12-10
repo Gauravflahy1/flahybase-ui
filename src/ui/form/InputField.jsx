@@ -9,25 +9,29 @@ const InputField = ({
   disabled = false,
   error = "",
   touched = false,
-  onChange = () => { },
-  onBlur = () => { },
+  onChange = () => {},
+  onBlur = () => {},
   renderProps, // Render props for custom content like icons or additional buttons
   ...otherProps
 }) => {
   return (
     <div>
       <label className="block text-sm font-medium text-lightBlack pb-2">
-      {label}
+        {label}
       </label>
       <div className="relative">
         <input
           type={type}
           name={name}
-          value={value}
+          value={value || ""}
           onChange={onChange}
           onBlur={onBlur}
           placeholder={`${placeholder ? placeholder : label}`}
-          className={`font-medium text-sm border py-[10px] px-3 rounded min-w-[calc(100%-30px)] w-full h-[44px] min-h-[44px] border-inputBorder text-lightBlack focus:outline-none ${disabled ? 'bg-[#efefef] border-[#efefef] text-gray-300 cursor-not-allowed' : 'bg-white border-inputBorder'} `}
+          className={`font-medium text-sm border py-[10px] px-3 rounded min-w-[calc(100%-30px)] w-full h-[44px] min-h-[44px] border-inputBorder text-lightBlack focus:outline-none ${
+            disabled
+              ? "bg-[#efefef] border-[#efefef] text-gray-300 cursor-not-allowed"
+              : "bg-white border-inputBorder"
+          } `}
           disabled={disabled}
           {...otherProps}
         />

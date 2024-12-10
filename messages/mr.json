@@ -95,7 +95,7 @@
   "patientsTitle": "रोगी",
   "reportsTitle": "फ्लाही रिकव्हरी रिपोर्ट्स",
   "partnersTitle": "व्यावसायिक भागीदार",
-  "specimenTodayTitle": "आज गोळा केलेली नमुने",
+  "specimenTodayTitle": "आज व्युत्पन्न ऑर्डर",
   "specimensTableheading": "ताजे नमुने",
   "reportsTableHeading": "ताजे अपलोड केलेले टेस्ट रिपोर्ट्स",
   "searchText": "शोधा",
@@ -249,6 +249,7 @@
   }
 },
 "adminAddNewPatient": {
+  "welCome":"डॅशबोर्डवर आपले स्वागत आहे",
   "title": "नवा रुग्ण जोडा",
   "backButton": "पुढे जा",
   "form": {
@@ -260,14 +261,16 @@
       "phone": "फोन नंबर",
       "customerId": "ग्राहक/फ्लाही आयडी",
       "dob": "जन्म तारीख",
-      "gender": "लिंग"
+      "gender": "लिंग",      
+      "otp": "OTP"
     },
     "placeholders": {
       "firstName": "पहिले नाव प्रविष्ट करा",
       "middleName": "मधले नाव प्रविष्ट करा",
       "lastName": "आखिरी नाव प्रविष्ट करा",
       "email": "ईमेल प्रविष्ट करा",
-      "phone": "फोन नंबर प्रविष्ट करा",
+        "otp": "OTP टाका ",
+        "phone": "फोन नंबर प्रविष्ट करा",
       "customerId": "ग्राहक/फ्लाही आयडी प्रविष्ट करा"
     },
     "genderOptions": {
@@ -285,7 +288,8 @@
       "email": "ईमेल आवश्यक आहे",
       "phone": "फोन नंबर आवश्यक आहे",
       "dob": "जन्म तारीख आवश्यक आहे",
-      "gender": "लिंग आवश्यक आहे"
+      "gender": "लिंग आवश्यक आहे",
+      "otp":"OTP आवश्यक आहे"
     },
     "invalid": {
       "firstName": "पहिले नाव विशेष चिन्हे किंवा स्पेस असू नये",

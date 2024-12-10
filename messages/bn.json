@@ -95,7 +95,7 @@
   "patientsTitle": "রোগীরা",
   "reportsTitle": "ফ্লাহী রিকভারি রিপোর্ট",
   "partnersTitle": "বাণিজ্যিক অংশীদার",
-  "specimenTodayTitle": "আজ সংগ্রহিত নমুনা",
+  "specimenTodayTitle": "অর্ডার আজ উত্পন্ন",
   "specimensTableheading": "সর্বশেষ নমুনা",
   "reportsTableHeading": "সর্বশেষ আপলোড হওয়া পরীক্ষা রিপোর্ট",
   "searchText": "খুঁজুন",
@@ -248,6 +248,7 @@
   }
 },
 "adminAddNewPatient": {
+  "welCome":"ড্যাশবোর্ডে স্বাগতম",
   "title": "নতুন রোগী যোগ করুন",
   "backButton": "পেছনে",
   "form": {
@@ -259,7 +260,8 @@
       "phone": "ফোন নম্বর",
       "customerId": "গ্রাহক/ফ্লাহী আইডি",
       "dob": "জন্ম তারিখ",
-      "gender": "লিঙ্গ"
+      "gender": "লিঙ্গ",     
+      "otp": "OTP"
     },
     "placeholders": {
       "firstName": "প্রথম নাম লিখুন",
@@ -267,7 +269,8 @@
       "lastName": "শেষ নাম লিখুন",
       "email": "ইমেইল লিখুন",
       "phone": "ফোন নম্বর লিখুন",
-      "customerId": "গ্রাহক/ফ্লাহী আইডি লিখুন"
+      "customerId": "গ্রাহক/ফ্লাহী আইডি লিখুন",
+      "otp": "OTP লিখুন "
     },
     "genderOptions": {
       "default": "লিঙ্গ নির্বাচন করুন",
@@ -284,7 +287,9 @@
       "email": "ইমেইল প্রয়োজন",
       "phone": "ফোন নম্বর প্রয়োজন",
       "dob": "জন্ম তারিখ প্রয়োজন",
-      "gender": "লিঙ্গ প্রয়োজন"
+      "gender": "লিঙ্গ প্রয়োজন",
+      "otp":"ওটিপি প্রয়োজন"
+      
     },
     "invalid": {
       "firstName": "প্রথম নাম বিশেষ চরিত্র বা স্পেস থাকতে পারে না",

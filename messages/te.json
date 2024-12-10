@@ -94,7 +94,7 @@
   "patientsTitle": "రోగులు",
   "reportsTitle": "ఫ్లాహి రికవరీ రిపోర్టులు",
   "partnersTitle": "వ్యాపార భాగస్వాములు",
-  "specimenTodayTitle": "ఈ రోజు సేకరించిన నమూనాలు",
+  "specimenTodayTitle": "ఈరోజు ఆర్డర్ రూపొందించబడింది",
   "specimensTableheading": "చివరిగా సేకరించిన నమూనాలు",
   "reportsTableHeading": "చివరిగా అప్‌లోడ్ చేసిన పరీక్షా రిపోర్టులు",
   "searchText": "తెదజూపు",
@@ -248,6 +248,7 @@
   }
 },
 "adminAddNewPatient": {
+  "welCome":"డాష్‌బోర్డ్‌కి స్వాగతం",
   "title": "కొత్త రోగి జోడించండి",
   "backButton": "తిరిగి",
   "form": {
@@ -259,14 +260,16 @@
       "phone": "ఫోన్ నంబర్",
       "customerId": "కస్టమర్/ఫ్లాహి ID",
       "dob": "పుట్టిన తేదీ",
-      "gender": "లింగం"
+      "gender": "లింగం",   
+      "otp": "OTP"
     },
     "placeholders": {
       "firstName": "మొదటి పేరు నమోదు చేయండి",
       "middleName": "మధ్య పేరు నమోదు చేయండి",
       "lastName": "చివరి పేరు నమోదు చేయండి",
       "email": "ఇమెయిల్ నమోదు చేయండి",
-      "phone": "ఫోన్ నంబర్ నమోదు చేయండి",
+        "otp": "OTPని నమోదు చేయండి ",
+        "phone": "ఫోన్ నంబర్ నమోదు చేయండి",
       "customerId": "కస్టమర్/ఫ్లాహి ID నమోదు చేయండి"
     },
     "genderOptions": {
@@ -284,7 +287,8 @@
       "email": "ఇమెయిల్ అవసరం",
       "phone": "ఫోన్ నంబర్ అవసరం",
       "dob": "పుట్టిన తేదీ అవసరం",
-      "gender": "లింగం అవసరం"
+      "gender": "లింగం అవసరం",
+      "otp":"OTP is required"
     },
     "invalid": {
       "firstName": "మొదటి పేరు ప్రత్యేక అక్షరాలు లేదా ఖాళీలు కలిగి ఉండకూడదు",

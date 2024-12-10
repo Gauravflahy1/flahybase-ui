@@ -94,7 +94,7 @@
   "patientsTitle": "مریض",
   "reportsTitle": "فلاہی ریکوری رپورٹس",
   "partnersTitle": "تجارتی پارٹنرز",
-  "specimenTodayTitle": "آج اکٹھا ہونے والے نمونے",
+  "specimenTodayTitle": "آرڈر آج ہی تیار ہوا۔",
   "specimensTableheading": "تازہ ترین نمونے",
   "reportsTableHeading": "تازہ ترین اپلوڈ کی گئی ٹیسٹ رپورٹس",
   "searchText": "تلاش کریں",
@@ -248,6 +248,7 @@
   }
 },
 "adminAddNewPatient": {
+  "welCome":"ڈیش بورڈ میں خوش آمدید",
   "title": "نیا مریض شامل کریں",
   "backButton": "پیچھے جائیں",
   "form": {
@@ -259,14 +260,16 @@
       "phone": "فون نمبر",
       "customerId": "کسٹمر/فلی ہی آئی ڈی",
       "dob": "پیدائش کی تاریخ",
-      "gender": "جنس"
+      "gender": "جنس",
+       "otp": "OTP"
     },
     "placeholders": {
       "firstName": "پہلا نام درج کریں",
       "middleName": "دوسرا نام درج کریں",
       "lastName": "آخری نام درج کریں",
       "email": "ای میل درج کریں",
-      "phone": "فون نمبر درج کریں",
+        "otp": "OTP درج کریں۔ ",
+        "phone": "فون نمبر درج کریں",
       "customerId": "کسٹمر/فلی ہی آئی ڈی درج کریں"
     },
     "genderOptions": {
@@ -284,7 +287,8 @@
       "email": "ای میل ضروری ہے",
       "phone": "فون نمبر ضروری ہے",
       "dob": "پیدائش کی تاریخ ضروری ہے",
-      "gender": "جنس ضروری ہے"
+      "gender": "جنس ضروری ہے",
+      "otp":"OTP is required"
     },
     "invalid": {
       "firstName": "پہلا نام میں خصوصی علامات یا اسپیس نہیں ہو سکتے",

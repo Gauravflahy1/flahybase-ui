@@ -15,7 +15,6 @@ export default function DashboardPage() {
   const t = useTranslations("LAB.LAB_DASHBOARD");
   const latestReadyReportsT = useTranslations("LAB.LAB_DASHBOARD.LATEST_READY_REPORTS");
   const pendingReportsT = useTranslations("LAB.LAB_DASHBOARD.PENDING_REPORTS");
-  const responseTranslation = useTranslations("responses");
   const [loading, setLoading] = useState(false);
   const [readyReportsData, setReadyReportsData] = useState([]);
   const [pendingReportsData, setPendingReportsData] = useState([]);
@@ -83,15 +82,6 @@ export default function DashboardPage() {
       accessor: "createdAt",
       Cell: ({ value }) => formatDateToDDMMYYYY(value) || "--",
     },
-    // {
-    //   Header: "Action",
-    //   accessor: "action",
-    //   Cell: ({ row }) => (
-    //     row.original.file_name && <button onClick={() => handleDownloadReport(row.original)} className="text-green-600">
-    //       Download Report
-    //     </button>
-    //   ),
-    // },
   ];
 
   const fetchDashboard = async () => {
@@ -190,16 +180,6 @@ export default function DashboardPage() {
             <h2 className="text-lg text-black font-semibold">
               {t("latestReadyReports")}
             </h2>
-            {/* <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 pe-5 max-w-[280px] w-full">
-              <img src="/images/search.svg" alt="Search" title="Search" />
-              <input
-                type="text"
-                placeholder="Search"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="text-black w-full text-base pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB]"
-              />
-            </div> */}
           </div>
           <TableComponent
             columns={latestReadyReportsColumns}
@@ -215,21 +195,6 @@ export default function DashboardPage() {
         <div className="p-4 bg-white rounded-lg">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-xl font-semibold text-black">{t("pendingReports")}</h2>
-            {/* <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 pe-5 max-w-[280px] w-full">
-              <Image
-                src="/images/search.svg"
-                alt="search-icon"
-                width={16}
-                height={16}
-              />
-              <input
-                type="text"
-                placeholder="Search"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="text-black w-full text-base pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB]"
-              />
-            </div> */}
           </div>
           <TableComponent
             columns={pendingReportsColumns}
