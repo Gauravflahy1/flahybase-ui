@@ -15,6 +15,7 @@ import { adminRoutes } from "@/utils/routes";
 import ActionMenu from "@/components/shared/ActionMenu";
 import debounce from "@/utils/debounce";
 import FilterIcon from "@/components/shared/Filter";
+import SelectFilter from "@/ui/form/SelectFilter";
 
 export default function PatientsList() {
   const router = useRouter();
@@ -172,22 +173,14 @@ export default function PatientsList() {
           <div className="flex flex-wrap gap-4 items-center bg-white mb-4 text-black justify-between">
              <div className="flex flex-wrap sm:flex-nowrap gap-2">
              <FilterIcon />
-            <select
-              value={selectedFilter}
-              onChange={(e) => {
-                setSelectedFilter(e.target.value);
+             <SelectFilter
+              options={weeklyFilterDropDownData}
+              selectedValue={selectedFilter}
+              onChange={(value) => {
                 setPageIndex(1);
+                setSelectedFilter(value);
               }}
-              className="text-ms px-3 py-2 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer"
-            >
-              {weeklyFilterDropDownData.map((item) => {
-                return (
-                  <option key={`week-${item.label}`} value={item.value}>
-                    {item.label}
-                  </option>
-                );
-              })}
-            </select>
+              />
             </div>
             <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
               <Image
