@@ -281,11 +281,12 @@ export default function Signup() {
               onBlur={formik.handleBlur}
               error={formik.errors.email}
               touched={formik.touched.email}
+              disabled={loggedInUser?.email ? true : false}
               className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
                 formik.touched.email && formik.errors.email
-                  ? "border-red-500"
+                  ? "border-red-500 "
                   : "border-gray-300"
-              } `}
+              } ${loggedInUser?.email && "cursor-not-allowed"} `}
             />
           </div>
         </div>
@@ -303,12 +304,13 @@ export default function Signup() {
                 id="phone"
                 name="phoneNumber"
                 type="tel"
-                placeholder={"Enter Number"}
+                placeholder={t("AdminAccountSettings.Profile.phonePlaceholder")}
                 value={formik.values.phoneNumber}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
                 error={formik.errors.phoneNumber}
                 touched={formik.touched.phoneNumber}
+                disabled={loggedInUser?.contact ? true : false}
                 className="h-[42px] text-lightBlack border border-inputBorder rounded  py-[10px] px-3 w-full focus:outline-none text-sm font-medium pr-20"
               />
               <span
@@ -324,7 +326,7 @@ export default function Signup() {
                     className="mr-2"
                   />
                 ) : (
-                  "Verify"
+                  t("patientModule.verify")
                 )}
               </span>
             </div>
@@ -370,10 +372,12 @@ export default function Signup() {
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
               className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
-                formik.errors.otp ? "border-red-500" : "border-gray-300"
+                formik.errors.otp && formik.touched.phoneNumber
+                  ? "border-red-500"
+                  : "border-gray-300"
               } `}
             />
-            {formik.errors.otp && (
+            {formik.errors.otp && formik.touched.phoneNumber && (
               <p className={`text-sm text-red-500 mt-1 `}>
                 {formik.errors.otp}
               </p>
