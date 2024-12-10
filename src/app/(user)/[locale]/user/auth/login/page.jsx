@@ -12,7 +12,7 @@ import {
   getCookieInClient,
   setCookieInClient,
 } from "@/utils/functions/getCookieInClient";
-import { localstorageKeys, loginType } from "@/utils/constants";
+import { localstorageKeys, loginType, userTypes } from "@/utils/constants";
 import { toast } from "react-toastify";
 import { verifyNumber } from "@/actions/userLogin/verifyNumber";
 import LoginPage from "../register/page";
@@ -27,7 +27,6 @@ export default function PatientDashboardLogin() {
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [reportLogin, setReportLogin] = useState(isloggedIn ? true : false);
   const [loading, setLoading] = useState(false);
-  const [userData, setUserData] = useState({});
 
   const formik = useFormik({
     initialValues: {
@@ -44,6 +43,7 @@ export default function PatientDashboardLogin() {
           values.password,
           loginType.password
         );
+
         if (response) {
           // Show success message or redirect to dashboard
           if (response?.errors) {
@@ -51,9 +51,12 @@ export default function PatientDashboardLogin() {
             return;
           }
           if (response?.token && response?.user) {
-            setCookieInClient("auth_token", response.token);
-            setCookieInClient("user", JSON.stringify(response.user));
-            setCookieInClient("user_type", "user");
+            setCookieInClient(localstorageKeys.token, response.token);
+            setCookieInClient(
+              localstorageKeys.user,
+              JSON.stringify(response.user)
+            );
+            setCookieInClient(localstorageKeys.userType, userTypes.user);
             if (response?.message) {
               toast.success(response.message);
             }
@@ -62,6 +65,8 @@ export default function PatientDashboardLogin() {
         }
         // Reset form
       } catch (error) {
+        console.log({ error });
+
         // Handle error response
       } finally {
         setLoading(false);

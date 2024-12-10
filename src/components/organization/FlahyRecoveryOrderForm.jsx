@@ -104,8 +104,8 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
 
       // Await the `fetchWrapper` response
       const response = await fetchWrapper(`/api/report/lookup/${flahyID}`);
-      if (response.errors) {
-        toast.error(response.errors[0]?.message || "An error occurred!");
+      if (response?.errors) {
+        toast.error(response?.errors[0]?.message || "An error occurred!");
         return;
       }
       // Ensure response exists and set state accordingly
