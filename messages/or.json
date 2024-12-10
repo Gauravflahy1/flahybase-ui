@@ -386,7 +386,8 @@
     "checktermAndCondition": "ଆଗକୁ ବଢିବାକୁ ଦୟାକରି ଶର୍ତ୍ତଗୁଡିକୁ ପ୍ରମାଣିତ କରନ୍ତୁ।",
     "myData": "ମୋର ତଥ୍ୟ",
     "fileSizeExceeds": "ଫାଇଲ୍ ସାଇଜ୍ {imageSize}MB ଠାରୁ ଅଧିକ ଅଟେ। ଦୟାକରି ଛୋଟ ଫାଇଲ୍ ଅପଲୋଡ୍ କରନ୍ତୁ।",
-    "fileMaxSize": "ଫାଇଲ୍ ମାକ୍ସ ସୀମା {imageSize}MB"
+    "fileMaxSize": "ଫାଇଲ୍ ମାକ୍ସ ସୀମା {imageSize}MB",
+    "fileSupported":"ସମର୍ଥିତ ଫାଇଲ ଫର୍ମାଟ୍: DCM, PDF, PNG, JPEG, ଏବଂ JPG।"
   },
  "LAB": {
   "COMMON": {},

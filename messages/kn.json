@@ -381,7 +381,8 @@
   "checktermAndCondition": "ಮುಂದುವರಿಯಲು ದಯವಿಟ್ಟು ನಿಯಮ ಮತ್ತು ಶರತ್ತಗಳನ್ನು ಪರಿಶೀಲಿಸಿ",
   "myData": "ನನ್ನ ಡೇಟಾ",
   "fileSizeExceeds": "ಫೈಲ್ ಗಾತ್ರ {imageSize}MB ನಿಂದ ಹೆಚ್ಚಿದೆ. ದಯವಿಟ್ಟು ಚಿಕ್ಕ ಫೈಲ್ ಅನ್ನು ಅಪ್ಲೋಡ್ ಮಾಡಿ",
-  "fileMaxSize": "ಫೈಲ್ ಗಾತ್ರದ ಗರಿಷ್ಠ ಮಿತಿ {imageSize}MB ಆಗಿದೆ"
+  "fileMaxSize": "ಫೈಲ್ ಗಾತ್ರದ ಗರಿಷ್ಠ ಮಿತಿ {imageSize}MB ಆಗಿದೆ",
+  "fileSupported": "ಬೆಂಬಲಿತ ಫೈಲ್ ಫಾರ್ಮ್ಯಾಟ್ಗಳು: DCM, PDF, PNG, JPEG ಮತ್ತು JPG."
 }
 ,
 

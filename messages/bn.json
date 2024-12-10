@@ -382,7 +382,8 @@
   "checktermAndCondition": "চালিয়ে যেতে শর্তাবলী চেক করুন",
   "myData": "আমার ডেটা",
   "fileSizeExceeds": "ফাইল আকার {imageSize}MB এর বেশি। দয়া করে একটি ছোট ফাইল আপলোড করুন।",
-  "fileMaxSize": "ফাইল সর্বাধিক সীমা {imageSize}MB"
+  "fileMaxSize": "ফাইল সর্বাধিক সীমা {imageSize}MB",
+  "fileSupported": "সমর্থিত ফাইল ফরম্যাট: DCM, PDF, PNG, JPEG এবং JPG।"
 }
 ,
 "LAB": {

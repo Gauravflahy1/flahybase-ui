@@ -381,7 +381,8 @@
     "checktermAndCondition": "தொடர்க்கவும் என்றால், நிபந்தனைகள் சரிபார்க்கவும்.",
     "myData": "என் தரவு",
     "fileSizeExceeds": "கோப்பு அளவு {imageSize}MB ஐ தாண்டியது. தயவுசெய்து சிறிய கோப்பை ஏற்றவும்.",
-    "fileMaxSize": "கோப்பு பெரும்பான்மையான அளவு {imageSize}MB ஆகும்"
+    "fileMaxSize": "கோப்பு பெரும்பான்மையான அளவு {imageSize}MB ஆகும்",
+    "fileSupported": "ஆதரிக்கப்பட்ட கோப்பு வடிவங்கள்: DCM, PDF, PNG, JPEG மற்றும் JPG."
   },
  "LAB": {
   "COMMON": {},

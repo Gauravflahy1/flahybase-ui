@@ -381,7 +381,8 @@
     "checktermAndCondition": "آگے بڑھنے کے لیے شرائط و ضوابط کو چیک کریں",
     "myData": "میرا ڈیٹا",
     "fileSizeExceeds": "فائل کا سائز {imageSize}MB سے تجاوز کر گیا ہے۔ براہ کرم چھوٹی فائل اپ لوڈ کریں۔",
-    "fileMaxSize": "فائل کا زیادہ سے زیادہ سائز {imageSize}MB ہے"
+    "fileMaxSize": "فائل کا زیادہ سے زیادہ سائز {imageSize}MB ہے",
+    "fileSupported": "موافقت شدہ فائل فارمیٹس: DCM, PDF, PNG, JPEG اور JPG۔"
   },
   "LAB": {
     "COMMON": {},

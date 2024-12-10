@@ -380,7 +380,8 @@
   "checktermAndCondition": "മുന്നോട്ട് പോവാൻ ദയവായി വ്യവസ്ഥകൾ പരിശോധിക്കുക",
   "myData": "എന്റെ ഡാറ്റ",
   "fileSizeExceeds": "ഫയൽ സൈസ് {imageSize}MB കവിയായി. ദയവായി ചെറിയ ഫയൽ അപ്‌ലോഡ് ചെയ്യുക.",
-  "fileMaxSize": "ഫയലിന്റെ പരമാവധി സൈസ് {imageSize}MB ആണ്"
+  "fileMaxSize": "ഫയലിന്റെ പരമാവധി സൈസ് {imageSize}MB ആണ്",
+  "fileSupported": "സംഭാവന ഫയൽ ഫോർമാറ്റുകൾ: DCM, PDF, PNG, JPEG, ആൻഡ് JPG."
 }
 ,
 

@@ -383,7 +383,8 @@
   "checktermAndCondition": "आगे बढ़ने के लिए कृपया शर्तें और शर्तों को जांचें",
   "myData": "मेरा डेटा",
   "fileSizeExceeds": "फ़ाइल का आकार {imageSize}MB से अधिक है। कृपया एक छोटा फ़ाइल अपलोड करें",
-  "fileMaxSize": "फ़ाइल की अधिकतम सीमा {imageSize}MB है"
+  "fileMaxSize": "फ़ाइल की अधिकतम सीमा {imageSize}MB है",
+  "fileSupported": "समर्थित फ़ाइल प्रारूप: DCM, PDF, PNG, JPEG, और JPG।"
 }
 ,
  "LAB": {

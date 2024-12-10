@@ -382,7 +382,8 @@
   "checktermAndCondition": "कृपया पुढे जाण्यापूर्वी अटी वाचा",
   "myData": "माझे डेटा",
   "fileSizeExceeds": "फाइल आकार {imageSize}MB पेक्षा जास्त आहे. कृपया एक लहान फाइल अपलोड करा.",
-  "fileMaxSize": "फाइलची कमाल मर्यादा {imageSize}MB आहे"
+  "fileMaxSize": "फाइलची कमाल मर्यादा {imageSize}MB आहे",
+  "fileSupported": "समर्थित फाइल स्वरूप: DCM, PDF, PNG, JPEG, आणि JPG."
 }
 ,
   "LAB": {
