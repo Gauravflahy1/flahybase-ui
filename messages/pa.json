@@ -96,7 +96,7 @@
   "patientsTitle": "ਰੋਗੀ",
   "reportsTitle": "ਫਲਾਹੀ ਰਿਕਵਰੀ ਰਿਪੋਰਟਸ",
   "partnersTitle": "ਵਪਾਰਕ ਭਾਗੀਦਾਰ",
-  "specimenTodayTitle": "ਅੱਜ ਇਕੱਠਾ ਕੀਤਾ ਗਿਆ ਨਮੂਨਾ",
+  "specimenTodayTitle": "ਅੱਜ ਤਿਆਰ ਕੀਤਾ ਆਰਡਰ",
   "specimensTableheading": "ਆਖਰੀ ਨਮੂਨੇ",
   "reportsTableHeading": "ਆਖਰੀ ਅਪਲੋਡ ਕੀਤੀਆਂ ਟੈਸਟ ਰਿਪੋਰਟਸ",
   "searchText": "ਖੋਜੋ",
@@ -250,6 +250,7 @@
     }
   },
   "adminAddNewPatient": {
+    "welCome":"ਡੈਸ਼ਬੋਰਡ ਵਿੱਚ ਸੁਆਗਤ ਹੈ",
     "title": "ਨਵਾਂ ਮਰੀਜ਼ ਸ਼ਾਮਲ ਕਰੋ",
     "backButton": "ਪਿੱਛੇ",
     "form": {
@@ -452,7 +453,11 @@
     "gender": "ਲਿੰਗ",
     "dateOfBirth": "ਜਨਮ ਤਾਰੀਖ",
     "description": "ਵਰਣਨ",
-    "save": "ਸੇਵ ਕਰੋ"
+    "save": "ਸੇਵ ਕਰੋ",
+    "createNewOne": "ਨਵਾਂ ਬਣਾਓ",
+    "subHeading": "ਫੋਨ ਨੰਬਰ/ਫਲਾਹੀ ਆਈਡੀ ਦੁਆਰਾ ਮੌਜੂਦਾ ਮਰੀਜ਼ ਨੂੰ ਲੱਭੋ ਜਾਂ ਵੇਰਵੇ ਭਰਕੇ ਨਵਾਂ ਬਣਾਓ",
+    "flahyAddedSuccess": "ਫ਼ਲਾਹੀ ਰਿਕਵਰੀ ਆਰਡਰ ਸਫਲਤਾਪੂਰਵਕ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ ਹੈ",
+    "flahyUserFetchSuccess": "ਫ਼ਲਾਹੀ ਉਪਭੋਗਤਾ ਦੇ ਵੇਰਵੇ ਸਫਲਤਾਪੂਰਵਕ ਪ੍ਰਾਪਤ ਕੀਤੇ ਗਏ ਹਨ"
   }
 }
 }

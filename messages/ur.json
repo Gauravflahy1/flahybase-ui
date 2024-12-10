@@ -94,7 +94,7 @@
   "patientsTitle": "مریض",
   "reportsTitle": "فلاہی ریکوری رپورٹس",
   "partnersTitle": "تجارتی پارٹنرز",
-  "specimenTodayTitle": "آج اکٹھا ہونے والے نمونے",
+  "specimenTodayTitle": "آرڈر آج ہی تیار ہوا۔",
   "specimensTableheading": "تازہ ترین نمونے",
   "reportsTableHeading": "تازہ ترین اپلوڈ کی گئی ٹیسٹ رپورٹس",
   "searchText": "تلاش کریں",
@@ -248,6 +248,7 @@
   }
 },
 "adminAddNewPatient": {
+  "welCome":"ڈیش بورڈ میں خوش آمدید",
   "title": "نیا مریض شامل کریں",
   "backButton": "پیچھے جائیں",
   "form": {
@@ -447,7 +448,11 @@
       "gender": "جنس",
       "dateOfBirth": "تاریخ پیدائش",
       "description": "تفصیل",
-      "save": "محفوظ کریں"
+      "save": "محفوظ کریں",
+      "createNewOne": "نیا بنائیں",
+      "subHeading": "فون نمبر/فلاہی آئی ڈی کے ذریعے موجودہ مریض کو تلاش کریں یا تفصیلات بھر کر ایک نیا بنائیں",
+      "flahyAddedSuccess": "فلاحی ریکوری آرڈر کامیابی کے ساتھ شامل کیا گیا ہے",
+      "flahyUserFetchSuccess": "فلاحی صارف کی تفصیلات کامیابی کے ساتھ حاصل کی گئی ہیں"
 }
 
   }  

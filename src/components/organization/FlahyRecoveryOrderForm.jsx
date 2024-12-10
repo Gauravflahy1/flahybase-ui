@@ -24,6 +24,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
   const [userID, setUserID] = useState();
   const t = useTranslations("LAB.ADD_FLAHY_RECOVERY_ORDER");
   const uploadT = useTranslations("adminUploadReportForm");
+  const adminT = useTranslations("adminAddNewPartner");
   const router = useRouter();
   const pathname = usePathname();
 
@@ -63,7 +64,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
       contact: Yup.string()
         .matches(/^\d{10}$/, `${uploadT("validation.contact.valid")}`)
         .required(`${uploadT("validation.contact.valid")}`),
-      dob: Yup.date().max(new Date(), "Date of birth cannot be in the future"), // Ensure the date is not in the future
+      dob: Yup.date().max(new Date(), adminT("adminAddNewPatient.validationMessages.invalid.dob")), // Ensure the date is not in the future
     }),
     onSubmit: async (values) => {
       try {
@@ -80,7 +81,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
           return;
         }
 
-        toast.success("FlahyRecovery order added successfully");
+        toast.success(t("flahyAddedSuccess"));
         setTimeout(() => onClose(), 500);
         router.push(
           pathname.includes(labRoutes.dashboard)
@@ -130,7 +131,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
       }
       setUserID(response.data.user_id);
       setLookupFields(true);
-      toast.success("Flahy User details fetched successfully");
+      toast.success(t("flahyUserFetchSuccess"));
     } catch (error) {
       // Optionally, display an error message to the user
       toast.error(error.message || "Unable to fetch Flahy User details");
@@ -143,38 +144,45 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
     <div className="fixed inset-0 flex items-center justify-center p-4 bg-black bg-opacity-30">
       <div className="bg-white rounded-lg w-full max-w-3xl p-6 shadow-lg max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="flex justify-between items-cente border-b border-[#F3F3F3] pb-4">
-          <h2 className="text-xl text-black font-medium">{t("heading")}</h2>
-          <button
-            onClick={onClose}
-            className="text-green-600 hover:bg-green-100 rounded-full p-1"
-          >
-            <svg
-              width="29"
-              height="29"
-              viewBox="0 0 29 29"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <circle cx="14.5" cy="14.5" r="14.5" fill="#D8E8D4"></circle>
-              <rect
-                x="10.2363"
-                y="9"
-                width="15.0897"
-                height="1.67664"
-                transform="rotate(45.3023 10.2363 9)"
-                fill="#3B8C27"
-              ></rect>
-              <rect
-                x="20.9001"
-                y="10.2417"
-                width="15.0897"
-                height="1.67663"
-                transform="rotate(135.302 20.9001 10.2417)"
-                fill="#3B8C27"
-              ></rect>
-            </svg>
-          </button>
+        <div className="border-b border-[#F3F3F3]">
+          <div>
+            <div className="flex justify-between items-center">
+              <h2 className="text-xl text-black font-medium">{t("heading")}</h2>
+              <button
+                onClick={onClose}
+                className="text-green-600 hover:bg-green-100 rounded-full p-1"
+              >
+                <svg
+                  width="29"
+                  height="29"
+                  viewBox="0 0 29 29"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle cx="14.5" cy="14.5" r="14.5" fill="#D8E8D4"></circle>
+                  <rect
+                    x="10.2363"
+                    y="9"
+                    width="15.0897"
+                    height="1.67664"
+                    transform="rotate(45.3023 10.2363 9)"
+                    fill="#3B8C27"
+                  ></rect>
+                  <rect
+                    x="20.9001"
+                    y="10.2417"
+                    width="15.0897"
+                    height="1.67663"
+                    transform="rotate(135.302 20.9001 10.2417)"
+                    fill="#3B8C27"
+                  ></rect>
+                </svg>
+              </button>
+            </div>
+            <p className="text-sm text-[#706E6E] mb-4">
+              {t("subHeading")}
+            </p>
+          </div>
         </div>
 
         {/* Form */}
@@ -198,7 +206,14 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
           </div>
 
           {/* divider */}
-          <div class="border-b border-gray-300 h-3 border-[#F3F3F3]"></div>
+          <div className="relative mb-6">
+            <div className="absolute inset-0 flex items-center" aria-hidden="true">
+              <div className="w-full border-t border-gray-300 border-dashed"></div>
+            </div>
+            <div className="relative flex justify-center">
+              <span className="bg-white px-2 text-sm text-gray-500">{t("createNewOne")}</span>
+            </div>
+          </div>
 
           {/* Other fields */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">

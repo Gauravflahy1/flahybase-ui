@@ -94,7 +94,7 @@
   "patientsTitle": "ರೋಗಿಗಳು",
   "reportsTitle": "ಫ್ಲಾಹಿ ರಿಕವರಿ ವರದಿಗಳು",
   "partnersTitle": "ವಾಣಿಜ್ಯ ಪಾಲುದಾರರು",
-  "specimenTodayTitle": "ಇಂದು ಸಂಗ್ರಹಿಸಿದ ಮಾದರಿಗಳು",
+  "specimenTodayTitle": "ಇಂದು ಆದೇಶವನ್ನು ರಚಿಸಲಾಗಿದೆ",
   "specimensTableheading": "ಹೊಸ ಮಾದರಿಗಳು",
   "reportsTableHeading": "ಹೊಸ ಅಪ್ಲೋಡ್ ಮಾಡಲಾದ ಪರೀಕ್ಷಾ ವರದಿಗಳು",
   "searchText": "ಹುಡುಕು",
@@ -248,6 +248,7 @@
   }
 },
 "adminAddNewPatient": {
+  "welCome":"ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಸುಸ್ವಾಗತ",
   "title": "ಹೆಚ್ಚುವರಿ ರೋಗಿಯನ್ನು ಸೇರಿಸಿ",
   "backButton": "ಹಿಂದು",
   "form": {
@@ -449,7 +450,11 @@
     "gender": "ಲಿಂಗ",
     "dateOfBirth": "ಹುಟ್ಟು ದಿನಾಂಕ",
     "description": "ವಿವರಣೆ",
-    "save": "ಉಳಿಸು"
+    "save": "ಉಳಿಸು",
+    "createNewOne": "ಹೊಸದು ರಚಿಸಿ",
+    "subHeading": "ಫೋನ್ ಸಂಖ್ಯೆ/ಫ್ಲಾಹಿ ಐಡಿ ಬಳಸಿ ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ರೋಗಿಯನ್ನು ಹುಡುಕಿ ಅಥವಾ ವಿವರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ ಹೊಸದು ರಚಿಸಿ",
+    "flahyAddedSuccess": "ಫ್ಲಾಹಿ ರಿಕವರಿ ಆದೇಶವನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಸೇರಿಸಲಾಗಿದೆ",
+    "flahyUserFetchSuccess": "ಫ್ಲಾಹಿ ಬಳಕೆದಾರರ ವಿವರಗಳನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಪಡೆದಿರುತ್ತೀರಿ"
   }
 }
 
