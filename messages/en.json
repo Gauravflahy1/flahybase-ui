@@ -454,7 +454,11 @@
       "gender":"Gender",
       "dateOfBirth":"Date of Birth",
       "description":"Description",
-      "save":"Save"
+      "save":"Save",
+      "createNewOne":"Create a new one",
+      "subHeading":"Lookup an existing patient via Phone number/Flahy ID or create a new by filling in the details",
+      "flahyAddedSuccess":"FlahyRecovery order added successfully",
+      "flahyUserFetchSuccess":"Flahy User details fetched successfully"
     }
   }
 }
