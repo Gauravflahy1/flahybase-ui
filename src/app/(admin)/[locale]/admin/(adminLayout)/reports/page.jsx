@@ -25,6 +25,7 @@ export default function AllPatientsReport() {
   const [searchTerm, setSearchTerm] = useState("");
   const initialFilter = JSON.stringify(getCurrentWeekDates());
   const [selectedFilter, setSelectedFilter] = useState(initialFilter);
+  const [reportFilter, setReportFilter] = useState("");
   const [isClient, setIsClient] = useState(false);
   const [data, setData] = useState([]);
   const [pageSize, setPageSize] = useState(10);
@@ -52,7 +53,7 @@ export default function AllPatientsReport() {
     const { start, end } = JSON.parse(selectedFilter);
     try {
       const response = await fetchWrapper(
-        `/api/report/report-list?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}`
+        `/api/report/report-list?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}${reportFilter.length > 0 ? `&filter=${reportFilter}`: ""}`
       );
       const data = await response;
       setData(data?.data ?? []);
@@ -62,7 +63,7 @@ export default function AllPatientsReport() {
     } finally {
       setLoading(false);
     }
-  }, [pageIndex, pageSize, debouncedSearchTerm, selectedFilter]);
+  }, [pageIndex, pageSize, debouncedSearchTerm, selectedFilter, reportFilter]);
 
   useEffect(() => {
     fetchReports();
@@ -243,11 +244,16 @@ export default function AllPatientsReport() {
                 })}
               </select>
               <select
+              value={reportFilter}
+              onChange={(e) => {
+                setReportFilter(e.target.value);
+                setPageIndex(1);
+              }}
                 className="text-ms px-3 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer"
               >
                 {filterReportData.map((item) => {
                   return (
-                    <option key={`week-${item.label}`}
+                    <option key={`report-filter-${item.label}`}
                       value={item.value}>
                       {item.label}
                     </option>
