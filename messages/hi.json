@@ -33,8 +33,10 @@
     "failedDownloadReport": "रिपोर्ट डाउनलोड करने में विफल।",
     "failedOpenReport": "रिपोर्ट खोलने में विफल।",
     "failedDelete": "हटाने में विफल।",
-    "catchError": "अनुरोध के दौरान त्रुटि:"
-  }
+    "catchError": "अनुरोध के दौरान त्रुटि:",
+    "formatNotSupported": "फ़ाइल फ़ॉर्मेट समर्थित नहीं है।",
+    "fileSizeExceeds": "फ़ाइल का आकार {imageMaxSize} MB से अधिक है। कृपया एक छोटी फ़ाइल अपलोड करें।"
+   }
 },
 "LanguageSwitch": {
   "name": "भाषा"

@@ -32,8 +32,10 @@
     "failedDownloadReport": "رپورٹ ڈاؤن لوڈ کرنے میں ناکامی",
     "failedOpenReport": "رپورٹ کھولنے میں ناکامی",
     "failedDelete": "حذف کرنے میں ناکامی",
-    "catchError": "درخواست کے دوران خرابی:"
-  }
+    "catchError": "درخواست کے دوران خرابی:",
+    "formatNotSupported": "فائل فارمیٹ معاون نہیں ہے۔",
+    "fileSizeExceeds": "فائل کا سائز {imageMaxSize} MB سے زیادہ ہے۔ براہ کرم ایک چھوٹی فائل اپلوڈ کریں۔"
+    }
 },
 "LanguageSwitch": {
   "name": "زبان"

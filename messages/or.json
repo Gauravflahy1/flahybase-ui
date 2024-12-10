@@ -33,7 +33,9 @@
     "failedDownloadReport": "ରିପୋର୍ଟ ଡାଉନଲୋଡ୍ କରିବାରେ ବିଫଳ।",
     "failedOpenReport": "ରିପୋର୍ଟ ଖୋଲିବାରେ ବିଫଳ।",
     "failedDelete": "ମିଟାଇବାରେ ବିଫଳ।",
-    "catchError": "ଅନୁରୋଧ ସମୟରେ ତ୍ରୁଟି:"
+    "catchError": "ଅନୁରୋଧ ସମୟରେ ତ୍ରୁଟି:",
+    "formatNotSupported": "ଫାଇଲ୍ ଫର୍ମାଟ୍ ସମର୍ଥିତ ନୁହେଁ।",
+    "fileSizeExceeds": "ଫାଇଲ୍ ଆକାର {imageMaxSize} MB ଠାରୁ ଅଧିକ। ଦୟାକରି ଛୋଟ ଫାଇଲ୍ ଅପଲୋଡ୍ କରନ୍ତୁ।"
   }
 },
 "LanguageSwitch": {

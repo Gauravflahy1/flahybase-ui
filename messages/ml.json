@@ -33,7 +33,9 @@
     "failedDownloadReport": "റിപ്പോർട്ട് ഡൗൺലോഡ് ചെയ്യാനായില്ല.",
     "failedOpenReport": "റിപ്പോർട്ട് തുറക്കാനായില്ല.",
     "failedDelete": "നീക്കം ചെയ്യാനായില്ല.",
-    "catchError": "വിശ്ദിശല്ഛെ: "
+    "catchError": "വിശ്ദിശല്ഛെ: ",
+    "formatNotSupported": "ഫയൽ ഫോർമാറ്റ് പിന്തുണയ്ക്കുന്നില്ല.",
+    "fileSizeExceeds": "ഫയലിന്റെ വലുപ്പം {imageMaxSize} MB-യെ കവിഞ്ഞു. ദയവായി ചെറിയ ഫയൽ അപ്ലോഡ് ചെയ്യുക."
   }
 },
 "LanguageSwitch": {

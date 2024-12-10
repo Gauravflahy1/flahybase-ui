@@ -33,8 +33,10 @@
     "failedDownloadReport": "ਰਿਪੋਰਟ ਡਾਊਨਲੋਡ ਕਰਨ ਵਿੱਚ ਫੇਲ੍ਹ!",
     "failedOpenReport": "ਰਿਪੋਰਟ ਖੋਲ੍ਹਣ ਵਿੱਚ ਫੇਲ੍ਹ!",
     "failedDelete": "ਮਿਟਾਉਣ ਵਿੱਚ ਫੇਲ੍ਹ!",
-    "catchError": "ਦਰਅਸਲ ਅਨੁਰੋਧ ਵਿੱਚ ਗਲਤੀ:"
-  }
+    "catchError": "ਦਰਅਸਲ ਅਨੁਰੋਧ ਵਿੱਚ ਗਲਤੀ:",
+    "formatNotSupported": "ਫਾਇਲ ਫਾਰਮੈਟ ਸਹਾਇਕ ਨਹੀਂ ਹੈ।",
+    "fileSizeExceeds": "ਫਾਇਲ ਦਾ ਆਕਾਰ {imageMaxSize} MB ਤੋਂ ਵੱਧ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਇੱਕ ਛੋਟੀ ਫਾਇਲ ਅੱਪਲੋਡ ਕਰੋ।"
+   }
 },
 "LanguageSwitch": {
   "name": "ਭਾਸ਼ਾ"

@@ -160,7 +160,6 @@ export default function PatientsList() {
               title="FashyBase"
               width="13"
               height="13"
-              class="w-[13px]"
               src="/images/plus.svg"
             />{" "}
             {t("addNewpartnerButtonText")}

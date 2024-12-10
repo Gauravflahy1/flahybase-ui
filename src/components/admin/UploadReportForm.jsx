@@ -164,17 +164,15 @@ export default function UploadTestReportForm({
     e.preventDefault();
     e.stopPropagation();
     const droppedFiles = Array.from(e.dataTransfer.files);
-    if (droppedFiles[0].size > imageMaxSize * 1024 * 1024) {
-      toast.error(
-        `File size exceeds ${imageMaxSize} MB. Please upload a smaller file.`
-      );
+    if (droppedFiles[0]?.size > imageMaxSize * 1024 * 1024) {
+      toast.error(responseT("error.fileSizeExceeds", { imageMaxSize }));
       return;
     }
 
     if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
       const droppedFiles = Array.from(e.dataTransfer.files);
       if (!fileType.includes(droppedFiles[0].type.split("/")[1])) {
-        toast.error("File format not supported.");
+        toast.error(responseT("error.formatNotSupported"));
         return;
       }
       personalInfoFormik.setFieldValue("file", droppedFiles);
@@ -187,10 +185,8 @@ export default function UploadTestReportForm({
       return;
     }
     const selectedFiles = Array.from(e.target.files);
-    if (selectedFiles[0].size > imageMaxSize * 1024 * 1024) {
-      toast.error(
-        `File size exceeds ${imageMaxSize} MB. Please upload a smaller file.`
-      );
+    if (selectedFiles[0]?.size > imageMaxSize * 1024 * 1024) {
+      toast.error(responseT("error.fileSizeExceeds", { imageMaxSize }));
       return;
     }
     personalInfoFormik.setFieldValue("file", selectedFiles); // Update Formik state
@@ -203,10 +199,8 @@ export default function UploadTestReportForm({
   const createReport = async (values) => {
     const { cancerId, specimenId, ...filterValues } = values;
     //check the imageMaxSize of image/pdf
-    if (files[0].size > imageMaxSize * 1024 * 1024) {
-      toast.error(
-        `File size exceeds ${imageMaxSize} MB. Please upload a smaller file.`
-      );
+    if (files[0]?.size > imageMaxSize * 1024 * 1024) {
+      toast.error(responseT("error.fileSizeExceeds", { imageMaxSize }));
       return;
     }
 
@@ -260,10 +254,8 @@ export default function UploadTestReportForm({
 
   const updateReport = async () => {
     //check the imageMaxSize of image/pdf
-    if (files[0].size > imageMaxSize * 1024 * 1024) {
-      toast.error(
-        `File size exceeds ${imageMaxSize} MB. Please upload a smaller file.`
-      );
+    if (files[0]?.size > imageMaxSize * 1024 * 1024) {
+      toast.error(responseT("error.fileSizeExceeds", { imageMaxSize }));
       return;
     }
     try {

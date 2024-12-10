@@ -33,7 +33,9 @@
       "failedDownloadReport": "Failed to download report.",
       "failedOpenReport": "Failed to open report.",
       "failedDelete": "Failed to delete.",
-      "catchError": "Error during request:"
+      "catchError": "Error during request:",
+      "formatNotSupported":"File format not supported.",
+      "fileSizeExceeds":"File size exceeds {imageMaxSize} MB. Please upload a smaller file."
     }
   },
   "LanguageSwitch": {

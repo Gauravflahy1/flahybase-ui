@@ -32,8 +32,10 @@
     "failedDownloadReport": "அறிக்கை பதிவிறக்கம் செய்ய முடியவில்லை.",
     "failedOpenReport": "அறிக்கை திறக்க முடியவில்லை.",
     "failedDelete": "நீக்க முடியவில்லை.",
-    "catchError": "கோரிக்கைச் சமயத்தில் பிழை:"
-  }
+    "catchError": "கோரிக்கைச் சமயத்தில் பிழை:",
+    "formatNotSupported": "கோப்பு வடிவமைப்பு ஆதரிக்கப்படவில்லை.",
+    "fileSizeExceeds": "கோப்பு அளவு {imageMaxSize} MB-ஐ மீறுகிறது. சிறிய கோப்பை பதிவேற்றவும்."
+    }
 },
 "LanguageSwitch": {
   "name": "மொழி"
