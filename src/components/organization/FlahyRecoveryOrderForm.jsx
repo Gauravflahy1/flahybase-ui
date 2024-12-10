@@ -179,7 +179,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
               </button>
             </div>
             <p className="text-sm text-[#706E6E] mb-4">
-              Lookup an existing patient via Phone number/Flahy ID or create a new by filling in the details
+              {t("subHeading")}
             </p>
           </div>
         </div>
@@ -210,7 +210,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
               <div className="w-full border-t border-gray-300 border-dashed"></div>
             </div>
             <div className="relative flex justify-center">
-              <span className="bg-white px-2 text-sm text-gray-500">Create a new one</span>
+              <span className="bg-white px-2 text-sm text-gray-500">{t("createNewOne")}</span>
             </div>
           </div>
 
