@@ -197,6 +197,9 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             </div>
           </div>
 
+          {/* divider */}
+          <div class="border-b border-gray-300 h-3 border-[#F3F3F3]"></div>
+
           {/* Other fields */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
             <InputField

@@ -53,7 +53,7 @@ export const filterReport = (t) => {
   return [
     {
       label: t("AdminPatients.selectOptions.all"),
-      value: "all",
+      value: "",
     },
     {
       label: t("AdminPatients.selectOptions.completed"),
