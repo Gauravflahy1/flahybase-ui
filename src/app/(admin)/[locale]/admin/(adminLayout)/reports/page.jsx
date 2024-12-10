@@ -15,6 +15,7 @@ import { adminApiRoutes } from "@/api/apiRoutes";
 import downloadWrapper from "@/api/downloadReport";
 import ActionMenu from "@/components/shared/ActionMenu";
 import debounce from "@/utils/debounce";
+import FilterIcon from "@/components/shared/Filter";
 
 export default function AllPatientsReport() {
   const t = useTranslations("AdminReports");
@@ -53,7 +54,7 @@ export default function AllPatientsReport() {
     const { start, end } = JSON.parse(selectedFilter);
     try {
       const response = await fetchWrapper(
-        `/api/report/report-list?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}${reportFilter.length > 0 ? `&filter=${reportFilter}`: ""}`
+        `/api/report/report-list?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}${reportFilter.length > 0 ? `&filter=${reportFilter}` : ""}`
       );
       const data = await response;
       setData(data?.data ?? []);
@@ -103,7 +104,7 @@ export default function AllPatientsReport() {
       const blob = await response.blob();
       downloadBlob(blob, path.file_name);
     } catch (error) {
-      toast.error(error.message || t("error.failedDelete"));
+      toast.error(error.message || t("error.failedDownloadReport"));
     }
   };
 
@@ -218,6 +219,23 @@ export default function AllPatientsReport() {
     }
   };
 
+  const handleExportReport = async () => {
+    try {
+      const response = await downloadWrapper(
+        `${adminApiRoutes.exportReports}`
+      );
+      if (!response.ok) {
+        toast.error(responseTranslation("error.failedDownloadReport"))
+        return
+      }
+      // Convert the response to a Blob
+      const blob = await response.blob();
+      downloadBlob(blob, 'pending_reports');
+    } catch (error) {
+      toast.error(error.message || responseTranslation("error.failedDownloadReport"));
+    }
+  };
+
   return (
     <div className="min-h-[calc(100vh-77px)] bg-gray-100 p-4">
       <div className="bg-white flex justify-between items-center mb-4 p-2 sm:p-8 rounded-lg">
@@ -227,6 +245,7 @@ export default function AllPatientsReport() {
         {isClient && (
           <div className="flex flex-wrap gap-4 items-center bg-white mb-4 text-black justify-between">
             <div className="flex flex-wrap gap-2 items-center">
+              <FilterIcon />
               <select
                 value={selectedFilter}
                 onChange={(e) => {
@@ -244,11 +263,11 @@ export default function AllPatientsReport() {
                 })}
               </select>
               <select
-              value={reportFilter}
-              onChange={(e) => {
-                setReportFilter(e.target.value);
-                setPageIndex(1);
-              }}
+                value={reportFilter}
+                onChange={(e) => {
+                  setReportFilter(e.target.value);
+                  setPageIndex(1);
+                }}
                 className="text-ms px-3 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer"
               >
                 {filterReportData.map((item) => {
@@ -260,6 +279,13 @@ export default function AllPatientsReport() {
                   );
                 })}
               </select>
+              <div onClick={handleExportReport} className="flex items-center text-ms px-3 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer">
+                <Image
+                  src='/images/download-icon.svg'
+                  width={20}
+                  height={20}
+                />
+              </div>
             </div>
 
             <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 pe-5 max-w-[280px] w-full">

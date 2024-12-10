@@ -141,6 +141,7 @@
   },
   "AdminReports": {
     "heading": "All FR Users Report",
+    "download": "Download",
     "selectOptions": {
       "currentWeek": "Current Week",
       "previousWeek": "Previous Week",
