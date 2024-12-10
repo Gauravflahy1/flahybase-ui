@@ -89,7 +89,7 @@ const FirebaseMessaging = () => {
       if (!!isLoggedIn && permission === "denied") {
         await fetchWrapper(`${deleteDevice.deleteDeviceToken}`, {
           method: "DELETE",
-          deviceToken: isdeviceTokenSaved,
+          "device-token": isdeviceTokenSaved || "",
         });
         deleteCookieInClient("deviceToken");
         // toast.error("Notification permission denied.");

@@ -5,13 +5,16 @@ body {
   margin: 0;
   font-family: "Montserrat", Inter;
   color: #333;
+
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+.coming-soon-main{
   background-image: url(../../../public/bg.svg);
   background: radial-gradient(circle at 20% 50%, #FFECB9, transparent 70%), radial-gradient(circle at 80% 50%, #2CAEA6, transparent 70%);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  min-height: 100vh;
-  overflow-x: hidden;
 }
 .container {
   max-width: 1470px;

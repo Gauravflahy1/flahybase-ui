@@ -95,9 +95,9 @@ export default function UploadTestReportForm({
       } finally {
         setLoadingLookup(false);
       }
-    }
-    specimen && fetchSpecimen()
-  }, [specimen])
+    };
+    specimen && fetchSpecimen();
+  }, [specimen]);
 
   // Validation schema for Personal Info Form
   const personalInfoValidationSchema = Yup.object({
@@ -165,15 +165,17 @@ export default function UploadTestReportForm({
     e.stopPropagation();
     const droppedFiles = Array.from(e.dataTransfer.files);
     if (droppedFiles[0].size > imageMaxSize * 1024 * 1024) {
-      toast.error(`File size exceeds ${imageMaxSize} MB. Please upload a smaller file.`);
+      toast.error(
+        `File size exceeds ${imageMaxSize} MB. Please upload a smaller file.`
+      );
       return;
     }
 
     if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
       const droppedFiles = Array.from(e.dataTransfer.files);
-      if (!fileType.includes(droppedFiles[0].type.split('/')[1])) {
-        toast.error('File format not supported.')
-        return
+      if (!fileType.includes(droppedFiles[0].type.split("/")[1])) {
+        toast.error("File format not supported.");
+        return;
       }
       personalInfoFormik.setFieldValue("file", droppedFiles);
       setFiles((prevFiles) => [...droppedFiles]);
@@ -186,7 +188,9 @@ export default function UploadTestReportForm({
     }
     const selectedFiles = Array.from(e.target.files);
     if (selectedFiles[0].size > imageMaxSize * 1024 * 1024) {
-      toast.error(`File size exceeds ${imageMaxSize} MB. Please upload a smaller file.`);
+      toast.error(
+        `File size exceeds ${imageMaxSize} MB. Please upload a smaller file.`
+      );
       return;
     }
     personalInfoFormik.setFieldValue("file", selectedFiles); // Update Formik state
@@ -200,10 +204,12 @@ export default function UploadTestReportForm({
     const { cancerId, specimenId, ...filterValues } = values;
     //check the imageMaxSize of image/pdf
     if (files[0].size > imageMaxSize * 1024 * 1024) {
-      toast.error(`File size exceeds ${imageMaxSize} MB. Please upload a smaller file.`);
+      toast.error(
+        `File size exceeds ${imageMaxSize} MB. Please upload a smaller file.`
+      );
       return;
     }
-    
+
     try {
       let formData = new FormData();
       formData.append("contact", filterValues.contact);
@@ -227,7 +233,7 @@ export default function UploadTestReportForm({
         body: formData,
         headers: {
           Authorization: `Bearer ${getCookieInClient(localstorageKeys.token)}`,
-          "device-token": deviceToken,
+          "device-token": deviceToken || "",
         },
       })
         .then(async (res) => {
@@ -255,7 +261,9 @@ export default function UploadTestReportForm({
   const updateReport = async () => {
     //check the imageMaxSize of image/pdf
     if (files[0].size > imageMaxSize * 1024 * 1024) {
-      toast.error(`File size exceeds ${imageMaxSize} MB. Please upload a smaller file.`);
+      toast.error(
+        `File size exceeds ${imageMaxSize} MB. Please upload a smaller file.`
+      );
       return;
     }
     try {
@@ -410,10 +418,14 @@ export default function UploadTestReportForm({
           </button>
         </div>
         {/* Personal Info Form */}
-        <form
-          className="space-y-4 mt-4"
-        >
-          <div className={specimen?.specimenId ? "" : `grid grid-cols-1 md:grid-cols-3 gap-4 aaa`}>
+        <form className="space-y-4 mt-4">
+          <div
+            className={
+              specimen?.specimenId
+                ? ""
+                : `grid grid-cols-1 md:grid-cols-3 gap-4 aaa`
+            }
+          >
             <div className="col-span-2">
               <InputField
                 name="specimenId"
@@ -426,15 +438,21 @@ export default function UploadTestReportForm({
                 onBlur={personalInfoFormik.handleBlur}
               />
             </div>
-            {!specimen?.specimenId && <div className="flex items-end">
-              <SecondaryButton
-                disabled={loading || specimen?.specimenId}
-                type="button"
-                onClick={handleLookup}
-              >
-                {loadingLookUp ? <CircularProgressLoader /> : `${t("lookUp")}`}
-              </SecondaryButton>
-            </div>}
+            {!specimen?.specimenId && (
+              <div className="flex items-end">
+                <SecondaryButton
+                  disabled={loading || specimen?.specimenId}
+                  type="button"
+                  onClick={handleLookup}
+                >
+                  {loadingLookUp ? (
+                    <CircularProgressLoader />
+                  ) : (
+                    `${t("lookUp")}`
+                  )}
+                </SecondaryButton>
+              </div>
+            )}
           </div>
           {personalInfoFormik.touched.specimenId &&
             personalInfoFormik.errors.specimenId && (
@@ -499,10 +517,11 @@ export default function UploadTestReportForm({
                       .slice(0, 10);
                   }}
                   disabled={lookupFields || disableInputs}
-                  className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none  ${lookupFields || disableInputs
-                    ? "bg-[#efefef] border-[#efefef] text-gray-300 cursor-not-allowed"
-                    : "bg-white border-inputBorder cursor-pointer"
-                    }`}
+                  className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none  ${
+                    lookupFields || disableInputs
+                      ? "bg-[#efefef] border-[#efefef] text-gray-300 cursor-not-allowed"
+                      : "bg-white border-inputBorder cursor-pointer"
+                  }`}
                   value={personalInfoFormik.values.contact}
                   onChange={personalInfoFormik.handleChange}
                   onBlur={personalInfoFormik.handleBlur}
@@ -643,16 +662,14 @@ export default function UploadTestReportForm({
                       {file.name}
                     </li>
                   ))}
-
-
-
                 </ul>
               ) : (
                 <div className="text-primary leading-5">
-                  <p className="font-medium">
-                    {t("fileUploadPrompt")}
+                  <p className="font-medium">{t("fileUploadPrompt")}</p>
+                  <p className="font-small text-xs">
+                    {" "}
+                    {patientT("patientModule.fileSupported")}
                   </p>
-                  <p className="font-small text-xs"> {patientT("patientModule.fileSupported")}</p>
                 </div>
               )}
             </label>
@@ -675,10 +692,11 @@ export default function UploadTestReportForm({
                 setPushNotification(false);
                 personalInfoFormik.handleSubmit();
               }}
-              className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingNotify || loading
-                ? "opacity-50 cursor-not-allowed"
-                : ""
-                }`}
+              className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${
+                lookupFields || loadingNotify || loading
+                  ? "opacity-50 cursor-not-allowed"
+                  : ""
+              }`}
             >
               {loading ? <CircularProgressLoader /> : t("save")}
             </button>
@@ -693,10 +711,11 @@ export default function UploadTestReportForm({
                 setPushNotification(true);
                 personalInfoFormik.handleSubmit();
               }}
-              className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingSave || loading
-                ? "opacity-50 cursor-not-allowed"
-                : ""
-                }`}
+              className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${
+                lookupFields || loadingSave || loading
+                  ? "opacity-50 cursor-not-allowed"
+                  : ""
+              }`}
             >
               {loadingNotify ? (
                 <CircularProgressLoader color="green" />

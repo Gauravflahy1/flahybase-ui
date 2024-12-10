@@ -258,7 +258,8 @@
         "phone": "Phone No.",
         "customerId": "Customer/Flahy ID",
         "dob": "DOB",
-        "gender": "Gender"
+        "gender": "Gender",
+        "otp": "OTP"
       },
       "placeholders": {
         "firstName": "Enter First Name",
@@ -266,6 +267,7 @@
         "lastName": "Enter Last Name",
         "email": "Enter Email",
         "phone": "Enter Phone Number",
+        "otp": "Enter OTP ",
         "customerId": "Enter Customer/Flahy ID"
       },
       "genderOptions": {
@@ -283,7 +285,8 @@
         "email": "Email is required",
         "phone": "Phone number is required",
         "dob": "Date of birth is required",
-        "gender": "Gender is required"
+        "gender": "Gender is required",
+        "otp":"OTP is required"
       },
       "invalid": {
         "firstName": "First name cant contain special characters or spaces",
@@ -336,7 +339,8 @@
         "address_line": "Address is required",
         "postal_code": "Postal Code is required",
         "state": "State is required",
-        "city": "City is required"
+        "city": "City is required",
+        "dob": "Date of birth is required"
       },
       "invalid": {
         "name": "Name cant contain special characters or spaces",

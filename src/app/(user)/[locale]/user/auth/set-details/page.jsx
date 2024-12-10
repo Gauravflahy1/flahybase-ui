@@ -3,29 +3,23 @@ import "../auth.css";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
-import {
-  gender,
-  localstorageKeys,
-  phoneNumberValidation,
-  userTypes,
-} from "@/utils/constants";
+import { gender, localstorageKeys, userTypes } from "@/utils/constants";
 import { useRouter } from "next/navigation";
 import {
   getCookieInClient,
   setCookieInClient,
 } from "@/utils/functions/getCookieInClient";
 import { isValidPhoneNumber } from "@/utils/functions/helperFunctions";
-import {
-  saveMissingFields,
-  verifyContactFistTime,
-  verifyNumber,
-} from "@/actions/userLogin/verifyNumber";
 import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { patientRoutes, publicRoutes } from "@/utils/routes";
 import { useTranslations } from "next-intl";
 import fetchWrapper from "@/api/fetchWrapper";
 import { patientApiRoutes } from "@/api/apiRoutes";
+import * as Yup from "yup";
+import { useFormik } from "formik";
+import InputField from "@/ui/form/InputField";
+import { noSpacesRegex } from "@/utils/regex";
 
 export default function Signup() {
   // hooks
@@ -33,16 +27,6 @@ export default function Signup() {
   const t = useTranslations();
   //Local states
   const [loading, setLoading] = useState();
-  const [formData, setFormData] = useState({
-    firstName: "",
-    middleName: "",
-    lastName: "",
-    email: "",
-    phoneNumber: "",
-    dob: "",
-    otp: "",
-    gender: "",
-  });
   const [error, setError] = useState("");
   const [otpSentStatus, setOtpSentStatus] = useState("");
   const [otp, setOtp] = useState(false);
@@ -50,10 +34,68 @@ export default function Signup() {
   const loggedInUser = JSON.parse(getCookieInClient("user"));
   const reportId = getCookieInClient(localstorageKeys.loginUserId);
 
+  const validationSchema = Yup.object({
+    firstName: Yup.string()
+      .max(50)
+      .matches(
+        noSpacesRegex,
+        t("adminAddNewPatient.validationMessages.invalid.firstName")
+      )
+      .required(t("adminAddNewPatient.validationMessages.required.firstName")),
+    middleName: Yup.string().max(50),
+
+    lastName: Yup.string()
+      .max(50)
+      .matches(
+        noSpacesRegex,
+        t("adminAddNewPatient.validationMessages.invalid.lastName")
+      )
+      .required(t("adminAddNewPatient.validationMessages.required.lastName")),
+    email: Yup.string()
+      .trim()
+      .email(t("adminAddNewPatient.validationMessages.invalid.email"))
+      .required(t("adminAddNewPatient.validationMessages.required.email")),
+    phoneNumber: Yup.string()
+      .matches(
+        /^\d{10}$/,
+        t("adminAddNewPatient.validationMessages.invalid.phone")
+      )
+      .required(t("adminAddNewPatient.validationMessages.required.phone")),
+    dob: Yup.string().required(
+      t("adminAddNewPatient.validationMessages.required.dob")
+    ),
+
+    otp: Yup.string()
+      .required(t("adminAddNewPatient.validationMessages.required.otp"))
+      .max(6),
+
+    gender: Yup.string().required(
+      t("adminAddNewPatient.validationMessages.required.gender")
+    ),
+  });
+
+  // form
+  const formik = useFormik({
+    initialValues: {
+      firstName: "",
+      middleName: "",
+      lastName: "",
+      email: "",
+      phoneNumber: "",
+      dob: "",
+      otp: "",
+      gender: "",
+    },
+    validationSchema,
+    onSubmit: (values) => {
+      handleFormSubmit(values);
+    },
+  });
+
   // useEffect
   useEffect(() => {
     if (loggedInUser && Object.keys(loggedInUser).length) {
-      setFormData({
+      formik.setValues({
         firstName: loggedInUser.first_name,
         middleName: loggedInUser.middle_name,
         lastName: loggedInUser.last_name,
@@ -67,24 +109,20 @@ export default function Signup() {
 
   // function for send otp and verify number
   const handleVerifyNumber = async () => {
-    if (!formData.phoneNumber) {
+    if (!formik.values.phoneNumber) {
       setError(t("patientModule.enterPhoneNumber"));
       return false;
     }
-    if (formData.phoneNumber.trim().length < phoneNumberValidation.minLength) {
-      setError(
-        t("patientModule.enterValidNumber", {
-          number: phoneNumberValidation.minLength,
-        })
-      );
-      return false;
-    }
-    if (formData?.phoneNumber && isValidPhoneNumber(formData.phoneNumber)) {
+
+    if (
+      formik?.values.phoneNumber &&
+      isValidPhoneNumber(formik.values.phoneNumber)
+    ) {
       try {
         if (!!loggedInUser?.contact) {
           await fetchWrapper(patientApiRoutes.sendOtp, {
             method: "POST",
-            body: JSON.stringify({ contact: formData.phoneNumber }),
+            body: JSON.stringify({ contact: formik.values.phoneNumber }),
           }).then((res) => {
             if (res.errors) {
               toast.error(res.errors[0].message);
@@ -93,10 +131,6 @@ export default function Signup() {
             }
 
             setOtpSentStatus(res.message);
-            // setFormData({
-            //   ...formData,
-            //   // otp: res.otp,
-            // });
             setOtp(true);
           });
           return;
@@ -104,7 +138,7 @@ export default function Signup() {
         await fetchWrapper(patientApiRoutes.verifyContact, {
           method: "POST",
           body: JSON.stringify({
-            contact: formData.phoneNumber,
+            contact: formik.values.phoneNumber,
             report_id: reportId,
           }),
         }).then((res) => {
@@ -115,10 +149,6 @@ export default function Signup() {
           }
 
           setOtpSentStatus(res.message);
-          setFormData({
-            ...formData,
-            otp: res.otp,
-          });
           setOtp(true);
         });
       } catch (err) {
@@ -127,38 +157,12 @@ export default function Signup() {
     }
   };
 
-  // function for handling change of every form input
-  const handleChange = (event) => {
-    setError("");
-    const { name, value } = event.target;
-    if (name == "phoneNumber" && otpSentStatus) {
-      setOtpSentStatus("");
-    }
-    setFormData((prevState) => ({
-      ...prevState,
-      [name]: value,
-    }));
-  };
-
   const handleChangeTerms = () => {
     setAcceptTerms((prev) => !prev);
   };
 
-  const handleFormSubmit = async (event) => {
-    event.preventDefault();
+  const handleFormSubmit = async (values) => {
     // API Call to save user details
-    if (
-      !formData.firstName ||
-      !formData.lastName ||
-      !formData.phoneNumber ||
-      !formData.email ||
-      !formData.dob ||
-      !formData.gender ||
-      !formData.otp
-    ) {
-      toast.error("All fields are required.");
-      return;
-    }
     if (!acceptTerms) {
       toast.error(t("patientModule.checktermAndCondition"));
       return;
@@ -166,25 +170,24 @@ export default function Signup() {
     try {
       setLoading(true);
       const requestedPayload = {
-        first_name: formData.firstName,
-        middle_name: formData.middleName,
-        last_name: formData.lastName,
-        email: formData.email,
-        contact: formData.phoneNumber,
+        first_name: values.firstName,
+        middle_name: values.middleName,
+        last_name: values.lastName,
+        email: values.email,
+        contact: values.phoneNumber,
         user_type: userTypes.user,
-        date_of_birth: formData.dob,
-        gender: formData.gender,
-        otp: formData.otp,
+        date_of_birth: values.dob,
+        gender: values.gender,
+        otp: values.otp,
       };
       await fetchWrapper(patientApiRoutes.saveMissingFields, {
         method: "POST",
         body: JSON.stringify(requestedPayload),
       }).then((response) => {
+        console.log({ response });
+
         if (response?.errors) {
-          toast.error(
-            response?.errors[0]?.messages[0]?.message ||
-              response?.errors[0]?.message
-          );
+          toast.error(response?.errors[0]?.message);
           return;
         }
         if (response.token) {
@@ -206,79 +209,82 @@ export default function Signup() {
       <p className="text-sm text-textGray mb-6 ">
         {t("patientModule.enterLoginDetails")}
       </p>
-      {error && <p className="text-sm text-red-500 mb-4 ">{error}</p>}
-      <form onSubmit={(e) => handleFormSubmit(e)}>
+      <form onSubmit={formik.handleSubmit}>
         <div className="flex gap-4 text-left justify-between flex-wrap sm:flex-nowrap sm:mb-6 mb-4">
           <div className="w-full sm:w-1/2">
-            <label
-              htmlFor="firstName"
-              className="block text-sm text-13 font-semibold text-lightBlack"
-            >
-              {t("adminAddNewPatient.form.labels.firstName")}
-            </label>
-            <input
-              id="firstName"
+            <InputField
               name="firstName"
-              value={formData.firstName}
+              label={t("adminAddNewPatient.form.labels.firstName")}
               type="text"
               placeholder={t("adminAddNewPatient.form.placeholders.firstName")}
-              onChange={handleChange}
-              className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm font-medium mt-1"
+              value={formik.values.firstName}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              error={formik.errors.firstName}
+              touched={formik.touched.firstName}
+              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
+                formik.touched.firstName && formik.errors.firstName
+                  ? "border-red-500"
+                  : "border-gray-300"
+              } `}
             />
           </div>
 
           <div className="w-full sm:w-1/2">
-            <label
-              htmlFor="middleName"
-              className="block text-sm text-13 font-semibold text-lightBlack"
-            >
-              {t("adminAddNewPatient.form.labels.middleName")}
-            </label>
-            <input
-              id="middleName"
-              value={formData.middleName}
+            <InputField
               name="middleName"
+              label={t("adminAddNewPatient.form.labels.middleName")}
               type="text"
               placeholder={t("adminAddNewPatient.form.placeholders.middleName")}
-              onChange={handleChange}
-              className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm font-medium mt-1"
+              value={formik.values.middleName}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              error={formik.errors.middleName}
+              touched={formik.touched.middleName}
+              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
+                formik.touched.middleName && formik.errors.middleName
+                  ? "border-red-500"
+                  : "border-gray-300"
+              } `}
             />
           </div>
         </div>
 
         <div className="flex gap-4 text-left justify-between flex-wrap sm:flex-nowrap sm:mb-6 mb-4">
           <div className="w-full sm:w-1/2">
-            <label
-              htmlFor="lastName"
-              className="block text-sm text-13 font-semibold text-lightBlack"
-            >
-              {t("adminAddNewPatient.form.labels.lastName")}
-            </label>
-            <input
-              id="lastName"
+            <InputField
               name="lastName"
-              value={formData.lastName}
+              label={t("adminAddNewPatient.form.labels.lastName")}
               type="text"
               placeholder={t("adminAddNewPatient.form.placeholders.lastName")}
-              onChange={handleChange}
-              className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm font-medium mt-1"
+              value={formik.values.lastName}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              error={formik.errors.lastName}
+              touched={formik.touched.lastName}
+              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
+                formik.touched.lastName && formik.errors.lastName
+                  ? "border-red-500"
+                  : "border-gray-300"
+              } `}
             />
           </div>
           <div className="w-full sm:w-1/2">
-            <label
-              htmlFor="email"
-              className="block text-sm text-13 font-semibold text-lightBlack"
-            >
-              {t("adminAddNewPatient.form.labels.email")}
-            </label>
-            <input
-              id="email"
+            <InputField
               name="email"
+              label={t("adminAddNewPatient.form.labels.email")}
               type="email"
               placeholder={t("adminAddNewPatient.form.placeholders.email")}
-              value={formData.email}
-              onChange={handleChange}
-              className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm font-medium mt-1"
+              value={formik.values.email}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              error={formik.errors.email}
+              touched={formik.touched.email}
+              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
+                formik.touched.email && formik.errors.email
+                  ? "border-red-500"
+                  : "border-gray-300"
+              } `}
             />
           </div>
         </div>
@@ -287,7 +293,7 @@ export default function Signup() {
           <div className="w-full sm:w-1/2">
             <label
               htmlFor="phone"
-              className="block text-sm text-13 font-semibold text-lightBlack"
+              className="block text-sm font-medium text-lightBlack pb-2"
             >
               {t("adminAddNewPatient.form.labels.phone")}
             </label>
@@ -297,9 +303,12 @@ export default function Signup() {
                 name="phoneNumber"
                 type="tel"
                 placeholder={"Enter Number"}
-                value={formData.phoneNumber}
-                onChange={handleChange}
-                className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1 font-medium pr-20"
+                value={formik.values.phoneNumber}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                error={formik.errors.phoneNumber}
+                touched={formik.touched.phoneNumber}
+                className="h-[42px] text-lightBlack border border-inputBorder rounded  py-[10px] px-3 w-full focus:outline-none text-sm font-medium pr-20"
               />
               <span
                 onClick={handleVerifyNumber} // Handle verify action
@@ -318,63 +327,73 @@ export default function Signup() {
                 )}
               </span>
             </div>
-            {otpSentStatus && (
+            {formik.touched.phoneNumber && formik.errors.phoneNumber ? (
+              <p className={`text-sm text-red-500 mt-1 `}>
+                {formik.errors.phoneNumber}
+              </p>
+            ) : otpSentStatus ? (
               <span className="text-sm text-green-500 mb-4 ">
                 {otpSentStatus}
               </span>
-            )}
+            ) : null}
           </div>
           <div className="w-full sm:w-1/2">
-            <label
-              htmlFor="dob"
-              className="block text-sm text-13 font-semibold text-lightBlack"
-            >
-              DOB
-            </label>
-            <input
-              id="dob"
+            <InputField
               name="dob"
+              label={t("adminAddNewPatient.form.labels.dob")}
               type="date"
-              placeholder="DOB"
-              value={formData.dob}
-              onChange={handleChange}
-              className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm font-medium mt-1"
+              value={formik.values.dob}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              error={formik.errors.dob}
+              touched={formik.touched.dob}
+              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
+                formik.touched.dob && formik.errors.dob
+                  ? "border-red-500"
+                  : "border-gray-300"
+              } `}
             />
           </div>
         </div>
 
-        <div className="flex gap-4 text-left justify-between flex-wrap sm:flex-nowrap sm:mb-6 mb-4">
+        <div className="flex gap-4 text-left justify-between flex-wrap  sm:flex-nowrap sm:mb-6 mb-4">
           <div className="w-full sm:w-1/2">
-            <label
-              htmlFor="otp"
-              className="block text-sm text-13 font-semibold text-lightBlack"
-            >
-              {t("patientModule.enterOtp")}
-            </label>
-            <input
-              id="otp"
-              disabled={otp ? false : true}
+            <InputField
               name="otp"
+              label={t("adminAddNewPatient.form.labels.otp")}
               type="text"
-              placeholder={t("patientModule.enterOtp")}
-              value={formData.otp}
-              onChange={handleChange}
-              className="h-[42px] text-lightBlack border border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm font-medium mt-1"
+              disabled={otp ? false : true}
+              placeholder={t("adminAddNewPatient.form.placeholders.otp")}
+              value={formik.values.otp}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              error={formik.errors.otp}
+              touched={formik.touched.otp}
+              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
+                formik.touched.otp && formik.errors.otp
+                  ? "border-red-500"
+                  : "border-gray-300"
+              } `}
             />
           </div>
           <div className="w-full sm:w-1/2">
             <label
               htmlFor="gender"
-              className="block text-sm text-13 font-semibold text-lightBlack"
+              className="block text-sm font-medium text-lightBlack pb-2"
             >
               {t("AdminPatients.AdminPatientsTableColumns.gender")}
             </label>
             <select
               id="gender"
               name="gender"
-              value={formData.gender}
-              onChange={handleChange}
-              className="h-[42px] border text-lightBlack  border-textGray rounded-md px-4 py-2 w-full focus:outline-none text-sm mt-1 bg-white"
+              value={formik.values.gender}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              className={`h-[42px] border text-lightBlack   rounded-md  py-[10px] px-3 w-full focus:outline-none text-sm  bg-white ${
+                formik.touched.dob && formik.errors.dob
+                  ? "border-red-500"
+                  : "border-inputBorder"
+              }  `}
             >
               {" "}
               <option className="display-style" value={""}>
@@ -392,6 +411,12 @@ export default function Signup() {
                 );
               })}
             </select>
+
+            {formik.touched.gender && formik.errors.gender && (
+              <p className={`text-sm text-red-500 mt-1 `}>
+                {formik.errors.gender}
+              </p>
+            )}
           </div>
         </div>
 

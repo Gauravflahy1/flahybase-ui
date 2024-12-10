@@ -259,13 +259,15 @@
         "phone": "ਫੋਨ ਨੰਬਰ",
         "customerId": "ਗਾਹਕ/ਫਲਾਹੀ ID",
         "dob": "ਜਨਮ ਤਾਰੀਖ",
-        "gender": "ਲਿੰਗ"
+        "gender": "ਲਿੰਗ",        
+        "otp": "OTP"
       },
       "placeholders": {
         "firstName": "ਪਹਿਲਾ ਨਾਮ ਦਰਜ ਕਰੋ",
         "middleName": "ਦਰਮਿਆਨਾ ਨਾਮ ਦਰਜ ਕਰੋ",
         "lastName": "ਆਖਰੀ ਨਾਮ ਦਰਜ ਕਰੋ",
         "email": "ਈਮੇਲ ਦਰਜ ਕਰੋ",
+        "otp": "OTP ਦਾਖਲ ਕਰੋ ",
         "phone": "ਫੋਨ ਨੰਬਰ ਦਰਜ ਕਰੋ",
         "customerId": "ਗਾਹਕ/ਫਲਾਹੀ ID ਦਰਜ ਕਰੋ"
       },
@@ -284,7 +286,8 @@
         "email": "ਈਮੇਲ ਲੋੜੀਂਦਾ ਹੈ",
         "phone": "ਫੋਨ ਨੰਬਰ ਲੋੜੀਂਦਾ ਹੈ",
         "dob": "ਜਨਮ ਤਾਰੀਖ ਲੋੜੀਂਦੀ ਹੈ",
-        "gender": "ਲਿੰਗ ਲੋੜੀਂਦਾ ਹੈ"
+        "gender": "ਲਿੰਗ ਲੋੜੀਂਦਾ ਹੈ",
+        "otp":"OTP ਲੋੜੀਂਦਾ ਹੈ"
       },
       "invalid": {
         "firstName": "ਪਹਿਲੇ ਨਾਮ ਵਿੱਚ ਖਾਸ ਅੱਖਰ ਜਾਂ ਖਾਲੀ ਸਪੇਸ ਨਹੀਂ ਹੋਣੇ ਚਾਹੀਦੇ",
@@ -299,7 +302,89 @@
       }
     }
   },
-
+  
+  "adminAddNewPartner": {
+    "title": "ਨਵਾਂ ਸਾਥੀ ਸ਼ਾਮਲ ਕਰੋ",
+    "backButton": "ਵਾਪਸ ਜਾਓ",
+    "form": {
+      "labels": {
+        "name": "ਨਾਮ",
+        "email": "ਈਮੇਲ",
+        "phone": "ਫੋਨ ਨੰਬਰ",
+        "address_line": "ਪਤਾ ਲਾਈਨ",
+        "postal_code": "ਡਾਕ ਕੋਡ",
+        "state": "ਰਾਜ",
+        "city": "ਸ਼ਹਿਰ"
+      },
+      "placeholders": {
+        "name": "ਨਾਮ ਦਰਜ ਕਰੋ",
+        "email": "ਈਮੇਲ ਦਰਜ ਕਰੋ",
+        "phone": "ਫੋਨ ਨੰਬਰ ਦਰਜ ਕਰੋ",
+        "address_line": "ਪਤਾ ਲਾਈਨ ਦਰਜ ਕਰੋ",
+        "postal_code": "ਡਾਕ ਕੋਡ ਦਰਜ ਕਰੋ",
+        "state": "ਰਾਜ ਦਰਜ ਕਰੋ",
+        "city": "ਸ਼ਹਿਰ ਦਰਜ ਕਰੋ"
+      },
+      "genderOptions": {
+        "default": "ਲਿੰਗ ਚੁਣੋ",
+        "male": "ਪੁਰਸ਼",
+        "female": "ਮਹਿਲਾ",
+        "other": "ਹੋਰ"
+      },
+      "submitButton": "ਸੰਭਾਲੋ"
+    },
+    "validationMessages": {
+      "required": {
+        "name": "ਨਾਮ ਲਾਜ਼ਮੀ ਹੈ",
+        "email": "ਈਮੇਲ ਲਾਜ਼ਮੀ ਹੈ",
+        "phone": "ਫੋਨ ਨੰਬਰ ਲਾਜ਼ਮੀ ਹੈ",
+        "address_line": "ਪਤਾ ਲਾਜ਼ਮੀ ਹੈ",
+        "postal_code": "ਡਾਕ ਕੋਡ ਲਾਜ਼ਮੀ ਹੈ",
+        "state": "ਰਾਜ ਲਾਜ਼ਮੀ ਹੈ",
+        "city": "ਸ਼ਹਿਰ ਲਾਜ਼ਮੀ ਹੈ",
+        "dob": "ਜਨਮ ਦੀ ਤਾਰੀਖ ਲਾਜ਼ਮੀ ਹੈ"
+      },
+      "invalid": {
+        "name": "ਨਾਮ ਵਿੱਚ ਵਿਸ਼ੇਸ਼ ਅੱਖਰ ਜਾਂ ਖਾਲੀ ਥਾਵਾਂ ਨਹੀਂ ਹੋਣੀਆਂ ਚਾਹੀਦੀਆਂ",
+        "email": "ਗਲਤ ਈਮੇਲ ਪਤਾ",
+        "postal_code": "ਗਲਤ ਡਾਕ ਕੋਡ",
+        "phone": "ਫੋਨ ਨੰਬਰ 10 ਅੰਕ ਦਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ",
+        "state": "ਗਲਤ ਰਾਜ",
+        "city": "ਗਲਤ ਸ਼ਹਿਰ"
+      }
+    }
+  },
+  "DeleteModalText": {
+    "message": "ਕੀ ਤੁਸੀਂ ਸਚਮੁੱਚ {name} ਨੂੰ ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ? ਇਹ ਕਾਰਵਾਈ ਵਾਪਸ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ।"
+  },
+  "patientModule": {
+    "download": "ਡਾਊਨਲੋਡ ਕਰੋ",
+    "delete": "ਮਿਟਾਓ",
+    "clickToCapture": "ਰਿਪੋਰਟ ਕੈਪਚਰ ਕਰਨ ਲਈ ਕਲਿੱਕ ਕਰੋ",
+    "upload": "ਅੱਪਲੋਡ ਕਰੋ",
+    "checkCameraPermission": "ਕੈਮਰਾ ਅਨੁਮਤੀ ਚੈੱਕ ਕਰੋ",
+    "somethingWentWrong": "ਕੁਝ ਗਲਤ ਹੋ ਗਿਆ",
+    "openCameraToClick": "ਕੈਮਰਾ ਖੋਲ੍ਹੋ <br/> ਅਤੇ ਰਿਪੋਰਟ ਅੱਪਲੋਡ ਕਰੋ",
+    "noDataYet": "ਅੱਪਲੋਡ ਕਰਨ ਲਈ ਇੱਥੇ ਕਲਿੱਕ ਕਰੋ",
+    "dropFilesHere": "ਆਪਣੀ ਫਾਈਲਾਂ ਇੱਥੇ ਡਰਾਪ ਕਰੋ<br /> ਜਾਂ ਬਰਾਊਜ਼ ਕਰੋ",
+    "uploadReport": "ਰਿਪੋਰਟ ਅੱਪਲੋਡ ਕਰੋ",
+    "AddNewReport": "ਨਵੀਂ ਰਿਪੋਰਟ ਸ਼ਾਮਲ ਕਰੋ",
+    "reportDownloadedSuccessfully": "ਰਿਪੋਰਟ ਸਫਲਤਾਪੂਰਵਕ ਡਾਊਨਲੋਡ ਕੀਤੀ ਗਈ!",
+    "enterLoginDetails": "FR ਯੂਜ਼ਰ ਪੈਨਲ ਨੂੰ ਐਕਸੈਸ ਕਰਨ ਲਈ ਆਪਣੀਆਂ ਲੌਗਇਨ ਵੇਰਵੇ ਦਰਜ ਕਰੋ।",
+    "continue": "ਜਾਰੀ ਰੱਖੋ",
+    "reportId": "ਰਿਪੋਰਟ ID",
+    "phoneNumber": "ਫੋਨ ਨੰਬਰ",  
+    "enterReportId": "ਰਿਪੋਰਟ ID / ਫੋਨ ਨੰਬਰ ਦਰਜ ਕਰੋ",
+    "reportIdRequired": "ਰਿਪੋਰਟ ID ਜਾਂ ਫੋਨ ਨੰਬਰ ਲਾਜ਼ਮੀ ਹੈ",
+    "enterOtp": "OTP ਦਰਜ ਕਰੋ",
+    "enterPhoneNumber": "ਕਿਰਪਾ ਕਰਕੇ ਫੋਨ ਨੰਬਰ ਦਰਜ ਕਰੋ।",
+    "enterValidNumber": "ਕਿਰਪਾ ਕਰਕੇ ਸਹੀ ਨੰਬਰ ਦਰਜ ਕਰੋ। ਇਸ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ {number} ਅੰਕ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ।",
+    "checktermAndCondition": "ਅੱਗੇ ਵਧਣ ਲਈ ਨਿਯਮਾਂ ਅਤੇ ਸ਼ਰਤਾਂ ਚੈੱਕ ਕਰੋ।",
+    "myData": "ਡੇਟਾ",
+    "fileSizeExceeds": "ਫਾਈਲ ਆਕਾਰ {imageSize}MB ਤੋਂ ਵੱਧ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਛੋਟੀ ਫਾਈਲ ਅੱਪਲੋਡ ਕਰੋ।",
+    "fileMaxSize": "ਫਾਈਲ ਦਾ ਵੱਧ ਤੋਂ ਵੱਧ ਸੀਮਾ {imageSize}MB ਹੈ",
+    "fileSupported": "ਸਮਰਥਿਤ ਫਾਈਲ ਫਾਰਮੈਟ: PDF, PNG, JPEG, ਅਤੇ JPG।"
+  },  
  "LAB": {
   "COMMON": {},
   "LOGIN": {
@@ -368,6 +453,5 @@
     "save": "ਸੇਵ ਕਰੋ"
   }
 }
-
-  }
+}
   
