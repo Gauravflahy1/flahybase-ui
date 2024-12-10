@@ -6,7 +6,7 @@ export const reportsDurationDropdown = [
 
 export const pageSizeOptions = [5, 10, 20];
 
-export const fileType = ['pdf', 'png', 'jpeg','jpg'];
+export const fileType = ['pdf', 'png', 'jpeg','jpg', 'dcm'];
 
 export const imageMaxSize = 15;
 
@@ -46,8 +46,19 @@ export const weekFilterData = (t) => {
       label: t("AdminPatients.selectOptions.currentMonth"),
       value: JSON.stringify(getCurrentMonthDates()),
     },
+  ];
+};
 
-    ,
+export const filterReport = (t) => {
+  return [
+    {
+      label: t("AdminPatients.selectOptions.allReports"),
+      value: "",
+    },
+    {
+      label: t("AdminPatients.selectOptions.filteredReports"),
+      value: "filtered",
+    },
   ];
 };
 export const gender = [
