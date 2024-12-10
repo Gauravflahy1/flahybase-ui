@@ -24,6 +24,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
   const [userID, setUserID] = useState();
   const t = useTranslations("LAB.ADD_FLAHY_RECOVERY_ORDER");
   const uploadT = useTranslations("adminUploadReportForm");
+  const adminT = useTranslations("adminAddNewPartner");
   const router = useRouter();
   const pathname = usePathname();
 
@@ -63,7 +64,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
       contact: Yup.string()
         .matches(/^\d{10}$/, `${uploadT("validation.contact.valid")}`)
         .required(`${uploadT("validation.contact.valid")}`),
-      dob: Yup.date().max(new Date(), "Date of birth cannot be in the future"), // Ensure the date is not in the future
+      dob: Yup.date().max(new Date(), adminT("adminAddNewPatient.validationMessages.invalid.dob")), // Ensure the date is not in the future
     }),
     onSubmit: async (values) => {
       try {
@@ -80,7 +81,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
           return;
         }
 
-        toast.success("FlahyRecovery order added successfully");
+        toast.success(t("flahyAddedSuccess"));
         setTimeout(() => onClose(), 500);
         router.push(
           pathname.includes(labRoutes.dashboard)
@@ -130,7 +131,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
       }
       setUserID(response.data.user_id);
       setLookupFields(true);
-      toast.success("Flahy User details fetched successfully");
+      toast.success(t("flahyUserFetchSuccess"));
     } catch (error) {
       // Optionally, display an error message to the user
       toast.error(error.message || "Unable to fetch Flahy User details");
