@@ -17,7 +17,8 @@ export default function ChangePassword() {
   const t = useTranslations("AdminAccountSettings");
   const [isSmallDevice] = useDeviceType();
   const [newPasswordVisible, setNewPasswordVisible] = useState(false);
-  const [confirmNewPasswordVisible, setConfirmNewPasswordVisible] = useState(false);
+  const [confirmNewPasswordVisible, setConfirmNewPasswordVisible] =
+    useState(false);
   const [loading, setLoading] = useState(false);
 
   // Formik validation schema for change password form
@@ -77,7 +78,8 @@ export default function ChangePassword() {
       >
         <InputField
           name="currentPassword"
-          label="Current Password"
+          label={t("ChangePassword.currentPasswordPlaceholder")}
+          placeholder={t("ChangePassword.currentPasswordPlaceholder")}
           type="password"
           value={formik.values.currentPassword}
           onChange={formik.handleChange}
@@ -143,12 +145,8 @@ export default function ChangePassword() {
   );
 }
 
-
 const PasswordVisibilityToggle = ({ onClick, isVisible }) => (
-  <span
-    onClick={onClick}
-    className="p-3 cursor-pointer border-textGray"
-  >
+  <span onClick={onClick} className="p-3 cursor-pointer border-textGray">
     <Image
       src={isVisible ? eyeOpenIcon : eyeClosedIcon}
       alt="Toggle Password Visibility"

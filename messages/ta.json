@@ -115,35 +115,40 @@
     "action": "செயல்"
   }
 },
-"AdminPatients": {
-  "heading": "அனைத்து ரோகிகள்",
-  "addPatient": "ரோகியைச் சேர்க்கவும்",
-  "searchPatientText": "ஃப்லாஹி ஐடி தேடல்",
-  "selectOptions": {
-    "currentWeek": "தற்போதைய வாரம்",
-    "previousWeek": "முந்தைய வாரம்",
-    "currentMonth": "தற்போதைய மாதம்"
+  "AdminPatients": {
+    "heading": "அனைத்து FR பயனர்கள்",
+    "addPatient": "FR பயனர் சேர்க்கவும்",
+    "searchPatientText": "Flahy ID தேடவும்",
+    "selectOptions": {
+      "currentWeek": "இந்த வாரம்",
+      "previousWeek": "முந்தைய வாரம்",
+      "currentMonth": "இந்த மாதம்",
+      "all": "அனைத்து",
+      "completed": "முழுமடைந்தது",
+      "pending": "போனில்"
+    },
+    "AdminPatientsTableColumns": {
+      "name": "பெயர்",
+      "joinedDate": "சேர்ந்த தேதி",
+      "customerFlahyID": "வாடிக்கையாளர்/Flahy ID",
+      "phone": "தொலைபேசி எண்",
+      "dob": "பிறந்த தேதி",
+      "gender": "பாலினம்",
+      "reports": "அறிக்கைகள்",
+      "action": "செயல்"
+    }
   },
-  "AdminPatientsTableColumns": {
-    "name": "பெயர்",
-    "joinedDate": "சேர்க்கப்பட்ட தேதி",
-    "customerFlahyID": "வாடிக்கையாளர்/ஃப்லாஹி ஐடி",
-    "phone": "தொலைபேசி எண்",
-    "dob": "பிறந்த தேதி",
-    "gender": "பாலினம்",
-    "reports": "அறிக்கைகள்",
-    "action": "செயல்"
-  }
-},
-"AdminReports": {
-  "heading": "அனைத்து ரோகி அறிக்கைகள்",
-  "selectOptions": {
-    "currentWeek": "தற்போதைய வாரம்",
-    "previousWeek": "முந்தைய வாரம்",
-    "currentMonth": "தற்போதைய மாதம்"
+  "AdminReports": {
+    "heading": "அனைத்து FR பயனர்களின் அறிக்கை",
+    "download": "பதிவிறக்கம்",
+    "selectOptions": {
+      "currentWeek": "இந்த வாரம்",
+      "previousWeek": "முந்தைய வாரம்",
+      "currentMonth": "இந்த மாதம்"
+    },
+    "searchReportText": "சேம்பிள் ID தேடவும்"
   },
-  "searchReportText": "மாதிரி ஐடி தேடல்"
-},
+
 "AdminPartners": {
   "heading": "அனைத்து வணிகப் பகிர்வாளர்கள்",
   "selectOptions": {
@@ -381,7 +386,9 @@
     "checktermAndCondition": "தொடர்க்கவும் என்றால், நிபந்தனைகள் சரிபார்க்கவும்.",
     "myData": "என் தரவு",
     "fileSizeExceeds": "கோப்பு அளவு {imageSize}MB ஐ தாண்டியது. தயவுசெய்து சிறிய கோப்பை ஏற்றவும்.",
-    "fileMaxSize": "கோப்பு பெரும்பான்மையான அளவு {imageSize}MB ஆகும்"
+    "fileMaxSize": "கோப்பு பெரும்பான்மையான அளவு {imageSize}MB ஆகும்",
+    "fileSupported":"ஆதரிக்கப்படும் கோப்பு வடிவங்கள்: DCM, PDF, PNG, JPEG மற்றும் JPG.",
+    "verify":"சரிபார்க்க"
   },
  "LAB": {
   "COMMON": {},

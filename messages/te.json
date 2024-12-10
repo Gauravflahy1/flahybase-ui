@@ -115,35 +115,40 @@
     "action": "చర్య"
   }
 },
-"AdminPatients": {
-  "heading": "అన్ని రోగులు",
-  "addPatient": "రోగిని జోడించండి",
-  "searchPatientText": "ఫ్లాహి ఐడిని శోధించండి",
-  "selectOptions": {
-    "currentWeek": "ప్రస్తుతం వారంలో",
-    "previousWeek": "గత వారంలో",
-    "currentMonth": "ప్రస్తుతం నెలలో"
+ "AdminPatients": {
+    "heading": "అన్ని FR వినియోగదారులు",
+    "addPatient": "FR వినియోగదారుని జోడించు",
+    "searchPatientText": "Flahy ID శోధించు",
+    "selectOptions": {
+      "currentWeek": "ఈ వారం",
+      "previousWeek": "గత వారం",
+      "currentMonth": "ఈ నెల",
+      "all": "అన్ని",
+      "completed": "పూర్తయినవి",
+      "pending": "ఇంతలో"
+    },
+    "AdminPatientsTableColumns": {
+      "name": "పేరు",
+      "joinedDate": "చేర్చిన తేదీ",
+      "customerFlahyID": "కస్టమర్/Flahy ID",
+      "phone": "ఫోన్ నంబర్",
+      "dob": "పుట్టిన తేదీ",
+      "gender": "పాలన",
+      "reports": "రిపోర్టులు",
+      "action": "చర్య"
+    }
   },
-  "AdminPatientsTableColumns": {
-    "name": "పేరు",
-    "joinedDate": "చేరుకున్న తేదీ",
-    "customerFlahyID": "కస్టమర్/ఫ్లాహి ఐడి",
-    "phone": "ఫోన్ నంబర్",
-    "dob": "పుట్టిన తేదీ",
-    "gender": "లింగం",
-    "reports": "రిపోర్టులు",
-    "action": "చర్య"
+  "AdminReports": {
+    "heading": "అన్ని FR వినియోగదారుల నివేదిక",
+    "download": "డౌన్లోడ్",
+    "selectOptions": {
+      "currentWeek": "ఈ వారం",
+      "previousWeek": "గత వారం",
+      "currentMonth": "ఈ నెల"
+    },
+    "searchReportText": "నమూనా ID శోధించు"
   }
-},
-"AdminReports": {
-  "heading": "అన్ని రోగుల రిపోర్టులు",
-  "selectOptions": {
-    "currentWeek": "ప్రస్తుతం వారంలో",
-    "previousWeek": "గత వారంలో",
-    "currentMonth": "ప్రస్తుతం నెలలో"
-  },
-  "searchReportText": "నమూనా ఐడిని శోధించండి"
-},
+,
 "AdminPartners": {
   "heading": "అన్ని వ్యాపార భాగస్వాములు",
   "selectOptions": {
@@ -381,7 +386,9 @@
     "checktermAndCondition": "కొనసాగించడానికి టర్మ్స్ & కండిషన్స్ తనిఖీ చేయండి",
     "myData": "నా డేటా",
     "fileSizeExceeds": "ఫైల్ పరిమాణం {imageSize}MB ను మించి ఉంది. దయచేసి చిన్న ఫైల్ను అప్లోడ్ చేయండి.",
-    "fileMaxSize": "ఫైల్ గరిష్ట పరిమాణం {imageSize}MB"
+    "fileMaxSize": "ఫైల్ గరిష్ట పరిమాణం {imageSize}MB",
+    "fileSupported":"మద్దతు ఉన్న ఫైల్ ఫార్మాట్‌లు: DCM, PDF, PNG, JPEG మరియు JPG.",
+    "verify":"ధృవీకరించండి"
   },
  "LAB": {
   "COMMON": {},

@@ -115,35 +115,40 @@
     "action": "ಕ್ರಿಯಾ"
   }
 },
-"AdminPatients": {
-  "heading": "ಎಲ್ಲಾ ರೋಗಿಗಳು",
-  "addPatient": "ರೋಗಿಯನ್ನು ಸೇರಿಸಿ",
-  "searchPatientText": "ಫ್ಲಾಹಿ ಐಡಿ ಹುಡುಕು",
-  "selectOptions": {
-    "currentWeek": "ಈ ವಾರ",
-    "previousWeek": "ಹಿಂದಿನ ವಾರ",
-    "currentMonth": "ಈ ತಿಂಗಳು"
+
+  "AdminPatients": {
+    "heading": "ಎಲ್ಲಾ FR ಬಳಕೆದಾರರು",
+    "addPatient": "FR ಬಳಕೆದಾರರನ್ನು ಸೇರಿಸಿ",
+    "searchPatientText": "ಫ್ಲಾಹಿ ಐಡಿ ಹುಡುಕಿ",
+    "selectOptions": {
+      "currentWeek": "ಪ್ರಸ್ತುತ ವಾರ",
+      "previousWeek": "ಹಿಂದಿನ ವಾರ",
+      "currentMonth": "ಪ್ರಸ್ತುತ ತಿಂಗಳು",
+      "all": "ಎಲ್ಲಾ",
+      "completed": "ಪೂರ್ಣಗೊಂಡಿದೆ",
+      "pending": "ಬಾಕಿಯಿದೆ"
+    },
+    "AdminPatientsTableColumns": {
+      "name": "ಹೆಸರು",
+      "joinedDate": "ಸೇರಿದ ದಿನಾಂಕ",
+      "customerFlahyID": "ಗ್ರಾಹಕ/ಫ್ಲಾಹಿ ಐಡಿ",
+      "phone": "ಫೋನ್ ಸಂಖ್ಯೆ",
+      "dob": "ಹುಟ್ತಿದ ದಿನ",
+      "gender": "ಲಿಂಗ",
+      "reports": "ವರದಿಗಳು",
+      "action": "ಕ್ರಿಯೆ"
+    }
   },
-  "AdminPatientsTableColumns": {
-    "name": "ಹೆಸರು",
-    "joinedDate": "ಸೇರಿದ ದಿನಾಂಕ",
-    "customerFlahyID": "ಗ್ರಾಹಕ/ಫ್ಲಾಹಿ ಐಡಿ",
-    "phone": "ಫೋನ್ ನಂಬರ್",
-    "dob": "ಹುಟ್ಟಿದ ದಿನಾಂಕ",
-    "gender": "ಲಿಂಗ",
-    "reports": "ವರದಿಗಳು",
-    "action": "ಕ್ರಿಯಾ"
-  }
-},
-"AdminReports": {
-  "heading": "ಎಲ್ಲಾ ರೋಗಿಗಳ ವರದಿಗಳು",
-  "selectOptions": {
-    "currentWeek": "ಈ ವಾರ",
-    "previousWeek": "ಹಿಂದಿನ ವಾರ",
-    "currentMonth": "ಈ ತಿಂಗಳು"
+  "AdminReports": {
+    "heading": "ಎಲ್ಲಾ FR ಬಳಕೆದಾರರ ವರದಿ",
+    "download": "ಡೌನ್‌ಲೋಡ್",
+    "selectOptions": {
+      "currentWeek": "ಪ್ರಸ್ತುತ ವಾರ",
+      "previousWeek": "ಹಿಂದಿನ ವಾರ",
+      "currentMonth": "ಪ್ರಸ್ತುತ ತಿಂಗಳು"
+    },
+    "searchReportText": "ನಮೂನೆ ಐಡಿ ಹುಡುಕಿ"
   },
-  "searchReportText": "ಮಾದರಿ ಐಡಿ ಹುಡುಕು"
-},
 "AdminPartners": {
   "heading": "ಎಲ್ಲಾ ವಾಣಿಜ್ಯ ಪಾಲುದಾರರು",
   "selectOptions": {
@@ -381,7 +386,9 @@
   "checktermAndCondition": "ಮುಂದುವರಿಯಲು ದಯವಿಟ್ಟು ನಿಯಮ ಮತ್ತು ಶರತ್ತಗಳನ್ನು ಪರಿಶೀಲಿಸಿ",
   "myData": "ನನ್ನ ಡೇಟಾ",
   "fileSizeExceeds": "ಫೈಲ್ ಗಾತ್ರ {imageSize}MB ನಿಂದ ಹೆಚ್ಚಿದೆ. ದಯವಿಟ್ಟು ಚಿಕ್ಕ ಫೈಲ್ ಅನ್ನು ಅಪ್ಲೋಡ್ ಮಾಡಿ",
-  "fileMaxSize": "ಫೈಲ್ ಗಾತ್ರದ ಗರಿಷ್ಠ ಮಿತಿ {imageSize}MB ಆಗಿದೆ"
+  "fileMaxSize": "ಫೈಲ್ ಗಾತ್ರದ ಗರಿಷ್ಠ ಮಿತಿ {imageSize}MB ಆಗಿದೆ",
+    "fileSupported":"ಬೆಂಬಲಿತ ಫೈಲ್ ಫಾರ್ಮ್ಯಾಟ್‌ಗಳು: DCM, PDF, PNG, JPEG ಮತ್ತು JPG.",
+    "verify":"ಪರಿಶೀಲಿಸಿ"
 }
 ,
 
