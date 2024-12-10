@@ -446,6 +446,8 @@ export default function UploadTestReportForm({
               </div>
             )}
           </div>
+          {/* divider */}
+          <div class="border-b border-gray-300 h-3 border-[#F3F3F3]"></div>
           {personalInfoFormik.touched.specimenId &&
             personalInfoFormik.errors.specimenId && (
               <div className="text-red-500 text-xs font-medium !mt-1">
@@ -457,7 +459,6 @@ export default function UploadTestReportForm({
               <Select
                 name="cancerId"
                 label={t("cancerType")}
-                disabled={lookupFields || disableInputs}
                 options={cancerTypes?.map((item) => {
                   return { label: item.name, value: item.id };
                 })}
@@ -478,7 +479,6 @@ export default function UploadTestReportForm({
                 label={t("email")}
                 placeholder={t("email")}
                 type="email"
-                disabled={lookupFields || disableInputs}
                 value={personalInfoFormik.values.email}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
@@ -508,12 +508,7 @@ export default function UploadTestReportForm({
                       .replace(isValidNumber, "")
                       .slice(0, 10);
                   }}
-                  disabled={lookupFields || disableInputs}
-                  className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none  ${
-                    lookupFields || disableInputs
-                      ? "bg-[#efefef] border-[#efefef] text-gray-300 cursor-not-allowed"
-                      : "bg-white border-inputBorder cursor-pointer"
-                  }`}
+                  className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none bg-white border-inputBorder cursor-pointer`}
                   value={personalInfoFormik.values.contact}
                   onChange={personalInfoFormik.handleChange}
                   onBlur={personalInfoFormik.handleBlur}
@@ -532,7 +527,6 @@ export default function UploadTestReportForm({
                 label={t("firstName")}
                 placeholder={t("firstName")}
                 type="text"
-                disabled={lookupFields || disableInputs}
                 value={personalInfoFormik.values.first_name}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
@@ -552,7 +546,6 @@ export default function UploadTestReportForm({
                 value={personalInfoFormik.values.middle_name}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
-                disabled={lookupFields || disableInputs}
                 type="text"
               />
               {personalInfoFormik.touched.middle_name &&
@@ -567,7 +560,6 @@ export default function UploadTestReportForm({
                 name="last_name"
                 label={t("lastName")}
                 placeholder={t("lastName")}
-                disabled={lookupFields || disableInputs}
                 type="text"
                 value={personalInfoFormik.values.last_name}
                 onChange={personalInfoFormik.handleChange}
@@ -587,7 +579,6 @@ export default function UploadTestReportForm({
               <Select
                 name="gender"
                 label={t("selectGender")}
-                disabled={lookupFields || disableInputs}
                 options={gender}
                 value={personalInfoFormik.values.gender}
                 onChange={personalInfoFormik.handleChange}
@@ -606,7 +597,6 @@ export default function UploadTestReportForm({
                 label={t("dob")}
                 placeholder={t("dob")}
                 name="date_of_birth"
-                disabled={lookupFields || disableInputs}
                 value={personalInfoFormik.values.date_of_birth}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}

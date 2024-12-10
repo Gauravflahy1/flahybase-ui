@@ -1,4 +1,5 @@
 "use client";
+import { useDeviceType } from "@/hooks/useDeviceType";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -7,25 +8,14 @@ import { useEffect, useState } from "react";
 export default function Sidebar({ menuOptions, className, setClassName }) {
   const pathname = usePathname();
   const currentPath = pathname.slice(0);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isSmallDevice] = useDeviceType();
 
-  // Handle screen resizing
+  // Update className for mobile device
   useEffect(() => {
-    handleResize(); // Set the initial state
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  const handleResize = () => {
-    setIsMobile(window.innerWidth <= 768); // Change breakpoint as needed
-  };
-
-  // Update className for mobile
-  useEffect(() => {
-    if (isMobile) {
+    if (isSmallDevice) {
       setClassName("sidebarClose"); // Default class for mobile
     }
-  }, [isMobile, setClassName]);
+  }, [isSmallDevice]);
 
   const handleClassName = () => {
     setClassName((prev) =>
