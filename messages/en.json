@@ -3,6 +3,35 @@
     "title": "Welcome to our Blog",
     "description": "Stay updated with our latest news."
   },
+  "commingSoon":{
+    "header": {
+      "logoAlt": "FlahyRecovery",
+      "logout": "Logout"
+    },
+    "content": {
+      "circleBgAlt": "FlahyRecovery",
+      "comingSoonTitle": "Coming Soon..",
+      "comingSoonSubtitle": "Enabling Precision with {{highlight}}",
+      "highlight": "AI",
+      "description": {
+        "part1": "FlahyRecovery™ is an algorithmic immune subtyping test that leverages Artificial Intelligence to analyze the Tumor Microenvironment (TME).",
+        "part2": "The report aids in designing a precise treatment and improving health outcomes."
+      },
+      "registerButton": "Register Interest"
+    },
+    "footer": {
+      "ctaText": "Want to know more or get the FlahyRecovery™ test done? Please enter your email and our team will get in touch with details and updates.",
+      "emailPlaceholder": "Enter Your Email",
+      "submitButton": "Submit",
+      "submittingButton": "Submitting...",
+      "successMessage": "We will contact you soon!",
+      "errorMessage": "Something went wrong. Please try again later.",
+      "emailError": "Please enter a valid email address.",
+      "footerText": "2024 © Flahy. All Rights Reserved | Powered By",
+      "footerLink": "Flahybase.com"
+    }
+  }
+,  
   "common": {
     "deleteModal": {
       "message": "Do you really want to delete this {name}? This action cannot be undone.",
