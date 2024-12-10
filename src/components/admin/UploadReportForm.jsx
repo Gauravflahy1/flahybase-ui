@@ -436,6 +436,8 @@ export default function UploadTestReportForm({
               </SecondaryButton>
             </div>}
           </div>
+          {/* divider */}
+          <div class="border-b border-gray-300 h-3 border-[#F3F3F3]"></div>
           {personalInfoFormik.touched.specimenId &&
             personalInfoFormik.errors.specimenId && (
               <div className="text-red-500 text-xs font-medium !mt-1">
