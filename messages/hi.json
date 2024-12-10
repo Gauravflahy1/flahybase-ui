@@ -95,7 +95,7 @@
   "patientsTitle": "रोगी",
   "reportsTitle": "फ्लाही रिकवरी रिपोर्ट",
   "partnersTitle": "वाणिज्यिक साझेदार",
-  "specimenTodayTitle": "आज एकत्रित नमूने",
+  "specimenTodayTitle": "ऑर्डर आज जनरेट हुआ",
   "specimensTableheading": "हाल के नमूने",
   "reportsTableHeading": "हाल के अपलोड किए गए परीक्षण रिपोर्ट",
   "searchText": "खोजें",
@@ -250,6 +250,7 @@
   }
 },
 "adminAddNewPatient": {
+  "welCome":"डैशबोर्ड में आपका स्वागत है",
   "title": "नया मरीज जोड़ें",
   "backButton": "वापस",
   "form": {

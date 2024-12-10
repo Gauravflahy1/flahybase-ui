@@ -252,6 +252,7 @@
     }
   },
   "adminAddNewPatient": {
+    "welCome":" Welcome to Dashboard",
     "title": "Add New FR User",
     "backButton": "Back",
     "form": {

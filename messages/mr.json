@@ -95,7 +95,7 @@
   "patientsTitle": "रोगी",
   "reportsTitle": "फ्लाही रिकव्हरी रिपोर्ट्स",
   "partnersTitle": "व्यावसायिक भागीदार",
-  "specimenTodayTitle": "आज गोळा केलेली नमुने",
+  "specimenTodayTitle": "आज व्युत्पन्न ऑर्डर",
   "specimensTableheading": "ताजे नमुने",
   "reportsTableHeading": "ताजे अपलोड केलेले टेस्ट रिपोर्ट्स",
   "searchText": "शोधा",
@@ -249,6 +249,7 @@
   }
 },
 "adminAddNewPatient": {
+  "welCome":"डॅशबोर्डवर आपले स्वागत आहे",
   "title": "नवा रुग्ण जोडा",
   "backButton": "पुढे जा",
   "form": {

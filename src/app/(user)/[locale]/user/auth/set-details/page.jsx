@@ -20,6 +20,7 @@ import * as Yup from "yup";
 import { useFormik } from "formik";
 import InputField from "@/ui/form/InputField";
 import { noSpacesRegex } from "@/utils/regex";
+import { todayDate } from "@/utils";
 
 export default function Signup() {
   // hooks
@@ -96,13 +97,13 @@ export default function Signup() {
   useEffect(() => {
     if (loggedInUser && Object.keys(loggedInUser).length) {
       formik.setValues({
-        firstName: loggedInUser.first_name,
-        middleName: loggedInUser.middle_name,
-        lastName: loggedInUser.last_name,
-        email: loggedInUser.email,
-        phoneNumber: loggedInUser.contact,
+        firstName: loggedInUser.first_name || "",
+        middleName: loggedInUser.middle_name || "",
+        lastName: loggedInUser.last_name || "",
+        email: loggedInUser.email || "",
+        phoneNumber: loggedInUser.contact || "",
         dob: loggedInUser.date_of_birth,
-        gender: loggedInUser.gender,
+        gender: loggedInUser.gender || "",
       });
     }
   }, []);
@@ -233,7 +234,7 @@ export default function Signup() {
           <div className="w-full sm:w-1/2">
             <InputField
               name="middleName"
-              label={t("adminAddNewPatient.form.labels.middleName")}
+              label={`${t("adminAddNewPatient.form.labels.middleName")}`}
               type="text"
               placeholder={t("adminAddNewPatient.form.placeholders.middleName")}
               value={formik.values.middleName}
@@ -340,6 +341,7 @@ export default function Signup() {
           <div className="w-full sm:w-1/2">
             <InputField
               name="dob"
+              max={todayDate}
               label={t("adminAddNewPatient.form.labels.dob")}
               type="date"
               value={formik.values.dob}
@@ -367,14 +369,15 @@ export default function Signup() {
               value={formik.values.otp}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              error={formik.errors.otp}
-              touched={formik.touched.otp}
               className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
-                formik.touched.otp && formik.errors.otp
-                  ? "border-red-500"
-                  : "border-gray-300"
+                formik.errors.otp ? "border-red-500" : "border-gray-300"
               } `}
             />
+            {formik.errors.otp && (
+              <p className={`text-sm text-red-500 mt-1 `}>
+                {formik.errors.otp}
+              </p>
+            )}
           </div>
           <div className="w-full sm:w-1/2">
             <label
@@ -399,11 +402,11 @@ export default function Signup() {
               <option className="display-style" value={""}>
                 {"Select gender"}
               </option>
-              {gender.map((item) => {
+              {gender.map((item, index) => {
                 return (
                   <option
                     className="display-style"
-                    key={item}
+                    key={`gender-${index}`}
                     value={item.value}
                   >
                     {item.label}
