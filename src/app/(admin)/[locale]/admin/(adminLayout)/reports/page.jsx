@@ -226,33 +226,34 @@ export default function AllPatientsReport() {
         {isClient && (
           <div className="flex flex-wrap gap-4 items-center bg-white mb-4 text-black justify-between">
             <div className="flex flex-wrap gap-2 items-center">
-            <select
-              value={selectedFilter}
-              onChange={(e) => {
-                setSelectedFilter(e.target.value);
-                setPageIndex(1);
-              }}
-              className="text-ms px-3 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer"
-            >
-              {weeklyFilterDropDownData.map((item) => {
-                return (
-                  <option key={`week-${item.label}`} value={item.value}>
-                    {item.label}
-                  </option>
-                );
-              })}
-            </select>
-            <select
-              className="text-ms px-3 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer"
-            >
-              {filterReportData.map((item) => {
-                return (
-                  <option key={`week-${item.label}`} value={item.value}>
-                    {item.label}
-                  </option>
-                );
-              })}
-            </select>
+              <select
+                value={selectedFilter}
+                onChange={(e) => {
+                  setSelectedFilter(e.target.value);
+                  setPageIndex(1);
+                }}
+                className="text-ms px-3 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer"
+              >
+                {weeklyFilterDropDownData.map((item) => {
+                  return (
+                    <option key={`week-${item.label}`} value={item.value}>
+                      {item.label}
+                    </option>
+                  );
+                })}
+              </select>
+              <select
+                className="text-ms px-3 bg-[#F7F9FB] py-1 rounded h-10 focus:outline-none cursor-pointer"
+              >
+                {filterReportData.map((item) => {
+                  return (
+                    <option key={`week-${item.label}`}
+                      value={item.value}>
+                      {item.label}
+                    </option>
+                  );
+                })}
+              </select>
             </div>
 
             <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 pe-5 max-w-[280px] w-full">

@@ -124,8 +124,9 @@
       "currentWeek": "Current Week",
       "previousWeek": "Previous Week",
       "currentMonth": "Current Month",
-      "allReports": "All Reports",
-      "filteredReports": "Filtered Reports"
+      "all": "All",
+      "completed": "Completed",
+      "pending": "Pending"
     },
     "AdminPatientsTableColumns": {
       "name": "Name",

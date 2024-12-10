@@ -52,12 +52,16 @@ export const weekFilterData = (t) => {
 export const filterReport = (t) => {
   return [
     {
-      label: t("AdminPatients.selectOptions.allReports"),
-      value: "",
+      label: t("AdminPatients.selectOptions.all"),
+      value: "all",
     },
     {
-      label: t("AdminPatients.selectOptions.filteredReports"),
-      value: "filtered",
+      label: t("AdminPatients.selectOptions.completed"),
+      value: "completed",
+    },
+    {
+      label: t("AdminPatients.selectOptions.pending"),
+      value: "pending",
     },
   ];
 };
