@@ -95,7 +95,7 @@
     "patientsTitle": "FR Users",
     "reportsTitle": "FlahyRecovery Reports",
     "partnersTitle": "Commercial Partners",
-    "specimenTodayTitle": "Specimen Collected Today",
+    "specimenTodayTitle": "Order Generated Today",
     "specimensTableheading": "Latest Specimens",
     "reportsTableHeading": "Latest Uploaded Test Reports",
     "searchText": "Search",
@@ -123,7 +123,10 @@
     "selectOptions": {
       "currentWeek": "Current Week",
       "previousWeek": "Previous Week",
-      "currentMonth": "Current Month"
+      "currentMonth": "Current Month",
+      "all": "All",
+      "completed": "Completed",
+      "pending": "Pending"
     },
     "AdminPatientsTableColumns": {
       "name": "Name",
@@ -210,7 +213,7 @@
     "phoneNo": "Phone No.",
     "enterContact": "Phone Number",
     "firstName": "First Name",
-    "middleName": "Middle Name",
+    "middleName": "Middle Name (Optional)",
     "lastName": "Last Name",
     "selectGender": "Gender",
     "dob": "Date of Birth",
@@ -254,7 +257,7 @@
     "form": {
       "labels": {
         "firstName": "First Name",
-        "middleName": "Middle Name",
+        "middleName": "Middle Name (Optional)",
         "lastName": "Last Name",
         "email": "Email",
         "phone": "Phone No.",
@@ -379,7 +382,7 @@
     "myData":"Data",
     "fileSizeExceeds":" File size exceeds {imageSize}MB. please upload a smaller file.",
     "fileMaxSize":"File max limit is {imageSize}MB",
-    "fileSupported":"Supported file formats: PDF, PNG, JPEG, and JPG."
+    "fileSupported":"Supported file formats: DCM, PDF, PNG, JPEG, and JPG."
   },
   "LAB": {
     "COMMON": {},
@@ -437,10 +440,10 @@
       "patientPhoneOrFlahyID":"FR User Phone Number/Flahy ID",
       "patientPhoneOrFlahyIDPlaceholder":"Enter FR User Phone No./Flahy ID to Search",
       "lookUp":"Look up",
-      "sourceID":"Source ID (optional)",
+      "sourceID":"Source ID (Optional)",
       "cancerType":"Cancer Type",
       "firstName":"First Name",
-      "middleName":"Middle Name",
+      "middleName":"Middle Name (Optional)",
       "lastName":"Last Name",
       "email":"Email",
       "gender":"Gender",

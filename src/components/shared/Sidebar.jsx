@@ -7,25 +7,25 @@ import { useEffect, useState } from "react";
 export default function Sidebar({ menuOptions, className, setClassName }) {
   const pathname = usePathname();
   const currentPath = pathname.slice(0);
-  // const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
-  // // Handle screen resizing
-  // useEffect(() => {
-  //   handleResize(); // Set the initial state
-  //   window.addEventListener("resize", handleResize);
-  //   return () => window.removeEventListener("resize", handleResize);
-  // }, []);
+  // Handle screen resizing
+  useEffect(() => {
+    handleResize(); // Set the initial state
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
-  // const handleResize = () => {
-  //   setIsMobile(window.innerWidth <= 768); // Change breakpoint as needed
-  // };
+  const handleResize = () => {
+    setIsMobile(window.innerWidth <= 768); // Change breakpoint as needed
+  };
 
-  // // Update className for mobile
-  // useEffect(() => {
-  //   if (isMobile) {
-  //     setClassName("sidebarClose"); // Default class for mobile
-  //   }
-  // }, [isMobile, setClassName]);
+  // Update className for mobile
+  useEffect(() => {
+    if (isMobile) {
+      setClassName("sidebarClose"); // Default class for mobile
+    }
+  }, [isMobile, setClassName]);
 
   const handleClassName = () => {
     setClassName((prev) =>
