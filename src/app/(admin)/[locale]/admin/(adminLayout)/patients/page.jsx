@@ -15,6 +15,7 @@ import { adminApiRoutes } from "@/api/apiRoutes";
 import { adminRoutes } from "@/utils/routes";
 import ActionMenu from "@/components/shared/ActionMenu";
 import debounce from "@/utils/debounce";
+import FilterIcon from "@/components/shared/Filter";
 
 export default function PatientsList() {
   const t = useTranslations("AdminPatients");
@@ -182,6 +183,8 @@ export default function PatientsList() {
       <div className="bg-white rounded-lg p-4 min-h-[calc(100vh-228px)]">
         {isClient && (
           <div className="flex flex-wrap sm:flex-nowrap justify-between items-center bg-white mb-2 text-black gap-2">
+            <div className="flex flex-wrap sm:flex-nowrap gap-2">
+            <FilterIcon />
             <select
               value={selectedFilter}
               onChange={(e) => {
@@ -198,6 +201,7 @@ export default function PatientsList() {
                 );
               })}
             </select>
+            </div>
             <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
               <Image
                 src="/images/search.svg"

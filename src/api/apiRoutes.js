@@ -36,6 +36,7 @@ export const adminApiRoutes = {
   createReport: "/api/admin/create-user-sample-report",
   uploadReport: "/api/admin/upload-report-file",
   delete: "/api/user/",
+  exportReports: "/api/admin/download-pending-reports",
 };
 
 export const downloadApi = {
