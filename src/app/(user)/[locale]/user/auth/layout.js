@@ -15,9 +15,8 @@ export default function AuthLayout({ children }) {
             className="m-auto"
           />
         </div>
-        <h2 className="text-2xl font-semibold display-style">Welcome to</h2>
-        <h2 className="text-2xl font-semibold mb-3 display-style">
-          the FR User Dashboard
+        <h2 className="text-2xl font-semibold display-style mb-2">
+          Welcome to Dashboard
         </h2>
         {children}
       </div>
