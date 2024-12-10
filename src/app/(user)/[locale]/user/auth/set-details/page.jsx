@@ -96,13 +96,13 @@ export default function Signup() {
   useEffect(() => {
     if (loggedInUser && Object.keys(loggedInUser).length) {
       formik.setValues({
-        firstName: loggedInUser.first_name,
-        middleName: loggedInUser.middle_name,
-        lastName: loggedInUser.last_name,
-        email: loggedInUser.email,
-        phoneNumber: loggedInUser.contact,
+        firstName: loggedInUser.first_name || "",
+        middleName: loggedInUser.middle_name || "",
+        lastName: loggedInUser.last_name || "",
+        email: loggedInUser.email || "",
+        phoneNumber: loggedInUser.contact || "",
         dob: loggedInUser.date_of_birth,
-        gender: loggedInUser.gender,
+        gender: loggedInUser.gender || "",
       });
     }
   }, []);
@@ -399,11 +399,11 @@ export default function Signup() {
               <option className="display-style" value={""}>
                 {"Select gender"}
               </option>
-              {gender.map((item) => {
+              {gender.map((item, index) => {
                 return (
                   <option
                     className="display-style"
-                    key={item}
+                    key={`gender-${index}`}
                     value={item.value}
                   >
                     {item.label}
