@@ -4,16 +4,15 @@ import "./landingPage.css";
 import HomeEffect from "./HomeEffect";
 import { useRouter } from "next/navigation";
 import { patientRoutes } from "@/utils/routes";
-import { getCookieInClient } from "@/utils/functions/getCookieInClient";
-import ProfileMenu from "@/ui/miscelleneous/ProfileMenu";
 import { handleLogout } from "@/utils/functions/helperFunctions";
 import ProfileMenuLandingPage from "./ProfileMenuLandingPage";
+import { useTranslations } from "next-intl";
 
 const LandingPage = () => {
-  const loggedInUser = getCookieInClient("auth_token");
   const router = useRouter();
   const emailSectionRef = useRef();
   const emailRef = useRef(null);
+  const t = useTranslations("landingPage");
   const [email, setEmail] = useState(""); // Track email input
   const [loading, setLoading] = useState(false); // Track submission state
   const [error, setError] = useState(""); // Track error message
@@ -41,7 +40,7 @@ const LandingPage = () => {
 
     // Validate email format
     if (!email || !emailPattern.test(email)) {
-      setError("Please enter a valid email address.");
+      setError(t("footer.errorMessage"));
       return;
     }
 
@@ -60,15 +59,14 @@ const LandingPage = () => {
       );
 
       if (response.ok) {
-        setSuccess("We will contact you soon!");
+        setSuccess(t("footer.successMessage"));
         setEmail(""); // Clear the input after successful submission
       } else {
         const errorData = await response.json();
-        setError(errorData.message || "There was an issue. Please try again.");
+        setError(errorData.message || t("footer.errorMessage"));
       }
     } catch (error) {
-      console.error("Error sending email:", error);
-      setError("Something went wrong. Please try again later.");
+      setError(t("footer.errorMessage"));
     } finally {
       setLoading(false);
     }
@@ -95,21 +93,20 @@ const LandingPage = () => {
           />
           <div className="container coming-soon">
             <div className="text-section">
-              <h1>Coming Soon..</h1>
+            <h1>{t("content.comingSoon")}</h1>
               <h2>
-                Enabling Precision with <span className="highlight">AI</span>
+                {t.rich("content.precisionWithAI", {
+                  highlight: <span className="highlight">AI</span>,
+                })}
               </h2>
               <p>
                 <span>
-                  FlahyRecovery™ is an algorithmic immune subtyping test that
-                  leverages Artificial Intelligence to analyze the Tumor
-                  Microenvironment (TME).
+                  {t("content.descriptionSpan")}
                 </span>{" "}
-                The report aids in designing a precise treatment and improving
-                health outcomes.
+                {t("content.description")}
               </p>
               <button onClick={handleRegisterClick} className="register-button">
-                Register Interest
+              {t("content.registerInterest")}
               </button>
             </div>
 
@@ -122,15 +119,12 @@ const LandingPage = () => {
         </div>
 
         <footer className="footer">
-          <p>
-            Want to know more or get the FlahyRecovery™ test done? Please enter
-            your email and our team will get in touch with details and updates.
-          </p>
+        <p>{t("footer.description")}</p>
           <div ref={emailSectionRef} className="email-section">
             <input
               ref={emailRef}
               type="email"
-              placeholder="Enter Your Email"
+              placeholder={t("footer.emailPlaceholder")}
               className="email-input"
               value={email}
               onChange={(e) => setEmail(e.target.value)} // Update email state on change
@@ -140,7 +134,7 @@ const LandingPage = () => {
               onClick={handleSubmit}
               disabled={loading} // Disable button while loading
             >
-              {loading ? "Submitting..." : "Submit"}
+               {loading ? t("footer.submitButton.loading") : t("footer.submitButton.default")}
             </button>
           </div>
           <div className="alert-message">
@@ -149,13 +143,13 @@ const LandingPage = () => {
           </div>
           <div className="footer-text">
             <p>
-              2024 © Flahy. All Rights Reserved | Powered By{" "}
+            {t("footer.copyRight")}{" "}
               <a
                 rel="noreferrer"
                 target="_blank"
                 href="https://www.flahybase.com"
               >
-                <u>Flahybase.com</u>
+                <u>{t("footer.poweredBy")}</u>
               </a>
             </p>
           </div>
