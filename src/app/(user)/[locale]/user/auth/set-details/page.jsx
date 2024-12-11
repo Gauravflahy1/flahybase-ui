@@ -234,7 +234,9 @@ export default function Signup() {
           <div className="w-full sm:w-1/2">
             <InputField
               name="middleName"
-              label={`${t("adminAddNewPatient.form.labels.middleName")}`}
+              label={`${t.rich("adminAddNewPatient.form.labels.middleName", {
+                optional: <span className="text:sm font-light">(Optional)</span>,
+              })}`}
               type="text"
               placeholder={t("adminAddNewPatient.form.placeholders.middleName")}
               value={formik.values.middleName}
