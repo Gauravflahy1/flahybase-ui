@@ -148,7 +148,9 @@ const AddNewPatient = () => {
               htmlFor="middle_name"
               className="block text-sm font-medium text-lightBlack pb-2"
             >
-              {t("form.labels.middleName")}
+              {t.rich("form.labels.middleName", {
+                  optional: <span className="text:sm font-light">{t("form.placeholders.optional")}</span>,
+                })}
             </label>
             <input
               type="text"

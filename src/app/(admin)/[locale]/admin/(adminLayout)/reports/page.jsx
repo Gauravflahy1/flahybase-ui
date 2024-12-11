@@ -226,9 +226,9 @@ export default function AllPatientsReport() {
       const response = await downloadWrapper(
         `${adminApiRoutes.exportReports}`
       );
-      const data =  await response.json()
-      if (data.message) {
-        toast.error(data.message || responseTranslation("error.failedDownloadReport"))
+      
+      if (!response.ok) {
+        toast.error(response.message || responseTranslation("error.failedDownloadReport"))
         return
       }
       // Convert the response to a Blob
