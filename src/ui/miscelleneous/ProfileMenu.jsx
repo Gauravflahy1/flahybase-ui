@@ -17,7 +17,7 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
   const menuRef = useRef(null);
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
-  const [userData, setUserData] = useState({});
+  const [userData, setUserData] = useState({first_name:'?'});
 
   const toggleMenu = () => setIsOpen((prev) => !prev);
 

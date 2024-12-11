@@ -1,6 +1,7 @@
 import { login } from "@/actions/login";
 import { decryptData, encryptData } from "./encryption";
 
+const DEFAULT_COOKIES_EXPIRY = 7
 export const getCookieInClient = (name) => {
   const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
 
@@ -26,7 +27,7 @@ export const getCookieInClient = (name) => {
   return null; // Return null if the cookie is not found
 };
 
-export const setCookieInClient = (name, value, days) => {
+export const setCookieInClient = (name, value, days=DEFAULT_COOKIES_EXPIRY) => {
   const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
 
   const encryptedValue =
