@@ -3,35 +3,37 @@
     "title": "Welcome to our Blog",
     "description": "Stay updated with our latest news."
   },
-  "commingSoon":{
+  "landingPage": {
     "header": {
-      "logoAlt": "FlahyRecovery",
-      "logout": "Logout"
+      "logoAlt": "FlahyRecovery"
     },
     "content": {
-      "circleBgAlt": "FlahyRecovery",
-      "comingSoonTitle": "Coming Soon..",
-      "comingSoonSubtitle": "Enabling Precision with {{highlight}}",
-      "highlight": "AI",
-      "description": {
-        "part1": "FlahyRecovery™ is an algorithmic immune subtyping test that leverages Artificial Intelligence to analyze the Tumor Microenvironment (TME).",
-        "part2": "The report aids in designing a precise treatment and improving health outcomes."
-      },
-      "registerButton": "Register Interest"
+      "comingSoon": "Coming Soon..",
+      "precisionWithAI": "Enabling Precision with {highlight}",
+      "descriptionSpan": "FlahyRecovery™ is an algorithmic immune subtyping test that leverages Artificial Intelligence to analyze the Tumor Microenvironment (TME).",
+      "description":"The report aids in designing a precise treatment and improving health outcomes.",
+      "registerInterest": "Register Interest"
     },
     "footer": {
-      "ctaText": "Want to know more or get the FlahyRecovery™ test done? Please enter your email and our team will get in touch with details and updates.",
+      "description": "Want to know more or get the FlahyRecovery™ test done? Please enter your email and our team will get in touch with details and updates.",
       "emailPlaceholder": "Enter Your Email",
-      "submitButton": "Submit",
-      "submittingButton": "Submitting...",
+      "submitButton": {
+        "default": "Submit",
+        "loading": "Submitting..."
+      },
+      "errorMessage": "Please enter a valid email address.",
       "successMessage": "We will contact you soon!",
-      "errorMessage": "Something went wrong. Please try again later.",
-      "emailError": "Please enter a valid email address.",
-      "footerText": "2024 © Flahy. All Rights Reserved | Powered By",
-      "footerLink": "Flahybase.com"
+      "copyRight": "2024 © Flahy. All Rights Reserved | Powered By",
+      "poweredBy": "Flahybase.com"
     }
-  }
-,  
+  },  
+"twoFactorAuth": {
+    "enable": "Enable Two-Factor Authentication",
+    "disable": "Disable Two-Factor Authentication",
+    "enabledMessage": "2FA is currently enabled for your account.",
+    "disabledMessage": "Protect your account with 2FA.",
+    "toggleAriaLabel": "Toggle two-factor authentication"
+  },
   "common": {
     "deleteModal": {
       "message": "Do you really want to delete this {name}? This action cannot be undone.",
@@ -74,7 +76,9 @@
     "orderText": "FlahyRecovery Order",
     "reportText": "Upload Report",
     "accountSettings": "Account Settings",
-    "logout": "Logout"
+    "logout": "Logout",
+    "login": "Login",
+    "dashboard": "Dashboard"
   },
   "TableComponent": {
     "show": "Show",
@@ -176,6 +180,7 @@
       "previousWeek": "Previous Week",
       "currentMonth": "Current Month"
     },
+    "allPendingReport":"All Pending Reports",
     "searchReportText": "Search Specimen ID"
   },
   "AdminPartners": {

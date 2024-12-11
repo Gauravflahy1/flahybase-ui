@@ -29,9 +29,7 @@ export default function ProfileMenuLandingPage({ onLogout }) {
     };
   }, []);
 
-  const handleLogin = () => {
-    router.push(`${patientRoutes.login}`);
-  };
+  const handleLogin = () => router.push(`${patientRoutes.login}`);
 
   return (
     <div className="relative" ref={menuRef}>
@@ -61,7 +59,7 @@ export default function ProfileMenuLandingPage({ onLogout }) {
           className={`bg-white text-primary font-semibold p-2 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen `}
           onClick={handleLogin}
         >
-          Login
+          {t("login")}
         </button>
       )}
 
@@ -81,7 +79,7 @@ export default function ProfileMenuLandingPage({ onLogout }) {
                   height={15}
                   className="mr-2"
                 />
-                {"Dashboard"}
+                {t("dashboard")}
               </button>
             </li>
             <li>

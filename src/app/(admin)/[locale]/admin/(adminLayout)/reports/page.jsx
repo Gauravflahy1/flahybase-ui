@@ -226,8 +226,9 @@ export default function AllPatientsReport() {
       const response = await downloadWrapper(
         `${adminApiRoutes.exportReports}`
       );
-      if (!response.ok) {
-        toast.error(responseTranslation("error.failedDownloadReport"))
+      const data =  await response.json()
+      if (data.message) {
+        toast.error(data.message || responseTranslation("error.failedDownloadReport"))
         return
       }
       // Convert the response to a Blob
@@ -276,7 +277,7 @@ export default function AllPatientsReport() {
                       height={20}
                     />
                     <div>
-                      All Pending Reports
+                      {t('allPendingReport')}
                     </div>
                   </div>
                 </PrimaryButton>
