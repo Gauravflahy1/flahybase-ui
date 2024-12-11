@@ -7,7 +7,11 @@ import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import Image from "next/image";
 import { downloadApi, patientApiRoutes } from "@/api/apiRoutes";
-import { getCurrentWeekDates, weekFilterData } from "@/utils/constants";
+import {
+  getCurrentWeekDates,
+  localstorageKeys,
+  weekFilterData,
+} from "@/utils/constants";
 import { useRouter } from "next/navigation";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 import { useTranslations } from "use-intl";
@@ -20,6 +24,7 @@ export default function FlahyRecoveryReports() {
   // local states
   const router = useRouter();
   const t = useTranslations();
+  const columnsT = useTranslations("AdminPatients.AdminPatientsTableColumns");
   const initialFilter = JSON.stringify(getCurrentWeekDates());
 
   const [searchTerm, setSearchTerm] = useState("");
@@ -36,7 +41,7 @@ export default function FlahyRecoveryReports() {
   // columns for report list table
   const columns = [
     {
-      Header: "Reports",
+      Header: `${columnsT("reports")}`,
       accessor: "file_name",
 
       Cell: ({ value }) => {
@@ -44,12 +49,12 @@ export default function FlahyRecoveryReports() {
       },
     },
     {
-      Header: "Date",
+      Header: `${t("LAB.LAB_PATIENT.date")}`,
       accessor: "created_at",
       Cell: ({ value }) => formatDateToDDMMYYYY(value) || "--",
     },
     {
-      Header: "Action",
+      Header: `${columnsT("action")}`,
       accessor: "action",
       Cell: ({ row }) => (
         <ActionMenu>
@@ -150,7 +155,9 @@ export default function FlahyRecoveryReports() {
         {
           method: "GET", // Default method
           headers: {
-            Authorization: `Bearer ${getCookieInClient("auth_token")}`,
+            Authorization: `Bearer ${getCookieInClient(
+              localstorageKeys.token
+            )}`,
           },
         }
       )

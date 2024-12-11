@@ -422,7 +422,15 @@
   "fileSizeExceeds": "ફાઇલ આકાર {imageSize}MB થી વધુ છે. કૃપા કરીને નાનું ફાઇલ અપલોડ કરો",
   "fileMaxSize": "ફાઇલ મર્યાદા {imageSize}MB છે",
     "fileSupported":"સપોર્ટેડ ફાઇલ ફોર્મેટ્સ: DCM, PDF, PNG, JPEG અને JPG.",
-    "verify":"ચકાસો"
+    "verify":"ચકાસો",
+    "enterPassword":"કૃપા કરીને તમારો પાસવર્ડ દાખલ કરો",
+  "loginWithOtp":"OTP વડે લોગિન કરો",
+  "or":"અથવા",
+  "enterVerificationCode":"કૃપા કરીને તમારા ફોન નંબર પર મોકલેલ ચકાસણી કોડ દાખલ કરો",
+  "resendOtp":"OTP ફરીથી મોકલો",
+  "otpSent": "તમારા નોંધાયેલ નંબર પર OTP મોકલવામાં આવ્યો છે.",
+  "myAccount": "મારું એકાઉન્ટ",
+  "flahyRecovery": "ફ્લાહી રિકવરી રિપોર્ટ્સ"
 }
 ,
 

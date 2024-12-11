@@ -1,7 +1,10 @@
 import { getServerCookie } from "@/actions/setEncryptedCookie";
+import { localstorageKeys } from "@/utils/constants";
 import { decryptData } from "@/utils/functions/encryption";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { handleLogout } from "@/utils/functions/helperFunctions";
+import { patientRoutes } from "@/utils/routes";
+// import { redirect } from "next/navigation";
 import { toast } from "react-toastify";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -9,10 +12,11 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 const fetchWrapper = async (url, options = {}) => {
   const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
   const fullUrl = `${API_BASE_URL}${url}`;
+  // const router = useRouter();
 
   // Get the authToken from cookies
-  const authTokenCookie = getCookieInClient("auth_token");
-  const serverAuthToken = await getServerCookie("auth_token");
+  const authTokenCookie = getCookieInClient(localstorageKeys.token);
+  const serverAuthToken = await getServerCookie(localstorageKeys.token);
   const decodedEncryptedToken = decodeURIComponent(authTokenCookie);
   const authToken =
     decodedEncryptedToken && applicationEnvironment === "production"
@@ -40,6 +44,8 @@ const fetchWrapper = async (url, options = {}) => {
 
   const config = { ...defaultOptions, ...options };
   try {
+    console.log({ fullUrl }, { config });
+
     const response = await fetch(fullUrl, config);
 
     // Check if the response is ok (status code in the range 200-299)
@@ -61,6 +67,11 @@ const fetchWrapper = async (url, options = {}) => {
     // If the response is not a void response (like a POST request), return the JSON
     if (response.status !== 204) {
       const data = await response.json();
+      // if (data?.isMissingFields) {
+      //   const urlToRedirect = `${patientRoutes.setDetails}`;
+      //   redirect(urlToRedirect);
+      //   return;
+      // }
       return data;
     }
 

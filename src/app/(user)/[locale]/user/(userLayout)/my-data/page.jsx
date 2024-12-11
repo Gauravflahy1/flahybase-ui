@@ -1,14 +1,17 @@
 "use client";
 import TableComponent from "@/utils/Table";
-import React, { useEffect, useState, useTransition } from "react";
+import React, { useEffect, useState } from "react";
 import "../../user.css";
 import fetchWrapper from "@/api/fetchWrapper";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
 import { downloadApi, patientApiRoutes } from "@/api/apiRoutes";
-import Image from "next/image";
 import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
-import { getCurrentWeekDates, weekFilterData } from "@/utils/constants";
+import {
+  getCurrentWeekDates,
+  localstorageKeys,
+  weekFilterData,
+} from "@/utils/constants";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import { downloadBlob } from "@/utils/functions/downloadFile";
@@ -19,13 +22,11 @@ import ActionMenu from "@/components/shared/ActionMenu";
 
 export default function MyData() {
   //hooks
-  const router = useRouter();
   const t = useTranslations("");
 
   //local states
   const [searchTerm, setSearchTerm] = useState("");
   const [myDataList, setMyDataList] = useState([]);
-  const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
   const [reportId, setReportId] = useState(null);
   const [selectedFilter, setSelectedFilter] = useState(
     JSON.stringify(getCurrentWeekDates())
@@ -116,7 +117,9 @@ export default function MyData() {
         {
           method: "GET", // Default method
           headers: {
-            Authorization: `Bearer ${getCookieInClient("auth_token")}`,
+            Authorization: `Bearer ${getCookieInClient(
+              localstorageKeys.token
+            )}`,
           },
         }
       )

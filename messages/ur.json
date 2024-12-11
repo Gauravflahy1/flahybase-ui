@@ -422,7 +422,15 @@
     "fileSizeExceeds": "فائل کا سائز {imageSize}MB سے تجاوز کر گیا ہے۔ براہ کرم چھوٹی فائل اپ لوڈ کریں۔",
     "fileMaxSize": "فائل کا زیادہ سے زیادہ سائز {imageSize}MB ہے",
     "fileSupported":"معاون فائل فارمیٹس: DCM، PDF، PNG، JPEG، اور JPG.",
-    "verify":"تصدیق کریں"
+    "verify":"تصدیق کریں",
+    "enterPassword":"براہ کرم اپنا پاس ورڈ درج کریں۔",
+  "loginWithOtp":"OTP کے ساتھ لاگ ان کریں۔",
+  "or":"یا",
+  "enterVerificationCode":"براہ کرم اپنے فون نمبر پر بھیجا گیا توثیقی کوڈ درج کریں۔",
+  "resendOtp":"OTP دوبارہ بھیجیں۔",
+  "otpSent": "آپ کے رجسٹرڈ نمبر پر OTP بھیجا گیا ہے۔",
+  "myAccount": "میرا اکاؤنٹ",
+  "flahyRecovery": "فلاہی ریکوری رپورٹس"
   },
   "LAB": {
     "COMMON": {},

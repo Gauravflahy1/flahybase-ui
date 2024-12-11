@@ -18,22 +18,34 @@ import { verifyNumber } from "@/actions/userLogin/verifyNumber";
 import LoginPage from "../register/page";
 import { patientRoutes } from "@/utils/routes";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
+import { useTranslations } from "next-intl";
 
 export default function PatientDashboardLogin() {
-  const loggedInUser = JSON.parse(getCookieInClient("user") || null);
-  const isloggedIn = getCookieInClient(localstorageKeys.token);
-  const userId = getCookieInClient("login_user_id") || null;
+  // hooks
   const router = useRouter();
+  const t = useTranslations();
+
+  // localstorage data
+  const loggedInUser = JSON.parse(
+    getCookieInClient(localstorageKeys.user) || null
+  );
+  const isloggedIn = getCookieInClient(localstorageKeys.token);
+  const userId = getCookieInClient(localstorageKeys.loginUserId) || null;
+
+  // local state
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [reportLogin, setReportLogin] = useState(isloggedIn ? true : false);
   const [loading, setLoading] = useState(false);
 
+  // functions
   const formik = useFormik({
     initialValues: {
       password: "",
     },
     validationSchema: Yup.object({
-      password: Yup.string().required("Password is required"),
+      password: Yup.string().required(
+        t("AdminLogin.validations.password.required")
+      ),
     }),
     onSubmit: async (values) => {
       setLoading(true);
@@ -103,16 +115,16 @@ export default function PatientDashboardLogin() {
       {reportLogin ? (
         <div>
           <p className="text-sm text-textGray mb-6 ">
-            Please enter your Password
+            {t("patientModule.enterPassword")}
           </p>
           <form className="text-left" onSubmit={formik.handleSubmit}>
             <label className="text-13 font-semibold text-lightBlack">
-              Password
+              {t("AdminLogin.passwordLabel")}
             </label>
             <div className="flex items-center border border-textGray rounded-md mt-1 mb-2 overflow-hidden">
               <input
                 type={passwordVisible ? "text" : "password"}
-                placeholder="Password"
+                placeholder={t("AdminLogin.passwordLabel")}
                 name="password"
                 className="px-4 py-[10px] w-full text-sm text-lightBlack font-medium focus:outline-none"
                 value={formik.values.password}
@@ -140,11 +152,17 @@ export default function PatientDashboardLogin() {
               type="submit"
               className="w-full bg-green-600 text-white py-2 rounded-md font-semibold hover:bg-green-700 transition"
             >
-              {loading ? <CircularProgressLoader /> : "Login"}
+              {loading ? (
+                <CircularProgressLoader />
+              ) : (
+                t("AdminLogin.loginButtonText")
+              )}
             </button>
             <div className="flex items-center justify-between my-5">
               <hr className="w-1/3 border-gray-300" />
-              <span className="text-gray-500 text-sm">OR</span>
+              <span className="text-gray-500 text-sm">
+                {t("patientModule.or")}
+              </span>
               <hr className="w-1/3 border-gray-300" />
             </div>
             <button
@@ -154,7 +172,7 @@ export default function PatientDashboardLogin() {
                 !loggedInUser?.contact ? "opacity-50 cursor-not-allowed" : ""
               }`}
             >
-              Login with OTP
+              {t("patientModule.loginWithOtp")}
             </button>
           </form>
         </div>

@@ -425,7 +425,15 @@
     "fileSizeExceeds": "ਫਾਈਲ ਆਕਾਰ {imageSize}MB ਤੋਂ ਵੱਧ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਛੋਟੀ ਫਾਈਲ ਅੱਪਲੋਡ ਕਰੋ।",
     "fileMaxSize": "ਫਾਈਲ ਦਾ ਵੱਧ ਤੋਂ ਵੱਧ ਸੀਮਾ {imageSize}MB ਹੈ",
     "fileSupported": "ਸਮਰਥਿਤ ਫਾਈਲ ਫਾਰਮੈਟ: PDF, PNG, JPEG, ਅਤੇ JPG।",
-    "verify":"ਤਸਦੀਕ ਕਰੋ"
+    "verify":"ਤਸਦੀਕ ਕਰੋ",
+    "enterPassword":"ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਪਾਸਵਰਡ ਦਰਜ ਕਰੋ",
+  "loginWithOtp":"OTP ਨਾਲ ਲੌਗਇਨ ਕਰੋ",
+  "or":"ਜਾਂ",
+  "enterVerificationCode":"ਕਿਰਪਾ ਕਰਕੇ ਤੁਹਾਡੇ ਫ਼ੋਨ ਨੰਬਰ 'ਤੇ ਭੇਜਿਆ ਗਿਆ ਪੁਸ਼ਟੀਕਰਨ ਕੋਡ ਦਾਖਲ ਕਰੋ",
+  "resendOtp":"OTP ਦੁਬਾਰਾ ਭੇਜੋ",
+  "otpSent": "ਤੁਹਾਡੇ ਰਜਿਸਟਰ ਕੀਤੇ ਨੰਬਰ 'ਤੇ OTP ਭੇਜਿਆ ਗਿਆ ਹੈ।",
+  "myAccount": "ਮੇਰਾ ਖਾਤਾ",
+  "flahyRecovery": "ਫ਼ਲਾਹੀ ਰਿਕਵਰੀ ਰਿਪੋਰਟਾਂ"
   },  
  "LAB": {
   "COMMON": {},

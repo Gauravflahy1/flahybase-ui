@@ -427,7 +427,15 @@
     "fileSizeExceeds": "ଫାଇଲ୍ ସାଇଜ୍ {imageSize}MB ଠାରୁ ଅଧିକ ଅଟେ। ଦୟାକରି ଛୋଟ ଫାଇଲ୍ ଅପଲୋଡ୍ କରନ୍ତୁ।",
     "fileMaxSize": "ଫାଇଲ୍ ମାକ୍ସ ସୀମା {imageSize}MB",
     "fileSupported":"ସମର୍ଥିତ ଫାଇଲ୍ ଫର୍ମାଟ୍: DCM, PDF, PNG, JPEG, ଏବଂ JPG |",
-    "verify":"ଯାଞ୍ଚ କରନ୍ତୁ |"
+    "verify":"ଯାଞ୍ଚ କରନ୍ତୁ |",
+    "enterPassword":"ଦୟାକରି ଆପଣଙ୍କର ପାସୱାର୍ଡ ପ୍ରବେଶ କରନ୍ତୁ |",
+  "loginWithOtp":"OTP ସହିତ ଲଗ୍ଇନ୍ କରନ୍ତୁ |",
+  "or":"କିମ୍ବା",
+  "enterVerificationCode":"ଦୟାକରି ଆପଣଙ୍କର ଫୋନ୍ ନମ୍ବରକୁ ପଠାଯାଇଥିବା ଯାଞ୍ଚ କୋଡ୍ ପ୍ରବେଶ କରନ୍ତୁ |",
+  "resendOtp":"OTP ପଠାନ୍ତୁ |",
+  "otpSent": "ଆପଣଙ୍କ ନମନିକୃତ ନମ୍ବରକୁ OTP ପଠାଯାଇଛି।",
+  "myAccount": "ମୋର ଖାତା",
+  "flahyRecovery": "ଫ୍ଲାହି ପୁନରୁଦ୍ଧାର ରିପୋର୍ଟ"
   },
  "LAB": {
   "COMMON": {},

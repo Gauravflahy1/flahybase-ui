@@ -13,22 +13,26 @@ import {
   changePassswordTab,
   localstorageKeys,
   profileTab,
+  userTypes,
 } from "@/utils/constants";
 import ChangePassword from "@/components/shared/ChangePassword";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 import AccountSettingNavTabs from "@/components/shared/AccountSettingNavTabs";
-import { deleteCookieInClient, getCookieInClient } from "@/utils/functions/getCookieInClient";
+import {
+  deleteCookieInClient,
+  getCookieInClient,
+} from "@/utils/functions/getCookieInClient";
 import { isValidNumber } from "@/utils/regex";
 import TwoFactorAuthSettings from "@/components/shared/TwoFactorAuthSetings";
 
 export default function AccountSettings() {
   const t = useTranslations("AdminAccountSettings");
   const responseT = useTranslations("responses");
-  const [activeTab, setActiveTab] = useState("profile");
+  const [activeTab, setActiveTab] = useState(activeTabs.profile);
   const router = useRouter();
   const [userData, setUserData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
-  const userType = getCookieInClient('user_type')
+  const userType = getCookieInClient(localstorageKeys.userType);
 
   useEffect(() => {
     activeTab === profileTab && fetchUserDetails();
@@ -46,7 +50,6 @@ export default function AccountSettings() {
       toast.error(error || `${responseT("error.catchError")}`);
     }
   };
-
 
   const updateUserDetails = async (values) => {
     setIsLoading(true);
@@ -210,7 +213,10 @@ export default function AccountSettings() {
           )}
 
           {activeTab === changePassswordTab && <ChangePassword />}
-          {userType != "user" && activeTab === activeTabs.twoFactorAuthentication && <TwoFactorAuthSettings />}
+          {userType != userTypes.user &&
+            activeTab === activeTabs.twoFactorAuthentication && (
+              <TwoFactorAuthSettings />
+            )}
         </div>
       </div>
     </div>

@@ -422,7 +422,15 @@
   "fileSizeExceeds": "ফাইল আকার {imageSize}MB এর বেশি। দয়া করে একটি ছোট ফাইল আপলোড করুন।",
   "fileMaxSize": "ফাইল সর্বাধিক সীমা {imageSize}MB",
   "fileSupported":"সমর্থিত ফাইল ফরম্যাট: DCM, PDF, PNG, JPEG, এবং JPG।",
-  "verify":"যাচাই"
+  "verify":"যাচাই",
+  "enterPassword":"আপনার পাসওয়ার্ড লিখুন",
+  "loginWithOtp":"OTP দিয়ে লগইন করুন",
+  "or":"বা",
+  "enterVerificationCode":"আপনার ফোন নম্বরে পাঠানো যাচাইকরণ কোডটি লিখুন",
+  "resendOtp":"OTP আবার পাঠান", 
+    "otpSent": "আপনার নিবন্ধিত নম্বরে ওটিপি পাঠানো হয়েছে।",
+    "myAccount": "আমার অ্যাকাউন্ট",
+    "flahyRecovery": "ফ্লাহী পুনরুদ্ধার রিপোর্ট"  
 }
 ,
 "LAB": {

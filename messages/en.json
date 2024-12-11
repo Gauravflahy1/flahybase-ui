@@ -423,7 +423,15 @@
     "fileSizeExceeds":" File size exceeds {imageSize}MB. please upload a smaller file.",
     "fileMaxSize":"File max limit is {imageSize}MB",
     "fileSupported":"Supported file formats: DCM, PDF, PNG, JPEG, and JPG.",
-    "verify":"Verify"
+    "verify":"Verify",
+    "enterPassword":"Please enter your Password",
+    "loginWithOtp":"Login with OTP",
+    "or":"or",
+    "enterVerificationCode":"Please enter the verification code sent to your Phone Number",
+    "resendOtp":"Resend OTP",
+    "otpSent":"OTP sent to your registered number.",
+    "myAccount":"My Account",
+    "flahyRecovery":"Flahy recovery Reports"
   },
   "LAB": {
     "COMMON": {},
