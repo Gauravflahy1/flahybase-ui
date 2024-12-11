@@ -1,6 +1,6 @@
 import { adminApiRoutes } from "@/api/apiRoutes";
 import fetchWrapper from "@/api/fetchWrapper";
-import { getFirstLetter, userTypes } from "@/utils/constants";
+import { getFirstLetter, localstorageKeys, userTypes } from "@/utils/constants";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { patientRoutes } from "@/utils/routes";
 import { useTranslations } from "next-intl";
@@ -10,10 +10,11 @@ import React, { useState, useRef, useEffect } from "react";
 import { toast } from "react-toastify";
 
 export default function ProfileMenu({ onLogout, onAccountSettings }) {
-  const isLoggedInUser = getCookieInClient("auth_token");
-  const userType = getCookieInClient("user_type");
-  const user = JSON.parse(getCookieInClient("user") || null);
+  const isLoggedInUser = getCookieInClient(localstorageKeys.token);
+  const userType = getCookieInClient(localstorageKeys.userType);
+  const user = JSON.parse(getCookieInClient(localstorageKeys.user) || null);
   const t = useTranslations("Header");
+  const commonT = useTranslations();
   const menuRef = useRef(null);
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
@@ -49,7 +50,6 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
     }
   };
 
-  const firstLetter = userData?.name && userData?.name[0];
   return (
     <div className="relative" ref={menuRef}>
       <button
@@ -123,7 +123,9 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
                   className="mr-2"
                 />
 
-                {isLoggedInUser ? t("logout") : "login"}
+                {isLoggedInUser
+                  ? t("logout")
+                  : commonT("AdminLogin.loginButtonText")}
               </button>
             </li>
           </ul>

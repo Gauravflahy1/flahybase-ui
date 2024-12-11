@@ -54,10 +54,10 @@ const AddNewPartner = () => {
       .matches(/^\d{6}$/, t("validationMessages.invalid.postal_code"))
       .required(t("validationMessages.required.postal_code")),
     state: Yup.string()
-      .max(20)
+      .max(50)
       .required(t("validationMessages.required.state"))
       .matches(noSpacesRegex, t("validationMessages.invalid.state")),
-    city: Yup.string().max(20).required(t("validationMessages.required.city"))
+    city: Yup.string().max(50).required(t("validationMessages.required.city"))
     .matches(noSpacesRegex, t("validationMessages.invalid.city"))
     ,
   });
@@ -128,6 +128,7 @@ const AddNewPartner = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <InputField
             name="name"
+            maxLength={50}
             label={t("form.labels.name")}
             type="text"
             placeholder={t("form.placeholders.name")}
@@ -205,9 +206,10 @@ const AddNewPartner = () => {
             >
               {t("form.labels.address_line")}
             </label>
-            <input
+            <InputField
               type="text"
               id="address_line"
+              maxLength={250}
               placeholder={t("form.placeholders.address_line")}
               {...formik.getFieldProps("address_line")}
               className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
@@ -229,7 +231,7 @@ const AddNewPartner = () => {
             >
               {t("form.labels.postal_code")}
             </label>
-            <input
+            <InputField
               type="text"
               id="postal_code"
               placeholder={t("form.placeholders.postal_code")}
@@ -259,9 +261,10 @@ const AddNewPartner = () => {
             >
               {t("form.labels.state")}
             </label>
-            <input
+            <InputField
               type="text"
               id="state"
+              maxLength={50}
               placeholder={t("form.placeholders.state")}
               {...formik.getFieldProps("state")}
               className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
@@ -283,9 +286,10 @@ const AddNewPartner = () => {
             >
               {t("form.labels.city")}
             </label>
-            <input
+            <InputField
               type="text"
               id="city"
+              maxLength={50}
               placeholder={t("form.placeholders.city")}
               {...formik.getFieldProps("city")}
               className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${

@@ -248,7 +248,8 @@
   "phoneNo": "فون نمبر",
   "enterContact": "فون نمبر درج کریں",
   "firstName": "پہلا نام",
-  "middleName": "دوسرا نام",
+  "middleName":"درمیانی نام {optional}",
+  "optional":"(اختیاری)",
   "lastName": "آخری نام",
   "selectGender": "جنس منتخب کریں",
   "dob": "تاریخ پیدائش",
@@ -293,7 +294,8 @@
   "form": {
     "labels": {
       "firstName": "پہلا نام",
-      "middleName": "دوسرا نام",
+      "middleName":"درمیانی نام {optional}",
+      "optional":"(اختیاری)",
       "lastName": "آخری نام",
       "email": "ای میل",
       "phone": "فون نمبر",
@@ -422,7 +424,15 @@
     "fileSizeExceeds": "فائل کا سائز {imageSize}MB سے تجاوز کر گیا ہے۔ براہ کرم چھوٹی فائل اپ لوڈ کریں۔",
     "fileMaxSize": "فائل کا زیادہ سے زیادہ سائز {imageSize}MB ہے",
     "fileSupported":"معاون فائل فارمیٹس: DCM، PDF، PNG، JPEG، اور JPG.",
-    "verify":"تصدیق کریں"
+    "verify":"تصدیق کریں",
+    "enterPassword":"براہ کرم اپنا پاس ورڈ درج کریں۔",
+  "loginWithOtp":"OTP کے ساتھ لاگ ان کریں۔",
+  "or":"یا",
+  "enterVerificationCode":"براہ کرم اپنے فون نمبر پر بھیجا گیا توثیقی کوڈ درج کریں۔",
+  "resendOtp":"OTP دوبارہ بھیجیں۔",
+  "otpSent": "آپ کے رجسٹرڈ نمبر پر OTP بھیجا گیا ہے۔",
+  "myAccount": "میرا اکاؤنٹ",
+  "flahyRecovery": "فلاہی ریکوری رپورٹس"
   },
   "LAB": {
     "COMMON": {},
@@ -483,7 +493,8 @@
       "sourceID": "ذرائع آئی ڈی (اختیاری)",
       "cancerType": "کینسر کی قسم",
       "firstName": "پہلا نام",
-      "middleName": "درمیانی نام",
+      "middleName":"درمیانی نام {optional}",
+      "optional":"(اختیاری)",
       "lastName": "آخری نام",
       "email": "ای میل",
       "gender": "جنس",

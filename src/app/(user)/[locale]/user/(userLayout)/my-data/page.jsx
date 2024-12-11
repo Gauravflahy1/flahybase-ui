@@ -1,16 +1,18 @@
 "use client";
 import TableComponent from "@/utils/Table";
-import React, { useEffect, useState, useTransition } from "react";
+import React, { useEffect, useState } from "react";
 import "../../user.css";
 import fetchWrapper from "@/api/fetchWrapper";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
 import { downloadApi, patientApiRoutes } from "@/api/apiRoutes";
-import Image from "next/image";
 import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
-import { getCurrentWeekDates, weekFilterData } from "@/utils/constants";
+import {
+  getCurrentWeekDates,
+  localstorageKeys,
+  weekFilterData,
+} from "@/utils/constants";
 import { toast } from "react-toastify";
-import { useRouter } from "next/navigation";
 import { downloadBlob } from "@/utils/functions/downloadFile";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
@@ -19,13 +21,11 @@ import ActionMenu from "@/components/shared/ActionMenu";
 
 export default function MyData() {
   //hooks
-  const router = useRouter();
   const t = useTranslations("");
 
   //local states
   const [searchTerm, setSearchTerm] = useState("");
   const [myDataList, setMyDataList] = useState([]);
-  const [popupVisible, setPopupVisible] = useState(null); // Popup visibility state
   const [reportId, setReportId] = useState(null);
   const [selectedFilter, setSelectedFilter] = useState(
     JSON.stringify(getCurrentWeekDates())
@@ -58,15 +58,28 @@ export default function MyData() {
               {row.original.file_name && (
                 <button
                   onClick={() => handleDownloadReport(row.original)}
-                  className="block w-full px-4 py-2 text-left hover:bg-gray-100"
+                  className="flex items-center w-full gap-2 px-4 py-2 text-left text-[#5A6A85] hover:bg-gray-100 bg-white border-b border-[#DEE1E7]"
                 >
+                  <Image
+                    width={15}
+                    height={15}
+                    src="/images/downloadIcon.svg"
+                    alt="Download Report"
+                  />
                   {t("patientModule.download")}
                 </button>
               )}
+
               <button
                 onClick={() => setReportId(row.original.id)}
-                className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100"
+                className="flex items-center w-full gap-2 px-4 py-2 text-left text-textRed hover:bg-gray-100 bg-white"
               >
+                <Image
+                  width={15}
+                  height={15}
+                  src="/images/deleteIcon.svg"
+                  alt="Delete Report"
+                />
                 {t("patientModule.delete")}
               </button>
             </div>
@@ -116,7 +129,9 @@ export default function MyData() {
         {
           method: "GET", // Default method
           headers: {
-            Authorization: `Bearer ${getCookieInClient("auth_token")}`,
+            Authorization: `Bearer ${getCookieInClient(
+              localstorageKeys.token
+            )}`,
           },
         }
       )

@@ -6,6 +6,8 @@ export const patientRoutes = {
   setDetails: "/user/auth/set-details",
   uploadReport: "/user/upload-report",
   myAccount: "/user/my-account",
+  myData: "/user/my-data",
+  flayhReports: "/user/flahy-reports",
 };
 
 export const adminRoutes = {
@@ -18,6 +20,7 @@ export const adminRoutes = {
   addPatient: "/admin/patients/addPatient",
   patients: "/admin/patients",
   uploadReport: "/api/admin/upload-report-file",
+  accountSetting: "/account-settings",
 };
 
 export const labRoutes = {
