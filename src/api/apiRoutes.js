@@ -1,0 +1,53 @@
+export const patientApiRoutes = {
+  user: "/api/user",
+  myData: "/api/user/my-all-upload-files",
+  checkRoutes: "/api/auth/user/login/check-type",
+  userLogin: "/api/auth/user/login",
+  resetPassword: "/api/user/reset-password",
+  createPassword: "/api/user/create-password",
+  saveMissingFields: "/api/user/save-missing-details",
+  sendOtp: "/api/auth/user/send-otp",
+  verifyContact: "/api/auth/user/verify-contact",
+  uploadReport: "/api/user/my-upload",
+  downloadReports: "/api/report/download-report",
+  reportList: "/api/report/report-list",
+  report: "/api/report",
+};
+
+export const adminApiRoutes = {
+  dashboard: "/api/admin/dashboard",
+  allPartners: "/api/admin/all-partner",
+  allPatients: "/api/admin/all-patient",
+  getRoles: "/api/admin/get-roles",
+  createPartner: "/api/admin/create-partner",
+  createPatient: "/api/admin/create-patient",
+  downloadReport: "/api/report/download-report",
+  getCancerType: "/api/user/get-cancer-types",
+  userUpdate: "/api/user",
+  resetPassword: "/api/user/reset-password",
+  userProfile: "/api/user/profile",
+  reportFilter: "/api/report/filter",
+  createReport: "/api/admin/create-user-sample-report",
+  uploadReport: "/api/admin/upload-report-file",
+  delete: "/api/user/",
+  deletePartner: "/api/admin/partner/",
+  deletePatient: "/api/admin/patient/",
+  reportFilter: "/api/report/filter",
+  createReport: "/api/admin/create-user-sample-report",
+  uploadReport: "/api/admin/upload-report-file",
+  delete: "/api/user/",
+  exportReports: "/api/admin/download-pending-reports",
+};
+
+export const downloadApi = {
+  downloadReport: "/api/report/download-report",
+};
+
+export const deleteDevice = {
+  deleteDeviceToken: "/api/user/delete-device-token",
+};
+
+export const notifications = {
+  getNotification: "/api/notifications",
+  readNotification: "/api/notifications/read",
+};

@@ -1,14 +1,35 @@
 "use server";
+
+import fetchWrapper from "@/api/fetchWrapper";
+import { getServerCookie } from "./setEncryptedCookie";
+
 export async function login(email, password, userType = "admin") {
-    const loginUrl = `${process.env.NEXT_PUBLIC_API_URL}/api/auth/${userType}/login`;
-
-    const response = await fetch(loginUrl, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email, password }),
+  const loginUrl = `/api/auth/${userType}/login`;
+  const deviceToken = (await getServerCookie("deviceToken")) || null;
+  try {
+    const response = await fetchWrapper(loginUrl, {
+      method: "POST",
+      body: JSON.stringify({ email, password, userType }),
+      headers: {
+        "Content-Type": "application/json",
+        "device-token": deviceToken || "",
+      },
     });
+    return response;
+  } catch (err) {
+    throw err;
+  }
+}
 
-    return await response.json();
+export async function twoFaSettings(isAuth) {
+  const loginUrl = `/api/user/update-two-fa`;
+  try {
+    const response = await fetchWrapper(loginUrl, {
+      method: "POST",
+      body: JSON.stringify({ two_fa: !isAuth }),
+    });
+    return response;
+  } catch (err) {
+    throw err;
+  }
 }

@@ -1,29 +1,55 @@
+import { useTranslations } from "next-intl";
+import Image from "next/image";
 import React from "react";
 
-const Select = ({ label, options }) => {
+const Select = ({
+  label = "Select an option",
+  options = [],
+  name = "",
+  value = "",
+  disabled = false,
+  error = "",
+  touched = false,
+  onChange = () => { },
+  onBlur = () => { },
+}) => {
+  const t = useTranslations('common')
   return (
-    <form class='max-w-sm w-full mx-auto'>
-      <label
-        for='countries'
-        class='block mb-2 text-sm font-medium text-gray-900 dark:text-white'>
+    <div className="relative">
+      <label htmlFor={name} className="block text-sm font-medium text-lightBlack pb-2">
         {label}
       </label>
       <select
-        id='countries'
-        class='bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 cursor-pointer'>
-        <option selected>{label}</option>
-        {options?.map((option) => {
-          return (
-            <option
-              className='cursor-pointer'
-              value={option}
-              key={`option-${option}`}>
-              {option}
-            </option>
-          );
-        })}
+        id={name}
+        name={name}
+        value={value}
+        onChange={onChange}
+        onBlur={onBlur}
+        disabled={disabled}
+        className={`${disabled ? 'cursor-not-allowed' : 'cursor-pointer'} bg-white appearance-none font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none p-2.5`}
+      >
+        <option value="" disabled>
+          {`${t('selectText')} ${label}`}
+        </option>
+        {options?.map((option, index) => (
+          <option value={option.value} key={option.value}>
+            {option.label}
+          </option>
+        ))}
       </select>
-    </form>
+      {/* Dropdown arrow */}
+      <div className="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none top-[26px] h-[44px]">
+        <Image
+          src="/images/select-dropdown-icon.svg"
+          alt="Logo"
+          width={15}
+          height={15}
+        />
+      </div>
+      {error && touched && (
+        <p className="text-sm text-red-500 mt-1">{error}</p>
+      )}
+    </div>
   );
 };
 

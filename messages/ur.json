@@ -1,0 +1,500 @@
+{ "Blog": {
+  "title": "ہمارے بلاگ میں خوش آمدید",
+  "description": "ہمارے تازہ ترین خبریں کے ساتھ اپ ڈیٹ رہیں۔"
+},
+"landingPage": {
+    "header": {
+      "logoAlt": "فلاہی ریکوری"
+    },
+    "content": {
+      "comingSoon": "جلد آرہا ہے..",
+      "precisionWithAI": "اے آئی کے ساتھ درستگی فعال کرنا {highlight}",
+      "descriptionSpan": "فلاہی ریکوری™ ایک الگورڈمک امیون سب ٹائپنگ ٹیسٹ ہے جو کینسر کی مائیکرو اینوائرمنٹ (TME) کا تجزیہ کرنے کے لئے مصنوعی ذہانت استعمال کرتا ہے۔",
+      "description": "یہ رپورٹ درست علاج کے ڈیزائن اور صحت کے نتائج میں بہتری میں مدد فراہم کرتی ہے۔",
+      "registerInterest": "دلچسپی رجسٹر کریں"
+    },
+    "footer": {
+      "description": "مزید معلومات یا فلاہی ریکوری™ ٹیسٹ کروانے کے لیے؟ براہ کرم اپنا ای میل درج کریں، ہماری ٹیم آپ سے تفصیلات اور اپ ڈیٹس کے لیے رابطہ کرے گی۔",
+      "emailPlaceholder": "اپنا ای میل درج کریں",
+      "submitButton": {
+        "default": "جمع کروائیں",
+        "loading": "جمع ہو رہا ہے..."
+      },
+      "errorMessage": "براہ کرم ایک درست ای میل ایڈریس درج کریں۔",
+      "successMessage": "ہم جلد آپ سے رابطہ کریں گے!",
+      "copyRight": "2024 © فلاہی۔ تمام حقوق محفوظ ہیں | فراہم کیا گیا",
+      "poweredBy": "فلاہی بیس ڈاٹ کام"
+    }
+  },
+"twoFactorAuth": {
+  "enable": "دو عنصری تصدیق کو فعال کریں",
+  "disable": "دو عنصری تصدیق کو غیر فعال کریں",
+  "enabledMessage": "آپ کے اکاؤنٹ کے لئے 2FA فعال ہے۔",
+  "disabledMessage": "اپنے اکاؤنٹ کو 2FA کے ساتھ محفوظ کریں۔",
+  "toggleAriaLabel": "دو عنصری تصدیق کو ٹوگل کریں"
+},
+"common": {
+  "deleteModal": {
+    "message": "کیا آپ واقعی {name} کو حذف کرنا چاہتے ہیں؟ یہ عمل واپس نہیں کیا جا سکتا۔",
+    "title": "کیا آپ پختہ ہیں؟",
+    "cancelButton": "منسوخ کریں",
+    "okButton": "جی ہاں"
+  },
+  "actionButtons": {
+    "delete": "حذف کریں",
+    "share": "شیئر کریں",
+    "download": "ڈاؤن لوڈ کریں"
+  },
+  "selectText": "منتخب کریں"
+},
+"notification": {
+  "title": "اطلاع"
+},
+"responses": {
+  "success": {
+    "loginSuccesful": "توثیق کامیاب",
+    "verifySuccesful": "لاگ ان کامیاب",
+    "reportDownload": "رپورٹ کامیابی کے ساتھ ڈاؤن لوڈ ہو گئی!",
+    "reportUpload": "رپورٹ کامیابی کے ساتھ اپ لوڈ ہو گئی!",
+    "reportOpen": "رپورٹ کامیابی کے ساتھ کھل گئی!",
+    "deleted": "{name} کامیابی کے ساتھ حذف ہو گیا!"
+  },
+  "error": {
+    "failedDownloadReport": "رپورٹ ڈاؤن لوڈ کرنے میں ناکامی",
+    "failedOpenReport": "رپورٹ کھولنے میں ناکامی",
+    "failedDelete": "حذف کرنے میں ناکامی",
+    "catchError": "درخواست کے دوران خرابی:",
+    "formatNotSupported": "فائل فارمیٹ معاون نہیں ہے۔",
+    "fileSizeExceeds": "فائل کا سائز {imageMaxSize} MB سے زیادہ ہے۔ براہ کرم ایک چھوٹی فائل اپلوڈ کریں۔"
+    }
+},
+"LanguageSwitch": {
+  "name": "زبان"
+},
+"Header": {
+  "orderText": "فلاہی ریکوری آرڈر",
+  "reportText": "رپورٹ اپ لوڈ کریں",
+  "accountSettings": "اکاؤنٹ کی ترتیبات",
+  "logout": "لاگ آؤٹ",
+   "login": "لاگ ان",
+  "dashboard": "ڈیش بورڈ"
+},
+"TableComponent": {
+  "show": "دکھائیں",
+  "entries": "انٹریز",
+  "noDataFound": "کوئی ڈیٹا نہیں ملا۔"
+},
+"AdminSidebarOptions": {
+  "dashboardTitle": "ڈیش بورڈ",
+  "reportsTitle": "رپورٹس",
+  "patientsTitle": "مریض",
+  "partnersTitle": "تجارتی شراکت دار",
+  "specimenReportTitle": "نمونہ رپورٹس"
+}
+,"AdminLogin": {
+  "welcomeText1": "خوش آمدید",
+  "welcomeText2": "ایڈمن ڈیش بورڈ میں",
+  "heading": "ایڈمن پینل تک رسائی کے لیے اپنا لاگ ان تفصیلات درج کریں۔",
+  "emailLabel": "ای میل",
+  "passwordLabel": "پاس ورڈ",
+  "loginButtonText": "لاگ ان",
+  "validations": {
+    "email": {
+      "required": "ای میل درکار ہے",
+      "invalid": "غلط ای میل پتہ",
+      "noTrimmedSpaces": "ای میل میں ابتدائی یا اختتامی اسپیس نہیں ہونی چاہیے"
+    },
+    "password": {
+      "required": "پاس ورڈ درکار ہے",
+      "minLength": "پاس ورڈ میں کم از کم 6 حروف ہونے چاہیے",
+      "noTrimmedSpaces": "پاس ورڈ میں ابتدائی یا اختتامی اسپیس نہیں ہونی چاہیے",
+      "incorrectpassword": "غلط پاس ورڈ"
+    }
+  }
+},
+"AdminVerify2FA-QR": {
+  "heading": "دوہری تصدیق کی تصدیق کریں",
+  "scanQRText": "گوگل آتھینٹیکیٹر، مائیکروسافٹ آتھینٹیکیٹر، آتھی یا آئی پاس ورڈ جیسے آتھینٹیکیٹر ایپ کا استعمال کرتے ہوئے اس QR کوڈ کو اسکین کریں، یہ آپ کے لیے ایک 6 ہندسوں کا کوڈ تیار کرے گا جسے آپ نیچے درج کر سکتے ہیں۔",
+  "codeLabel": "آتھینٹیکیٹر سے 6 ہندسوں کا کوڈ درج کریں۔",
+  "placeholder": "کوڈ درج کریں",
+  "buttonText": "جاری رکھیں",
+  "scanNotWorking": "اسکین کام نہیں کر رہا؟",
+  "copyAuthKey": "اس کوڈ کی کی کوپی کریں اور اسے اپنے آتھینٹیکیٹر ایپ میں دستی طور پر درج کریں",
+  "copyCode": "کوڈ کاپی کریں",
+  "codeRequired": "کوڈ درکار ہے۔"
+},
+"AdminDashboard": {
+  "patientsTitle": "مریض",
+  "reportsTitle": "فلاہی ریکوری رپورٹس",
+  "partnersTitle": "تجارتی پارٹنرز",
+  "specimenTodayTitle": "آرڈر آج ہی تیار ہوا۔",
+  "specimensTableheading": "تازہ ترین نمونے",
+  "reportsTableHeading": "تازہ ترین اپلوڈ کی گئی ٹیسٹ رپورٹس",
+  "searchText": "تلاش کریں",
+  "reportText": "رپورٹ اپ لوڈ کریں",
+  "specimenColumns": {
+    "name": "نام",
+    "phoneNumber": "فون نمبر",
+    "date": "تاریخ",
+    "customerFlahyID": "کسٹمر/فلاہی آئی ڈی",
+    "specimenID": "نمونہ آئی ڈی",
+    "action": "عمل"
+  },
+  "latestReportsColumns": {
+    "reports": "رپورٹس",
+    "date": "تاریخ",
+    "customerFlahyID": "کسٹمر/فلاہی آئی ڈی",
+    "specimenID": "نمونہ آئی ڈی",
+    "action": "عمل"
+  }
+},
+  "AdminPatients": {
+    "heading": "تمام FR صارفین",
+    "addPatient": "FR صارف کو شامل کریں",
+    "searchPatientText": "Flahy ID تلاش کریں",
+    "selectOptions": {
+      "currentWeek": "اس ہفتے",
+      "previousWeek": "پچھلا ہفتہ",
+      "currentMonth": "اس ماہ",
+      "all": "تمام",
+      "completed": "مکمل",
+      "pending": "زیر التوا"
+    },
+    "AdminPatientsTableColumns": {
+      "name": "نام",
+      "joinedDate": "شمولیت کی تاریخ",
+      "customerFlahyID": "کسٹمر/Flahy ID",
+      "phone": "فون نمبر",
+      "dob": "تاریخ پیدائش",
+      "gender": "جنس",
+      "reports": "رپورٹس",
+      "action": "کارروائی"
+    }
+  },
+  "AdminReports": {
+    "heading": "تمام FR صارفین کی رپورٹ",
+    "download": "ڈاؤن لوڈ کریں",
+    "selectOptions": {
+      "currentWeek": "اس ہفتے",
+      "previousWeek": "پچھلا ہفتہ",
+      "currentMonth": "اس ماہ"
+    },
+    "allPendingReport": "تمام زیر التواء رپورٹس",
+    "searchReportText": "نمونہ ID تلاش کریں"
+  }
+,
+"AdminPartners": {
+  "heading": "تمام تجارتی پارٹنرز",
+  "selectOptions": {
+    "currentWeek": "موجودہ ہفتہ",
+    "previousWeek": "پچھلا ہفتہ",
+    "currentMonth": "موجودہ مہینہ"
+  },
+  "searchPartnersText": "فون نمبر تلاش کریں",
+  "addNewpartnerButtonText": "نیا پارٹنر شامل کریں",
+  "AdminPartnersTableColumns": {
+    "partner": "پارٹنر",
+    "patients": "مریض",
+    "phone": "فون نمبر",
+    "email": "ای میل",
+    "location": "مقام",
+    "action": "عمل"
+  }
+},
+"AdminAccountSettings": {
+  "heading": "اکاؤنٹ کی سیٹنگز",
+  "Profile": {
+    "heading": "پروفائل",
+    "namePlaceholder": "نام درج کریں",
+    "phonePlaceholder": "فون نمبر درج کریں",
+    "emailPlaceholder": "ای میل درج کریں",
+    "saveButton": "محفوظ کریں",
+    "form": {
+      "name": "نام",
+      "nameError": "نام میں خصوصی علامات یا اسپیس نہیں ہو سکتے",
+      "nameRequired": "نام ضروری ہے",
+      "phone": "فون نمبر",
+      "phoneError": "فون نمبر ایک عدد ہونا چاہیے",
+      "phoneRequired": "فون نمبر ضروری ہے",
+      "email": "ای میل",
+      "emailError": "غلط ای میل ایڈریس",
+      "emailRequired": "ای میل ضروری ہے"
+    }
+  },
+  "ChangePassword": {
+    "heading": "پاس ورڈ تبدیل کریں",
+    "twoFactorAuthText": "دو قدمی تصدیق",
+    "currentPasswordPlaceholder": "موجودہ پاس ورڈ",
+    "confirmPasswordPlaceholder": "پاس ورڈ کی تصدیق کریں",
+    "newPasswordPlaceholder": "نیا پاس ورڈ",
+    "changePasswordButton": "پاس ورڈ تبدیل کریں",
+    "form": {
+      "currentPasswordRequired": "موجودہ پاس ورڈ ضروری ہے",
+      "currentPasswordNoSpaces": "موجودہ پاس ورڈ میں اسپیس نہیں ہو سکتی",
+      "passwordLength": "پاس ورڈ میں کم از کم 6 حروف ہونے چاہیے",
+      "newPasswordRequired": "نیا پاس ورڈ ضروری ہے",
+      "passwordMismatch": "پاس ورڈ ملنا چاہیے",
+      "confirmPasswordRequired": "پاس ورڈ کی تصدیق ضروری ہے"
+    }
+  }
+},
+"adminUploadReportForm": {
+  "title": "ٹیسٹ رپورٹ اپ لوڈ کریں",
+  "specimenId": "نمونہ آئی ڈی",
+  "specimenIdPlaceholder": "نمونہ آئی ڈی",
+  "lookUp": "دیکھیں",
+  "cancerType": "کینسر کی قسم",
+  "email": "ای میل",
+  "phoneNo": "فون نمبر",
+  "enterContact": "فون نمبر درج کریں",
+  "firstName": "پہلا نام",
+  "middleName": "دوسرا نام",
+  "lastName": "آخری نام",
+  "selectGender": "جنس منتخب کریں",
+  "dob": "تاریخ پیدائش",
+  "commercialPartner": "تجارتی پارٹنر",
+  "fileUploadPrompt": "اپنی فائل یہاں ڈراپ کریں یا براؤز کریں",
+  "save": "محفوظ کریں",
+  "saveAndNotify": "محفوظ کریں اور اطلاع دیں",
+  "validation": {
+    "specimenId": "نمونہ آئی ڈی ضروری ہے",
+    "firstName": "پہلا نام ضروری ہے",
+    "lastName": "آخری نام ضروری ہے",
+    "email": {
+      "invalid": "غلط ای میل ایڈریس",
+      "required": "ای میل ضروری ہے"
+    },
+    "gender": "جنس ضروری ہے",
+    "cancerId": "کینسر کی قسم ضروری ہے",
+    "dob": {
+      "valid": "براہ کرم درست تاریخ منتخب کریں",
+      "required": "براہ کرم تاریخ منتخب کریں"
+    },
+    "contact": {
+      "valid": "درست فون نمبر درج کریں",
+      "required": "فون نمبر ضروری ہے"
+    },
+    "files": {
+      "required": "فائل ضروری ہے",
+      "min": "کم از کم ایک فائل ضروری ہے"
+    },
+    "invalid": {
+      "firstName": "پہلا نام غلط ہے",
+      "lastName": "آخری نام غلط ہے",
+      "middleName": "دوسرا نام غلط ہے"
+    },
+    "lookUp": "نمونہ آئی ڈی تلاش کے لیے ضروری ہے"
+  }
+},
+"adminAddNewPatient": {
+  "welCome":"ڈیش بورڈ میں خوش آمدید",
+  "title": "نیا مریض شامل کریں",
+  "backButton": "پیچھے جائیں",
+  "form": {
+    "labels": {
+      "firstName": "پہلا نام",
+      "middleName": "دوسرا نام",
+      "lastName": "آخری نام",
+      "email": "ای میل",
+      "phone": "فون نمبر",
+      "customerId": "کسٹمر/فلی ہی آئی ڈی",
+      "dob": "پیدائش کی تاریخ",
+      "gender": "جنس",
+       "otp": "OTP"
+    },
+    "placeholders": {
+      "firstName": "پہلا نام درج کریں",
+      "middleName": "دوسرا نام درج کریں",
+      "lastName": "آخری نام درج کریں",
+      "email": "ای میل درج کریں",
+        "otp": "OTP درج کریں۔ ",
+        "phone": "فون نمبر درج کریں",
+      "customerId": "کسٹمر/فلی ہی آئی ڈی درج کریں"
+    },
+    "genderOptions": {
+      "default": "جنس منتخب کریں",
+      "male": "مرد",
+      "female": "عورت",
+      "other": "دیگر"
+    },
+    "submitButton": "محفوظ کریں"
+  },
+  "validationMessages": {
+    "required": {
+      "firstName": "پہلا نام ضروری ہے",
+      "lastName": "آخری نام ضروری ہے",
+      "email": "ای میل ضروری ہے",
+      "phone": "فون نمبر ضروری ہے",
+      "dob": "پیدائش کی تاریخ ضروری ہے",
+      "gender": "جنس ضروری ہے",
+      "otp":"OTP is required"
+    },
+    "invalid": {
+      "firstName": "پہلا نام میں خصوصی علامات یا اسپیس نہیں ہو سکتے",
+      "lastName": "آخری نام میں خصوصی علامات یا اسپیس نہیں ہو سکتے",
+      "email": "غلط ای میل ایڈریس",
+      "phone": "فون نمبر 10 ہندسوں کا ہونا چاہیے",
+      "dob": "پیدائش کی تاریخ مستقبل کی نہیں ہو سکتی"
+    },
+    "max": {
+      "firstName": "پہلا نام 50 حروف سے زیادہ نہیں ہو سکتا",
+      "lastName": "آخری نام 50 حروف سے زیادہ نہیں ہو سکتا"
+    }
+  }
+},  
+"adminAddNewPartner": {
+    "title": "نیا پارٹنر شامل کریں",
+    "backButton": "پیچھے جائیں",
+    "form": {
+      "labels": {
+        "name": "نام",
+        "email": "ای میل",
+        "phone": "فون نمبر",
+        "address_line": "پتہ لائن",
+        "postal_code": "پوسٹل کوڈ",
+        "state": "صوبہ",
+        "city": "شہر"
+      },
+      "placeholders": {
+        "name": "نام درج کریں",
+        "email": "ای میل درج کریں",
+        "phone": "فون نمبر درج کریں",
+        "address_line": "پتہ لائن درج کریں",
+        "postal_code": "پوسٹل کوڈ درج کریں",
+        "state": "صوبہ درج کریں",
+        "city": "شہر درج کریں"
+      },
+      "genderOptions": {
+        "default": "جنس منتخب کریں",
+        "male": "مرد",
+        "female": "عورت",
+        "other": "دیگر"
+      },
+      "submitButton": "محفوظ کریں"
+    },
+    "validationMessages": {
+      "required": {
+        "name": "نام ضروری ہے",
+        "email": "ای میل ضروری ہے",
+        "phone": "فون نمبر ضروری ہے",
+        "address_line": "پتہ ضروری ہے",
+        "postal_code": "پوسٹل کوڈ ضروری ہے",
+        "state": "صوبہ ضروری ہے",
+        "city": "شہر ضروری ہے"
+      },
+      "invalid": {
+        "name": "نام میں خصوصی علامات یا خلا نہیں ہونے چاہئیں",
+        "email": "غلط ای میل ایڈریس",
+        "postal_code": "غلط پوسٹل کوڈ",
+        "phone": "فون نمبر 10 اعداد پر مشتمل ہونا چاہئے",
+        "state": "غلط صوبہ",
+        "city": "غلط شہر"
+      }
+    }
+  },
+  "DeleteModalText": {
+    "message": "کیا آپ واقعی اس {name} کو حذف کرنا چاہتے ہیں؟ یہ کارروائی واپس نہیں کی جا سکتی۔"
+  },
+  "patientModule": {
+    "download": "ڈاؤن لوڈ",
+    "delete": "حذف کریں",
+    "clickToCapture": "رپورٹ لینے کے لیے کلک کریں",
+    "upload": "اپ لوڈ کریں",
+    "checkCameraPermission": "کیمرہ اجازت چیک کریں",
+    "somethingWentWrong": "کچھ غلط ہوگیا",
+    "openCameraToClick": "کیمرہ کھولیں اور رپورٹ اپ لوڈ کریں",
+    "noDataYet": "ابھی تک کوئی ڈیٹا نہیں ہے، یہاں کلک کریں اور اپ لوڈ کریں",
+    "dropFilesHere": "اپنے فائلز یہاں ڈراپ کریں یا براؤز کریں",
+    "uploadReport": "رپورٹ اپ لوڈ کریں",
+    "AddNewReport": "نئی رپورٹ شامل کریں",
+    "reportDownloadedSuccessfully": "رپورٹ کامیابی سے ڈاؤن لوڈ ہو گئی!",
+    "enterLoginDetails": "براہ کرم مریض پینل تک رسائی کے لیے اپنے لاگ ان کی تفصیلات درج کریں۔",
+    "continue": "جاری رکھیں",
+    "reportId": "رپورٹ آئی ڈی",
+    "phoneNumber": "فون نمبر",
+    "enterReportId": "رپورٹ آئی ڈی / فون نمبر درج کریں",
+    "reportIdRequired": "رپورٹ آئی ڈی یا فون نمبر ضروری ہے",
+    "enterOtp": "او ٹی پی درج کریں",
+    "enterPhoneNumber": "فون نمبر درج کریں۔",
+    "enterValidNumber": "براہ کرم درست نمبر درج کریں۔ اس میں کم از کم {number} اعداد ہونے چاہئیں۔",
+    "checktermAndCondition": "آگے بڑھنے کے لیے شرائط و ضوابط کو چیک کریں",
+    "myData": "میرا ڈیٹا",
+    "fileSizeExceeds": "فائل کا سائز {imageSize}MB سے تجاوز کر گیا ہے۔ براہ کرم چھوٹی فائل اپ لوڈ کریں۔",
+    "fileMaxSize": "فائل کا زیادہ سے زیادہ سائز {imageSize}MB ہے",
+    "fileSupported":"معاون فائل فارمیٹس: DCM، PDF، PNG، JPEG، اور JPG.",
+    "verify":"تصدیق کریں"
+  },
+  "LAB": {
+    "COMMON": {},
+    "LOGIN": {
+      "WELCOME": "خوش آمدید",
+      "LOGIN_TO_LAB_TEXT": "لیب پروفیشنل اکاؤنٹ میں لاگ ان کریں"
+    },
+    "VERIFY_2FA": {
+      "HEADING": "دو قدمی توثیق کی تصدیق کریں",
+      "ENTER_2FA_CODE_TEXT": "کوڈ درج کریں",
+      "ENTER_CODE_PLACEHOLDER": "کوڈ درج کریں",
+      "BUTTON_TEXT_CONTINUE": "جاری رکھیں"
+    },
+    "LAB_DASHBOARD": {
+      "dashboard": "ڈیش بورڈ",
+      "orderAddedToday": "آج کا آرڈر شامل کیا گیا",
+      "flahyRecoveryReports": "فلاہی بازیابی رپورٹس",
+      "patients": "مریض",
+      "latestReadyReports": "تازہ تیار رپورٹس",
+      "pendingReports": "زیر التوا رپورٹس",
+      "downloadReport": "رپورٹ ڈاؤن لوڈ کریں",
+      "LATEST_READY_REPORTS": {
+        "name": "نام",
+        "sourceID": "ذریعہ ID",
+        "specimenID": "نمونہ ID",
+        "date": "تاریخ",
+        "action": "عمل"
+      },
+      "PENDING_REPORTS": {
+        "name": "نام",
+        "sourceID": "ذریعہ ID",
+        "specimenID": "نمونہ ID",
+        "date": "تاریخ",
+        "action": "عمل"
+      }
+    },
+    "LAB_PATIENT": {
+      "patients": "مریض",
+      "phoneNumber": "فون نمبر",
+      "name": "نام",
+      "flahyID": "کسٹمر/فلاہی ID",
+      "date": "تاریخ",
+      "action": "عمل"
+    },
+    "LAB_SPECIMEN_REPORT": {
+      "specimenReports": "نمونہ رپورٹس",
+      "fileName": "فائل کا نام",
+      "name": "نام",
+      "specimenID": "نمونہ ID",
+      "date": "تاریخ",
+      "action": "عمل"
+    },
+    "ADD_FLAHY_RECOVERY_ORDER": {
+      "heading": "فلہی ریکوری آرڈر شامل کریں",
+      "patientPhoneOrFlahyID": "مریض کا فون نمبر/فلہی آئی ڈی",
+      "patientPhoneOrFlahyIDPlaceholder": "مریض کا فون نمبر/فلہی آئی ڈی تلاش کریں",
+      "lookUp": "تلاش کریں",
+      "sourceID": "ذرائع آئی ڈی (اختیاری)",
+      "cancerType": "کینسر کی قسم",
+      "firstName": "پہلا نام",
+      "middleName": "درمیانی نام",
+      "lastName": "آخری نام",
+      "email": "ای میل",
+      "gender": "جنس",
+      "dateOfBirth": "تاریخ پیدائش",
+      "description": "تفصیل",
+      "save": "محفوظ کریں",
+      "createNewOne": "نیا بنائیں",
+      "subHeading": "فون نمبر/فلاہی آئی ڈی کے ذریعے موجودہ مریض کو تلاش کریں یا تفصیلات بھر کر ایک نیا بنائیں",
+      "flahyAddedSuccess": "فلاحی ریکوری آرڈر کامیابی کے ساتھ شامل کیا گیا ہے",
+      "flahyUserFetchSuccess": "فلاحی صارف کی تفصیلات کامیابی کے ساتھ حاصل کی گئی ہیں"
+}
+
+  }  
+}

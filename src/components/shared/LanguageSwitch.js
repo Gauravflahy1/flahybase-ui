@@ -3,11 +3,15 @@
 import { useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
+import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 
 export default function LanguageSwitcher() {
-    const [isOpen, setIsOpen] = useState(false);
     const router = useRouter();
     const pathname = usePathname();
+    const t = useTranslations('LanguageSwitch')
+    const languageNameCookie = getCookieInClient("NEXT_LOCALE");
+    const [isOpen, setIsOpen] = useState(false);
 
     const languages = [
         { code: "en", name: "English" },
@@ -21,18 +25,22 @@ export default function LanguageSwitcher() {
         { code: "pa", name: "Punjabi" },
         { code: "kn", name: "Kannada" },
         { code: "or", name: "Odia" },
-        { code: "ml", name: "Malayalam" }
+        { code: "ml", name: "Malayalam" },
     ];
 
     const handleLanguageChange = (code) => {
+
         // Extract current path without locale
         const [, currentLocale, ...restPath] = pathname.split("/");
         const newPath = `/${code}/${restPath.join("/")}`;
         router.push(newPath); // Navigate to the new locale path
+        setTimeout(() => {
+            router.refresh()
+        }, 300);
     };
 
     return (
-        <div>
+        <div className="bg-[#FFF8E1] h-9 w-9 rounded-md flex items-center justify-center cursor-pointer">
             {/* Language Switch Button */}
             <button
                 onClick={() => setIsOpen(!isOpen)}
@@ -40,8 +48,8 @@ export default function LanguageSwitcher() {
                 <Image
                     src={"/multiLangIcon.svg"}
                     alt='multiLang'
-                    width={20}
-                    height={20}
+                    width={22}
+                    height={22}
                 />
             </button>
 
@@ -50,8 +58,8 @@ export default function LanguageSwitcher() {
                 className={`fixed top-0 right-0 h-screen w-64 bg-white shadow-lg transform transition-transform duration-300 z-40 ${isOpen ? "translate-x-0" : "translate-x-full"
                     }`}
             >
-                <div className="flex items-center justify-between p-4 border-b">
-                    <h2 className="text-lg font-bold">Language</h2>
+                <div className="flex items-center justify-between p-4 border-b border-gray">
+                    <h2 className="text-lg font-bold">{t('name')}</h2>
                     <button
                         onClick={() => setIsOpen(false)}
                         className="text-gray-500 hover:text-gray-800"
@@ -65,6 +73,7 @@ export default function LanguageSwitcher() {
                             <input
                                 type="radio"
                                 id={lang.code}
+                                checked={languageNameCookie === lang.code}
                                 name="language"
                                 className="w-4 h-4"
                                 onChange={() => handleLanguageChange(lang.code)}

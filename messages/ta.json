@@ -1,0 +1,500 @@
+{"Blog": {
+  "title": "எங்கள் பிளாகில் வரவேற்கின்றேன்",
+  "description": "எங்கள் சமீபத்திய செய்திகளுடன் புதுப்பிக்கப்பட்டிருங்கள்."
+},
+"landingPage": {
+    "header": {
+      "logoAlt": "ஃப்லாஹி ரிகவரி"
+    },
+    "content": {
+      "comingSoon": "சிறிது நேரத்தில் வரும்..",
+      "precisionWithAI": "ஏ.ஐ. மூலம் துல்லியத்தை இயக்குவது {highlight}",
+      "descriptionSpan": "ஃப்லாஹி ரிகவரி™ என்பது ஒரு அல்கொரிதமிக் இம்யூன் சப்டைபிங் பரிசோதனை ஆகும், இது ட்யூமர் மைக்ரோ என்வைரன்மெண்ட் (TME) ஆகியவற்றை பரிசோதிக்க க்ருதிர்ம புலமைப் பயன்பாட்டை பயன்படுத்துகிறது.",
+      "description": "இந்த அறிக்கை துல்லியமான சிகிச்சை வடிவமைக்கவும், உடல்நல முடிவுகளை மேம்படுத்தவும் உதவுகிறது.",
+      "registerInterest": "பதிவு ஆர்வம்"
+    },
+    "footer": {
+      "description": "மேலும் அறிய விரும்புகிறீர்களா அல்லது ஃப்லாஹி ரிகவரி™ பரிசோதனையைச் செய்ய விரும்புகிறீர்களா? தயவுசெய்து உங்கள் மின்னஞ்சலை பதிவு செய்யவும், எங்கள் குழு விவரங்களையும் புதுப்பிப்புகளையும் பகிர விட்டு உங்களை தொடர்பு கொள்வது.",
+      "emailPlaceholder": "உங்கள் மின்னஞ்சலை பதிவு செய்யவும்",
+      "submitButton": {
+        "default": "சமர்ப்பிக்கவும்",
+        "loading": "சமர்ப்பிக்கப்படுகிறது..."
+      },
+      "errorMessage": "தயவுசெய்து சரியான மின்னஞ்சல் முகவரியை பதிவு செய்யவும்.",
+      "successMessage": "நாங்கள் விரைவில் உங்களை தொடர்பு கொள்வோம்!",
+      "copyRight": "2024 © ஃப்லாஹி. அனைத்து உரிமைகளும் காப்பகப்படுத்தப்பட்டவை | இயக்கப்படுகிறது",
+      "poweredBy": "ஃப்லாஹிபேஸ்.காம்"
+    }
+  },
+"twoFactorAuth": {
+    "enable": "இரண்டு-காரண அங்கீகாரத்தை இயக்கவும்",
+    "disable": "இரண்டு-காரண அங்கீகாரத்தை முடக்கவும்",
+    "enabledMessage": "உங்கள் கணக்கிற்கு 2FA தற்போது இயக்கப்பட்டுள்ளது.",
+    "disabledMessage": "உங்கள் கணக்கை 2FA மூலம் பாதுகாக்கவும்.",
+    "toggleAriaLabel": "இரண்டு-காரண அங்கீகாரத்தை மாறுங்கள்"
+  },
+"common": {
+  "deleteModal": {
+    "message": "நீங்கள் உண்மையில் {name} ஐ நீக்க விரும்புகிறீர்களா? இந்த நடவடிக்கை பின்னர் மாற்ற முடியாது.",
+    "title": "நீங்கள் உறுதியாக இருக்கிறீர்களா?",
+    "cancelButton": "ரத்துசெய்",
+    "okButton": "சரி"
+  },
+  "actionButtons": {
+    "delete": "நீக்கு",
+    "share": "பகிர்",
+    "download": "பதிவிறக்க"
+  },
+  "selectText": "தேர்வு செய்க"
+},
+"notification": {
+  "title": "அறிவிப்பு"
+},
+"responses": {
+  "success": {
+    "loginSuccesful": "செக் வெற்றிகரமாக!",
+    "verifySuccesful": "உள்நுழைவு வெற்றிகரமாக!",
+    "reportDownload": "அறிக்கை வெற்றிகரமாக பதிவிறக்கம் செய்யப்பட்டது!",
+    "reportUpload": "அறிக்கை வெற்றிகரமாக அப்ளோட் செய்யப்பட்டது!",
+    "reportOpen": "அறிக்கை வெற்றிகரமாக திறக்கப்பட்டது!",
+    "deleted": "{name} வெற்றிகரமாக நீக்கப்பட்டது!"
+  },
+  "error": {
+    "failedDownloadReport": "அறிக்கை பதிவிறக்கம் செய்ய முடியவில்லை.",
+    "failedOpenReport": "அறிக்கை திறக்க முடியவில்லை.",
+    "failedDelete": "நீக்க முடியவில்லை.",
+    "catchError": "கோரிக்கைச் சமயத்தில் பிழை:",
+    "formatNotSupported": "கோப்பு வடிவமைப்பு ஆதரிக்கப்படவில்லை.",
+    "fileSizeExceeds": "கோப்பு அளவு {imageMaxSize} MB-ஐ மீறுகிறது. சிறிய கோப்பை பதிவேற்றவும்."
+    }
+},
+"LanguageSwitch": {
+  "name": "மொழி"
+},
+"Header": {
+  "orderText": "பிளாஹி ரிகவரி ஆர்டர்ஸ்",
+  "reportText": "அறிக்கை பதிவேற்றம்",
+  "accountSettings": "கணக்குக் கட்டுப்பாடுகள்",
+  "logout": "வெளியேறு",
+  "login": "பிரவேசம்",
+  "dashboard": "டாஷ்போர்டு"
+},
+"TableComponent": {
+  "show": "காட்டு",
+  "entries": "எண்ட்ரிகள்",
+  "noDataFound": "தரவு எதுவும் கண்டுபிடிக்கப்படவில்லை."
+},
+"AdminSidebarOptions": {
+  "dashboardTitle": "டாஷ்போர்டு",
+  "reportsTitle": "அறிக்கைகள்",
+  "patientsTitle": "பேராளர்கள்",
+  "partnersTitle": "வணிகத் துணைபங்குதாரர்கள்",
+  "specimenReportTitle": "உதாரணம் அறிக்கைகள்"
+}
+,"AdminLogin": {
+  "welcomeText1": "வணக்கம்",
+  "welcomeText2": "அட்மின் டாஷ்போர்டிற்கு",
+  "heading": "அட்மின் பனலுக்கு அணுக உங்கள் லாகின் விவரங்களைப் பதிவேற்றவும்.",
+  "emailLabel": "மின்னஞ்சல்",
+  "passwordLabel": "பாஸ்வர்ட்",
+  "loginButtonText": "உள்நுழைவு",
+  "validations": {
+    "email": {
+      "required": "மின்னஞ்சல் அவசியம்",
+      "invalid": "தவறான மின்னஞ்சல் முகவரி",
+      "noTrimmedSpaces": "மின்னஞ்சலில் முன்னிலும் பின்னிலும் இடங்கள் இருக்கக்கூடாது"
+    },
+    "password": {
+      "required": "பாஸ்வர்ட் அவசியம்",
+      "minLength": "பாஸ்வர்ட் குறைந்தது 6 எழுத்துகளாக இருக்க வேண்டும்",
+      "noTrimmedSpaces": "பாஸ்வர்டில் முன்னாலும் பின்னாலும் இடங்கள் இருக்கக்கூடாது",
+      "incorrectpassword": "தவறான பாஸ்வர்ட்"
+    }
+  }
+},
+"AdminVerify2FA-QR": {
+  "heading": "இரு கட்ட உண்மை நிரூபணத்தை சரிபார்க்கவும்",
+  "scanQRText": "ஒரு அத்தென்டிகேட்டர் செயலியைப் பயன்படுத்தி, <googleAuthenticator>Google Authenticator</googleAuthenticator>, <microsoftAuthenticator>Microsoft Authenticator</microsoftAuthenticator>, <authyAuthenticator>Authy</authyAuthenticator>, அல்லது <iPasswordAuthenticator>iPassword</iPasswordAuthenticator>, இந்த QR கோடினை ஸ்கேன் செய்யவும், இது உங்களுக்கு கீழே உள்ள 6 எண் குறியீட்டை உருவாக்கி கொடும்.",
+  "codeLabel": "அத்தென்டிகேட்டரிலிருந்து 6-எண் குறியீட்டை உள்ளிடவும்.",
+  "placeholder": "குறியீட்டை உள்ளிடவும்",
+  "buttonText": "தொடரவும்",
+  "scanNotWorking": "ஸ்கேன் வேலை செய்யவில்லை?",
+  "copyAuthKey": "இந்த குறியீட்டு விசையை நகலெடுத்து உங்கள் அத்தென்டிகேட்டர் செயலியில் கையேட்டில் உள்ளிடவும்",
+  "copyCode": "குறியீட்டை நகலெடுக்கவும்",
+  "codeRequired": "குறியீடு அவசியம்."
+},
+"AdminDashboard": {
+  "patientsTitle": "ரோகிகள்",
+  "reportsTitle": "ஃப்லாஹி மீட்பு அறிக்கைகள்",
+  "partnersTitle": "வணிகப் பகிர்வாளர்கள்",
+  "specimenTodayTitle": "ஆர்டர் இன்று உருவாக்கப்பட்டது",
+  "specimensTableheading": "சமீபத்திய மாதிரிகள்",
+  "reportsTableHeading": "சமீபத்திய பதிவேற்றப்பட்ட சோதனை அறிக்கைகள்",
+  "searchText": "தேடல்",
+  "reportText": "அறிக்கை பதிவேற்றவும்",
+  "specimenColumns": {
+    "name": "பெயர்",
+    "phoneNumber": "தொலைபேசி எண்",
+    "date": "தேதி",
+    "customerFlahyID": "வாடிக்கையாளர்/ஃப்லாஹி ஐடி",
+    "specimenID": "மாதிரி ஐடி",
+    "action": "செயல்"
+  },
+  "latestReportsColumns": {
+    "reports": "அறிக்கைகள்",
+    "date": "தேதி",
+    "customerFlahyID": "வாடிக்கையாளர்/ஃப்லாஹி ஐடி",
+    "specimenID": "மாதிரி ஐடி",
+    "action": "செயல்"
+  }
+},
+  "AdminPatients": {
+    "heading": "அனைத்து FR பயனர்கள்",
+    "addPatient": "FR பயனர் சேர்க்கவும்",
+    "searchPatientText": "Flahy ID தேடவும்",
+    "selectOptions": {
+      "currentWeek": "இந்த வாரம்",
+      "previousWeek": "முந்தைய வாரம்",
+      "currentMonth": "இந்த மாதம்",
+      "all": "அனைத்து",
+      "completed": "முழுமடைந்தது",
+      "pending": "போனில்"
+    },
+    "AdminPatientsTableColumns": {
+      "name": "பெயர்",
+      "joinedDate": "சேர்ந்த தேதி",
+      "customerFlahyID": "வாடிக்கையாளர்/Flahy ID",
+      "phone": "தொலைபேசி எண்",
+      "dob": "பிறந்த தேதி",
+      "gender": "பாலினம்",
+      "reports": "அறிக்கைகள்",
+      "action": "செயல்"
+    }
+  },
+  "AdminReports": {
+    "heading": "அனைத்து FR பயனர்களின் அறிக்கை",
+    "download": "பதிவிறக்கம்",
+    "selectOptions": {
+      "currentWeek": "இந்த வாரம்",
+      "previousWeek": "முந்தைய வாரம்",
+      "currentMonth": "இந்த மாதம்"
+    },
+    "allPendingReport": "அனைத்து நிலுவையில் உள்ள அறிக்கைகள்",
+    "searchReportText": "சேம்பிள் ID தேடவும்"
+  },
+
+"AdminPartners": {
+  "heading": "அனைத்து வணிகப் பகிர்வாளர்கள்",
+  "selectOptions": {
+    "currentWeek": "தற்போதைய வாரம்",
+    "previousWeek": "முந்தைய வாரம்",
+    "currentMonth": "தற்போதைய மாதம்"
+  },
+  "searchPartnersText": "தொலைபேசி எண் தேடல்",
+  "addNewpartnerButtonText": "புதிய பகிர்வாளரைச் சேர்க்கவும்",
+  "AdminPartnersTableColumns": {
+    "partner": "பகிர்வாளர்",
+    "patients": "ரோகிகள்",
+    "phone": "தொலைபேசி எண்",
+    "email": "மின்னஞ்சல்",
+    "location": "இடம்",
+    "action": "செயல்"
+  }
+},
+"AdminAccountSettings": {
+  "heading": "கணக்கு அமைப்புகள்",
+  "Profile": {
+    "heading": "ப்ரொஃபைல்",
+    "namePlaceholder": "பெயரை உள்ளிடவும்",
+    "phonePlaceholder": "தொலைபேசி எண்உள்ளிடவும்",
+    "emailPlaceholder": "இமெயில் உள்ளிடவும்",
+    "saveButton": "சேமிக்கவும்",
+    "form": {
+      "name": "பெயர்",
+      "nameError": "பெயரில் சிறப்பு குறிச்சொற்கள் அல்லது இடைவெளி இருக்க கூடாது",
+      "nameRequired": "பெயர் தேவை",
+      "phone": "தொலைபேசி எண்",
+      "phoneError": "தொலைபேசி எண் ஒரு எண் இருக்க வேண்டும்",
+      "phoneRequired": "தொலைபேசி எண் தேவை",
+      "email": "இமெயில்",
+      "emailError": "தவறான இமெயில் முகவரி",
+      "emailRequired": "இமெயில் தேவை"
+    }
+  },
+  "ChangePassword": {
+    "heading": "பாஸ்வேர்டை மாற்று",
+    "twoFactorAuthText": "இரண்டு காரணி அங்கீகாரம்",
+    "currentPasswordPlaceholder": "தற்போதைய பாஸ்வேர்ட்",
+    "confirmPasswordPlaceholder": "பாஸ்வேர்ட் உறுதிப்படுத்தவும்",
+    "newPasswordPlaceholder": "புதிய பாஸ்வேர்ட்",
+    "changePasswordButton": "பாஸ்வேர்டை மாற்று",
+    "form": {
+      "currentPasswordRequired": "தற்போதைய பாஸ்வேர்ட் தேவை",
+      "currentPasswordNoSpaces": "பாஸ்வேர்டில் இடைவெளிகள் இருக்க கூடாது",
+      "passwordLength": "பாஸ்வேர்டின் நீளம் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்",
+      "newPasswordRequired": "புதிய பாஸ்வேர்ட் தேவை",
+      "passwordMismatch": "பாஸ்வேர்டுகள் பொருந்த வேண்டும்",
+      "confirmPasswordRequired": "பாஸ்வேர்டை உறுதிப்படுத்த வேண்டும்"
+    }
+  }
+},
+"adminUploadReportForm": {
+  "title": "சோதனை அறிக்கை பதிவேற்றம்",
+  "specimenId": "செய்முறை ஐடி",
+  "specimenIdPlaceholder": "செய்முறை ஐடி",
+  "lookUp": "பாருங்கள்",
+  "cancerType": "புற்றுநோய் வகை",
+  "email": "இமெயில்",
+  "phoneNo": "தொலைபேசி எண்",
+  "enterContact": "தொலைபேசி எண்",
+  "firstName": "முதல் பெயர்",
+  "middleName": "மத்திய பெயர்",
+  "lastName": "இறுதி பெயர்",
+  "selectGender": "பாலினத்தைத் தேர்ந்தெடுக்கவும்",
+  "dob": "பிறந்த தேதி",
+  "commercialPartner": "வணிக கூட்டாளி",
+  "fileUploadPrompt": "உங்கள் கோப்புகளை இங்கே தர்க்கவும் அல்லது உலாவி செல்லவும்",
+  "save": "சேமிக்கவும்",
+  "saveAndNotify": "சேமித்து அறிவிக்கவும்",
+  "validation": {
+    "specimenId": "செய்முறை ஐடி தேவை",
+    "firstName": "முதல் பெயர் தேவை",
+    "lastName": "இறுதி பெயர் தேவை",
+    "email": {
+      "invalid": "தவறான இமெயில் முகவரி",
+      "required": "இமெயில் தேவை"
+    },
+    "gender": "பாலினம் தேவை",
+    "cancerId": "புற்றுநோய் வகை தேவை",
+    "dob": {
+      "valid": "சரியான தேதி தேர்ந்தெடுக்கவும்",
+      "required": "தேவையான தேதி தேர்ந்தெடுக்கவும்"
+    },
+    "contact": {
+      "valid": "சரியான தொலைபேசி எண் உள்ளிடவும்",
+      "required": "தொலைபேசி எண் தேவை"
+    },
+    "files": {
+      "required": "கோப்பு தேவை",
+      "min": "குறைந்தது ஒரு கோப்பு தேவை"
+    },
+    "invalid": {
+      "firstName": "முதல் பெயர் தவறானது",
+      "lastName": "இறுதி பெயர் தவறானது",
+      "middleName": "மத்திய பெயர் தவறானது"
+    },
+    "lookUp": "பார்ப்பதற்கான செய்முறை ஐடி தேவை"
+  }
+},
+"adminAddNewPatient": {
+  "welCome":"டாஷ்போர்டுக்கு வரவேற்கிறோம்",
+  "title": "புதிய நோயாளி சேர்க்கவும்",
+  "backButton": "பின்வாங்கவும்",
+  "form": {
+    "labels": {
+      "firstName": "முதல் பெயர்",
+      "middleName": "மத்திய பெயர்",
+      "lastName": "இறுதி பெயர்",
+      "email": "இமெயில்",
+      "phone": "தொலைபேசி எண்",
+      "customerId": "கஸ்டமர்/ஃபிளாஹி ஐடி",
+      "dob": "பிறந்த தேதி",
+      "gender": "பாலினம்",
+      "otp": "OTP"
+    },
+    "placeholders": {
+      "firstName": "முதல் பெயர் உள்ளிடவும்",
+      "middleName": "மத்திய பெயர் உள்ளிடவும்",
+      "lastName": "இறுதி பெயர் உள்ளிடவும்",
+      "email": "இமெயில் உள்ளிடவும்",
+        "otp": "OTP ஐ உள்ளிடவும் ",
+        "phone": "தொலைபேசி எண் உள்ளிடவும்",
+      "customerId": "கஸ்டமர்/ஃபிளாஹி ஐடி உள்ளிடவும்"
+    },
+    "genderOptions": {
+      "default": "பாலினம் தேர்ந்தெடுக்கவும்",
+      "male": "ஆண்",
+      "female": "பெண்",
+      "other": "மற்றது"
+    },
+    "submitButton": "சேமிக்கவும்"
+  },
+  "validationMessages": {
+    "required": {
+      "firstName": "முதல் பெயர் தேவை",
+      "lastName": "இறுதி பெயர் தேவை",
+      "email": "இமெயில் தேவை",
+      "phone": "தொலைபேசி எண் தேவை",
+      "dob": "பிறந்த தேதி தேவை",
+      "gender": "பாலினம் தேவை",
+      "otp":"OTP is required"
+    },
+    "invalid": {
+      "firstName": "முதல் பெயரில் சிறப்பு குறிச்சொற்கள் அல்லது இடைவெளி இருக்கக்கூடாது",
+      "lastName": "இறுதி பெயரில் சிறப்பு குறிச்சொற்கள் அல்லது இடைவெளி இருக்கக்கூடாது",
+      "email": "தவறான இமெயில் முகவரி",
+      "phone": "தொலைபேசி எண் 10 இலக்கங்கள் இருக்க வேண்டும்",
+      "dob": "பிறந்த தேதி எதிர்காலம் இருக்கக்கூடாது"
+    },
+    "max": {
+      "firstName": "முதல் பெயர் 50 எழுத்துகளுக்கு மேலாக இருக்க முடியாது",
+      "lastName": "இறுதி பெயர் 50 எழுத்துகளுக்கு மேலாக இருக்க முடியாது"
+    }
+  }
+},
+  "adminAddNewPartner": {
+    "title": "புதிய கூட்டாளி சேர்க்கவும்",
+    "backButton": "பின்னோக்கு",
+    "form": {
+      "labels": {
+        "name": "பெயர்",
+        "email": "மின்னஞ்சல்",
+        "phone": "தொலைபேசி எண்",
+        "address_line": "முகவரி வரி",
+        "postal_code": "அஞ்சல் குறியீடு",
+        "state": "மாநிலம்",
+        "city": "நகரம்"
+      },
+      "placeholders": {
+        "name": "பெயரை உள்ளிடவும்",
+        "email": "மின்னஞ்சலை உள்ளிடவும்",
+        "phone": "தொலைபேசி எண்களை உள்ளிடவும்",
+        "address_line": "முகவரியை உள்ளிடவும்",
+        "postal_code": "அஞ்சல் குறியீட்டை உள்ளிடவும்",
+        "state": "மாநிலத்தை உள்ளிடவும்",
+        "city": "நகரத்தை உள்ளிடவும்"
+      },
+      "genderOptions": {
+        "default": "லிங்கத்தை தேர்வு செய்யவும்",
+        "male": "ஆண்",
+        "female": "பெண்",
+        "other": "மற்றவை"
+      },
+      "submitButton": "சேமிக்கவும்"
+    },
+    "validationMessages": {
+      "required": {
+        "name": "பெயர் தேவை",
+        "email": "மின்னஞ்சல் தேவை",
+        "phone": "தொலைபேசி எண் தேவை",
+        "address_line": "முகவரி தேவை",
+        "postal_code": "அஞ்சல் குறியீடு தேவை",
+        "state": "மாநிலம் தேவை",
+        "city": "நகரம் தேவை"
+      },
+      "invalid": {
+        "name": "பெயரில் சிறப்பு எழுத்துக்கள் அல்லது இடம் இருக்க முடியாது",
+        "email": "தவறான மின்னஞ்சல் முகவரி",
+        "postal_code": "தவறான அஞ்சல் குறியீடு",
+        "phone": "தொலைபேசி எண் 10 இலக்கங்களாக இருக்க வேண்டும்",
+        "state": "தவறான மாநிலம்",
+        "city": "தவறான நகரம்"
+      }
+    }
+  },
+  "DeleteModalText": {
+    "message": "நீங்கள் இந்த {name} ஐ நீக்க விரும்புகிறீர்களா? இந்த செயலினை திரும்ப செய்ய முடியாது."
+  },
+  "patientModule": {
+    "download": "பதிவிறக்க",
+    "delete": "நீக்கு",
+    "clickToCapture": "அறிக்கை பிடிக்க கிளிக் செய்யவும்",
+    "upload": "ஏற்றுக",
+    "checkCameraPermission": "கேமரா அனுமதி சரிபார்க்கவும்",
+    "somethingWentWrong": "சில தவறுகள் நடந்துள்ளன",
+    "openCameraToClick": "கேமராவை திறந்து அஞ்சல்களை எடுத்து ஏற்றவும்",
+    "noDataYet": "ஏற்றுவதற்கான இடம் இங்கே கிளிக் செய்யவும்",
+    "dropFilesHere": "உங்கள் கோப்புகளை இங்கே தூக்கி விடவும் அல்லது பார்க்கவும்",
+    "uploadReport": "அறிக்கை ஏற்றவும்",
+    "AddNewReport": "புதிய அறிக்கை சேர்க்கவும்",
+    "reportDownloadedSuccessfully": "அறிக்கை வெற்றிகரமாக பதிவிறக்கப்பட்டது!",
+    "enterLoginDetails": "பசியனை அணுக உங்கள் லாகின் விவரங்களை உள்ளிடவும்.",
+    "continue": "தொடரவும்",
+    "reportId": "அறிக்கை ஐடி",
+    "phoneNumber": "தொலைபேசி எண்",
+    "enterReportId": "அறிக்கை ஐடி / தொலைபேசி எண் உள்ளிடவும்",
+    "reportIdRequired": "அறிக்கை ஐடி அல்லது தொலைபேசி எண் தேவை",
+    "enterOtp": "OTP உள்ளிடவும்",
+    "enterPhoneNumber": "தொலைபேசி எண் உள்ளிடவும்.",
+    "enterValidNumber": "சரியான எண் உள்ளிடவும். குறைந்தது {number} இலக்கங்கள் உள்ளிடப்பட வேண்டும்.",
+    "checktermAndCondition": "தொடர்க்கவும் என்றால், நிபந்தனைகள் சரிபார்க்கவும்.",
+    "myData": "என் தரவு",
+    "fileSizeExceeds": "கோப்பு அளவு {imageSize}MB ஐ தாண்டியது. தயவுசெய்து சிறிய கோப்பை ஏற்றவும்.",
+    "fileMaxSize": "கோப்பு பெரும்பான்மையான அளவு {imageSize}MB ஆகும்",
+    "fileSupported":"ஆதரிக்கப்படும் கோப்பு வடிவங்கள்: DCM, PDF, PNG, JPEG மற்றும் JPG.",
+    "verify":"சரிபார்க்க"
+  },
+ "LAB": {
+  "COMMON": {},
+  "LOGIN": {
+    "WELCOME": "வணக்கம்",
+    "LOGIN_TO_LAB_TEXT": "வணிகத் துணை கணக்கில் உள்நுழைக"
+  },
+  "VERIFY_2FA": {
+    "HEADING": "இரு காரணி சரிபார்ப்பை சரிபார்க்கவும்",
+    "ENTER_2FA_CODE_TEXT": "தயவுசெய்து குறியீட்டை உள்ளிடவும்",
+    "ENTER_CODE_PLACEHOLDER": "குறியீட்டை உள்ளிடவும்",
+    "BUTTON_TEXT_CONTINUE": "முன்னேறுக"
+  },
+  "LAB_DASHBOARD": {
+    "dashboard": "டாஷ்போர்டு",
+    "orderAddedToday": "இன்று ஆர்டரை சேர்க்கப்பட்டது",
+    "flahyRecoveryReports": "பிளாஹி மீட்டெடுக்கும் அறிக்கைகள்",
+    "patients": "பேஷண்ட்ஸ்",
+    "latestReadyReports": "மிகவும் தயார் அறிக்கைகள்",
+    "pendingReports": "நிலுவை அறிக்கைகள்",
+    "downloadReport": "அறிக்கையை பதிவிறக்கவும்",
+    "LATEST_READY_REPORTS": {
+      "name": "பெயர்",
+      "sourceID": "மூலம் ID",
+      "specimenID": "உதாரணம் ID",
+      "date": "தேதி",
+      "action": "செயல்"
+    },
+    "PENDING_REPORTS": {
+      "name": "பெயர்",
+      "sourceID": "மூலம் ID",
+      "specimenID": "உதாரணம் ID",
+      "date": "தேதி",
+      "action": "செயல்"
+    }
+  },
+  "LAB_PATIENT": {
+    "patients": "பேஷண்ட்ஸ்",
+    "phoneNumber": "போன் எண்",
+    "name": "பெயர்",
+    "flahyID": "கஸ்டமர்/பிளாஹி ID",
+    "date": "தேதி",
+    "action": "செயல்"
+  },
+  "LAB_SPECIMEN_REPORT": {
+    "specimenReports": "உதாரணம் அறிக்கைகள்",
+    "fileName": "கோப்பு பெயர்",
+    "name": "பெயர்",
+    "specimenID": "உதாரணம் ID",
+    "date": "தேதி",
+    "action": "செயல்"
+  },
+  "ADD_FLAHY_RECOVERY_ORDER": {
+    "heading": "பிளாஹி மீட்டெடுத்த ஆணை சேர்க்கவும்",
+    "patientPhoneOrFlahyID": "பேஷண்ட் போன் எண்/பிளாஹி ID",
+    "patientPhoneOrFlahyIDPlaceholder": "பேஷண்ட் போன் எண்/பிளாஹி ID ஐ தேடவும்",
+    "lookUp": "பார்க்கவும்",
+    "sourceID": "மூலம் ID (விரும்பினால்)",
+    "cancerType": "புற்றுநோய் வகை",
+    "firstName": "முதல் பெயர்",
+    "middleName": "நடுத்தர பெயர்",
+    "lastName": "கடைசி பெயர்",
+    "email": "மின்னஞ்சல்",
+    "gender": "பாலினம்",
+    "dateOfBirth": "பிறந்த தேதி",
+    "description": "விளக்கம்",
+    "save": "சேமிக்கவும்",
+    "createNewOne": "புதியதை உருவாக்கு",
+    "subHeading": "தொலைபேசி எண்/ஃப்லாஹி ஐடி மூலம் உள்ள நோயாளியை தேடுங்கள் அல்லது விவரங்களை நிரப்பி புதியதை உருவாக்குங்கள்",
+    "flahyAddedSuccess": "ஃப்லாஹி ரிகவிரி ஆர்டர் வெற்றிகரமாக சேர்க்கப்பட்டது",
+    "flahyUserFetchSuccess": "ஃப்லாஹி பயனர் விவரங்கள் வெற்றிகரமாக பெறப்பட்டுள்ளன"
+  }
+}
+
+}

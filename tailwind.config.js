@@ -5,6 +5,7 @@ module.exports = {
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/ui/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/utils/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
@@ -15,17 +16,28 @@ module.exports = {
         textGray: "#818995",
         btnPrimaryBg: "#3B8C27",
         btnSecondaryBg: "#000000",
-        darkGreen:'#21750D',
+        darkGreen: "#21750D",
         white: "#FFFFFF",
-        greenPrimary: '#1ba78f',
-        lightBlack: '#1B2C3F',
+        greenPrimary: "#1ba78f",
+        lightBlack: "#1B2C3F",
+        lightGray: "#EDEEF1",
+        gray: "#EBF0F4",
+        textLight: "#717B87",
+        inputBorder: "#E4E9F4",    
+        textRed: "#FF1A27",   
+        
       },
       fontSize: {
         13: '13px',
+        25: '25px',
       },
       fontFamily: {
-        "montserrat": ['Montserrat', 'sans-serif'],
+        montserrat: ["Montserrat", "sans-serif"],
       },
+      padding: {
+        'p10': '10px',
+        'p15': '15px',
+      }
     },
   },
   plugins: [],

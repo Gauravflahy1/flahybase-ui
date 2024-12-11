@@ -1,0 +1,142 @@
+"use client";
+import HeaderWithBackButton from "@/components/HeaderWithBackButton";
+import React from "react";
+
+const page = () => {
+  return (
+    <div>
+      <div>
+        <HeaderWithBackButton heading={"Terms and condition"} />
+      </div>
+      <div className="bg-gray-50 min-h-screen">
+        <div className="container mx-auto p-8 max-w-4xl bg-white shadow-md rounded-lg">
+          {/* Header Section */}
+          <header className="mb-8">
+            <h1 className="text-4xl font-bold text-primary mb-2">
+              Terms and Conditions
+            </h1>
+            <p className="text-gray-600 text-sm">
+              Last Updated: <strong>{new Date().getFullYear()}</strong>
+            </p>
+          </header>
+
+          {/* Introduction Section */}
+          <section className="mb-8">
+            <h2 className="text-2xl font-semibold text-gray-800 mb-3">
+              1. Introduction
+            </h2>
+            <p className="text-gray-700 leading-relaxed">
+              Welcome to{" "}
+              <a href={"/"}>
+                {" "}
+                <strong className="text-primary">FlahyRecovery</strong>
+              </a>{" "}
+              . By accessing or using our services, you agree to be bound by the
+              following terms and conditions. Please read them carefully.
+            </p>
+          </section>
+
+          {/* Usage Terms */}
+          <section className="mb-8">
+            <h2 className="text-2xl font-semibold text-gray-800 mb-3">
+              2. Use of Services
+            </h2>
+            <ul className="list-disc pl-6 text-gray-700 space-y-2">
+              <li>You must be at least 18 years old to use our services.</li>
+              <li>
+                Ensure that all information provided is accurate and up-to-date.
+              </li>
+              <li>Do not misuse our services for unlawful purposes.</li>
+            </ul>
+          </section>
+
+          {/* Intellectual Property */}
+          <section className="mb-8">
+            <h2 className="text-2xl font-semibold text-gray-800 mb-3">
+              3. Intellectual Property
+            </h2>
+            <p className="text-gray-700 leading-relaxed">
+              All content, trademarks, and data on this website, including text,
+              graphics, logos, and software, are the intellectual property of{" "}
+              <a href={"/"}>
+                {" "}
+                <strong className="text-primary">flahyRecovery</strong>
+              </a>{" "}
+              .
+            </p>
+          </section>
+
+          {/* User Responsibilities */}
+          <section className="mb-8">
+            <h2 className="text-2xl font-semibold text-gray-800 mb-3">
+              4. User Responsibilities
+            </h2>
+            <ul className="list-disc pl-6 text-gray-700 space-y-2">
+              <li>
+                You are responsible for maintaining the confidentiality of your
+                account.
+              </li>
+              <li>Do not share your login credentials with others.</li>
+              <li>Report any unauthorized use of your account immediately.</li>
+            </ul>
+          </section>
+
+          {/* Limitation of Liability */}
+          <section className="mb-8">
+            <h2 className="text-2xl font-semibold text-gray-800 mb-3">
+              5. Limitation of Liability
+            </h2>
+            <p className="text-gray-700 leading-relaxed">
+              <strong>Flahy</strong> will not be held liable for any direct,
+              indirect, incidental, or consequential damages arising from the
+              use of our services.
+            </p>
+          </section>
+
+          {/* Termination */}
+          <section className="mb-8">
+            <h2 className="text-2xl font-semibold text-gray-800 mb-3">
+              6. Termination
+            </h2>
+            <p className="text-gray-700 leading-relaxed">
+              We reserve the right to terminate your access to our services at
+              any time, with or without notice, if you violate these terms.
+            </p>
+          </section>
+
+          {/* Changes to Terms */}
+          <section className="mb-8">
+            <h2 className="text-2xl font-semibold text-gray-800 mb-3">
+              7. Changes to Terms
+            </h2>
+            <p className="text-gray-700 leading-relaxed">
+              We may update these terms from time to time. Continued use of our
+              services implies acceptance of the revised terms.
+            </p>
+          </section>
+
+          {/* Footer Section */}
+          <footer className="mt-8">
+            <p className="text-gray-600 text-sm">
+              If you have any questions, please contact us at{" "}
+              <a
+                href={`mailto:${
+                  process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL ||
+                  "contact@flahybase.com"
+                }`}
+              >
+                <strong className="text-primary">{`${
+                  process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL ||
+                  "contact@flahybase.com"
+                }`}</strong>
+              </a>{" "}
+              .
+            </p>
+          </footer>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default page;

@@ -1,34 +1,88 @@
+"use client";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
+import { adminRoutes } from "@/utils/routes";
 
 export default function DashboardLayout({ userType, children }) {
+  const adminT = useTranslations("AdminSidebarOptions");
+
   const menuOptions = {
     admin: [
-      { title: "Dashboard", path: "/admin/dashboard" },
-      { title: "Reports", path: "/admin/reports" },
-      { title: "Patients", path: "/admin/patients" },
-      { title: "Commercial Partners", path: "/admin/partners" },
-      { title: "Admin", path: "/admin/admin" },
+      {
+        title: `${adminT("dashboardTitle")}`,
+        path: adminRoutes.dashboard,
+        imagePath: "/images/dashboard-icon.svg",
+      },
+      {
+        title: `${adminT("reportsTitle")}`,
+        path: adminRoutes.reports,
+        imagePath: "/images/report-icon.svg",
+      },
+      {
+        title: `${adminT("patientsTitle")}`,
+        path: adminRoutes.patients,
+        imagePath: "/images/patient-icon.svg",
+      },
+      {
+        title: `${adminT("partnersTitle")}`,
+        path: adminRoutes.partners,
+        imagePath: "/images/partner-icon.svg",
+      },
     ],
     user: [
-      { title: "Dashboard", path: "/dashboard" },
-      { title: "Reports", path: "/reports" },
-      { title: "Patients", path: "/patients" },
+      {
+        title: `${adminT("dashboardTitle")}`,
+        path: `/dashboard`,
+        imagePath: "/images/dashboard-icon.svg",
+      },
+      {
+        title: `${adminT("reportsTitle")}`,
+        path: `/reports`,
+        imagePath: "/images/dashboard-icon.svg",
+      },
+      {
+        title: `${adminT("patientsTitle")}`,
+        path: `/patients`,
+        imagePath: "/images/dashboard-icon.svg",
+      },
     ],
     organization: [
-      { title: "Dashboard", path: "/organization/dashboard" },
-      { title: "Patients", path: "/organization/patients" },
-      { title: "Specimen Reports", path: "/organization/specimen-reports" },
+      {
+        title: `${adminT("dashboardTitle")}`,
+        path: "/organization/dashboard",
+        imagePath: "/images/dashboard-icon.svg",
+      },
+      {
+        title: `${adminT("patientsTitle")}`,
+        path: "/organization/patients",
+        imagePath: "/images/lab-patient.svg",
+      },
+      {
+        title: `${adminT("specimenReportTitle")}`,
+        path: "/organization/specimen-reports",
+        imagePath: "/images/lab-specimen-report.svg",
+      },
     ],
   };
 
   // Get menu options based on user type
   const options = menuOptions[userType] || [];
+  const [className, setClassName] = useState("sidebarOpen");
 
   return (
-    <div className='flex'>
-      <Sidebar menuOptions={options} />
-      <main className='flex-1 p-6'>
+    <div className="lg:flex">
+      <Sidebar
+        className={className}
+        setClassName={setClassName}
+        menuOptions={options}
+      />
+      <main
+        className={`${
+          className == "sidebarOpen" ? "" : "sidebarMainClosed"
+        } flex-1`}
+      >
         <Header />
         {children}
       </main>
