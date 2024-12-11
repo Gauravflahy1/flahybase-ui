@@ -116,35 +116,39 @@
     "action": "कार्य"
   }
 },
-"AdminPatients": {
-  "heading": "सभी रोगी",
-  "addPatient": "रोगी जोड़ें",
-  "searchPatientText": "फ्लाही आईडी खोजें",
-  "selectOptions": {
-    "currentWeek": "वर्तमान सप्ताह",
-    "previousWeek": "पिछला सप्ताह",
-    "currentMonth": "वर्तमान माह"
+  "AdminPatients": {
+    "heading": "सभी FR उपयोगकर्ता",
+    "addPatient": "FR उपयोगकर्ता जोड़ें",
+    "searchPatientText": "फ्लाही आईडी खोजें",
+    "selectOptions": {
+      "currentWeek": "वर्तमान सप्ताह",
+      "previousWeek": "पिछला सप्ताह",
+      "currentMonth": "वर्तमान महीना",
+      "all": "सभी",
+      "completed": "पूर्ण",
+      "pending": "अपूर्ण"
+    },
+    "AdminPatientsTableColumns": {
+      "name": "नाम",
+      "joinedDate": "शामिल होने की तारीख",
+      "customerFlahyID": "ग्राहक/फ्लाही आईडी",
+      "phone": "फोन नंबर",
+      "dob": "जन्म तिथि",
+      "gender": "लिंग",
+      "reports": "रिपोर्ट्स",
+      "action": "क्रिया"
+    }
   },
-  "AdminPatientsTableColumns": {
-    "name": "नाम",
-    "joinedDate": "जोड़ने की तारीख",
-    "customerFlahyID": "ग्राहक/फ्लाही आईडी",
-    "phone": "फोन नंबर",
-    "dob": "जन्म तिथि",
-    "gender": "लिंग",
-    "reports": "रिपोर्ट",
-    "action": "कार्य"
-  }
-},
-"AdminReports": {
-  "heading": "सभी रोगियों की रिपोर्ट",
-  "selectOptions": {
-    "currentWeek": "वर्तमान सप्ताह",
-    "previousWeek": "पिछला सप्ताह",
-    "currentMonth": "वर्तमान माह"
+  "AdminReports": {
+    "heading": "सभी FR उपयोगकर्ता रिपोर्ट",
+    "download": "डाउनलोड",
+    "selectOptions": {
+      "currentWeek": "वर्तमान सप्ताह",
+      "previousWeek": "पिछला सप्ताह",
+      "currentMonth": "वर्तमान महीना"
+    },
+    "searchReportText": "स्पेसिमेन आईडी खोजें"
   },
-  "searchReportText": "नमूना आईडी खोजें"
-},
 "AdminPartners": {
   "heading": "सभी वाणिज्यिक साझेदार",
   "selectOptions": {
@@ -384,7 +388,12 @@
   "myData": "मेरा डेटा",
   "fileSizeExceeds": "फ़ाइल का आकार {imageSize}MB से अधिक है। कृपया एक छोटा फ़ाइल अपलोड करें",
   "fileMaxSize": "फ़ाइल की अधिकतम सीमा {imageSize}MB है",
+<<<<<<< HEAD
   "fileSupported": "समर्थित फ़ाइल प्रारूप: DCM, PDF, PNG, JPEG, और JPG।"
+=======
+    "fileSupported":"समर्थित फ़ाइल स्वरूप: डीसीएम, पीडीएफ, पीएनजी, जेपीईजी, और जेपीजी।",
+    "verify":"सत्यापित करें"
+>>>>>>> 8c08af034b77ff21a66e98350b3b2ba99d3809a6
 }
 ,
  "LAB": {

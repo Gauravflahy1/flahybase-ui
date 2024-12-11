@@ -115,35 +115,40 @@
     "action": "عمل"
   }
 },
-"AdminPatients": {
-  "heading": "تمام مریض",
-  "addPatient": "مریض شامل کریں",
-  "searchPatientText": "فلاہی آئی ڈی تلاش کریں",
-  "selectOptions": {
-    "currentWeek": "موجودہ ہفتہ",
-    "previousWeek": "پچھلا ہفتہ",
-    "currentMonth": "موجودہ مہینہ"
+  "AdminPatients": {
+    "heading": "تمام FR صارفین",
+    "addPatient": "FR صارف کو شامل کریں",
+    "searchPatientText": "Flahy ID تلاش کریں",
+    "selectOptions": {
+      "currentWeek": "اس ہفتے",
+      "previousWeek": "پچھلا ہفتہ",
+      "currentMonth": "اس ماہ",
+      "all": "تمام",
+      "completed": "مکمل",
+      "pending": "زیر التوا"
+    },
+    "AdminPatientsTableColumns": {
+      "name": "نام",
+      "joinedDate": "شمولیت کی تاریخ",
+      "customerFlahyID": "کسٹمر/Flahy ID",
+      "phone": "فون نمبر",
+      "dob": "تاریخ پیدائش",
+      "gender": "جنس",
+      "reports": "رپورٹس",
+      "action": "کارروائی"
+    }
   },
-  "AdminPatientsTableColumns": {
-    "name": "نام",
-    "joinedDate": "شامل ہونے کی تاریخ",
-    "customerFlahyID": "کسٹمر/فلاہی آئی ڈی",
-    "phone": "فون نمبر",
-    "dob": "پیدائش کی تاریخ",
-    "gender": "جنس",
-    "reports": "رپورٹس",
-    "action": "عمل"
+  "AdminReports": {
+    "heading": "تمام FR صارفین کی رپورٹ",
+    "download": "ڈاؤن لوڈ کریں",
+    "selectOptions": {
+      "currentWeek": "اس ہفتے",
+      "previousWeek": "پچھلا ہفتہ",
+      "currentMonth": "اس ماہ"
+    },
+    "searchReportText": "نمونہ ID تلاش کریں"
   }
-},
-"AdminReports": {
-  "heading": "تمام مریضوں کی رپورٹس",
-  "selectOptions": {
-    "currentWeek": "موجودہ ہفتہ",
-    "previousWeek": "پچھلا ہفتہ",
-    "currentMonth": "موجودہ مہینہ"
-  },
-  "searchReportText": "نمونہ آئی ڈی تلاش کریں"
-},
+,
 "AdminPartners": {
   "heading": "تمام تجارتی پارٹنرز",
   "selectOptions": {
@@ -382,7 +387,8 @@
     "myData": "میرا ڈیٹا",
     "fileSizeExceeds": "فائل کا سائز {imageSize}MB سے تجاوز کر گیا ہے۔ براہ کرم چھوٹی فائل اپ لوڈ کریں۔",
     "fileMaxSize": "فائل کا زیادہ سے زیادہ سائز {imageSize}MB ہے",
-    "fileSupported": "موافقت شدہ فائل فارمیٹس: DCM, PDF, PNG, JPEG اور JPG۔"
+    "fileSupported":"معاون فائل فارمیٹس: DCM، PDF، PNG، JPEG، اور JPG.",
+    "verify":"تصدیق کریں"
   },
   "LAB": {
     "COMMON": {},

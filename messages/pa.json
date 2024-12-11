@@ -118,34 +118,38 @@
   }
 },
 "AdminPatients": {
-  "heading": "ਸਾਰੇ ਰੋਗੀ",
-  "addPatient": "ਰੋਗੀ ਸ਼ਾਮਲ ਕਰੋ",
-  "searchPatientText": "ਫਲਾਹੀ ਆਈਡੀ ਖੋਜੋ",
-  "selectOptions": {
-    "currentWeek": "ਮੌਜੂਦਾ ਹਫਤਾ",
-    "previousWeek": "ਪਿਛਲਾ ਹਫਤਾ",
-    "currentMonth": "ਮੌਜੂਦਾ ਮਹੀਨਾ"
+    "heading": "ਸਾਰੇ FR ਉਪਭੋਗੀ",
+    "addPatient": "FR ਉਪਭੋਗੀ ਸ਼ਾਮਲ ਕਰੋ",
+    "searchPatientText": "ਫਲਾਹੀ ID ਖੋਜੋ",
+    "selectOptions": {
+      "currentWeek": "ਇਸ ਹਫਤੇ",
+      "previousWeek": "ਪਿਛਲੇ ਹਫਤੇ",
+      "currentMonth": "ਇਸ ਮਹੀਨੇ",
+      "all": "ਸਾਰੇ",
+      "completed": "ਪੂਰਾ",
+      "pending": "ਬਾਕੀ"
+    },
+    "AdminPatientsTableColumns": {
+      "name": "ਨਾਮ",
+      "joinedDate": "ਜੋੜਨ ਦੀ ਤਾਰੀਖ",
+      "customerFlahyID": "ਗਾਹਕ/ਫਲਾਹੀ ID",
+      "phone": "ਫੋਨ ਨੰਬਰ",
+      "dob": "ਜਨਮ ਤਾਰੀਖ",
+      "gender": "ਲਿੰਗ",
+      "reports": "ਰਿਪੋਰਟ",
+      "action": "ਕਾਰਵਾਈ"
+    }
   },
-  "AdminPatientsTableColumns": {
-    "name": "ਨਾਮ",
-    "joinedDate": "ਸ਼ਾਮਲ ਹੋਣ ਦੀ ਤਾਰੀਖ",
-    "customerFlahyID": "ਗਾਹਕ/ਫਲਾਹੀ ਆਈਡੀ",
-    "phone": "ਫੋਨ ਨੰਬਰ",
-    "dob": "ਜਨਮ ਤਾਰੀਖ",
-    "gender": "ਲਿੰਗ",
-    "reports": "ਰਿਪੋਰਟਸ",
-    "action": "ਕਾਰਵਾਈ"
-  }
-},
-"AdminReports": {
-  "heading": "ਸਾਰੇ ਰੋਗੀ ਰਿਪੋਰਟਸ",
-  "selectOptions": {
-    "currentWeek": "ਮੌਜੂਦਾ ਹਫਤਾ",
-    "previousWeek": "ਪਿਛਲਾ ਹਫਤਾ",
-    "currentMonth": "ਮੌਜੂਦਾ ਮਹੀਨਾ"
+  "AdminReports": {
+    "heading": "ਸਾਰੇ FR ਉਪਭੋਗੀਆਂ ਦੀ ਰਿਪੋਰਟ",
+    "download": "ਡਾਊਨਲੋਡ",
+    "selectOptions": {
+      "currentWeek": "ਇਸ ਹਫਤੇ",
+      "previousWeek": "ਪਿਛਲੇ ਹਫਤੇ",
+      "currentMonth": "ਇਸ ਮਹੀਨੇ"
+    },
+    "searchReportText": "ਨਮੂਨਾ ID ਖੋਜੋ"
   },
-  "searchReportText": "ਨਮੂਨਾ ਆਈਡੀ ਖੋਜੋ"
-},
 "AdminPartners": {
   "heading": "ਸਾਰੇ ਵਪਾਰਕ ਭਾਗੀਦਾਰ",
   "selectOptions": {
@@ -386,7 +390,8 @@
     "myData": "ਡੇਟਾ",
     "fileSizeExceeds": "ਫਾਈਲ ਆਕਾਰ {imageSize}MB ਤੋਂ ਵੱਧ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਛੋਟੀ ਫਾਈਲ ਅੱਪਲੋਡ ਕਰੋ।",
     "fileMaxSize": "ਫਾਈਲ ਦਾ ਵੱਧ ਤੋਂ ਵੱਧ ਸੀਮਾ {imageSize}MB ਹੈ",
-    "fileSupported": "ਸਮਰਥਿਤ ਫਾਈਲ ਫਾਰਮੈਟ: PDF, PNG, JPEG, ਅਤੇ JPG।"
+    "fileSupported": "ਸਮਰਥਿਤ ਫਾਈਲ ਫਾਰਮੈਟ: PDF, PNG, JPEG, ਅਤੇ JPG।",
+    "verify":"ਤਸਦੀਕ ਕਰੋ"
   },  
  "LAB": {
   "COMMON": {},

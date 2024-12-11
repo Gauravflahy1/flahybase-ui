@@ -115,35 +115,39 @@
     "action": "പ്രവൃത്തി"
   }
 },
-"AdminPatients": {
-  "heading": "എല്ലാ രോഗികളും",
-  "addPatient": "രോഗി ചേർക്കുക",
-  "searchPatientText": "ഫ്ലാഹി ഐഡി തിരയുക",
-  "selectOptions": {
-    "currentWeek": "ഇന്നത്തെ ആഴ്ച",
-    "previousWeek": "മുൻപത്തെ ആഴ്ച",
-    "currentMonth": "ഈ മാസം"
+ "AdminPatients": {
+    "heading": "എല്ലാ FR ഉപയോക്താക്കളും",
+    "addPatient": "FR ഉപയോക്താവിനെ ചേർക്കുക",
+    "searchPatientText": "ഫ്ലാഹി ഐഡി തിരയുക",
+    "selectOptions": {
+      "currentWeek": "ഇക്കാഴ്‌ച",
+      "previousWeek": "കഴിഞ്ഞ ആഴ്ച",
+      "currentMonth": "ഇക്കാര്യ മാസം",
+      "all": "എല്ലാം",
+      "completed": "പൂർത്തിയായി",
+      "pending": "ബാക്കി"
+    },
+    "AdminPatientsTableColumns": {
+      "name": "പേര്",
+      "joinedDate": "ചേർന്ന തീയതി",
+      "customerFlahyID": "ഉപഭോക്താവ്/ഫ്ലാഹി ഐഡി",
+      "phone": "ഫോൺ നമ്പർ",
+      "dob": "ജനന തിയതി",
+      "gender": "ലിംഗം",
+      "reports": "റിപ്പോർട്ടുകൾ",
+      "action": "നടപടി"
+    }
   },
-  "AdminPatientsTableColumns": {
-    "name": "പേര്",
-    "joinedDate": "ചേരാനുള്ള തീയതി",
-    "customerFlahyID": "കസ്റ്റമർ/ഫ്ലാഹി ഐഡി",
-    "phone": "ഫോൺ നമ്പർ",
-    "dob": "ജനനതിയതി",
-    "gender": "ലിംഗം",
-    "reports": "റിപ്പോർട്ടുകൾ",
-    "action": "പ്രവൃത്തി"
-  }
-},
-"AdminReports": {
-  "heading": "എല്ലാ രോഗികളുടെ റിപ്പോർട്ടുകൾ",
-  "selectOptions": {
-    "currentWeek": "ഇന്നത്തെ ആഴ്ച",
-    "previousWeek": "മുൻപത്തെ ആഴ്ച",
-    "currentMonth": "ഈ മാസം"
+  "AdminReports": {
+    "heading": "എല്ലാ FR ഉപയോക്തൃ റിപ്പോർട്ടുകളും",
+    "download": "ഡൗൺലോഡ്",
+    "selectOptions": {
+      "currentWeek": "ഇക്കാഴ്‌ച",
+      "previousWeek": "കഴിഞ്ഞ ആഴ്ച",
+      "currentMonth": "ഇക്കാര്യ മാസം"
+    },
+    "searchReportText": "സാമ്പിൾ ഐഡി തിരയുക"
   },
-  "searchReportText": "സാമ്പിൾ ഐഡി തിരയുക"
-},
 "AdminPartners": {
   "heading": "എല്ലാ വാണിജ്യ പങ്കാളികൾ",
   "selectOptions": {
@@ -381,7 +385,12 @@
   "myData": "എന്റെ ഡാറ്റ",
   "fileSizeExceeds": "ഫയൽ സൈസ് {imageSize}MB കവിയായി. ദയവായി ചെറിയ ഫയൽ അപ്‌ലോഡ് ചെയ്യുക.",
   "fileMaxSize": "ഫയലിന്റെ പരമാവധി സൈസ് {imageSize}MB ആണ്",
+<<<<<<< HEAD
   "fileSupported": "സംഭാവന ഫയൽ ഫോർമാറ്റുകൾ: DCM, PDF, PNG, JPEG, ആൻഡ് JPG."
+=======
+    "fileSupported":"പിന്തുണയ്ക്കുന്ന ഫയൽ ഫോർമാറ്റുകൾ: DCM, PDF, PNG, JPEG, JPG.",
+    "verify":"സ്ഥിരീകരിക്കുക"
+>>>>>>> 8c08af034b77ff21a66e98350b3b2ba99d3809a6
 }
 ,
 

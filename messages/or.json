@@ -119,34 +119,39 @@
   }
 },
 "AdminPatients": {
-  "heading": "ସମସ୍ତ ରୋଗୀ",
-  "addPatient": "ରୋଗୀ ଯୋଗ କରନ୍ତୁ",
-  "searchPatientText": "ଫ୍ଲାହି ID ସନ୍ଧାନ କରନ୍ତୁ",
-  "selectOptions": {
-    "currentWeek": "ବର୍ତ୍ତମାନ ସପ୍ତାହ",
-    "previousWeek": "ପୂର୍ବତନ ସପ୍ତାହ",
-    "currentMonth": "ବର୍ତ୍ତମାନ ମାସ"
+    "heading": "ସମସ୍ତ FR ଉପଯୋଗକର୍ତ୍ତା",
+    "addPatient": "FR ଉପଯୋଗକର୍ତ୍ତା ଯୋଗ କରନ୍ତୁ",
+    "searchPatientText": "ଫ୍ଲାହି ID ଖୋଜନ୍ତୁ",
+    "selectOptions": {
+      "currentWeek": "ଚାଲୁ ସପ୍ତାହ",
+      "previousWeek": "ଗତ ସପ୍ତାହ",
+      "currentMonth": "ଚାଲୁ ମାସ",
+      "all": "ସମସ୍ତ",
+      "completed": "ସମାପ୍ତ",
+      "pending": "ମୋଡିଆଁ"
+    },
+    "AdminPatientsTableColumns": {
+      "name": "ନାମ",
+      "joinedDate": "ଯୋଗ ଦିନ",
+      "customerFlahyID": "ଗ୍ରାହକ/ଫ୍ଲାହି ID",
+      "phone": "ଫୋନ୍ ନମ୍ବର",
+      "dob": "ଜନ୍ମ ତାରିଖ",
+      "gender": "ଲିଙ୍ଗ",
+      "reports": "ରିପୋର୍ଟ",
+      "action": "କାର୍ଯ୍ୟ"
+    }
   },
-  "AdminPatientsTableColumns": {
-    "name": "ନାମ",
-    "joinedDate": "ଯୋଡିବା ତାରିଖ",
-    "customerFlahyID": "ଗ୍ରାହକ/ଫ୍ଲାହି ID",
-    "phone": "ଫୋନ୍ ନମ୍ବର",
-    "dob": "ଜନ୍ମତାରିଖ",
-    "gender": "ଲିଙ୍ଗ",
-    "reports": "ରିପୋର୍ଟସ୍",
-    "action": "କାର୍ଯ୍ୟ"
+  "AdminReports": {
+    "heading": "ସମସ୍ତ FR ଉପଯୋଗକର୍ତ୍ତା ରିପୋର୍ଟ",
+    "download": "ଡାଉନଲୋଡ୍",
+    "selectOptions": {
+      "currentWeek": "ଚାଲୁ ସପ୍ତାହ",
+      "previousWeek": "ଗତ ସପ୍ତାହ",
+      "currentMonth": "ଚାଲୁ ମାସ"
+    },
+    "searchReportText": "ନମୁନା ID ଖୋଜନ୍ତୁ"
   }
-},
-"AdminReports": {
-  "heading": "ସମସ୍ତ ରୋଗୀ ରିପୋର୍ଟ",
-  "selectOptions": {
-    "currentWeek": "ବର୍ତ୍ତମାନ ସପ୍ତାହ",
-    "previousWeek": "ପୂର୍ବତନ ସପ୍ତାହ",
-    "currentMonth": "ବର୍ତ୍ତମାନ ମାସ"
-  },
-  "searchReportText": "ନମୁନା ID ସନ୍ଧାନ କରନ୍ତୁ"
-},
+,
 "AdminPartners": {
   "heading": "ସମସ୍ତ ବ୍ୟବସାୟିକ ସହଯୋଗୀ",
   "selectOptions": {
@@ -387,7 +392,12 @@
     "myData": "ମୋର ତଥ୍ୟ",
     "fileSizeExceeds": "ଫାଇଲ୍ ସାଇଜ୍ {imageSize}MB ଠାରୁ ଅଧିକ ଅଟେ। ଦୟାକରି ଛୋଟ ଫାଇଲ୍ ଅପଲୋଡ୍ କରନ୍ତୁ।",
     "fileMaxSize": "ଫାଇଲ୍ ମାକ୍ସ ସୀମା {imageSize}MB",
+<<<<<<< HEAD
     "fileSupported":"ସମର୍ଥିତ ଫାଇଲ ଫର୍ମାଟ୍: DCM, PDF, PNG, JPEG, ଏବଂ JPG।"
+=======
+    "fileSupported":"ସମର୍ଥିତ ଫାଇଲ୍ ଫର୍ମାଟ୍: DCM, PDF, PNG, JPEG, ଏବଂ JPG |",
+    "verify":"ଯାଞ୍ଚ କରନ୍ତୁ |"
+>>>>>>> 8c08af034b77ff21a66e98350b3b2ba99d3809a6
   },
  "LAB": {
   "COMMON": {},

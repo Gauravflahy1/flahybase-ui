@@ -147,7 +147,7 @@ export default function PatientsList() {
                       height={10}
                       src="/images/deleteIcon.svg"
                     />
-                    Delete
+                    {selectT("patientModule.delete")}
                   </button>
                 </li>
               </ul>
@@ -185,14 +185,14 @@ export default function PatientsList() {
         {isClient && (
           <div className="flex flex-wrap sm:flex-nowrap justify-between items-center bg-white mb-2 text-black gap-2">
             <div className="flex flex-wrap sm:flex-nowrap gap-2">
-            <FilterIcon />
-            <SelectFilter
-              options={weeklyFilterDropDownData}
-              selectedValue={selectedFilter}
-              onChange={(value) => {
-                setPageIndex(1);
-                setSelectedFilter(value);
-              }}
+              <FilterIcon />
+              <SelectFilter
+                options={weeklyFilterDropDownData}
+                selectedValue={selectedFilter}
+                onChange={(value) => {
+                  setPageIndex(1);
+                  setSelectedFilter(value);
+                }}
               />
             </div>
             <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
@@ -207,7 +207,7 @@ export default function PatientsList() {
                 placeholder={t("searchPatientText")}
                 value={searchTerm}
                 onChange={(e) => {
-                  setSearchTerm(e.target.value)
+                  setSearchTerm(e.target.value);
                   updateSearchTerm(e.target.value);
                   setPageIndex(1);
                 }}

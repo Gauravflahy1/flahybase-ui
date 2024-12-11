@@ -115,35 +115,40 @@
     "action": "ક્રિયા"
   }
 },
-"AdminPatients": {
-  "heading": "બધા દર્દી",
-  "addPatient": "દર્દી ઉમેરો",
-  "searchPatientText": "ફ્લાહી આઈડી શોધો",
-  "selectOptions": {
-    "currentWeek": "વર્તમાન સપ્તાહ",
-    "previousWeek": "પૂર્વ સપ્તાહ",
-    "currentMonth": "વર્તમાન મહિનો"
+
+  "AdminPatients": {
+    "heading": "તમામ FR વપરાશકર્તાઓ",
+    "addPatient": "FR વપરાશકર્તા ઉમેરો",
+    "searchPatientText": "ફ્લાહી આઈડી શોધો",
+    "selectOptions": {
+      "currentWeek": "વર્તમાન અઠવાડિયું",
+      "previousWeek": "ગત અઠવાડિયું",
+      "currentMonth": "વર્તમાન મહિનો",
+      "all": "તમામ",
+      "completed": "પૂર્ણ",
+      "pending": "બાકી"
+    },
+    "AdminPatientsTableColumns": {
+      "name": "નામ",
+      "joinedDate": "જોડાનાર તારીખ",
+      "customerFlahyID": "ગ્રાહક/ફ્લાહી આઈડી",
+      "phone": "ફોન નંબર",
+      "dob": "જન્મ તારીખ",
+      "gender": "લિંગ",
+      "reports": "અહેવાલો",
+      "action": "ક્રિયા"
+    }
   },
-  "AdminPatientsTableColumns": {
-    "name": "નામ",
-    "joinedDate": "જોડાવાની તારીખ",
-    "customerFlahyID": "ગ્રાહક/ફ્લાહી આઈડી",
-    "phone": "ફોન નંબર",
-    "dob": "જન્મ તારીખ",
-    "gender": "લિંગ",
-    "reports": "રિપોર્ટ",
-    "action": "ક્રિયા"
-  }
-},
-"AdminReports": {
-  "heading": "બધા દર્દીઓના રિપોર્ટ",
-  "selectOptions": {
-    "currentWeek": "વર્તમાન સપ્તાહ",
-    "previousWeek": "પૂર્વ સપ્તાહ",
-    "currentMonth": "વર્તમાન મહિનો"
+  "AdminReports": {
+    "heading": "તમામ FR વપરાશકર્તા અહેવાલો",
+    "download": "ડાઉનલોડ",
+    "selectOptions": {
+      "currentWeek": "વર્તમાન અઠવાડિયું",
+      "previousWeek": "ગત અઠવાડિયું",
+      "currentMonth": "વર્તમાન મહિનો"
+    },
+    "searchReportText": "સ્પેસિમેન આઈડી શોધો"
   },
-  "searchReportText": "સેમ્પલ આઈડી શોધો"
-},
 "AdminPartners": {
   "heading": "બધા કમર્શિયલ પાર્ટનર",
   "selectOptions": {
@@ -382,7 +387,12 @@
   "myData": "મારા ડેટા",
   "fileSizeExceeds": "ફાઇલ આકાર {imageSize}MB થી વધુ છે. કૃપા કરીને નાનું ફાઇલ અપલોડ કરો",
   "fileMaxSize": "ફાઇલ મર્યાદા {imageSize}MB છે",
+<<<<<<< HEAD
   "fileSupported": "સમર્થિત ફાઇલ ફોર્મેટ્સ: DCM, PDF, PNG, JPEG, અને JPG."
+=======
+    "fileSupported":"સપોર્ટેડ ફાઇલ ફોર્મેટ્સ: DCM, PDF, PNG, JPEG અને JPG.",
+    "verify":"ચકાસો"
+>>>>>>> 8c08af034b77ff21a66e98350b3b2ba99d3809a6
 }
 ,
 

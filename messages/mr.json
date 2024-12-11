@@ -116,35 +116,41 @@
     "action": "कृती"
   }
 },
-"AdminPatients": {
-  "heading": "सर्व रोगी",
-  "addPatient": "रोगी जोडा",
-  "searchPatientText": "फ्लाही आयडी शोधा",
-  "selectOptions": {
-    "currentWeek": "सध्याचा आठवडा",
-    "previousWeek": "मागील आठवडा",
-    "currentMonth": "हा महिना"
+
+  "AdminPatients": {
+    "heading": "सर्व FR वापरकर्ते",
+    "addPatient": "FR वापरकर्ता जोडा",
+    "searchPatientText": "फ्लाही आयडी शोधा",
+    "selectOptions": {
+      "currentWeek": "चालू आठवडा",
+      "previousWeek": "मागील आठवडा",
+      "currentMonth": "चालू महिना",
+      "all": "सर्व",
+      "completed": "पूर्ण झाले",
+      "pending": "प्रलंबित"
+    },
+    "AdminPatientsTableColumns": {
+      "name": "नाव",
+      "joinedDate": "सामील होण्याची तारीख",
+      "customerFlahyID": "ग्राहक/फ्लाही आयडी",
+      "phone": "फोन क्रमांक",
+      "dob": "जन्मतारीख",
+      "gender": "लिंग",
+      "reports": "अहवाल",
+      "action": "कृती"
+    }
   },
-  "AdminPatientsTableColumns": {
-    "name": "नाव",
-    "joinedDate": "सामील झाल्याची तारीख",
-    "customerFlahyID": "ग्राहक/फ्लाही आयडी",
-    "phone": "फोन नंबर",
-    "dob": "जन्मतारीख",
-    "gender": "लिंग",
-    "reports": "रिपोर्ट्स",
-    "action": "कृती"
-  }
-},
-"AdminReports": {
-  "heading": "सर्व रोगी रिपोर्ट्स",
-  "selectOptions": {
-    "currentWeek": "सध्याचा आठवडा",
-    "previousWeek": "मागील आठवडा",
-    "currentMonth": "हा महिना"
+  "AdminReports": {
+    "heading": "सर्व FR वापरकर्त्यांचे अहवाल",
+    "download": "डाउनलोड",
+    "selectOptions": {
+      "currentWeek": "चालू आठवडा",
+      "previousWeek": "मागील आठवडा",
+      "currentMonth": "चालू महिना"
+    },
+    "searchReportText": "नमुना आयडी शोधा"
   },
-  "searchReportText": "नमुना आयडी शोधा"
-},
+
 "AdminPartners": {
   "heading": "सर्व व्यावसायिक भागीदार",
   "selectOptions": {
@@ -383,7 +389,12 @@
   "myData": "माझे डेटा",
   "fileSizeExceeds": "फाइल आकार {imageSize}MB पेक्षा जास्त आहे. कृपया एक लहान फाइल अपलोड करा.",
   "fileMaxSize": "फाइलची कमाल मर्यादा {imageSize}MB आहे",
+<<<<<<< HEAD
   "fileSupported": "समर्थित फाइल स्वरूप: DCM, PDF, PNG, JPEG, आणि JPG."
+=======
+    "fileSupported":"समर्थित फाइल स्वरूप: DCM, PDF, PNG, JPEG आणि JPG.",
+    "verify":"सत्यापित करा"
+>>>>>>> 8c08af034b77ff21a66e98350b3b2ba99d3809a6
 }
 ,
   "LAB": {

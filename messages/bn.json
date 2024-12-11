@@ -116,35 +116,39 @@
     "action": "ক্রিয়া"
   }
 },
-"AdminPatients": {
-  "heading": "সমস্ত রোগী",
-  "addPatient": "রোগী যোগ করুন",
-  "searchPatientText": "ফ্লাহী আইডি অনুসন্ধান করুন",
-  "selectOptions": {
-    "currentWeek": "বর্তমান সপ্তাহ",
-    "previousWeek": "পূর্ববর্তী সপ্তাহ",
-    "currentMonth": "বর্তমান মাস"
+  "AdminPatients": {
+    "heading": "সব FR ব্যবহারকারী",
+    "addPatient": "FR ব্যবহারকারী যোগ করুন",
+    "searchPatientText": "ফ্লাহী আইডি অনুসন্ধান করুন",
+    "selectOptions": {
+      "currentWeek": "বর্তমান সপ্তাহ",
+      "previousWeek": "পূর্ববর্তী সপ্তাহ",
+      "currentMonth": "বর্তমান মাস",
+      "all": "সব",
+      "completed": "সম্পন্ন",
+      "pending": "অপেক্ষমাণ"
+    },
+    "AdminPatientsTableColumns": {
+      "name": "নাম",
+      "joinedDate": "যোগদানের তারিখ",
+      "customerFlahyID": "গ্রাহক/ফ্লাহী আইডি",
+      "phone": "ফোন নম্বর",
+      "dob": "জন্ম তারিখ",
+      "gender": "লিঙ্গ",
+      "reports": "রিপোর্ট",
+      "action": "কর্ম"
+    }
+  }  ,
+  "AdminReports": {
+    "heading": "সব FR ব্যবহারকারীর রিপোর্ট",
+    "download": "ডাউনলোড",
+    "selectOptions": {
+      "currentWeek": "বর্তমান সপ্তাহ",
+      "previousWeek": "পূর্ববর্তী সপ্তাহ",
+      "currentMonth": "বর্তমান মাস"
+    },
+    "searchReportText": "স্পেসিমেন আইডি অনুসন্ধান করুন"
   },
-  "AdminPatientsTableColumns": {
-    "name": "নাম",
-    "joinedDate": "যোগদান তারিখ",
-    "customerFlahyID": "গ্রাহক/ফ্লাহী আইডি",
-    "phone": "ফোন নম্বর",
-    "dob": "জন্ম তারিখ",
-    "gender": "লিঙ্গ",
-    "reports": "রিপোর্ট",
-    "action": "ক্রিয়া"
-  }
-},
-"AdminReports": {
-  "heading": "সমস্ত রোগী রিপোর্ট",
-  "selectOptions": {
-    "currentWeek": "বর্তমান সপ্তাহ",
-    "previousWeek": "পূর্ববর্তী সপ্তাহ",
-    "currentMonth": "বর্তমান মাস"
-  },
-  "searchReportText": "নমুনা আইডি অনুসন্ধান করুন"
-},
 "AdminPartners": {
   "heading": "সমস্ত বাণিজ্যিক অংশীদার",
   "selectOptions": {
@@ -383,7 +387,12 @@
   "myData": "আমার ডেটা",
   "fileSizeExceeds": "ফাইল আকার {imageSize}MB এর বেশি। দয়া করে একটি ছোট ফাইল আপলোড করুন।",
   "fileMaxSize": "ফাইল সর্বাধিক সীমা {imageSize}MB",
+<<<<<<< HEAD
   "fileSupported": "সমর্থিত ফাইল ফরম্যাট: DCM, PDF, PNG, JPEG এবং JPG।"
+=======
+  "fileSupported":"সমর্থিত ফাইল ফরম্যাট: DCM, PDF, PNG, JPEG, এবং JPG।",
+  "verify":"যাচাই"
+>>>>>>> 8c08af034b77ff21a66e98350b3b2ba99d3809a6
 }
 ,
 "LAB": {

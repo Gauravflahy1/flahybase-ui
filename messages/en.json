@@ -417,7 +417,8 @@
     "myData":"Data",
     "fileSizeExceeds":" File size exceeds {imageSize}MB. please upload a smaller file.",
     "fileMaxSize":"File max limit is {imageSize}MB",
-    "fileSupported":"Supported file formats: DCM, PDF, PNG, JPEG, and JPG."
+    "fileSupported":"Supported file formats: DCM, PDF, PNG, JPEG, and JPG.",
+    "verify":"Verify"
   },
   "LAB": {
     "COMMON": {},
