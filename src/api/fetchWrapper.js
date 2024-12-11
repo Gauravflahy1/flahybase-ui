@@ -44,8 +44,6 @@ const fetchWrapper = async (url, options = {}) => {
 
   const config = { ...defaultOptions, ...options };
   try {
-    console.log({ fullUrl }, { config });
-
     const response = await fetch(fullUrl, config);
 
     // Check if the response is ok (status code in the range 200-299)
@@ -67,11 +65,6 @@ const fetchWrapper = async (url, options = {}) => {
     // If the response is not a void response (like a POST request), return the JSON
     if (response.status !== 204) {
       const data = await response.json();
-      // if (data?.isMissingFields) {
-      //   const urlToRedirect = `${patientRoutes.setDetails}`;
-      //   redirect(urlToRedirect);
-      //   return;
-      // }
       return data;
     }
 
