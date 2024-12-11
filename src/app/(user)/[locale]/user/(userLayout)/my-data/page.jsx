@@ -18,6 +18,7 @@ import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 import { useTranslations } from "next-intl";
 import ActionMenu from "@/components/shared/ActionMenu";
+import Image from "next/image";
 
 export default function MyData() {
   //hooks
