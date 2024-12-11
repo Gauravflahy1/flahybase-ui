@@ -567,6 +567,7 @@ export default function UploadTestReportForm({
               <InputField
                 name="first_name"
                 label={t("firstName")}
+                maxLength={50}
                 disabled={lookupFields}
                 placeholder={t("firstName")}
                 type="text"
@@ -584,6 +585,7 @@ export default function UploadTestReportForm({
             <div>
               <InputField
                 name="middle_name"
+                maxLength={50}
                 label={t.rich("middleName", {
                   optional: <span className="text:sm font-light">(Optional)</span>,
                 })}
@@ -607,6 +609,7 @@ export default function UploadTestReportForm({
                 label={t("lastName")}
                 placeholder={t("lastName")}
                 type="text"
+                maxLength={50}
                 disabled={lookupFields}
                 value={personalInfoFormik.values.last_name}
                 onChange={personalInfoFormik.handleChange}
