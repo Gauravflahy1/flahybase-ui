@@ -151,7 +151,7 @@ export default function Dashboard() {
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: `Report ID`,
+      Header: `${reportColumnsT("reportId")}`,
       accessor: "report_id",
       Cell: ({ value }) => value || "--",
     },

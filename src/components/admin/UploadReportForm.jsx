@@ -453,7 +453,7 @@ export default function UploadTestReportForm({
                 : `grid grid-cols-1 md:grid-cols-3 gap-4 aaa`
             }
           >
-            <div className="col-span-2">
+            <div className="col-span-1 md:col-span-2">
               <InputField
                 name="specimenId"
                 label={t("specimenId")}
@@ -587,7 +587,7 @@ export default function UploadTestReportForm({
                 name="middle_name"
                 maxLength={50}
                 label={t.rich("middleName", {
-                  optional: <span className="text:sm font-light">(Optional)</span>,
+                  optional: <span className="text:sm font-light">{t("optional")}</span>,
                 })}
                 placeholder={t("middleName",{optional: ''})}
                 disabled={lookupFields}

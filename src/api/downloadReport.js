@@ -7,6 +7,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 const downloadWrapper = async (url, options = {}) => {
   const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
   const fullUrl = `${API_BASE_URL}${url}`;
+  const locale = getCookieInClient('NEXT_LOCALE') || 'en'
 
   // Get the authToken from cookies
   const authTokenCookie = getCookieInClient("auth_token");
@@ -21,6 +22,7 @@ const downloadWrapper = async (url, options = {}) => {
     method: "GET", // Default method
     headers: {
       "Content-Type": "application/json",
+      "Accept-Language": locale,
       // Add authToken if available
       ...(authToken
         ? { Authorization: `Bearer ${authToken}` }
