@@ -145,6 +145,7 @@
     "date": "తేదీ",
     "customerFlahyID": "కస్టమర్/ఫ్లాహి ఐడి",
     "specimenID": "నమూనా ఐడి",
+    "reportId": "రిపోర్ట్ ఐడి",
     "action": "చర్య"
   }
 },

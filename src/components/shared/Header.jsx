@@ -63,7 +63,7 @@ export default function Header() {
   const handleModalToggle = () => {
     if (userType === userTypeObj.admin) {
       setShowUploadReportModal((prev) => !prev);
-    } else if (userType === userTypes.organization) {
+    } else {
       setShowFlahyRecoveryModal((prev) => !prev);
     }
   };

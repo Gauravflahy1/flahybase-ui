@@ -145,6 +145,7 @@
     "date": "તારીખ",
     "customerFlahyID": "ગ્રાહક/ફ્લાહી આઈડી",
     "specimenID": "સેમ્પલ આઈડી",
+    "reportId": "રિપોર્ટ ID",
     "action": "ક્રિયા"
   }
 },

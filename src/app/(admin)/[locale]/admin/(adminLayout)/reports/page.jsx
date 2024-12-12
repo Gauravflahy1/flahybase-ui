@@ -127,7 +127,7 @@ export default function AllPatientsReport() {
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: `Report ID`,
+      Header: `${reportColumnst("reportId")}`,
       accessor: "report_id",
       Cell: ({ value }) => value || "--",
     },
@@ -196,6 +196,7 @@ export default function AllPatientsReport() {
       const response = await downloadWrapper(
         `${adminApiRoutes.downloadReport}/${path.id}`
       );
+
       const blob = await response.blob();
 
       // Step 2: Create a file from the Blob
@@ -226,9 +227,9 @@ export default function AllPatientsReport() {
       const response = await downloadWrapper(
         `${adminApiRoutes.exportReports}`
       );
-      
       if (!response.ok) {
-        toast.error(response.message || responseTranslation("error.failedDownloadReport"))
+        const data = await response.json()
+        toast.error(data.message || responseTranslation("error.failedDownloadReport"))
         return
       }
       // Convert the response to a Blob
