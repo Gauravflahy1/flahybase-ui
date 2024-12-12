@@ -9,7 +9,7 @@ const AccountSettingNavTabs = ({ setActiveTab, activeTab }) => {
   const userType = getCookieInClient('user_type')
 
   return (
-    <div className="pl-4 flex border-b border-[#F3F3F3] mb-4 color-lightBlack gap-5 font-medium justify-center sm:justify-start flex-wrap xs:flex-nowrap">
+    <div className="pl-0 md:pl-4 flex border-b border-[#F3F3F3] mb-4 color-lightBlack gap-5 font-medium justify-center sm:justify-start flex-wrap xs:flex-nowrap">
       <button
         onClick={() => setActiveTab(activeTabs.profile)}
         className={`text-center p-2 ${activeTab === activeTabs.profile
