@@ -587,7 +587,7 @@ export default function UploadTestReportForm({
                 name="middle_name"
                 maxLength={50}
                 label={t.rich("middleName", {
-                  optional: <span className="text:sm font-light">(Optional)</span>,
+                  optional: <span className="text:sm font-light">{t("optional")}</span>,
                 })}
                 placeholder={t("middleName",{optional: ''})}
                 disabled={lookupFields}
