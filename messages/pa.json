@@ -147,6 +147,7 @@
     "date": "ਤਾਰੀਖ",
     "customerFlahyID": "ਗਾਹਕ/ਫਲਾਹੀ ਆਈਡੀ",
     "specimenID": "ਨਮੂਨਾ ਆਈਡੀ",
+    "reportId": "ਰਿਪੋਰਟ ID",
     "action": "ਕਾਰਵਾਈ"
   }
 },

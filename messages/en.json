@@ -146,6 +146,7 @@
       "date": "Date",
       "customerFlahyID": "Customer/Flahy ID",
       "specimenID": "Specimen ID",
+      "reportId": "Report ID",
       "action": "Action"
     }
   },
