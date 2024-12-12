@@ -248,7 +248,8 @@
   "phoneNo": "தொலைபேசி எண்",
   "enterContact": "தொலைபேசி எண்",
   "firstName": "முதல் பெயர்",
-  "middleName": "மத்திய பெயர்",
+  "middleName":"நடுப் பெயர் {optional}",
+  "optional":"(விரும்பினால்)",
   "lastName": "இறுதி பெயர்",
   "selectGender": "பாலினத்தைத் தேர்ந்தெடுக்கவும்",
   "dob": "பிறந்த தேதி",
@@ -293,7 +294,8 @@
   "form": {
     "labels": {
       "firstName": "முதல் பெயர்",
-      "middleName": "மத்திய பெயர்",
+      "middleName":"நடுப் பெயர் {optional}",
+      "optional":"(விரும்பினால்)",
       "lastName": "இறுதி பெயர்",
       "email": "இமெயில்",
       "phone": "தொலைபேசி எண்",
@@ -422,7 +424,15 @@
     "fileSizeExceeds": "கோப்பு அளவு {imageSize}MB ஐ தாண்டியது. தயவுசெய்து சிறிய கோப்பை ஏற்றவும்.",
     "fileMaxSize": "கோப்பு பெரும்பான்மையான அளவு {imageSize}MB ஆகும்",
     "fileSupported":"ஆதரிக்கப்படும் கோப்பு வடிவங்கள்: DCM, PDF, PNG, JPEG மற்றும் JPG.",
-    "verify":"சரிபார்க்க"
+    "verify":"சரிபார்க்க",
+    "enterPassword":"உங்கள் கடவுச்சொல்லை உள்ளிடவும்",
+    "loginWithOtp":"OTP மூலம் உள்நுழையவும்",
+    "or":"அல்லது",
+    "enterVerificationCode":"உங்கள் தொலைபேசி எண்ணுக்கு அனுப்பப்பட்ட சரிபார்ப்புக் குறியீட்டை உள்ளிடவும்",
+    "resendOtp":"OTP ஐ மீண்டும் அனுப்பவும்",
+    "otpSent": "உங்கள் பதிவு செய்யப்பட்ட எண்ணிற்கு OTP அனுப்பப்பட்டது.",
+  "myAccount": "என் கணக்கு",
+  "flahyRecovery": "ஃப்ளாஹி மீட்பு அறிக்கைகள்"
   },
  "LAB": {
   "COMMON": {},
@@ -483,7 +493,8 @@
     "sourceID": "மூலம் ID (விரும்பினால்)",
     "cancerType": "புற்றுநோய் வகை",
     "firstName": "முதல் பெயர்",
-    "middleName": "நடுத்தர பெயர்",
+    "middleName":"நடுப் பெயர் {optional}",
+    "optional":"(விரும்பினால்)",
     "lastName": "கடைசி பெயர்",
     "email": "மின்னஞ்சல்",
     "gender": "பாலினம்",

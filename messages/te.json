@@ -248,7 +248,8 @@
   "phoneNo": "ఫోన్ నంబర్",
   "enterContact": "ఫోన్ నంబర్ నమోదు చేయండి",
   "firstName": "మొదటి పేరు",
-  "middleName": "మధ్య పేరు",
+  "middleName":"మధ్య పేరు {optional}",
+  "optional":"(ఐచ్ఛికం)",
   "lastName": "చివరి పేరు",
   "selectGender": "లింగం ఎంచుకోండి",
   "dob": "పుట్టిన తేదీ",
@@ -293,7 +294,8 @@
   "form": {
     "labels": {
       "firstName": "మొదటి పేరు",
-      "middleName": "మధ్య పేరు",
+      "middleName":"మధ్య పేరు {optional}",
+      "optional":"(ఐచ్ఛికం)",
       "lastName": "చివరి పేరు",
       "email": "ఇమెయిల్",
       "phone": "ఫోన్ నంబర్",
@@ -422,7 +424,15 @@
     "fileSizeExceeds": "ఫైల్ పరిమాణం {imageSize}MB ను మించి ఉంది. దయచేసి చిన్న ఫైల్ను అప్లోడ్ చేయండి.",
     "fileMaxSize": "ఫైల్ గరిష్ట పరిమాణం {imageSize}MB",
     "fileSupported":"మద్దతు ఉన్న ఫైల్ ఫార్మాట్‌లు: DCM, PDF, PNG, JPEG మరియు JPG.",
-    "verify":"ధృవీకరించండి"
+    "verify":"ధృవీకరించండి",
+    "enterPassword":"దయచేసి మీ పాస్‌వర్డ్‌ని నమోదు చేయండి",
+  "loginWithOtp":"OTPతో లాగిన్ చేయండి",
+  "or":"లేదా",
+  "enterVerificationCode":"దయచేసి మీ ఫోన్ నంబర్‌కు పంపిన ధృవీకరణ కోడ్‌ను నమోదు చేయండి",
+  "resendOtp":"OTPని మళ్లీ పంపండి",
+  "otpSent": "మీ నమోదిత నంబరుకు OTP పంపించబడింది.",
+  "myAccount": "నా ఖాతా",
+  "flahyRecovery": "ఫ్లాహి రికవరీ నివేదికలు"
   },
  "LAB": {
   "COMMON": {},
@@ -483,7 +493,8 @@
     "sourceID": "సోర్స్ ID (ఐచ్ఛికం)",
     "cancerType": "కేన్సర్ రకం",
     "firstName": "మొదటి పేరు",
-    "middleName": "మధ్య పేరు",
+    "middleName":"మధ్య పేరు {optional}",
+    "optional":"(ఐచ్ఛికం)",
     "lastName": "చివరి పేరు",
     "email": "ఇమెయిల్",
     "gender": "లింగం",

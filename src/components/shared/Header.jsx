@@ -14,6 +14,8 @@ import Notification from "./Notification";
 import fetchWrapper from "@/api/fetchWrapper";
 import { notifications } from "@/api/apiRoutes";
 import { handleLogout } from "@/utils/functions/helperFunctions";
+import { adminRoutes } from "@/utils/routes";
+import { localstorageKeys, userTypes } from "@/utils/constants";
 
 const userTypeObj = {
   admin: "admin",
@@ -31,7 +33,7 @@ export default function Header() {
   const t = useTranslations("Header");
   const router = useRouter();
   const getUserType = () => {
-    const userTypeCookie = getCookieInClient("user_type");
+    const userTypeCookie = getCookieInClient(localstorageKeys.userType);
     const decodedEncrypteduserType = decodeURIComponent(userTypeCookie);
     return decodedEncrypteduserType && applicationEnvironment === "production"
       ? decryptData(decodedEncrypteduserType)
@@ -61,13 +63,13 @@ export default function Header() {
   const handleModalToggle = () => {
     if (userType === userTypeObj.admin) {
       setShowUploadReportModal((prev) => !prev);
-    } else if (userType === "organization") {
+    } else if (userType === userTypes.organization) {
       setShowFlahyRecoveryModal((prev) => !prev);
     }
   };
 
   const handleAccountSettings = () =>
-    router.push(`/${userType}/account-settings`);
+    router.push(`/${userType}${adminRoutes.accountSetting}`);
 
   return (
     <>
@@ -108,7 +110,7 @@ export default function Header() {
             </div>
           ) : null}
         </div>
-        <div className="flex items-center gap-2 sm:gap-4 md:gap-8">
+        <div className="flex items-center gap-3 sm:gap-4 md:gap-8">
           {userType !== userTypeObj.user && (
             <div>
               <button

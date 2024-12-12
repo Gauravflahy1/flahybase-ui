@@ -7,7 +7,11 @@ import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import Image from "next/image";
 import { downloadApi, patientApiRoutes } from "@/api/apiRoutes";
-import { getCurrentWeekDates, weekFilterData } from "@/utils/constants";
+import {
+  getCurrentWeekDates,
+  localstorageKeys,
+  weekFilterData,
+} from "@/utils/constants";
 import { useRouter } from "next/navigation";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 import { useTranslations } from "use-intl";
@@ -20,6 +24,7 @@ export default function FlahyRecoveryReports() {
   // local states
   const router = useRouter();
   const t = useTranslations();
+  const columnsT = useTranslations("AdminPatients.AdminPatientsTableColumns");
   const initialFilter = JSON.stringify(getCurrentWeekDates());
 
   const [searchTerm, setSearchTerm] = useState("");
@@ -36,7 +41,7 @@ export default function FlahyRecoveryReports() {
   // columns for report list table
   const columns = [
     {
-      Header: "Reports",
+      Header: `${columnsT("reports")}`,
       accessor: "file_name",
 
       Cell: ({ value }) => {
@@ -44,12 +49,12 @@ export default function FlahyRecoveryReports() {
       },
     },
     {
-      Header: "Date",
+      Header: `${t("LAB.LAB_PATIENT.date")}`,
       accessor: "created_at",
       Cell: ({ value }) => formatDateToDDMMYYYY(value) || "--",
     },
     {
-      Header: "Action",
+      Header: `${columnsT("action")}`,
       accessor: "action",
       Cell: ({ row }) => (
         <ActionMenu>
@@ -57,15 +62,27 @@ export default function FlahyRecoveryReports() {
             {row.original.file_name && (
               <button
                 onClick={() => handleDownloadReport(row.original)}
-                className="block w-full px-4 py-2 text-left hover:bg-gray-100"
+                className="flex items-center w-full gap-2 px-4 py-2 text-left text-[#5A6A85] hover:bg-gray-100 bg-white border-b border-[#DEE1E7]"
               >
+                <Image
+                  width={15}
+                  height={15}
+                  src="/images/downloadIcon.svg"
+                  alt="Download Report"
+                />
                 {t("patientModule.download")}
               </button>
             )}
             <button
               onClick={() => setReportId(row.original.id)}
-              className="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100"
+              className="flex items-center w-full gap-2 px-4 py-2 text-left text-textRed hover:bg-gray-100 bg-white"
             >
+              <Image
+                width={15}
+                height={15}
+                src="/images/deleteIcon.svg"
+                alt="Delete Report"
+              />
               {t("patientModule.delete")}
             </button>
           </div>
@@ -150,7 +167,9 @@ export default function FlahyRecoveryReports() {
         {
           method: "GET", // Default method
           headers: {
-            Authorization: `Bearer ${getCookieInClient("auth_token")}`,
+            Authorization: `Bearer ${getCookieInClient(
+              localstorageKeys.token
+            )}`,
           },
         }
       )

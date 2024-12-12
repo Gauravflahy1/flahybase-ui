@@ -258,8 +258,10 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             <InputField
               name="middle_name"
               type="text"
-              label={t("middleName")}
-              placeholder={t("middleName")}
+              label={t.rich("middleName", {
+                optional: <span className="text:sm font-light">{t("optional")}</span>,
+              })}
+              placeholder={t("middleName",{optional:''})}
               disabled={lookupFields}
               value={formik.values.middle_name}
               onChange={formik.handleChange}

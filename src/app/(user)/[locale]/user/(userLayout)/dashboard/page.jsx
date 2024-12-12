@@ -3,6 +3,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { patientRoutes } from "@/utils/routes";
 
 export default function Dashboard() {
   const t = useTranslations("");
@@ -15,13 +16,11 @@ export default function Dashboard() {
       <div className="grid sm:grid-cols-2 gap-4 mt-4">
         {/* FlahyRecovery Reports Card */}
         <Link
-          href="/user/flahy-reports"
+          href={`${patientRoutes.flayhReports}`}
           className="p-6  rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]"
         >
           <h4 className="mt-2 text-lg sm:text-xl xl:text-2xl font-semibold md:leading-7">
-            FlahyRecovery
-            <br />
-            Reports
+            {t("AdminDashboard.reportsTitle")}
           </h4>
           <div className="bg-teal-100 p-4 rounded-full w-12 h-12 sm:w-20 sm:h-20 xl:w-40 xl:h-40 flex justify-center items-center">
             <Image
@@ -37,7 +36,7 @@ export default function Dashboard() {
 
         {/* My Data Card */}
         <Link
-          href="/user/my-data"
+          href={`${patientRoutes.myData}`}
           className="p-6  rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]"
         >
           <h4 className="mt-2 text-lg sm:text-xl xl:text-2xl font-semibold leading-6">
@@ -57,7 +56,7 @@ export default function Dashboard() {
 
         {/* Upload Report Card */}
         <Link
-          href="/user/upload-report"
+          href={`${patientRoutes.uploadReport}`}
           className="p-6  rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]"
         >
           <h4 className="mt-2 text-lg sm:text-xl xl:text-2xl font-semibold leading-6">
@@ -77,11 +76,11 @@ export default function Dashboard() {
 
         {/* My Account Card */}
         <Link
-          href="/user/my-account"
+          href={`${patientRoutes.myAccount}`}
           className="p-6  rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]"
         >
           <h4 className="mt-2 text-lg sm:text-xl xl:text-2xl font-semibold leading-6">
-            My Account
+            {t("patientModule.myAccount")}
           </h4>
           <div className="bg-purple-200 p-4 rounded-full w-12 h-12 sm:w-20 sm:h-20 xl:w-40 xl:h-40 flex justify-center items-center">
             <Image

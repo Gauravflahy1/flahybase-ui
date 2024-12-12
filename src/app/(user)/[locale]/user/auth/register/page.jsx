@@ -1,6 +1,5 @@
 "use client";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
-import Image from "next/image";
 import { useFormik } from "formik";
 import { useRouter } from "next/navigation";
 import * as Yup from "yup";
@@ -15,14 +14,18 @@ import { localstorageKeys, loginType } from "@/utils/constants";
 import { useTranslations } from "next-intl";
 
 export default function LoginPage({ setReportLogin }) {
+  //hooks
   const t = useTranslations();
-  const currentYear = new Date().getFullYear();
   const router = useRouter();
+
+  // local states
   const [isLoading, setIsLoading] = useState(false);
 
   const validationSchema = Yup.object({
     reportIdOrPhone: Yup.string().required(t("patientModule.reportIdRequired")),
   });
+
+  // function
   const formik = useFormik({
     initialValues: {
       reportIdOrPhone: "",
@@ -39,7 +42,7 @@ export default function LoginPage({ setReportLogin }) {
           return;
         }
         if (data?.user) {
-          setCookieInClient("user", JSON.stringify(data?.user));
+          setCookieInClient(localstorageKeys.user, JSON.stringify(data?.user));
           // setReportLogin(true);
         }
         if (data?.isMissingFields) {
@@ -54,7 +57,7 @@ export default function LoginPage({ setReportLogin }) {
 
         if (data?.loginType) {
           if (data.loginType == loginType.otp) {
-            toast.success(`OTP sent to your registered number. `);
+            toast.success(`${t("patientModule.otpSent")}`);
             router.push(patientRoutes.verifyOtp);
             return;
           }
