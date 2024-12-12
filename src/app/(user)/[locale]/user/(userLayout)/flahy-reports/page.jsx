@@ -25,6 +25,7 @@ export default function FlahyRecoveryReports() {
   const router = useRouter();
   const t = useTranslations();
   const columnsT = useTranslations("AdminPatients.AdminPatientsTableColumns");
+  const responseT = useTranslations("responses");
   const initialFilter = JSON.stringify(getCurrentWeekDates());
 
   const [searchTerm, setSearchTerm] = useState("");
@@ -113,8 +114,8 @@ export default function FlahyRecoveryReports() {
 
       setTotalRecords(meta?.total);
       setreportList(data || []);
-    } catch (e) {
-      console.log(e);
+    } catch (error) {
+      toast.error(error.message || `${responseT("error.catchError")}`);
     } finally {
       setLoading(false);
     }
@@ -155,7 +156,7 @@ export default function FlahyRecoveryReports() {
       toast.success(deleteRepostApiRequest?.message);
       setReportId(null);
     } catch (error) {
-      toast.error(error.message || "Failed to delete.");
+      toast.error(error.message || `${responseT("error.catchError")}`);
     }
   };
 
@@ -179,11 +180,11 @@ export default function FlahyRecoveryReports() {
           downloadBlob(blob, path.file_name);
           toast.success(t("patientModule.reportDownloadedSuccessfully"));
         })
-        .catch((err) => {
-          console.log(err);
+        .catch((error) => {
+          toast.error(error.message || `${responseT("error.catchError")}`);
         });
     } catch (error) {
-      toast.error(error.message || "Failed to delete.");
+      toast.error(error.message || `${responseT("error.catchError")}`);
     }
   };
 
@@ -216,7 +217,7 @@ export default function FlahyRecoveryReports() {
             <img alt="search-icon" src="/images/search.svg" />
             <input
               type="text"
-              placeholder="Search"
+              placeholder={t("LAB.LAB_PATIENT.searchText")}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full text-base pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-black"

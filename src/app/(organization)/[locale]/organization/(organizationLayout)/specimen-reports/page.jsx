@@ -2,9 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
-import storageUtils from "@/utils/functions/storageUtils";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
-import { labSpecimenReports } from "@/actions/userLogin/checkLoginType";
 import Image from "next/image";
 import downloadWrapper from "@/api/downloadReport";
 import { downloadBlob } from "@/utils/functions/downloadFile";
@@ -21,6 +19,7 @@ export default function PatientsPage() {
     const [pageIndex, setPageIndex] = useState(1);
     const [totalRecords, setTotalRecords] = useState(0);
     const t = useTranslations("LAB.LAB_SPECIMEN_REPORT");
+    const searchT = useTranslations("LAB.LAB_PATIENT");
     const dashboardT = useTranslations("LAB.LAB_DASHBOARD");
     const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
 
@@ -31,7 +30,6 @@ export default function PatientsPage() {
     const fetchSpecimenReports = async () => {
         setLoading(true);
         try {
-            // const response = await labSpecimenReports();
             const response = await fetchWrapper(
                 `/api/report/report-list?page=${pageIndex}&limit=${pageSize}&search=${searchSpecimens}`
             );
@@ -64,7 +62,6 @@ export default function PatientsPage() {
             // Convert the response to a Blob
             const blob = await response.blob();
             downloadBlob(blob, path.first_name);
-            // toast.success(t('success.reportDownload'));
         } catch (error) {
             toast.error(error.message || t("error.failedDelete"));
         }
@@ -105,10 +102,6 @@ export default function PatientsPage() {
         setPageIndex(1);
     }
 
-    // Filtered data based on search term
-    // const filteredData = data && (data ?? []).filter((item) =>
-    //     item?.first_name?.toLowerCase()?.includes(searchTerm.toLowerCase())
-    // );
     return (
         <div className='min-h-[calc(100vh-77px)] bg-lightGray p-4'>
             {/* <div className='mx-auto'> */}
@@ -130,7 +123,7 @@ export default function PatientsPage() {
                         />
                         <input
                             type='text'
-                            placeholder='Search phone no./flahy id'
+                            placeholder={searchT('search')}
                             value={searchSpecimens}
                             onChange={handleSearchChange}
                             className='w-full text-base pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-black'

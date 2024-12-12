@@ -1,8 +1,4 @@
 {
- "Blog": {
-  "title": "ನಮ್ಮ ಬ್ಲಾಗ್‌ಗೆ ಸ್ವಾಗತ",
-  "description": "ನಮ್ಮ ತಾಜಾ ಸುದ್ದಿಗಳೊಂದಿಗೆ ಅಪ್‌ಡೇಟ್ ಆಗಿ."
-},
 "landingPage": {
     "header": {
       "logoAlt": "ಫ್ಲಾಹಿ ರಿಕವರಿ"
@@ -477,12 +473,14 @@
     "phoneNumber": "ಫೋನ್ ಸಂಖ್ಯೆ",
     "name": "ಹೆಸರು",
     "flahyID": "ಗ್ರಾಹಕ/ಫ್ಲಾಹಿ ಐಡಿ",
+    "search": "ಫೋನ್ ಸಂಖ್ಯೆ/ಫ್ಲ್ಯಾಶ್ ಐಡಿ ಹುಡುಕಿ",
     "date": "ದಿನಾಂಕ",
     "action": "ಚಟುವಟಿಕೆ"
   },
   "LAB_SPECIMEN_REPORT": {
     "specimenReports": "ನಮೂನೆ ವರದಿಗಳು",
     "fileName": "ಫೈಲ್ ಹೆಸರು",
+    "searchText": "ಹುಡುಕು",
     "name": "ಹೆಸರು",
     "specimenID": "ನಮೂನೆ ಐಡಿ",
     "date": "ದಿನಾಂಕ",

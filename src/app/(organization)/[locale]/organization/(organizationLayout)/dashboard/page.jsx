@@ -115,7 +115,6 @@ export default function DashboardPage() {
       // Convert the response to a Blob
       const blob = await response.blob();
       downloadBlob(blob, path.first_name);
-      // toast.success(t('success.reportDownload'));
     } catch (error) {
       toast.error(error.message || t("error.failedDelete"));
     }

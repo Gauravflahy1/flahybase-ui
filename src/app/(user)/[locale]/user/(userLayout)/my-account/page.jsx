@@ -2,13 +2,9 @@
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import { useEffect, useState } from "react";
 import InputField from "@/ui/form/InputField";
-import { useRouter } from "next/navigation";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import {
-  changePasswordRequest,
-  updateUserProfileRequest,
-} from "@/actions/userLogin/login";
+import { updateUserProfileRequest } from "@/actions/userLogin/login";
 import { toast } from "react-toastify";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { activeTabs, gender, localstorageKeys } from "@/utils/constants";
@@ -174,7 +170,7 @@ export default function AccountSettings() {
                         key={`${item}-gender`}
                         value={item.value}
                       >
-                        {item.label}
+                        {patientT(`form.genderOptions.${option.label.toLowerCase()}`)}
                       </option>
                     );
                   })}

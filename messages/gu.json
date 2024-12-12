@@ -1,8 +1,5 @@
 {
-  "Blog": {
-  "title": "અમારા બ્લોગમાં સ્વાગત છે",
-  "description": "અમારા તાજેતરના સમાચાર સાથે અપડેટ રહેવું."
-},
+  
 "landingPage": {
     "header": {
       "logoAlt": "ફ્લાહી રિકવરી"
@@ -477,6 +474,7 @@
     "phoneNumber": "ફોન નંબર",
     "name": "નામ",
     "flahyID": "ગ્રાહક/ફ્લાહી ID",
+    "search": "ફોન નંબર/ફ્લેશ આઈડી શોધો",
     "date": "તારીખ",
     "action": "ક્રિયા"
   },
@@ -484,6 +482,7 @@
     "specimenReports": "નમૂના રિપોર્ટ્સ",
     "fileName": "ફાઈલ નામ",
     "name": "નામ",
+    "searchText": "શોધો",
     "specimenID": "નમૂના ID",
     "date": "તારીખ",
     "action": "ક્રિયા"

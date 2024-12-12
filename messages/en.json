@@ -1,8 +1,4 @@
 {
-  "Blog": {
-    "title": "Welcome to our Blog",
-    "description": "Stay updated with our latest news."
-  },
   "landingPage": {
     "header": {
       "logoAlt": "FlahyRecovery"
@@ -476,6 +472,7 @@
       "phoneNumber":"Phone Number",
       "name":"Name",
       "flahyID":"Customer/Flahy ID",
+      "search": "Search phone no./flahy id",
       "date":"Date",
       "action": "Action"
     },
@@ -483,6 +480,7 @@
       "specimenReports":"Specimen Reports",
       "fileName":"File Name",
       "name":"Name",
+      "searchText": "Search",
       "specimenID": "Specimen ID",
       "date":"Date",
       "action": "Action"
