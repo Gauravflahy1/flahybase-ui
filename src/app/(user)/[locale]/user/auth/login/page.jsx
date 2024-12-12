@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import eyeClosedIcon from "@/ui/icons/eyeClosedIcon.svg";
 import eyeOpenIcon from "@/ui/icons/eyeOpenIcon.svg";

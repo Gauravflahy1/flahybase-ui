@@ -3,7 +3,6 @@ import * as Yup from "yup";
 import { useFormik } from "formik";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import { verify2fa } from "@/actions/userLogin/2faVerification";
-import { setEncryptedCookie } from "@/actions/setEncryptedCookie";
 import { toast } from "react-toastify";
 import { useTranslations } from "next-intl";
 import Image from "next/image";

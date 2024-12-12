@@ -8,7 +8,6 @@ import {
   setCookieInClient,
 } from "./utils/functions/getCookieInClient";
 import fetchWrapper from "./api/fetchWrapper";
-import { toast } from "react-toastify";
 import { deleteDevice } from "./api/apiRoutes";
 
 const firebaseConfig = {

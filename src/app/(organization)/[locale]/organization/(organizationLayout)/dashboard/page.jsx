@@ -4,7 +4,6 @@ import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
 import { toast } from "react-toastify";
-import { labDashboard } from "@/actions/userLogin/checkLoginType";
 import Image from "next/image";
 import downloadWrapper from "@/api/downloadReport";
 import { adminApiRoutes } from "@/api/apiRoutes";

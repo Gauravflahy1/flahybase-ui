@@ -5,6 +5,7 @@ import { useRouter, usePathname } from "next/navigation";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
+import { languages } from "@/utils/constants";
 
 export default function LanguageSwitcher() {
     const router = useRouter();
@@ -13,23 +14,7 @@ export default function LanguageSwitcher() {
     const languageNameCookie = getCookieInClient("NEXT_LOCALE");
     const [isOpen, setIsOpen] = useState(false);
 
-    const languages = [
-        { code: "en", name: "English" },
-        { code: "hi", name: "Hindi" },
-        { code: "bn", name: "Bengali" },
-        { code: "mr", name: "Marathi" },
-        { code: "ta", name: "Tamil" },
-        { code: "te", name: "Telugu" },
-        { code: "gu", name: "Gujarati" },
-        { code: "ur", name: "Urdu" },
-        { code: "pa", name: "Punjabi" },
-        { code: "kn", name: "Kannada" },
-        { code: "or", name: "Odia" },
-        { code: "ml", name: "Malayalam" },
-    ];
-
     const handleLanguageChange = (code) => {
-
         // Extract current path without locale
         const [, currentLocale, ...restPath] = pathname.split("/");
         const newPath = `/${code}/${restPath.join("/")}`;

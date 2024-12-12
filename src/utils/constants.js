@@ -1,8 +1,21 @@
-export const reportsDurationDropdown = [
-  "Current Week",
-  "Today",
-  "Current Month",
+
+export const languages = [
+  { code: "en", name: "English" },
+  { code: "hi", name: "हिंदी" },
+  { code: "bn", name: "বাংলা" },
+  { code: "mr", name: "मराठी" },
+  { code: "ta", name: "தமிழ்" },
+  { code: "te", name: "తెలుగు" },
+  { code: "gu", name: "ગુજરાતી" },
+  { code: "ur", name: "اردو" },
+  { code: "pa", name: "ਪੰਜਾਬੀ" },
+  { code: "kn", name: "ಕನ್ನಡ" },
+  { code: "or", name: "ଓଡିଆ" },
+  { code: "ml", name: "മലയാളം" },
 ];
+
+export const locales = ['en', 'hi', 'bn', 'mr', 'ta', 'te', 'gu', 'ur', 'pa', 'kn', 'or', 'ml']
+
 
 export const activeFilterType = {
   pending: "pending"

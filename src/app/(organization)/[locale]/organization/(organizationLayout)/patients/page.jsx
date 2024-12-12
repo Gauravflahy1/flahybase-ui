@@ -3,7 +3,6 @@ import { useCallback, useEffect, useState } from "react";
 import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
-import { labPatients } from "@/actions/userLogin/checkLoginType";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import debounce from "@/utils/debounce";
