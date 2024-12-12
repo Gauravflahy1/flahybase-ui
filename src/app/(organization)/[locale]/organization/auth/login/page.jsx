@@ -28,6 +28,15 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
   const { setAuthData } = useAppContext();
   const responseTranslation = useTranslations("responses");
+  const [imageLoaded, setImageLoaded] = useState(false);
+
+  useEffect(() => {
+    handleImageLoad()
+  }, [imageLoaded]);
+
+  const handleImageLoad = () => {
+    setImageLoaded(true);
+  };
 
   // Form validation schema
   const validationSchema = Yup.object({
@@ -96,6 +105,14 @@ export default function LoginPage() {
 
   // Prevent rendering if the user is logged in
   if (getCookieInClient(localstorageKeys.userType)) return null;
+
+  //show loading until background image on auth pages not loaded
+  if (!imageLoaded) {
+    return <div className="flex min-h-screen items-center justify-center bg-gray-100 gap-5">
+      <CircularProgressLoader color="green" />
+      <span>Loading...</span>
+    </div>
+  }
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[url('/images/auth-bg.svg')] bg-cover bg-center bg-no-repeat py-3">

@@ -25,6 +25,15 @@ export default function LoginPage() {
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const { setAuthData } = useAppContext();
+  const [imageLoaded, setImageLoaded] = useState(false);
+
+  useEffect(() => {
+    handleImageLoad()
+  }, [imageLoaded]);
+
+  const handleImageLoad = () => {
+    setImageLoaded(true);
+  };
 
   const validationSchema = Yup.object({
     email: Yup.string()
@@ -88,6 +97,14 @@ export default function LoginPage() {
   }, [router]);
 
   if (getCookieInClient(localstorageKeys.userType)) return null;
+
+  //show loading until background image on auth pages not loaded
+  if (!imageLoaded) {
+    return <div className="flex min-h-screen items-center justify-center bg-gray-100 gap-5">
+      <CircularProgressLoader color="green" />
+      <span>Loading...</span>
+    </div>
+  }
 
   return (
     <div className='flex min-h-screen items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>
