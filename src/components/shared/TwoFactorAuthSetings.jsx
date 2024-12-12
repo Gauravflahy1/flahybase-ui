@@ -55,12 +55,6 @@ export default function TwoFactorAuthSettings() {
           </div>
         </div>
       </div>
-      <Switch
-        checked={twoFactorEnabled}
-        onClick={handleToggle2FA}
-        aria-label="Toggle two-factor authentication"
-        isLoading={isLoading}
-      />
     </div>
   );
 }
