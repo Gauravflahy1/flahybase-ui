@@ -148,6 +148,7 @@
     "date": "ତାରିଖ",
     "customerFlahyID": "ଗ୍ରାହକ/ଫ୍ଲାହି ID",
     "specimenID": "ନମୁନା ID",
+    "reportId": "ରିପୋର୍ଟ ଆଇଡି",
     "action": "କାର୍ଯ୍ୟ"
   }
 },
@@ -252,7 +253,8 @@
     "phoneNo": "ଫୋନ୍ ନମ୍ବର",
     "enterContact": "ଫୋନ୍ ନମ୍ବର ଦାଖଲ କରନ୍ତୁ",
     "firstName": "ପ୍ରଥମ ନାମ",
-    "middleName": "ମଧ୍ୟମ ନାମ",
+    "middleName":"ମଧ୍ୟମ ନାମ {ବ al କଳ୍ପିକ}",
+    "optional":"(ଇଚ୍ଛାଧୀନ)",
     "lastName": "ଅନ୍ତିମ ନାମ",
     "selectGender": "ଲିଙ୍ଗ",
     "dob": "ଜନ୍ମତାରିଖ",
@@ -297,7 +299,8 @@
     "form": {
       "labels": {
         "firstName": "ପ୍ରଥମ ନାମ",
-        "middleName": "ମଧ୍ୟମ ନାମ",
+        "middleName":"ମଧ୍ୟମ ନାମ {ବ al କଳ୍ପିକ}",
+        "optional":"(ଇଚ୍ଛାଧୀନ)",
         "lastName": "ଅନ୍ତିମ ନାମ",
         "email": "ଇମେଲ୍",
         "phone": "ଫୋନ୍ ନମ୍ବର",
@@ -427,7 +430,15 @@
     "fileSizeExceeds": "ଫାଇଲ୍ ସାଇଜ୍ {imageSize}MB ଠାରୁ ଅଧିକ ଅଟେ। ଦୟାକରି ଛୋଟ ଫାଇଲ୍ ଅପଲୋଡ୍ କରନ୍ତୁ।",
     "fileMaxSize": "ଫାଇଲ୍ ମାକ୍ସ ସୀମା {imageSize}MB",
     "fileSupported":"ସମର୍ଥିତ ଫାଇଲ୍ ଫର୍ମାଟ୍: DCM, PDF, PNG, JPEG, ଏବଂ JPG |",
-    "verify":"ଯାଞ୍ଚ କରନ୍ତୁ |"
+    "verify":"ଯାଞ୍ଚ କରନ୍ତୁ |",
+    "enterPassword":"ଦୟାକରି ଆପଣଙ୍କର ପାସୱାର୍ଡ ପ୍ରବେଶ କରନ୍ତୁ |",
+  "loginWithOtp":"OTP ସହିତ ଲଗ୍ଇନ୍ କରନ୍ତୁ |",
+  "or":"କିମ୍ବା",
+  "enterVerificationCode":"ଦୟାକରି ଆପଣଙ୍କର ଫୋନ୍ ନମ୍ବରକୁ ପଠାଯାଇଥିବା ଯାଞ୍ଚ କୋଡ୍ ପ୍ରବେଶ କରନ୍ତୁ |",
+  "resendOtp":"OTP ପଠାନ୍ତୁ |",
+  "otpSent": "ଆପଣଙ୍କ ନମନିକୃତ ନମ୍ବରକୁ OTP ପଠାଯାଇଛି।",
+  "myAccount": "ମୋର ଖାତା",
+  "flahyRecovery": "ଫ୍ଲାହି ପୁନରୁଦ୍ଧାର ରିପୋର୍ଟ"
   },
  "LAB": {
   "COMMON": {},
@@ -488,7 +499,8 @@
     "sourceID": "ସରୋତ ID (ବିକଳ୍ପ)",
     "cancerType": "କ୍ୟାନସର ପ୍ରକାର",
     "firstName": "ପ୍ରଥମ ନାମ",
-    "middleName": "ମଧ୍ୟମ ନାମ",
+    "middleName":"ମଧ୍ୟମ ନାମ {ବ al କଳ୍ପିକ}",
+    "optional":"(ଇଚ୍ଛାଧୀନ)",
     "lastName": "ଶେଷ ନାମ",
     "email": "ଇମେଲ୍",
     "gender": "ଲିଙ୍ଗ",

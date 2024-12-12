@@ -9,12 +9,16 @@ import * as Yup from "yup";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import eyeClosedIcon from "@/ui/icons/eyeClosedIcon.svg";
 import eyeOpenIcon from "@/ui/icons/eyeOpenIcon.svg";
-import { getCookieInClient, setCookieInClient } from "@/utils/functions/getCookieInClient";
+import {
+  getCookieInClient,
+  setCookieInClient,
+} from "@/utils/functions/getCookieInClient";
 import { useRouter } from "next/navigation";
 import { labRoutes } from "@/utils/routes";
 import { useTranslations } from "next-intl";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { useAppContext } from "@/context";
+import { localstorageKeys } from "@/utils/constants";
 
 export default function LoginPage() {
   const t = useTranslations("AdminLogin");
@@ -22,7 +26,7 @@ export default function LoginPage() {
   const [passwordVisible, setPasswordVisible] = useState(false); // State for toggling password visibility
   const router = useRouter(); // Router instance for navigation
   const [isLoading, setIsLoading] = useState(false);
-  const {setAuthData} = useAppContext();
+  const { setAuthData } = useAppContext();
   const responseTranslation = useTranslations("responses");
 
   // Form validation schema
@@ -48,7 +52,7 @@ export default function LoginPage() {
     },
     validationSchema,
     onSubmit: async (values) => {
-      setIsLoading(true)
+      setIsLoading(true);
       try {
         const { email, password } = values;
         const data = await login(email, password, "lab");
@@ -63,33 +67,35 @@ export default function LoginPage() {
           setCookieInClient("auth_token", data.token);
           setCookieInClient("user_type", "organization");
           setCookieInClient("user", JSON.stringify(data.user));
-          toast.success(data.message || `${responseTranslation("success.verifySuccesful")}`);
+          toast.success(
+            data.message || `${responseTranslation("success.verifySuccesful")}`
+          );
           router.replace(labRoutes.dashboard);
-        } else{
+        } else {
           setAuthData({
             authSecret: data.authSecret,
             qrCodeDataUrl: data.qrCodeDataUrl,
-            email: email
-          })
+            email: email,
+          });
           router.replace(labRoutes.verify2fa);
         }
       } catch (err) {
         toast.error(err.message || "Something went wrong"); // Show error notification
       } finally {
-        setIsLoading(false)
+        setIsLoading(false);
       }
     },
   });
 
   // Redirect if the user is already logged in
   useEffect(() => {
-    if (!getCookieInClient("user_type")) {
+    if (!getCookieInClient(localstorageKeys.userType)) {
       router.replace(labRoutes.login);
     }
   }, [router]);
 
   // Prevent rendering if the user is logged in
-  if (getCookieInClient("user_type")) return null;
+  if (getCookieInClient(localstorageKeys.userType)) return null;
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[url('/images/auth-bg.svg')] bg-cover bg-center bg-no-repeat py-3">
@@ -106,7 +112,9 @@ export default function LoginPage() {
         </div>
 
         {/* Welcome Header */}
-        <h2 className="text-3xl font-semibold mb-2">{lab_t("LOGIN.WELCOME")}</h2>
+        <h2 className="text-3xl font-semibold mb-2">
+          {lab_t("LOGIN.WELCOME")}
+        </h2>
         <p className="text-sm text-textGray mb-6">
           {lab_t("LOGIN.LOGIN_TO_LAB_TEXT")}
         </p>
@@ -171,7 +179,11 @@ export default function LoginPage() {
               disabled={isLoading || !formik.isValid}
               className="w-full sm:min-w-[172px] bg-green-600 text-white py-2 rounded-lg"
             >
-              {isLoading ? <CircularProgressLoader /> : `${t("loginButtonText")}`}
+              {isLoading ? (
+                <CircularProgressLoader />
+              ) : (
+                `${t("loginButtonText")}`
+              )}
             </PrimaryButton>
           </div>
         </form>

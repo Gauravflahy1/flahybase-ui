@@ -9,7 +9,7 @@ import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 import { useTranslations } from "next-intl";
-import { imageMaxSize } from "@/utils/constants";
+import { imageMaxSize, localstorageKeys } from "@/utils/constants";
 
 export default function UploadReport() {
   //hooks
@@ -50,7 +50,9 @@ export default function UploadReport() {
             method: "POST",
             body: formData,
             headers: {
-              Authorization: `Bearer ${getCookieInClient("auth_token")}`,
+              Authorization: `Bearer ${getCookieInClient(
+                localstorageKeys.token
+              )}`,
             },
           }
         )

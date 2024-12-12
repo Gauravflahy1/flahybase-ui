@@ -146,6 +146,7 @@
       "date": "Date",
       "customerFlahyID": "Customer/Flahy ID",
       "specimenID": "Specimen ID",
+      "reportId": "Report ID",
       "action": "Action"
     }
   },
@@ -248,7 +249,8 @@
     "phoneNo": "Phone No.",
     "enterContact": "Phone Number",
     "firstName": "First Name",
-    "middleName": "Middle Name (Optional)",
+    "middleName": "Middle Name {optional}",
+    "optional":"(Optional)",
     "lastName": "Last Name",
     "selectGender": "Gender",
     "dob": "Date of Birth",
@@ -293,7 +295,8 @@
     "form": {
       "labels": {
         "firstName": "First Name",
-        "middleName": "Middle Name (Optional)",
+        "middleName": "Middle Name {optional}",
+        "optional":"(Optional)",
         "lastName": "Last Name",
         "email": "Email",
         "phone": "Phone No.",
@@ -423,7 +426,15 @@
     "fileSizeExceeds":" File size exceeds {imageSize}MB. please upload a smaller file.",
     "fileMaxSize":"File max limit is {imageSize}MB",
     "fileSupported":"Supported file formats: DCM, PDF, PNG, JPEG, and JPG.",
-    "verify":"Verify"
+    "verify":"Verify",
+    "enterPassword":"Please enter your Password",
+    "loginWithOtp":"Login with OTP",
+    "or":"or",
+    "enterVerificationCode":"Please enter the verification code sent to your Phone Number",
+    "resendOtp":"Resend OTP",
+    "otpSent":"OTP sent to your registered number.",
+    "myAccount":"My Account",
+    "flahyRecovery":"Flahy recovery Reports"
   },
   "LAB": {
     "COMMON": {},
@@ -484,7 +495,8 @@
       "sourceID":"Source ID (Optional)",
       "cancerType":"Cancer Type",
       "firstName":"First Name",
-      "middleName":"Middle Name (Optional)",
+      "middleName":"Middle Name {optional}",
+      "optional":"(Optional)",
       "lastName":"Last Name",
       "email":"Email",
       "gender":"Gender",

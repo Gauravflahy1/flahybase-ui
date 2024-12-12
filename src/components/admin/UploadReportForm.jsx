@@ -23,6 +23,7 @@ import { isValidNumber, noSpacesRegex } from "@/utils/regex";
 import dayjs from "dayjs";
 import { usePathname, useRouter } from "next/navigation";
 import { adminRoutes } from "@/utils/routes";
+import { getValidPayload } from "@/utils";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -138,6 +139,13 @@ export default function UploadTestReportForm({
     specimenId: Yup.string()
       .trim()
       .required(`${t("validation.specimenId")}`),
+      first_name: Yup.string()
+      .max(50)
+      .matches(noSpacesRegex, `${t("validation.invalid.firstName")}`)
+      .required(`${t("validation.firstName")}`),
+      contact: Yup.string()
+      .matches(/^\d{10}$/, `${t("validation.contact.valid")}`)
+      .required(`${t("validation.contact.valid")}`),
     // File validation schema
     file: Yup.array()
       .min(1, `${t("validation.files.min")}`)
@@ -254,7 +262,7 @@ export default function UploadTestReportForm({
     }
   };
   const updateReport = async (values) => {
-    const {email, contact, ...filterValues} = values
+    const {file, email, contact, ...filterValues} = values
     const payload = {
       ...filterValues,
       ...(email !== userData.email && { email }), 
@@ -275,7 +283,7 @@ export default function UploadTestReportForm({
         `${adminApiRoutes.userUpdate}/${userData.user_id}`,
         {
           method: "PUT",
-          body: JSON.stringify(payload),
+          body: JSON.stringify(getValidPayload(payload)),
         }
       );
       if (response.errors || !response.ok) {
@@ -445,7 +453,7 @@ export default function UploadTestReportForm({
                 : `grid grid-cols-1 md:grid-cols-3 gap-4 aaa`
             }
           >
-            <div className="col-span-2">
+            <div className="col-span-1 md:col-span-2">
               <InputField
                 name="specimenId"
                 label={t("specimenId")}
@@ -559,6 +567,7 @@ export default function UploadTestReportForm({
               <InputField
                 name="first_name"
                 label={t("firstName")}
+                maxLength={50}
                 disabled={lookupFields}
                 placeholder={t("firstName")}
                 type="text"
@@ -576,8 +585,11 @@ export default function UploadTestReportForm({
             <div>
               <InputField
                 name="middle_name"
-                label={t("middleName")}
-                placeholder={t("middleName")}
+                maxLength={50}
+                label={t.rich("middleName", {
+                  optional: <span className="text:sm font-light">{t("optional")}</span>,
+                })}
+                placeholder={t("middleName",{optional: ''})}
                 disabled={lookupFields}
                 value={personalInfoFormik.values.middle_name}
                 onChange={personalInfoFormik.handleChange}
@@ -597,6 +609,7 @@ export default function UploadTestReportForm({
                 label={t("lastName")}
                 placeholder={t("lastName")}
                 type="text"
+                maxLength={50}
                 disabled={lookupFields}
                 value={personalInfoFormik.values.last_name}
                 onChange={personalInfoFormik.handleChange}

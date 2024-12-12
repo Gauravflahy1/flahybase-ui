@@ -2,11 +2,10 @@
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
-import Image from "next/image";
 import { useState } from "react";
 import { login } from "@/actions/userLogin/login";
-import { loginType } from "@/utils/constants";
-import { useRouter, useSearchParams } from "next/navigation";
+import { localstorageKeys, loginType } from "@/utils/constants";
+import { useRouter } from "next/navigation";
 import { verifyNumber } from "@/actions/userLogin/verifyNumber";
 import {
   getCookieInClient,
@@ -19,13 +18,10 @@ import { useTranslations } from "next-intl";
 
 export default function OTPVerification() {
   const t = useTranslations();
-  const loggedInUser = JSON.parse(getCookieInClient("user"));
-  const userId = getCookieInClient("login_user_id") || null;
-  const currentYear = new Date().getFullYear();
+  const loggedInUser = JSON.parse(getCookieInClient(localstorageKeys.user));
+  const userId = getCookieInClient(localstorageKeys.loginUserId) || null;
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
-  const searchParams = useSearchParams();
-  const username = searchParams.get("username");
   const router = useRouter();
   const formik = useFormik({
     initialValues: {
@@ -88,7 +84,7 @@ export default function OTPVerification() {
   return (
     <>
       <p className="text-sm text-textGray mb-6 ">
-        Please enter the verification code sent to your Phone Number
+        {t("patientModule.enterVerificationCode")}
       </p>
       {error && <p className="text-sm text-red-500 mb-4 ">{error}</p>}
       <form onSubmit={formik.handleSubmit}>
@@ -111,7 +107,7 @@ export default function OTPVerification() {
           onClick={(e) => handleResenOtp(e)}
           className="text-right text-sm text-blue-600 cursor-pointer py-4"
         >
-          Resend OTP
+          {t("patientModule.resendOtp")}
         </p>
         <div className="flex justify-between items-center">
           <PrimaryButton
@@ -124,7 +120,7 @@ export default function OTPVerification() {
                 <CircularProgressLoader />
               </>
             ) : (
-              "Login"
+              t("AdminLogin.loginButtonText")
             )}
           </PrimaryButton>
         </div>

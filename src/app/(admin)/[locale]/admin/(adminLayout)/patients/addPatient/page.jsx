@@ -13,6 +13,7 @@ import Image from "next/image";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import { adminRoutes } from "@/utils/routes";
 import { isValidNumber, noSpacesRegex } from "@/utils/regex";
+import InputField from "@/ui/form/InputField";
 const AddNewPatient = () => {
   const t = useTranslations("adminAddNewPatient");
   const responseTranslation = useTranslations("responses");
@@ -127,9 +128,10 @@ const AddNewPatient = () => {
             >
               {t("form.labels.firstName")}
             </label>
-            <input
+            <InputField
               type="text"
               id="first_name"
+              maxLength={50}
               {...formik.getFieldProps("first_name")}
               placeholder={t("form.placeholders.firstName")}
               className={` ${formik.touched.first_name && formik.errors.first_name
@@ -148,11 +150,14 @@ const AddNewPatient = () => {
               htmlFor="middle_name"
               className="block text-sm font-medium text-lightBlack pb-2"
             >
-              {t("form.labels.middleName")}
+              {t.rich("form.labels.middleName", {
+                  optional: <span className="text:sm font-light">{t("form.labels.optional")}</span>,
+                })}
             </label>
-            <input
+            <InputField
               type="text"
               id="middle_name"
+              maxLength={50}
               {...formik.getFieldProps("middle_name")}
               placeholder={t("form.placeholders.middleName")}
               className="font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none"
@@ -162,12 +167,13 @@ const AddNewPatient = () => {
             <label
               htmlFor="last_name"
               className="block text-sm font-medium text-lightBlack pb-2"
-            >
+              >
               {t("form.labels.lastName")}
             </label>
-            <input
+            <InputField
               type="text"
               id="last_name"
+              maxLength={50}
               {...formik.getFieldProps("last_name")}
               placeholder={t("form.placeholders.lastName")}
               className={` ${formik.touched.last_name && formik.errors.last_name
@@ -188,7 +194,7 @@ const AddNewPatient = () => {
             >
               {t("form.labels.email")}
             </label>
-            <input
+            <InputField
               type="email"
               id="email"
               {...formik.getFieldProps("email")}
@@ -212,7 +218,7 @@ const AddNewPatient = () => {
             >
               {t("form.labels.phone")}
             </label>
-            <input
+            <InputField
               type="tel"
               id="contact"
               {...formik.getFieldProps("contact")}
@@ -238,7 +244,7 @@ const AddNewPatient = () => {
             >
               {t("form.labels.dob")}
             </label>
-            <input
+            <InputField
               type="date"
               id="date_of_birth"
               {...formik.getFieldProps("date_of_birth")}

@@ -145,6 +145,7 @@
     "date": "ತಾರೀಕು",
     "customerFlahyID": "ಗ್ರಾಹಕ/ಫ್ಲಾಹಿ ಐಡಿ",
     "specimenID": "ಮಾದರಿ ಐಡಿ",
+    "reportId": "ರಿಪೋರ್ಟ್ ಐಡಿ",
     "action": "ಕ್ರಿಯಾ"
   }
 },
@@ -248,7 +249,8 @@
   "phoneNo": "ಫೋನ್ ನಂಬರ್",
   "enterContact": "ಫೋನ್ ನಂಬರ್ ನಮೂದಿಸಿ",
   "firstName": "ಮೊದಲ ಹೆಸರು",
-  "middleName": "ಮಧ್ಯ ಹೆಸರು",
+  "middleName":"ಮಧ್ಯದ ಹೆಸರು {optional}",
+    "optional":"(ಐಚ್ಛಿಕ)",
   "lastName": "ಅಂತಿಮ ಹೆಸರು",
   "selectGender": "ಲಿಂಗವನ್ನು ಆಯ್ಕೆ ಮಾಡಿ",
   "dob": "ಜನ್ಮ ದಿನಾಂಕ",
@@ -293,7 +295,8 @@
   "form": {
     "labels": {
       "firstName": "ಮೊದಲ ಹೆಸರು",
-      "middleName": "ಮಧ್ಯ ಹೆಸರು",
+      "middleName":"ಮಧ್ಯದ ಹೆಸರು {optional}",
+      "optional":"(ಐಚ್ಛಿಕ)",
       "lastName": "ಅಂತಿಮ ಹೆಸರು",
       "email": "ಇಮೇಲ್",
       "phone": "ಫೋನ್ ನಂಬರ್",
@@ -422,7 +425,15 @@
   "fileSizeExceeds": "ಫೈಲ್ ಗಾತ್ರ {imageSize}MB ನಿಂದ ಹೆಚ್ಚಿದೆ. ದಯವಿಟ್ಟು ಚಿಕ್ಕ ಫೈಲ್ ಅನ್ನು ಅಪ್ಲೋಡ್ ಮಾಡಿ",
   "fileMaxSize": "ಫೈಲ್ ಗಾತ್ರದ ಗರಿಷ್ಠ ಮಿತಿ {imageSize}MB ಆಗಿದೆ",
     "fileSupported":"ಬೆಂಬಲಿತ ಫೈಲ್ ಫಾರ್ಮ್ಯಾಟ್‌ಗಳು: DCM, PDF, PNG, JPEG ಮತ್ತು JPG.",
-    "verify":"ಪರಿಶೀಲಿಸಿ"
+    "verify":"ಪರಿಶೀಲಿಸಿ",
+    "enterPassword":"ದಯವಿಟ್ಟು ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ",
+  "loginWithOtp":"OTP ಯೊಂದಿಗೆ ಲಾಗಿನ್ ಮಾಡಿ",
+  "or":"ಅಥವಾ",
+  "enterVerificationCode":"ದಯವಿಟ್ಟು ನಿಮ್ಮ ಫೋನ್ ಸಂಖ್ಯೆಗೆ ಕಳುಹಿಸಲಾದ ಪರಿಶೀಲನಾ ಕೋಡ್ ಅನ್ನು ನಮೂದಿಸಿ",
+  "resendOtp":"OTP ಅನ್ನು ಮರುಕಳುಹಿಸಿ",
+  "otpSent": "ನಿಮ್ಮ ನೋಂದಾಯಿತ ಸಂಖ್ಯೆಗೆ OTP ಕಳುಹಿಸಲಾಗಿದೆ.",
+  "myAccount": "ನನ್ನ ಖಾತೆ",
+  "flahyRecovery": "ಫ್ಲಾಹಿ ರಿಕವರಿ ವರದಿಗಳು"
 }
 ,
 
@@ -485,7 +496,8 @@
     "sourceID": "ಮೂಲ ಐಡಿ (ಐಚ್ಛಿಕ)",
     "cancerType": "ಕ್ಯಾಂಸರಿನ ಪ್ರಕಾರ",
     "firstName": "ಮೊದಲ ಹೆಸರು",
-    "middleName": "ಮಧ್ಯ ಹೆಸರು",
+    "middleName":"ಮಧ್ಯದ ಹೆಸರು {optional}",
+    "optional":"(ಐಚ್ಛಿಕ)",
     "lastName": "ಕಳೆದ ಹೆಸರು",
     "email": "ಇಮೇಲ್",
     "gender": "ಲಿಂಗ",

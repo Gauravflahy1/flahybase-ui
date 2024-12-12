@@ -146,6 +146,7 @@
     "date": "तारीख",
     "customerFlahyID": "ग्राहक/फ्लाही आयडी",
     "specimenID": "नमुना आयडी",
+    "reportId": "रिपोर्ट आयडी",
     "action": "कृती"
   }
 },
@@ -250,7 +251,8 @@
   "phoneNo": "फोन नंबर",
   "enterContact": "फोन नंबर प्रविष्ट करा",
   "firstName": "पहिले नाव",
-  "middleName": "मधले नाव",
+  "middleName":"मधले नाव {optional}",
+  "optional":"(वैकल्पिक)",
   "lastName": "आखिरी नाव",
   "selectGender": "लिंग निवडा",
   "dob": "जन्म तारीख",
@@ -295,7 +297,8 @@
   "form": {
     "labels": {
       "firstName": "पहिले नाव",
-      "middleName": "मधले नाव",
+      "middleName":"मधले नाव {optional}",
+      "optional":"(वैकल्पिक)",
       "lastName": "आखिरी नाव",
       "email": "ईमेल",
       "phone": "फोन नंबर",
@@ -424,7 +427,15 @@
   "fileSizeExceeds": "फाइल आकार {imageSize}MB पेक्षा जास्त आहे. कृपया एक लहान फाइल अपलोड करा.",
   "fileMaxSize": "फाइलची कमाल मर्यादा {imageSize}MB आहे",
     "fileSupported":"समर्थित फाइल स्वरूप: DCM, PDF, PNG, JPEG आणि JPG.",
-    "verify":"सत्यापित करा"
+    "verify":"सत्यापित करा",
+    "enterPassword":"कृपया तुमचा पासवर्ड टाका",
+  "loginWithOtp":"OTP ने लॉगिन करा",
+  "or":"किंवा",
+  "enterVerificationCode":"कृपया तुमच्या फोन नंबरवर पाठवलेला पडताळणी कोड एंटर करा",
+  "resendOtp":"OTP पुन्हा पाठवा",
+  "otpSent": "तुमच्या नोंदणीकृत क्रमांकावर OTP पाठवला आहे.",
+  "myAccount": "माझे खाते",
+  "flahyRecovery": "फ्लाही पुनर्प्राप्ती अहवाल"
 }
 ,
   "LAB": {
@@ -486,7 +497,8 @@
     "sourceID": "स्रोत आयडी (ऐच्छिक)",
     "cancerType": "कॅन्सर प्रकार",
     "firstName": "पहिला नाव",
-    "middleName": "मधले नाव",
+    "middleName":"मधले नाव {optional}",
+    "optional":"(वैकल्पिक)",
     "lastName": "आखिरी नाव",
     "email": "ईमेल",
     "gender": "लिंग",

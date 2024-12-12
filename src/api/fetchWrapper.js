@@ -1,7 +1,10 @@
+'use server'
 import { getServerCookie } from "@/actions/setEncryptedCookie";
+import { localstorageKeys } from "@/utils/constants";
 import { decryptData } from "@/utils/functions/encryption";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { handleLogout } from "@/utils/functions/helperFunctions";
+import { getLocale } from "next-intl/server";
 import { toast } from "react-toastify";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -9,10 +12,11 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 const fetchWrapper = async (url, options = {}) => {
   const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
   const fullUrl = `${API_BASE_URL}${url}`;
+  const locale = await getLocale();
 
   // Get the authToken from cookies
-  const authTokenCookie = getCookieInClient("auth_token");
-  const serverAuthToken = await getServerCookie("auth_token");
+  const authTokenCookie = getCookieInClient(localstorageKeys.token);
+  const serverAuthToken = await getServerCookie(localstorageKeys.token);
   const decodedEncryptedToken = decodeURIComponent(authTokenCookie);
   const authToken =
     decodedEncryptedToken && applicationEnvironment === "production"
@@ -28,6 +32,7 @@ const fetchWrapper = async (url, options = {}) => {
     method: "GET", // Default method
     headers: {
       "Content-Type": "application/json",
+      "Accept-Language": locale,
       // Add authToken if available
       ...(authToken
         ? { Authorization: `Bearer ${authToken}` }

@@ -18,6 +18,7 @@ import debounce from "@/utils/debounce";
 import FilterIcon from "@/components/shared/Filter";
 import SelectFilter from "@/ui/form/SelectFilter";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
+import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 
 export default function AllPatientsReport() {
   const t = useTranslations("AdminReports");
@@ -39,6 +40,8 @@ export default function AllPatientsReport() {
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
   const weeklyFilterDropDownData = weekFilterData(selectT);
   const filterReportData = filterReport(selectT);
+  const [loadingPendingReport, setLoadingPendingReport] = useState(false);
+
 
   useEffect(() => {
     setIsClient(true);
@@ -127,7 +130,7 @@ export default function AllPatientsReport() {
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: `Report ID`,
+      Header: `${reportColumnst("reportId")}`,
       accessor: "report_id",
       Cell: ({ value }) => value || "--",
     },
@@ -196,6 +199,7 @@ export default function AllPatientsReport() {
       const response = await downloadWrapper(
         `${adminApiRoutes.downloadReport}/${path.id}`
       );
+
       const blob = await response.blob();
 
       // Step 2: Create a file from the Blob
@@ -222,12 +226,14 @@ export default function AllPatientsReport() {
   };
 
   const handleExportReport = async () => {
+    setLoadingPendingReport(true)
+    const { start, end } = JSON.parse(selectedFilter);
     try {
       const response = await downloadWrapper(
-        `${adminApiRoutes.exportReports}`
+        `${adminApiRoutes.exportReports}?from=${start}&to=${end}`
       );
-      const data =  await response.json()
-      if (data.message) {
+      if (!response.ok) {
+        const data = await response.json()
         toast.error(data.message || responseTranslation("error.failedDownloadReport"))
         return
       }
@@ -236,6 +242,9 @@ export default function AllPatientsReport() {
       downloadBlob(blob, 'pending_reports');
     } catch (error) {
       toast.error(error.message || responseTranslation("error.failedDownloadReport"));
+    }
+    finally {
+      setLoadingPendingReport(false)
     }
   };
 
@@ -268,9 +277,9 @@ export default function AllPatientsReport() {
 
             </div>
             <div className="flex gap-2">
-              {reportFilter == activeFilterType[reportFilter] && 
-                <PrimaryButton onClick={handleExportReport} >
-                  <div className="flex gap-2">
+              {reportFilter == activeFilterType[reportFilter] &&
+                <PrimaryButton disabled={loadingPendingReport} onClick={handleExportReport} >
+                  {loadingPendingReport ? <CircularProgressLoader /> : <div className="flex gap-2">
                     <Image
                       src='/images/download-report-icon.svg'
                       width={20}
@@ -279,9 +288,9 @@ export default function AllPatientsReport() {
                     <div>
                       {t('allPendingReport')}
                     </div>
-                  </div>
+                  </div>}
                 </PrimaryButton>
-}
+              }
               <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 pe-5 max-w-[280px] w-full">
                 <Image
                   src="/images/search.svg"
