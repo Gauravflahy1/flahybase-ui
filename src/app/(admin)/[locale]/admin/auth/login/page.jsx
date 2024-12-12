@@ -10,14 +10,10 @@ import eyeClosedIcon from "@/ui/icons/eyeClosedIcon.svg";
 import eyeOpenIcon from "@/ui/icons/eyeOpenIcon.svg";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { useRouter } from "next/navigation";
-import {
-  getCookieInClient,
-  setCookieInClient,
-} from "@/utils/functions/getCookieInClient";
+import { getCookieInClient, setCookieInClient } from "@/utils/functions/getCookieInClient";
 import { useTranslations } from "next-intl";
 import { adminRoutes } from "@/utils/routes";
 import { useAppContext } from "@/context";
-import { localstorageKeys } from "@/utils/constants";
 
 export default function LoginPage() {
   const t = useTranslations("AdminLogin");
@@ -61,16 +57,14 @@ export default function LoginPage() {
           setCookieInClient("auth_token", data.token);
           setCookieInClient("user_type", "admin");
           setCookieInClient("user", JSON.stringify(data.user));
-          toast.success(
-            data.message || `${responseTranslation("success.verifySuccesful")}`
-          );
+          toast.success(data.message || `${responseTranslation("success.verifySuccesful")}`);
           router.replace(adminRoutes.dashboard);
         } else {
           setAuthData({
             authSecret: data.authSecret,
             qrCodeDataUrl: data.qrCodeDataUrl,
-            email: email,
-          });
+            email: email
+          })
           router.replace(adminRoutes.verify2fa);
         }
       } catch (err) {
@@ -82,12 +76,12 @@ export default function LoginPage() {
   });
 
   useEffect(() => {
-    if (!getCookieInClient(localstorageKeys.userType)) {
+    if (!getCookieInClient("user_type")) {
       router.replace(adminRoutes.login);
     }
   }, [router]);
 
-  if (getCookieInClient(localstorageKeys.userType)) return null;
+  if (getCookieInClient("user_type")) return null;
 
   return (
     <div className='flex min-h-screen items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>
@@ -167,6 +161,10 @@ export default function LoginPage() {
           </PrimaryButton>
         </form>
       </div>
+
+      {/* <footer className='absolute bottom-4 w-full text-center text-white text-sm'>
+        {currentYear} © Flahybase. All Rights Reserved
+      </footer> */}
     </div>
   );
 }
