@@ -234,7 +234,7 @@ export default function UploadTestReportForm({
       formData.append("last_name", filterValues.last_name);
       filterValues.middle_name &&
         formData.append("middle_name", filterValues.middle_name);
-      formData.append("push_notification", false);
+      formData.append("push_notification", pushNotification);
       formData.append("cancer_id", cancerId);
       if (loadingSave) {
         setLoadingNotify(true);
@@ -271,23 +271,8 @@ export default function UploadTestReportForm({
       setLoadingNotify(false);
     }
   };
-  const updateReport = async (values) => {
-    const { file, email, contact, ...filterValues } = values
-    const payload = {
-      ...filterValues,
-      ...(email !== userData.email && { email }),
-      ...(contact !== userData.contact && { contact })
-    };
-    //check the imageMaxSize of image/pdf
-    if (files[0]?.size > imageMaxSize * 1024 * 1024) {
-      toast.error(responseT("error.fileSizeExceeds", { imageMaxSize }));
-      return;
-    }
-    if (loadingSave) {
-      setLoadingNotify(true);
-    } else {
-      setLoading(true);
-    }
+
+  const updateUserDetails =async(payload) =>{
     try {
       const response = await fetchWrapper(
         `${adminApiRoutes.userUpdate}/${userData.user_id}`,
@@ -305,6 +290,56 @@ export default function UploadTestReportForm({
     } catch (error) {
       toast.error(error || `${responseT("error.catchError")}`);
     }
+  }
+
+  const updateCancerType = async(payload) =>{
+    try {
+      const response = await fetchWrapper(
+        `${adminApiRoutes.updateSample}/${specimen.specimenId}`,
+        {
+          method: "PUT",
+          body: JSON.stringify(getValidPayload(payload)),
+        }
+      );
+      if (response.errors || !response.ok) {
+        toast.error(response.errors[0]?.message ?? responseT('error.catchError'));
+        setLoading(false)
+        setLoadingNotify(false)
+        return;
+      }
+    } catch (error) {
+      toast.error(error || `${responseT("error.catchError")}`);
+    }
+  }
+  
+  const updateReport = async (values) => {
+    
+    //check the imageMaxSize of image/pdf
+    if (files[0]?.size > imageMaxSize * 1024 * 1024) {
+      toast.error(responseT("error.fileSizeExceeds", { imageMaxSize }));
+      return;
+    }
+
+    const { cancerId,file, email, contact, ...filterValues } = values
+
+    const payload = {
+      ...filterValues,
+      ...(email !== userData.email && { email }),
+      ...(contact !== userData.contact && { contact })
+    };
+
+    const cancerTypePayload = {
+      ...(cancerId !== userData.cancerId && { cancer_id: cancerId })
+    };
+    if (loadingSave) {
+      setLoadingNotify(true);
+    } else {
+      setLoading(true);
+    }
+
+    await updateCancerType(cancerTypePayload)
+
+    await updateUserDetails(payload)
 
     try {
       const formdata = new FormData();
@@ -343,7 +378,6 @@ export default function UploadTestReportForm({
   const personalInfoFormik = useFormik({
     initialValues: {
       specimenId: specimen ? specimen?.specimenId : "",
-      push_notification: false,
     },
     validationSchema:
       lookupFields || disableInputs
