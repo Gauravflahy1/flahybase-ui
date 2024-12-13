@@ -5,6 +5,7 @@ import SecondaryButton from "@/ui/buttons/SecondaryButton";
 import Select from "@/ui/form/Select";
 import Image from "next/image";
 import {
+  defaultLocale,
   fileType,
   gender,
   imageMaxSize,
@@ -35,6 +36,7 @@ export default function UploadTestReportForm({
   const router = useRouter();
   const pathname = usePathname();
   const t = useTranslations("adminUploadReportForm");
+  const formT = useTranslations("adminAddNewPatient");
   const responseT = useTranslations("responses");
   const patientT = useTranslations("");
   const [files, setFiles] = useState([]);
@@ -50,6 +52,13 @@ export default function UploadTestReportForm({
   const [userData, setUserData] = useState({});
   const Authorization = `Bearer ${getCookieInClient("auth_token")}`;
   const deviceToken = `${getCookieInClient("deviceToken")}`;
+  const locale = getCookieInClient('NEXT_LOCALE') || defaultLocale
+
+  const translatedGenderOptions = gender.map((option) => ({
+    ...option,
+    label: formT(`form.genderOptions.${option.value}`),
+  }));
+
   useEffect(() => {
     const fetchSpecimen = async () => {
       try {
@@ -139,11 +148,11 @@ export default function UploadTestReportForm({
     specimenId: Yup.string()
       .trim()
       .required(`${t("validation.specimenId")}`),
-      first_name: Yup.string()
+    first_name: Yup.string()
       .max(50)
       .matches(noSpacesRegex, `${t("validation.invalid.firstName")}`)
       .required(`${t("validation.firstName")}`),
-      contact: Yup.string()
+    contact: Yup.string()
       .matches(/^\d{10}$/, `${t("validation.contact.valid")}`)
       .required(`${t("validation.contact.valid")}`),
     // File validation schema
@@ -238,6 +247,7 @@ export default function UploadTestReportForm({
         headers: {
           Authorization: `Bearer ${getCookieInClient(localstorageKeys.token)}`,
           "device-token": deviceToken || "",
+          "Accept-Language": locale,
         },
       })
         .then(async (res) => {
@@ -262,12 +272,12 @@ export default function UploadTestReportForm({
     }
   };
   const updateReport = async (values) => {
-    const {file, email, contact, ...filterValues} = values
+    const { file, email, contact, ...filterValues } = values
     const payload = {
       ...filterValues,
-      ...(email !== userData.email && { email }), 
-      ...(contact !== userData.contact && { contact }) 
-  };
+      ...(email !== userData.email && { email }),
+      ...(contact !== userData.contact && { contact })
+    };
     //check the imageMaxSize of image/pdf
     if (files[0]?.size > imageMaxSize * 1024 * 1024) {
       toast.error(responseT("error.fileSizeExceeds", { imageMaxSize }));
@@ -294,14 +304,14 @@ export default function UploadTestReportForm({
       }
     } catch (error) {
       toast.error(error || `${responseT("error.catchError")}`);
-    } 
+    }
 
     try {
       const formdata = new FormData();
       formdata.append("file", files[0]);
       formdata.append("report_type", REPORT_TYPE.onlyReport);
       formdata.append("push_notification", pushNotification);
-      
+
       const response = await fetch(
         `${API_BASE_URL}${adminApiRoutes.uploadReport}/${reportId}`,
         {
@@ -482,13 +492,13 @@ export default function UploadTestReportForm({
             )}
           </div>
           {/* divider */}
-          <div class="border-b border-gray-100 h-3 border-[#b4b2af]"></div>
           {personalInfoFormik.touched.specimenId &&
             personalInfoFormik.errors.specimenId && (
               <div className="text-red-500 text-xs font-medium !mt-1">
                 {personalInfoFormik.errors.specimenId}
               </div>
             )}
+          <div class="border-b border-gray-100 h-3 border-[#b4b2af]"></div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <Select
@@ -546,12 +556,11 @@ export default function UploadTestReportForm({
                       .replace(isValidNumber, "")
                       .slice(0, 10);
                   }}
-                  className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none  ${
-                    lookupFields
-                      ? 
+                  className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none  ${lookupFields
+                      ?
                       "bg-[#efefef] border-[#efefef] text-gray-300 cursor-not-allowed"
                       : "bg-white border-inputBorder cursor-pointer"
-                  }`}value={personalInfoFormik.values.contact}
+                    }`} value={personalInfoFormik.values.contact}
                   onChange={personalInfoFormik.handleChange}
                   onBlur={personalInfoFormik.handleBlur}
                 />
@@ -589,7 +598,7 @@ export default function UploadTestReportForm({
                 label={t.rich("middleName", {
                   optional: <span className="text:sm font-light">{t("optional")}</span>,
                 })}
-                placeholder={t("middleName",{optional: ''})}
+                placeholder={t("middleName", { optional: '' })}
                 disabled={lookupFields}
                 value={personalInfoFormik.values.middle_name}
                 onChange={personalInfoFormik.handleChange}
@@ -630,7 +639,7 @@ export default function UploadTestReportForm({
                 name="gender"
                 label={t("selectGender")}
                 disabled={lookupFields}
-                options={gender}
+                options={translatedGenderOptions}
                 value={personalInfoFormik.values.gender}
                 onChange={personalInfoFormik.handleChange}
                 onBlur={personalInfoFormik.handleBlur}
@@ -726,11 +735,10 @@ export default function UploadTestReportForm({
                 setPushNotification(false);
                 personalInfoFormik.handleSubmit();
               }}
-              className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${
-                lookupFields || loadingNotify || loading
+              className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingNotify || loading
                   ? "opacity-50 cursor-not-allowed"
                   : ""
-              }`}
+                }`}
             >
               {loading ? <CircularProgressLoader /> : t("save")}
             </button>
@@ -745,11 +753,10 @@ export default function UploadTestReportForm({
                 setPushNotification(true);
                 personalInfoFormik.handleSubmit();
               }}
-              className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${
-                lookupFields || loadingSave || loading
+              className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingSave || loading
                   ? "opacity-50 cursor-not-allowed"
                   : ""
-              }`}
+                }`}
             >
               {loadingNotify ? (
                 <CircularProgressLoader color="green" />

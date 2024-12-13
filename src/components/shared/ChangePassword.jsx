@@ -48,7 +48,9 @@ export default function ChangePassword() {
           // Reset form after successful update password
           toast.success(response.message);
           formik.resetForm();
-          handleLogout();
+          setTimeout(() => {
+            handleLogout();
+          }, 1000);
         }
 
         // Reset form

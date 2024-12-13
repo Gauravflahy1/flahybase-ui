@@ -100,7 +100,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
     try {
       // Ensure `flahyID` is valid
       if (!flahyID) {
-        throw new Error("Flahy ID is required for lookup.");
+        throw new Error(t("flahyIDError"));
       }
 
       // Await the `fetchWrapper` response
@@ -261,7 +261,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
               label={t.rich("middleName", {
                 optional: <span className="text:sm font-light">{t("optional")}</span>,
               })}
-              placeholder={t("middleName",{optional:''})}
+              placeholder={t("middleName", { optional: '' })}
               disabled={lookupFields}
               value={formik.values.middle_name}
               onChange={formik.handleChange}
