@@ -430,7 +430,15 @@
   "resendOtp":"OTP ફરીથી મોકલો",
   "otpSent": "તમારા નોંધાયેલ નંબર પર OTP મોકલવામાં આવ્યો છે.",
   "myAccount": "મારું એકાઉન્ટ",
-  "flahyRecovery": "ફ્લાહી રિકવરી રિપોર્ટ્સ"
+  "flahyRecovery": "ફ્લાહી રિકવરી રિપોર્ટ્સ",
+  "accountSettings": {
+    "name": "નામ",
+    "middleName": "મધ્ય નામ {optional}",
+    "optional": "(વૈકલ્પિક)",
+    "contact": "ફોન નંબર",
+    "gender": "લિંગ",
+    "dateOfBirth": "જન્મ તારીખ"
+  }
 }
 ,
 

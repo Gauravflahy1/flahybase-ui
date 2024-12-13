@@ -430,7 +430,15 @@
     "resendOtp":"OTP ஐ மீண்டும் அனுப்பவும்",
     "otpSent": "உங்கள் பதிவு செய்யப்பட்ட எண்ணிற்கு OTP அனுப்பப்பட்டது.",
   "myAccount": "என் கணக்கு",
-  "flahyRecovery": "ஃப்ளாஹி மீட்பு அறிக்கைகள்"
+  "flahyRecovery": "ஃப்ளாஹி மீட்பு அறிக்கைகள்",
+  "accountSettings": {
+    "name": "பெயர்",
+    "middleName": "நடுத்துப் பெயர் {optional}",
+    "optional": "(விரும்பினால்)",
+    "contact": "தொலைபேசி எண்",
+    "gender": "பாலினம்",
+    "dateOfBirth": "பிறந்த தேதி"
+  }
   },
  "LAB": {
   "COMMON": {},

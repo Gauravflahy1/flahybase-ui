@@ -430,7 +430,15 @@
   "resendOtp":"ओटीपी दोबारा भेजें",
   "otpSent": "आपके पंजीकृत नंबर पर OTP भेजा गया है।",
   "myAccount": "मेरा खाता",
-  "flahyRecovery": "फ्लाही रिकवरी रिपोर्ट्स"
+  "flahyRecovery": "फ्लाही रिकवरी रिपोर्ट्स",
+  "accountSettings": {
+    "name": "नाम",
+    "middleName": "मध्य नाम {optional}",
+    "optional": "(वैकल्पिक)",
+    "contact": "फोन नंबर",
+    "gender": "लिंग",
+    "dateOfBirth": "जन्म तिथि"
+  }
 }
 ,
  "LAB": {

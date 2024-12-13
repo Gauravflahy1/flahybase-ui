@@ -434,7 +434,15 @@
   "resendOtp":"OTP ପଠାନ୍ତୁ |",
   "otpSent": "ଆପଣଙ୍କ ନମନିକୃତ ନମ୍ବରକୁ OTP ପଠାଯାଇଛି।",
   "myAccount": "ମୋର ଖାତା",
-  "flahyRecovery": "ଫ୍ଲାହି ପୁନରୁଦ୍ଧାର ରିପୋର୍ଟ"
+  "flahyRecovery": "ଫ୍ଲାହି ପୁନରୁଦ୍ଧାର ରିପୋର୍ଟ",
+  "accountSettings": {
+    "name": "ନାମ",
+    "middleName": "ମଧ୍ୟ ନାମ {optional}",
+    "optional": "(ବିକଳ୍ପୀୟ)",
+    "contact": "ଫୋନ ନମ୍ବର",
+    "gender": "ଲିଙ୍ଗ",
+    "dateOfBirth": "ଜନ୍ମ ତାରିଖ"
+  }
   },
  "LAB": {
   "COMMON": {},

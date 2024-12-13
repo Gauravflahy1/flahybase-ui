@@ -430,7 +430,15 @@
   "resendOtp":"OTPని మళ్లీ పంపండి",
   "otpSent": "మీ నమోదిత నంబరుకు OTP పంపించబడింది.",
   "myAccount": "నా ఖాతా",
-  "flahyRecovery": "ఫ్లాహి రికవరీ నివేదికలు"
+  "flahyRecovery": "ఫ్లాహి రికవరీ నివేదికలు",
+  "accountSettings": {
+    "name": "పేరు",
+    "middleName": "మధ్య పేరు {optional}",
+    "optional": "(ఐచ్ఛికం)",
+    "contact": "ఫోన్ నంబర్",
+    "gender": "లింగం",
+    "dateOfBirth": "పుట్టిన తేది"
+  }
   },
  "LAB": {
   "COMMON": {},

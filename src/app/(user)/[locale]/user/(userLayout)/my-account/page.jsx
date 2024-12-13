@@ -18,6 +18,8 @@ import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 export default function AccountSettings() {
   const t = useTranslations("AdminAccountSettings");
   const patientT = useTranslations("adminAddNewPatient");
+  const formT = useTranslations("patientModule");
+
   const loggedInUser = JSON.parse(
     getCookieInClient(localstorageKeys.user) || null
   );
@@ -103,7 +105,7 @@ export default function AccountSettings() {
               className="grid grid-cols-1 md:grid-cols-2 gap-4"
             >
               <InputField
-                label="Name"
+                label={formT("accountSettings.name")}
                 name="name"
                 type="text"
                 value={formikProfile.values.name}
@@ -113,7 +115,9 @@ export default function AccountSettings() {
                 touched={formikProfile.touched.name}
               />
               <InputField
-                label="Middle Name"
+                label={formT.rich("accountSettings.middleName", {
+                  optional: "",
+                })}
                 name="middleName"
                 type="text"
                 value={formikProfile.values.middleName}
@@ -123,7 +127,7 @@ export default function AccountSettings() {
                 touched={formikProfile.touched.middleName}
               />
               <InputField
-                label="Phone Number"
+                label={formT("accountSettings.contact")}
                 name="phoneNumber"
                 type="text"
                 disabled
@@ -134,7 +138,7 @@ export default function AccountSettings() {
                 touched={formikProfile.touched.phoneNumber}
               />
               <InputField
-                label="Date of Birth"
+                label={formT("accountSettings.dateOfBirth")}
                 name="dob"
                 type="date"
                 value={formikProfile.values.dob}
@@ -170,7 +174,7 @@ export default function AccountSettings() {
                         key={`${item}-gender`}
                         value={item.value}
                       >
-                        {patientT(`form.genderOptions.${option.label.toLowerCase()}`)}
+                        {patientT(`form.genderOptions.${item.label.toLowerCase()}`)}
                       </option>
                     );
                   })}

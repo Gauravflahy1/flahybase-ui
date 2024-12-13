@@ -431,7 +431,15 @@
   "resendOtp":"OTP पुन्हा पाठवा",
   "otpSent": "तुमच्या नोंदणीकृत क्रमांकावर OTP पाठवला आहे.",
   "myAccount": "माझे खाते",
-  "flahyRecovery": "फ्लाही पुनर्प्राप्ती अहवाल"
+  "flahyRecovery": "फ्लाही पुनर्प्राप्ती अहवाल",
+  "accountSettings": {
+    "name": "नाव",
+    "middleName": "मधले नाव {optional}",
+    "optional": "(पर्यायी)",
+    "contact": "फोन नंबर",
+    "gender": "लिंग",
+    "dateOfBirth": "जन्मतारीख"
+  }
 }
 ,
   "LAB": {

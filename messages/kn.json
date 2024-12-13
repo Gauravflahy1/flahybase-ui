@@ -429,7 +429,15 @@
   "resendOtp":"OTP ಅನ್ನು ಮರುಕಳುಹಿಸಿ",
   "otpSent": "ನಿಮ್ಮ ನೋಂದಾಯಿತ ಸಂಖ್ಯೆಗೆ OTP ಕಳುಹಿಸಲಾಗಿದೆ.",
   "myAccount": "ನನ್ನ ಖಾತೆ",
-  "flahyRecovery": "ಫ್ಲಾಹಿ ರಿಕವರಿ ವರದಿಗಳು"
+  "flahyRecovery": "ಫ್ಲಾಹಿ ರಿಕವರಿ ವರದಿಗಳು",
+  "accountSettings": {
+    "name": "ಹೆಸರು",
+    "middleName": "ಮಧ್ಯದ ಹೆಸರು {optional}",
+    "optional": "(ಐಚ್ಛಿಕ)",
+    "contact": "ಫೋನ್ ಸಂಖ್ಯೆ",
+    "gender": "ಲಿಂಗ",
+    "dateOfBirth": "ಹುಟ್ಟಿದ ದಿನಾಂಕ"
+  }
 }
 ,
 

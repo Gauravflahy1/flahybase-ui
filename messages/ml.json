@@ -429,7 +429,15 @@
   "resendOtp":"OTP വീണ്ടും അയയ്‌ക്കുക",
   "otpSent": "നിങ്ങളുടെ രജിസ്റ്റർ ചെയ്ത നമ്പറിലേക്ക് OTP അയച്ചിരിക്കുന്നു.",
   "myAccount": "എന്റെ അക്കൗണ്ട്",
-  "flahyRecovery": "ഫ്ലാഹി റിക്കവറി റിപ്പോർട്ടുകൾ"
+  "flahyRecovery": "ഫ്ലാഹി റിക്കവറി റിപ്പോർട്ടുകൾ",
+  "accountSettings": {
+    "name": "പേര്",
+    "middleName": "ഇടനാമം {optional}",
+    "optional": "(ഓപ്ഷണൽ)",
+    "contact": "ഫോൺ നമ്പർ",
+    "gender": "ലിംഗം",
+    "dateOfBirth": "ജനന തീയതി"
+  }
 },
   "LAB": {
     "COMMON": {},

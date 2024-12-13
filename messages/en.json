@@ -430,7 +430,15 @@
     "resendOtp":"Resend OTP",
     "otpSent":"OTP sent to your registered number.",
     "myAccount":"My Account",
-    "flahyRecovery":"Flahy recovery Reports"
+    "flahyRecovery":"Flahy recovery Reports",
+    "accountSettings":{
+      "name":"Name",
+      "middleName":"Middle Name {optional}",
+      "optional":"(Optional)",
+      "contact":"Phone Number",
+      "gender":"Gender",
+      "dateOfBirth":"Date of Birth"
+    }
   },
   "LAB": {
     "COMMON": {},

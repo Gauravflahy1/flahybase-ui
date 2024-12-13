@@ -430,7 +430,15 @@
   "resendOtp":"OTP دوبارہ بھیجیں۔",
   "otpSent": "آپ کے رجسٹرڈ نمبر پر OTP بھیجا گیا ہے۔",
   "myAccount": "میرا اکاؤنٹ",
-  "flahyRecovery": "فلاہی ریکوری رپورٹس"
+  "flahyRecovery": "فلاہی ریکوری رپورٹس",
+  "accountSettings": {
+    "name": "نام",
+    "middleName": "درمیانی نام {Optional}",
+    "optional": "(اختیاری)",
+    "contact": "فون نمبر",
+    "gender": "صنف",
+    "dateOfBirth": "تاریخ پیدائش"
+  }
   },
   "LAB": {
     "COMMON": {},

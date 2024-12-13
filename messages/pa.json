@@ -432,7 +432,15 @@
   "resendOtp":"OTP ਦੁਬਾਰਾ ਭੇਜੋ",
   "otpSent": "ਤੁਹਾਡੇ ਰਜਿਸਟਰ ਕੀਤੇ ਨੰਬਰ 'ਤੇ OTP ਭੇਜਿਆ ਗਿਆ ਹੈ।",
   "myAccount": "ਮੇਰਾ ਖਾਤਾ",
-  "flahyRecovery": "ਫ਼ਲਾਹੀ ਰਿਕਵਰੀ ਰਿਪੋਰਟਾਂ"
+  "flahyRecovery": "ਫ਼ਲਾਹੀ ਰਿਕਵਰੀ ਰਿਪੋਰਟਾਂ",
+  "accountSettings": {
+    "name": "ਨਾਮ",
+    "middleName": "ਵਿਚਕਾਰਲਾ ਨਾਮ {optional}",
+    "optional": "(ਛੋੜਨਯੋਗ)",
+    "contact": "ਫੋਨ ਨੰਬਰ",
+    "gender": "ਲਿੰਗ",
+    "dateOfBirth": "ਜਨਮ ਮਿਤੀ"
+  }
   },  
  "LAB": {
   "COMMON": {},
