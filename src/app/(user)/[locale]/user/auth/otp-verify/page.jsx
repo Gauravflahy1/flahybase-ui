@@ -15,6 +15,8 @@ import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { patientRoutes } from "@/utils/routes";
 import { useTranslations } from "next-intl";
+import { isValidNumber, otpRegex } from "@/utils/regex";
+import InputField from "@/ui/form/InputField";
 
 export default function OTPVerification() {
   const t = useTranslations();
@@ -29,8 +31,8 @@ export default function OTPVerification() {
     },
     validationSchema: Yup.object({
       otp: Yup.string()
-        .required("OTP is required")
-        .matches(/^[0-9]{6}$/, "OTP must be a 6-digit number"),
+        .required(`${t("patientModule.requiredOtp")}`)
+        .matches(otpRegex, `${t("patientModule.validOtp")}`),
     }),
     onSubmit: async (values) => {
       setLoading(true);
@@ -90,10 +92,16 @@ export default function OTPVerification() {
       <form onSubmit={formik.handleSubmit}>
         <div className="text-left">
           <label className="text-13 font-semibold text-lightBlack">OTP</label>
-          <input
+          <InputField
             type="text"
             name="otp"
-            placeholder="Enter OTP"
+            maxLength={6}
+            onInput={(e) => {
+              e.target.value = e.target.value
+                .replace(isValidNumber, "")
+                .slice(0, 6);
+            }}
+            placeholder={t("patientModule.enterOtp")}
             className="border border-textGray rounded-md px-4 py-[10px] w-full focus:outline-none text-sm text-lightBlack font-medium mt-1"
             value={formik.values.otp}
             onChange={formik.handleChange}

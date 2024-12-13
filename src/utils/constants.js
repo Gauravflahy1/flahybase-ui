@@ -14,8 +14,9 @@ export const languages = [
   { code: "ml", name: "മലയാളം" },
 ];
 
-export const locales = ['en', 'hi', 'bn', 'mr', 'ta', 'te', 'gu', 'ur', 'pa', 'kn', 'or', 'ml']
+export const defaultLocale = "en"
 
+export const locales = ['en', 'hi', 'bn', 'mr', 'ta', 'te', 'gu', 'ur', 'pa', 'kn', 'or', 'ml']
 
 export const activeFilterType = {
   pending: "pending"

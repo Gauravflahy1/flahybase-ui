@@ -7,7 +7,7 @@
       "comingSoon": "Coming Soon..",
       "precisionWithAI": "Enabling Precision with {highlight}",
       "descriptionSpan": "FlahyRecovery™ is an algorithmic immune subtyping test that leverages Artificial Intelligence to analyze the Tumor Microenvironment (TME).",
-      "description":"The report aids in designing a precise treatment and improving health outcomes.",
+      "description": "The report aids in designing a precise treatment and improving health outcomes.",
       "registerInterest": "Register Interest"
     },
     "footer": {
@@ -22,8 +22,8 @@
       "copyRight": "2024 © Flahy. All Rights Reserved | Powered By",
       "poweredBy": "Flahybase.com"
     }
-  },  
-"twoFactorAuth": {
+  },
+  "twoFactorAuth": {
     "enable": "Enable Two-Factor Authentication",
     "disable": "Disable Two-Factor Authentication",
     "enabledMessage": "2FA is currently enabled for your account.",
@@ -61,8 +61,8 @@
       "failedOpenReport": "Failed to open report.",
       "failedDelete": "Failed to delete.",
       "catchError": "Error during request:",
-      "formatNotSupported":"File format not supported.",
-      "fileSizeExceeds":"File size exceeds {imageMaxSize} MB. Please upload a smaller file."
+      "formatNotSupported": "File format not supported.",
+      "fileSizeExceeds": "File size exceeds {imageMaxSize} MB. Please upload a smaller file."
     }
   },
   "LanguageSwitch": {
@@ -111,14 +111,14 @@
   },
   "AdminVerify2FA-QR": {
     "heading": "Verify Two Factor Authentication",
-    "scanQRText":"Using an authenticator app like <googleAuthenticator>Google Authenticator</googleAuthenticator>, <microsoftAuthenticator>Microsoft Authenticator</microsoftAuthenticator>, <authyAuthenticator>Authy</authyAuthenticator> or <iPasswordAuthenticator>iPassword</iPasswordAuthenticator> scan this QR code, it will generate a 6 digit code for you to enter below.",
+    "scanQRText": "Using an authenticator app like <googleAuthenticator>Google Authenticator</googleAuthenticator>, <microsoftAuthenticator>Microsoft Authenticator</microsoftAuthenticator>, <authyAuthenticator>Authy</authyAuthenticator> or <iPasswordAuthenticator>iPassword</iPasswordAuthenticator> scan this QR code, it will generate a 6 digit code for you to enter below.",
     "codeLabel": "Enter the 6-digit code from authenticator.",
     "placeholder": "Enter Code",
     "buttonText": "Continue",
-    "scanNotWorking":"Scan not working?",
-    "copyAuthKey":"Copy this code key and enter it manually in your authentication app",
-    "copyCode":"Copy code",
-    "codeRequired":"Code is required."
+    "scanNotWorking": "Scan not working?",
+    "copyAuthKey": "Copy this code key and enter it manually in your authentication app",
+    "copyCode": "Copy code",
+    "codeRequired": "Code is required."
   },
   "AdminDashboard": {
     "patientsTitle": "FR Users",
@@ -177,7 +177,7 @@
       "previousWeek": "Previous Week",
       "currentMonth": "Current Month"
     },
-    "allPendingReport":"All Pending Reports",
+    "allPendingReport": "All Pending Reports",
     "searchReportText": "Search Specimen ID"
   },
   "AdminPartners": {
@@ -212,6 +212,7 @@
         "nameRequired": "Name is required",
         "phone": "Phone No.",
         "phoneError": "Phone must be a number",
+        "validPhone": "Phone number must be at least 10 digits",
         "phoneRequired": "Phone is required",
         "email": "Email",
         "emailError": "Invalid email address",
@@ -246,7 +247,7 @@
     "enterContact": "Phone Number",
     "firstName": "First Name",
     "middleName": "Middle Name {optional}",
-    "optional":"(Optional)",
+    "optional": "(Optional)",
     "lastName": "Last Name",
     "selectGender": "Gender",
     "dob": "Date of Birth",
@@ -285,14 +286,14 @@
     }
   },
   "adminAddNewPatient": {
-    "welCome":" Welcome to Dashboard",
+    "welCome": " Welcome to Dashboard",
     "title": "Add New FR User",
     "backButton": "Back",
     "form": {
       "labels": {
         "firstName": "First Name",
         "middleName": "Middle Name {optional}",
-        "optional":"(Optional)",
+        "optional": "(Optional)",
         "lastName": "Last Name",
         "email": "Email",
         "phone": "Phone No.",
@@ -326,7 +327,7 @@
         "phone": "Phone number is required",
         "dob": "Date of birth is required",
         "gender": "Gender is required",
-        "otp":"OTP is required"
+        "otp": "OTP is required"
       },
       "invalid": {
         "firstName": "First name cant contain special characters or spaces",
@@ -411,33 +412,35 @@
     "enterLoginDetails": "Please enter your login details to access the FR User panel.",
     "continue": "Continue",
     "reportId": "Report ID",
-    "phoneNumber": "Phone Number",  
+    "phoneNumber": "Phone Number",
     "enterReportId": "Enter Report ID / Phone Number",
     "reportIdRequired": "Report ID or Phone Number is required",
     "enterOtp": "Enter OTP",
+    "requiredOtp": "OTP is required",
+    "validOtp": "OTP must be a 6-digit number",
     "enterPhoneNumber": "Please enter phone number.",
     "enterValidNumber": "Please enter Valid Number. It must contain at least {number} digits.",
     "checktermAndCondition": "Please check terms and condition to proceed.",
-    "myData":"Data",
-    "fileSizeExceeds":" File size exceeds {imageSize}MB. please upload a smaller file.",
-    "fileMaxSize":"File max limit is {imageSize}MB",
-    "fileSupported":"Supported file formats: DCM, PDF, PNG, JPEG, and JPG.",
-    "verify":"Verify",
-    "enterPassword":"Please enter your Password",
-    "loginWithOtp":"Login with OTP",
-    "or":"or",
-    "enterVerificationCode":"Please enter the verification code sent to your Phone Number",
-    "resendOtp":"Resend OTP",
-    "otpSent":"OTP sent to your registered number.",
-    "myAccount":"My Account",
-    "flahyRecovery":"Flahy recovery Reports",
-    "accountSettings":{
-      "name":"Name",
-      "middleName":"Middle Name {optional}",
-      "optional":"(Optional)",
-      "contact":"Phone Number",
-      "gender":"Gender",
-      "dateOfBirth":"Date of Birth"
+    "myData": "Data",
+    "fileSizeExceeds": " File size exceeds {imageSize}MB. please upload a smaller file.",
+    "fileMaxSize": "File max limit is {imageSize}MB",
+    "fileSupported": "Supported file formats: DCM, PDF, PNG, JPEG, and JPG.",
+    "verify": "Verify",
+    "enterPassword": "Please enter your Password",
+    "loginWithOtp": "Login with OTP",
+    "or": "or",
+    "enterVerificationCode": "Please enter the verification code sent to your Phone Number",
+    "resendOtp": "Resend OTP",
+    "otpSent": "OTP sent to your registered number.",
+    "myAccount": "My Account",
+    "flahyRecovery": "Flahy recovery Reports",
+    "accountSettings": {
+      "name": "Name",
+      "middleName": "Middle Name {optional}",
+      "optional": "(Optional)",
+      "contact": "Phone Number",
+      "gender": "Gender",
+      "dateOfBirth": "Date of Birth"
     }
   },
   "LAB": {
@@ -452,14 +455,14 @@
       "ENTER_CODE_PLACEHOLDER": "Enter Code",
       "BUTTON_TEXT_CONTINUE": "Continue"
     },
-    "LAB_DASHBOARD":{
-      "dashboard":"Dashboard",
-      "orderAddedToday":"Order Added Today",
-      "flahyRecoveryReports":"FlahyRecovery Reports",
-      "patients":"FR Users",
-      "latestReadyReports":"Latest Ready Reports",
-      "pendingReports":"Pending Reports",
-      "downloadReport":"Download Report",
+    "LAB_DASHBOARD": {
+      "dashboard": "Dashboard",
+      "orderAddedToday": "Order Added Today",
+      "flahyRecoveryReports": "FlahyRecovery Reports",
+      "patients": "FR Users",
+      "latestReadyReports": "Latest Ready Reports",
+      "pendingReports": "Pending Reports",
+      "downloadReport": "Download Report",
       "LATEST_READY_REPORTS": {
         "name": "Name",
         "sourceID": "Source ID",
@@ -475,44 +478,45 @@
         "action": "Action"
       }
     },
-    "LAB_PATIENT":{
-      "patients":"FR Users",
-      "phoneNumber":"Phone Number",
-      "name":"Name",
-      "flahyID":"Customer/Flahy ID",
+    "LAB_PATIENT": {
+      "patients": "FR Users",
+      "phoneNumber": "Phone Number",
+      "name": "Name",
+      "flahyID": "Customer/Flahy ID",
       "search": "Search phone no./flahy id",
-      "date":"Date",
+      "date": "Date",
       "action": "Action"
     },
-    "LAB_SPECIMEN_REPORT":{
-      "specimenReports":"Specimen Reports",
-      "fileName":"File Name",
-      "name":"Name",
+    "LAB_SPECIMEN_REPORT": {
+      "specimenReports": "Specimen Reports",
+      "fileName": "File Name",
+      "name": "Name",
       "searchText": "Search",
       "specimenID": "Specimen ID",
-      "date":"Date",
+      "date": "Date",
       "action": "Action"
     },
-    "ADD_FLAHY_RECOVERY_ORDER":{
-      "heading":"Add FlahyRecovery Order",
-      "patientPhoneOrFlahyID":"FR User Phone Number/Flahy ID",
-      "patientPhoneOrFlahyIDPlaceholder":"Enter FR User Phone No./Flahy ID to Search",
-      "lookUp":"Look up",
-      "sourceID":"Source ID (Optional)",
-      "cancerType":"Cancer Type",
-      "firstName":"First Name",
-      "middleName":"Middle Name {optional}",
-      "optional":"(Optional)",
-      "lastName":"Last Name",
-      "email":"Email",
-      "gender":"Gender",
-      "dateOfBirth":"Date of Birth",
-      "description":"Description",
-      "save":"Save",
-      "createNewOne":"Create a new one",
-      "subHeading":"Lookup an existing patient via Phone number/Flahy ID or create a new by filling in the details",
-      "flahyAddedSuccess":"FlahyRecovery order added successfully",
-      "flahyUserFetchSuccess":"Flahy User details fetched successfully"
+    "ADD_FLAHY_RECOVERY_ORDER": {
+      "heading": "Add FlahyRecovery Order",
+      "patientPhoneOrFlahyID": "FR User Phone Number/Flahy ID",
+      "patientPhoneOrFlahyIDPlaceholder": "Enter FR User Phone No./Flahy ID to Search",
+      "lookUp": "Look up",
+      "sourceID": "Source ID (Optional)",
+      "cancerType": "Cancer Type",
+      "firstName": "First Name",
+      "middleName": "Middle Name {optional}",
+      "optional": "(Optional)",
+      "lastName": "Last Name",
+      "email": "Email",
+      "gender": "Gender",
+      "dateOfBirth": "Date of Birth",
+      "description": "Description",
+      "save": "Save",
+      "createNewOne": "Create a new one",
+      "subHeading": "Lookup an existing patient via Phone number/Flahy ID or create a new by filling in the details",
+      "flahyAddedSuccess": "FlahyRecovery order added successfully",
+      "flahyUserFetchSuccess": "Flahy User details fetched successfully",
+      "flahyIDError": "Flahy ID is required for lookup."
     }
   }
 }

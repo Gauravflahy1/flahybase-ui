@@ -6,25 +6,40 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 import { updateUserProfileRequest } from "@/actions/userLogin/login";
 import { toast } from "react-toastify";
-import { getCookieInClient } from "@/utils/functions/getCookieInClient";
-import { activeTabs, gender, localstorageKeys } from "@/utils/constants";
+import { activeTabs, gender } from "@/utils/constants";
 import { useTranslations } from "next-intl";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 import dayjs from "dayjs";
 import ChangePassword from "@/components/shared/ChangePassword";
 import AccountSettingNavTabs from "@/components/shared/AccountSettingNavTabs";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
+import { adminApiRoutes } from "@/api/apiRoutes";
+import fetchWrapper from "@/api/fetchWrapper";
 
 export default function AccountSettings() {
   const t = useTranslations("AdminAccountSettings");
   const patientT = useTranslations("adminAddNewPatient");
   const formT = useTranslations("patientModule");
-
-  const loggedInUser = JSON.parse(
-    getCookieInClient(localstorageKeys.user) || null
-  );
+  const [userData, setUserData] = useState({});
   const [activeTab, setActiveTab] = useState(activeTabs.profile);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    fetchUserDetails();
+  }, []);
+
+  const fetchUserDetails = async () => {
+    try {
+      const data = await fetchWrapper(`${adminApiRoutes.userProfile}`);
+      if (data.errors) {
+        toast.error(data.errors[0]?.message);
+        return;
+      }
+      setUserData(data?.user);
+    } catch (error) {
+      toast.error(error || `An Error occurred! `);
+    }
+  };
 
   // Formik validation schema for change password form
   const validationSchemaProfile = Yup.object({
@@ -66,9 +81,7 @@ export default function AccountSettings() {
           }
           // Show success message or redirect to dashboard
           toast.success(response.message);
-          formikProfile.resetForm();
         }
-
         // Reset form
       } catch (error) {
         // Handle error response
@@ -81,13 +94,13 @@ export default function AccountSettings() {
   useEffect(() => {
     formikProfile.setValues({
       ...formikProfile.values,
-      name: loggedInUser.first_name,
-      phoneNumber: loggedInUser.contact,
-      middleName: loggedInUser.middle_name,
-      dob: dayjs(loggedInUser.date_of_birth).format("YYYY-MM-DD"),
-      gender: loggedInUser.gender,
+      name: userData.first_name,
+      phoneNumber: userData.contact,
+      middleName: userData.middle_name,
+      dob: dayjs(userData.date_of_birth).format("YYYY-MM-DD"),
+      gender: userData.gender,
     });
-  }, []);
+  }, [userData]);
 
   return (
     <div className="min-h-[calc(100vh-77px)]  bg-gray-100 p-4 flex flex-col justify-start">

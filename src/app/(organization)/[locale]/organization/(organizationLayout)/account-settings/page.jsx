@@ -30,8 +30,8 @@ export default function AccountSettings() {
     contact: Yup.string()
       .matches(/^[0-9]+$/, t("Profile.form.phoneError"))
       .required(t("Profile.form.phoneRequired"))
-      .max(10, "Phone number must be at least 10 digits")
-      .min(10, "Phone number must be at least 10 digits"),
+      .max(10, t("Profile.form.validPhone"))
+      .min(10, t("Profile.form.validPhone")),
     email: Yup.string()
       .trim()
       .email(t("Profile.form.emailError"))

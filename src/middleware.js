@@ -2,11 +2,12 @@ import { NextResponse } from "next/server";
 import { decryptData } from "./utils/functions/encryption";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
+import { defaultLocale } from "./utils/constants";
 
 export function middleware(req) {
   const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
   const { pathname } = req.nextUrl;
-  const locale = req.cookies.get("NEXT_LOCALE")?.value || "en"; // Default to 'en' if locale is not found in cookies
+  const locale = req.cookies.get("NEXT_LOCALE")?.value || defaultLocale; // Default to 'en' if locale is not found in cookies
 
   // Define route access based on role
   const routeRoles = {
@@ -55,10 +56,9 @@ export function middleware(req) {
       if (roleRoute && userRole !== requiredRole) {
         return NextResponse.redirect(
           new URL(
-            `${
-              roleRoute === "/user"
-                ? `/${locale}/auth/login`
-                : `/${locale}${roleRoute}/auth/login`
+            `${roleRoute === "/user"
+              ? `/${locale}/auth/login`
+              : `/${locale}${roleRoute}/auth/login`
             }`,
             req.url
           )
