@@ -277,7 +277,7 @@ export default function AllPatientsReport() {
             </div>
             <div className="flex gap-2">
               {reportFilter == activeFilterType[reportFilter] &&
-                <PrimaryButton disabled={loadingPendingReport} onClick={handleExportReport} >
+                <PrimaryButton onClick={handleExportReport} >
                   <div className="flex gap-2">
                     <Image
                       src='/images/download-report-icon.svg'
