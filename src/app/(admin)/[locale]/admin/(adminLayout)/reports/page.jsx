@@ -18,7 +18,6 @@ import debounce from "@/utils/debounce";
 import FilterIcon from "@/components/shared/Filter";
 import SelectFilter from "@/ui/form/SelectFilter";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
-import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 
 export default function AllPatientsReport() {
   const t = useTranslations("AdminReports");
@@ -279,7 +278,7 @@ export default function AllPatientsReport() {
             <div className="flex gap-2">
               {reportFilter == activeFilterType[reportFilter] &&
                 <PrimaryButton disabled={loadingPendingReport} onClick={handleExportReport} >
-                  {loadingPendingReport ? <CircularProgressLoader /> : <div className="flex gap-2">
+                  <div className="flex gap-2">
                     <Image
                       src='/images/download-report-icon.svg'
                       width={20}
@@ -288,7 +287,7 @@ export default function AllPatientsReport() {
                     <div>
                       {t('allPendingReport')}
                     </div>
-                  </div>}
+                  </div>
                 </PrimaryButton>
               }
               <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 pe-5 max-w-[280px] w-full">

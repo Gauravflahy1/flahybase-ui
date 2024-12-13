@@ -1,8 +1,4 @@
 {
-   "Blog": {
-  "title": "ਸਾਡੇ ਬਲੌਗ ਵਿੱਚ ਸਵਾਗਤ ਹੈ",
-  "description": "ਸਾਡੇ ਨਵੀਂ ਖਬਰਾਂ ਨਾਲ ਅਪਡੇਟ ਰਹੋ।"
-},
 "landingPage": {
     "header": {
       "logoAlt": "ਫਲਾਹੀ ਰਿਕਵਰੀ"
@@ -88,7 +84,7 @@
 "AdminSidebarOptions": {
   "dashboardTitle": "ਡੈਸ਼ਬੋਰਡ",
   "reportsTitle": "ਰਿਪੋਰਟਸ",
-  "patientsTitle": "ਪੈਸ਼ੈਂਟਸ",
+  "patientsTitle": "ਐਫ਼ ਆਰ ਯੂਜ਼ਰ",
   "partnersTitle": "ਵਪਾਰਕ ਭਾਗੀਦਾਰ",
   "specimenReportTitle": "ਨਮੂਨਾ ਰਿਪੋਰਟਸ"
 },
@@ -436,7 +432,15 @@
   "resendOtp":"OTP ਦੁਬਾਰਾ ਭੇਜੋ",
   "otpSent": "ਤੁਹਾਡੇ ਰਜਿਸਟਰ ਕੀਤੇ ਨੰਬਰ 'ਤੇ OTP ਭੇਜਿਆ ਗਿਆ ਹੈ।",
   "myAccount": "ਮੇਰਾ ਖਾਤਾ",
-  "flahyRecovery": "ਫ਼ਲਾਹੀ ਰਿਕਵਰੀ ਰਿਪੋਰਟਾਂ"
+  "flahyRecovery": "ਫ਼ਲਾਹੀ ਰਿਕਵਰੀ ਰਿਪੋਰਟਾਂ",
+  "accountSettings": {
+    "name": "ਨਾਮ",
+    "middleName": "ਵਿਚਕਾਰਲਾ ਨਾਮ {optional}",
+    "optional": "(ਛੋੜਨਯੋਗ)",
+    "contact": "ਫੋਨ ਨੰਬਰ",
+    "gender": "ਲਿੰਗ",
+    "dateOfBirth": "ਜਨਮ ਮਿਤੀ"
+  }
   },  
  "LAB": {
   "COMMON": {},
@@ -478,6 +482,7 @@
     "phoneNumber": "ਫੋਨ ਨੰਬਰ",
     "name": "ਨਾਮ",
     "flahyID": "ਗਾਹਕ/ਫਲਾਹੀ ID",
+    "search": "ਫੋਨ ਨੰਬਰ/ਫਲੈਸ਼ ਆਈਡੀ ਖੋਜੋ",
     "date": "ਤਾਰੀਖ",
     "action": "ਕਿਰਿਆ"
   },
@@ -486,6 +491,7 @@
     "fileName": "ਫਾਇਲ ਦਾ ਨਾਮ",
     "name": "ਨਾਮ",
     "specimenID": "ਨਮੂਨਾ ID",
+    "searchText": "ਖੋਜੋ",
     "date": "ਤਾਰੀਖ",
     "action": "ਕਿਰਿਆ"
   },

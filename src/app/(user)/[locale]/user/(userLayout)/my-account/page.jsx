@@ -2,13 +2,9 @@
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import { useEffect, useState } from "react";
 import InputField from "@/ui/form/InputField";
-import { useRouter } from "next/navigation";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import {
-  changePasswordRequest,
-  updateUserProfileRequest,
-} from "@/actions/userLogin/login";
+import { updateUserProfileRequest } from "@/actions/userLogin/login";
 import { toast } from "react-toastify";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { activeTabs, gender, localstorageKeys } from "@/utils/constants";
@@ -22,6 +18,8 @@ import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 export default function AccountSettings() {
   const t = useTranslations("AdminAccountSettings");
   const patientT = useTranslations("adminAddNewPatient");
+  const formT = useTranslations("patientModule");
+
   const loggedInUser = JSON.parse(
     getCookieInClient(localstorageKeys.user) || null
   );
@@ -107,7 +105,7 @@ export default function AccountSettings() {
               className="grid grid-cols-1 md:grid-cols-2 gap-4"
             >
               <InputField
-                label="Name"
+                label={formT("accountSettings.name")}
                 name="name"
                 type="text"
                 value={formikProfile.values.name}
@@ -117,7 +115,9 @@ export default function AccountSettings() {
                 touched={formikProfile.touched.name}
               />
               <InputField
-                label="Middle Name"
+                label={formT.rich("accountSettings.middleName", {
+                  optional: "",
+                })}
                 name="middleName"
                 type="text"
                 value={formikProfile.values.middleName}
@@ -127,7 +127,7 @@ export default function AccountSettings() {
                 touched={formikProfile.touched.middleName}
               />
               <InputField
-                label="Phone Number"
+                label={formT("accountSettings.contact")}
                 name="phoneNumber"
                 type="text"
                 disabled
@@ -138,7 +138,7 @@ export default function AccountSettings() {
                 touched={formikProfile.touched.phoneNumber}
               />
               <InputField
-                label="Date of Birth"
+                label={formT("accountSettings.dateOfBirth")}
                 name="dob"
                 type="date"
                 value={formikProfile.values.dob}
@@ -174,7 +174,7 @@ export default function AccountSettings() {
                         key={`${item}-gender`}
                         value={item.value}
                       >
-                        {item.label}
+                        {patientT(`form.genderOptions.${item.label.toLowerCase()}`)}
                       </option>
                     );
                   })}

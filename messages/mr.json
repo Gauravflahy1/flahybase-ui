@@ -1,8 +1,4 @@
 {
-    "Blog": {
-  "title": "आमच्या ब्लॉगमध्ये स्वागत आहे",
-  "description": "आमच्या नवीनतम बातम्यांसह अपडेट राहा."
-},
 "landingPage": {
     "header": {
       "logoAlt": "फ्लाही रिकव्हरी"
@@ -125,7 +121,7 @@
   "codeRequired": "कोड आवश्यक आहे."
 },
 "AdminDashboard": {
-  "patientsTitle": "रोगी",
+  "patientsTitle": "एफ़ आर उपयोगकर्ता",
   "reportsTitle": "फ्लाही रिकव्हरी रिपोर्ट्स",
   "partnersTitle": "व्यावसायिक भागीदार",
   "specimenTodayTitle": "आज व्युत्पन्न ऑर्डर",
@@ -197,7 +193,7 @@
   "addNewpartnerButtonText": "नवीन भागीदार जोडा",
   "AdminPartnersTableColumns": {
     "partner": "भागीदार",
-    "patients": "रोगी",
+    "patients": "एफ़ आर उपयोगकर्ता",
     "phone": "फोन नंबर",
     "email": "ईमेल",
     "location": "स्थान",
@@ -435,7 +431,15 @@
   "resendOtp":"OTP पुन्हा पाठवा",
   "otpSent": "तुमच्या नोंदणीकृत क्रमांकावर OTP पाठवला आहे.",
   "myAccount": "माझे खाते",
-  "flahyRecovery": "फ्लाही पुनर्प्राप्ती अहवाल"
+  "flahyRecovery": "फ्लाही पुनर्प्राप्ती अहवाल",
+  "accountSettings": {
+    "name": "नाव",
+    "middleName": "मधले नाव {optional}",
+    "optional": "(पर्यायी)",
+    "contact": "फोन नंबर",
+    "gender": "लिंग",
+    "dateOfBirth": "जन्मतारीख"
+  }
 }
 ,
   "LAB": {
@@ -478,6 +482,7 @@
     "phoneNumber": "फोन नंबर",
     "name": "नाव",
     "flahyID": "ग्राहक/फ्लाही आयडी",
+    "search": "फोन नंबर/फ्लॅश आयडी शोधा",
     "date": "तारीख",
     "action": "कृती"
   },
@@ -487,6 +492,7 @@
     "name": "नाव",
     "specimenID": "नमूना आयडी",
     "date": "तारीख",
+    "searchText": "शोधा",
     "action": "कृती"
   },
   "ADD_FLAHY_RECOVERY_ORDER": {

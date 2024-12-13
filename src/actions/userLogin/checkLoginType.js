@@ -2,7 +2,6 @@
 
 import { patientApiRoutes } from "@/api/apiRoutes";
 import fetchWrapper from "@/api/fetchWrapper";
-import { getServerCookie } from "../setEncryptedCookie";
 
 export async function checkLoginType(reportIdOrPhone) {
   try {

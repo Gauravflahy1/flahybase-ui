@@ -4,7 +4,6 @@ import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
 import { toast } from "react-toastify";
-import { labDashboard } from "@/actions/userLogin/checkLoginType";
 import Image from "next/image";
 import downloadWrapper from "@/api/downloadReport";
 import { adminApiRoutes } from "@/api/apiRoutes";
@@ -115,7 +114,6 @@ export default function DashboardPage() {
       // Convert the response to a Blob
       const blob = await response.blob();
       downloadBlob(blob, path.first_name);
-      // toast.success(t('success.reportDownload'));
     } catch (error) {
       toast.error(error.message || t("error.failedDelete"));
     }

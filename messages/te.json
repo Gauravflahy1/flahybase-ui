@@ -1,7 +1,4 @@
-{"Blog": {
-  "title": "మన బ్లాగులో స్వాగతం",
-  "description": "మా తాజా వార్తలతో అప్డేట్‌లో ఉండండి."
-},
+{
 "landingPage": {
     "header": {
       "logoAlt": "ఫ్లాహి రికవరీ"
@@ -433,7 +430,15 @@
   "resendOtp":"OTPని మళ్లీ పంపండి",
   "otpSent": "మీ నమోదిత నంబరుకు OTP పంపించబడింది.",
   "myAccount": "నా ఖాతా",
-  "flahyRecovery": "ఫ్లాహి రికవరీ నివేదికలు"
+  "flahyRecovery": "ఫ్లాహి రికవరీ నివేదికలు",
+  "accountSettings": {
+    "name": "పేరు",
+    "middleName": "మధ్య పేరు {optional}",
+    "optional": "(ఐచ్ఛికం)",
+    "contact": "ఫోన్ నంబర్",
+    "gender": "లింగం",
+    "dateOfBirth": "పుట్టిన తేది"
+  }
   },
  "LAB": {
   "COMMON": {},
@@ -475,6 +480,7 @@
     "phoneNumber": "ఫోన్ నంబర్",
     "name": "పేరు",
     "flahyID": "కస్టమర్/ఫ్లాహీ ID",
+    "search": "ఫోన్ నంబర్/ఫ్లాష్ ఐడిని వెతకండి",
     "date": "తేదీ",
     "action": "చర్య"
   },
@@ -483,6 +489,7 @@
     "fileName": "ఫైల్ పేరు",
     "name": "పేరు",
     "specimenID": "స్పెసిమెన్ ID",
+    "searchText": "తెదజూపు",
     "date": "తేదీ",
     "action": "చర్య"
   },

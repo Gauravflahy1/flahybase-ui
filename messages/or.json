@@ -1,8 +1,4 @@
 {
-  "Blog": {
-  "title": "ଆମ ତଥ୍ୟବଲୀରେ ସ୍ବାଗତ",
-  "description": "ଆମର ସମ୍ପ୍ରତିକ ଖବର ସହିତ ଅଦ୍ୟତିତ ରୁହନ୍ତୁ।"
-},
 "landingPage": {
     "header": {
       "logoAlt": "ଫ୍ଲାହି ରିକଭେରି"
@@ -438,7 +434,15 @@
   "resendOtp":"OTP ପଠାନ୍ତୁ |",
   "otpSent": "ଆପଣଙ୍କ ନମନିକୃତ ନମ୍ବରକୁ OTP ପଠାଯାଇଛି।",
   "myAccount": "ମୋର ଖାତା",
-  "flahyRecovery": "ଫ୍ଲାହି ପୁନରୁଦ୍ଧାର ରିପୋର୍ଟ"
+  "flahyRecovery": "ଫ୍ଲାହି ପୁନରୁଦ୍ଧାର ରିପୋର୍ଟ",
+  "accountSettings": {
+    "name": "ନାମ",
+    "middleName": "ମଧ୍ୟ ନାମ {optional}",
+    "optional": "(ବିକଳ୍ପୀୟ)",
+    "contact": "ଫୋନ ନମ୍ବର",
+    "gender": "ଲିଙ୍ଗ",
+    "dateOfBirth": "ଜନ୍ମ ତାରିଖ"
+  }
   },
  "LAB": {
   "COMMON": {},
@@ -480,6 +484,7 @@
     "phoneNumber": "ଫୋନ୍ ନମ୍ବର",
     "name": "ନାମ",
     "flahyID": "ଗ୍ରାହକ/ଫ୍ଲାହୀ ID",
+    "search": "ଫୋନ୍ ନମ୍ବର/ଫ୍ଲାଶ୍ ID ଖୋଜନ୍ତୁ",
     "date": "ତାରିଖ",
     "action": "କାର୍ଯ୍ୟ"
   },
@@ -488,6 +493,7 @@
     "fileName": "ଫାଇଲ୍ ନାମ",
     "name": "ନାମ",
     "specimenID": "ନମୂନା ID",
+    "searchText": "ସନ୍ଧାନ କରନ୍ତୁ",
     "date": "ତାରିଖ",
     "action": "କାର୍ଯ୍ୟ"
   },

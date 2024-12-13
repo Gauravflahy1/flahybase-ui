@@ -7,6 +7,7 @@ const FilterIcon = () => (
             src='/images/filter-icon.svg'
             width={20}
             height={20}
+            alt='filter-icon'
         />
     </div>
 )

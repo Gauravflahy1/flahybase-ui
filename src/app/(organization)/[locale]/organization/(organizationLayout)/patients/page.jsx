@@ -3,7 +3,6 @@ import { useCallback, useEffect, useState } from "react";
 import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
-import { labPatients } from "@/actions/userLogin/checkLoginType";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import debounce from "@/utils/debounce";
@@ -112,7 +111,7 @@ export default function PatientsPage() {
             />
             <input
               type="text"
-              placeholder="Search phone no./flahy id"
+              placeholder={t('search')}
               value={searchTerm}
               onChange={handleSearchChange}
               className="w-full text-base pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-black"

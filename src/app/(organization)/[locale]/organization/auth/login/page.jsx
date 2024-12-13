@@ -19,6 +19,7 @@ import { useTranslations } from "next-intl";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { useAppContext } from "@/context";
 import { localstorageKeys } from "@/utils/constants";
+import FullScreenLoader from "@/components/shared/FullScreenLoader";
 
 export default function LoginPage() {
   const t = useTranslations("AdminLogin");
@@ -28,6 +29,11 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
   const { setAuthData } = useAppContext();
   const responseTranslation = useTranslations("responses");
+  const [imageLoaded, setImageLoaded] = useState(false);
+
+  useEffect(() => {
+    setImageLoaded(true);
+  }, [imageLoaded]);
 
   // Form validation schema
   const validationSchema = Yup.object({
@@ -96,6 +102,11 @@ export default function LoginPage() {
 
   // Prevent rendering if the user is logged in
   if (getCookieInClient(localstorageKeys.userType)) return null;
+
+  //show loading until background image on auth pages not loaded
+  if (!imageLoaded) {
+    return <FullScreenLoader />
+  }
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[url('/images/auth-bg.svg')] bg-cover bg-center bg-no-repeat py-3">

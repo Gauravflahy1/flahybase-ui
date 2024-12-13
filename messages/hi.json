@@ -1,8 +1,4 @@
 {
-"Blog": {
-  "title": "हमारे ब्लॉग में स्वागत है",
-  "description": "हमारी ताजगी खबरों के साथ अपडेट रहें।"
-},
 "landingPage": {
     "header": {
       "logoAlt": "फ्लाही रिकवरी"
@@ -88,7 +84,7 @@
 "AdminSidebarOptions": {
   "dashboardTitle": "डैशबोर्ड",
   "reportsTitle": "रिपोर्ट्स",
-  "patientsTitle": "रोगी",
+  "patientsTitle": "FR उपयोगकर्ता",
   "partnersTitle": "वाणिज्यिक साझेदार",
   "specimenReportTitle": "नमूना रिपोर्ट्स"
 },
@@ -125,7 +121,7 @@
   "codeRequired": "कोड आवश्यक है।"
 },
 "AdminDashboard": {
-  "patientsTitle": "रोगी",
+  "patientsTitle": "FR उपयोगकर्ता",
   "reportsTitle": "फ्लाही रिकवरी रिपोर्ट",
   "partnersTitle": "वाणिज्यिक साझेदार",
   "specimenTodayTitle": "ऑर्डर आज जनरेट हुआ",
@@ -195,7 +191,7 @@
   "addNewpartnerButtonText": "नया साझेदार जोड़ें",
   "AdminPartnersTableColumns": {
     "partner": "साझेदार",
-    "patients": "रोगी",
+    "patients": "FR उपयोगकर्ता",
     "phone": "फोन नंबर",
     "email": "ईमेल",
     "location": "स्थान",
@@ -434,7 +430,15 @@
   "resendOtp":"ओटीपी दोबारा भेजें",
   "otpSent": "आपके पंजीकृत नंबर पर OTP भेजा गया है।",
   "myAccount": "मेरा खाता",
-  "flahyRecovery": "फ्लाही रिकवरी रिपोर्ट्स"
+  "flahyRecovery": "फ्लाही रिकवरी रिपोर्ट्स",
+  "accountSettings": {
+    "name": "नाम",
+    "middleName": "मध्य नाम {optional}",
+    "optional": "(वैकल्पिक)",
+    "contact": "फोन नंबर",
+    "gender": "लिंग",
+    "dateOfBirth": "जन्म तिथि"
+  }
 }
 ,
  "LAB": {
@@ -453,7 +457,7 @@
     "dashboard": "डैशबोर्ड",
     "orderAddedToday": "आज आदेश जोड़ा गया",
     "flahyRecoveryReports": "फ्लाही रिकवरी रिपोर्ट",
-    "patients": "रोगी",
+    "patients": "FR उपयोगकर्ता",
     "latestReadyReports": "ताज़ा तैयार रिपोर्ट्स",
     "pendingReports": "लंबित रिपोर्ट्स",
     "downloadReport": "रिपोर्ट डाउनलोड करें",
@@ -473,10 +477,11 @@
     }
   },
   "LAB_PATIENT": {
-    "patients": "रोगी",
+    "patients": "FR उपयोगकर्ता",
     "phoneNumber": "फोन नंबर",
     "name": "नाम",
     "flahyID": "ग्राहक/फ्लाही आईडी",
+    "search": "फ़ोन नंबर/फ़्लैश आईडी खोजें",
     "date": "तारीख",
     "action": "क्रिया"
   },
@@ -485,13 +490,14 @@
     "fileName": "फाइल नाम",
     "name": "नाम",
     "specimenID": "नमूना आईडी",
+    "searchText": "खोजें",
     "date": "तारीख",
     "action": "क्रिया"
   },
   "ADD_FLAHY_RECOVERY_ORDER": {
     "heading": "फ्लाही रिकवरी आदेश जोड़ें",
-    "patientPhoneOrFlahyID": "रोगी फोन नंबर/फ्लाही आईडी",
-    "patientPhoneOrFlahyIDPlaceholder": "रोगी फोन नंबर/फ्लाही आईडी खोजने के लिए दर्ज करें",
+    "patientPhoneOrFlahyID": "FR उपयोगकर्ता फोन नंबर/फ्लाही आईडी",
+    "patientPhoneOrFlahyIDPlaceholder": "FR उपयोगकर्ता फोन नंबर/फ्लाही आईडी खोजने के लिए दर्ज करें",
     "lookUp": "खोजें",
     "sourceID": "स्रोत आईडी (वैकल्पिक)",
     "cancerType": "कैंसर का प्रकार",
