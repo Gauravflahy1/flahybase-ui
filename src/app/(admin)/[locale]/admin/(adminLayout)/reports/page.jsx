@@ -58,7 +58,7 @@ export default function AllPatientsReport() {
     const { start, end } = JSON.parse(selectedFilter);
     try {
       const response = await fetchWrapper(
-        `/api/report/report-list?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}${reportFilter.length > 0 ? `&filter=${reportFilter}` : ""}`
+        `/api/report/report-list?page=${pageIndex}&limit=${pageSize}&search=${debouncedSearchTerm}&from=${start}&to=${end}${reportFilter.length > 0 ? `&filter=${reportFilter}` : ""}`
       );
       const data = await response;
       setData(data?.data ?? []);
@@ -68,7 +68,7 @@ export default function AllPatientsReport() {
     } finally {
       setLoading(false);
     }
-  }, [pageIndex, pageSize, debouncedSearchTerm, selectedFilter, reportFilter]);
+  }, [pageIndex, pageSize, debouncedSearchTerm, selectedFilter, reportFilter,responseTranslation]);
 
   useEffect(() => {
     fetchReports();
@@ -283,6 +283,7 @@ export default function AllPatientsReport() {
                       src='/images/download-report-icon.svg'
                       width={20}
                       height={20}
+                      alt="downloadIcon"
                     />
                     <div>
                       {t('allPendingReport')}

@@ -54,7 +54,7 @@ export default function PatientsList() {
       const { start, end } = JSON.parse(selectedFilter);
 
       // Construct the API URL with the start and end dates as query parameters
-      const apiUrl = `${adminApiRoutes.allPatients}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}`;
+      const apiUrl = `${adminApiRoutes.allPatients}?page=${pageIndex}&limit=${pageSize}&search=${debouncedSearchTerm}&from=${start}&to=${end}`;
 
       const response = await fetchWrapper(apiUrl);
       const data = await response;
@@ -65,7 +65,7 @@ export default function PatientsList() {
     } finally {
       setLoading(false);
     }
-  }, [pageIndex, pageSize, debouncedSearchTerm, selectedFilter]);
+  }, [pageIndex, pageSize, debouncedSearchTerm, selectedFilter,responseTranslation]);
 
   useEffect(() => {
     fetchPatients();
@@ -146,6 +146,7 @@ export default function PatientsList() {
                       width={10}
                       height={10}
                       src="/images/deleteIcon.svg"
+                      alt="deleteIcon"
                     />
                     {selectT("patientModule.delete")}
                   </button>

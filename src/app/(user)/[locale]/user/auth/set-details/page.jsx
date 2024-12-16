@@ -411,7 +411,7 @@ export default function Signup() {
                     key={`gender-${index}`}
                     value={item.value}
                   >
-                    {optionsT(`form.genderOptions.${option.label.toLowerCase()}`)}
+                    {optionsT(`form.genderOptions.${item.label.toLowerCase()}`)}
                   </option>
                 );
               })}

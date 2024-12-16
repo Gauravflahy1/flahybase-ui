@@ -22,18 +22,18 @@ const AddNewPartner = () => {
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
+    const getRoles = async () => {
+      try {
+        const response = await fetchWrapper(adminApiRoutes.getRoles);
+        const data = await response;
+        setRoles(data.data ?? []);
+      } catch (error) {
+        toast.error(error || `${responseT("error.catchError")}`);
+      }
+    };
+  
     getRoles();
-  }, []);
-
-  const getRoles = async () => {
-    try {
-      const response = await fetchWrapper(adminApiRoutes.getRoles);
-      const data = await response;
-      setRoles(data.data ?? []);
-    } catch (error) {
-      toast.error(error || `${responseT("error.catchError")}`);
-    }
-  };
+  }, [responseT]);
 
   const validationSchema = Yup.object({
     name: Yup.string()

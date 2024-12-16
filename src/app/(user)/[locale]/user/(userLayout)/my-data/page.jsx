@@ -1,6 +1,6 @@
 "use client";
 import TableComponent from "@/utils/Table";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import "../../user.css";
 import fetchWrapper from "@/api/fetchWrapper";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
@@ -90,25 +90,16 @@ export default function MyData() {
     },
   ];
 
-  useEffect(() => {
-    setTimeout(() => {
-      fetchMyData();
-    }, 500);
-  }, [pageIndex, pageSize, searchTerm, selectedFilter]);
-
-  // functions
-
-  // handle myData list
-  const fetchMyData = async () => {
+  const fetchMyData = useCallback(async () => {
     try {
       setLoading(true);
       const { start, end } = JSON.parse(selectedFilter || "");
-
+  
       const response = await fetchWrapper(
         `${patientApiRoutes.myData}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}`
       );
       const { data, message, meta } = await response;
-
+  
       setMyDataList(data || []);
       setTotalRecords(meta?.total);
     } catch (e) {
@@ -116,7 +107,15 @@ export default function MyData() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [pageIndex, pageSize, searchTerm, selectedFilter]);
+  
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      fetchMyData();
+    }, 500);
+  
+    return () => clearTimeout(timeoutId); // Clean up the timeout on unmount or when dependencies change
+  }, [fetchMyData]);
   // handle filtered data  serached by name
   const filteredData = (myDataList ?? []).filter((item) =>
     item?.file_name?.toLowerCase()?.includes(searchTerm.toLowerCase())

@@ -1,7 +1,7 @@
 "use client";
 import { decryptData } from "@/utils/functions/encryption";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import ProfileMenu from "@/ui/miscelleneous/ProfileMenu";
@@ -22,18 +22,18 @@ export default function UserHeader() {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
 
-  const getUserType = () => {
+  const getUserType = useCallback(() => {
     const userTypeCookie = getCookieInClient(localstorageKeys.userType);
     const decodedEncrypteduserType = decodeURIComponent(userTypeCookie);
     return decodedEncrypteduserType && applicationEnvironment === "production"
       ? decryptData(decodedEncrypteduserType)
       : userTypeCookie || null;
-  };
-
+  }, [applicationEnvironment]);
+  
   useEffect(() => {
     const type = getUserType();
     setUserType(type);
-  }, []);
+  }, [getUserType]);
 
   const handleAccountSettings = () => router.push(`/${userType}/my-account`);
 

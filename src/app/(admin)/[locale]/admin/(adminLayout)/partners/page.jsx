@@ -55,7 +55,7 @@ export default function PatientsList() {
     const { start, end } = JSON.parse(selectedFilter);
     try {
       const response = await fetchWrapper(
-        `${adminApiRoutes.allPartners}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}`
+        `${adminApiRoutes.allPartners}?page=${pageIndex}&limit=${pageSize}&search=${debouncedSearchTerm}&from=${start}&to=${end}`
       );
       const data = await response;
       setData(data?.data ?? []);
@@ -65,7 +65,7 @@ export default function PatientsList() {
     } finally {
       setLoading(false);
     }
-  }, [pageIndex, pageSize, debouncedSearchTerm, selectedFilter]);
+  }, [pageIndex, pageSize, debouncedSearchTerm, selectedFilter,responseTranslation]);
 
   useEffect(() => {
     fetchPartners();

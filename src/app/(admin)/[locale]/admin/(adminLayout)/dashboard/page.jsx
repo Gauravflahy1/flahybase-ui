@@ -3,7 +3,7 @@
 import fetchWrapper from "@/api/fetchWrapper";
 import Modal from "@/ui/modals/Modal";
 import TableComponent from "@/utils/Table";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import UploadTestReportForm from "@/components/admin/UploadReportForm";
@@ -27,11 +27,7 @@ export default function Dashboard() {
   const specimenColumnsT = useTranslations("AdminDashboard.specimenColumns");
   const reportColumnsT = useTranslations("AdminDashboard.latestReportsColumns");
 
-  useEffect(() => {
-    fetchAdminDashboard();
-  }, []);
-
-  const fetchAdminDashboard = async () => {
+  const fetchAdminDashboard = useCallback(async () => {
     setLoading(true);
     try {
       const data = await fetchWrapper(adminApiRoutes.dashboard);
@@ -41,7 +37,11 @@ export default function Dashboard() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [responseTranslation]);
+  
+  useEffect(() => {
+    fetchAdminDashboard();
+  }, [fetchAdminDashboard]);
 
   const specimenColumns = [
     {

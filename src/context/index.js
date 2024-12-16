@@ -36,7 +36,7 @@ export const AppContextWrapper = ({ children }) => {
             sessionStorage.removeItem('email');
         }
 
-    }, [authData.authSecret, authData.qrCodeDataUrl, authData.email]);
+    }, [authData]);
 
     return (
         <AppContext.Provider value={{

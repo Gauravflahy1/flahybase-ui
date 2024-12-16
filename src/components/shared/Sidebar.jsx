@@ -3,7 +3,7 @@ import { useDeviceType } from "@/hooks/useDeviceType";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 export default function Sidebar({ menuOptions, className, setClassName }) {
   const pathname = usePathname();
@@ -15,7 +15,7 @@ export default function Sidebar({ menuOptions, className, setClassName }) {
     if (isSmallDevice) {
       setClassName("sidebarClose"); // Default class for mobile
     }
-  }, [isSmallDevice]);
+  }, [isSmallDevice, setClassName]);
 
   const handleClassName = () => {
     setClassName((prev) =>
