@@ -2,31 +2,44 @@
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import { useEffect, useState } from "react";
 import InputField from "@/ui/form/InputField";
-import { useRouter } from "next/navigation";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import {
-  changePasswordRequest,
-  updateUserProfileRequest,
-} from "@/actions/userLogin/login";
+import { updateUserProfileRequest } from "@/actions/userLogin/login";
 import { toast } from "react-toastify";
-import { getCookieInClient } from "@/utils/functions/getCookieInClient";
-import { activeTabs, gender, localstorageKeys } from "@/utils/constants";
+import { activeTabs, gender } from "@/utils/constants";
 import { useTranslations } from "next-intl";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 import dayjs from "dayjs";
 import ChangePassword from "@/components/shared/ChangePassword";
 import AccountSettingNavTabs from "@/components/shared/AccountSettingNavTabs";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
+import { adminApiRoutes } from "@/api/apiRoutes";
+import fetchWrapper from "@/api/fetchWrapper";
 
 export default function AccountSettings() {
   const t = useTranslations("AdminAccountSettings");
   const patientT = useTranslations("adminAddNewPatient");
-  const loggedInUser = JSON.parse(
-    getCookieInClient(localstorageKeys.user) || null
-  );
+  const formT = useTranslations("patientModule");
+  const [userData, setUserData] = useState({});
   const [activeTab, setActiveTab] = useState(activeTabs.profile);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    fetchUserDetails();
+  }, []);
+
+  const fetchUserDetails = async () => {
+    try {
+      const data = await fetchWrapper(`${adminApiRoutes.userProfile}`);
+      if (data.errors) {
+        toast.error(data.errors[0]?.message);
+        return;
+      }
+      setUserData(data?.user);
+    } catch (error) {
+      toast.error(error || `An Error occurred! `);
+    }
+  };
 
   // Formik validation schema for change password form
   const validationSchemaProfile = Yup.object({
@@ -68,9 +81,7 @@ export default function AccountSettings() {
           }
           // Show success message or redirect to dashboard
           toast.success(response.message);
-          formikProfile.resetForm();
         }
-
         // Reset form
       } catch (error) {
         // Handle error response
@@ -83,13 +94,13 @@ export default function AccountSettings() {
   useEffect(() => {
     formikProfile.setValues({
       ...formikProfile.values,
-      name: loggedInUser.first_name,
-      phoneNumber: loggedInUser.contact,
-      middleName: loggedInUser.middle_name,
-      dob: dayjs(loggedInUser.date_of_birth).format("YYYY-MM-DD"),
-      gender: loggedInUser.gender,
+      name: userData.first_name,
+      phoneNumber: userData.contact,
+      middleName: userData.middle_name,
+      dob: dayjs(userData.date_of_birth).format("YYYY-MM-DD"),
+      gender: userData.gender,
     });
-  }, []);
+  }, [userData]);
 
   return (
     <div className="min-h-[calc(100vh-77px)]  bg-gray-100 p-4 flex flex-col justify-start">
@@ -107,7 +118,7 @@ export default function AccountSettings() {
               className="grid grid-cols-1 md:grid-cols-2 gap-4"
             >
               <InputField
-                label="Name"
+                label={formT("accountSettings.name")}
                 name="name"
                 type="text"
                 value={formikProfile.values.name}
@@ -117,7 +128,9 @@ export default function AccountSettings() {
                 touched={formikProfile.touched.name}
               />
               <InputField
-                label="Middle Name"
+                label={formT.rich("accountSettings.middleName", {
+                  optional: "",
+                })}
                 name="middleName"
                 type="text"
                 value={formikProfile.values.middleName}
@@ -127,7 +140,7 @@ export default function AccountSettings() {
                 touched={formikProfile.touched.middleName}
               />
               <InputField
-                label="Phone Number"
+                label={formT("accountSettings.contact")}
                 name="phoneNumber"
                 type="text"
                 disabled
@@ -138,7 +151,7 @@ export default function AccountSettings() {
                 touched={formikProfile.touched.phoneNumber}
               />
               <InputField
-                label="Date of Birth"
+                label={formT("accountSettings.dateOfBirth")}
                 name="dob"
                 type="date"
                 value={formikProfile.values.dob}
@@ -174,7 +187,7 @@ export default function AccountSettings() {
                         key={`${item}-gender`}
                         value={item.value}
                       >
-                        {item.label}
+                        {patientT(`form.genderOptions.${item.label.toLowerCase()}`)}
                       </option>
                     );
                   })}

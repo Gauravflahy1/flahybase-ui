@@ -26,6 +26,7 @@ export default function Signup() {
   // hooks
   const router = useRouter();
   const t = useTranslations();
+  const optionsT = useTranslations("adminAddNewPatient");
   //Local states
   const [loading, setLoading] = useState();
   const [error, setError] = useState("");
@@ -185,7 +186,6 @@ export default function Signup() {
         method: "POST",
         body: JSON.stringify(requestedPayload),
       }).then((response) => {
-        console.log({ response });
 
         if (response?.errors) {
           toast.error(response?.errors[0]?.message);
@@ -404,10 +404,6 @@ export default function Signup() {
                   : "border-inputBorder"
               }  `}
             >
-              {" "}
-              <option className="display-style" value={""}>
-                {"Select gender"}
-              </option>
               {gender.map((item, index) => {
                 return (
                   <option
@@ -415,7 +411,7 @@ export default function Signup() {
                     key={`gender-${index}`}
                     value={item.value}
                   >
-                    {item.label}
+                    {optionsT(`form.genderOptions.${option.label.toLowerCase()}`)}
                   </option>
                 );
               })}

@@ -19,6 +19,7 @@ export const adminApiRoutes = {
   allPartners: "/api/admin/all-partner",
   allPatients: "/api/admin/all-patient",
   getRoles: "/api/admin/get-roles",
+  updateSample:"/api/admin/update-sample",
   createPartner: "/api/admin/create-partner",
   createPatient: "/api/admin/create-patient",
   downloadReport: "/api/report/download-report",

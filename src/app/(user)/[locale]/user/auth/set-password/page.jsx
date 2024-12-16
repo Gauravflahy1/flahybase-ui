@@ -17,10 +17,6 @@ export default function SetPassword() {
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [cnfrmPasswordVisible, setCnfrmPasswordVisible] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [formData, setFormData] = useState({
-    newPassword: "",
-    confirmPassword: "",
-  });
 
   // Functions
 

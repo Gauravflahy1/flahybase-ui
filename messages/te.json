@@ -1,8 +1,5 @@
-{"Blog": {
-  "title": "మన బ్లాగులో స్వాగతం",
-  "description": "మా తాజా వార్తలతో అప్డేట్‌లో ఉండండి."
-},
-"landingPage": {
+{
+  "landingPage": {
     "header": {
       "logoAlt": "ఫ్లాహి రికవరీ"
     },
@@ -26,130 +23,130 @@
       "poweredBy": "ఫ్లాహిబేస్.కామ్"
     }
   },
-"twoFactorAuth": {
+  "twoFactorAuth": {
     "enable": "రెండు-ఫ్యాక్టర్ ధ్రువీకరణను ప్రారంభించండి",
     "disable": "రెండు-ఫ్యాక్టర్ ధ్రువీకరణను నిలిపివేయండి",
     "enabledMessage": "మీ ఖాతాకు ప్రస్తుతం 2FA ప్రారంభించబడింది.",
     "disabledMessage": "మీ ఖాతాను 2FA తో భద్రపరచండి.",
     "toggleAriaLabel": "రెండు-ఫ్యాక్టర్ ధ్రువీకరణను టాగిల్ చేయండి"
   },
-"common": {
-  "deleteModal": {
-    "message": "మీరు నిజంగా {name}ని తొలగించాలనుకుంటున్నారా? ఈ చర్యను తిరిగి చేసుకోలేరు.",
-    "title": "మీరు ఖచ్చితంగా ఆమోదిస్తారా?",
-    "cancelButton": "రద్దు చేయండి",
-    "okButton": "సరే"
-  },
-  "actionButtons": {
-    "delete": "తొలగించండి",
-    "share": "షేర్ చేయండి",
-    "download": "డౌన్లోడ్ చేయండి"
-  },
-  "selectText": "ఎంచుకోండి"
-},
-"notification": {
-  "title": "సూచన"
-},
-"responses": {
-  "success": {
-    "loginSuccesful": "సంతకం విజయవంతం",
-    "verifySuccesful": "లాగిన్ విజయవంతం",
-    "reportDownload": "రిపోర్ట్ విజయవంతంగా డౌన్లోడ్ అయ్యింది!",
-    "reportUpload": "రిపోర్ట్ విజయవంతంగా అప్‌లోడ్ అయింది!",
-    "reportOpen": "రిపోర్ట్ విజయవంతంగా తెరచింది!",
-    "deleted": "{name} విజయవంతంగా తొలగించబడింది!"
-  },
-  "error": {
-    "failedDownloadReport": "రిపోర్ట్ డౌన్లోడ్ చేయడం విఫలమైంది.",
-    "failedOpenReport": "రిపోర్ట్ తెరచడం విఫలమైంది.",
-    "failedDelete": "తొలగించడం విఫలమైంది.",
-    "catchError": "అనురోదం సమయంలో పొరపాటు:",
-    "formatNotSupported": "ఫైల్ ఫార్మాట్ మద్దతు ఇవ్వబడలేదు.",
-    "fileSizeExceeds": "ఫైల్ పరిమాణం {imageMaxSize} MB కంటే ఎక్కువ. దయచేసి చిన్న ఫైల్‌ను అప్లోడ్ చేయండి."
-   }
-},
-"LanguageSwitch": {
-  "name": "భాష"
-},
-"Header": {
-  "orderText": "ఫ్లాహీ రికవరీ ఆర్డర్",
-  "reportText": "రిపోర్ట్ అప్‌లోడ్ చేయండి",
-  "accountSettings": "ఖాతా సెట్టింగులు",
-  "logout": "లాగ్ అవుట్",
-  "login": "లాగిన్",
-  "dashboard": "డ్యాష్బోర్డ్"
-},
-"TableComponent": {
-  "show": "కోడు",
-  "entries": "ఎంట్రీలు",
-  "noDataFound": "ఎటువంటి డేటా కనుగొనబడలేదు."
-},
-"AdminSidebarOptions": {
-  "dashboardTitle": "డాష్‌బోర్డ్",
-  "reportsTitle": "రిపోర్ట్స్",
-  "patientsTitle": "పేషెంట్స్",
-  "partnersTitle": "వాణిజ్య భాగస్వాములు",
-  "specimenReportTitle": "నమూనా రిపోర్ట్స్"
-}
-,"AdminLogin": {
-  "welcomeText1": "స్వాగతం",
-  "welcomeText2": "అడ్మిన్ డాష్‌బోర్డుకు",
-  "heading": "అడ్మిన్ ప్యానల్‌కు ప్రవేశించడానికి మీ లాగిన్ వివరాలను నమోదు చేయండి.",
-  "emailLabel": "ఈమెయిల్",
-  "passwordLabel": "పాస్వర్డ్",
-  "loginButtonText": "లాగిన్",
-  "validations": {
-    "email": {
-      "required": "ఈమెయిల్ అవసరం",
-      "invalid": "చెల్లని ఈమెయిల్ చిరునామా",
-      "noTrimmedSpaces": "ఈమెయిల్‌లో ముందుతెర మరియు చివర చాట్లను ఉండకూడదు"
+  "common": {
+    "deleteModal": {
+      "message": "మీరు నిజంగా {name}ని తొలగించాలనుకుంటున్నారా? ఈ చర్యను తిరిగి చేసుకోలేరు.",
+      "title": "మీరు ఖచ్చితంగా ఆమోదిస్తారా?",
+      "cancelButton": "రద్దు చేయండి",
+      "okButton": "సరే"
     },
-    "password": {
-      "required": "పాస్వర్డ్ అవసరం",
-      "minLength": "పాస్వర్డ్ కనీసం 6 అక్షరాలు ఉండాలి",
-      "noTrimmedSpaces": "పాస్వర్డ్‌లో ముందుతెర మరియు చివర చాట్లను ఉండకూడదు",
-      "incorrectpassword": "తప్పు పాస్వర్డ్"
-    }
-  }
-},
-"AdminVerify2FA-QR": {
-  "heading": "రెండు పరికరం ధృవీకరణను నిర్ధారించండి",
-  "scanQRText": "గూగుల్ అథెంటికేటర్, మైక్రోసాఫ్ట్ అథెంటికేటర్, ఆథి లేదా ఐపాస్‌వర్డ్ వంటి ఒక అథెంటికేటర్ యాప్‌ను ఉపయోగించి ఈ QR కోడును స్కాన్ చేయండి, ఇది మీరు క్రింద ఇచ్చిన 6 అంకెల కోడ్‌ను జనరేట్ చేసి అందిస్తుంది.",
-  "codeLabel": "అథెంటికేటర్ నుండి 6-అంకెల కోడ్‌ను నమోదు చేయండి.",
-  "placeholder": "కోడ్ను నమోదు చేయండి",
-  "buttonText": "కొనసాగించండి",
-  "scanNotWorking": "స్కాన్ పనిచేయడం లేదు?",
-  "copyAuthKey": "ఈ కోడ్ కీని కాపీ చేసి మీ అథెంటికేటర్ యాప్‌లో దానిని మాన్యుల్గా నమోదు చేయండి",
-  "copyCode": "కోడ్ కాపీ చేయండి",
-  "codeRequired": "కోడ్ అవసరం."
-},
-"AdminDashboard": {
-  "patientsTitle": "రోగులు",
-  "reportsTitle": "ఫ్లాహి రికవరీ రిపోర్టులు",
-  "partnersTitle": "వ్యాపార భాగస్వాములు",
-  "specimenTodayTitle": "ఈరోజు ఆర్డర్ రూపొందించబడింది",
-  "specimensTableheading": "చివరిగా సేకరించిన నమూనాలు",
-  "reportsTableHeading": "చివరిగా అప్‌లోడ్ చేసిన పరీక్షా రిపోర్టులు",
-  "searchText": "తెదజూపు",
-  "reportText": "రిపోర్టు అప్‌లోడ్ చేయండి",
-  "specimenColumns": {
-    "name": "పేరు",
-    "phoneNumber": "ఫోన్ నంబర్",
-    "date": "తేదీ",
-    "customerFlahyID": "కస్టమర్/ఫ్లాహి ఐడి",
-    "specimenID": "నమూనా ఐడి",
-    "action": "చర్య"
+    "actionButtons": {
+      "delete": "తొలగించండి",
+      "share": "షేర్ చేయండి",
+      "download": "డౌన్లోడ్ చేయండి"
+    },
+    "selectText": "ఎంచుకోండి"
   },
-  "latestReportsColumns": {
-    "reports": "రిపోర్టులు",
-    "date": "తేదీ",
-    "customerFlahyID": "కస్టమర్/ఫ్లాహి ఐడి",
-    "specimenID": "నమూనా ఐడి",
-    "reportId": "రిపోర్ట్ ఐడి",
-    "action": "చర్య"
-  }
-},
- "AdminPatients": {
+  "notification": {
+    "title": "సూచన"
+  },
+  "responses": {
+    "success": {
+      "loginSuccesful": "సంతకం విజయవంతం",
+      "verifySuccesful": "లాగిన్ విజయవంతం",
+      "reportDownload": "రిపోర్ట్ విజయవంతంగా డౌన్లోడ్ అయ్యింది!",
+      "reportUpload": "రిపోర్ట్ విజయవంతంగా అప్‌లోడ్ అయింది!",
+      "reportOpen": "రిపోర్ట్ విజయవంతంగా తెరచింది!",
+      "deleted": "{name} విజయవంతంగా తొలగించబడింది!"
+    },
+    "error": {
+      "failedDownloadReport": "రిపోర్ట్ డౌన్లోడ్ చేయడం విఫలమైంది.",
+      "failedOpenReport": "రిపోర్ట్ తెరచడం విఫలమైంది.",
+      "failedDelete": "తొలగించడం విఫలమైంది.",
+      "catchError": "అనురోదం సమయంలో పొరపాటు:",
+      "formatNotSupported": "ఫైల్ ఫార్మాట్ మద్దతు ఇవ్వబడలేదు.",
+      "fileSizeExceeds": "ఫైల్ పరిమాణం {imageMaxSize} MB కంటే ఎక్కువ. దయచేసి చిన్న ఫైల్‌ను అప్లోడ్ చేయండి."
+    }
+  },
+  "LanguageSwitch": {
+    "name": "భాష"
+  },
+  "Header": {
+    "orderText": "ఫ్లాహీ రికవరీ ఆర్డర్",
+    "reportText": "రిపోర్ట్ అప్‌లోడ్ చేయండి",
+    "accountSettings": "ఖాతా సెట్టింగులు",
+    "logout": "లాగ్ అవుట్",
+    "login": "లాగిన్",
+    "dashboard": "డ్యాష్బోర్డ్"
+  },
+  "TableComponent": {
+    "show": "కోడు",
+    "entries": "ఎంట్రీలు",
+    "noDataFound": "ఎటువంటి డేటా కనుగొనబడలేదు."
+  },
+  "AdminSidebarOptions": {
+    "dashboardTitle": "డాష్‌బోర్డ్",
+    "reportsTitle": "రిపోర్ట్స్",
+    "patientsTitle": "పేషెంట్స్",
+    "partnersTitle": "వాణిజ్య భాగస్వాములు",
+    "specimenReportTitle": "నమూనా రిపోర్ట్స్"
+  },
+  "AdminLogin": {
+    "welcomeText1": "స్వాగతం",
+    "welcomeText2": "అడ్మిన్ డాష్‌బోర్డుకు",
+    "heading": "అడ్మిన్ ప్యానల్‌కు ప్రవేశించడానికి మీ లాగిన్ వివరాలను నమోదు చేయండి.",
+    "emailLabel": "ఈమెయిల్",
+    "passwordLabel": "పాస్వర్డ్",
+    "loginButtonText": "లాగిన్",
+    "validations": {
+      "email": {
+        "required": "ఈమెయిల్ అవసరం",
+        "invalid": "చెల్లని ఈమెయిల్ చిరునామా",
+        "noTrimmedSpaces": "ఈమెయిల్‌లో ముందుతెర మరియు చివర చాట్లను ఉండకూడదు"
+      },
+      "password": {
+        "required": "పాస్వర్డ్ అవసరం",
+        "minLength": "పాస్వర్డ్ కనీసం 6 అక్షరాలు ఉండాలి",
+        "noTrimmedSpaces": "పాస్వర్డ్‌లో ముందుతెర మరియు చివర చాట్లను ఉండకూడదు",
+        "incorrectpassword": "తప్పు పాస్వర్డ్"
+      }
+    }
+  },
+  "AdminVerify2FA-QR": {
+    "heading": "రెండు పరికరం ధృవీకరణను నిర్ధారించండి",
+    "scanQRText": "గూగుల్ అథెంటికేటర్, మైక్రోసాఫ్ట్ అథెంటికేటర్, ఆథి లేదా ఐపాస్‌వర్డ్ వంటి ఒక అథెంటికేటర్ యాప్‌ను ఉపయోగించి ఈ QR కోడును స్కాన్ చేయండి, ఇది మీరు క్రింద ఇచ్చిన 6 అంకెల కోడ్‌ను జనరేట్ చేసి అందిస్తుంది.",
+    "codeLabel": "అథెంటికేటర్ నుండి 6-అంకెల కోడ్‌ను నమోదు చేయండి.",
+    "placeholder": "కోడ్ను నమోదు చేయండి",
+    "buttonText": "కొనసాగించండి",
+    "scanNotWorking": "స్కాన్ పనిచేయడం లేదు?",
+    "copyAuthKey": "ఈ కోడ్ కీని కాపీ చేసి మీ అథెంటికేటర్ యాప్‌లో దానిని మాన్యుల్గా నమోదు చేయండి",
+    "copyCode": "కోడ్ కాపీ చేయండి",
+    "codeRequired": "కోడ్ అవసరం."
+  },
+  "AdminDashboard": {
+    "patientsTitle": "రోగులు",
+    "reportsTitle": "ఫ్లాహి రికవరీ రిపోర్టులు",
+    "partnersTitle": "వ్యాపార భాగస్వాములు",
+    "specimenTodayTitle": "ఈరోజు ఆర్డర్ రూపొందించబడింది",
+    "specimensTableheading": "చివరిగా సేకరించిన నమూనాలు",
+    "reportsTableHeading": "చివరిగా అప్‌లోడ్ చేసిన పరీక్షా రిపోర్టులు",
+    "searchText": "తెదజూపు",
+    "reportText": "రిపోర్టు అప్‌లోడ్ చేయండి",
+    "specimenColumns": {
+      "name": "పేరు",
+      "phoneNumber": "ఫోన్ నంబర్",
+      "date": "తేదీ",
+      "customerFlahyID": "కస్టమర్/ఫ్లాహి ఐడి",
+      "specimenID": "నమూనా ఐడి",
+      "action": "చర్య"
+    },
+    "latestReportsColumns": {
+      "reports": "రిపోర్టులు",
+      "date": "తేదీ",
+      "customerFlahyID": "కస్టమర్/ఫ్లాహి ఐడి",
+      "specimenID": "నమూనా ఐడి",
+      "reportId": "రిపోర్ట్ ఐడి",
+      "action": "చర్య"
+    }
+  },
+  "AdminPatients": {
     "heading": "అన్ని FR వినియోగదారులు",
     "addPatient": "FR వినియోగదారుని జోడించు",
     "searchPatientText": "Flahy ID శోధించు",
@@ -182,170 +179,170 @@
     },
     "allPendingReport": "అన్ని పెండింగ్ నివేదికలు",
     "searchReportText": "నమూనా ID శోధించు"
-  }
-,
-"AdminPartners": {
-  "heading": "అన్ని వ్యాపార భాగస్వాములు",
-  "selectOptions": {
-    "currentWeek": "ప్రస్తుతం వారంలో",
-    "previousWeek": "గత వారంలో",
-    "currentMonth": "ప్రస్తుతం నెలలో"
   },
-  "searchPartnersText": "ఫోన్ నంబర్ శోధించండి",
-  "addNewpartnerButtonText": "కొత్త భాగస్వామిని జోడించండి",
-  "AdminPartnersTableColumns": {
-    "partner": "భాగస్వామి",
-    "patients": "రోగులు",
-    "phone": "ఫోన్ నంబర్",
-    "email": "ఈమెయిల్",
-    "location": "ప్రాంతం",
-    "action": "చర్య"
-  }
-},
-"AdminAccountSettings": {
-  "heading": "ఖాతా సెట్టింగులు",
-  "Profile": {
-    "heading": "ప్రొఫైల్",
-    "namePlaceholder": "పేరు నమోదు చేయండి",
-    "phonePlaceholder": "ఫోన్ నంబర్ నమోదు చేయండి",
-    "emailPlaceholder": "ఇమెయిల్ నమోదు చేయండి",
-    "saveButton": "సేవ్",
-    "form": {
-      "name": "పేరు",
-      "nameError": "పేరు ప్రత్యేక అక్షరాలు లేదా ఖాళీలు కలిగి ఉండకూడదు",
-      "nameRequired": "పేరు అవసరం",
+  "AdminPartners": {
+    "heading": "అన్ని వ్యాపార భాగస్వాములు",
+    "selectOptions": {
+      "currentWeek": "ప్రస్తుతం వారంలో",
+      "previousWeek": "గత వారంలో",
+      "currentMonth": "ప్రస్తుతం నెలలో"
+    },
+    "searchPartnersText": "ఫోన్ నంబర్ శోధించండి",
+    "addNewpartnerButtonText": "కొత్త భాగస్వామిని జోడించండి",
+    "AdminPartnersTableColumns": {
+      "partner": "భాగస్వామి",
+      "patients": "రోగులు",
       "phone": "ఫోన్ నంబర్",
-      "phoneError": "ఫోన్ ఒక నెంబర్ కావాలి",
-      "phoneRequired": "ఫోన్ నంబర్ అవసరం",
-      "email": "ఇమెయిల్",
-      "emailError": "తప్పు ఇమెయిల్ అడ్రస్",
-      "emailRequired": "ఇమెయిల్ అవసరం"
+      "email": "ఈమెయిల్",
+      "location": "ప్రాంతం",
+      "action": "చర్య"
     }
   },
-  "ChangePassword": {
-    "heading": "పాస్వర్డ్ను మార్చండి",
-    "twoFactorAuthText": "రెండు ఫ్యాక్టర్ ప్రమాణీకరణ",
-    "currentPasswordPlaceholder": "ప్రస్తుత పాస్వర్డ్",
-    "confirmPasswordPlaceholder": "పాస్వర్డ్ నిర్ధారించండి",
-    "newPasswordPlaceholder": "కొత్త పాస్వర్డ్",
-    "changePasswordButton": "పాస్వర్డ్ను మార్చండి",
-    "form": {
-      "currentPasswordRequired": "ప్రస్తుత పాస్వర్డ్ అవసరం",
-      "currentPasswordNoSpaces": "ప్రస్తుత పాస్వర్డ్ ఖాళీలు కలిగి ఉండకూడదు",
-      "passwordLength": "పాస్వర్డ్ కనీసం 6 అక్షరాలు ఉండాలి",
-      "newPasswordRequired": "కొత్త పాస్వర్డ్ అవసరం",
-      "passwordMismatch": "పాస్వర్డులు సరిపోయేలా ఉండాలి",
-      "confirmPasswordRequired": "పాస్వర్డ్ నిర్ధారణ అవసరం"
+  "AdminAccountSettings": {
+    "heading": "ఖాతా సెట్టింగులు",
+    "Profile": {
+      "heading": "ప్రొఫైల్",
+      "namePlaceholder": "పేరు నమోదు చేయండి",
+      "phonePlaceholder": "ఫోన్ నంబర్ నమోదు చేయండి",
+      "emailPlaceholder": "ఇమెయిల్ నమోదు చేయండి",
+      "saveButton": "సేవ్",
+      "form": {
+        "name": "పేరు",
+        "nameError": "పేరు ప్రత్యేక అక్షరాలు లేదా ఖాళీలు కలిగి ఉండకూడదు",
+        "nameRequired": "పేరు అవసరం",
+        "phone": "ఫోన్ నంబర్",
+        "phoneError": "ఫోన్ ఒక నెంబర్ కావాలి",
+        "validPhone": "ఫోన్ నంబర్ కనీసం 10 అంకెలుగా ఉండాలి",
+        "phoneRequired": "ఫోన్ నంబర్ అవసరం",
+        "email": "ఇమెయిల్",
+        "emailError": "తప్పు ఇమెయిల్ అడ్రస్",
+        "emailRequired": "ఇమెయిల్ అవసరం"
+      }
+    },
+    "ChangePassword": {
+      "heading": "పాస్వర్డ్ను మార్చండి",
+      "twoFactorAuthText": "రెండు ఫ్యాక్టర్ ప్రమాణీకరణ",
+      "currentPasswordPlaceholder": "ప్రస్తుత పాస్వర్డ్",
+      "confirmPasswordPlaceholder": "పాస్వర్డ్ నిర్ధారించండి",
+      "newPasswordPlaceholder": "కొత్త పాస్వర్డ్",
+      "changePasswordButton": "పాస్వర్డ్ను మార్చండి",
+      "form": {
+        "currentPasswordRequired": "ప్రస్తుత పాస్వర్డ్ అవసరం",
+        "currentPasswordNoSpaces": "ప్రస్తుత పాస్వర్డ్ ఖాళీలు కలిగి ఉండకూడదు",
+        "passwordLength": "పాస్వర్డ్ కనీసం 6 అక్షరాలు ఉండాలి",
+        "newPasswordRequired": "కొత్త పాస్వర్డ్ అవసరం",
+        "passwordMismatch": "పాస్వర్డులు సరిపోయేలా ఉండాలి",
+        "confirmPasswordRequired": "పాస్వర్డ్ నిర్ధారణ అవసరం"
+      }
     }
-  }
-},
-"adminUploadReportForm": {
-  "title": "పరీక్ష రిపోర్ట్ అప్ లోడ్ చేయండి",
-  "specimenId": "నమూనా ID",
-  "specimenIdPlaceholder": "నమూనా ID",
-  "lookUp": "చూసుకోండి",
-  "cancerType": "కేన్సర్ రకం",
-  "email": "ఇమెయిల్",
-  "phoneNo": "ఫోన్ నంబర్",
-  "enterContact": "ఫోన్ నంబర్ నమోదు చేయండి",
-  "firstName": "మొదటి పేరు",
-  "middleName":"మధ్య పేరు {optional}",
-  "optional":"(ఐచ్ఛికం)",
-  "lastName": "చివరి పేరు",
-  "selectGender": "లింగం ఎంచుకోండి",
-  "dob": "పుట్టిన తేదీ",
-  "commercialPartner": "వాణిజ్య భాగస్వామి",
-  "fileUploadPrompt": "మీ ఫైళ్ళను ఇక్కడ డ్రాప్ చేయండి లేదా బ్రౌజ్ చేయండి",
-  "save": "సేవ్",
-  "saveAndNotify": "సేవ్ & నోటిఫై",
-  "validation": {
-    "specimenId": "నమూనా ID అవసరం",
-    "firstName": "మొదటి పేరు అవసరం",
-    "lastName": "చివరి పేరు అవసరం",
-    "email": {
-      "invalid": "తప్పు ఇమెయిల్ అడ్రస్",
-      "required": "ఇమెయిల్ అవసరం"
-    },
-    "gender": "లింగం అవసరం",
-    "cancerId": "కేన్సర్ రకం అవసరం",
-    "dob": {
-      "valid": "చూడగల తేదీ ఎంచుకోండి",
-      "required": "చూడగల తేదీ ఎంచుకోండి"
-    },
-    "contact": {
-      "valid": "సరైన ఫోన్ నంబర్ నమోదు చేయండి",
-      "required": "ఫోన్ నంబర్ అవసరం"
-    },
-    "files": {
-      "required": "ఫైలు అవసరం",
-      "min": "కనీసం ఒక ఫైలు అవసరం"
-    },
-    "invalid": {
-      "firstName": "మొదటి పేరు తప్పు",
-      "lastName": "చివరి పేరు తప్పు",
-      "middleName": "మధ్య పేరు తప్పు"
-    },
-    "lookUp": "చూసుకోడానికి నమూనా ID అవసరం"
-  }
-},
-"adminAddNewPatient": {
-  "welCome":"డాష్‌బోర్డ్‌కి స్వాగతం",
-  "title": "కొత్త రోగి జోడించండి",
-  "backButton": "తిరిగి",
-  "form": {
-    "labels": {
-      "firstName": "మొదటి పేరు",
-      "middleName":"మధ్య పేరు {optional}",
-      "optional":"(ఐచ్ఛికం)",
-      "lastName": "చివరి పేరు",
-      "email": "ఇమెయిల్",
-      "phone": "ఫోన్ నంబర్",
-      "customerId": "కస్టమర్/ఫ్లాహి ID",
-      "dob": "పుట్టిన తేదీ",
-      "gender": "లింగం",   
-      "otp": "OTP"
-    },
-    "placeholders": {
-      "firstName": "మొదటి పేరు నమోదు చేయండి",
-      "middleName": "మధ్య పేరు నమోదు చేయండి",
-      "lastName": "చివరి పేరు నమోదు చేయండి",
-      "email": "ఇమెయిల్ నమోదు చేయండి",
-        "otp": "OTPని నమోదు చేయండి ",
-        "phone": "ఫోన్ నంబర్ నమోదు చేయండి",
-      "customerId": "కస్టమర్/ఫ్లాహి ID నమోదు చేయండి"
-    },
-    "genderOptions": {
-      "default": "లింగం ఎంచుకోండి",
-      "male": "పురుషుడు",
-      "female": "ఆడ",
-      "other": "ఇతర"
-    },
-    "submitButton": "సేవ్"
   },
-  "validationMessages": {
-    "required": {
+  "adminUploadReportForm": {
+    "title": "పరీక్ష రిపోర్ట్ అప్ లోడ్ చేయండి",
+    "specimenId": "నమూనా ID",
+    "specimenIdPlaceholder": "నమూనా ID",
+    "lookUp": "చూసుకోండి",
+    "cancerType": "కేన్సర్ రకం",
+    "email": "ఇమెయిల్",
+    "phoneNo": "ఫోన్ నంబర్",
+    "enterContact": "ఫోన్ నంబర్ నమోదు చేయండి",
+    "firstName": "మొదటి పేరు",
+    "middleName": "మధ్య పేరు {optional}",
+    "optional": "(ఐచ్ఛికం)",
+    "lastName": "చివరి పేరు",
+    "selectGender": "లింగం ఎంచుకోండి",
+    "dob": "పుట్టిన తేదీ",
+    "commercialPartner": "వాణిజ్య భాగస్వామి",
+    "fileUploadPrompt": "మీ ఫైళ్ళను ఇక్కడ డ్రాప్ చేయండి లేదా బ్రౌజ్ చేయండి",
+    "save": "సేవ్",
+    "saveAndNotify": "సేవ్ & నోటిఫై",
+    "validation": {
+      "specimenId": "నమూనా ID అవసరం",
       "firstName": "మొదటి పేరు అవసరం",
       "lastName": "చివరి పేరు అవసరం",
-      "email": "ఇమెయిల్ అవసరం",
-      "phone": "ఫోన్ నంబర్ అవసరం",
-      "dob": "పుట్టిన తేదీ అవసరం",
+      "email": {
+        "invalid": "తప్పు ఇమెయిల్ అడ్రస్",
+        "required": "ఇమెయిల్ అవసరం"
+      },
       "gender": "లింగం అవసరం",
-      "otp":"OTP is required"
-    },
-    "invalid": {
-      "firstName": "మొదటి పేరు ప్రత్యేక అక్షరాలు లేదా ఖాళీలు కలిగి ఉండకూడదు",
-      "lastName": "చివరి పేరు ప్రత్యేక అక్షరాలు లేదా ఖాళీలు కలిగి ఉండకూడదు",
-      "email": "తప్పు ఇమెయిల్ అడ్రస్",
-      "phone": "ఫోన్ నంబర్ 10 అంకెలు ఉండాలి",
-      "dob": "పుట్టిన తేదీ భవిష్యత్తులో ఉండకూడదు"
-    },
-    "max": {
-      "firstName": "మొదటి పేరు 50 అక్షరాలకు మించి ఉండకూడదు",
-      "lastName": "చివరి పేరు 50 అక్షరాలకు మించి ఉండకూడదు"
+      "cancerId": "కేన్సర్ రకం అవసరం",
+      "dob": {
+        "valid": "చూడగల తేదీ ఎంచుకోండి",
+        "required": "చూడగల తేదీ ఎంచుకోండి"
+      },
+      "contact": {
+        "valid": "సరైన ఫోన్ నంబర్ నమోదు చేయండి",
+        "required": "ఫోన్ నంబర్ అవసరం"
+      },
+      "files": {
+        "required": "ఫైలు అవసరం",
+        "min": "కనీసం ఒక ఫైలు అవసరం"
+      },
+      "invalid": {
+        "firstName": "మొదటి పేరు తప్పు",
+        "lastName": "చివరి పేరు తప్పు",
+        "middleName": "మధ్య పేరు తప్పు"
+      },
+      "lookUp": "చూసుకోడానికి నమూనా ID అవసరం"
     }
-  }
-},
- "adminAddNewPartner": {
+  },
+  "adminAddNewPatient": {
+    "welCome": "డాష్‌బోర్డ్‌కి స్వాగతం",
+    "title": "కొత్త రోగి జోడించండి",
+    "backButton": "తిరిగి",
+    "form": {
+      "labels": {
+        "firstName": "మొదటి పేరు",
+        "middleName": "మధ్య పేరు {optional}",
+        "optional": "(ఐచ్ఛికం)",
+        "lastName": "చివరి పేరు",
+        "email": "ఇమెయిల్",
+        "phone": "ఫోన్ నంబర్",
+        "customerId": "కస్టమర్/ఫ్లాహి ID",
+        "dob": "పుట్టిన తేదీ",
+        "gender": "లింగం",
+        "otp": "OTP"
+      },
+      "placeholders": {
+        "firstName": "మొదటి పేరు నమోదు చేయండి",
+        "middleName": "మధ్య పేరు నమోదు చేయండి",
+        "lastName": "చివరి పేరు నమోదు చేయండి",
+        "email": "ఇమెయిల్ నమోదు చేయండి",
+        "otp": "OTPని నమోదు చేయండి ",
+        "phone": "ఫోన్ నంబర్ నమోదు చేయండి",
+        "customerId": "కస్టమర్/ఫ్లాహి ID నమోదు చేయండి"
+      },
+      "genderOptions": {
+        "default": "లింగం ఎంచుకోండి",
+        "male": "పురుషుడు",
+        "female": "ఆడ",
+        "other": "ఇతర"
+      },
+      "submitButton": "సేవ్"
+    },
+    "validationMessages": {
+      "required": {
+        "firstName": "మొదటి పేరు అవసరం",
+        "lastName": "చివరి పేరు అవసరం",
+        "email": "ఇమెయిల్ అవసరం",
+        "phone": "ఫోన్ నంబర్ అవసరం",
+        "dob": "పుట్టిన తేదీ అవసరం",
+        "gender": "లింగం అవసరం",
+        "otp": "OTP is required"
+      },
+      "invalid": {
+        "firstName": "మొదటి పేరు ప్రత్యేక అక్షరాలు లేదా ఖాళీలు కలిగి ఉండకూడదు",
+        "lastName": "చివరి పేరు ప్రత్యేక అక్షరాలు లేదా ఖాళీలు కలిగి ఉండకూడదు",
+        "email": "తప్పు ఇమెయిల్ అడ్రస్",
+        "phone": "ఫోన్ నంబర్ 10 అంకెలు ఉండాలి",
+        "dob": "పుట్టిన తేదీ భవిష్యత్తులో ఉండకూడదు"
+      },
+      "max": {
+        "firstName": "మొదటి పేరు 50 అక్షరాలకు మించి ఉండకూడదు",
+        "lastName": "చివరి పేరు 50 అక్షరాలకు మించి ఉండకూడదు"
+      }
+    }
+  },
+  "adminAddNewPartner": {
     "title": "కొత్త భాగస్వామిని జోడించండి",
     "backButton": "తిరిగి వెళ్ళండి",
     "form": {
@@ -418,95 +415,107 @@
     "enterReportId": "రిపోర్ట్ ఐడి / ఫోన్ నంబర్ నమోదు చేయండి",
     "reportIdRequired": "రిపోర్ట్ ఐడి లేదా ఫోన్ నంబర్ అవసరం",
     "enterOtp": "OTP నమోదు చేయండి",
+    "requiredOtp": "OTP అవసరం",
+    "validOtp": "OTP 6 అంకెల సంఖ్యగా ఉండాలి",
     "enterPhoneNumber": "ఫోన్ నంబర్ నమోదు చేయండి.",
     "enterValidNumber": "దయచేసి చెల్లింపు సంఖ్యను నమోదు చేయండి. ఇది కనీసం {number} అంకెలు ఉండాలి.",
     "checktermAndCondition": "కొనసాగించడానికి టర్మ్స్ & కండిషన్స్ తనిఖీ చేయండి",
     "myData": "నా డేటా",
     "fileSizeExceeds": "ఫైల్ పరిమాణం {imageSize}MB ను మించి ఉంది. దయచేసి చిన్న ఫైల్ను అప్లోడ్ చేయండి.",
     "fileMaxSize": "ఫైల్ గరిష్ట పరిమాణం {imageSize}MB",
-    "fileSupported":"మద్దతు ఉన్న ఫైల్ ఫార్మాట్‌లు: DCM, PDF, PNG, JPEG మరియు JPG.",
-    "verify":"ధృవీకరించండి",
-    "enterPassword":"దయచేసి మీ పాస్‌వర్డ్‌ని నమోదు చేయండి",
-  "loginWithOtp":"OTPతో లాగిన్ చేయండి",
-  "or":"లేదా",
-  "enterVerificationCode":"దయచేసి మీ ఫోన్ నంబర్‌కు పంపిన ధృవీకరణ కోడ్‌ను నమోదు చేయండి",
-  "resendOtp":"OTPని మళ్లీ పంపండి",
-  "otpSent": "మీ నమోదిత నంబరుకు OTP పంపించబడింది.",
-  "myAccount": "నా ఖాతా",
-  "flahyRecovery": "ఫ్లాహి రికవరీ నివేదికలు"
-  },
- "LAB": {
-  "COMMON": {},
-  "LOGIN": {
-    "WELCOME": "స్వాగతం",
-    "LOGIN_TO_LAB_TEXT": "వాణిజ్య భాగస్వామి ఖాతాలో లాగిన్ అవ్వండి"
-  },
-  "VERIFY_2FA": {
-    "HEADING": "రెండు కారక ధృవీకరణను నిర్ధారించండి",
-    "ENTER_2FA_CODE_TEXT": "దయచేసి కోడ్ నమోదు చేయండి",
-    "ENTER_CODE_PLACEHOLDER": "కోడ్ నమోదు చేయండి",
-    "BUTTON_TEXT_CONTINUE": "కొనసాగించండి"
-  },
-  "LAB_DASHBOARD": {
-    "dashboard": "డాష్‌బోర్డ్",
-    "orderAddedToday": "ఈ రోజు ఆర్డర్ జోడించబడింది",
-    "flahyRecoveryReports": "ఫ్లాహీ రికవరీ రిపోర్టులు",
-    "patients": "రోగులు",
-    "latestReadyReports": "తాజా రెడీ రిపోర్టులు",
-    "pendingReports": "పెండింగ్ రిపోర్టులు",
-    "downloadReport": "రిపోర్టు డౌన్లోడ్ చేయండి",
-    "LATEST_READY_REPORTS": {
+    "fileSupported": "మద్దతు ఉన్న ఫైల్ ఫార్మాట్‌లు: DCM, PDF, PNG, JPEG మరియు JPG.",
+    "verify": "ధృవీకరించండి",
+    "enterPassword": "దయచేసి మీ పాస్‌వర్డ్‌ని నమోదు చేయండి",
+    "loginWithOtp": "OTPతో లాగిన్ చేయండి",
+    "or": "లేదా",
+    "enterVerificationCode": "దయచేసి మీ ఫోన్ నంబర్‌కు పంపిన ధృవీకరణ కోడ్‌ను నమోదు చేయండి",
+    "resendOtp": "OTPని మళ్లీ పంపండి",
+    "otpSent": "మీ నమోదిత నంబరుకు OTP పంపించబడింది.",
+    "myAccount": "నా ఖాతా",
+    "flahyRecovery": "ఫ్లాహి రికవరీ నివేదికలు",
+    "accountSettings": {
       "name": "పేరు",
-      "sourceID": "సోర్స్ ID",
-      "specimenID": "స్పెసిమెన్ ID",
+      "middleName": "మధ్య పేరు {optional}",
+      "optional": "(ఐచ్ఛికం)",
+      "contact": "ఫోన్ నంబర్",
+      "gender": "లింగం",
+      "dateOfBirth": "పుట్టిన తేది"
+    }
+  },
+  "LAB": {
+    "COMMON": {},
+    "LOGIN": {
+      "WELCOME": "స్వాగతం",
+      "LOGIN_TO_LAB_TEXT": "వాణిజ్య భాగస్వామి ఖాతాలో లాగిన్ అవ్వండి"
+    },
+    "VERIFY_2FA": {
+      "HEADING": "రెండు కారక ధృవీకరణను నిర్ధారించండి",
+      "ENTER_2FA_CODE_TEXT": "దయచేసి కోడ్ నమోదు చేయండి",
+      "ENTER_CODE_PLACEHOLDER": "కోడ్ నమోదు చేయండి",
+      "BUTTON_TEXT_CONTINUE": "కొనసాగించండి"
+    },
+    "LAB_DASHBOARD": {
+      "dashboard": "డాష్‌బోర్డ్",
+      "orderAddedToday": "ఈ రోజు ఆర్డర్ జోడించబడింది",
+      "flahyRecoveryReports": "ఫ్లాహీ రికవరీ రిపోర్టులు",
+      "patients": "రోగులు",
+      "latestReadyReports": "తాజా రెడీ రిపోర్టులు",
+      "pendingReports": "పెండింగ్ రిపోర్టులు",
+      "downloadReport": "రిపోర్టు డౌన్లోడ్ చేయండి",
+      "LATEST_READY_REPORTS": {
+        "name": "పేరు",
+        "sourceID": "సోర్స్ ID",
+        "specimenID": "స్పెసిమెన్ ID",
+        "date": "తేదీ",
+        "action": "చర్య"
+      },
+      "PENDING_REPORTS": {
+        "name": "పేరు",
+        "sourceID": "సోర్స్ ID",
+        "specimenID": "స్పెసిమెన్ ID",
+        "date": "తేదీ",
+        "action": "చర్య"
+      }
+    },
+    "LAB_PATIENT": {
+      "patients": "రోగులు",
+      "phoneNumber": "ఫోన్ నంబర్",
+      "name": "పేరు",
+      "flahyID": "కస్టమర్/ఫ్లాహీ ID",
+      "search": "ఫోన్ నంబర్/ఫ్లాష్ ఐడిని వెతకండి",
       "date": "తేదీ",
       "action": "చర్య"
     },
-    "PENDING_REPORTS": {
+    "LAB_SPECIMEN_REPORT": {
+      "specimenReports": "స్పెసిమెన్ రిపోర్టులు",
+      "fileName": "ఫైల్ పేరు",
       "name": "పేరు",
-      "sourceID": "సోర్స్ ID",
       "specimenID": "స్పెసిమెన్ ID",
+      "searchText": "తెదజూపు",
       "date": "తేదీ",
       "action": "చర్య"
+    },
+    "ADD_FLAHY_RECOVERY_ORDER": {
+      "heading": "ఫ్లాహీ రికవరీ ఆర్డర్ జోడించండి",
+      "patientPhoneOrFlahyID": "రोगి ఫోన్ నంబర్/ఫ్లాహీ ID",
+      "patientPhoneOrFlahyIDPlaceholder": "రోగి ఫోన్ నంబర్/ఫ్లాహీ ID ను వెతకండి",
+      "lookUp": "వెతకండి",
+      "sourceID": "సోర్స్ ID (ఐచ్ఛికం)",
+      "cancerType": "కేన్సర్ రకం",
+      "firstName": "మొదటి పేరు",
+      "middleName": "మధ్య పేరు {optional}",
+      "optional": "(ఐచ్ఛికం)",
+      "lastName": "చివరి పేరు",
+      "email": "ఇమెయిల్",
+      "gender": "లింగం",
+      "dateOfBirth": "పుట్టిన తేదీ",
+      "description": "వివరణ",
+      "save": "సేవ్ చేయండి",
+      "createNewOne": "కొత్తది సృష్టించండి",
+      "subHeading": "ఫోన్ నంబర్/ఫ్లాహి ఐడిని ఉపయోగించి ప్రస్తుత రోగిని వెతకండి లేదా వివరాలను పూరించండి కొత్తది సృష్టించండి",
+      "flahyAddedSuccess": "ఫ్లాహి రికవరీ ఆర్డర్ విజయవంతంగా జోడించబడింది",
+      "flahyUserFetchSuccess": "ఫ్లాహి యూజర్ వివరాలు విజయవంతంగా పొందబడినవి",
+      "flahyIDError": "లుకప్ కోసం ఫ్లాహి ఐడి అవసరం."
     }
-  },
-  "LAB_PATIENT": {
-    "patients": "రోగులు",
-    "phoneNumber": "ఫోన్ నంబర్",
-    "name": "పేరు",
-    "flahyID": "కస్టమర్/ఫ్లాహీ ID",
-    "date": "తేదీ",
-    "action": "చర్య"
-  },
-  "LAB_SPECIMEN_REPORT": {
-    "specimenReports": "స్పెసిమెన్ రిపోర్టులు",
-    "fileName": "ఫైల్ పేరు",
-    "name": "పేరు",
-    "specimenID": "స్పెసిమెన్ ID",
-    "date": "తేదీ",
-    "action": "చర్య"
-  },
-  "ADD_FLAHY_RECOVERY_ORDER": {
-    "heading": "ఫ్లాహీ రికవరీ ఆర్డర్ జోడించండి",
-    "patientPhoneOrFlahyID": "రोगి ఫోన్ నంబర్/ఫ్లాహీ ID",
-    "patientPhoneOrFlahyIDPlaceholder": "రోగి ఫోన్ నంబర్/ఫ్లాహీ ID ను వెతకండి",
-    "lookUp": "వెతకండి",
-    "sourceID": "సోర్స్ ID (ఐచ్ఛికం)",
-    "cancerType": "కేన్సర్ రకం",
-    "firstName": "మొదటి పేరు",
-    "middleName":"మధ్య పేరు {optional}",
-    "optional":"(ఐచ్ఛికం)",
-    "lastName": "చివరి పేరు",
-    "email": "ఇమెయిల్",
-    "gender": "లింగం",
-    "dateOfBirth": "పుట్టిన తేదీ",
-    "description": "వివరణ",
-    "save": "సేవ్ చేయండి",
-    "createNewOne": "కొత్తది సృష్టించండి",
-    "subHeading": "ఫోన్ నంబర్/ఫ్లాహి ఐడిని ఉపయోగించి ప్రస్తుత రోగిని వెతకండి లేదా వివరాలను పూరించండి కొత్తది సృష్టించండి",
-    "flahyAddedSuccess": "ఫ్లాహి రికవరీ ఆర్డర్ విజయవంతంగా జోడించబడింది",
-    "flahyUserFetchSuccess": "ఫ్లాహి యూజర్ వివరాలు విజయవంతంగా పొందబడినవి"
   }
-}
-
 }

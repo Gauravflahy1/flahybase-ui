@@ -1,9 +1,5 @@
 {
-  "Blog": {
-  "title": "અમારા બ્લોગમાં સ્વાગત છે",
-  "description": "અમારા તાજેતરના સમાચાર સાથે અપડેટ રહેવું."
-},
-"landingPage": {
+  "landingPage": {
     "header": {
       "logoAlt": "ફ્લાહી રિકવરી"
     },
@@ -27,129 +23,129 @@
       "poweredBy": "ફ્લાહીબેસ.કોમ"
     }
   },
-"twoFactorAuth": {
+  "twoFactorAuth": {
     "enable": "બહુ-પરિબળ સત્તાવાર બનાવો",
     "disable": "બહુ-પરિબળ સત્તાવાર અસત્તાવાર કરો",
     "enabledMessage": "તમારા ખાતા માટે હાલમાં ૨એફએ સક્રિય છે.",
     "disabledMessage": "તમારા ખાતાને ૨એફએ સાથે સુરક્ષિત કરો.",
     "toggleAriaLabel": "બહુ-પરિબળ સત્તાવાર ટૉગલ કરો"
   },
-"common": {
-  "deleteModal": {
-    "message": "શું તમે ખરેખર આ {name} દૂર કરવા માંગો છો? આ ક્રિયા પાછી લેવામાં નહીં આવે.",
-    "title": "શું તમે ખાતરી છો?",
-    "cancelButton": "રદ કરો",
-    "okButton": "બરાબર"
-  },
-  "actionButtons": {
-    "delete": "હટાવો",
-    "share": "શેર કરો",
-    "download": "ડાઉનલોડ કરો"
-  },
-  "selectText": "પસંદ કરો"
-},
-"notification": {
-  "title": "સૂચના"
-},
-"responses": {
-  "success": {
-    "loginSuccesful": "પરીક્ષણ સફળ",
-    "verifySuccesful": "લૉગિન સફળ",
-    "reportDownload": "રિપોર્ટ સફળતાપૂર્વક ડાઉનલોડ થયો!",
-    "reportUpload": "રિપોર્ટ સફળતાપૂર્વક અપલોડ થયો!",
-    "reportOpen": "રિપોર્ટ સફળતાપૂર્વક ખૂળ્યો!",
-    "deleted": "{name} સફળતાપૂર્વક દૂર કરવામાં આવ્યું!"
-  },
-  "error": {
-    "failedDownloadReport": "રિપોર્ટ ડાઉનલોડ કરવામાં નિષ્ફળ થયું.",
-    "failedOpenReport": "રિપોર્ટ ખોલવામાં નિષ્ફળ થયું.",
-    "failedDelete": "દૂર કરવામાં નિષ્ફળ થયું.",
-    "catchError": "વિશિષ્ટ માગણીમાં ભૂલ:",
-    "formatNotSupported": "ફાઇલ ફોર્મેટ સમર્થિત નથી.",
-    "fileSizeExceeds": "ફાઇલનું કદ {imageMaxSize} MB કરતા વધુ છે. કૃપા કરીને નાની ફાઇલ અપલોડ કરો."
-    }
-},
-"LanguageSwitch": {
-  "name": "ભાષા"
-},
-"Header": {
-  "orderText": "ફ્લાહી રિકવરી ઓર્ડર",
-  "reportText": "રિપોર્ટ અપલોડ કરો",
-  "accountSettings": "ખાતું સેટિંગ્સ",
-  "logout": "લોગઆઉટ",
-   "login": "લૉગિન",
-  "dashboard": "ડેશબોર્ડ"
-},
-"TableComponent": {
-  "show": "દખાવો",
-  "entries": "એન્ટ્રીઓ",
-  "noDataFound": "કોઈ ડેટા મળ્યા નથી."
-},
-"AdminSidebarOptions": {
-  "dashboardTitle": "ડેશબોર્ડ",
-  "reportsTitle": "રિપોર્ટ",
-  "patientsTitle": "રોગીઓ",
-  "partnersTitle": "વાણિજ્યિક ભાગીદારો",
-  "specimenReportTitle": "નમૂના રિપોર્ટ"
-},"AdminLogin": {
-  "welcomeText1": "સ્વાગત છે",
-  "welcomeText2": "એડમિન ડેશબોર્ડમાં",
-  "heading": "એડમિન પેનલને ઍક્સેસ કરવા માટે કૃપા કરીને તમારા લૉગિન વિગતો દાખલ કરો.",
-  "emailLabel": "ઇમેલ",
-  "passwordLabel": "પાસવર્ડ",
-  "loginButtonText": "લૉગિન",
-  "validations": {
-    "email": {
-      "required": "ઇમેલ જરૂરી છે",
-      "invalid": "અયોગ્ય ઇમેલ સરનામું",
-      "noTrimmedSpaces": "ઇમેલમાં આગળ અથવા પાછળ ખાલી જગ્યા ન હોવી જોઈએ"
+  "common": {
+    "deleteModal": {
+      "message": "શું તમે ખરેખર આ {name} દૂર કરવા માંગો છો? આ ક્રિયા પાછી લેવામાં નહીં આવે.",
+      "title": "શું તમે ખાતરી છો?",
+      "cancelButton": "રદ કરો",
+      "okButton": "બરાબર"
     },
-    "password": {
-      "required": "પાસવર્ડ જરૂરી છે",
-      "minLength": "પાસવર્ડમાં ઓછામાં ઓછા 6 અક્ષર હોવા જોઈએ",
-      "noTrimmedSpaces": "પાસવર્ડમાં આગળ અથવા પાછળ ખાલી જગ્યા ન હોવી જોઈએ",
-      "incorrectpassword": "ખોટો પાસવર્ડ"
-    }
-  }
-},
-"AdminVerify2FA-QR": {
-  "heading": "બહુ-પરિમાણ પ્રામાણિકરણની ખાતરી કરો",
-  "scanQRText": "કોઈ પ્રમાણિકરણ એપ્લિકેશનનો ઉપયોગ કરો જેમ કે <googleAuthenticator>ગૂગલ પ્રમાણિકરણકર્તા</googleAuthenticator>, <microsoftAuthenticator>માઇક્રોસોફ્ટ પ્રમાણિકરણકર્તા</microsoftAuthenticator>, <authyAuthenticator>ઑથી</authyAuthenticator> અથવા <iPasswordAuthenticator>આઈપાસવર્ડ</iPasswordAuthenticator> આ QR કોડને સ્કેન કરો, તે 6 અંકનો કોડ જનરેટ કરશે જે તમે નીચે દાખલ કરી શકો છો.",
-  "codeLabel": "પ્રમાણિકરણમાંથી 6-અંક કોડ દાખલ કરો.",
-  "placeholder": "કોડ દાખલ કરો",
-  "buttonText": "આગળ વધો",
-  "scanNotWorking": "સ્કેન કાર્ય ન કરી રહ્યું છે?",
-  "copyAuthKey": "આ કોડ કી કોપી કરો અને તેને તમારા પ્રમાણિકરણ એપ્લિકેશનમાં હસ્તચાલિત રીતે દાખલ કરો",
-  "copyCode": "કોડ કોપી કરો",
-  "codeRequired": "કોડ જરૂરી છે।"
-},
-"AdminDashboard": {
-  "patientsTitle": "રોગી",
-  "reportsTitle": "ફ્લાહી રિકવરી રિપોર્ટ",
-  "partnersTitle": "કમર્શિયલ પાર્ટનર",
-  "specimenTodayTitle": "આજે જનરેટ થયેલો ઓર્ડર",
-  "specimensTableheading": "સર્વશ્રેષ્ઠ સેમ્પલ",
-  "reportsTableHeading": "સર્વશ્રેષ્ઠ અપલોડ કરેલા પરીક્ષણ રિપોર્ટ",
-  "searchText": "શોધો",
-  "reportText": "રિપોર્ટ અપલોડ કરો",
-  "specimenColumns": {
-    "name": "નામ",
-    "phoneNumber": "ફોન નંબર",
-    "date": "તારીખ",
-    "customerFlahyID": "ગ્રાહક/ફ્લાહી આઈડી",
-    "specimenID": "સેમ્પલ આઈડી",
-    "action": "ક્રિયા"
+    "actionButtons": {
+      "delete": "હટાવો",
+      "share": "શેર કરો",
+      "download": "ડાઉનલોડ કરો"
+    },
+    "selectText": "પસંદ કરો"
   },
-  "latestReportsColumns": {
-    "reports": "રિપોર્ટ",
-    "date": "તારીખ",
-    "customerFlahyID": "ગ્રાહક/ફ્લાહી આઈડી",
-    "specimenID": "સેમ્પલ આઈડી",
-    "reportId": "રિપોર્ટ ID",
-    "action": "ક્રિયા"
-  }
-},
-
+  "notification": {
+    "title": "સૂચના"
+  },
+  "responses": {
+    "success": {
+      "loginSuccesful": "પરીક્ષણ સફળ",
+      "verifySuccesful": "લૉગિન સફળ",
+      "reportDownload": "રિપોર્ટ સફળતાપૂર્વક ડાઉનલોડ થયો!",
+      "reportUpload": "રિપોર્ટ સફળતાપૂર્વક અપલોડ થયો!",
+      "reportOpen": "રિપોર્ટ સફળતાપૂર્વક ખૂળ્યો!",
+      "deleted": "{name} સફળતાપૂર્વક દૂર કરવામાં આવ્યું!"
+    },
+    "error": {
+      "failedDownloadReport": "રિપોર્ટ ડાઉનલોડ કરવામાં નિષ્ફળ થયું.",
+      "failedOpenReport": "રિપોર્ટ ખોલવામાં નિષ્ફળ થયું.",
+      "failedDelete": "દૂર કરવામાં નિષ્ફળ થયું.",
+      "catchError": "વિશિષ્ટ માગણીમાં ભૂલ:",
+      "formatNotSupported": "ફાઇલ ફોર્મેટ સમર્થિત નથી.",
+      "fileSizeExceeds": "ફાઇલનું કદ {imageMaxSize} MB કરતા વધુ છે. કૃપા કરીને નાની ફાઇલ અપલોડ કરો."
+    }
+  },
+  "LanguageSwitch": {
+    "name": "ભાષા"
+  },
+  "Header": {
+    "orderText": "ફ્લાહી રિકવરી ઓર્ડર",
+    "reportText": "રિપોર્ટ અપલોડ કરો",
+    "accountSettings": "ખાતું સેટિંગ્સ",
+    "logout": "લોગઆઉટ",
+    "login": "લૉગિન",
+    "dashboard": "ડેશબોર્ડ"
+  },
+  "TableComponent": {
+    "show": "દખાવો",
+    "entries": "એન્ટ્રીઓ",
+    "noDataFound": "કોઈ ડેટા મળ્યા નથી."
+  },
+  "AdminSidebarOptions": {
+    "dashboardTitle": "ડેશબોર્ડ",
+    "reportsTitle": "રિપોર્ટ",
+    "patientsTitle": "રોગીઓ",
+    "partnersTitle": "વાણિજ્યિક ભાગીદારો",
+    "specimenReportTitle": "નમૂના રિપોર્ટ"
+  },
+  "AdminLogin": {
+    "welcomeText1": "સ્વાગત છે",
+    "welcomeText2": "એડમિન ડેશબોર્ડમાં",
+    "heading": "એડમિન પેનલને ઍક્સેસ કરવા માટે કૃપા કરીને તમારા લૉગિન વિગતો દાખલ કરો.",
+    "emailLabel": "ઇમેલ",
+    "passwordLabel": "પાસવર્ડ",
+    "loginButtonText": "લૉગિન",
+    "validations": {
+      "email": {
+        "required": "ઇમેલ જરૂરી છે",
+        "invalid": "અયોગ્ય ઇમેલ સરનામું",
+        "noTrimmedSpaces": "ઇમેલમાં આગળ અથવા પાછળ ખાલી જગ્યા ન હોવી જોઈએ"
+      },
+      "password": {
+        "required": "પાસવર્ડ જરૂરી છે",
+        "minLength": "પાસવર્ડમાં ઓછામાં ઓછા 6 અક્ષર હોવા જોઈએ",
+        "noTrimmedSpaces": "પાસવર્ડમાં આગળ અથવા પાછળ ખાલી જગ્યા ન હોવી જોઈએ",
+        "incorrectpassword": "ખોટો પાસવર્ડ"
+      }
+    }
+  },
+  "AdminVerify2FA-QR": {
+    "heading": "બહુ-પરિમાણ પ્રામાણિકરણની ખાતરી કરો",
+    "scanQRText": "કોઈ પ્રમાણિકરણ એપ્લિકેશનનો ઉપયોગ કરો જેમ કે <googleAuthenticator>ગૂગલ પ્રમાણિકરણકર્તા</googleAuthenticator>, <microsoftAuthenticator>માઇક્રોસોફ્ટ પ્રમાણિકરણકર્તા</microsoftAuthenticator>, <authyAuthenticator>ઑથી</authyAuthenticator> અથવા <iPasswordAuthenticator>આઈપાસવર્ડ</iPasswordAuthenticator> આ QR કોડને સ્કેન કરો, તે 6 અંકનો કોડ જનરેટ કરશે જે તમે નીચે દાખલ કરી શકો છો.",
+    "codeLabel": "પ્રમાણિકરણમાંથી 6-અંક કોડ દાખલ કરો.",
+    "placeholder": "કોડ દાખલ કરો",
+    "buttonText": "આગળ વધો",
+    "scanNotWorking": "સ્કેન કાર્ય ન કરી રહ્યું છે?",
+    "copyAuthKey": "આ કોડ કી કોપી કરો અને તેને તમારા પ્રમાણિકરણ એપ્લિકેશનમાં હસ્તચાલિત રીતે દાખલ કરો",
+    "copyCode": "કોડ કોપી કરો",
+    "codeRequired": "કોડ જરૂરી છે।"
+  },
+  "AdminDashboard": {
+    "patientsTitle": "રોગી",
+    "reportsTitle": "ફ્લાહી રિકવરી રિપોર્ટ",
+    "partnersTitle": "કમર્શિયલ પાર્ટનર",
+    "specimenTodayTitle": "આજે જનરેટ થયેલો ઓર્ડર",
+    "specimensTableheading": "સર્વશ્રેષ્ઠ સેમ્પલ",
+    "reportsTableHeading": "સર્વશ્રેષ્ઠ અપલોડ કરેલા પરીક્ષણ રિપોર્ટ",
+    "searchText": "શોધો",
+    "reportText": "રિપોર્ટ અપલોડ કરો",
+    "specimenColumns": {
+      "name": "નામ",
+      "phoneNumber": "ફોન નંબર",
+      "date": "તારીખ",
+      "customerFlahyID": "ગ્રાહક/ફ્લાહી આઈડી",
+      "specimenID": "સેમ્પલ આઈડી",
+      "action": "ક્રિયા"
+    },
+    "latestReportsColumns": {
+      "reports": "રિપોર્ટ",
+      "date": "તારીખ",
+      "customerFlahyID": "ગ્રાહક/ફ્લાહી આઈડી",
+      "specimenID": "સેમ્પલ આઈડી",
+      "reportId": "રિપોર્ટ ID",
+      "action": "ક્રિયા"
+    }
+  },
   "AdminPatients": {
     "heading": "તમામ FR વપરાશકર્તાઓ",
     "addPatient": "FR વપરાશકર્તા ઉમેરો",
@@ -184,332 +180,342 @@
     "allPendingReport": "બધા પેન્ડિંગ રિપોર્ટ્સ",
     "searchReportText": "સ્પેસિમેન આઈડી શોધો"
   },
-"AdminPartners": {
-  "heading": "બધા કમર્શિયલ પાર્ટનર",
-  "selectOptions": {
-    "currentWeek": "વર્તમાન સપ્તાહ",
-    "previousWeek": "પૂર્વ સપ્તાહ",
-    "currentMonth": "વર્તમાન મહિનો"
+  "AdminPartners": {
+    "heading": "બધા કમર્શિયલ પાર્ટનર",
+    "selectOptions": {
+      "currentWeek": "વર્તમાન સપ્તાહ",
+      "previousWeek": "પૂર્વ સપ્તાહ",
+      "currentMonth": "વર્તમાન મહિનો"
+    },
+    "searchPartnersText": "ફોન નંબર શોધો",
+    "addNewpartnerButtonText": "નવી પાર્ટનર ઉમેરો",
+    "AdminPartnersTableColumns": {
+      "partner": "પાર્ટનર",
+      "patients": "રોગી",
+      "phone": "ફોન નંબર",
+      "email": "ઇમેલ",
+      "location": "સ્થાન",
+      "action": "ક્રિયા"
+    }
   },
-  "searchPartnersText": "ફોન નંબર શોધો",
-  "addNewpartnerButtonText": "નવી પાર્ટનર ઉમેરો",
-  "AdminPartnersTableColumns": {
-    "partner": "પાર્ટનર",
-    "patients": "રોગી",
-    "phone": "ફોન નંબર",
+  "AdminAccountSettings": {
+    "heading": "અકાઉન્ટ સેટિંગ્સ",
+    "Profile": {
+      "heading": "પ્રોફાઇલ",
+      "namePlaceholder": "નામ દાખલ કરો",
+      "phonePlaceholder": "ફોન નંબર દાખલ કરો",
+      "emailPlaceholder": "ઇમેલ દાખલ કરો",
+      "saveButton": "સંગ્રહો",
+      "form": {
+        "name": "નામ",
+        "nameError": "નામમાં વિશેષ ચિહ્નો અથવા ખાલી જગ્યા હોઈ શકતી નથી",
+        "nameRequired": "નામ જરૂરી છે",
+        "phone": "ફોન નંબર",
+        "phoneError": "ફોન નંબર હોવો જોઈએ",
+        "validPhone": "ફોન નંબર ઓછામાં ઓછા 10 અંકનો હોવો જોઈએ",
+        "phoneRequired": "ફોન નંબર જરૂરી છે",
+        "email": "ઇમેલ",
+        "emailError": "અયોગ્ય ઇમેલ સરનામું",
+        "emailRequired": "ઇમેલ જરૂરી છે"
+      }
+    },
+    "ChangePassword": {
+      "heading": "પાસવર્ડ બદલો",
+      "twoFactorAuthText": "બહુ-સ્તરીય પ્રામાણિકતા",
+      "currentPasswordPlaceholder": "વર્તમાન પાસવર્ડ",
+      "confirmPasswordPlaceholder": "પાસવર્ડ પુષ્ટિ કરો",
+      "newPasswordPlaceholder": "નવો પાસવર્ડ",
+      "changePasswordButton": "પાસવર્ડ બદલો",
+      "form": {
+        "currentPasswordRequired": "વર્તમાન પાસવર્ડ જરૂરી છે",
+        "currentPasswordNoSpaces": "વર્તમાન પાસવર્ડમાં ખાલી જગ્યા હોઈ શકતી નથી",
+        "passwordLength": "પાસવર્ડમાં ઓછામાં ઓછા 6 અક્ષર હોવા જોઈએ",
+        "newPasswordRequired": "નવો પાસવર્ડ જરૂરી છે",
+        "passwordMismatch": "પાસવર્ડ્સ મેળ ખાતા નથી",
+        "confirmPasswordRequired": "પાસવર્ડ પુષ્ટિ જરૂરી છે"
+      }
+    }
+  },
+  "adminUploadReportForm": {
+    "title": "ટેસ્ટ રિપોર્ટ અપલોડ કરો",
+    "specimenId": "નમૂનાની ઓળખ",
+    "specimenIdPlaceholder": "નમૂનાની ઓળખ",
+    "lookUp": "જાણકારી શોધો",
+    "cancerType": "કૅન્સરનો પ્રકાર",
     "email": "ઇમેલ",
-    "location": "સ્થાન",
-    "action": "ક્રિયા"
-  }
-},
-"AdminAccountSettings": {
-  "heading": "અકાઉન્ટ સેટિંગ્સ",
-  "Profile": {
-    "heading": "પ્રોફાઇલ",
-    "namePlaceholder": "નામ દાખલ કરો",
-    "phonePlaceholder": "ફોન નંબર દાખલ કરો",
-    "emailPlaceholder": "ઇમેલ દાખલ કરો",
-    "saveButton": "સંગ્રહો",
-    "form": {
-      "name": "નામ",
-      "nameError": "નામમાં વિશેષ ચિહ્નો અથવા ખાલી જગ્યા હોઈ શકતી નથી",
-      "nameRequired": "નામ જરૂરી છે",
-      "phone": "ફોન નંબર",
-      "phoneError": "ફોન નંબર હોવો જોઈએ",
-      "phoneRequired": "ફોન નંબર જરૂરી છે",
-      "email": "ઇમેલ",
-      "emailError": "અયોગ્ય ઇમેલ સરનામું",
-      "emailRequired": "ઇમેલ જરૂરી છે"
-    }
-  },
-  "ChangePassword": {
-    "heading": "પાસવર્ડ બદલો",
-    "twoFactorAuthText": "બહુ-સ્તરીય પ્રામાણિકતા",
-    "currentPasswordPlaceholder": "વર્તમાન પાસવર્ડ",
-    "confirmPasswordPlaceholder": "પાસવર્ડ પુષ્ટિ કરો",
-    "newPasswordPlaceholder": "નવો પાસવર્ડ",
-    "changePasswordButton": "પાસવર્ડ બદલો",
-    "form": {
-      "currentPasswordRequired": "વર્તમાન પાસવર્ડ જરૂરી છે",
-      "currentPasswordNoSpaces": "વર્તમાન પાસવર્ડમાં ખાલી જગ્યા હોઈ શકતી નથી",
-      "passwordLength": "પાસવર્ડમાં ઓછામાં ઓછા 6 અક્ષર હોવા જોઈએ",
-      "newPasswordRequired": "નવો પાસવર્ડ જરૂરી છે",
-      "passwordMismatch": "પાસવર્ડ્સ મેળ ખાતા નથી",
-      "confirmPasswordRequired": "પાસવર્ડ પુષ્ટિ જરૂરી છે"
-    }
-  }
-}
-,"adminUploadReportForm": {
-  "title": "ટેસ્ટ રિપોર્ટ અપલોડ કરો",
-  "specimenId": "નમૂનાની ઓળખ",
-  "specimenIdPlaceholder": "નમૂનાની ઓળખ",
-  "lookUp": "જાણકારી શોધો",
-  "cancerType": "કૅન્સરનો પ્રકાર",
-  "email": "ઇમેલ",
-  "phoneNo": "ફોન નં",
-  "enterContact": "ફોન નંબર દાખલ કરો",
-  "firstName": "પ્રથમ નામ",
-  "middleName":"મધ્ય નામ {optional}",
-  "optional":"(વૈકલ્પિક)",
-  "lastName": "છેલ્લું નામ",
-  "selectGender": "જાતિ પસંદ કરો",
-  "dob": "જન્મ તારીખ",
-  "commercialPartner": "વાણિજ્યિક ભાગીદારો",
-  "fileUploadPrompt": "તમારા ફાઇલો અહીં ડ્રોપ કરો અથવા બ્રાઉઝ કરો",
-  "save": "સેવ કરો",
-  "saveAndNotify": "સેવ કરો અને નોટિફાય કરો",
-  "validation": {
-    "specimenId": "નમૂનાની ઓળખ આવશ્યક છે",
-    "firstName": "પ્રથમ નામ આવશ્યક છે",
-    "lastName": "છેલ્લું નામ આવશ્યક છે",
-    "email": {
-      "invalid": "અમાન્ય ઇમેલ સરનામું",
-      "required": "ઇમેલ જરૂરી છે"
-    },
-    "gender": "જાતિ જરૂરી છે",
-    "cancerId": "કૅન્સરનો પ્રકાર જરૂરી છે",
-    "dob": {
-      "valid": "કૃપા કરીને માન્ય તારીખ પસંદ કરો",
-      "required": "કૃપા કરીને માન્ય તારીખ પસંદ કરો"
-    },
-    "contact": {
-      "valid": "માન્ય ફોન નંબર દાખલ કરો",
-      "required": "ફોન નંબર જરૂરી છે"
-    },
-    "files": {
-      "required": "ફાઇલ આવશ્યક છે",
-      "min": "ઘટનામાં એક ફાઇલ આવશ્યક છે"
-    },
-    "invalid": {
-      "firstName": "પ્રથમ નામ અમાન્ય છે",
-      "lastName": "છેલ્લું નામ અમાન્ય છે",
-      "middleName": "મધ્ય નામ અમાન્ય છે"
-    },
-    "lookUp": "જાણકારી શોધવા માટે નમૂનાની ઓળખ જરૂરી છે"
-  }
-},
-"adminAddNewPatient": {
-  "welCome":"ડેશબોર્ડ પર આપનું સ્વાગત છે",
-  "title": "નવો દર્દી ઉમેરો",
-  "backButton": "પાછળ",
-  "form": {
-    "labels": {
-      "firstName": "પ્રથમ નામ",
-      "middleName":"મધ્ય નામ {optional}",
-    "optional":"(વૈકલ્પિક)",
-      "lastName": "છેલ્લું નામ",
-      "email": "ઇમેલ",
-      "phone": "ફોન નંબર",
-      "customerId": "ગ્રાહક/ફ્લાહી ID",
-      "dob": "જન્મ તારીખ",
-      "gender": "જાતિ",  
-      "otp": "OTP"
-    },
-    "placeholders": {
-      "firstName": "પ્રથમ નામ દાખલ કરો",
-      "middleName": "મધ્ય નામ દાખલ કરો",
-      "lastName": "છેલ્લું નામ દાખલ કરો",
-      "email": "ઇમેલ દાખલ કરો",
-      "phone": "ફોન નંબર દાખલ કરો",
-      "otp": "OTP દાખલ કરો ",
-      "customerId": "ગ્રાહક/ફ્લાહી ID દાખલ કરો"
-    },
-    "genderOptions": {
-      "default": "જાતિ પસંદ કરો",
-      "male": "પુરુષ",
-      "female": "મહિલા",
-      "other": "અન્ય"
-    },
-    "submitButton": "સેવ કરો"
-  },
-  "validationMessages": {
-    "required": {
+    "phoneNo": "ફોન નં",
+    "enterContact": "ફોન નંબર દાખલ કરો",
+    "firstName": "પ્રથમ નામ",
+    "middleName": "મધ્ય નામ {optional}",
+    "optional": "(વૈકલ્પિક)",
+    "lastName": "છેલ્લું નામ",
+    "selectGender": "જાતિ પસંદ કરો",
+    "dob": "જન્મ તારીખ",
+    "commercialPartner": "વાણિજ્યિક ભાગીદારો",
+    "fileUploadPrompt": "તમારા ફાઇલો અહીં ડ્રોપ કરો અથવા બ્રાઉઝ કરો",
+    "save": "સેવ કરો",
+    "saveAndNotify": "સેવ કરો અને નોટિફાય કરો",
+    "validation": {
+      "specimenId": "નમૂનાની ઓળખ આવશ્યક છે",
       "firstName": "પ્રથમ નામ આવશ્યક છે",
       "lastName": "છેલ્લું નામ આવશ્યક છે",
-      "email": "ઇમેલ આવશ્યક છે",
-      "phone": "ફોન નંબર આવશ્યક છે",
-      "dob": "જન્મ તારીખ આવશ્યક છે",
+      "email": {
+        "invalid": "અમાન્ય ઇમેલ સરનામું",
+        "required": "ઇમેલ જરૂરી છે"
+      },
       "gender": "જાતિ જરૂરી છે",
-      "otp":"OTP જરૂરી છે"
-    },
-    "invalid": {
-      "firstName": "પ્રથમ નામમાં વિશિષ્ટ અક્ષર અથવા સ્પેસ નથી હોવું જોઈએ",
-      "lastName": "છેલ્લા નામમાં વિશિષ્ટ અક્ષર અથવા સ્પેસ નથી હોવું જોઈએ",
-      "email": "અમાન્ય ઇમેલ સરનામું",
-      "phone": "ફોન નંબર 10 અંકોનો હોવો જોઈએ",
-      "dob": "જન્મ તારીખ ભવિષ્યમાં નથી હોઈ શકે"
-    },
-    "max": {
-      "firstName": "પ્રથમ નામ 50 અક્ષરો કરતાં વધારે ના હોવું જોઈએ",
-      "lastName": "છેલ્લું નામ 50 અક્ષરો કરતાં વધારે ના હોવું જોઈએ"
-    }
-  }
-},
-"adminAddNewPartner": {
-  "title": "નવો ભાગીદાર ઉમેરો",
-  "backButton": "પાછળ",
-  "form": {
-    "labels": {
-      "name": "નામ",
-      "email": "ઇમેલ",
-      "phone": "ફોન નંબર",
-      "address_line": "સરનામું લાઇન",
-      "postal_code": "પોસ્ટલ કોડ",
-      "state": "રાજ્ય",
-      "city": "શહેર"
-    },
-    "placeholders": {
-      "name": "નામ દાખલ કરો",
-      "email": "ઇમેલ દાખલ કરો",
-      "phone": "ફોન નંબર દાખલ કરો",
-      "address_line": "સરનામું લાઇન દાખલ કરો",
-      "postal_code": "પોસ્ટલ કોડ દાખલ કરો",
-      "state": "રાજ્ય દાખલ કરો",
-      "city": "શહેર દાખલ કરો"
-    },
-    "genderOptions": {
-      "default": "જાતિ પસંદ કરો",
-      "male": "પુરુષ",
-      "female": "મહિલા",
-      "other": "અન્ય"
-    },
-    "submitButton": "સેવ કરો"
-  },
-  "validationMessages": {
-    "required": {
-      "name": "નામ આવશ્યક છે",
-      "email": "ઇમેલ આવશ્યક છે",
-      "phone": "ફોન નંબર આવશ્યક છે",
-      "address_line": "સરનામું આવશ્યક છે",
-      "postal_code": "પોસ્ટલ કોડ આવશ્યક છે",
-      "state": "રાજ્ય આવશ્યક છે",
-      "city": "શહેર આવશ્યક છે"
-    },
-    "invalid": {
-      "name": "નામમાં વિશિષ્ટ અક્ષર અથવા સ્પેસ નથી હોવું જોઈએ",
-      "email": "અમાન્ય ઇમેલ સરનામું",
-      "postal_code": "અમાન્ય પોસ્ટલ કોડ",
-      "phone": "ફોન નંબર 10 અંકોનો હોવો જોઈએ",
-      "state": "અમાન્ય રાજ્ય",
-      "city": "અમાન્ય શહેર"
-    }
-  }
-},
-"DeleteModalText": {
-  "message": "શું તમે ખરેખર આ {name} ડિલીટ કરવું માંગો છો? આ ક્રિયા રદ કરી શકાતી નથી."
-},
-"patientModule": {
-  "download": "ડાઉનલોડ",
-  "delete": "હટાવો",
-  "clickToCapture": "રિપોર્ટ પકડી માટે ક્લિક કરો",
-  "upload": "અપલોડ કરો",
-  "checkCameraPermission": "કેમેરા પરવાનગી તપાસો",
-  "somethingWentWrong": "કچھ غلط થઈ ગયો",
-  "openCameraToClick": "રિપોર્ટ પકડી માટે કેમેરા ખોલો",
-  "noDataYet": "અપલોડ કરવા માટે અહીં ક્લિક કરો",
-  "dropFilesHere": "ફાઇલો અહીં ડ્રોપ કરો અથવા બ્રાઉઝ કરો",
-  "uploadReport": "રિપોર્ટ અપલોડ કરો",
-  "AddNewReport": "નવી રિપોર્ટ ઉમેરો",
-  "reportDownloadedSuccessfully": "રિપોર્ટ સફળતાપૂર્વક ડાઉનલોડ થયો!",
-  "enterLoginDetails": "દયાળુ તમારા પ્રવેશ વિગતો દાખલ કરો",
-  "continue": "ચાલુ રાખો",
-  "reportId": "રિપોર્ટ ID",
-  "phoneNumber": "ફોન નંબર",
-  "enterReportId": "રિપોર્ટ ID / ફોન નંબર દાખલ કરો",
-  "reportIdRequired": "રિપોર્ટ ID અથવા ફોન નંબર જરૂરી છે",
-  "enterOtp": "OTP દાખલ કરો",
-  "enterPhoneNumber": "ફોન નંબર દાખલ કરો",
-  "enterValidNumber": "મહેરબાની કરીને માન્ય નંબર દાખલ કરો",
-  "checktermAndCondition": "કૃપા કરીને શરતો તપાસો",
-  "myData": "મારા ડેટા",
-  "fileSizeExceeds": "ફાઇલ આકાર {imageSize}MB થી વધુ છે. કૃપા કરીને નાનું ફાઇલ અપલોડ કરો",
-  "fileMaxSize": "ફાઇલ મર્યાદા {imageSize}MB છે",
-    "fileSupported":"સપોર્ટેડ ફાઇલ ફોર્મેટ્સ: DCM, PDF, PNG, JPEG અને JPG.",
-    "verify":"ચકાસો",
-    "enterPassword":"કૃપા કરીને તમારો પાસવર્ડ દાખલ કરો",
-  "loginWithOtp":"OTP વડે લોગિન કરો",
-  "or":"અથવા",
-  "enterVerificationCode":"કૃપા કરીને તમારા ફોન નંબર પર મોકલેલ ચકાસણી કોડ દાખલ કરો",
-  "resendOtp":"OTP ફરીથી મોકલો",
-  "otpSent": "તમારા નોંધાયેલ નંબર પર OTP મોકલવામાં આવ્યો છે.",
-  "myAccount": "મારું એકાઉન્ટ",
-  "flahyRecovery": "ફ્લાહી રિકવરી રિપોર્ટ્સ"
-}
-,
-
- "LAB": {
-  "COMMON": {},
-  "LOGIN": {
-    "WELCOME": "સ્વાગત છે",
-    "LOGIN_TO_LAB_TEXT": "વિપણન ભાગીદાર ખાતામાં લૉગિન કરો"
-  },
-  "VERIFY_2FA": {
-    "HEADING": "ટૂ-ફેક્ટર ઓથન્ટિકેશનને માન્ય કરો",
-    "ENTER_2FA_CODE_TEXT": "કૃપા કરીને કોડ દાખલ કરો",
-    "ENTER_CODE_PLACEHOLDER": "કોડ દાખલ કરો",
-    "BUTTON_TEXT_CONTINUE": "સાથે જાઓ"
-  },
-  "LAB_DASHBOARD": {
-    "dashboard": "ડૅશબોર્ડ",
-    "orderAddedToday": "આજે ઓર્ડર ઉમેરાયો",
-    "flahyRecoveryReports": "ફ્લાહી રિકવરી રિપોર્ટ્સ",
-    "patients": "મरीज",
-    "latestReadyReports": "નવી તૈયાર રિપોર્ટ્સ",
-    "pendingReports": "લંબિત રિપોર્ટ્સ",
-    "downloadReport": "રિપોર્ટ ડાઉનલોડ કરો",
-    "LATEST_READY_REPORTS": {
-      "name": "નામ",
-      "sourceID": "સ્રોત ID",
-      "specimenID": "નમૂના ID",
-      "date": "તારીખ",
-      "action": "ક્રિયા"
-    },
-    "PENDING_REPORTS": {
-      "name": "નામ",
-      "sourceID": "સ્રોત ID",
-      "specimenID": "નમૂના ID",
-      "date": "તારીખ",
-      "action": "ક્રિયા"
+      "cancerId": "કૅન્સરનો પ્રકાર જરૂરી છે",
+      "dob": {
+        "valid": "કૃપા કરીને માન્ય તારીખ પસંદ કરો",
+        "required": "કૃપા કરીને માન્ય તારીખ પસંદ કરો"
+      },
+      "contact": {
+        "valid": "માન્ય ફોન નંબર દાખલ કરો",
+        "required": "ફોન નંબર જરૂરી છે"
+      },
+      "files": {
+        "required": "ફાઇલ આવશ્યક છે",
+        "min": "ઘટનામાં એક ફાઇલ આવશ્યક છે"
+      },
+      "invalid": {
+        "firstName": "પ્રથમ નામ અમાન્ય છે",
+        "lastName": "છેલ્લું નામ અમાન્ય છે",
+        "middleName": "મધ્ય નામ અમાન્ય છે"
+      },
+      "lookUp": "જાણકારી શોધવા માટે નમૂનાની ઓળખ જરૂરી છે"
     }
   },
-  "LAB_PATIENT": {
-    "patients": "મरीज",
+  "adminAddNewPatient": {
+    "welCome": "ડેશબોર્ડ પર આપનું સ્વાગત છે",
+    "title": "નવો દર્દી ઉમેરો",
+    "backButton": "પાછળ",
+    "form": {
+      "labels": {
+        "firstName": "પ્રથમ નામ",
+        "middleName": "મધ્ય નામ {optional}",
+        "optional": "(વૈકલ્પિક)",
+        "lastName": "છેલ્લું નામ",
+        "email": "ઇમેલ",
+        "phone": "ફોન નંબર",
+        "customerId": "ગ્રાહક/ફ્લાહી ID",
+        "dob": "જન્મ તારીખ",
+        "gender": "જાતિ",
+        "otp": "OTP"
+      },
+      "placeholders": {
+        "firstName": "પ્રથમ નામ દાખલ કરો",
+        "middleName": "મધ્ય નામ દાખલ કરો",
+        "lastName": "છેલ્લું નામ દાખલ કરો",
+        "email": "ઇમેલ દાખલ કરો",
+        "phone": "ફોન નંબર દાખલ કરો",
+        "otp": "OTP દાખલ કરો ",
+        "customerId": "ગ્રાહક/ફ્લાહી ID દાખલ કરો"
+      },
+      "genderOptions": {
+        "default": "જાતિ પસંદ કરો",
+        "male": "પુરુષ",
+        "female": "મહિલા",
+        "other": "અન્ય"
+      },
+      "submitButton": "સેવ કરો"
+    },
+    "validationMessages": {
+      "required": {
+        "firstName": "પ્રથમ નામ આવશ્યક છે",
+        "lastName": "છેલ્લું નામ આવશ્યક છે",
+        "email": "ઇમેલ આવશ્યક છે",
+        "phone": "ફોન નંબર આવશ્યક છે",
+        "dob": "જન્મ તારીખ આવશ્યક છે",
+        "gender": "જાતિ જરૂરી છે",
+        "otp": "OTP જરૂરી છે"
+      },
+      "invalid": {
+        "firstName": "પ્રથમ નામમાં વિશિષ્ટ અક્ષર અથવા સ્પેસ નથી હોવું જોઈએ",
+        "lastName": "છેલ્લા નામમાં વિશિષ્ટ અક્ષર અથવા સ્પેસ નથી હોવું જોઈએ",
+        "email": "અમાન્ય ઇમેલ સરનામું",
+        "phone": "ફોન નંબર 10 અંકોનો હોવો જોઈએ",
+        "dob": "જન્મ તારીખ ભવિષ્યમાં નથી હોઈ શકે"
+      },
+      "max": {
+        "firstName": "પ્રથમ નામ 50 અક્ષરો કરતાં વધારે ના હોવું જોઈએ",
+        "lastName": "છેલ્લું નામ 50 અક્ષરો કરતાં વધારે ના હોવું જોઈએ"
+      }
+    }
+  },
+  "adminAddNewPartner": {
+    "title": "નવો ભાગીદાર ઉમેરો",
+    "backButton": "પાછળ",
+    "form": {
+      "labels": {
+        "name": "નામ",
+        "email": "ઇમેલ",
+        "phone": "ફોન નંબર",
+        "address_line": "સરનામું લાઇન",
+        "postal_code": "પોસ્ટલ કોડ",
+        "state": "રાજ્ય",
+        "city": "શહેર"
+      },
+      "placeholders": {
+        "name": "નામ દાખલ કરો",
+        "email": "ઇમેલ દાખલ કરો",
+        "phone": "ફોન નંબર દાખલ કરો",
+        "address_line": "સરનામું લાઇન દાખલ કરો",
+        "postal_code": "પોસ્ટલ કોડ દાખલ કરો",
+        "state": "રાજ્ય દાખલ કરો",
+        "city": "શહેર દાખલ કરો"
+      },
+      "genderOptions": {
+        "default": "જાતિ પસંદ કરો",
+        "male": "પુરુષ",
+        "female": "મહિલા",
+        "other": "અન્ય"
+      },
+      "submitButton": "સેવ કરો"
+    },
+    "validationMessages": {
+      "required": {
+        "name": "નામ આવશ્યક છે",
+        "email": "ઇમેલ આવશ્યક છે",
+        "phone": "ફોન નંબર આવશ્યક છે",
+        "address_line": "સરનામું આવશ્યક છે",
+        "postal_code": "પોસ્ટલ કોડ આવશ્યક છે",
+        "state": "રાજ્ય આવશ્યક છે",
+        "city": "શહેર આવશ્યક છે"
+      },
+      "invalid": {
+        "name": "નામમાં વિશિષ્ટ અક્ષર અથવા સ્પેસ નથી હોવું જોઈએ",
+        "email": "અમાન્ય ઇમેલ સરનામું",
+        "postal_code": "અમાન્ય પોસ્ટલ કોડ",
+        "phone": "ફોન નંબર 10 અંકોનો હોવો જોઈએ",
+        "state": "અમાન્ય રાજ્ય",
+        "city": "અમાન્ય શહેર"
+      }
+    }
+  },
+  "DeleteModalText": {
+    "message": "શું તમે ખરેખર આ {name} ડિલીટ કરવું માંગો છો? આ ક્રિયા રદ કરી શકાતી નથી."
+  },
+  "patientModule": {
+    "download": "ડાઉનલોડ",
+    "delete": "હટાવો",
+    "clickToCapture": "રિપોર્ટ પકડી માટે ક્લિક કરો",
+    "upload": "અપલોડ કરો",
+    "checkCameraPermission": "કેમેરા પરવાનગી તપાસો",
+    "somethingWentWrong": "કچھ غلط થઈ ગયો",
+    "openCameraToClick": "રિપોર્ટ પકડી માટે કેમેરા ખોલો",
+    "noDataYet": "અપલોડ કરવા માટે અહીં ક્લિક કરો",
+    "dropFilesHere": "ફાઇલો અહીં ડ્રોપ કરો અથવા બ્રાઉઝ કરો",
+    "uploadReport": "રિપોર્ટ અપલોડ કરો",
+    "AddNewReport": "નવી રિપોર્ટ ઉમેરો",
+    "reportDownloadedSuccessfully": "રિપોર્ટ સફળતાપૂર્વક ડાઉનલોડ થયો!",
+    "enterLoginDetails": "દયાળુ તમારા પ્રવેશ વિગતો દાખલ કરો",
+    "continue": "ચાલુ રાખો",
+    "reportId": "રિપોર્ટ ID",
     "phoneNumber": "ફોન નંબર",
-    "name": "નામ",
-    "flahyID": "ગ્રાહક/ફ્લાહી ID",
-    "date": "તારીખ",
-    "action": "ક્રિયા"
+    "enterReportId": "રિપોર્ટ ID / ફોન નંબર દાખલ કરો",
+    "reportIdRequired": "રિપોર્ટ ID અથવા ફોન નંબર જરૂરી છે",
+    "enterOtp": "OTP દાખલ કરો",
+    "requiredOtp": "OTP જરૂરી છે",
+    "validOtp": "OTP 6 અંકની સંખ્યા હોવી જોઈએ",
+    "enterPhoneNumber": "ફોન નંબર દાખલ કરો",
+    "enterValidNumber": "મહેરબાની કરીને માન્ય નંબર દાખલ કરો",
+    "checktermAndCondition": "કૃપા કરીને શરતો તપાસો",
+    "myData": "મારા ડેટા",
+    "fileSizeExceeds": "ફાઇલ આકાર {imageSize}MB થી વધુ છે. કૃપા કરીને નાનું ફાઇલ અપલોડ કરો",
+    "fileMaxSize": "ફાઇલ મર્યાદા {imageSize}MB છે",
+    "fileSupported": "સપોર્ટેડ ફાઇલ ફોર્મેટ્સ: DCM, PDF, PNG, JPEG અને JPG.",
+    "verify": "ચકાસો",
+    "enterPassword": "કૃપા કરીને તમારો પાસવર્ડ દાખલ કરો",
+    "loginWithOtp": "OTP વડે લોગિન કરો",
+    "or": "અથવા",
+    "enterVerificationCode": "કૃપા કરીને તમારા ફોન નંબર પર મોકલેલ ચકાસણી કોડ દાખલ કરો",
+    "resendOtp": "OTP ફરીથી મોકલો",
+    "otpSent": "તમારા નોંધાયેલ નંબર પર OTP મોકલવામાં આવ્યો છે.",
+    "myAccount": "મારું એકાઉન્ટ",
+    "flahyRecovery": "ફ્લાહી રિકવરી રિપોર્ટ્સ",
+    "accountSettings": {
+      "name": "નામ",
+      "middleName": "મધ્ય નામ {optional}",
+      "optional": "(વૈકલ્પિક)",
+      "contact": "ફોન નંબર",
+      "gender": "લિંગ",
+      "dateOfBirth": "જન્મ તારીખ"
+    }
   },
-  "LAB_SPECIMEN_REPORT": {
-    "specimenReports": "નમૂના રિપોર્ટ્સ",
-    "fileName": "ફાઈલ નામ",
-    "name": "નામ",
-    "specimenID": "નમૂના ID",
-    "date": "તારીખ",
-    "action": "ક્રિયા"
-  },
-  "ADD_FLAHY_RECOVERY_ORDER": {
-    "heading": "ફ્લાહી રિકવરી ઓર્ડર ઉમેરો",
-    "patientPhoneOrFlahyID": "મरीजનો ફોન નંબર/ફ્લાહી ID",
-    "patientPhoneOrFlahyIDPlaceholder": "મरीजના ફોન નંબર/ફ્લાહી ID માટે શોધો",
-    "lookUp": "શોધો",
-    "sourceID": "સ્રોત ID (વૈકલ્પિક)",
-    "cancerType": "કૅન્સરનો પ્રકાર",
-    "firstName": "પ્રથમ નામ",
-    "middleName":"મધ્ય નામ {optional}",
-    "optional":"(વૈકલ્પિક)",
-    "lastName": "છેલ્લું નામ",
-    "email": "ઈમેઇલ",
-    "gender": "લિંગ",
-    "dateOfBirth": "જન્મ તારીખ",
-    "description": "વિવરણ",
-    "save": "સાચવો",
-    "createNewOne": "નવું બનાવો",
-    "subHeading": "ફોન નંબર/ફ્લાહી આઈડી દ્વારા મોજૂદ દર્દી શોધો અથવા વિગતો ભરીને નવું બનાવો",
-    "flahyAddedSuccess": "ફ્લાહી રિકવરી ઓર્ડર સફળતાપૂર્વક ઉમેરવામાં આવ્યો છે",
-    "flahyUserFetchSuccess": "ફ્લાહી યુઝરના વિગતો સફળતાપૂર્વક મેળવવામાં આવી છે"
+  "LAB": {
+    "COMMON": {},
+    "LOGIN": {
+      "WELCOME": "સ્વાગત છે",
+      "LOGIN_TO_LAB_TEXT": "વિપણન ભાગીદાર ખાતામાં લૉગિન કરો"
+    },
+    "VERIFY_2FA": {
+      "HEADING": "ટૂ-ફેક્ટર ઓથન્ટિકેશનને માન્ય કરો",
+      "ENTER_2FA_CODE_TEXT": "કૃપા કરીને કોડ દાખલ કરો",
+      "ENTER_CODE_PLACEHOLDER": "કોડ દાખલ કરો",
+      "BUTTON_TEXT_CONTINUE": "સાથે જાઓ"
+    },
+    "LAB_DASHBOARD": {
+      "dashboard": "ડૅશબોર્ડ",
+      "orderAddedToday": "આજે ઓર્ડર ઉમેરાયો",
+      "flahyRecoveryReports": "ફ્લાહી રિકવરી રિપોર્ટ્સ",
+      "patients": "મरीज",
+      "latestReadyReports": "નવી તૈયાર રિપોર્ટ્સ",
+      "pendingReports": "લંબિત રિપોર્ટ્સ",
+      "downloadReport": "રિપોર્ટ ડાઉનલોડ કરો",
+      "LATEST_READY_REPORTS": {
+        "name": "નામ",
+        "sourceID": "સ્રોત ID",
+        "specimenID": "નમૂના ID",
+        "date": "તારીખ",
+        "action": "ક્રિયા"
+      },
+      "PENDING_REPORTS": {
+        "name": "નામ",
+        "sourceID": "સ્રોત ID",
+        "specimenID": "નમૂના ID",
+        "date": "તારીખ",
+        "action": "ક્રિયા"
+      }
+    },
+    "LAB_PATIENT": {
+      "patients": "મरीज",
+      "phoneNumber": "ફોન નંબર",
+      "name": "નામ",
+      "flahyID": "ગ્રાહક/ફ્લાહી ID",
+      "search": "ફોન નંબર/ફ્લેશ આઈડી શોધો",
+      "date": "તારીખ",
+      "action": "ક્રિયા"
+    },
+    "LAB_SPECIMEN_REPORT": {
+      "specimenReports": "નમૂના રિપોર્ટ્સ",
+      "fileName": "ફાઈલ નામ",
+      "name": "નામ",
+      "searchText": "શોધો",
+      "specimenID": "નમૂના ID",
+      "date": "તારીખ",
+      "action": "ક્રિયા"
+    },
+    "ADD_FLAHY_RECOVERY_ORDER": {
+      "heading": "ફ્લાહી રિકવરી ઓર્ડર ઉમેરો",
+      "patientPhoneOrFlahyID": "મरीजનો ફોન નંબર/ફ્લાહી ID",
+      "patientPhoneOrFlahyIDPlaceholder": "મरीजના ફોન નંબર/ફ્લાહી ID માટે શોધો",
+      "lookUp": "શોધો",
+      "sourceID": "સ્રોત ID (વૈકલ્પિક)",
+      "cancerType": "કૅન્સરનો પ્રકાર",
+      "firstName": "પ્રથમ નામ",
+      "middleName": "મધ્ય નામ {optional}",
+      "optional": "(વૈકલ્પિક)",
+      "lastName": "છેલ્લું નામ",
+      "email": "ઈમેઇલ",
+      "gender": "લિંગ",
+      "dateOfBirth": "જન્મ તારીખ",
+      "description": "વિવરણ",
+      "save": "સાચવો",
+      "createNewOne": "નવું બનાવો",
+      "subHeading": "ફોન નંબર/ફ્લાહી આઈડી દ્વારા મોજૂદ દર્દી શોધો અથવા વિગતો ભરીને નવું બનાવો",
+      "flahyAddedSuccess": "ફ્લાહી રિકવરી ઓર્ડર સફળતાપૂર્વક ઉમેરવામાં આવ્યો છે",
+      "flahyUserFetchSuccess": "ફ્લાહી યુઝરના વિગતો સફળતાપૂર્વક મેળવવામાં આવી છે",
+      "flahyIDError": "લુકઅપ માટે ફ્લાહી આઈડી જરૂરી છે."
+    }
   }
-}
-
-  
 }

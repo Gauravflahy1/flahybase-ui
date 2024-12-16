@@ -58,7 +58,7 @@ const AddNewPartner = () => {
       .required(t("validationMessages.required.state"))
       .matches(noSpacesRegex, t("validationMessages.invalid.state")),
     city: Yup.string().max(50).required(t("validationMessages.required.city"))
-    .matches(noSpacesRegex, t("validationMessages.invalid.city"))
+      .matches(noSpacesRegex, t("validationMessages.invalid.city"))
     ,
   });
 
@@ -108,10 +108,7 @@ const AddNewPartner = () => {
   return (
     <div className="min-h-[calc(100vh-77px)] mx-auto p-4 bg-gray-100 rounded-lg">
       <div className="flex items-center gap-2 text-black bg-white mb-4 p-6 rounded">
-        <button
-          onClick={() => router.back(-1)}
-          // className="bg-gray-100 px-3 py-2 border rounded disabled:opacity-50"
-        >
+        <button onClick={() => router.back(-1)} >
           <Image
             src="/images/back-arrow.svg"
             alt="back-arrow"
@@ -137,11 +134,10 @@ const AddNewPartner = () => {
             onBlur={formik.handleBlur}
             error={formik.errors.name}
             touched={formik.touched.name}
-            className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
-              formik.touched.name && formik.errors.name
-                ? "border-red-500"
-                : "border-gray-300"
-            } `}
+            className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.name && formik.errors.name
+              ? "border-red-500"
+              : "border-gray-300"
+              } `}
           />
 
           <div>
@@ -156,11 +152,10 @@ const AddNewPartner = () => {
               id="email"
               {...formik.getFieldProps("email")}
               placeholder={t("form.placeholders.email")}
-              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
-                formik.touched.email && formik.errors.email
-                  ? "border-red-500"
-                  : "border-gray-300"
-              }`}
+              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.email && formik.errors.email
+                ? "border-red-500"
+                : "border-gray-300"
+                }`}
             />
             {formik.touched.email && formik.errors.email && (
               <p className="text-red-500 text-xs font-medium mt-1">
@@ -186,11 +181,10 @@ const AddNewPartner = () => {
                   .replace(isValidNumber, "")
                   .slice(0, 10);
               }}
-              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
-                formik.touched.contact && formik.errors.contact
-                  ? "border-red-500"
-                  : "border-gray-300"
-              }`}
+              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.contact && formik.errors.contact
+                ? "border-red-500"
+                : "border-gray-300"
+                }`}
             />
             {formik.touched.contact && formik.errors.contact && (
               <p className="text-red-500 text-xs font-medium mt-1">
@@ -212,11 +206,10 @@ const AddNewPartner = () => {
               maxLength={250}
               placeholder={t("form.placeholders.address_line")}
               {...formik.getFieldProps("address_line")}
-              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
-                formik.touched.address_line && formik.errors.address_line
-                  ? "border-red-500"
-                  : "border-gray-300"
-              } `}
+              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.address_line && formik.errors.address_line
+                ? "border-red-500"
+                : "border-gray-300"
+                } `}
             />
             {formik.touched.address_line && formik.errors.address_line && (
               <p className="text-red-500 text-xs font-medium mt-1">
@@ -242,11 +235,10 @@ const AddNewPartner = () => {
                   .replace(isValidNumber, "")
                   .slice(0, 6);
               }}
-              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
-                formik.touched.postal_code && formik.errors.postal_code
-                  ? "border-red-500"
-                  : "border-gray-300"
-              } `}
+              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.postal_code && formik.errors.postal_code
+                ? "border-red-500"
+                : "border-gray-300"
+                } `}
             />
             {formik.touched.postal_code && formik.errors.postal_code && (
               <p className="text-red-500 text-xs font-medium mt-1">
@@ -267,11 +259,10 @@ const AddNewPartner = () => {
               maxLength={50}
               placeholder={t("form.placeholders.state")}
               {...formik.getFieldProps("state")}
-              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
-                formik.touched.state && formik.errors.state
-                  ? "border-red-500"
-                  : "border-gray-300"
-              } `}
+              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.state && formik.errors.state
+                ? "border-red-500"
+                : "border-gray-300"
+                } `}
             />
             {formik.touched.state && formik.errors.state && (
               <p className="text-red-500 text-xs font-medium mt-1">
@@ -292,11 +283,10 @@ const AddNewPartner = () => {
               maxLength={50}
               placeholder={t("form.placeholders.city")}
               {...formik.getFieldProps("city")}
-              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
-                formik.touched.city && formik.errors.city
-                  ? "border-red-500"
-                  : "border-gray-300"
-              } `}
+              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.city && formik.errors.city
+                ? "border-red-500"
+                : "border-gray-300"
+                } `}
             />
             {formik.touched.city && formik.errors.city && (
               <p className="text-red-500 text-xs font-medium mt-1">

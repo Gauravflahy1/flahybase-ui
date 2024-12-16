@@ -12,3 +12,5 @@ export const addSpacesToText = (text, chunkSize = 4) => {
     const matched = text.match(new RegExp(`.{1,${chunkSize}}`, 'g'));
     return matched ? matched.join(' ') : '';
 };
+
+export const otpRegex = /^[0-9]{6}$/
