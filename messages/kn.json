@@ -147,8 +147,8 @@
     }
   },
   "AdminPatients": {
-    "heading": "ಎಲ್ಲಾ FR ಬಳಕೆದಾರರು",
-    "addPatient": "FR ಬಳಕೆದಾರರನ್ನು ಸೇರಿಸಿ",
+    "heading": "ಎಲ್ಲಾ ಎಫ್‌ಆರ್ ಬಳಕೆದಾರರು",
+    "addPatient": "ಎಫ್‌ಆರ್ ಬಳಕೆದಾರರನ್ನು ಸೇರಿಸಿ",
     "searchPatientText": "ಫ್ಲಾಹಿ ಐಡಿ ಹುಡುಕಿ",
     "selectOptions": {
       "currentWeek": "ಪ್ರಸ್ತುತ ವಾರ",
@@ -170,7 +170,7 @@
     }
   },
   "AdminReports": {
-    "heading": "ಎಲ್ಲಾ FR ಬಳಕೆದಾರರ ವರದಿ",
+    "heading": "ಎಲ್ಲಾ ಎಫ್‌ಆರ್ ಬಳಕೆದಾರರ ವರದಿ",
     "download": "ಡೌನ್‌ಲೋಡ್",
     "selectOptions": {
       "currentWeek": "ಪ್ರಸ್ತುತ ವಾರ",
@@ -495,6 +495,7 @@
       "phoneNumber": "ಫೋನ್ ಸಂಖ್ಯೆ",
       "name": "ಹೆಸರು",
       "flahyID": "ಗ್ರಾಹಕ/ಫ್ಲಾಹಿ ಐಡಿ",
+       "customerID": "ಗ್ರಾಹಕ ಐಡಿ",
       "search": "ಫೋನ್ ಸಂಖ್ಯೆ/ಫ್ಲ್ಯಾಶ್ ಐಡಿ ಹುಡುಕಿ",
       "date": "ದಿನಾಂಕ",
       "action": "ಚಟುವಟಿಕೆ"

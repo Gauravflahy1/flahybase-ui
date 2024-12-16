@@ -147,9 +147,9 @@
     }
   },
   "AdminPatients": {
-    "heading": "அனைத்து FR பயனர்கள்",
-    "addPatient": "FR பயனர் சேர்க்கவும்",
-    "searchPatientText": "Flahy ID தேடவும்",
+    "heading": "அனைத்து ஈஃஆர் பயனர்கள்",
+    "addPatient": "ஈஃஆர் பயனர் சேர்க்கவும்",
+    "searchPatientText": "Flahy ஐடி தேடவும்",
     "selectOptions": {
       "currentWeek": "இந்த வாரம்",
       "previousWeek": "முந்தைய வாரம்",
@@ -161,7 +161,7 @@
     "AdminPatientsTableColumns": {
       "name": "பெயர்",
       "joinedDate": "சேர்ந்த தேதி",
-      "customerFlahyID": "வாடிக்கையாளர்/Flahy ID",
+      "customerFlahyID": "வாடிக்கையாளர்/Flahy ஐடி",
       "phone": "தொலைபேசி எண்",
       "dob": "பிறந்த தேதி",
       "gender": "பாலினம்",
@@ -170,7 +170,7 @@
     }
   },
   "AdminReports": {
-    "heading": "அனைத்து FR பயனர்களின் அறிக்கை",
+    "heading": "அனைத்து ஈஃஆர் பயனர்களின் அறிக்கை",
     "download": "பதிவிறக்கம்",
     "selectOptions": {
       "currentWeek": "இந்த வாரம்",
@@ -178,7 +178,7 @@
       "currentMonth": "இந்த மாதம்"
     },
     "allPendingReport": "அனைத்து நிலுவையில் உள்ள அறிக்கைகள்",
-    "searchReportText": "சேம்பிள் ID தேடவும்"
+    "searchReportText": "சேம்பிள் ஐடி தேடவும்"
   },
   "AdminPartners": {
     "heading": "அனைத்து வணிகப் பகிர்வாளர்கள்",
@@ -477,15 +477,15 @@
       "downloadReport": "அறிக்கையை பதிவிறக்கவும்",
       "LATEST_READY_REPORTS": {
         "name": "பெயர்",
-        "sourceID": "மூலம் ID",
-        "specimenID": "உதாரணம் ID",
+        "sourceID": "மூலம் ஐடி",
+        "specimenID": "உதாரணம் ஐடி",
         "date": "தேதி",
         "action": "செயல்"
       },
       "PENDING_REPORTS": {
         "name": "பெயர்",
-        "sourceID": "மூலம் ID",
-        "specimenID": "உதாரணம் ID",
+        "sourceID": "மூலம் ஐடி",
+        "specimenID": "உதாரணம் ஐடி",
         "date": "தேதி",
         "action": "செயல்"
       }
@@ -494,7 +494,8 @@
       "patients": "பேஷண்ட்ஸ்",
       "phoneNumber": "போன் எண்",
       "name": "பெயர்",
-      "flahyID": "கஸ்டமர்/பிளாஹி ID",
+      "flahyID": "கஸ்டமர்/பிளாஹி ஐடி",
+      "customerID": "வாடிக்கையாளர் ஐடி",
       "search": "தொலைபேசி எண்/ஃபிளாஷ் ஐடி தேடுக",
       "date": "தேதி",
       "action": "செயல்"
@@ -504,16 +505,16 @@
       "fileName": "கோப்பு பெயர்",
       "name": "பெயர்",
       "searchText": "தேடல்",
-      "specimenID": "உதாரணம் ID",
+      "specimenID": "உதாரணம் ஐடி",
       "date": "தேதி",
       "action": "செயல்"
     },
     "ADD_FLAHY_RECOVERY_ORDER": {
       "heading": "பிளாஹி மீட்டெடுத்த ஆணை சேர்க்கவும்",
-      "patientPhoneOrFlahyID": "பேஷண்ட் போன் எண்/பிளாஹி ID",
-      "patientPhoneOrFlahyIDPlaceholder": "பேஷண்ட் போன் எண்/பிளாஹி ID ஐ தேடவும்",
+      "patientPhoneOrFlahyID": "பேஷண்ட் போன் எண்/பிளாஹி ஐடி",
+      "patientPhoneOrFlahyIDPlaceholder": "பேஷண்ட் போன் எண்/பிளாஹி ஐடி ஐ தேடவும்",
       "lookUp": "பார்க்கவும்",
-      "sourceID": "மூலம் ID (விரும்பினால்)",
+      "sourceID": "மூலம் ஐடி (விரும்பினால்)",
       "cancerType": "புற்றுநோய் வகை",
       "firstName": "முதல் பெயர்",
       "middleName": "நடுப் பெயர் {optional}",

@@ -60,7 +60,7 @@ export default function LanguageSwitcher() {
                                 id={lang.code}
                                 checked={languageNameCookie === lang.code}
                                 name="language"
-                                className="w-4 h-4"
+                                className="w-4 h-4 cursor-pointer"
                                 onChange={() => handleLanguageChange(lang.code)}
                             />
                             <label

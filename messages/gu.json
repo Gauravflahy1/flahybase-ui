@@ -142,13 +142,13 @@
       "date": "તારીખ",
       "customerFlahyID": "ગ્રાહક/ફ્લાહી આઈડી",
       "specimenID": "સેમ્પલ આઈડી",
-      "reportId": "રિપોર્ટ ID",
+      "reportId": "રિપોર્ટ આઈડી",
       "action": "ક્રિયા"
     }
   },
   "AdminPatients": {
-    "heading": "તમામ FR વપરાશકર્તાઓ",
-    "addPatient": "FR વપરાશકર્તા ઉમેરો",
+    "heading": "તમામ એફઆર વપરાશકર્તાઓ",
+    "addPatient": "એફઆર વપરાશકર્તા ઉમેરો",
     "searchPatientText": "ફ્લાહી આઈડી શોધો",
     "selectOptions": {
       "currentWeek": "વર્તમાન અઠવાડિયું",
@@ -170,7 +170,7 @@
     }
   },
   "AdminReports": {
-    "heading": "તમામ FR વપરાશકર્તા અહેવાલો",
+    "heading": "તમામ એફઆર વપરાશકર્તા અહેવાલો",
     "download": "ડાઉનલોડ",
     "selectOptions": {
       "currentWeek": "વર્તમાન અઠવાડિયું",
@@ -297,7 +297,7 @@
         "lastName": "છેલ્લું નામ",
         "email": "ઇમેલ",
         "phone": "ફોન નંબર",
-        "customerId": "ગ્રાહક/ફ્લાહી ID",
+        "customerId": "ગ્રાહક/ફ્લાહી આઈડી",
         "dob": "જન્મ તારીખ",
         "gender": "જાતિ",
         "otp": "OTP"
@@ -309,7 +309,7 @@
         "email": "ઇમેલ દાખલ કરો",
         "phone": "ફોન નંબર દાખલ કરો",
         "otp": "OTP દાખલ કરો ",
-        "customerId": "ગ્રાહક/ફ્લાહી ID દાખલ કરો"
+        "customerId": "ગ્રાહક/ફ્લાહી આઈડી દાખલ કરો"
       },
       "genderOptions": {
         "default": "જાતિ પસંદ કરો",
@@ -410,10 +410,10 @@
     "reportDownloadedSuccessfully": "રિપોર્ટ સફળતાપૂર્વક ડાઉનલોડ થયો!",
     "enterLoginDetails": "દયાળુ તમારા પ્રવેશ વિગતો દાખલ કરો",
     "continue": "ચાલુ રાખો",
-    "reportId": "રિપોર્ટ ID",
+    "reportId": "રિપોર્ટ આઈડી",
     "phoneNumber": "ફોન નંબર",
-    "enterReportId": "રિપોર્ટ ID / ફોન નંબર દાખલ કરો",
-    "reportIdRequired": "રિપોર્ટ ID અથવા ફોન નંબર જરૂરી છે",
+    "enterReportId": "રિપોર્ટ આઈડી / ફોન નંબર દાખલ કરો",
+    "reportIdRequired": "રિપોર્ટ આઈડી અથવા ફોન નંબર જરૂરી છે",
     "enterOtp": "OTP દાખલ કરો",
     "requiredOtp": "OTP જરૂરી છે",
     "validOtp": "OTP 6 અંકની સંખ્યા હોવી જોઈએ",
@@ -477,15 +477,15 @@
       "downloadReport": "રિપોર્ટ ડાઉનલોડ કરો",
       "LATEST_READY_REPORTS": {
         "name": "નામ",
-        "sourceID": "સ્રોત ID",
-        "specimenID": "નમૂના ID",
+        "sourceID": "સ્રોત આઈડી",
+        "specimenID": "નમૂના આઈડી",
         "date": "તારીખ",
         "action": "ક્રિયા"
       },
       "PENDING_REPORTS": {
         "name": "નામ",
-        "sourceID": "સ્રોત ID",
-        "specimenID": "નમૂના ID",
+        "sourceID": "સ્રોત આઈડી",
+        "specimenID": "નમૂના આઈડી",
         "date": "તારીખ",
         "action": "ક્રિયા"
       }
@@ -494,7 +494,8 @@
       "patients": "મरीज",
       "phoneNumber": "ફોન નંબર",
       "name": "નામ",
-      "flahyID": "ગ્રાહક/ફ્લાહી ID",
+      "flahyID": "ગ્રાહક/ફ્લાહી આઈડી",
+      "customerID": "ગ્રાહક આઈડી",
       "search": "ફોન નંબર/ફ્લેશ આઈડી શોધો",
       "date": "તારીખ",
       "action": "ક્રિયા"
@@ -504,16 +505,16 @@
       "fileName": "ફાઈલ નામ",
       "name": "નામ",
       "searchText": "શોધો",
-      "specimenID": "નમૂના ID",
+      "specimenID": "નમૂના આઈડી",
       "date": "તારીખ",
       "action": "ક્રિયા"
     },
     "ADD_FLAHY_RECOVERY_ORDER": {
       "heading": "ફ્લાહી રિકવરી ઓર્ડર ઉમેરો",
-      "patientPhoneOrFlahyID": "મरीजનો ફોન નંબર/ફ્લાહી ID",
-      "patientPhoneOrFlahyIDPlaceholder": "મरीजના ફોન નંબર/ફ્લાહી ID માટે શોધો",
+      "patientPhoneOrFlahyID": "મरीजનો ફોન નંબર/ફ્લાહી આઈડી",
+      "patientPhoneOrFlahyIDPlaceholder": "મरीजના ફોન નંબર/ફ્લાહી આઈડી માટે શોધો",
       "lookUp": "શોધો",
-      "sourceID": "સ્રોત ID (વૈકલ્પિક)",
+      "sourceID": "સ્રોત આઈડી (વૈકલ્પિક)",
       "cancerType": "કૅન્સરનો પ્રકાર",
       "firstName": "પ્રથમ નામ",
       "middleName": "મધ્ય નામ {optional}",

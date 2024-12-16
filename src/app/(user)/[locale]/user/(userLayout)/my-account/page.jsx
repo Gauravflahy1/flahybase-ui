@@ -196,7 +196,7 @@ export default function AccountSettings() {
               <div className="md:col-span-2 flex justify-end">
                 <div className="w-28">
                   <PrimaryButton type={"submit"}>
-                    {loading ? <CircularProgressLoader /> : "Save"}
+                    {loading ? <CircularProgressLoader /> : `${patientT('form.submitButton')}`}
                   </PrimaryButton>
                 </div>
               </div>

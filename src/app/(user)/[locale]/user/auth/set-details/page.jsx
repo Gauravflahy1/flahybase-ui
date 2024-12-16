@@ -223,11 +223,10 @@ export default function Signup() {
               onBlur={formik.handleBlur}
               error={formik.errors.firstName}
               touched={formik.touched.firstName}
-              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
-                formik.touched.firstName && formik.errors.firstName
+              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.firstName && formik.errors.firstName
                   ? "border-red-500"
                   : "border-gray-300"
-              } `}
+                } `}
             />
           </div>
 
@@ -244,11 +243,10 @@ export default function Signup() {
               onBlur={formik.handleBlur}
               error={formik.errors.middleName}
               touched={formik.touched.middleName}
-              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
-                formik.touched.middleName && formik.errors.middleName
+              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.middleName && formik.errors.middleName
                   ? "border-red-500"
                   : "border-gray-300"
-              } `}
+                } `}
             />
           </div>
         </div>
@@ -265,11 +263,10 @@ export default function Signup() {
               onBlur={formik.handleBlur}
               error={formik.errors.lastName}
               touched={formik.touched.lastName}
-              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
-                formik.touched.lastName && formik.errors.lastName
+              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.lastName && formik.errors.lastName
                   ? "border-red-500"
                   : "border-gray-300"
-              } `}
+                } `}
             />
           </div>
           <div className="w-full sm:w-1/2">
@@ -284,11 +281,10 @@ export default function Signup() {
               error={formik.errors.email}
               touched={formik.touched.email}
               disabled={loggedInUser?.email ? true : false}
-              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
-                formik.touched.email && formik.errors.email
+              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.email && formik.errors.email
                   ? "border-red-500 "
                   : "border-gray-300"
-              } ${loggedInUser?.email && "cursor-not-allowed"} `}
+                } ${loggedInUser?.email && "cursor-not-allowed"} `}
             />
           </div>
         </div>
@@ -353,11 +349,10 @@ export default function Signup() {
               onBlur={formik.handleBlur}
               error={formik.errors.dob}
               touched={formik.touched.dob}
-              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
-                formik.touched.dob && formik.errors.dob
+              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.dob && formik.errors.dob
                   ? "border-red-500"
                   : "border-gray-300"
-              } `}
+                } `}
             />
           </div>
         </div>
@@ -373,11 +368,10 @@ export default function Signup() {
               value={formik.values.otp}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${
-                formik.errors.otp && formik.touched.phoneNumber
+              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.errors.otp && formik.touched.phoneNumber
                   ? "border-red-500"
                   : "border-gray-300"
-              } `}
+                } `}
             />
             {formik.errors.otp && formik.touched.phoneNumber && (
               <p className={`text-sm text-red-500 mt-1 `}>
@@ -398,11 +392,10 @@ export default function Signup() {
               value={formik.values.gender}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              className={`h-[42px] border text-lightBlack   rounded-md  py-[10px] px-3 w-full focus:outline-none text-sm  bg-white ${
-                formik.touched.dob && formik.errors.dob
+              className={`h-[42px] border text-lightBlack   rounded-md  py-[10px] px-3 w-full focus:outline-none text-sm  bg-white ${formik.touched.dob && formik.errors.dob
                   ? "border-red-500"
                   : "border-inputBorder"
-              }  `}
+                }  `}
             >
               {gender.map((item, index) => {
                 return (
@@ -424,7 +417,6 @@ export default function Signup() {
             )}
           </div>
         </div>
-
         <div className="flex gap-1 text-left mb-6">
           <input
             type="checkbox"
@@ -435,18 +427,17 @@ export default function Signup() {
             onChange={handleChangeTerms}
           />
           <label htmlFor="terms" className="text-sm text-[#818995]">
-            I accept all the{" "}
+            {t("patientModule.termsAndConditions.acceptTerms")}{" "}
             <a href={`${publicRoutes.terms}`} className="text-primary">
-              Terms & Conditions
+              {t("patientModule.termsAndConditions.termsAndConditions")}
             </a>{" "}
-            and{" "}
+            {t("patientModule.termsAndConditions.and")}{" "}
             <a href={publicRoutes.privacy} className="text-primary">
-              Privacy Policy
+              {t("patientModule.termsAndConditions.privacyPolicy")}
             </a>
             .
           </label>
         </div>
-
         <PrimaryButton type={"submit"}>
           {loading ? <CircularProgressLoader /> : "Continue Profile"}
         </PrimaryButton>

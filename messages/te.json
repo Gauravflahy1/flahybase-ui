@@ -147,9 +147,9 @@
     }
   },
   "AdminPatients": {
-    "heading": "అన్ని FR వినియోగదారులు",
-    "addPatient": "FR వినియోగదారుని జోడించు",
-    "searchPatientText": "Flahy ID శోధించు",
+    "heading": "అన్ని ఎఫ్‌ఆర్ వినియోగదారులు",
+    "addPatient": "ఎఫ్‌ఆర్ వినియోగదారుని జోడించు",
+    "searchPatientText": "Flahy ఐడీ శోధించు",
     "selectOptions": {
       "currentWeek": "ఈ వారం",
       "previousWeek": "గత వారం",
@@ -161,7 +161,7 @@
     "AdminPatientsTableColumns": {
       "name": "పేరు",
       "joinedDate": "చేర్చిన తేదీ",
-      "customerFlahyID": "కస్టమర్/Flahy ID",
+      "customerFlahyID": "కస్టమర్/Flahy ఐడీ",
       "phone": "ఫోన్ నంబర్",
       "dob": "పుట్టిన తేదీ",
       "gender": "పాలన",
@@ -170,7 +170,7 @@
     }
   },
   "AdminReports": {
-    "heading": "అన్ని FR వినియోగదారుల నివేదిక",
+    "heading": "అన్ని ఎఫ్‌ఆర్ వినియోగదారుల నివేదిక",
     "download": "డౌన్లోడ్",
     "selectOptions": {
       "currentWeek": "ఈ వారం",
@@ -178,7 +178,7 @@
       "currentMonth": "ఈ నెల"
     },
     "allPendingReport": "అన్ని పెండింగ్ నివేదికలు",
-    "searchReportText": "నమూనా ID శోధించు"
+    "searchReportText": "నమూనా ఐడీ శోధించు"
   },
   "AdminPartners": {
     "heading": "అన్ని వ్యాపార భాగస్వాములు",
@@ -238,8 +238,8 @@
   },
   "adminUploadReportForm": {
     "title": "పరీక్ష రిపోర్ట్ అప్ లోడ్ చేయండి",
-    "specimenId": "నమూనా ID",
-    "specimenIdPlaceholder": "నమూనా ID",
+    "specimenId": "నమూనా ఐడీ",
+    "specimenIdPlaceholder": "నమూనా ఐడీ",
     "lookUp": "చూసుకోండి",
     "cancerType": "కేన్సర్ రకం",
     "email": "ఇమెయిల్",
@@ -256,7 +256,7 @@
     "save": "సేవ్",
     "saveAndNotify": "సేవ్ & నోటిఫై",
     "validation": {
-      "specimenId": "నమూనా ID అవసరం",
+      "specimenId": "నమూనా ఐడీ అవసరం",
       "firstName": "మొదటి పేరు అవసరం",
       "lastName": "చివరి పేరు అవసరం",
       "email": {
@@ -282,7 +282,7 @@
         "lastName": "చివరి పేరు తప్పు",
         "middleName": "మధ్య పేరు తప్పు"
       },
-      "lookUp": "చూసుకోడానికి నమూనా ID అవసరం"
+      "lookUp": "చూసుకోడానికి నమూనా ఐడీ అవసరం"
     }
   },
   "adminAddNewPatient": {
@@ -297,7 +297,7 @@
         "lastName": "చివరి పేరు",
         "email": "ఇమెయిల్",
         "phone": "ఫోన్ నంబర్",
-        "customerId": "కస్టమర్/ఫ్లాహి ID",
+        "customerId": "కస్టమర్/ఫ్లాహి ఐడీ",
         "dob": "పుట్టిన తేదీ",
         "gender": "లింగం",
         "otp": "OTP"
@@ -309,7 +309,7 @@
         "email": "ఇమెయిల్ నమోదు చేయండి",
         "otp": "OTPని నమోదు చేయండి ",
         "phone": "ఫోన్ నంబర్ నమోదు చేయండి",
-        "customerId": "కస్టమర్/ఫ్లాహి ID నమోదు చేయండి"
+        "customerId": "కస్టమర్/ఫ్లాహి ఐడీ నమోదు చేయండి"
       },
       "genderOptions": {
         "default": "లింగం ఎంచుకోండి",
@@ -477,15 +477,15 @@
       "downloadReport": "రిపోర్టు డౌన్లోడ్ చేయండి",
       "LATEST_READY_REPORTS": {
         "name": "పేరు",
-        "sourceID": "సోర్స్ ID",
-        "specimenID": "స్పెసిమెన్ ID",
+        "sourceID": "సోర్స్ ఐడీ",
+        "specimenID": "స్పెసిమెన్ ఐడీ",
         "date": "తేదీ",
         "action": "చర్య"
       },
       "PENDING_REPORTS": {
         "name": "పేరు",
-        "sourceID": "సోర్స్ ID",
-        "specimenID": "స్పెసిమెన్ ID",
+        "sourceID": "సోర్స్ ఐడీ",
+        "specimenID": "స్పెసిమెన్ ఐడీ",
         "date": "తేదీ",
         "action": "చర్య"
       }
@@ -494,7 +494,8 @@
       "patients": "రోగులు",
       "phoneNumber": "ఫోన్ నంబర్",
       "name": "పేరు",
-      "flahyID": "కస్టమర్/ఫ్లాహీ ID",
+      "flahyID": "కస్టమర్/ఫ్లాహీ ఐడీ",
+       "customerID": "కస్టమర్ ఐడీ",
       "search": "ఫోన్ నంబర్/ఫ్లాష్ ఐడిని వెతకండి",
       "date": "తేదీ",
       "action": "చర్య"
@@ -503,17 +504,17 @@
       "specimenReports": "స్పెసిమెన్ రిపోర్టులు",
       "fileName": "ఫైల్ పేరు",
       "name": "పేరు",
-      "specimenID": "స్పెసిమెన్ ID",
+      "specimenID": "స్పెసిమెన్ ఐడీ",
       "searchText": "తెదజూపు",
       "date": "తేదీ",
       "action": "చర్య"
     },
     "ADD_FLAHY_RECOVERY_ORDER": {
       "heading": "ఫ్లాహీ రికవరీ ఆర్డర్ జోడించండి",
-      "patientPhoneOrFlahyID": "రोगి ఫోన్ నంబర్/ఫ్లాహీ ID",
-      "patientPhoneOrFlahyIDPlaceholder": "రోగి ఫోన్ నంబర్/ఫ్లాహీ ID ను వెతకండి",
+      "patientPhoneOrFlahyID": "రोगి ఫోన్ నంబర్/ఫ్లాహీ ఐడీ",
+      "patientPhoneOrFlahyIDPlaceholder": "రోగి ఫోన్ నంబర్/ఫ్లాహీ ఐడీ ను వెతకండి",
       "lookUp": "వెతకండి",
-      "sourceID": "సోర్స్ ID (ఐచ్ఛికం)",
+      "sourceID": "సోర్స్ ఐడీ (ఐచ్ఛికం)",
       "cancerType": "కేన్సర్ రకం",
       "firstName": "మొదటి పేరు",
       "middleName": "మధ్య పేరు {optional}",

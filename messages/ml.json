@@ -147,8 +147,8 @@
     }
   },
   "AdminPatients": {
-    "heading": "എല്ലാ FR ഉപയോക്താക്കളും",
-    "addPatient": "FR ഉപയോക്താവിനെ ചേർക്കുക",
+    "heading": "എല്ലാ എഫ്‌ആർ ഉപയോക്താക്കളും",
+    "addPatient": "എഫ്‌ആർ ഉപയോക്താവിനെ ചേർക്കുക",
     "searchPatientText": "ഫ്ലാഹി ഐഡി തിരയുക",
     "selectOptions": {
       "currentWeek": "ഇക്കാഴ്‌ച",
@@ -170,7 +170,7 @@
     }
   },
   "AdminReports": {
-    "heading": "എല്ലാ FR ഉപയോക്തൃ റിപ്പോർട്ടുകളും",
+    "heading": "എല്ലാ എഫ്‌ആർ ഉപയോക്തൃ റിപ്പോർട്ടുകളും",
     "download": "ഡൗൺലോഡ്",
     "selectOptions": {
       "currentWeek": "ഇക്കാഴ്‌ച",
@@ -495,6 +495,7 @@
       "phoneNumber": "ഫോൺ നമ്പർ",
       "name": "പേര്",
       "flahyID": "ഗ്രാഹക/ഫ്ലാഹി ഐഡി",
+      "customerID": "കസ്റ്റമർ ഐഡി",
       "search": "ഫോൺ നമ്പർ/ഫ്ലാഷ് ഐഡി തിരയുക",
       "date": "തീയതി",
       "action": "പ്രവൃത്തി"
