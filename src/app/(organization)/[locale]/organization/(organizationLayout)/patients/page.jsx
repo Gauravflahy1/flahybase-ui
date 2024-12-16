@@ -16,12 +16,36 @@ export default function PatientsPage() {
   const [pageIndex, setPageIndex] = useState(1);
   const [totalRecords, setTotalRecords] = useState(0);
   const t = useTranslations("LAB.LAB_PATIENT");
+  const errorT = useTranslations("");
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
 
+  const fetchPatients = useCallback(async () => {
+    setLoading(true);
+    try {
+      const response = await fetchWrapper(
+        `/api/lab/all-patient?page=${pageIndex}&limit=${pageSize}&search=${debouncedSearchTerm}`
+      );
+      if (response?.errors) {
+        toast.error(
+          response?.errors?.[0]?.message ||
+            error?.message ||
+            `${errorT("error.catchError")}`
+        );
+        return;
+      }
+      setData(response?.data);
+      setTotalRecords(response?.meta?.total ?? 0);
+    } catch (error) {
+      toast.error(error.message || `${errorT("error.catchError")}`);
+    } finally {
+      setLoading(false);
+    }
+  }, [pageIndex, pageSize, debouncedSearchTerm]);
+  
   useEffect(() => {
     fetchPatients();
-  }, [pageIndex, pageSize, debouncedSearchTerm]);
-
+  }, [fetchPatients]);
+  
   const patientsColumns = [
     {
       Header: `${t("phoneNumber")}`,
@@ -45,29 +69,6 @@ export default function PatientsPage() {
     },
   ];
 
-  const fetchPatients = async () => {
-    setLoading(false);
-    try {
-      // const response = await labPatients()
-      const response = await fetchWrapper(
-        `/api/lab/all-patient?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}`
-      );
-      if (response?.errors) {
-        toast.error(
-          response?.errors?.[0]?.message ||
-            error.message ||
-            "An error occurred!"
-        );
-        return;
-      }
-      setData(response?.data);
-      setTotalRecords(response?.meta?.total ?? 0);
-    } catch (error) {
-      toast.errror(error.message || "An error occurred!");
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const handleSearchChange = (e) => {
     setSearchTerm(e.target.value);
@@ -105,7 +106,7 @@ export default function PatientsPage() {
           <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
             <Image
               src="/images/search.svg"
-              alt="search-icon"
+              alt="Search User"
               width={16}
               height={16}
             />

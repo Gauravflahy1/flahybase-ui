@@ -440,7 +440,20 @@
       "contact": "فون نمبر",
       "gender": "صنف",
       "dateOfBirth": "تاریخ پیدائش"
-    }
+    },
+    "setPassword": {
+    "title": "پاس ورڈ سیٹ کریں",
+    "description": "اپنے اکاؤنٹ کو محفوظ رکھنے کے لیے ایک مضبوط پاس ورڈ بنائیں",
+    "newPasswordLabel": "نیا پاس ورڈ",
+    "newPasswordPlaceholder": "نیا پاس ورڈ",
+    "confirmPasswordLabel": "پاس ورڈ کی تصدیق کریں",
+    "confirmPasswordPlaceholder": "پاس ورڈ کی تصدیق کریں",
+    "passwordMismatch": "پاس ورڈز کو میل کھانا چاہیے",
+    "newPasswordRequired": "نیا پاس ورڈ ضروری ہے",
+    "confirmPasswordRequired": "پاس ورڈ کی تصدیق ضروری ہے",
+    "saveButton": "محفوظ کریں",
+    "skipButton": "ابھی چھوڑ دیں"
+  }
   },
   "LAB": {
     "COMMON": {},

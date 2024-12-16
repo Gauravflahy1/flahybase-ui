@@ -1,7 +1,7 @@
 "use client";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import { profileValidationSchema } from "@/utils/validationSchemas/account-settings-schema";
 import fetchWrapper from "@/api/fetchWrapper";
@@ -34,11 +34,7 @@ export default function AccountSettings() {
   const [isLoading, setIsLoading] = useState(false);
   const userType = getCookieInClient(localstorageKeys.userType);
 
-  useEffect(() => {
-    activeTab === profileTab && fetchUserDetails();
-  }, [activeTab]);
-
-  const fetchUserDetails = async () => {
+  const fetchUserDetails = useCallback(async () => {
     try {
       const data = await fetchWrapper(adminApiRoutes.userProfile);
       if (data.errors) {
@@ -49,7 +45,13 @@ export default function AccountSettings() {
     } catch (error) {
       toast.error(error || `${responseT("error.catchError")}`);
     }
-  };
+  }, [responseT]);
+  
+  useEffect(() => {
+    if (activeTab === profileTab) {
+      fetchUserDetails();
+    }
+  }, [activeTab, fetchUserDetails]);
 
   const updateUserDetails = async (values) => {
     setIsLoading(true);

@@ -440,7 +440,20 @@
       "contact": "ফোন নম্বর",
       "gender": "লিঙ্গ",
       "dateOfBirth": "জন্ম তারিখ"
-    }
+    },
+    "setPassword": {
+    "title": "পাসওয়ার্ড সেট করুন",
+    "description": "আপনার অ্যাকাউন্ট রক্ষার জন্য একটি শক্তিশালী পাসওয়ার্ড তৈরি করুন",
+    "newPasswordLabel": "নতুন পাসওয়ার্ড",
+    "newPasswordPlaceholder": "নতুন পাসওয়ার্ড",
+    "confirmPasswordLabel": "পাসওয়ার্ড নিশ্চিত করুন",
+    "confirmPasswordPlaceholder": "পাসওয়ার্ড নিশ্চিত করুন",
+    "passwordMismatch": "পাসওয়ার্ডগুলি অবশ্যই মেলাতে হবে",
+    "newPasswordRequired": "নতুন পাসওয়ার্ড প্রয়োজন",
+    "confirmPasswordRequired": "পাসওয়ার্ড নিশ্চিত করা প্রয়োজন",
+    "saveButton": "সংরক্ষণ করুন",
+    "skipButton": "এখনই বাদ দিন"
+  }
   },
   "LAB": {
     "COMMON": {},

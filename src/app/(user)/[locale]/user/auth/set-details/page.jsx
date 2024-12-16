@@ -208,7 +208,7 @@ export default function Signup() {
   return (
     <div>
       <p className="text-sm text-textGray mb-6 ">
-        {t("patientModule.enterLoginDetails")}
+        {/* {t("patientModule.enterLoginDetails")} */}
       </p>
       <form onSubmit={formik.handleSubmit}>
         <div className="flex gap-4 text-left justify-between flex-wrap sm:flex-nowrap sm:mb-6 mb-4">
@@ -411,7 +411,7 @@ export default function Signup() {
                     key={`gender-${index}`}
                     value={item.value}
                   >
-                    {optionsT(`form.genderOptions.${option.label.toLowerCase()}`)}
+                    {optionsT(`form.genderOptions.${item.label.toLowerCase()}`)}
                   </option>
                 );
               })}

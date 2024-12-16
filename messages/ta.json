@@ -440,7 +440,20 @@
       "contact": "தொலைபேசி எண்",
       "gender": "பாலினம்",
       "dateOfBirth": "பிறந்த தேதி"
-    }
+    },
+    "setPassword": {
+    "title": "கடவுச்சொல்லை அமைக்கவும்",
+    "description": "உங்கள் கணக்கை பாதுகாக்க வலுவான கடவுச்சொல்லை உருவாக்கவும்",
+    "newPasswordLabel": "புதிய கடவுச்சொல்",
+    "newPasswordPlaceholder": "புதிய கடவுச்சொல்",
+    "confirmPasswordLabel": "கடவுச்சொல்லை உறுதிசெய்க",
+    "confirmPasswordPlaceholder": "கடவுச்சொல்லை உறுதிசெய்க",
+    "passwordMismatch": "கடவுச்சொற்கள் பொருந்த வேண்டும்",
+    "newPasswordRequired": "புதிய கடவுச்சொல் தேவையானது",
+    "confirmPasswordRequired": "கடவுச்சொல் உறுதிப்படுத்தல் தேவை",
+    "saveButton": "சேமிக்கவும்",
+    "skipButton": "இப்போதிருப்பட்டம்"
+  }
   },
   "LAB": {
     "COMMON": {},

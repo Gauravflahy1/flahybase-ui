@@ -440,7 +440,20 @@
       "contact": "ଫୋନ ନମ୍ବର",
       "gender": "ଲିଙ୍ଗ",
       "dateOfBirth": "ଜନ୍ମ ତାରିଖ"
-    }
+    },
+    "setPassword": {
+    "title": "ପାସୱାର୍ଡ ସେଟ୍ କରନ୍ତୁ",
+    "description": "ଆପଣଙ୍କ ଖାତାର ସୁରକ୍ଷା ପାଇଁ ଏକ ଶକ୍ତିଶାଳୀ ପାସୱାର୍ଡ ତିଆରି କରନ୍ତୁ",
+    "newPasswordLabel": "ନୂତନ ପାସୱାର୍ଡ",
+    "newPasswordPlaceholder": "ନୂତନ ପାସୱାର୍ଡ",
+    "confirmPasswordLabel": "ପାସୱାର୍ଡ ନିଶ୍ଚିତ କରନ୍ତୁ",
+    "confirmPasswordPlaceholder": "ପାସୱାର୍ଡ ନିଶ୍ଚିତ କରନ୍ତୁ",
+    "passwordMismatch": "ପାସୱାର୍ଡଗୁଡ଼ିକ ମିଳିବା ଆବଶ୍ୟକ",
+    "newPasswordRequired": "ନୂତନ ପାସୱାର୍ଡ ଆବଶ୍ୟକ",
+    "confirmPasswordRequired": "ପାସୱାର୍ଡ ନିଶ୍ଚିତ କରିବା ଆବଶ୍ୟକ",
+    "saveButton": "ସେଭ୍ କରନ୍ତୁ",
+    "skipButton": "ଏବେ ପାଇଁ ଛାଡ଼ନ୍ତୁ"
+  }
   },
   "LAB": {
     "COMMON": {},

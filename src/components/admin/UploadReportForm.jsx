@@ -13,18 +13,18 @@ import {
   REPORT_TYPE,
 } from "@/utils/constants";
 import { useFormik } from "formik";
-import * as Yup from "yup";
 import fetchWrapper from "@/api/fetchWrapper";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import { toast } from "react-toastify";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { useTranslations } from "next-intl";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
-import { isValidNumber, noSpacesRegex } from "@/utils/regex";
+import { isValidNumber } from "@/utils/regex";
 import dayjs from "dayjs";
 import { usePathname, useRouter } from "next/navigation";
 import { adminRoutes } from "@/utils/routes";
 import { getValidPayload } from "@/utils";
+import { createPersonalInfoValidationSchema, createValidationSchema } from "@/utils/validationSchemas/upload-report-schema";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -53,6 +53,8 @@ export default function UploadTestReportForm({
   const Authorization = `Bearer ${getCookieInClient("auth_token")}`;
   const deviceToken = `${getCookieInClient("deviceToken")}`;
   const locale = getCookieInClient('NEXT_LOCALE') || defaultLocale
+  const personalInfoValidationSchema = createPersonalInfoValidationSchema(t);
+  const validationSchema = createValidationSchema(t);
 
   const translatedGenderOptions = gender.map((option) => ({
     ...option,
@@ -109,57 +111,7 @@ export default function UploadTestReportForm({
       }
     };
     specimen && fetchSpecimen();
-  }, [specimen]);
-
-  // Validation schema for Personal Info Form
-  const personalInfoValidationSchema = Yup.object({
-    specimenId: Yup.string()
-      .trim()
-      .required(`${t("validation.specimenId")}`),
-    first_name: Yup.string()
-      .max(50)
-      .matches(noSpacesRegex, `${t("validation.invalid.firstName")}`)
-      .required(`${t("validation.firstName")}`),
-    last_name: Yup.string()
-      .max(50)
-      .matches(noSpacesRegex, `${t("validation.invalid.lastName")}`)
-      .required(`${t("validation.lastName")}`),
-    middle_name: Yup.string()
-      .max(50)
-      .matches(noSpacesRegex, `${t("validation.invalid.middleName")}`),
-    email: Yup.string()
-      .email(`${t("validation.email.invalid")}`)
-      .required(`${t("validation.email.required")}`),
-    gender: Yup.string().required(`${t("validation.gender")}`),
-    cancerId: Yup.string().required(`${t("validation.cancerId")}`),
-    date_of_birth: Yup.date()
-      .max(new Date(), `${t("validation.dob.valid")}`)
-      .required(`${t("validation.dob.required")}`),
-    contact: Yup.string()
-      .matches(/^\d{10}$/, `${t("validation.contact.valid")}`)
-      .required(`${t("validation.contact.valid")}`),
-    // File validation schema
-    file: Yup.array()
-      .min(1, `${t("validation.files.min")}`)
-      .required(`${t("validation.files.required")}`),
-  });
-
-  const validationSchema = Yup.object({
-    specimenId: Yup.string()
-      .trim()
-      .required(`${t("validation.specimenId")}`),
-    first_name: Yup.string()
-      .max(50)
-      .matches(noSpacesRegex, `${t("validation.invalid.firstName")}`)
-      .required(`${t("validation.firstName")}`),
-    contact: Yup.string()
-      .matches(/^\d{10}$/, `${t("validation.contact.valid")}`)
-      .required(`${t("validation.contact.valid")}`),
-    // File validation schema
-    file: Yup.array()
-      .min(1, `${t("validation.files.min")}`)
-      .required(`${t("validation.files.required")}`),
-  });
+  }, [specimen,responseT]);
 
   // Fetch cancer types on component mount
   useEffect(() => {
@@ -172,7 +124,7 @@ export default function UploadTestReportForm({
       }
     };
     fetchCancerTypes();
-  }, []);
+  }, [responseT]);
 
   const handleDragOver = (e) => {
     e.preventDefault();
@@ -272,7 +224,7 @@ export default function UploadTestReportForm({
     }
   };
 
-  const updateUserDetails =async(payload) =>{
+  const updateUserDetails = async(payload) =>{
     try {
       const response = await fetchWrapper(
         `${adminApiRoutes.userUpdate}/${userData.user_id}`,
@@ -313,7 +265,6 @@ export default function UploadTestReportForm({
   }
   
   const updateReport = async (values) => {
-    
     //check the imageMaxSize of image/pdf
     if (files[0]?.size > imageMaxSize * 1024 * 1024) {
       toast.error(responseT("error.fileSizeExceeds", { imageMaxSize }));

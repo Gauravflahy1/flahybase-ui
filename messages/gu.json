@@ -440,7 +440,20 @@
       "contact": "ફોન નંબર",
       "gender": "લિંગ",
       "dateOfBirth": "જન્મ તારીખ"
-    }
+    },
+    "setPassword": {
+    "title": "પાસવર્ડ સેટ કરો",
+    "description": "તમારા ખાતાનું રક્ષણ કરવા માટે મજબૂત પાસવર્ડ બનાવો",
+    "newPasswordLabel": "નવો પાસવર્ડ",
+    "newPasswordPlaceholder": "નવો પાસવર્ડ",
+    "confirmPasswordLabel": "પાસવર્ડની પુષ્ટિ કરો",
+    "confirmPasswordPlaceholder": "પાસવર્ડની પુષ્ટિ કરો",
+    "passwordMismatch": "પાસવર્ડ મેલાવવાં આવશ્યક છે",
+    "newPasswordRequired": "નવો પાસવર્ડ જરૂરી છે",
+    "confirmPasswordRequired": "પાસવર્ડની પુષ્ટિ જરૂરી છે",
+    "saveButton": "સાચવો",
+    "skipButton": "હવે માટે છોડી દો"
+  }
   },
   "LAB": {
     "COMMON": {},

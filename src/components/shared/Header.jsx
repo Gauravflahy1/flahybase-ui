@@ -2,7 +2,7 @@
 import Modal from "@/ui/modals/Modal";
 import { decryptData } from "@/utils/functions/encryption";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import UploadTestReportForm from "../admin/UploadReportForm";
 import { useRouter } from "next/navigation";
 import AddFlahyRecoveryOrder from "../organization/FlahyRecoveryOrderForm";
@@ -15,7 +15,7 @@ import fetchWrapper from "@/api/fetchWrapper";
 import { notifications } from "@/api/apiRoutes";
 import { handleLogout } from "@/utils/functions/helperFunctions";
 import { adminRoutes } from "@/utils/routes";
-import { localstorageKeys, userTypes } from "@/utils/constants";
+import { localstorageKeys } from "@/utils/constants";
 
 const userTypeObj = {
   admin: "admin",
@@ -32,19 +32,19 @@ export default function Header() {
   const [userType, setUserType] = useState();
   const t = useTranslations("Header");
   const router = useRouter();
-  const getUserType = () => {
+
+  const getUserType = useCallback(() => {
     const userTypeCookie = getCookieInClient(localstorageKeys.userType);
     const decodedEncrypteduserType = decodeURIComponent(userTypeCookie);
     return decodedEncrypteduserType && applicationEnvironment === "production"
       ? decryptData(decodedEncrypteduserType)
       : userTypeCookie || null;
-  };
-
+  }, [applicationEnvironment]);
+  
   useEffect(() => {
     const type = getUserType();
     setUserType(type);
-  }, []);
-
+  }, [getUserType]);
   const getNotification = async () => {
     const response = await fetchWrapper(notifications.getNotification);
     setNotificationData(response?.data?.data ?? []);

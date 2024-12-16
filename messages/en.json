@@ -441,7 +441,20 @@
       "contact": "Phone Number",
       "gender": "Gender",
       "dateOfBirth": "Date of Birth"
-    }
+    },
+    "setPassword": {
+    "title": "Set Password",
+    "description": "Create a strong password to protect your account",
+    "newPasswordLabel": "New Password",
+    "newPasswordPlaceholder": "New Password",
+    "confirmPasswordLabel": "Confirm Password",
+    "confirmPasswordPlaceholder": "Confirm Password",
+    "passwordMismatch": "Passwords must match",
+    "newPasswordRequired": "New password is required",
+    "confirmPasswordRequired": "Confirm password is required",
+    "saveButton": "Save",
+    "skipButton": "Skip for Now"
+  }
   },
   "LAB": {
     "COMMON": {},

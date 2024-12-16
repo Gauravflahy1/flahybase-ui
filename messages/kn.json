@@ -440,7 +440,20 @@
       "contact": "ಫೋನ್ ಸಂಖ್ಯೆ",
       "gender": "ಲಿಂಗ",
       "dateOfBirth": "ಹುಟ್ಟಿದ ದಿನಾಂಕ"
-    }
+    },
+    "setPassword": {
+    "title": "ಪಾಸ್ವರ್ಡ್ ಸೆಟ್ ಮಾಡಿ",
+    "description": "ನಿಮ್ಮ ಖಾತೆಯನ್ನು ರಕ್ಷಿಸಲು ಬಲವಾದ ಪಾಸ್ವರ್ಡ್ ರಚಿಸಿ",
+    "newPasswordLabel": "ಹೊಸ ಪಾಸ್ವರ್ಡ್",
+    "newPasswordPlaceholder": "ಹೊಸ ಪಾಸ್ವರ್ಡ್",
+    "confirmPasswordLabel": "ಪಾಸ್ವರ್ಡ್ ದೃಢೀಕರಿಸಿ",
+    "confirmPasswordPlaceholder": "ಪಾಸ್ವರ್ಡ್ ದೃಢೀಕರಿಸಿ",
+    "passwordMismatch": "ಪಾಸ್ವರ್ಡ್‌ಗಳು ಹೊಂದಿಕೊಳ್ಳಬೇಕು",
+    "newPasswordRequired": "ಹೊಸ ಪಾಸ್ವರ್ಡ್ ಅಗತ್ಯವಿದೆ",
+    "confirmPasswordRequired": "ಪಾಸ್ವರ್ಡ್ ದೃಢೀಕರಣ ಅಗತ್ಯವಿದೆ",
+    "saveButton": "ಉಳಿಸು",
+    "skipButton": "ಈಗ ಬೇಡ"
+  }
   },
   "LAB": {
     "COMMON": {},

@@ -440,7 +440,20 @@
       "contact": "ఫోన్ నంబర్",
       "gender": "లింగం",
       "dateOfBirth": "పుట్టిన తేది"
-    }
+    },
+    "setPassword": {
+    "title": "పాస్వర్డ్‌ను సెట్ చేయండి",
+    "description": "మీ ఖాతాను రక్షించడానికి శక్తివంతమైన పాస్వర్డ్‌ను సృష్టించండి",
+    "newPasswordLabel": "కొత్త పాస్వర్డ్",
+    "newPasswordPlaceholder": "కొత్త పాస్వర్డ్",
+    "confirmPasswordLabel": "పాస్వర్డ్‌ను నిర్ధారించండి",
+    "confirmPasswordPlaceholder": "పాస్వర్డ్‌ను నిర్ధారించండి",
+    "passwordMismatch": "పాస్వర్డ్లు సరిపోయేలా ఉండాలి",
+    "newPasswordRequired": "కొత్త పాస్వర్డ్ అవసరం",
+    "confirmPasswordRequired": "పాస్వర్డ్ నిర్ధారణ అవసరం",
+    "saveButton": "సేవ్ చేయండి",
+    "skipButton": "ఇప్పుడు తప్పించండి"
+  }
   },
   "LAB": {
     "COMMON": {},

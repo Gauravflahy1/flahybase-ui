@@ -55,7 +55,7 @@ export default function PatientsList() {
     const { start, end } = JSON.parse(selectedFilter);
     try {
       const response = await fetchWrapper(
-        `${adminApiRoutes.allPartners}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}`
+        `${adminApiRoutes.allPartners}?page=${pageIndex}&limit=${pageSize}&search=${debouncedSearchTerm}&from=${start}&to=${end}`
       );
       const data = await response;
       setData(data?.data ?? []);
@@ -65,7 +65,7 @@ export default function PatientsList() {
     } finally {
       setLoading(false);
     }
-  }, [pageIndex, pageSize, debouncedSearchTerm, selectedFilter]);
+  }, [pageIndex, pageSize, debouncedSearchTerm, selectedFilter,responseTranslation]);
 
   useEffect(() => {
     fetchPartners();
@@ -185,7 +185,7 @@ export default function PatientsList() {
             <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
               <Image
                 src="/images/search.svg"
-                alt="search-icon"
+                alt="Search Partner"
                 width={16}
                 height={16}
               />

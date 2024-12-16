@@ -7,7 +7,7 @@ import { imageMaxSize, localstorageKeys } from "@/utils/constants";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { useCallback, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { toast } from "react-toastify";
 import Webcam from "react-webcam";
 
@@ -15,7 +15,6 @@ const CaptureShot = ({ setImage, image }) => {
   const t = useTranslations();
   const [isSmallDevice] = useDeviceType();
   const FACING_MODE_USER = "user";
-  const FACING_MODE_ENVIRONMENT = "environment";
   const videoConstraints = {
     facingMode: FACING_MODE_USER,
   };
@@ -145,8 +144,7 @@ const CaptureShot = ({ setImage, image }) => {
           className="flex items-center gap-4 justify-center"
           onClick={() => setOpenCamera(true)}
         >
-          <Image src="/images/captureCamera.svg" width={55} height={42} />
-
+          <Image src="/images/captureCamera.svg" width={55} height={42} alt="Capture Report" />
           <p className="leading-[18px] text-sm text-primary font-medium">
             <span
               dangerouslySetInnerHTML={{
