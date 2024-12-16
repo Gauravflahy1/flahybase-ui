@@ -423,6 +423,7 @@
     "checktermAndCondition": "Please check terms and condition to proceed.",
     "myData": "Data",
     "fileSizeExceeds": " File size exceeds {imageSize}MB. please upload a smaller file.",
+    "processingText":"Processing....",
     "fileMaxSize": "File max limit is {imageSize}MB",
     "fileSupported": "Supported file formats: DCM, PDF, PNG, JPEG, and JPG.",
     "verify": "Verify",

@@ -80,7 +80,7 @@ const LandingPage = () => {
         <header className="header">
           <div className="container flex justify-between items-center gap-2">
             <div className="logo">
-              <Image src="/images/flahybase-logo.svg" alt="FlahyRecovery" width="auto" height="auto" />
+              <Image src="/images/flahybase-logo.svg" alt="FlahyRecovery" width={258} height={50} />
             </div>
             <ProfileMenuLandingPage onLogout={handleLogout} />
           </div>
@@ -91,8 +91,8 @@ const LandingPage = () => {
             className="circle-bg"
             src="/images/bg-circle.png"
             alt="FlahyRecovery"
-            width="auto"
-            height="auto"
+            width={20}
+            height={20}
           />
           <div className="container coming-soon">
             <div className="text-section">
@@ -115,7 +115,7 @@ const LandingPage = () => {
 
             <div className="image-section">
               <div className="product-box">
-                <Image src="/productImage.png" alt="FlahyRecovery Product" width='auto' height='auto' />
+                <Image src="/productImage.png" alt="FlahyRecovery Product" width={500} height={100} />
               </div>
             </div>
           </div>
