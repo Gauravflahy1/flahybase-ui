@@ -423,6 +423,7 @@
     "checktermAndCondition": "ਅੱਗੇ ਵਧਣ ਲਈ ਨਿਯਮਾਂ ਅਤੇ ਸ਼ਰਤਾਂ ਚੈੱਕ ਕਰੋ।",
     "myData": "ਡੇਟਾ",
     "fileSizeExceeds": "ਫਾਈਲ ਆਕਾਰ {imageSize}MB ਤੋਂ ਵੱਧ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਛੋਟੀ ਫਾਈਲ ਅੱਪਲੋਡ ਕਰੋ।",
+    "processingText": "ਪ੍ਰੋਸੈਸ ਹੋ ਰਿਹਾ ਹੈ....",
     "fileMaxSize": "ਫਾਈਲ ਦਾ ਵੱਧ ਤੋਂ ਵੱਧ ਸੀਮਾ {imageSize}MB ਹੈ",
     "fileSupported": "ਸਮਰਥਿਤ ਫਾਈਲ ਫਾਰਮੈਟ: PDF, PNG, JPEG, ਅਤੇ JPG।",
     "verify": "ਤਸਦੀਕ ਕਰੋ",

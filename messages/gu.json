@@ -422,6 +422,7 @@
     "checktermAndCondition": "કૃપા કરીને શરતો તપાસો",
     "myData": "મારા ડેટા",
     "fileSizeExceeds": "ફાઇલ આકાર {imageSize}MB થી વધુ છે. કૃપા કરીને નાનું ફાઇલ અપલોડ કરો",
+    "processingText": "પ્રોસેસ થઈ રહ્યું છે....",
     "fileMaxSize": "ફાઇલ મર્યાદા {imageSize}MB છે",
     "fileSupported": "સપોર્ટેડ ફાઇલ ફોર્મેટ્સ: DCM, PDF, PNG, JPEG અને JPG.",
     "verify": "ચકાસો",

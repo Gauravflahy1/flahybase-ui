@@ -104,7 +104,7 @@ export default function UploadReport() {
                 />
                 {uploadFile?.name ? (
                   <p className="leading-[18px] text-sm text-primary font-medium">
-                    {loading ? "Processing...." : uploadFile.name}
+                    {loading ? `${t("patientModule.processingText")}` : uploadFile.name}
                   </p>
                 ) : (
                   <p className="leading-[18px] text-sm text-primary font-medium">

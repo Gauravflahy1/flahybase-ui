@@ -422,6 +422,7 @@
     "checktermAndCondition": "కొనసాగించడానికి టర్మ్స్ & కండిషన్స్ తనిఖీ చేయండి",
     "myData": "నా డేటా",
     "fileSizeExceeds": "ఫైల్ పరిమాణం {imageSize}MB ను మించి ఉంది. దయచేసి చిన్న ఫైల్ను అప్లోడ్ చేయండి.",
+    "processingText": "ప్రాసెసింగ్ జరుగుతోంది....",
     "fileMaxSize": "ఫైల్ గరిష్ట పరిమాణం {imageSize}MB",
     "fileSupported": "మద్దతు ఉన్న ఫైల్ ఫార్మాట్‌లు: DCM, PDF, PNG, JPEG మరియు JPG.",
     "verify": "ధృవీకరించండి",
