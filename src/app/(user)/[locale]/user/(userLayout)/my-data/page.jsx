@@ -103,7 +103,7 @@ export default function MyData() {
       setMyDataList(data || []);
       setTotalRecords(meta?.total);
     } catch (e) {
-      console.log(e);
+      toast.error(e.message || `${t("error.catchError")}`)
     } finally {
       setLoading(false);
     }
