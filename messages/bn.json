@@ -147,8 +147,8 @@
     }
   },
   "AdminPatients": {
-    "heading": "সব FR ব্যবহারকারী",
-    "addPatient": "FR ব্যবহারকারী যোগ করুন",
+    "heading": "সব এফআর ব্যবহারকারী",
+    "addPatient": "এফআর ব্যবহারকারী যোগ করুন",
     "searchPatientText": "ফ্লাহী আইডি অনুসন্ধান করুন",
     "selectOptions": {
       "currentWeek": "বর্তমান সপ্তাহ",
@@ -170,7 +170,7 @@
     }
   },
   "AdminReports": {
-    "heading": "সব FR ব্যবহারকারীর রিপোর্ট",
+    "heading": "সব এফআর ব্যবহারকারীর রিপোর্ট",
     "download": "ডাউনলোড",
     "selectOptions": {
       "currentWeek": "বর্তমান সপ্তাহ",
@@ -477,15 +477,15 @@
       "downloadReport": "রিপোর্ট ডাউনলোড করুন",
       "LATEST_READY_REPORTS": {
         "name": "নাম",
-        "sourceID": "উত্স ID",
-        "specimenID": "নমুনা ID",
+        "sourceID": "উত্স আইডি",
+        "specimenID": "নমুনা আইডি",
         "date": "তারিখ",
         "action": "ক্রিয়া"
       },
       "PENDING_REPORTS": {
         "name": "নাম",
-        "sourceID": "উত্স ID",
-        "specimenID": "নমুনা ID",
+        "sourceID": "উত্স আইডি",
+        "specimenID": "নমুনা আইডি",
         "date": "তারিখ",
         "action": "ক্রিয়া"
       }
@@ -494,7 +494,8 @@
       "patients": "রোগী",
       "phoneNumber": "ফোন নম্বর",
       "name": "নাম",
-      "flahyID": "গ্রাহক/ফ্লাহী ID",
+      "flahyID": "গ্রাহক/ফ্লাহী আইডি",
+      "customerID": "কাস্টমার আইডি",
       "search": "ফোন নম্বর/ফ্ল্যাশ আইডি অনুসন্ধান করুন",
       "date": "তারিখ",
       "action": "ক্রিয়া"
@@ -503,17 +504,17 @@
       "specimenReports": "নমুনা রিপোর্ট",
       "fileName": "ফাইলের নাম",
       "name": "নাম",
-      "specimenID": "নমুনা ID",
+      "specimenID": "নমুনা আইডি",
       "searchText": "খুঁজুন",
       "date": "তারিখ",
       "action": "ক্রিয়া"
     },
     "ADD_FLAHY_RECOVERY_ORDER": {
       "heading": "ফ্লাহী রিকভারি অর্ডার যোগ করুন",
-      "patientPhoneOrFlahyID": "রোগীর ফোন নম্বর/ফ্লাহী ID",
-      "patientPhoneOrFlahyIDPlaceholder": "রোগীর ফোন নম্বর/ফ্লাহী ID অনুসন্ধান করুন",
+      "patientPhoneOrFlahyID": "রোগীর ফোন নম্বর/ফ্লাহী আইডি",
+      "patientPhoneOrFlahyIDPlaceholder": "রোগীর ফোন নম্বর/ফ্লাহী আইডি অনুসন্ধান করুন",
       "lookUp": "অনুসন্ধান করুন",
-      "sourceID": "উত্স ID (ঐচ্ছিক)",
+      "sourceID": "উত্স আইডি (ঐচ্ছিক)",
       "cancerType": "ক্যান্সারের ধরন",
       "firstName": "প্রথম নাম",
       "middleName": "মধ্য নাম {optional}",

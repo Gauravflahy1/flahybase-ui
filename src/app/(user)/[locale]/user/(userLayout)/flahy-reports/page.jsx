@@ -217,7 +217,7 @@ export default function FlahyRecoveryReports() {
            <Image alt="Search Report" src="/images/search.svg" width={16} height={16} />
             <input
               type="text"
-              placeholder={t("LAB.LAB_PATIENT.searchText")}
+              placeholder={t("LAB.LAB_PATIENT.search")}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full text-base pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-black"

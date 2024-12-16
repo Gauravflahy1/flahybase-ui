@@ -443,18 +443,24 @@
       "dateOfBirth": "Date of Birth"
     },
     "setPassword": {
-    "title": "Set Password",
-    "description": "Create a strong password to protect your account",
-    "newPasswordLabel": "New Password",
-    "newPasswordPlaceholder": "New Password",
-    "confirmPasswordLabel": "Confirm Password",
-    "confirmPasswordPlaceholder": "Confirm Password",
-    "passwordMismatch": "Passwords must match",
-    "newPasswordRequired": "New password is required",
-    "confirmPasswordRequired": "Confirm password is required",
-    "saveButton": "Save",
-    "skipButton": "Skip for Now"
-  }
+      "title": "Set Password",
+      "description": "Create a strong password to protect your account",
+      "newPasswordLabel": "New Password",
+      "newPasswordPlaceholder": "New Password",
+      "confirmPasswordLabel": "Confirm Password",
+      "confirmPasswordPlaceholder": "Confirm Password",
+      "passwordMismatch": "Passwords must match",
+      "newPasswordRequired": "New password is required",
+      "confirmPasswordRequired": "Confirm password is required",
+      "saveButton": "Save",
+      "skipButton": "Skip for Now"
+    },
+    "termsAndConditions": {
+      "acceptTerms": "I accept all the",
+      "termsAndConditions": "Terms & Conditions",
+      "privacyPolicy": "Privacy Policy",
+      "and":"and"
+    }
   },
   "LAB": {
     "COMMON": {},
@@ -496,6 +502,7 @@
       "phoneNumber": "Phone Number",
       "name": "Name",
       "flahyID": "Customer/Flahy ID",
+      "customerID": "Customer ID",
       "search": "Search phone no./flahy id",
       "date": "Date",
       "action": "Action"

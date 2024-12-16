@@ -133,23 +133,23 @@
       "name": "ନାମ",
       "phoneNumber": "ଫୋନ୍ ନମ୍ବର",
       "date": "ତାରିଖ",
-      "customerFlahyID": "ଗ୍ରାହକ/ଫ୍ଲାହି ID",
-      "specimenID": "ନମୁନା ID",
+      "customerFlahyID": "ଗ୍ରାହକ/ଫ୍ଲାହି ଆଇଡି",
+      "specimenID": "ନମୁନା ଆଇଡି",
       "action": "କାର୍ଯ୍ୟ"
     },
     "latestReportsColumns": {
       "reports": "ରିପୋର୍ଟସ୍",
       "date": "ତାରିଖ",
-      "customerFlahyID": "ଗ୍ରାହକ/ଫ୍ଲାହି ID",
-      "specimenID": "ନମୁନା ID",
+      "customerFlahyID": "ଗ୍ରାହକ/ଫ୍ଲାହି ଆଇଡି",
+      "specimenID": "ନମୁନା ଆଇଡି",
       "reportId": "ରିପୋର୍ଟ ଆଇଡି",
       "action": "କାର୍ଯ୍ୟ"
     }
   },
   "AdminPatients": {
-    "heading": "ସମସ୍ତ FR ଉପଯୋଗକର୍ତ୍ତା",
-    "addPatient": "FR ଉପଯୋଗକର୍ତ୍ତା ଯୋଗ କରନ୍ତୁ",
-    "searchPatientText": "ଫ୍ଲାହି ID ଖୋଜନ୍ତୁ",
+    "heading": "ସମସ୍ତ ଏଫ୍‌ଆର୍ ଉପଯୋଗକର୍ତ୍ତା",
+    "addPatient": "ଏଫ୍‌ଆର୍ ଉପଯୋଗକର୍ତ୍ତା ଯୋଗ କରନ୍ତୁ",
+    "searchPatientText": "ଫ୍ଲାହି ଆଇଡି ଖୋଜନ୍ତୁ",
     "selectOptions": {
       "currentWeek": "ଚାଲୁ ସପ୍ତାହ",
       "previousWeek": "ଗତ ସପ୍ତାହ",
@@ -161,7 +161,7 @@
     "AdminPatientsTableColumns": {
       "name": "ନାମ",
       "joinedDate": "ଯୋଗ ଦିନ",
-      "customerFlahyID": "ଗ୍ରାହକ/ଫ୍ଲାହି ID",
+      "customerFlahyID": "ଗ୍ରାହକ/ଫ୍ଲାହି ଆଇଡି",
       "phone": "ଫୋନ୍ ନମ୍ବର",
       "dob": "ଜନ୍ମ ତାରିଖ",
       "gender": "ଲିଙ୍ଗ",
@@ -170,7 +170,7 @@
     }
   },
   "AdminReports": {
-    "heading": "ସମସ୍ତ FR ଉପଯୋଗକର୍ତ୍ତା ରିପୋର୍ଟ",
+    "heading": "ସମସ୍ତ ଏଫ୍‌ଆର୍ ଉପଯୋଗକର୍ତ୍ତା ରିପୋର୍ଟ",
     "download": "ଡାଉନଲୋଡ୍",
     "selectOptions": {
       "currentWeek": "ଚାଲୁ ସପ୍ତାହ",
@@ -178,7 +178,7 @@
       "currentMonth": "ଚାଲୁ ମାସ"
     },
     "allPendingReport": "ସମସ୍ତ ଅପେକ୍ଷିତ ପ୍ରତିବେଦନ",
-    "searchReportText": "ନମୁନା ID ଖୋଜନ୍ତୁ"
+    "searchReportText": "ନମୁନା ଆଇଡି ଖୋଜନ୍ତୁ"
   },
   "AdminPartners": {
     "heading": "ସମସ୍ତ ବ୍ୟବସାୟିକ ସହଯୋଗୀ",
@@ -238,8 +238,8 @@
   },
   "adminUploadReportForm": {
     "title": "ଟେସ୍ଟ ରିପୋର୍ଟ ଅପଲୋଡ୍ କରନ୍ତୁ",
-    "specimenId": "ନମୁନା ID",
-    "specimenIdPlaceholder": "ନମୁନା ID",
+    "specimenId": "ନମୁନା ଆଇଡି",
+    "specimenIdPlaceholder": "ନମୁନା ଆଇଡି",
     "lookUp": "ଲୁକ୍ ଅପ୍",
     "cancerType": "କ୍ୟାନ୍ସର ପ୍ରକାର",
     "email": "ଇମେଲ୍",
@@ -256,7 +256,7 @@
     "save": "ସେଭ୍ କରନ୍ତୁ",
     "saveAndNotify": "ସେଭ୍ ଏବଂ ନୋଟିଫାଇ କରନ୍ତୁ",
     "validation": {
-      "specimenId": "ନମୁନା ID ଆବଶ୍ୟକ",
+      "specimenId": "ନମୁନା ଆଇଡି ଆବଶ୍ୟକ",
       "firstName": "ପ୍ରଥମ ନାମ ଆବଶ୍ୟକ",
       "lastName": "ଅନ୍ତିମ ନାମ ଆବଶ୍ୟକ",
       "email": {
@@ -282,7 +282,7 @@
         "lastName": "ଅନ୍ତିମ ନାମ ଅବৈଧ",
         "middleName": "ମଧ୍ୟମ ନାମ ଅବୈଧ"
       },
-      "lookUp": "ଲୁକ୍ ଅପ୍ ପାଇଁ ନମୁନା ID ଆବଶ୍ୟକ"
+      "lookUp": "ଲୁକ୍ ଅପ୍ ପାଇଁ ନମୁନା ଆଇଡି ଆବଶ୍ୟକ"
     }
   },
   "adminAddNewPatient": {
@@ -297,7 +297,7 @@
         "lastName": "ଅନ୍ତିମ ନାମ",
         "email": "ଇମେଲ୍",
         "phone": "ଫୋନ୍ ନମ୍ବର",
-        "customerId": "ଗ୍ରାହକ/ଫ୍ଲାହି ID",
+        "customerId": "ଗ୍ରାହକ/ଫ୍ଲାହି ଆଇଡି",
         "dob": "ଜନ୍ମତାରିଖ",
         "gender": "ଲିଙ୍ଗ",
         "otp": "OTP"
@@ -309,7 +309,7 @@
         "email": "ଇମେଲ୍ ଦାଖଲ କରନ୍ତୁ",
         "otp": "OTP ପ୍ରବେଶ କରନ୍ତୁ |",
         "phone": "ଫୋନ୍ ନମ୍ବର ଦାଖଲ କରନ୍ତୁ",
-        "customerId": "ଗ୍ରାହକ/ଫ୍ଲାହି ID ଦାଖଲ କରନ୍ତୁ"
+        "customerId": "ଗ୍ରାହକ/ଫ୍ଲାହି ଆଇଡି ଦାଖଲ କରନ୍ତୁ"
       },
       "genderOptions": {
         "default": "ଲିଙ୍ଗ ଚୟନ କରନ୍ତୁ",
@@ -477,15 +477,15 @@
       "downloadReport": "ରିପୋର୍ଟ୍ ଡାଉନଲୋଡ୍ କରନ୍ତୁ",
       "LATEST_READY_REPORTS": {
         "name": "ନାମ",
-        "sourceID": "ସରୋତ ID",
-        "specimenID": "ନମୂନା ID",
+        "sourceID": "ସରୋତ ଆଇଡି",
+        "specimenID": "ନମୂନା ଆଇଡି",
         "date": "ତାରିଖ",
         "action": "କାର୍ଯ୍ୟ"
       },
       "PENDING_REPORTS": {
         "name": "ନାମ",
-        "sourceID": "ସରୋତ ID",
-        "specimenID": "ନମୂନା ID",
+        "sourceID": "ସରୋତ ଆଇଡି",
+        "specimenID": "ନମୂନା ଆଇଡି",
         "date": "ତାରିଖ",
         "action": "କାର୍ଯ୍ୟ"
       }
@@ -494,8 +494,9 @@
       "patients": "ରୋଗୀ",
       "phoneNumber": "ଫୋନ୍ ନମ୍ବର",
       "name": "ନାମ",
-      "flahyID": "ଗ୍ରାହକ/ଫ୍ଲାହୀ ID",
-      "search": "ଫୋନ୍ ନମ୍ବର/ଫ୍ଲାଶ୍ ID ଖୋଜନ୍ତୁ",
+      "flahyID": "ଗ୍ରାହକ/ଫ୍ଲାହୀ ଆଇଡି",
+       "customerID": "କଷ୍ଟମର୍ ଆଇଡି",
+      "search": "ଫୋନ୍ ନମ୍ବର/ଫ୍ଲାଶ୍ ଆଇଡି ଖୋଜନ୍ତୁ",
       "date": "ତାରିଖ",
       "action": "କାର୍ଯ୍ୟ"
     },
@@ -503,17 +504,17 @@
       "specimenReports": "ନମୂନା ରିପୋର୍ଟ୍",
       "fileName": "ଫାଇଲ୍ ନାମ",
       "name": "ନାମ",
-      "specimenID": "ନମୂନା ID",
+      "specimenID": "ନମୂନା ଆଇଡି",
       "searchText": "ସନ୍ଧାନ କରନ୍ତୁ",
       "date": "ତାରିଖ",
       "action": "କାର୍ଯ୍ୟ"
     },
     "ADD_FLAHY_RECOVERY_ORDER": {
       "heading": "ଫ୍ଲାହୀ ପୁନରୁଦ୍ଧାର ଆର୍ଡର୍ ଯୋଡନ୍ତୁ",
-      "patientPhoneOrFlahyID": "ରୋଗୀ ଫୋନ୍ ନମ୍ବର/ଫ୍ଲାହୀ ID",
-      "patientPhoneOrFlahyIDPlaceholder": "ରୋଗୀ ଫୋନ୍ ନମ୍ବର/ଫ୍ଲାହୀ ID ଖୋଜନ୍ତୁ",
+      "patientPhoneOrFlahyID": "ରୋଗୀ ଫୋନ୍ ନମ୍ବର/ଫ୍ଲାହୀ ଆଇଡି",
+      "patientPhoneOrFlahyIDPlaceholder": "ରୋଗୀ ଫୋନ୍ ନମ୍ବର/ଫ୍ଲାହୀ ଆଇଡି ଖୋଜନ୍ତୁ",
       "lookUp": "ଖୋଜନ୍ତୁ",
-      "sourceID": "ସରୋତ ID (ବିକଳ୍ପ)",
+      "sourceID": "ସରୋତ ଆଇଡି (ବିକଳ୍ପ)",
       "cancerType": "କ୍ୟାନସର ପ୍ରକାର",
       "firstName": "ପ୍ରଥମ ନାମ",
       "middleName": "ମଧ୍ୟମ ନାମ {ବ al କଳ୍ପିକ}",

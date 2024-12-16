@@ -147,8 +147,8 @@
     }
   },
   "AdminPatients": {
-    "heading": "सर्व FR वापरकर्ते",
-    "addPatient": "FR वापरकर्ता जोडा",
+    "heading": "सर्व एफआर वापरकर्ते",
+    "addPatient": "एफआर वापरकर्ता जोडा",
     "searchPatientText": "फ्लाही आयडी शोधा",
     "selectOptions": {
       "currentWeek": "चालू आठवडा",
@@ -170,7 +170,7 @@
     }
   },
   "AdminReports": {
-    "heading": "सर्व FR वापरकर्त्यांचे अहवाल",
+    "heading": "सर्व एफआर वापरकर्त्यांचे अहवाल",
     "download": "डाउनलोड",
     "selectOptions": {
       "currentWeek": "चालू आठवडा",
@@ -495,6 +495,7 @@
       "phoneNumber": "फोन नंबर",
       "name": "नाव",
       "flahyID": "ग्राहक/फ्लाही आयडी",
+      "customerID": "ग्राहक आयडी",
       "search": "फोन नंबर/फ्लॅश आयडी शोधा",
       "date": "तारीख",
       "action": "कृती"

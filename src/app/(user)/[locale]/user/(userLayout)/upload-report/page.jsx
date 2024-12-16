@@ -5,15 +5,14 @@ import { useState } from "react";
 import CaptureShot from "./CaptureShot";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { toast } from "react-toastify";
-import { useRouter } from "next/navigation";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 import { useTranslations } from "next-intl";
-import { imageMaxSize, localstorageKeys } from "@/utils/constants";
+import { defaultLocale, imageMaxSize, localstorageKeys } from "@/utils/constants";
 
 export default function UploadReport() {
   //hooks
-  const router = useRouter();
   const t = useTranslations();
+  const locale = getCookieInClient('NEXT_LOCALE') || defaultLocale
   const [image, setImage] = useState();
   const [loading, setLoading] = useState(false);
   const [uploadFile, setUploadFile] = useState({});
@@ -52,6 +51,7 @@ export default function UploadReport() {
               Authorization: `Bearer ${getCookieInClient(
                 localstorageKeys.token
               )}`,
+              "Accept-Language": locale,
             },
           }
         )
@@ -139,7 +139,9 @@ export default function UploadReport() {
             </label>
           </div>
         </form>
-        <span className="text-red-500 font-semibold text-sm">{`*Max file size : ${imageMaxSize}MB`}</span>
+        <span className="text-red-500 font-semibold text-sm">* {t("patientModule.fileMaxSize", {
+                imageSize: imageMaxSize,
+              })}</span>
       </div>
     </div>
   );

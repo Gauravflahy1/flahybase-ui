@@ -83,7 +83,7 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
                   <li className="">
                     {" "}
                     <div className=" text-sm font-medium text-textLight pt-1">
-                      <span>Customer ID: </span>
+                      <span>{commonT("LAB.LAB_PATIENT.customerID")} </span>
                       <b className="text-primary  font-semibold">
                         {user?.flahybase_id}
                       </b>

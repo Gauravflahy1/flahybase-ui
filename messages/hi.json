@@ -84,7 +84,7 @@
   "AdminSidebarOptions": {
     "dashboardTitle": "डैशबोर्ड",
     "reportsTitle": "रिपोर्ट्स",
-    "patientsTitle": "FR उपयोगकर्ता",
+    "patientsTitle": "एफआर उपयोगकर्ता",
     "partnersTitle": "वाणिज्यिक साझेदार",
     "specimenReportTitle": "नमूना रिपोर्ट्स"
   },
@@ -121,7 +121,7 @@
     "codeRequired": "कोड आवश्यक है।"
   },
   "AdminDashboard": {
-    "patientsTitle": "FR उपयोगकर्ता",
+    "patientsTitle": "एफआर उपयोगकर्ता",
     "reportsTitle": "फ्लाही रिकवरी रिपोर्ट",
     "partnersTitle": "वाणिज्यिक साझेदार",
     "specimenTodayTitle": "ऑर्डर आज जनरेट हुआ",
@@ -147,8 +147,8 @@
     }
   },
   "AdminPatients": {
-    "heading": "सभी FR उपयोगकर्ता",
-    "addPatient": "FR उपयोगकर्ता जोड़ें",
+    "heading": "सभी एफआर उपयोगकर्ता",
+    "addPatient": "एफआर उपयोगकर्ता जोड़ें",
     "searchPatientText": "फ्लाही आईडी खोजें",
     "selectOptions": {
       "currentWeek": "वर्तमान सप्ताह",
@@ -170,7 +170,7 @@
     }
   },
   "AdminReports": {
-    "heading": "सभी FR उपयोगकर्ता रिपोर्ट",
+    "heading": "सभी एफआर उपयोगकर्ता रिपोर्ट",
     "download": "डाउनलोड",
     "selectOptions": {
       "currentWeek": "वर्तमान सप्ताह",
@@ -191,7 +191,7 @@
     "addNewpartnerButtonText": "नया साझेदार जोड़ें",
     "AdminPartnersTableColumns": {
       "partner": "साझेदार",
-      "patients": "FR उपयोगकर्ता",
+      "patients": "एफआर उपयोगकर्ता",
       "phone": "फोन नंबर",
       "email": "ईमेल",
       "location": "स्थान",
@@ -471,7 +471,7 @@
       "dashboard": "डैशबोर्ड",
       "orderAddedToday": "आज आदेश जोड़ा गया",
       "flahyRecoveryReports": "फ्लाही रिकवरी रिपोर्ट",
-      "patients": "FR उपयोगकर्ता",
+      "patients": "एफआर उपयोगकर्ता",
       "latestReadyReports": "ताज़ा तैयार रिपोर्ट्स",
       "pendingReports": "लंबित रिपोर्ट्स",
       "downloadReport": "रिपोर्ट डाउनलोड करें",
@@ -491,10 +491,11 @@
       }
     },
     "LAB_PATIENT": {
-      "patients": "FR उपयोगकर्ता",
+      "patients": "एफआर उपयोगकर्ता",
       "phoneNumber": "फोन नंबर",
       "name": "नाम",
       "flahyID": "ग्राहक/फ्लाही आईडी",
+      "customerID": "ग्राहक आईडी",
       "search": "फ़ोन नंबर/फ़्लैश आईडी खोजें",
       "date": "तारीख",
       "action": "क्रिया"
@@ -510,8 +511,8 @@
     },
     "ADD_FLAHY_RECOVERY_ORDER": {
       "heading": "फ्लाही रिकवरी आदेश जोड़ें",
-      "patientPhoneOrFlahyID": "FR उपयोगकर्ता फोन नंबर/फ्लाही आईडी",
-      "patientPhoneOrFlahyIDPlaceholder": "FR उपयोगकर्ता फोन नंबर/फ्लाही आईडी खोजने के लिए दर्ज करें",
+      "patientPhoneOrFlahyID": "एफआर उपयोगकर्ता फोन नंबर/फ्लाही आईडी",
+      "patientPhoneOrFlahyIDPlaceholder": "एफआर उपयोगकर्ता फोन नंबर/फ्लाही आईडी खोजने के लिए दर्ज करें",
       "lookUp": "खोजें",
       "sourceID": "स्रोत आईडी (वैकल्पिक)",
       "cancerType": "कैंसर का प्रकार",

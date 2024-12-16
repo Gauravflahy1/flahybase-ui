@@ -142,14 +142,14 @@
       "date": "ਤਾਰੀਖ",
       "customerFlahyID": "ਗਾਹਕ/ਫਲਾਹੀ ਆਈਡੀ",
       "specimenID": "ਨਮੂਨਾ ਆਈਡੀ",
-      "reportId": "ਰਿਪੋਰਟ ID",
+      "reportId": "ਰਿਪੋਰਟ ਆਈਡੀ",
       "action": "ਕਾਰਵਾਈ"
     }
   },
   "AdminPatients": {
-    "heading": "ਸਾਰੇ FR ਉਪਭੋਗੀ",
-    "addPatient": "FR ਉਪਭੋਗੀ ਸ਼ਾਮਲ ਕਰੋ",
-    "searchPatientText": "ਫਲਾਹੀ ID ਖੋਜੋ",
+    "heading": "ਸਾਰੇ ਐਫ਼ਆਰ ਉਪਭੋਗੀ",
+    "addPatient": "ਐਫ਼ਆਰ ਉਪਭੋਗੀ ਸ਼ਾਮਲ ਕਰੋ",
+    "searchPatientText": "ਫਲਾਹੀ ਆਈਡੀ ਖੋਜੋ",
     "selectOptions": {
       "currentWeek": "ਇਸ ਹਫਤੇ",
       "previousWeek": "ਪਿਛਲੇ ਹਫਤੇ",
@@ -161,7 +161,7 @@
     "AdminPatientsTableColumns": {
       "name": "ਨਾਮ",
       "joinedDate": "ਜੋੜਨ ਦੀ ਤਾਰੀਖ",
-      "customerFlahyID": "ਗਾਹਕ/ਫਲਾਹੀ ID",
+      "customerFlahyID": "ਗਾਹਕ/ਫਲਾਹੀ ਆਈਡੀ",
       "phone": "ਫੋਨ ਨੰਬਰ",
       "dob": "ਜਨਮ ਤਾਰੀਖ",
       "gender": "ਲਿੰਗ",
@@ -170,7 +170,7 @@
     }
   },
   "AdminReports": {
-    "heading": "ਸਾਰੇ FR ਉਪਭੋਗੀਆਂ ਦੀ ਰਿਪੋਰਟ",
+    "heading": "ਸਾਰੇ ਐਫ਼ਆਰ ਉਪਭੋਗੀਆਂ ਦੀ ਰਿਪੋਰਟ",
     "download": "ਡਾਊਨਲੋਡ",
     "selectOptions": {
       "currentWeek": "ਇਸ ਹਫਤੇ",
@@ -178,7 +178,7 @@
       "currentMonth": "ਇਸ ਮਹੀਨੇ"
     },
     "allPendingReport": "ਸਾਰੀਆਂ ਬਕਾਇਆ ਰਿਪੋਰਟਾਂ",
-    "searchReportText": "ਨਮੂਨਾ ID ਖੋਜੋ"
+    "searchReportText": "ਨਮੂਨਾ ਆਈਡੀ ਖੋਜੋ"
   },
   "AdminPartners": {
     "heading": "ਸਾਰੇ ਵਪਾਰਕ ਭਾਗੀਦਾਰ",
@@ -238,8 +238,8 @@
   },
   "adminUploadReportForm": {
     "title": "ਟੈਸਟ ਰਿਪੋਰਟ ਅੱਪਲੋਡ ਕਰੋ",
-    "specimenId": "ਨਮੂਨਾ ID",
-    "specimenIdPlaceholder": "ਨਮੂਨਾ ID",
+    "specimenId": "ਨਮੂਨਾ ਆਈਡੀ",
+    "specimenIdPlaceholder": "ਨਮੂਨਾ ਆਈਡੀ",
     "lookUp": "ਖੋਜੋ",
     "cancerType": "ਕੈਂਸਰ ਦੀ ਕਿਸਮ",
     "email": "ਈਮੇਲ",
@@ -256,7 +256,7 @@
     "save": "ਸੇਵ",
     "saveAndNotify": "ਸੇਵ ਅਤੇ ਸੂਚਿਤ ਕਰੋ",
     "validation": {
-      "specimenId": "ਨਮੂਨਾ ID ਲੋੜੀਂਦਾ ਹੈ",
+      "specimenId": "ਨਮੂਨਾ ਆਈਡੀ ਲੋੜੀਂਦਾ ਹੈ",
       "firstName": "ਪਹਿਲਾ ਨਾਮ ਲੋੜੀਂਦਾ ਹੈ",
       "lastName": "ਆਖਰੀ ਨਾਮ ਲੋੜੀਂਦਾ ਹੈ",
       "email": {
@@ -282,7 +282,7 @@
         "lastName": "ਆਖਰੀ ਨਾਮ ਗਲਤ ਹੈ",
         "middleName": "ਦਰਮਿਆਨਾ ਨਾਮ ਗਲਤ ਹੈ"
       },
-      "lookUp": "ਖੋਜ ਲਈ ਨਮੂਨਾ ID ਲੋੜੀਂਦੀ ਹੈ"
+      "lookUp": "ਖੋਜ ਲਈ ਨਮੂਨਾ ਆਈਡੀ ਲੋੜੀਂਦੀ ਹੈ"
     }
   },
   "adminAddNewPatient": {
@@ -297,7 +297,7 @@
         "lastName": "ਆਖਰੀ ਨਾਮ",
         "email": "ਈਮੇਲ",
         "phone": "ਫੋਨ ਨੰਬਰ",
-        "customerId": "ਗਾਹਕ/ਫਲਾਹੀ ID",
+        "customerId": "ਗਾਹਕ/ਫਲਾਹੀ ਆਈਡੀ",
         "dob": "ਜਨਮ ਤਾਰੀਖ",
         "gender": "ਲਿੰਗ",
         "otp": "OTP"
@@ -309,7 +309,7 @@
         "email": "ਈਮੇਲ ਦਰਜ ਕਰੋ",
         "otp": "OTP ਦਾਖਲ ਕਰੋ ",
         "phone": "ਫੋਨ ਨੰਬਰ ਦਰਜ ਕਰੋ",
-        "customerId": "ਗਾਹਕ/ਫਲਾਹੀ ID ਦਰਜ ਕਰੋ"
+        "customerId": "ਗਾਹਕ/ਫਲਾਹੀ ਆਈਡੀ ਦਰਜ ਕਰੋ"
       },
       "genderOptions": {
         "default": "ਲਿੰਗ ਚੁਣੋ",
@@ -409,12 +409,12 @@
     "uploadReport": "ਰਿਪੋਰਟ ਅੱਪਲੋਡ ਕਰੋ",
     "AddNewReport": "ਨਵੀਂ ਰਿਪੋਰਟ ਸ਼ਾਮਲ ਕਰੋ",
     "reportDownloadedSuccessfully": "ਰਿਪੋਰਟ ਸਫਲਤਾਪੂਰਵਕ ਡਾਊਨਲੋਡ ਕੀਤੀ ਗਈ!",
-    "enterLoginDetails": "FR ਯੂਜ਼ਰ ਪੈਨਲ ਨੂੰ ਐਕਸੈਸ ਕਰਨ ਲਈ ਆਪਣੀਆਂ ਲੌਗਇਨ ਵੇਰਵੇ ਦਰਜ ਕਰੋ।",
+    "enterLoginDetails": "ਐਫ਼ਆਰ ਯੂਜ਼ਰ ਪੈਨਲ ਨੂੰ ਐਕਸੈਸ ਕਰਨ ਲਈ ਆਪਣੀਆਂ ਲੌਗਇਨ ਵੇਰਵੇ ਦਰਜ ਕਰੋ।",
     "continue": "ਜਾਰੀ ਰੱਖੋ",
-    "reportId": "ਰਿਪੋਰਟ ID",
+    "reportId": "ਰਿਪੋਰਟ ਆਈਡੀ",
     "phoneNumber": "ਫੋਨ ਨੰਬਰ",
-    "enterReportId": "ਰਿਪੋਰਟ ID / ਫੋਨ ਨੰਬਰ ਦਰਜ ਕਰੋ",
-    "reportIdRequired": "ਰਿਪੋਰਟ ID ਜਾਂ ਫੋਨ ਨੰਬਰ ਲਾਜ਼ਮੀ ਹੈ",
+    "enterReportId": "ਰਿਪੋਰਟ ਆਈਡੀ / ਫੋਨ ਨੰਬਰ ਦਰਜ ਕਰੋ",
+    "reportIdRequired": "ਰਿਪੋਰਟ ਆਈਡੀ ਜਾਂ ਫੋਨ ਨੰਬਰ ਲਾਜ਼ਮੀ ਹੈ",
     "enterOtp": "OTP ਦਰਜ ਕਰੋ",
     "requiredOtp": "OTP ਦੀ ਲੋੜ ਹੈ",
     "validOtp": "OTP 6-ਅੰਕ ਦੀ ਗਿਣਤੀ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ",
@@ -478,15 +478,15 @@
       "downloadReport": "ਰਿਪੋਰਟ ਡਾਊਨਲੋਡ ਕਰੋ",
       "LATEST_READY_REPORTS": {
         "name": "ਨਾਮ",
-        "sourceID": "ਸਰੋਤ ID",
-        "specimenID": "ਨਮੂਨਾ ID",
+        "sourceID": "ਸਰੋਤ ਆਈਡੀ",
+        "specimenID": "ਨਮੂਨਾ ਆਈਡੀ",
         "date": "ਤਾਰੀਖ",
         "action": "ਕਿਰਿਆ"
       },
       "PENDING_REPORTS": {
         "name": "ਨਾਮ",
-        "sourceID": "ਸਰੋਤ ID",
-        "specimenID": "ਨਮੂਨਾ ID",
+        "sourceID": "ਸਰੋਤ ਆਈਡੀ",
+        "specimenID": "ਨਮੂਨਾ ਆਈਡੀ",
         "date": "ਤਾਰੀਖ",
         "action": "ਕਿਰਿਆ"
       }
@@ -495,7 +495,8 @@
       "patients": "ਰੋਗੀ",
       "phoneNumber": "ਫੋਨ ਨੰਬਰ",
       "name": "ਨਾਮ",
-      "flahyID": "ਗਾਹਕ/ਫਲਾਹੀ ID",
+      "flahyID": "ਗਾਹਕ/ਫਲਾਹੀ ਆਈਡੀ",
+      "customerID": "ਗਾਹਕ ਆਈਡੀ",
       "search": "ਫੋਨ ਨੰਬਰ/ਫਲੈਸ਼ ਆਈਡੀ ਖੋਜੋ",
       "date": "ਤਾਰੀਖ",
       "action": "ਕਿਰਿਆ"
@@ -504,17 +505,17 @@
       "specimenReports": "ਨਮੂਨਾ ਰਿਪੋਰਟਾਂ",
       "fileName": "ਫਾਇਲ ਦਾ ਨਾਮ",
       "name": "ਨਾਮ",
-      "specimenID": "ਨਮੂਨਾ ID",
+      "specimenID": "ਨਮੂਨਾ ਆਈਡੀ",
       "searchText": "ਖੋਜੋ",
       "date": "ਤਾਰੀਖ",
       "action": "ਕਿਰਿਆ"
     },
     "ADD_FLAHY_RECOVERY_ORDER": {
       "heading": "ਫਲਾਹੀ ਰੀਕਵਰੀ ਆਰਡਰ ਜੋੜੋ",
-      "patientPhoneOrFlahyID": "ਰੋਗੀ ਫੋਨ ਨੰਬਰ/ਫਲਾਹੀ ID",
-      "patientPhoneOrFlahyIDPlaceholder": "ਰੋਗੀ ਫੋਨ ਨੰਬਰ/ਫਲਾਹੀ ID ਨੂੰ ਖੋਜੋ",
+      "patientPhoneOrFlahyID": "ਰੋਗੀ ਫੋਨ ਨੰਬਰ/ਫਲਾਹੀ ਆਈਡੀ",
+      "patientPhoneOrFlahyIDPlaceholder": "ਰੋਗੀ ਫੋਨ ਨੰਬਰ/ਫਲਾਹੀ ਆਈਡੀ ਨੂੰ ਖੋਜੋ",
       "lookUp": "ਖੋਜੋ",
-      "sourceID": "ਸਰੋਤ ID (ਵਿਕਲਪਿਕ)",
+      "sourceID": "ਸਰੋਤ ਆਈਡੀ (ਵਿਕਲਪਿਕ)",
       "cancerType": "ਕੈਂਸਰ ਦੀ ਕਿਸਮ",
       "firstName": "ਪਹਿਲਾ ਨਾਮ",
       "middleName": "ਮੱਧ ਨਾਮ {optional}",
