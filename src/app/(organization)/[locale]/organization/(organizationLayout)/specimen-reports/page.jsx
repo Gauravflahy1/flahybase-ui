@@ -25,13 +25,13 @@ export default function PatientsPage() {
 
     useEffect(() => {
         fetchSpecimenReports();
-    }, [pageIndex, pageSize, debouncedSearchTerm]);
+    }, [fetchSpecimenReports]);
 
-    const fetchSpecimenReports = async () => {
+    const fetchSpecimenReports = useCallback(async () => {
         setLoading(true);
         try {
             const response = await fetchWrapper(
-                `/api/report/report-list?page=${pageIndex}&limit=${pageSize}&search=${searchSpecimens}`
+                `/api/report/report-list?page=${pageIndex}&limit=${pageSize}&search=${debouncedSearchTerm}`
             );
             setTotalRecords(response?.meta?.total ?? 0)
             setData(response?.data);
@@ -40,7 +40,7 @@ export default function PatientsPage() {
         } finally {
             setLoading(false)
         }
-    };
+    }, [pageIndex, pageSize, debouncedSearchTerm])
 
     const updateSearchTerm = useCallback(
         debounce((term) => {
@@ -117,7 +117,7 @@ export default function PatientsPage() {
                     <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
                         <Image
                             src="/images/search.svg"
-                            alt="search-icon"
+                            alt="Search Specimen"
                             width={16}
                             height={16}
                         />

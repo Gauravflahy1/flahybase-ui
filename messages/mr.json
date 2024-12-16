@@ -440,7 +440,20 @@
       "contact": "फोन नंबर",
       "gender": "लिंग",
       "dateOfBirth": "जन्मतारीख"
-    }
+    },
+    "setPassword": {
+    "title": "पासवर्ड सेट करा",
+    "description": "तुमच्या खात्याचे संरक्षण करण्यासाठी मजबूत पासवर्ड तयार करा",
+    "newPasswordLabel": "नवीन पासवर्ड",
+    "newPasswordPlaceholder": "नवीन पासवर्ड",
+    "confirmPasswordLabel": "पासवर्डची पुष्टी करा",
+    "confirmPasswordPlaceholder": "पासवर्डची पुष्टी करा",
+    "passwordMismatch": "पासवर्ड जुळले पाहिजेत",
+    "newPasswordRequired": "नवीन पासवर्ड आवश्यक आहे",
+    "confirmPasswordRequired": "पासवर्ड पुष्टीकरण आवश्यक आहे",
+    "saveButton": "जतन करा",
+    "skipButton": "आता वगळा"
+  }
   },
   "LAB": {
     "COMMON": {},

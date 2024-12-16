@@ -208,7 +208,7 @@ export default function Signup() {
   return (
     <div>
       <p className="text-sm text-textGray mb-6 ">
-        {t("patientModule.enterLoginDetails")}
+        {/* {t("patientModule.enterLoginDetails")} */}
       </p>
       <form onSubmit={formik.handleSubmit}>
         <div className="flex gap-4 text-left justify-between flex-wrap sm:flex-nowrap sm:mb-6 mb-4">

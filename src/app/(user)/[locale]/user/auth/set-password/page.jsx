@@ -11,14 +11,15 @@ import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import { patientRoutes } from "@/utils/routes";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
+import { useTranslations } from "next-intl";
 
 export default function SetPassword() {
+  const t = useTranslations("patientModule.setPassword");
+  const errorT = useTranslations("error");
   const router = useRouter();
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [cnfrmPasswordVisible, setCnfrmPasswordVisible] = useState(false);
   const [loading, setLoading] = useState(false);
-
-  // Functions
 
   const formik = useFormik({
     initialValues: {
@@ -26,10 +27,10 @@ export default function SetPassword() {
       confirmPassword: "",
     },
     validationSchema: Yup.object({
-      newPassword: Yup.string().required("New password is required"),
+      newPassword: Yup.string().required(t("newPasswordRequired")),
       confirmPassword: Yup.string()
-        .required("Confirm password is required")
-        .oneOf([Yup.ref("newPassword"), null], "Passwords must match"),
+        .required(t("confirmPasswordRequired"))
+        .oneOf([Yup.ref("newPassword"), null], t("passwordMismatch")),
     }),
     onSubmit: async (values) => {
       setLoading(true);
@@ -39,8 +40,6 @@ export default function SetPassword() {
           confirmPassword: values.confirmPassword,
         });
         if (response) {
-          // Show success message or redirect to dashboard
-          // Reset form
           if (response.errors) {
             toast.error(response.errors[0].message);
             return;
@@ -48,11 +47,8 @@ export default function SetPassword() {
           toast.success(response.message);
           router.push(patientRoutes.login);
         }
-
-        // Reset form
       } catch (error) {
-        // Handle error response
-        console.log({ error });
+        toast.error(errorT('catchError'))
       } finally {
         setLoading(false);
       }
@@ -62,24 +58,24 @@ export default function SetPassword() {
   return (
     <>
       <h2 className="text-2xl font-semibold mb-3 display-style">
-        Set Password
+        {t("title")}
       </h2>
       <p className="text-sm text-textGray mb-6 ">
-        Create a strong password to protect your account
+        {t("description")}
       </p>
       <form onSubmit={formik.handleSubmit} className="space-y-4">
         <div className="text-left">
           <label
-            htmlFor="firstName"
+            htmlFor="newPassword"
             className="block text-sm text-13 font-semibold text-lightBlack font-montserrat"
           >
-            New Password
+            {t("newPasswordLabel")}
           </label>
           <div className="flex items-center border border-textGray rounded-md mt-1 overflow-hidden">
             <input
               type={passwordVisible ? "text" : "password"}
               name="newPassword"
-              placeholder="New Password"
+              placeholder={t("newPasswordPlaceholder")}
               className="px-4 py-[10px] w-full text-sm text-lightBlack font-medium focus:outline-none"
               value={formik.values.newPassword}
               onChange={formik.handleChange}
@@ -106,19 +102,17 @@ export default function SetPassword() {
 
         <div className="text-left pb-4">
           <label
-            htmlFor="firstName"
+            htmlFor="confirmPassword"
             className="block text-sm text-13 font-semibold text-lightBlack"
           >
-            Confirm Password
+            {t("confirmPasswordLabel")}
           </label>
           <div className="flex items-center border border-textGray rounded-md mt-1 overflow-hidden">
             <input
               type={cnfrmPasswordVisible ? "text" : "password"}
               name="confirmPassword"
-              // value={formData.confirmPassword}
-              placeholder="Confirm Password"
+              placeholder={t("confirmPasswordPlaceholder")}
               className="px-4 py-[10px] w-full text-sm text-lightBlack font-medium focus:outline-none"
-              // onChange={handleChange}
               value={formik.values.confirmPassword}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -147,7 +141,7 @@ export default function SetPassword() {
             type="submit"
             className="w-full sm:min-w-[172px] bg-green-600 text-white py-2 rounded-lg"
           >
-            {loading ? <CircularProgressLoader /> : "Save"}
+            {loading ? <CircularProgressLoader /> : t("saveButton")}
           </PrimaryButton>
 
           <button
@@ -157,10 +151,11 @@ export default function SetPassword() {
             }}
             className="w-full sm:min-w-[172px] h-[45.8px] bg-white whitespace-nowrap border border-primary text-primary text-base rounded-lg px-7 py-2 hover:text-white hover:bg-primary"
           >
-            Skip for Now
+            {t("skipButton")}
           </button>
         </div>
       </form>
     </>
   );
 }
+

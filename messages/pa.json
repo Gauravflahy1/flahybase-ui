@@ -441,7 +441,20 @@
       "contact": "ਫੋਨ ਨੰਬਰ",
       "gender": "ਲਿੰਗ",
       "dateOfBirth": "ਜਨਮ ਮਿਤੀ"
-    }
+    },
+    "setPassword": {
+    "title": "ਪਾਸਵਰਡ ਸੈੱਟ ਕਰੋ",
+    "description": "ਆਪਣੇ ਖਾਤੇ ਦੀ ਸੁਰੱਖਿਆ ਲਈ ਮਜਬੂਤ ਪਾਸਵਰਡ ਬਣਾਓ",
+    "newPasswordLabel": "ਨਵਾਂ ਪਾਸਵਰਡ",
+    "newPasswordPlaceholder": "ਨਵਾਂ ਪਾਸਵਰਡ",
+    "confirmPasswordLabel": "ਪਾਸਵਰਡ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ",
+    "confirmPasswordPlaceholder": "ਪਾਸਵਰਡ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ",
+    "passwordMismatch": "ਪਾਸਵਰਡ ਮਿਲਣੇ ਚਾਹੀਦੇ ਹਨ",
+    "newPasswordRequired": "ਨਵਾਂ ਪਾਸਵਰਡ ਲੋੜੀਂਦਾ ਹੈ",
+    "confirmPasswordRequired": "ਪਾਸਵਰਡ ਦੀ ਪੁਸ਼ਟੀ ਲੋੜੀਂਦੀ ਹੈ",
+    "saveButton": "ਸੰਭਾਲੋ",
+    "skipButton": "ਅਜੇ ਲਈ ਛੱਡੋ"
+  }
   },
   "LAB": {
     "COMMON": {},

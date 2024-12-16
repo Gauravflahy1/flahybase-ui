@@ -144,7 +144,7 @@ const CaptureShot = ({ setImage, image }) => {
           className="flex items-center gap-4 justify-center"
           onClick={() => setOpenCamera(true)}
         >
-          <Image src="/images/captureCamera.svg" width={55} height={42} alt="captureImage" />
+          <Image src="/images/captureCamera.svg" width={55} height={42} alt="Capture Report" />
           <p className="leading-[18px] text-sm text-primary font-medium">
             <span
               dangerouslySetInnerHTML={{

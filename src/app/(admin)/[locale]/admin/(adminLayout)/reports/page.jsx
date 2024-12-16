@@ -283,7 +283,7 @@ export default function AllPatientsReport() {
                       src='/images/download-report-icon.svg'
                       width={20}
                       height={20}
-                      alt="downloadIcon"
+                      alt="Download Report"
                     />
                     <div>
                       {t('allPendingReport')}
@@ -294,7 +294,7 @@ export default function AllPatientsReport() {
               <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 pe-5 max-w-[280px] w-full">
                 <Image
                   src="/images/search.svg"
-                  alt="search-icon"
+                  alt="Search Report"
                   width={16}
                   height={16}
                 />

@@ -7,6 +7,7 @@ import { patientRoutes } from "@/utils/routes";
 import { handleLogout } from "@/utils/functions/helperFunctions";
 import ProfileMenuLandingPage from "./ProfileMenuLandingPage";
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 
 const LandingPage = () => {
   const router = useRouter();
@@ -79,17 +80,19 @@ const LandingPage = () => {
         <header className="header">
           <div className="container flex justify-between items-center gap-2">
             <div className="logo">
-              <img src="/images/flahybase-logo.svg" alt="FlahyRecovery" />
+              <Image src="/images/flahybase-logo.svg" alt="FlahyRecovery" width="auto" height="auto" />
             </div>
             <ProfileMenuLandingPage onLogout={handleLogout} />
           </div>
         </header>
 
         <div className="content">
-          <img
+          <Image
             className="circle-bg"
             src="/images/bg-circle.png"
             alt="FlahyRecovery"
+            width="auto"
+            height="auto"
           />
           <div className="container coming-soon">
             <div className="text-section">
@@ -112,7 +115,7 @@ const LandingPage = () => {
 
             <div className="image-section">
               <div className="product-box">
-                <img src="/productImage.png" alt="FlahyRecovery Product" />
+                <Image src="/productImage.png" alt="FlahyRecovery Product" width='auto' height='auto' />
               </div>
             </div>
           </div>

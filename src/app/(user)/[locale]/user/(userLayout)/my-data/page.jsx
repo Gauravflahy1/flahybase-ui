@@ -107,7 +107,7 @@ export default function MyData() {
     } finally {
       setLoading(false);
     }
-  }, [pageIndex, pageSize, searchTerm, selectedFilter]);
+  }, [pageIndex, pageSize, searchTerm, selectedFilter, t]);
   
   useEffect(() => {
     const timeoutId = setTimeout(() => {

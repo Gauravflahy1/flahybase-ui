@@ -80,8 +80,7 @@ export default function Dashboard() {
             width={12}
             height={12}
             src='/images/plus-green.svg'
-            alt='Add'
-            Title='Add'
+            alt='Add Report'
           />{" "}
           {t("reportText")}
         </div>

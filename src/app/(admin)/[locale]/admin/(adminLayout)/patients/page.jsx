@@ -146,7 +146,7 @@ export default function PatientsList() {
                       width={10}
                       height={10}
                       src="/images/deleteIcon.svg"
-                      alt="deleteIcon"
+                      alt="Delete user"
                     />
                     {selectT("patientModule.delete")}
                   </button>
@@ -199,7 +199,7 @@ export default function PatientsList() {
             <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
               <Image
                 src="/images/search.svg"
-                alt="search-icon"
+                alt="Search User"
                 width={16}
                 height={16}
               />

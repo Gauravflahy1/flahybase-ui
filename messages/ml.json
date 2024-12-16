@@ -440,7 +440,20 @@
       "contact": "ഫോൺ നമ്പർ",
       "gender": "ലിംഗം",
       "dateOfBirth": "ജനന തീയതി"
-    }
+    },
+    "setPassword": {
+    "title": "പാസ്വേഡ് സജ്ജമാക്കുക",
+    "description": "നിങ്ങളുടെ അക്കൗണ്ട് സംരക്ഷിക്കാൻ ശക്തമായ പാസ്വേഡ് സൃഷ്ടിക്കുക",
+    "newPasswordLabel": "പുതിയ പാസ്വേഡ്",
+    "newPasswordPlaceholder": "പുതിയ പാസ്വേഡ്",
+    "confirmPasswordLabel": "പാസ്വേഡ് സ്ഥിരീകരിക്കുക",
+    "confirmPasswordPlaceholder": "പാസ്വേഡ് സ്ഥിരീകരിക്കുക",
+    "passwordMismatch": "പാസ്വേഡുകൾ മാച്ച് ചെയ്യണം",
+    "newPasswordRequired": "പുതിയ പാസ്വേഡ് ആവശ്യമാണ്",
+    "confirmPasswordRequired": "പാസ്വേഡ് സ്ഥിരീകരിക്കൽ ആവശ്യമാണ്",
+    "saveButton": "സംരക്ഷിക്കുക",
+    "skipButton": "ഇപ്പോൾ ഒഴിവാക്കുക"
+  }
   },
   "LAB": {
     "COMMON": {},
