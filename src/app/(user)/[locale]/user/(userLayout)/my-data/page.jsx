@@ -191,7 +191,7 @@ export default function MyData() {
         displayAddReport={true}
       />
       <div className="bg-white p-4 rounded min-h-[calc(100vh-221px)]">
-        <div className="flex justify-between items-center bg-white mb-2 text-black">
+        <div className="flex flex-wrap gap-4 justify-between items-center bg-white mb-2 text-black">
           <div className="flex gap-3 items-center bg-white rounded  text-black">
             <select
               value={selectedFilter}

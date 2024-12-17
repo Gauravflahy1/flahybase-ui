@@ -80,10 +80,9 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
             {isLoggedInUser && (
               <div>
                 {userType === userTypes.user ? (
-                  <li className="">
-                    {" "}
+                  <li>
                     <div className=" text-sm font-medium text-textLight pt-1">
-                      <span>{commonT("LAB.LAB_PATIENT.customerID")} </span>
+                      <span>{commonT("LAB.LAB_PATIENT.customerID")} : </span>
                       <b className="text-primary  font-semibold">
                         {user?.flahybase_id}
                       </b>
