@@ -19,13 +19,10 @@ export default function PatientsPage() {
     const [pageIndex, setPageIndex] = useState(1);
     const [totalRecords, setTotalRecords] = useState(0);
     const t = useTranslations("LAB.LAB_SPECIMEN_REPORT");
+    const errorT= useTranslations("");
     const searchT = useTranslations("LAB.LAB_PATIENT");
     const dashboardT = useTranslations("LAB.LAB_DASHBOARD");
     const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
-
-    useEffect(() => {
-        fetchSpecimenReports();
-    }, [fetchSpecimenReports]);
 
     const fetchSpecimenReports = useCallback(async () => {
         setLoading(true);
@@ -36,11 +33,16 @@ export default function PatientsPage() {
             setTotalRecords(response?.meta?.total ?? 0)
             setData(response?.data);
         } catch (error) {
-            console.error("Error during POST request:", error); // Handle any errors
+            console.error(`${errorT("error.catchError")}`, error); // Handle any errors
         } finally {
             setLoading(false)
         }
     }, [pageIndex, pageSize, debouncedSearchTerm])
+    useEffect(() => {
+        fetchSpecimenReports();
+    }, [fetchSpecimenReports]);
+
+    
 
     const updateSearchTerm = useCallback(
         debounce((term) => {

@@ -44,8 +44,9 @@ export const downloadApi = {
   downloadReport: "/api/report/download-report",
 };
 
-export const deleteDevice = {
-  deleteDeviceToken: "/api/user/delete-device-token",
+export const deviceToken = {
+  delete: "/api/user/delete-device-token",
+  save: "/api/user/save-device-token",
 };
 
 export const notifications = {

@@ -8,7 +8,8 @@ import {
   setCookieInClient,
 } from "./utils/functions/getCookieInClient";
 import fetchWrapper from "./api/fetchWrapper";
-import { deleteDevice } from "./api/apiRoutes";
+import { deviceToken } from "./api/apiRoutes";
+import { localstorageKeys } from "./utils/constants";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_APP_FIREBASE_APIKEY,
@@ -24,9 +25,13 @@ const firebaseConfig = {
 const FirebaseMessaging = () => {
   const isdeviceTokenSaved = getCookieInClient("deviceToken");
   const isLoggedIn = getCookieInClient("auth_token");
+  const Authorization =  `Bearer ${getCookieInClient(
+    localstorageKeys.token
+  )}`
 
   //local states
   const [messagingInstance, setMessagingInstance] = useState(null);
+  console.log('messagingInstance', messagingInstance)
 
   useEffect(() => {
     // Initialize Firebase app and messaging
@@ -44,7 +49,6 @@ const FirebaseMessaging = () => {
     if (typeof window !== "undefined") {
       initializeMessaging();
     }
-
     if (typeof window !== "undefined" && "serviceWorker" in navigator) {
       navigator.serviceWorker
         .register("/firebase-messaging-sw.js")
@@ -68,7 +72,8 @@ const FirebaseMessaging = () => {
 
   const requestPermissionAndGetToken = async (registration) => {
     if (!messagingInstance) return;
-
+    const permission = await Notification.requestPermission();
+    console.log('permission', permission)
     try {
       const permission = await Notification.requestPermission();
       if (permission === "granted" && !isdeviceTokenSaved) {
@@ -76,9 +81,16 @@ const FirebaseMessaging = () => {
           vapidKey: process.env.NEXT_PUBLIC_APP_FIREBASE_VAPID,
           serviceWorkerRegistration: registration,
         })
-          .then((resolve) => {
+          .then(async (resolve) => {
             if (resolve) {
               setCookieInClient("deviceToken", resolve);
+              await fetchWrapper(`${deviceToken.save}`, {
+                method: "POST",
+                headers: {
+                  Authorization,
+                  "device-token": resolve || "",
+                },
+              });
             }
           })
           .catch((err) => {
@@ -86,9 +98,12 @@ const FirebaseMessaging = () => {
           });
       }
       if (!!isLoggedIn && permission === "denied") {
-        await fetchWrapper(`${deleteDevice.deleteDeviceToken}`, {
+        await fetchWrapper(`${deviceToken.delete}`, {
           method: "DELETE",
-          "device-token": isdeviceTokenSaved || "",
+          headers: {
+            Authorization,
+            "device-token": isdeviceTokenSaved || "",
+          },
         });
         deleteCookieInClient("deviceToken");
         // toast.error("Notification permission denied.");
