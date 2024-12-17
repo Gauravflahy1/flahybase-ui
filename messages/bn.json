@@ -23,6 +23,9 @@
       "poweredBy": "ফ্লাহীবেস.কম"
     }
   },
+  "termsAndConditionPage": {
+    "heading": "শর্তাবলী"
+  },
   "twoFactorAuth": {
     "enable": "দুই-ফ্যাক্টর প্রমাণীকরণ সক্রিয় করুন",
     "disable": "দুই-ফ্যাক্টর প্রমাণীকরণ নিষ্ক্রিয় করুন",

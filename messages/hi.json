@@ -23,6 +23,9 @@
       "poweredBy": "फ्लाहीबेस.कॉम"
     }
   },
+  "termsAndConditionPage": {
+    "heading": "नियम और शर्तें"
+  },
   "twoFactorAuth": {
     "enable": "दो-कारक प्रमाणीकरण सक्षम करें",
     "disable": "दो-कारक प्रमाणीकरण अक्षम करें",

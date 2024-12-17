@@ -1,5 +1,6 @@
 import { patientRoutes } from '@/utils/routes';
 import { useTranslations } from 'next-intl';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import React from 'react'
 
@@ -15,7 +16,7 @@ const TermsAndConditionsContent = () => {
     }
     return (
         <div className="container mx-auto p-8 max-w-4xl bg-white shadow-md rounded-lg">
-            <div className={`${checkDashboard ? "max-h-[70vh]" : ""}overflow-auto`}>
+            <div className={`${checkDashboard ? "max-h-[70vh]" : ""} overflow-auto`}>
                 {/* Header Section */}
                 <header className="mb-8">
                     <h1 className="text-4xl font-bold text-primary mb-2">
@@ -33,9 +34,9 @@ const TermsAndConditionsContent = () => {
                     </h2>
                     <p className="text-gray-700 leading-relaxed">
                         Welcome to {" "}
-                        <a href={"/"}>
+                        <Link href={"/"}>
                             <strong className="text-primary">FlahyRecovery</strong>
-                        </a>
+                        </Link>
                         . By accessing or using our services, you agree to be bound by the
                         following terms and conditions. Please read them carefully.
                     </p>
@@ -63,14 +64,13 @@ const TermsAndConditionsContent = () => {
                     <p className="text-gray-700 leading-relaxed">
                         All content, trademarks, and data on this website, including text,
                         graphics, logos, and software, are the intellectual property of{" "}
-                        <a href={"/"}>
+                        <Link href={"/"}>
                             {" "}
                             <strong className="text-primary">flahyRecovery</strong>
-                        </a>{" "}
+                        </Link>{" "}
                         .
                     </p>
                 </section>
-
                 {/* User Responsibilities */}
                 <section className="mb-8">
                     <h2 className="text-2xl font-semibold text-gray-800 mb-3">
@@ -124,7 +124,7 @@ const TermsAndConditionsContent = () => {
                 <footer className="mt-8">
                     <p className="text-gray-600 text-sm">
                         If you have any questions, please contact us at{" "}
-                        <a
+                        <Link
                             href={`mailto:${process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL ||
                                 "contact@flahybase.com"
                                 }`}
@@ -132,7 +132,7 @@ const TermsAndConditionsContent = () => {
                             <strong className="text-primary">{`${process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL ||
                                 "contact@flahybase.com"
                                 }`}</strong>
-                        </a>{" "}
+                        </Link>{" "}
                         .
                     </p>
                 </footer>

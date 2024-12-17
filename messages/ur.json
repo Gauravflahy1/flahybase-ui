@@ -23,6 +23,9 @@
       "poweredBy": "فلاہی بیس ڈاٹ کام"
     }
   },
+  "termsAndConditionPage": {
+    "heading": "شرائط و ضوابط"
+  },
   "twoFactorAuth": {
     "enable": "دو عنصری تصدیق کو فعال کریں",
     "disable": "دو عنصری تصدیق کو غیر فعال کریں",

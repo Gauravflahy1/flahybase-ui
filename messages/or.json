@@ -23,6 +23,9 @@
       "poweredBy": "ଫ୍ଲାହିବେସ"
     }
   },
+  "termsAndConditionPage": {
+    "heading": "ସର୍ତ୍ତ ଓ ସମ୍ବନ୍ଧ"
+  },
   "twoFactorAuth": {
     "enable": "ଦୁଇ-ଘଟକ ପ୍ରମାଣିକରଣ ସକ୍ରିୟ କରନ୍ତୁ",
     "disable": "ଦୁଇ-ଘଟକ ପ୍ରମାଣିକରଣ ଅସକ୍ରିୟ କରନ୍ତୁ",
