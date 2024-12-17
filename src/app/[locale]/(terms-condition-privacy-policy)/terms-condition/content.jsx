@@ -1,3 +1,4 @@
+import PrimaryButton from '@/ui/buttons/PrimaryButton';
 import { patientRoutes } from '@/utils/routes';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
@@ -139,7 +140,7 @@ const TermsAndConditionsContent = () => {
             </div>
 
             {checkDashboard && <div className="w-[100%] pt-2 flex flex-col gap-2 items-center">
-                <strong>By clicking "Accept", you agree to the Terms and Conditions</strong>
+                <strong>By clicking Accept, you agree to the Terms and Conditions</strong>
                 <div className="w-[105px]">
                     <PrimaryButton onClick={handleAcceptConditions}>
                         Accept

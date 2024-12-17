@@ -1,11 +1,10 @@
 "use client";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
-import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import React from "react";
 import TermsAndConditionsContent from "./content";
 import { useTranslations } from "next-intl";
 
-const page = () => {
+const Page = () => {
   const t = useTranslations("termsAndConditionPage")
   return (
     <div className="overflow-hidden">
@@ -19,4 +18,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default Page;
