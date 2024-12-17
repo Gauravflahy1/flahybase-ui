@@ -9,7 +9,8 @@ const TermsAndConditionsContent = () => {
     const pathname = usePathname();
 
     const checkDashboard = pathname.includes(patientRoutes.dashboard)
-    const handleAccept = () => {
+   // TODO
+    const handleAcceptConditions = () => {
         return
     }
     return (
@@ -140,7 +141,7 @@ const TermsAndConditionsContent = () => {
             {checkDashboard && <div className="w-[100%] pt-2 flex flex-col gap-2 items-center">
                 <strong>By clicking "Accept", you agree to the Terms and Conditions</strong>
                 <div className="w-[105px]">
-                    <PrimaryButton onClick={handleAccept}>
+                    <PrimaryButton onClick={handleAcceptConditions}>
                         Accept
                     </PrimaryButton>
                 </div>
