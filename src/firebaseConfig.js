@@ -31,7 +31,6 @@ const FirebaseMessaging = () => {
 
   //local states
   const [messagingInstance, setMessagingInstance] = useState(null);
-  console.log('messagingInstance', messagingInstance)
 
   useEffect(() => {
     // Initialize Firebase app and messaging
@@ -72,8 +71,6 @@ const FirebaseMessaging = () => {
 
   const requestPermissionAndGetToken = async (registration) => {
     if (!messagingInstance) return;
-    const permission = await Notification.requestPermission();
-    console.log('permission', permission)
     try {
       const permission = await Notification.requestPermission();
       if (permission === "granted" && !isdeviceTokenSaved) {
