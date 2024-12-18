@@ -224,7 +224,9 @@
         "phoneRequired": "ফোন প্রয়োজন",
         "email": "ইমেইল",
         "emailError": "অবৈধ ইমেইল ঠিকানা",
-        "emailRequired": "ইমেইল প্রয়োজন"
+        "emailRequired": "ইমেইল প্রয়োজন",
+        "verifyEmailFirst": "সংরক্ষণ করার আগে অনুগ্রহ করে আপনার ইমেল যাচাই করুন।",
+        "noChanges": "সংরক্ষণের জন্য কোনো পরিবর্তন নেই"
       }
     },
     "ChangePassword": {
