@@ -3,16 +3,20 @@
 import { patientApiRoutes } from "@/api/apiRoutes";
 import fetchWrapper from "@/api/fetchWrapper";
 import { getServerCookie } from "../setEncryptedCookie";
+import { defaultLocale } from "@/utils/constants";
+import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 
 export async function login(username, password, password_type) {
   const deviceToken = await getServerCookie("deviceToken");
+  const locale = getCookieInClient('NEXT_LOCALE') || defaultLocale
   const response = await fetchWrapper(patientApiRoutes.userLogin, {
     method: "POST",
     body: JSON.stringify({ username, password, password_type }),
-    // headers: {
-    //   "Content-Type": "application/json",
-    //   "device-token": deviceToken || "",
-    // },
+    headers: {
+      "Content-Type": "application/json",
+      "Accept-Language":  locale, 
+      "device-token": deviceToken || "",
+    }
   });
   return response;
 }
