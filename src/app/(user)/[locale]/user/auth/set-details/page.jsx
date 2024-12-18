@@ -20,7 +20,7 @@ import * as Yup from "yup";
 import { useFormik } from "formik";
 import InputField from "@/ui/form/InputField";
 import { noSpacesRegex } from "@/utils/regex";
-import { todayDate } from "@/utils";
+import { todayDate, toLowerCase } from "@/utils";
 
 export default function Signup() {
   // hooks
@@ -175,7 +175,7 @@ export default function Signup() {
         first_name: values.firstName,
         middle_name: values.middleName,
         last_name: values.lastName,
-        email: values.email,
+        email: toLowerCase(values.email),
         contact: values.phoneNumber,
         user_type: userTypes.user,
         date_of_birth: values.dob,

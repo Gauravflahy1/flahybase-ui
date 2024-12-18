@@ -24,7 +24,7 @@
     }
   },
   "termsAndConditionPage": {
-    "heading": "Terms and condition"
+    "heading": "Terms and Conditions"
   },
   "twoFactorAuth": {
     "enable": "Enable Two-Factor Authentication",
@@ -34,6 +34,11 @@
     "toggleAriaLabel": "Toggle two-factor authentication"
   },
   "common": {
+    "names": {
+      "report": "report",
+      "partner": "partner",
+      "user": "FR User"
+    },
     "deleteModal": {
       "message": "Do you really want to delete this {name}? This action cannot be undone.",
       "title": "Are you sure?",

@@ -1,19 +1,28 @@
+import { patientApiRoutes } from '@/api/apiRoutes';
+import fetchWrapper from '@/api/fetchWrapper';
 import PrimaryButton from '@/ui/buttons/PrimaryButton';
-import { patientRoutes } from '@/utils/routes';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import React from 'react'
+import { toast } from 'react-toastify';
 
-const TermsAndConditionsContent = () => {
+const TermsAndConditionsContent = ({ setIsTermsCondition }) => {
 
     const t = useTranslations("termsAndConditionPage")
     const pathname = usePathname();
 
-    const checkDashboard = pathname.includes(patientRoutes.dashboard)
-   // TODO
-    const handleAcceptConditions = () => {
-        return
+    const checkDashboard = pathname.includes('/user')
+    const handleAcceptConditions = async () => {
+        const response = await fetchWrapper(patientApiRoutes.acceptTerms, {
+            method: "POST",
+        });
+        if (response.errors) {
+            toast.error(response.errors[0].message);
+            return;
+        }
+        toast.success(response.message);
+        setIsTermsCondition(false)
     }
     return (
         <div className="container mx-auto p-8 max-w-4xl bg-white shadow-md rounded-lg">
@@ -21,7 +30,7 @@ const TermsAndConditionsContent = () => {
                 {/* Header Section */}
                 <header className="mb-8">
                     <h1 className="text-4xl font-bold text-primary mb-2">
-                    {t('heading')}
+                        {t('heading')}
                     </h1>
                     <p className="text-gray-600 text-sm">
                         Last Updated: <strong>{new Date().getFullYear()}</strong>
@@ -67,7 +76,7 @@ const TermsAndConditionsContent = () => {
                         graphics, logos, and software, are the intellectual property of{" "}
                         <Link href={"/"}>
                             {" "}
-                            <strong className="text-primary">flahyRecovery</strong>
+                            <strong className="text-primary">FlahyRecovery</strong>
                         </Link>{" "}
                         .
                     </p>

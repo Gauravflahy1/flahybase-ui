@@ -13,7 +13,8 @@ export const patientApiRoutes = {
   reportList: "/api/report/report-list",
   report: "/api/report",
   sendEmailOtp:"/api/auth/user/verify-email",
-  verifyEmailOtp:"/api/auth/user/verify-email-otp"
+  verifyEmailOtp:"/api/auth/user/verify-email-otp",
+  acceptTerms:"/api/user/accept-consent"
 };
 
 export const adminApiRoutes = {

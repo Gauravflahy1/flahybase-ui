@@ -14,6 +14,7 @@ import { userTypes } from "@/utils/constants";
 import { adminRoutes } from "@/utils/routes";
 import { isValidNumber, noSpacesRegex } from "@/utils/regex";
 import InputField from "@/ui/form/InputField";
+import { toLowerCase } from "@/utils";
 const AddNewPartner = () => {
   const t = useTranslations("adminAddNewPartner");
   const responseT = useTranslations("responses");
@@ -67,7 +68,7 @@ const AddNewPartner = () => {
     const roleId = roles.filter((role) => {
       return role.name == userTypes.admin;
     })[0]?.id;
-    const payload = { ...values, role_id: roleId };
+    const payload = { ...values, role_id: roleId, email: toLowerCase(values.email) };
     try {
       const data = await fetchWrapper(adminApiRoutes.createPartner, {
         method: "POST",
