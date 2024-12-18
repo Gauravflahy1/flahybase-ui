@@ -10,6 +10,15 @@
       "description": "یہ رپورٹ درست علاج کے ڈیزائن اور صحت کے نتائج میں بہتری میں مدد فراہم کرتی ہے۔",
       "registerInterest": "دلچسپی رجسٹر کریں"
     },
+    "restrictionForm": {
+      "message": "معذرت، ہم آپ کو ہمارے Flashy User Application تک رسائی فراہم کرنے سے قاصر ہیں۔ ہم اس وقت آپ کے علاقے میں خدمات فراہم نہیں کر رہے ہیں۔ براہ کرم اپنا ای میل پتہ یہاں درج کریں، اور جیسے ہی ہم آپ کے علاقے میں خدمات شروع کریں گے، ہم آپ کو مطلع کریں گے۔",
+      "thankYou": "شکریہ!",
+      "emailPlaceholder": "اپنا ای میل درج کریں",
+      "emailError": "غلط ای میل فارمیٹ",
+      "emailRequired": "ای میل ضروری ہے",
+      "submitButton": "جمع کریں",
+      "submitting": "جمع ہو رہا ہے..."
+    },
     "footer": {
       "description": "مزید معلومات یا فلاہی ریکوری™ ٹیسٹ کروانے کے لیے؟ براہ کرم اپنا ای میل درج کریں، ہماری ٹیم آپ سے تفصیلات اور اپ ڈیٹس کے لیے رابطہ کرے گی۔",
       "emailPlaceholder": "اپنا ای میل درج کریں",
@@ -35,10 +44,10 @@
   },
   "common": {
     "names": {
-    "report": "رپورٹ",
-    "partner": "ساتھی",
-    "user": "ایف آر صارف"
-  },
+      "report": "رپورٹ",
+      "partner": "ساتھی",
+      "user": "ایف آر صارف"
+    },
     "deleteModal": {
       "message": "کیا آپ واقعی {name} کو حذف کرنا چاہتے ہیں؟ یہ عمل واپس نہیں کیا جا سکتا۔",
       "title": "کیا آپ پختہ ہیں؟",
@@ -80,6 +89,7 @@
     "orderText": "فلاہی ریکوری آرڈر",
     "reportText": "رپورٹ اپ لوڈ کریں",
     "accountSettings": "اکاؤنٹ کی ترتیبات",
+    "createAccount": "فلاہی اکاؤنٹ بنائیں",
     "logout": "لاگ آؤٹ",
     "login": "لاگ ان",
     "dashboard": "ڈیش بورڈ"
@@ -451,18 +461,18 @@
       "dateOfBirth": "تاریخ پیدائش"
     },
     "setPassword": {
-    "title": "پاس ورڈ سیٹ کریں",
-    "description": "اپنے اکاؤنٹ کو محفوظ رکھنے کے لیے ایک مضبوط پاس ورڈ بنائیں",
-    "newPasswordLabel": "نیا پاس ورڈ",
-    "newPasswordPlaceholder": "نیا پاس ورڈ",
-    "confirmPasswordLabel": "پاس ورڈ کی تصدیق کریں",
-    "confirmPasswordPlaceholder": "پاس ورڈ کی تصدیق کریں",
-    "passwordMismatch": "پاس ورڈز کو میل کھانا چاہیے",
-    "newPasswordRequired": "نیا پاس ورڈ ضروری ہے",
-    "confirmPasswordRequired": "پاس ورڈ کی تصدیق ضروری ہے",
-    "saveButton": "محفوظ کریں",
-    "skipButton": "ابھی چھوڑ دیں"
-  }
+      "title": "پاس ورڈ سیٹ کریں",
+      "description": "اپنے اکاؤنٹ کو محفوظ رکھنے کے لیے ایک مضبوط پاس ورڈ بنائیں",
+      "newPasswordLabel": "نیا پاس ورڈ",
+      "newPasswordPlaceholder": "نیا پاس ورڈ",
+      "confirmPasswordLabel": "پاس ورڈ کی تصدیق کریں",
+      "confirmPasswordPlaceholder": "پاس ورڈ کی تصدیق کریں",
+      "passwordMismatch": "پاس ورڈز کو میل کھانا چاہیے",
+      "newPasswordRequired": "نیا پاس ورڈ ضروری ہے",
+      "confirmPasswordRequired": "پاس ورڈ کی تصدیق ضروری ہے",
+      "saveButton": "محفوظ کریں",
+      "skipButton": "ابھی چھوڑ دیں"
+    }
   },
   "LAB": {
     "COMMON": {},

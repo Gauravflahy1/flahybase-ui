@@ -25,8 +25,14 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
   const t = useTranslations("LAB.ADD_FLAHY_RECOVERY_ORDER");
   const uploadT = useTranslations("adminUploadReportForm");
   const adminT = useTranslations("adminAddNewPartner");
+  const formT = useTranslations("adminAddNewPatient");
   const router = useRouter();
   const pathname = usePathname();
+
+  const translatedGenderOptions = gender.map((option) => ({
+    ...option,
+    label: formT(`form.genderOptions.${option.value}`),
+  }));
 
   // Fetch cancer types on component mount
   useEffect(() => {
@@ -293,7 +299,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             <Select
               name="gender"
               label={t("gender")}
-              options={gender}
+              options={translatedGenderOptions}
               disabled={lookupFields}
               value={formik.values.gender}
               onChange={formik.handleChange}
