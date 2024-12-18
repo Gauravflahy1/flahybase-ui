@@ -2,15 +2,13 @@
 import React, { useRef, useState } from "react"; // <-- Make sure to import useState here
 import "./landingPage.css";
 import HomeEffect from "./HomeEffect";
-import { useRouter } from "next/navigation";
-import { patientRoutes } from "@/utils/routes";
 import { handleLogout } from "@/utils/functions/helperFunctions";
 import ProfileMenuLandingPage from "./ProfileMenuLandingPage";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import { toLowerCase } from "@/utils";
 
 const LandingPage = () => {
-  const router = useRouter();
   const emailSectionRef = useRef();
   const emailRef = useRef(null);
   const t = useTranslations("landingPage");
@@ -29,10 +27,6 @@ const LandingPage = () => {
     if (emailSectionRef.current) {
       emailSectionRef.current.classList.add("focussed");
     }
-  };
-
-  const handleAccountSettings = () => {
-    router.push(`${patientRoutes.myAccount}`);
   };
 
   const handleSubmit = async () => {
@@ -130,7 +124,7 @@ const LandingPage = () => {
               placeholder={t("footer.emailPlaceholder")}
               className="email-input"
               value={email}
-              onChange={(e) => setEmail(e.target.value)} // Update email state on change
+              onChange={(e) => setEmail(toLowerCase(e.target.value))} // Update email state on change
             />
             <button
               className="submit-button"

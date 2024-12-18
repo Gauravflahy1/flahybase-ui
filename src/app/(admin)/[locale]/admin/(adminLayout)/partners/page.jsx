@@ -65,7 +65,7 @@ export default function PatientsList() {
     } finally {
       setLoading(false);
     }
-  }, [pageIndex, pageSize, debouncedSearchTerm, selectedFilter,responseTranslation]);
+  }, [pageIndex, pageSize, debouncedSearchTerm, selectedFilter, responseTranslation]);
 
   useEffect(() => {
     fetchPartners();
@@ -76,9 +76,7 @@ export default function PatientsList() {
       await fetchWrapper(`${adminApiRoutes.deletePartner}${partnerId}`, {
         method: "DELETE",
       });
-      toast.success(
-        `${responseTranslation("success.deleted", { name: "Partner" })}`
-      );
+      toast.success(response.message);
       setPartnerId(null);
       if (data.length === 1 && pageIndex > 1) {
         setPageIndex((prev) => prev - 1);
@@ -171,15 +169,15 @@ export default function PatientsList() {
       <div className="bg-white rounded-[10px] p-4">
         {isClient && (
           <div className="flex flex-wrap gap-4 items-center bg-white mb-4 text-black justify-between">
-             <div className="flex flex-wrap sm:flex-nowrap gap-2">
-             <FilterIcon />
-             <SelectFilter
-              options={weeklyFilterDropDownData}
-              selectedValue={selectedFilter}
-              onChange={(value) => {
-                setPageIndex(1);
-                setSelectedFilter(value);
-              }}
+            <div className="flex flex-wrap sm:flex-nowrap gap-2">
+              <FilterIcon />
+              <SelectFilter
+                options={weeklyFilterDropDownData}
+                selectedValue={selectedFilter}
+                onChange={(value) => {
+                  setPageIndex(1);
+                  setSelectedFilter(value);
+                }}
               />
             </div>
             <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
