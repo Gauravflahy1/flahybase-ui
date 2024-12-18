@@ -225,7 +225,8 @@
         "email": "ईमेल",
         "emailError": "अमान्य ईमेल पता",
         "emailRequired": "ईमेल आवश्यक है",
-        "verifyEmailFirst": "सेव करने से पहले कृपया अपना ईमेल सत्यापित करें।"
+        "verifyEmailFirst": "सेव करने से पहले कृपया अपना ईमेल सत्यापित करें।",
+        "noChanges": "सहेजने के लिए कोई बदलाव नहीं है"
       }
     },
     "ChangePassword": {

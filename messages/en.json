@@ -225,7 +225,8 @@
         "email": "Email",
         "emailError": "Invalid email address",
         "emailRequired": "Email is required",
-        "verifyEmailFirst": "Please verify your email before saving."
+        "verifyEmailFirst": "Please verify your email before saving.",
+        "noChanges":"There are no changes to save"
       }
     },
     "ChangePassword": {

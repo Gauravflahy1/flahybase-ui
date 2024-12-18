@@ -1,6 +1,6 @@
 "use client";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
-import { useEffect, useState } from "react";
+import { useEffect, useReducer, useState } from "react";
 import InputField from "@/ui/form/InputField";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -18,21 +18,39 @@ import fetchWrapper from "@/api/fetchWrapper";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import VerifyProfileEmailModal from "@/components/shared/VerifyProfileEmailModal";
 
+const initialLoadingState = {
+  fetchUserDetails: false,
+  saveProfile: false,
+  sendOtp: false,
+  verifyOtp: false,
+};
+
 export default function AccountSettings() {
   const t = useTranslations("AdminAccountSettings");
   const patientT = useTranslations("adminAddNewPatient");
   const formT = useTranslations("patientModule");
   const [userData, setUserData] = useState({});
   const [activeTab, setActiveTab] = useState(activeTabs.profile);
-  const [loading, setLoading] = useState(false);
-  const [verifyingLoader, setVerifyingLoader] = useState(false);
-  const [verifyLoading, setVerifyLoading] = useState(false);
   const [otpModalVisible, setOtpModalVisible] = useState(false);
   const [otp, setOtp] = useState("");
   const [hideVerify, setHideVerify] = useState(true);
+
+  const [loadingState, dispatch] = useReducer(loadingReducer, initialLoadingState);
+
   const loggedInUser = JSON.parse(
     getCookieInClient(localstorageKeys.user) || null
   );
+
+  function loadingReducer(state, action) {
+    switch (action.type) {
+      case "SET_LOADING":
+        return { ...state, [action.key]: action.value };
+      case "RESET_ALL":
+        return initialState;
+      default:
+        return state;
+    }
+  }
 
   useEffect(() => {
     setActiveTab(activeTabs.profile)
@@ -43,6 +61,7 @@ export default function AccountSettings() {
   }, []);
 
   const fetchUserDetails = async () => {
+    dispatch({ type: "SET_LOADING", key: "fetchUserDetails", value: true });
     try {
       const data = await fetchWrapper(`${adminApiRoutes.userProfile}`);
       if (data.errors) {
@@ -52,6 +71,8 @@ export default function AccountSettings() {
       setUserData(data?.user);
     } catch (error) {
       toast.error(error || `An Error occurred! `);
+    } finally {
+      dispatch({ type: "SET_LOADING", key: "fetchUserDetails", value: false });
     }
   };
 
@@ -64,21 +85,24 @@ export default function AccountSettings() {
 
   const formikProfile = useFormik({
     initialValues: {
-      name: "",
-      phoneNumber: "",
-      middleName: "",
+      name: userData.first_name || "",
+      phoneNumber: userData.contact || "",
+      middleName: userData.middle_name || "",
       customerId: "",
-      dob: "",
-      gender: "",
-      email: "",
+      dob: dayjs(userData.date_of_birth).format("YYYY-MM-DD") || "",
+      gender: userData.gender || "",
+      email: userData.email || "",
     },
+    enableReinitialize: true,
     validationSchema: validationSchemaProfile,
     onSubmit: async (values) => {
-      if (values.email !== userData.email) {
-        toast.error(t("Profile.form.verifyEmailFirst"));
+      //if there are not any changes
+      if (!formikProfile.dirty) {
+        toast.error(t("Profile.form.noChanges"));
         return;
       }
-      setLoading(true);
+
+      dispatch({ type: "SET_LOADING", key: "saveProfile", value: true });
       try {
         const updatedProfileData = {
           first_name: values.name,
@@ -103,11 +127,10 @@ export default function AccountSettings() {
           // Show success message or redirect to dashboard
           toast.success(response.message);
         }
-        // Reset form
       } catch (error) {
         // Handle error response
       } finally {
-        setLoading(false);
+        dispatch({ type: "SET_LOADING", key: "saveProfile", value: false });
       }
     },
   });
@@ -117,18 +140,6 @@ export default function AccountSettings() {
       setHideVerify(false);
     }
   }, [formikProfile.values.email, userData.email]);
-
-  useEffect(() => {
-    formikProfile.setValues({
-      ...formikProfile.values,
-      name: userData.first_name,
-      phoneNumber: userData.contact,
-      middleName: userData.middle_name,
-      dob: dayjs(userData.date_of_birth).format("YYYY-MM-DD"),
-      gender: userData.gender,
-      email: userData.email
-    });
-  }, [userData]);
 
   //for getting OTP to verify email
   const handleSendOtp = async () => {
@@ -148,14 +159,14 @@ export default function AccountSettings() {
     } catch (error) {
       toast.error("Failed to send OTP.");
     } finally {
-      setVerifyLoading(false);
+      dispatch({ type: "SET_LOADING", key: "sendOtp", value: false });
     }
   };
 
   //for verifying OTP
   const handleVerifyOtp = async () => {
+    dispatch({ type: "SET_LOADING", key: "verifyOtp", value: true });
     try {
-      setVerifyingLoader(true);
       const response = await fetchWrapper(patientApiRoutes.verifyEmailOtp, {
         method: "POST",
         body: JSON.stringify({ otp }),
@@ -172,16 +183,21 @@ export default function AccountSettings() {
     } catch (error) {
       toast.error("Failed to verify OTP.");
     } finally {
-      setVerifyingLoader(false);
+      dispatch({ type: "SET_LOADING", key: "verifyOtp", value: false });
     }
   };
 
   const handleVerify = () => {
-    setVerifyLoading(true);
+    dispatch({ type: "SET_LOADING", key: "sendOtp", value: true });
     setTimeout(() => {
       setOtpModalVisible(true);
       handleSendOtp()
     }, 1000)
+  }
+
+  //getting Otp input value
+  const handleOtpChange = (value) => {
+    setOtp(value)
   }
 
   return (
@@ -252,9 +268,8 @@ export default function AccountSettings() {
                 touched={formikProfile.touched.email}
                 renderProps={() => (
                   ((formikProfile.values.email !== userData.email) && !hideVerify) && <div className="absolute right-0 top-5 transform -translate-y-1/2 px-2 py-2 mt-[2px] text-primary text-sm rounded-md cursor-pointer">
-                    {console.log({ verifyLoading }, formikProfile.values.email, "initial :--", userData.email)}
-                    <PrimaryButton onClick={handleVerify} disabled={verifyLoading} bgColour="white">
-                      {verifyLoading ? <CircularProgressLoader color="green" /> : formT("accountSettings.verify")}
+                    <PrimaryButton onClick={handleVerify} disabled={loadingState.sendOtp} bgColour="white">
+                      {loadingState.sendOtp ? <CircularProgressLoader color="green" /> : formT("verify")}
                     </PrimaryButton>
                   </div>
                 )}
@@ -295,7 +310,7 @@ export default function AccountSettings() {
               <div className="md:col-span-2 flex justify-end">
                 <div className="w-28">
                   <PrimaryButton type={"submit"}>
-                    {loading ? <CircularProgressLoader /> : `${patientT('form.submitButton')}`}
+                    {loadingState.saveProfile ? <CircularProgressLoader /> : `${patientT('form.submitButton')}`}
                   </PrimaryButton>
                 </div>
               </div>
@@ -307,10 +322,10 @@ export default function AccountSettings() {
       <VerifyProfileEmailModal
         show={otpModalVisible}
         onClose={() => setOtpModalVisible(false)}
-        handleOtpChange={() => setOtp(value)}
+        handleOtpChange={handleOtpChange}
         handleVerifyOtp={handleVerifyOtp}
         handleSendOtp={handleSendOtp}
-        verifyingLoader={verifyingLoader}
+        verifyingLoader={loadingState.verifyOtp}
       />
     </div>
   );
