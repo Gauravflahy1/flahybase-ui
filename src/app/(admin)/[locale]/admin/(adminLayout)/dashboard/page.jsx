@@ -39,7 +39,7 @@ export default function Dashboard() {
       setLoading(false);
     }
   }, [responseTranslation]);
-  
+
   useEffect(() => {
     fetchAdminDashboard();
   }, [fetchAdminDashboard]);
@@ -224,9 +224,7 @@ export default function Dashboard() {
       await fetchWrapper(`/api/report/${reportId}`, {
         method: "DELETE",
       });
-      toast.success(
-        `${responseTranslation("success.deleted", { name: "Report" })}`
-      );
+      toast.success(response.message);
       setReportId(null);
       fetchAdminDashboard();
     } catch (error) {

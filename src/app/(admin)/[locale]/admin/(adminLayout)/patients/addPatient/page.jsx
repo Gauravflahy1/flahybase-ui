@@ -53,7 +53,7 @@ const AddNewPatient = () => {
       .matches(/^\d{10}$/, t("validationMessages.invalid.phone"))
       .required(t("validationMessages.required.phone")),
     date_of_birth: Yup.date()
-      .max(new Date(), "Please select valid date")
+      .max(new Date(), `${t("validationMessages.invalid.dob")}`)
       .required(t("validationMessages.required.dob")),
     gender: Yup.string().required(t("validationMessages.required.gender")),
   });

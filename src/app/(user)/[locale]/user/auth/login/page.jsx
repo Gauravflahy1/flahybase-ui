@@ -43,9 +43,14 @@ export default function PatientDashboardLogin() {
       password: "",
     },
     validationSchema: Yup.object({
-      password: Yup.string().required(
-        t("AdminLogin.validations.password.required")
-      ),
+      password: Yup.string()
+      .test(
+        "no-trimmed-spaces",
+        t("AdminLogin.validations.password.incorrectpassword"),
+        (value) => value === value?.trim()
+      )
+      .min(6, t("AdminLogin.validations.password.incorrectpassword"))
+      .required(t("AdminLogin.validations.password.required")),
     }),
     onSubmit: async (values) => {
       setLoading(true);
