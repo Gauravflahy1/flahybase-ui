@@ -65,7 +65,7 @@ export default function PatientsList() {
     } finally {
       setLoading(false);
     }
-  }, [pageIndex, pageSize, debouncedSearchTerm, selectedFilter,responseTranslation]);
+  }, [pageIndex, pageSize, debouncedSearchTerm, selectedFilter, responseTranslation]);
 
   useEffect(() => {
     fetchPatients();
@@ -88,9 +88,7 @@ export default function PatientsList() {
         toast.error(response.errors[0]?.message);
         return;
       }
-      toast.success(
-        `${responseTranslation("success.deleted", { name: "FR User" })}`
-      );
+      toast.success(response.message);
       setPatientId(null);
       if (data.length === 1 && pageIndex > 1) {
         setPageIndex((prev) => prev - 1);

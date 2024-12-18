@@ -68,7 +68,7 @@ export default function AllPatientsReport() {
     } finally {
       setLoading(false);
     }
-  }, [pageIndex, pageSize, debouncedSearchTerm, selectedFilter, reportFilter,responseTranslation]);
+  }, [pageIndex, pageSize, debouncedSearchTerm, selectedFilter, reportFilter, responseTranslation]);
 
   useEffect(() => {
     fetchReports();
@@ -84,9 +84,7 @@ export default function AllPatientsReport() {
       await fetchWrapper(`/api/report/${reportId}`, {
         method: "DELETE",
       });
-      toast.success(
-        `${responseTranslation("success.deleted", { name: "Report" })}`
-      );
+      toast.success(response.message);
       setReportId(null);
       if (data.length === 1 && pageIndex > 1) {
         setPageIndex((prev) => prev - 1);
