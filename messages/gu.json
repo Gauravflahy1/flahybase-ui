@@ -23,6 +23,9 @@
       "poweredBy": "ફ્લાહીબેસ.કોમ"
     }
   },
+  "termsAndConditionPage": {
+    "heading": "શરતો અને નિયમો"
+  },
   "twoFactorAuth": {
     "enable": "બહુ-પરિબળ સત્તાવાર બનાવો",
     "disable": "બહુ-પરિબળ સત્તાવાર અસત્તાવાર કરો",

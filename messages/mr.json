@@ -23,6 +23,9 @@
       "poweredBy": "फ्लाहीबेस.कॉम"
     }
   },
+  "termsAndConditionPage": {
+    "heading": "नियम व अटी"
+  },
   "twoFactorAuth": {
     "enable": "दोन-घटक प्रमाणीकरण सक्षम करा",
     "disable": "दोन-घटक प्रमाणीकरण अक्षम करा",

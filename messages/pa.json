@@ -23,6 +23,9 @@
       "poweredBy": "ਫਲਾਹੀਬੇਸ.ਕੌਮ"
     }
   },
+  "termsAndConditionPage": {
+    "heading": "ਨਿਯਮ ਅਤੇ ਸ਼ਰਤਾਂ"
+  },
   "twoFactorAuth": {
     "enable": "ਦੋ-ਕਾਰਕ ਪ੍ਰਮਾਣੀਕਰਨ ਸਚੀ ਕਰੋ",
     "disable": "ਦੋ-ਕਾਰਕ ਪ੍ਰਮਾਣੀਕਰਨ ਅਣਸਚੀ ਕਰੋ",
