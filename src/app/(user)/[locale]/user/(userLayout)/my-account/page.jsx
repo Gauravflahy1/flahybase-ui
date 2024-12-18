@@ -18,12 +18,38 @@ import fetchWrapper from "@/api/fetchWrapper";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import VerifyProfileEmailModal from "@/components/shared/VerifyProfileEmailModal";
 
-const initialLoadingState = {
-  fetchUserDetails: false,
-  saveProfile: false,
-  sendOtp: false,
-  verifyOtp: false,
+const initialState = {
+  loadingStates: {
+    fetchUserDetails: false,
+    saveProfile: false,
+    sendOtp: false,
+    verifyOtp: false,
+  },
+  otpModalVisible: false,
+  otp: "",
+  hideVerify: true,
 };
+
+function reducer(state, action) {
+  switch (action.type) {
+    case "SET_LOADING":
+      return {
+        ...state,
+        loadingStates: {
+          ...state.loadingStates,
+          [action.key]: action.value,
+        },
+      };
+    case "SET_FIELD":
+      return {
+        ...state,
+        [action.key]: action.value,
+      };
+    default:
+      return state;
+  }
+}
+
 
 export default function AccountSettings() {
   const t = useTranslations("AdminAccountSettings");
@@ -31,26 +57,11 @@ export default function AccountSettings() {
   const formT = useTranslations("patientModule");
   const [userData, setUserData] = useState({});
   const [activeTab, setActiveTab] = useState(activeTabs.profile);
-  const [otpModalVisible, setOtpModalVisible] = useState(false);
-  const [otp, setOtp] = useState("");
-  const [hideVerify, setHideVerify] = useState(true);
-
-  const [loadingState, dispatch] = useReducer(loadingReducer, initialLoadingState);
-
+  const [state, dispatch] = useReducer(reducer, initialState);
+  const { loadingStates, otpModalVisible, otp, hideVerify } = state;
   const loggedInUser = JSON.parse(
     getCookieInClient(localstorageKeys.user) || null
   );
-
-  function loadingReducer(state, action) {
-    switch (action.type) {
-      case "SET_LOADING":
-        return { ...state, [action.key]: action.value };
-      case "RESET_ALL":
-        return initialState;
-      default:
-        return state;
-    }
-  }
 
   useEffect(() => {
     setActiveTab(activeTabs.profile)
@@ -137,7 +148,7 @@ export default function AccountSettings() {
 
   useEffect(() => {
     if (formikProfile.values.email !== userData.email) {
-      setHideVerify(false);
+      dispatch({ type: "SET_FIELD", key: "hideVerify", value: false });
     }
   }, [formikProfile.values.email, userData.email]);
 
@@ -178,8 +189,8 @@ export default function AccountSettings() {
       }
 
       toast.success(response.message);
-      setOtpModalVisible(false);
-      setHideVerify(true);
+      dispatch({ type: "SET_FIELD", key: "otpModalVisible", value: false });
+      dispatch({ type: "SET_FIELD", key: "hideVerify", value: true });
     } catch (error) {
       toast.error("Failed to verify OTP.");
     } finally {
@@ -190,14 +201,9 @@ export default function AccountSettings() {
   const handleVerify = () => {
     dispatch({ type: "SET_LOADING", key: "sendOtp", value: true });
     setTimeout(() => {
-      setOtpModalVisible(true);
+      dispatch({ type: "SET_FIELD", key: "otpModalVisible", value: true });
       handleSendOtp()
     }, 1000)
-  }
-
-  //getting Otp input value
-  const handleOtpChange = (value) => {
-    setOtp(value)
   }
 
   return (
@@ -268,8 +274,8 @@ export default function AccountSettings() {
                 touched={formikProfile.touched.email}
                 renderProps={() => (
                   ((formikProfile.values.email !== userData.email) && !hideVerify) && <div className="absolute right-0 top-5 transform -translate-y-1/2 px-2 py-2 mt-[2px] text-primary text-sm rounded-md cursor-pointer">
-                    <PrimaryButton onClick={handleVerify} disabled={loadingState.sendOtp} bgColour="white">
-                      {loadingState.sendOtp ? <CircularProgressLoader color="green" /> : formT("verify")}
+                    <PrimaryButton onClick={handleVerify} disabled={loadingStates.sendOtp} bgColour="white">
+                      {loadingStates.sendOtp ? <CircularProgressLoader color="green" /> : formT("verify")}
                     </PrimaryButton>
                   </div>
                 )}
@@ -310,7 +316,7 @@ export default function AccountSettings() {
               <div className="md:col-span-2 flex justify-end">
                 <div className="w-28">
                   <PrimaryButton type={"submit"}>
-                    {loadingState.saveProfile ? <CircularProgressLoader /> : `${patientT('form.submitButton')}`}
+                    {loadingStates.saveProfile ? <CircularProgressLoader /> : `${patientT('form.submitButton')}`}
                   </PrimaryButton>
                 </div>
               </div>
@@ -321,11 +327,11 @@ export default function AccountSettings() {
       </div>
       <VerifyProfileEmailModal
         show={otpModalVisible}
-        onClose={() => setOtpModalVisible(false)}
-        handleOtpChange={handleOtpChange}
+        onClose={() => dispatch({ type: "SET_FIELD", key: "otpModalVisible", value: false })}
+        handleOtpChange={(value) => dispatch({ type: "SET_FIELD", key: "otp", value })}
         handleVerifyOtp={handleVerifyOtp}
         handleSendOtp={handleSendOtp}
-        verifyingLoader={loadingState.verifyOtp}
+        verifyingLoader={loadingStates.verifyOtp}
       />
     </div>
   );
