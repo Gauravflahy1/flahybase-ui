@@ -219,7 +219,8 @@
         "phoneRequired": "ఫోన్ నంబర్ అవసరం",
         "email": "ఇమెయిల్",
         "emailError": "తప్పు ఇమెయిల్ అడ్రస్",
-        "emailRequired": "ఇమెయిల్ అవసరం"
+        "emailRequired": "ఇమెయిల్ అవసరం",
+        "verifyEmailFirst": "సేవ్ చేయడానికి ముందు దయచేసి మీ ఇమెయిల్‌ను నిర్ధారించండి."
       }
     },
     "ChangePassword": {

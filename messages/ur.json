@@ -219,7 +219,8 @@
         "phoneRequired": "فون نمبر ضروری ہے",
         "email": "ای میل",
         "emailError": "غلط ای میل ایڈریس",
-        "emailRequired": "ای میل ضروری ہے"
+        "emailRequired": "ای میل ضروری ہے",
+        "verifyEmailFirst": "محفوظ کرنے سے پہلے براہ کرم اپنا ای میل تصدیق کریں۔"
       }
     },
     "ChangePassword": {

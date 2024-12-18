@@ -224,7 +224,7 @@ export default function UploadTestReportForm({
     }
   };
 
-  const updateUserDetails = async(payload) =>{
+  const updateUserDetails = async (payload) => {
     try {
       const response = await fetchWrapper(
         `${adminApiRoutes.userUpdate}/${userData.user_id}`,
@@ -244,7 +244,7 @@ export default function UploadTestReportForm({
     }
   }
 
-  const updateCancerType = async(payload) =>{
+  const updateCancerType = async (payload) => {
     try {
       const response = await fetchWrapper(
         `${adminApiRoutes.updateSample}/${specimen.specimenId}`,
@@ -263,7 +263,7 @@ export default function UploadTestReportForm({
       toast.error(error || `${responseT("error.catchError")}`);
     }
   }
-  
+
   const updateReport = async (values) => {
     //check the imageMaxSize of image/pdf
     if (files[0]?.size > imageMaxSize * 1024 * 1024) {
@@ -271,7 +271,7 @@ export default function UploadTestReportForm({
       return;
     }
 
-    const { cancerId,file, email, contact, ...filterValues } = values
+    const { cancerId, file, email, contact, ...filterValues } = values
 
     const payload = {
       ...filterValues,
@@ -305,6 +305,7 @@ export default function UploadTestReportForm({
           body: formdata,
           headers: {
             Authorization,
+            "Accept-Language": locale,
           },
         }
       );
@@ -412,31 +413,12 @@ export default function UploadTestReportForm({
             onClick={onClose}
             className="text-green-600 hover:bg-green-100 rounded-full p-1"
           >
-            <svg
-              width="29"
-              height="29"
-              viewBox="0 0 29 29"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <circle cx="14.5" cy="14.5" r="14.5" fill="#D8E8D4" />
-              <rect
-                x="10.2363"
-                y="9"
-                width="15.0897"
-                height="1.67664"
-                transform="rotate(45.3023 10.2363 9)"
-                fill="#3B8C27"
-              />
-              <rect
-                x="20.9001"
-                y="10.2417"
-                width="15.0897"
-                height="1.67663"
-                transform="rotate(135.302 20.9001 10.2417)"
-                fill="#3B8C27"
-              />
-            </svg>
+            <Image
+              src="/images/closeModel.svg"
+              height={29}
+              width={29}
+              alt="close"
+            />
           </button>
         </div>
         {/* Personal Info Form */}
@@ -542,9 +524,9 @@ export default function UploadTestReportForm({
                       .slice(0, 10);
                   }}
                   className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none  ${lookupFields
-                      ?
-                      "bg-[#efefef] border-[#efefef] text-gray-300 cursor-not-allowed"
-                      : "bg-white border-inputBorder cursor-pointer"
+                    ?
+                    "bg-[#efefef] border-[#efefef] text-gray-300 cursor-not-allowed"
+                    : "bg-white border-inputBorder cursor-pointer"
                     }`} value={personalInfoFormik.values.contact}
                   onChange={personalInfoFormik.handleChange}
                   onBlur={personalInfoFormik.handleBlur}
@@ -721,8 +703,8 @@ export default function UploadTestReportForm({
                 personalInfoFormik.handleSubmit();
               }}
               className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingNotify || loading
-                  ? "opacity-50 cursor-not-allowed"
-                  : ""
+                ? "opacity-50 cursor-not-allowed"
+                : ""
                 }`}
             >
               {loading ? <CircularProgressLoader /> : t("save")}
@@ -739,8 +721,8 @@ export default function UploadTestReportForm({
                 personalInfoFormik.handleSubmit();
               }}
               className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingSave || loading
-                  ? "opacity-50 cursor-not-allowed"
-                  : ""
+                ? "opacity-50 cursor-not-allowed"
+                : ""
                 }`}
             >
               {loadingNotify ? (

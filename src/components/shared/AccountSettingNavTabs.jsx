@@ -1,12 +1,17 @@
 import { activeTabs } from "@/utils/constants";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import Image from "next/image";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useTranslations } from "use-intl";
 
 const AccountSettingNavTabs = ({ setActiveTab, activeTab }) => {
   const t = useTranslations();
-  const userType = getCookieInClient('user_type')
+  const [userType, setuserType] = useState("user")
+
+  useEffect(() => {
+    const user = getCookieInClient('user_type')
+    setuserType(user)
+  }, [activeTab])
 
   return (
     <div className="pl-0 md:pl-4 flex border-b border-[#F3F3F3] mb-4 color-lightBlack gap-5 font-medium justify-center sm:justify-start flex-wrap xs:flex-nowrap">
@@ -57,7 +62,7 @@ const AccountSettingNavTabs = ({ setActiveTab, activeTab }) => {
           {t("AdminAccountSettings.ChangePassword.heading")}
         </span>
       </button>
-     {userType != "user" && <button
+      {userType != "user" && <button
         onClick={() => setActiveTab(activeTabs.twoFactorAuthentication)}
         className={`text-center p-2  ${activeTab === activeTabs.twoFactorAuthentication
           ? "border-primary border-b-4"
