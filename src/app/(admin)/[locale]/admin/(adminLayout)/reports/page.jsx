@@ -335,7 +335,8 @@ export default function AllPatientsReport() {
         <ConfirmDeleteModal
           onClose={() => setReportId(null)}
           onConfirm={handleDelete}
-          message="report"
+          message={selectT("common.names.report")}
+
         />
       </Modal>
     </div>

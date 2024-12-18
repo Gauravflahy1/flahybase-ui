@@ -19,6 +19,7 @@ import { adminRoutes } from "@/utils/routes";
 import { useAppContext } from "@/context";
 import { localstorageKeys } from "@/utils/constants";
 import FullScreenLoader from "@/components/shared/FullScreenLoader";
+import { toLowerCase } from "@/utils";
 
 export default function LoginPage() {
   const t = useTranslations("AdminLogin");
@@ -58,7 +59,7 @@ export default function LoginPage() {
       setIsLoading(true);
       try {
         const { email, password } = values;
-        const data = await login(email, password, "admin");
+        const data = await login(toLowerCase(email), password, "admin");
         if (data.errors) {
           toast.error(data.errors[0]?.message);
           return;

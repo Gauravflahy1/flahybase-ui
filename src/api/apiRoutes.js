@@ -12,6 +12,7 @@ export const patientApiRoutes = {
   downloadReports: "/api/report/download-report",
   reportList: "/api/report/report-list",
   report: "/api/report",
+  acceptTerms:"/api/user/accept-consent"
 };
 
 export const adminApiRoutes = {
