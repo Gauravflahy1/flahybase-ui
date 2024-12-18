@@ -94,12 +94,12 @@ export default function MyData() {
     try {
       setLoading(true);
       const { start, end } = JSON.parse(selectedFilter || "");
-  
+
       const response = await fetchWrapper(
         `${patientApiRoutes.myData}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}`
       );
       const { data, message, meta } = await response;
-  
+
       setMyDataList(data || []);
       setTotalRecords(meta?.total);
     } catch (e) {
@@ -108,12 +108,12 @@ export default function MyData() {
       setLoading(false);
     }
   }, [pageIndex, pageSize, searchTerm, selectedFilter, t]);
-  
+
   useEffect(() => {
     const timeoutId = setTimeout(() => {
       fetchMyData();
     }, 500);
-  
+
     return () => clearTimeout(timeoutId); // Clean up the timeout on unmount or when dependencies change
   }, [fetchMyData]);
   // handle filtered data  serached by name
@@ -253,7 +253,7 @@ export default function MyData() {
         <ConfirmDeleteModal
           onClose={() => setReportId(null)}
           onConfirm={handleDelete}
-          message="report"
+          message={selectT("common.names.report")}
         />
       </Modal>
     </div>

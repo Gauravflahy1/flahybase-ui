@@ -1,6 +1,5 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import { profileValidationSchema } from "@/utils/validationSchemas/account-settings-schema";
@@ -29,7 +28,6 @@ export default function AccountSettings() {
   const t = useTranslations("AdminAccountSettings");
   const responseT = useTranslations("responses");
   const [activeTab, setActiveTab] = useState(activeTabs.profile);
-  const router = useRouter();
   const [userData, setUserData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const userType = getCookieInClient(localstorageKeys.userType);
@@ -68,30 +66,6 @@ export default function AccountSettings() {
         return;
       }
       toast.success(response.message);
-    } catch (error) {
-      toast.error(error || `${responseT("error.catchError")}`);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-  const resetPassword = async (values) => {
-    setIsLoading(true);
-    try {
-      const response = await fetchWrapper(adminApiRoutes.resetPassword, {
-        method: "POST",
-        body: JSON.stringify(values),
-      });
-      if (response.errors) {
-        toast.error(response.errors[0]?.message);
-        return;
-      }
-      toast.success(response.message);
-      setTimeout(() => {
-        sessionStorage.clear();
-        deleteCookieInClient(localstorageKeys.userType);
-        deleteCookieInClient(localstorageKeys.token);
-        router.refresh();
-      }, 500);
     } catch (error) {
       toast.error(error || `${responseT("error.catchError")}`);
     } finally {

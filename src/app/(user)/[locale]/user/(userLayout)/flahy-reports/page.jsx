@@ -214,7 +214,7 @@ export default function FlahyRecoveryReports() {
             </select>
           </div>
           <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 pe-5 max-w-[280px] w-full">
-           <Image alt="Search Report" src="/images/search.svg" width={16} height={16} />
+            <Image alt="Search Report" src="/images/search.svg" width={16} height={16} />
             <input
               type="text"
               placeholder={t("LAB.LAB_PATIENT.search")}
@@ -243,7 +243,7 @@ export default function FlahyRecoveryReports() {
         <ConfirmDeleteModal
           onClose={() => setReportId(null)}
           onConfirm={handleDelete}
-          message="report"
+          message={selectT("common.names.report")}
         />
       </Modal>
     </div>

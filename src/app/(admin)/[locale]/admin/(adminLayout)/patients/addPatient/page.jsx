@@ -14,6 +14,7 @@ import { adminApiRoutes } from "@/api/apiRoutes";
 import { adminRoutes } from "@/utils/routes";
 import { isValidNumber, noSpacesRegex } from "@/utils/regex";
 import InputField from "@/ui/form/InputField";
+import { toLowerCase } from "@/utils";
 const AddNewPatient = () => {
   const t = useTranslations("adminAddNewPatient");
   const responseTranslation = useTranslations("responses");
@@ -45,6 +46,7 @@ const AddNewPatient = () => {
       .required(t("validationMessages.required.lastName")),
     email: Yup.string()
       .trim()
+      .transform((value) => value && value.toLowerCase())
       .email(t("validationMessages.invalid.email"))
       .required(t("validationMessages.required.email")),
     contact: Yup.string()
@@ -61,7 +63,7 @@ const AddNewPatient = () => {
     const roleId = roles.filter((role) => {
       return role.name == userTypes.admin;
     })[0]?.id;
-    const payload = { ...values, role_id: roleId };
+    const payload = { ...values, role_id: roleId , email: toLowerCase(values.email)};
 
     try {
       const data = await fetchWrapper(adminApiRoutes.createPatient, {

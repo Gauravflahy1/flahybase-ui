@@ -22,6 +22,7 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(false);
   const [specimen, setSpecimen] = useState("");
   const t = useTranslations("AdminDashboard");
+  const commonTranslations = useTranslations("");
   const actionT = useTranslations("common.actionButtons");
   const responseTranslation = useTranslations("responses");
   const specimenColumnsT = useTranslations("AdminDashboard.specimenColumns");
@@ -331,7 +332,7 @@ export default function Dashboard() {
         <ConfirmDeleteModal
           onClose={() => setReportId(null)}
           onConfirm={handleDelete}
-          message='report'
+          message={commonTranslations("common.names.report")}
         />
       </Modal>
     </div>

@@ -23,7 +23,7 @@ import { isValidNumber } from "@/utils/regex";
 import dayjs from "dayjs";
 import { usePathname, useRouter } from "next/navigation";
 import { adminRoutes } from "@/utils/routes";
-import { getValidPayload } from "@/utils";
+import { getValidPayload, toLowerCase } from "@/utils";
 import { createPersonalInfoValidationSchema, createValidationSchema } from "@/utils/validationSchemas/upload-report-schema";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -179,7 +179,7 @@ export default function UploadTestReportForm({
       let formData = new FormData();
       formData.append("contact", filterValues.contact);
       formData.append("date_of_birth", filterValues.date_of_birth);
-      formData.append("email", filterValues.email);
+      formData.append("email", toLowerCase(filterValues.email));
       formData.append("file", files[0]);
       formData.append("first_name", filterValues.first_name);
       formData.append("gender", filterValues.gender);
@@ -275,7 +275,7 @@ export default function UploadTestReportForm({
 
     const payload = {
       ...filterValues,
-      ...(email !== userData.email && { email }),
+      ...(email !== userData.email && { email: toLowerCase(email) }),
       ...(contact !== userData.contact && { contact })
     };
 
@@ -305,6 +305,8 @@ export default function UploadTestReportForm({
           body: formdata,
           headers: {
             Authorization,
+            "device-token": deviceToken || "",
+            "Accept-Language": locale,
           },
         }
       );
