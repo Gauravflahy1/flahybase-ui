@@ -12,6 +12,8 @@ export const patientApiRoutes = {
   downloadReports: "/api/report/download-report",
   reportList: "/api/report/report-list",
   report: "/api/report",
+  sendEmailOtp:"/api/auth/user/verify-email",
+  verifyEmailOtp:"/api/auth/user/verify-email-otp"
 };
 
 export const adminApiRoutes = {
