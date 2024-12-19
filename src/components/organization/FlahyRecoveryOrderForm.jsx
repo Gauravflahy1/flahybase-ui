@@ -16,6 +16,7 @@ import dayjs from "dayjs";
 import { labRoutes } from "@/utils/routes";
 import { isValidNumber, noSpacesRegex } from "@/utils/regex";
 import Image from "next/image";
+import CloseModalButton from "../shared/CloseModal";
 
 export default function AddFlahyRecoveryOrder({ onClose }) {
   const [cancerTypes, setCancerTypes] = useState([]);
@@ -26,8 +27,14 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
   const t = useTranslations("LAB.ADD_FLAHY_RECOVERY_ORDER");
   const uploadT = useTranslations("adminUploadReportForm");
   const adminT = useTranslations("adminAddNewPartner");
+  const formT = useTranslations("adminAddNewPatient");
   const router = useRouter();
   const pathname = usePathname();
+
+  const translatedGenderOptions = gender.map((option) => ({
+    ...option,
+    label: formT(`form.genderOptions.${option.value}`),
+  }));
 
   // Fetch cancer types on component mount
   useEffect(() => {
@@ -149,17 +156,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
           <div>
             <div className="flex justify-between items-center">
               <h2 className="text-xl text-black font-medium">{t("heading")}</h2>
-              <button
-                onClick={onClose}
-                className="text-green-600 hover:bg-green-100 rounded-full p-1"
-              >
-                <Image
-                  src="/images/closeModel.svg" 
-                  height={29}
-                  width={29}
-                  alt="close"
-                />
-              </button>
+              <CloseModalButton onClose={onClose} />
             </div>
             <p className="text-sm text-[#706E6E] mb-4">
               {t("subHeading")}
@@ -275,7 +272,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             <Select
               name="gender"
               label={t("gender")}
-              options={gender}
+              options={translatedGenderOptions}
               disabled={lookupFields}
               value={formik.values.gender}
               onChange={formik.handleChange}

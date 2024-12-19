@@ -37,7 +37,7 @@ export default function PatientsPage() {
         } finally {
             setLoading(false)
         }
-    }, [pageIndex, pageSize, debouncedSearchTerm])
+    }, [pageIndex, pageSize, debouncedSearchTerm, errorT])
     useEffect(() => {
         fetchSpecimenReports();
     }, [fetchSpecimenReports]);

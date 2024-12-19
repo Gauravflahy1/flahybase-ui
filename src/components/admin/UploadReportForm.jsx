@@ -25,6 +25,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { adminRoutes } from "@/utils/routes";
 import { getValidPayload, toLowerCase } from "@/utils";
 import { createPersonalInfoValidationSchema, createValidationSchema } from "@/utils/validationSchemas/upload-report-schema";
+import CloseModalButton from "../shared/CloseModal";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -409,17 +410,7 @@ export default function UploadTestReportForm({
         {/* Header */}
         <div className="flex justify-between items-cente  border-b border-[#F3F3F3] pb-4">
           <h2 className="text-xl text-black font-medium">{t("title")}</h2>
-          <button
-            onClick={onClose}
-            className="text-green-600 hover:bg-green-100 rounded-full p-1"
-          >
-            <Image
-              src="/images/closeModel.svg"
-              height={29}
-              width={29}
-              alt="close"
-            />
-          </button>
+          <CloseModalButton onClose={onClose} />
         </div>
         {/* Personal Info Form */}
         <form className="space-y-4 mt-4">

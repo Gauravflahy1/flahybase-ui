@@ -10,6 +10,15 @@
       "description": "এই রিপোর্ট সঠিক চিকিৎসার পরিকল্পনা এবং স্বাস্থ্য ফলাফল উন্নত করতে সহায়তা করে।",
       "registerInterest": "রেজিস্টার আগ্রহ"
     },
+    "restrictionForm": {
+      "message": "দুঃখিত, আমরা আপনাকে আমাদের Flashy User Application-এ প্রবেশ করতে দিতে পারছি না। আমরা বর্তমানে আপনার অঞ্চলে সেবা প্রদান করি না। দয়া করে আপনার ইমেল ঠিকানা এখানে লিখুন, এবং আমরা আপনাকে আমাদের অঞ্চলে কার্যক্রম শুরু করার সাথে সাথে জানিয়ে দেবো।",
+      "thankYou": "ধন্যবাদ!",
+      "emailPlaceholder": "আপনার ইমেল লিখুন",
+      "emailError": "অবৈধ ইমেল ফরম্যাট",
+      "emailRequired": "ইমেল প্রয়োজন",
+      "submitButton": "জমা দিন",
+      "submitting": "জমা দিচ্ছি..."
+    },
     "footer": {
       "description": "আরও জানতে চান বা ফ্লাহী রিকভারি™ পরীক্ষা করাতে চান? দয়া করে আপনার ইমেইল লিখুন এবং আমাদের দল আপনাকে বিশদ এবং আপডেট জানাবে।",
       "emailPlaceholder": "আপনার ইমেল লিখুন",
@@ -35,10 +44,10 @@
   },
   "common": {
     "names": {
-    "report": "রিপোর্ট",
-    "partner": "পার্টনার",
-    "user": "এফআর ইউজার"
-  },
+      "report": "রিপোর্ট",
+      "partner": "পার্টনার",
+      "user": "এফআর ইউজার"
+    },
     "deleteModal": {
       "message": "আপনি কি সত্যিই এই {name} মুছে ফেলতে চান? এই পদক্ষেপটি পূর্বাবস্থায় ফিরিয়ে আনা যাবে না।",
       "title": "আপনি কি নিশ্চিত?",
@@ -79,6 +88,7 @@
   "Header": {
     "orderText": "ফ্লাহী রিকভারি অর্ডার",
     "reportText": "রিপোর্ট আপলোড করুন",
+    "createAccount": "ফ্ল্যাহি অ্যাকাউন্ট তৈরি করুন",
     "accountSettings": "অ্যাকাউন্ট সেটিংস",
     "logout": "লগআউট",
     "login": "লগইন",
@@ -224,9 +234,7 @@
         "phoneRequired": "ফোন প্রয়োজন",
         "email": "ইমেইল",
         "emailError": "অবৈধ ইমেইল ঠিকানা",
-        "emailRequired": "ইমেইল প্রয়োজন",
-        "verifyEmailFirst": "সংরক্ষণ করার আগে অনুগ্রহ করে আপনার ইমেল যাচাই করুন।",
-        "noChanges": "সংরক্ষণের জন্য কোনো পরিবর্তন নেই"
+        "emailRequired": "ইমেইল প্রয়োজন"
       }
     },
     "ChangePassword": {
@@ -453,18 +461,24 @@
       "dateOfBirth": "জন্ম তারিখ"
     },
     "setPassword": {
-    "title": "পাসওয়ার্ড সেট করুন",
-    "description": "আপনার অ্যাকাউন্ট রক্ষার জন্য একটি শক্তিশালী পাসওয়ার্ড তৈরি করুন",
-    "newPasswordLabel": "নতুন পাসওয়ার্ড",
-    "newPasswordPlaceholder": "নতুন পাসওয়ার্ড",
-    "confirmPasswordLabel": "পাসওয়ার্ড নিশ্চিত করুন",
-    "confirmPasswordPlaceholder": "পাসওয়ার্ড নিশ্চিত করুন",
-    "passwordMismatch": "পাসওয়ার্ডগুলি অবশ্যই মেলাতে হবে",
-    "newPasswordRequired": "নতুন পাসওয়ার্ড প্রয়োজন",
-    "confirmPasswordRequired": "পাসওয়ার্ড নিশ্চিত করা প্রয়োজন",
-    "saveButton": "সংরক্ষণ করুন",
-    "skipButton": "এখনই বাদ দিন"
-  }
+      "title": "পাসওয়ার্ড সেট করুন",
+      "description": "আপনার অ্যাকাউন্ট রক্ষার জন্য একটি শক্তিশালী পাসওয়ার্ড তৈরি করুন",
+      "newPasswordLabel": "নতুন পাসওয়ার্ড",
+      "newPasswordPlaceholder": "নতুন পাসওয়ার্ড",
+      "confirmPasswordLabel": "পাসওয়ার্ড নিশ্চিত করুন",
+      "confirmPasswordPlaceholder": "পাসওয়ার্ড নিশ্চিত করুন",
+      "passwordMismatch": "পাসওয়ার্ডগুলি অবশ্যই মেলাতে হবে",
+      "newPasswordRequired": "নতুন পাসওয়ার্ড প্রয়োজন",
+      "confirmPasswordRequired": "পাসওয়ার্ড নিশ্চিত করা প্রয়োজন",
+      "saveButton": "সংরক্ষণ করুন",
+      "skipButton": "এখনই বাদ দিন"
+    },
+    "termsAndConditions": {
+      "acceptTerms": "আমি সবগুলি গ্রহণ করি",
+      "termsAndConditions": "শর্তাবলী",
+      "privacyPolicy": "গোপনীয়তার নীতি",
+      "and": "এবং"
+    }
   },
   "LAB": {
     "COMMON": {},

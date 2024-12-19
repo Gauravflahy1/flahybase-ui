@@ -10,6 +10,15 @@
       "description": "આ રિપોર્ટ ચોક્કસ સારવાર ડિઝાઇન કરવા અને આરોગ્યના પરિણામોને સુધારવામાં મદદ કરે છે.",
       "registerInterest": "રજિસ્ટર રસ"
     },
+    "restrictionForm": {
+      "message": "માફ કરશો, અમે તમને અમારી Flashy User Application પર ઍક્સેસ આપી શકતા નથી. અમે હાલમાં તમારા પ્રાદેશિકમાં સેવાઓ પ્રદાન કરતા નથી. કૃપા કરીને તમારું ઈમેલ એડ્રેસ અહીં દાખલ કરો, અને અમે તમને જાણ કરીશું જયારે અમે તમારા પ્રાદેશિકમાં સેવાઓ શરૂ કરીશું.",
+      "thankYou": "આભાર!",
+      "emailPlaceholder": "તમારું ઈમેલ દાખલ કરો",
+      "emailError": "ખોટું ઈમેલ ફોર્મેટ",
+      "emailRequired": "ઈમેલ જરૂરી છે",
+      "submitButton": "સબમિટ કરો",
+      "submitting": "સબમિટ થઈ રહ્યું છે..."
+    },
     "footer": {
       "description": "વધુ જાણવું છે અથવા ફ્લાહી રિકવરી™ ટેસ્ટ કરાવવું છે? કૃપા કરીને તમારું ઇમેલ દાખલ કરો અને અમારું ટીમ તમને વિગતો અને અપડેટ્સ સાથે સંપર્ક કરશે.",
       "emailPlaceholder": "તમારું ઇમેલ દાખલ કરો",
@@ -35,10 +44,10 @@
   },
   "common": {
     "names": {
-    "report": "રિપોર્ટ",
-    "partner": "ભાગીદાર",
-    "user": "એફઆર વપરાશકર્તા"
-  },
+      "report": "રિપોર્ટ",
+      "partner": "ભાગીદાર",
+      "user": "એફઆર વપરાશકર્તા"
+    },
     "deleteModal": {
       "message": "શું તમે ખરેખર આ {name} દૂર કરવા માંગો છો? આ ક્રિયા પાછી લેવામાં નહીં આવે.",
       "title": "શું તમે ખાતરી છો?",
@@ -79,6 +88,7 @@
   "Header": {
     "orderText": "ફ્લાહી રિકવરી ઓર્ડર",
     "reportText": "રિપોર્ટ અપલોડ કરો",
+    "createAccount": "ફ્લાહી એકાઉન્ટ બનાવો",
     "accountSettings": "ખાતું સેટિંગ્સ",
     "logout": "લોગઆઉટ",
     "login": "લૉગિન",
@@ -224,9 +234,7 @@
         "phoneRequired": "ફોન નંબર જરૂરી છે",
         "email": "ઇમેલ",
         "emailError": "અયોગ્ય ઇમેલ સરનામું",
-        "emailRequired": "ઇમેલ જરૂરી છે",
-        "verifyEmailFirst": "સાચવતા પહેલા કૃપા કરીને તમારું ઇમેઇલ ચકાસો.",
-        "noChanges": "સાચવવા માટે કોઈ ફેરફાર નથી"
+        "emailRequired": "ઇમેલ જરૂરી છે"
       }
     },
     "ChangePassword": {
@@ -453,18 +461,24 @@
       "dateOfBirth": "જન્મ તારીખ"
     },
     "setPassword": {
-    "title": "પાસવર્ડ સેટ કરો",
-    "description": "તમારા ખાતાનું રક્ષણ કરવા માટે મજબૂત પાસવર્ડ બનાવો",
-    "newPasswordLabel": "નવો પાસવર્ડ",
-    "newPasswordPlaceholder": "નવો પાસવર્ડ",
-    "confirmPasswordLabel": "પાસવર્ડની પુષ્ટિ કરો",
-    "confirmPasswordPlaceholder": "પાસવર્ડની પુષ્ટિ કરો",
-    "passwordMismatch": "પાસવર્ડ મેલાવવાં આવશ્યક છે",
-    "newPasswordRequired": "નવો પાસવર્ડ જરૂરી છે",
-    "confirmPasswordRequired": "પાસવર્ડની પુષ્ટિ જરૂરી છે",
-    "saveButton": "સાચવો",
-    "skipButton": "હવે માટે છોડી દો"
-  }
+      "title": "પાસવર્ડ સેટ કરો",
+      "description": "તમારા ખાતાનું રક્ષણ કરવા માટે મજબૂત પાસવર્ડ બનાવો",
+      "newPasswordLabel": "નવો પાસવર્ડ",
+      "newPasswordPlaceholder": "નવો પાસવર્ડ",
+      "confirmPasswordLabel": "પાસવર્ડની પુષ્ટિ કરો",
+      "confirmPasswordPlaceholder": "પાસવર્ડની પુષ્ટિ કરો",
+      "passwordMismatch": "પાસવર્ડ મેલાવવાં આવશ્યક છે",
+      "newPasswordRequired": "નવો પાસવર્ડ જરૂરી છે",
+      "confirmPasswordRequired": "પાસવર્ડની પુષ્ટિ જરૂરી છે",
+      "saveButton": "સાચવો",
+      "skipButton": "હવે માટે છોડી દો"
+    },
+    "termsAndConditions": {
+      "acceptTerms": "હું બધા સ્વીકારું છું",
+      "termsAndConditions": "નિયમો અને શરતો",
+      "privacyPolicy": "ગોપનીયતા નીતિ",
+      "and": "અને"
+    }
   },
   "LAB": {
     "COMMON": {},

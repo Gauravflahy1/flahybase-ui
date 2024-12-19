@@ -10,6 +10,15 @@
       "description": "ਇਹ ਰਿਪੋਰਟ ਸਹੀ ਇਲਾਜ ਤਿਆਰ ਕਰਨ ਅਤੇ ਸਿਹਤ ਨਤੀਜੇ ਸਧਾਰਨ ਵਿੱਚ ਮਦਦ ਕਰਦੀ ਹੈ।",
       "registerInterest": "ਰਜਿਸਟਰ ਕਰੋ"
     },
+    "restrictionForm": {
+      "message": "ਮਾਫ ਕਰਨਾ, ਅਸੀਂ ਤੁਹਾਨੂੰ ਸਾਡੇ Flashy User Application ਤੇ ਪਹੁੰਚ ਨਹੀਂ ਦੇ ਸਕਦੇ। ਅਸੀਂ ਹਾਲੇ ਤੁਹਾਡੇ ਖੇਤਰ ਵਿੱਚ ਸੇਵਾਵਾਂ ਪ੍ਰਦਾਨ ਨਹੀਂ ਕਰ ਰਹੇ। ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਈਮੇਲ ਪਤਾ ਇੱਥੇ ਦਾਖਲ ਕਰੋ, ਅਤੇ ਅਸੀਂ ਤੁਹਾਨੂੰ ਦੱਸਾਂਗੇ ਜਦੋਂ ਅਸੀਂ ਤੁਹਾਡੇ ਖੇਤਰ ਵਿੱਚ ਸੇਵਾਵਾਂ ਸ਼ੁਰੂ ਕਰਾਂਗੇ।",
+      "thankYou": "ਧੰਨਵਾਦ!",
+      "emailPlaceholder": "ਆਪਣਾ ਈਮੇਲ ਦਾਖਲ ਕਰੋ",
+      "emailError": "ਗਲਤ ਈਮੇਲ ਫਾਰਮੈਟ",
+      "emailRequired": "ਈਮੇਲ ਲਾਜ਼ਮੀ ਹੈ",
+      "submitButton": "ਸਬਮਿਟ ਕਰੋ",
+      "submitting": "ਸਬਮਿਟ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ..."
+    },
     "footer": {
       "description": "ਵਧੇਰੇ ਜਾਣਕਾਰੀ ਚਾਹੁੰਦੇ ਹੋ ਜਾਂ ਫਲਾਹੀ ਰਿਕਵਰੀ™ ਟੈਸਟ ਕਰਵਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ? ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੀ ਈਮੇਲ ਭਰੋ, ਸਾਡੀ ਟੀਮ ਤੁਹਾਨੂੰ ਜਾਣਕਾਰੀ ਅਤੇ ਅੱਪਡੇਟਾਂ ਦੇਣ ਲਈ ਸੰਪਰਕ ਕਰੇਗੀ।",
       "emailPlaceholder": "ਆਪਣੀ ਈਮੇਲ ਦਾਖਲ ਕਰੋ",
@@ -35,10 +44,10 @@
   },
   "common": {
     "names": {
-    "report": "ਰਿਪੋਰਟ",
-    "partner": "ਸਾਥੀ",
-    "user": "ਏਫ਼ਆਰ ਉਪਭੋਗੀ"
-  },
+      "report": "ਰਿਪੋਰਟ",
+      "partner": "ਸਾਥੀ",
+      "user": "ਏਫ਼ਆਰ ਉਪਭੋਗੀ"
+    },
     "deleteModal": {
       "message": "ਕੀ ਤੁਸੀਂ ਸੱਚਮੁੱਚ {name} ਨੂੰ ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ? ਇਹ ਕਦਮ ਵਾਪਸ ਨਹੀਂ ਲਿਆ ਜਾ ਸਕਦਾ।",
       "title": "ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਹੋ?",
@@ -80,6 +89,7 @@
     "orderText": "ਫਲਾਹੀ ਰੀਕਵਰੀ ਆਰਡਰ",
     "reportText": "ਰਿਪੋਰਟ ਅਪਲੋਡ ਕਰੋ",
     "accountSettings": "ਅਕਾਊਂਟ ਸੈਟਿੰਗਜ਼",
+    "createAccount": "ਫਲਾਹੀ ਖਾਤਾ ਬਣਾਓ",
     "logout": "ਲੌਗ ਆਉਟ",
     "login": "ਲੌਗਇਨ",
     "dashboard": "ਡੈਸ਼ਬੋਰਡ"
@@ -297,7 +307,7 @@
   },
   "adminAddNewPatient": {
     "welCome": "ਡੈਸ਼ਬੋਰਡ ਵਿੱਚ ਸੁਆਗਤ ਹੈ",
-    "title": "ਨਵਾਂ ਮਰੀਜ਼ ਸ਼ਾਮਲ ਕਰੋ",
+    "title": "ਨਵਾਂ ਐਫ਼ ਆਰ ਯੂਜ਼ਰ ਸ਼ਾਮਲ ਕਰੋ",
     "backButton": "ਪਿੱਛੇ",
     "form": {
       "labels": {
@@ -454,17 +464,23 @@
       "dateOfBirth": "ਜਨਮ ਮਿਤੀ"
     },
     "setPassword": {
-    "title": "ਪਾਸਵਰਡ ਸੈੱਟ ਕਰੋ",
-    "description": "ਆਪਣੇ ਖਾਤੇ ਦੀ ਸੁਰੱਖਿਆ ਲਈ ਮਜਬੂਤ ਪਾਸਵਰਡ ਬਣਾਓ",
-    "newPasswordLabel": "ਨਵਾਂ ਪਾਸਵਰਡ",
-    "newPasswordPlaceholder": "ਨਵਾਂ ਪਾਸਵਰਡ",
-    "confirmPasswordLabel": "ਪਾਸਵਰਡ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ",
-    "confirmPasswordPlaceholder": "ਪਾਸਵਰਡ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ",
-    "passwordMismatch": "ਪਾਸਵਰਡ ਮਿਲਣੇ ਚਾਹੀਦੇ ਹਨ",
-    "newPasswordRequired": "ਨਵਾਂ ਪਾਸਵਰਡ ਲੋੜੀਂਦਾ ਹੈ",
-    "confirmPasswordRequired": "ਪਾਸਵਰਡ ਦੀ ਪੁਸ਼ਟੀ ਲੋੜੀਂਦੀ ਹੈ",
-    "saveButton": "ਸੰਭਾਲੋ",
-    "skipButton": "ਅਜੇ ਲਈ ਛੱਡੋ"
+      "title": "ਪਾਸਵਰਡ ਸੈੱਟ ਕਰੋ",
+      "description": "ਆਪਣੇ ਖਾਤੇ ਦੀ ਸੁਰੱਖਿਆ ਲਈ ਮਜਬੂਤ ਪਾਸਵਰਡ ਬਣਾਓ",
+      "newPasswordLabel": "ਨਵਾਂ ਪਾਸਵਰਡ",
+      "newPasswordPlaceholder": "ਨਵਾਂ ਪਾਸਵਰਡ",
+      "confirmPasswordLabel": "ਪਾਸਵਰਡ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ",
+      "confirmPasswordPlaceholder": "ਪਾਸਵਰਡ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ",
+      "passwordMismatch": "ਪਾਸਵਰਡ ਮਿਲਣੇ ਚਾਹੀਦੇ ਹਨ",
+      "newPasswordRequired": "ਨਵਾਂ ਪਾਸਵਰਡ ਲੋੜੀਂਦਾ ਹੈ",
+      "confirmPasswordRequired": "ਪਾਸਵਰਡ ਦੀ ਪੁਸ਼ਟੀ ਲੋੜੀਂਦੀ ਹੈ",
+      "saveButton": "ਸੰਭਾਲੋ",
+      "skipButton": "ਅਜੇ ਲਈ ਛੱਡੋ"
+    },
+    "termsAndConditions": {
+    "acceptTerms": "ਮੈਂ ਸਭ ਕੁਝ ਸਵੀਕਾਰਦਾ ਹਾਂ",
+    "termsAndConditions": "ਸ਼ਰਤਾਂ ਅਤੇ ਨੀਤੀਆਂ",
+    "privacyPolicy": "ਗੋਪਨੀਯਤਾ ਨੀਤੀ",
+    "and": "ਅਤੇ"
   }
   },
   "LAB": {
@@ -538,7 +554,7 @@
       "description": "ਵਰਣਨ",
       "save": "ਸੇਵ ਕਰੋ",
       "createNewOne": "ਨਵਾਂ ਬਣਾਓ",
-      "subHeading": "ਫੋਨ ਨੰਬਰ/ਫਲਾਹੀ ਆਈਡੀ ਦੁਆਰਾ ਮੌਜੂਦਾ ਮਰੀਜ਼ ਨੂੰ ਲੱਭੋ ਜਾਂ ਵੇਰਵੇ ਭਰਕੇ ਨਵਾਂ ਬਣਾਓ",
+      "subHeading": "ਫੋਨ ਨੰਬਰ/ਫਲਾਹੀ ਆਈਡੀ ਦੁਆਰਾ ਮੌਜੂਦਾ ਐਫ਼ ਆਰ ਯੂਜ਼ਰ ਨੂੰ ਲੱਭੋ ਜਾਂ ਵੇਰਵੇ ਭਰਕੇ ਨਵਾਂ ਬਣਾਓ",
       "flahyAddedSuccess": "ਫ਼ਲਾਹੀ ਰਿਕਵਰੀ ਆਰਡਰ ਸਫਲਤਾਪੂਰਵਕ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ ਹੈ",
       "flahyUserFetchSuccess": "ਫ਼ਲਾਹੀ ਉਪਭੋਗਤਾ ਦੇ ਵੇਰਵੇ ਸਫਲਤਾਪੂਰਵਕ ਪ੍ਰਾਪਤ ਕੀਤੇ ਗਏ ਹਨ",
       "flahyIDError": "ਲੁੱਕਅੱਪ ਲਈ ਫਲਾਹੀ ਆਈਡੀ ਦੀ ਲੋੜ ਹੈ।"

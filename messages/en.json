@@ -10,6 +10,15 @@
       "description": "The report aids in designing a precise treatment and improving health outcomes.",
       "registerInterest": "Register Interest"
     },
+    "restrictionForm": {
+      "message": "Apologies, we are unable to allow you access to our Flahy User Application. We currently do not offer services in your jurisdiction. Please drop your email address here, and we will notify you as soon as we begin operations in your jurisdiction.",
+      "thankYou": "Thank You!",
+      "emailPlaceholder": "Enter Your Email",
+      "emailError": "Invalid email format",
+      "emailRequired": "Email is required",
+      "submitButton": "Submit",
+      "submitting": "Submitting..."
+    },
     "footer": {
       "description": "Want to know more or get the FlahyRecovery™ test done? Please enter your email and our team will get in touch with details and updates.",
       "emailPlaceholder": "Enter Your Email",
@@ -79,6 +88,7 @@
   "Header": {
     "orderText": "FlahyRecovery Order",
     "reportText": "Upload Report",
+    "createAccount": "Create Flahy Account",
     "accountSettings": "Account Settings",
     "logout": "Logout",
     "login": "Login",

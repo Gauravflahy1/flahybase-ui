@@ -10,6 +10,15 @@
       "description": "ही रिपोर्ट अचूक उपचार डिझाइन करण्यात आणि आरोग्याच्या परिणामांमध्ये सुधारणा करण्यात मदत करते.",
       "registerInterest": "नोंदणी करा"
     },
+    "restrictionForm": {
+      "message": "क्षमस्व, आम्ही तुम्हाला आमच्या Flashy User Application मध्ये प्रवेश देऊ शकत नाही. आम्ही सध्या तुमच्या क्षेत्रात सेवा प्रदान करत नाही. कृपया तुमचा ईमेल पत्ता येथे टाका, आणि आम्ही तुमच्याला तुमच्या क्षेत्रात सेवा सुरू करताच सूचित करू.",
+      "thankYou": "धन्यवाद!",
+      "emailPlaceholder": "तुमचा ईमेल प्रविष्ट करा",
+      "emailError": "अवैध ईमेल स्वरूप",
+      "emailRequired": "ईमेल आवश्यक आहे",
+      "submitButton": "सबमिट करा",
+      "submitting": "सबमिट करत आहे..."
+    },
     "footer": {
       "description": "आधिक माहिती हवी आहे किंवा फ्लाही रिकव्हरी™ चाचणी करायची आहे? कृपया आपला ईमेल भरा, आमची टीम तपशील आणि अद्यतनांसह आपल्याला संपर्क करेल.",
       "emailPlaceholder": "आपला ईमेल भरा",
@@ -35,10 +44,10 @@
   },
   "common": {
     "names": {
-    "report": "अहवाल",
-    "partner": "भागीदार",
-    "user": "एफआर वापरकर्ता"
-  },
+      "report": "अहवाल",
+      "partner": "भागीदार",
+      "user": "एफआर वापरकर्ता"
+    },
     "deleteModal": {
       "message": "तुम्ही हे {name} विलोपित करायचं आहे का? हा क्रिया पूर्ववत केली जाऊ शकत नाही.",
       "title": "तुम्ही खूप खात्री आहे का?",
@@ -80,6 +89,7 @@
     "orderText": "फ्लाही रिकव्हरी ऑर्डर",
     "reportText": "रिपोर्ट अपलोड करा",
     "accountSettings": "अकाऊंट सेटिंग्ज",
+    "createAccount": "फ्लाही खाते तयार करा",
     "logout": "लॉगआउट",
     "login": "लॉगिन",
     "dashboard": "डॅशबोर्ड"
@@ -453,17 +463,23 @@
       "dateOfBirth": "जन्मतारीख"
     },
     "setPassword": {
-    "title": "पासवर्ड सेट करा",
-    "description": "तुमच्या खात्याचे संरक्षण करण्यासाठी मजबूत पासवर्ड तयार करा",
-    "newPasswordLabel": "नवीन पासवर्ड",
-    "newPasswordPlaceholder": "नवीन पासवर्ड",
-    "confirmPasswordLabel": "पासवर्डची पुष्टी करा",
-    "confirmPasswordPlaceholder": "पासवर्डची पुष्टी करा",
-    "passwordMismatch": "पासवर्ड जुळले पाहिजेत",
-    "newPasswordRequired": "नवीन पासवर्ड आवश्यक आहे",
-    "confirmPasswordRequired": "पासवर्ड पुष्टीकरण आवश्यक आहे",
-    "saveButton": "जतन करा",
-    "skipButton": "आता वगळा"
+      "title": "पासवर्ड सेट करा",
+      "description": "तुमच्या खात्याचे संरक्षण करण्यासाठी मजबूत पासवर्ड तयार करा",
+      "newPasswordLabel": "नवीन पासवर्ड",
+      "newPasswordPlaceholder": "नवीन पासवर्ड",
+      "confirmPasswordLabel": "पासवर्डची पुष्टी करा",
+      "confirmPasswordPlaceholder": "पासवर्डची पुष्टी करा",
+      "passwordMismatch": "पासवर्ड जुळले पाहिजेत",
+      "newPasswordRequired": "नवीन पासवर्ड आवश्यक आहे",
+      "confirmPasswordRequired": "पासवर्ड पुष्टीकरण आवश्यक आहे",
+      "saveButton": "जतन करा",
+      "skipButton": "आता वगळा"
+    },
+    "termsAndConditions": {
+    "acceptTerms": "मी सर्व स्वीकारतो",
+    "termsAndConditions": "अटी आणि शर्ती",
+    "privacyPolicy": "गोपनीयता धोरण",
+    "and": "आणि"
   }
   },
   "LAB": {
