@@ -61,12 +61,6 @@ const FirebaseMessaging = () => {
           console.error("Service Worker registration failed:", err);
         });
     }
-
-    // Listen for foreground messages (while the app is open)
-    // onMessage(messaging, (payload) => {
-    //   setNotification(payload.notification);
-    //   alert(`Foreground message: ${payload.notification.title}`);
-    // });
   }, []);
 
   const requestPermissionAndGetToken = async (registration) => {

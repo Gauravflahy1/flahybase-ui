@@ -56,3 +56,7 @@ export const notifications = {
   getNotification: "/api/notifications",
   readNotification: "/api/notifications/read",
 };
+
+export const labRoutes ={
+  updateTwoFA: "/api/user/update-two-fa"
+}

@@ -12,6 +12,7 @@ import { useTranslations } from "next-intl";
 
 export default function DashboardPage() {
   const t = useTranslations("LAB.LAB_DASHBOARD");
+  const responseT = useTranslations("responses.error");
   const latestReadyReportsT = useTranslations("LAB.LAB_DASHBOARD.LATEST_READY_REPORTS");
   const pendingReportsT = useTranslations("LAB.LAB_DASHBOARD.PENDING_REPORTS");
   const [loading, setLoading] = useState(false);
@@ -88,7 +89,7 @@ export default function DashboardPage() {
     try {
       const response = await fetchWrapper(`/api/lab/dashboard`);
       if (response?.errors) {
-        toast.error(response?.errors?.[0]?.message || error.message || "An error occurred!");
+        toast.error(response?.errors?.[0]?.message || error.message || `${responseT("tryAgain")}`);
         return;
       }
       setDashboardData({
@@ -99,7 +100,7 @@ export default function DashboardPage() {
       setReadyReportsData(response?.latestReports || [])
       setPendingReportsData(response?.latestSample || [])
     } catch (error) {
-      toast.error(error?.errors?.[0]?.message || error.message || "An error occurred!");
+      toast.error(error?.errors?.[0]?.message || error.message || `${responseT("tryAgain")}`);
     } finally {
       setLoading(false);
     }

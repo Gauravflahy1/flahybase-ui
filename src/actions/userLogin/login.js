@@ -15,7 +15,7 @@ export async function login(username, password, password_type) {
     headers: {
       "Content-Type": "application/json",
       "Accept-Language":  locale, 
-      "device-token": deviceToken || "",
+      // "device-token": deviceToken || "",
     }
   });
   return response;

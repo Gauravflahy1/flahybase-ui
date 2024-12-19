@@ -17,6 +17,7 @@ import { labRoutes } from "@/utils/routes";
 import { isValidNumber, noSpacesRegex } from "@/utils/regex";
 import Image from "next/image";
 import CloseModalButton from "../shared/CloseModal";
+import { adminApiRoutes } from "@/api/apiRoutes";
 
 export default function AddFlahyRecoveryOrder({ onClose }) {
   const [cancerTypes, setCancerTypes] = useState([]);
@@ -25,6 +26,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
   const [loading, setLoading] = useState();
   const [userID, setUserID] = useState();
   const t = useTranslations("LAB.ADD_FLAHY_RECOVERY_ORDER");
+  const responseT = useTranslations("responses.error");
   const uploadT = useTranslations("adminUploadReportForm");
   const adminT = useTranslations("adminAddNewPartner");
   const formT = useTranslations("adminAddNewPatient");
@@ -40,10 +42,10 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
   useEffect(() => {
     const fetchCancerTypes = async () => {
       try {
-        const data = await fetchWrapper(`/api/user/get-cancer-types`);
+        const data = await fetchWrapper(adminApiRoutes.getCancerType);
         setCancerTypes(data?.data || []); // Handle undefined `data`
       } catch (error) {
-        toast.error(error?.message || "Error in fetching cancer types");
+        toast.error(error?.message || `${responseT("tryAgain")}`);
       }
     };
     fetchCancerTypes();
@@ -114,7 +116,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
       // Await the `fetchWrapper` response
       const response = await fetchWrapper(`/api/report/lookup/${flahyID}`);
       if (response?.errors) {
-        toast.error(response?.errors[0]?.message || "An error occurred!");
+        toast.error(response?.errors[0]?.message || `${responseT("tryAgain")}`);
         return;
       }
       // Ensure response exists and set state accordingly

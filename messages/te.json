@@ -79,7 +79,8 @@
       "failedDelete": "తొలగించడం విఫలమైంది.",
       "catchError": "అనురోదం సమయంలో పొరపాటు:",
       "formatNotSupported": "ఫైల్ ఫార్మాట్ మద్దతు ఇవ్వబడలేదు.",
-      "fileSizeExceeds": "ఫైల్ పరిమాణం {imageMaxSize} MB కంటే ఎక్కువ. దయచేసి చిన్న ఫైల్‌ను అప్లోడ్ చేయండి."
+      "fileSizeExceeds": "ఫైల్ పరిమాణం {imageMaxSize} MB కంటే ఎక్కువ. దయచేసి చిన్న ఫైల్‌ను అప్లోడ్ చేయండి.",
+      "tryAgain": "ఒక లోపం ఏర్పడింది. దయచేసి మళ్లీ ప్రయత్నించండి."
     }
   },
   "LanguageSwitch": {
@@ -234,9 +235,7 @@
         "phoneRequired": "ఫోన్ నంబర్ అవసరం",
         "email": "ఇమెయిల్",
         "emailError": "తప్పు ఇమెయిల్ అడ్రస్",
-        "emailRequired": "ఇమెయిల్ అవసరం",
-        "verifyEmailFirst": "సేవ్ చేయడానికి ముందు దయచేసి మీ ఇమెయిల్‌ను నిర్ధారించండి.",
-        "noChanges": "సేవ్ చేయడానికి మార్పులు లేవు"
+        "emailRequired": "ఇమెయిల్ అవసరం"
       }
     },
     "ChangePassword": {
@@ -476,11 +475,11 @@
       "skipButton": "ఇప్పుడు తప్పించండి"
     },
     "termsAndConditions": {
-    "acceptTerms": "నేను అన్నీ అంగీకరిస్తున్నాను",
-    "termsAndConditions": "నియమాలు మరియు షరతులు",
-    "privacyPolicy": "గోప్యతా విధానం",
-    "and": "మరియు"
-  }
+      "acceptTerms": "నేను అన్నీ అంగీకరిస్తున్నాను",
+      "termsAndConditions": "నియమాలు మరియు షరతులు",
+      "privacyPolicy": "గోప్యతా విధానం",
+      "and": "మరియు"
+    }
   },
   "LAB": {
     "COMMON": {},

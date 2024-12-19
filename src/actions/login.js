@@ -4,6 +4,7 @@ import fetchWrapper from "@/api/fetchWrapper";
 import { getServerCookie } from "./setEncryptedCookie";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { defaultLocale } from "@/utils/constants";
+import { labRoutes } from "@/api/apiRoutes";
 
 export async function login(email, password, userType = "admin") {
   const loginUrl = `/api/auth/${userType}/login`;
@@ -16,7 +17,7 @@ export async function login(email, password, userType = "admin") {
       headers: {
         "Content-Type": "application/json",
         "Accept-Language":  locale, 
-        "device-token": deviceToken || "",
+        // "device-token": deviceToken || "",
       },
     });
     return response;
@@ -26,7 +27,7 @@ export async function login(email, password, userType = "admin") {
 }
 
 export async function twoFaSettings(isAuth) {
-  const loginUrl = `/api/user/update-two-fa`;
+  const loginUrl = labRoutes.updateTwoFA;
   try {
     const response = await fetchWrapper(loginUrl, {
       method: "POST",

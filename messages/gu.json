@@ -79,7 +79,8 @@
       "failedDelete": "દૂર કરવામાં નિષ્ફળ થયું.",
       "catchError": "વિશિષ્ટ માગણીમાં ભૂલ:",
       "formatNotSupported": "ફાઇલ ફોર્મેટ સમર્થિત નથી.",
-      "fileSizeExceeds": "ફાઇલનું કદ {imageMaxSize} MB કરતા વધુ છે. કૃપા કરીને નાની ફાઇલ અપલોડ કરો."
+      "fileSizeExceeds": "ફાઇલનું કદ {imageMaxSize} MB કરતા વધુ છે. કૃપા કરીને નાની ફાઇલ અપલોડ કરો.",
+      "tryAgain": "એક ભૂલ થઈ છે. કૃપા કરીને ફરી પ્રયાસ કરો."
     }
   },
   "LanguageSwitch": {

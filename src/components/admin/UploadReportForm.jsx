@@ -199,7 +199,7 @@ export default function UploadTestReportForm({
         body: formData,
         headers: {
           Authorization: `Bearer ${getCookieInClient(localstorageKeys.token)}`,
-          "device-token": deviceToken || "",
+          // "device-token": deviceToken || "",
           "Accept-Language": locale,
         },
       })

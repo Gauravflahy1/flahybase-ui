@@ -79,7 +79,8 @@
       "failedDelete": "ମିଟାଇବାରେ ବିଫଳ।",
       "catchError": "ଅନୁରୋଧ ସମୟରେ ତ୍ରୁଟି:",
       "formatNotSupported": "ଫାଇଲ୍ ଫର୍ମାଟ୍ ସମର୍ଥିତ ନୁହେଁ।",
-      "fileSizeExceeds": "ଫାଇଲ୍ ଆକାର {imageMaxSize} MB ଠାରୁ ଅଧିକ। ଦୟାକରି ଛୋଟ ଫାଇଲ୍ ଅପଲୋଡ୍ କରନ୍ତୁ।"
+      "fileSizeExceeds": "ଫାଇଲ୍ ଆକାର {imageMaxSize} MB ଠାରୁ ଅଧିକ। ଦୟାକରି ଛୋଟ ଫାଇଲ୍ ଅପଲୋଡ୍ କରନ୍ତୁ।",
+      "tryAgain": "କିଛି ତ୍ରୁଟି ଘଟିଛି। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
     }
   },
   "LanguageSwitch": {
@@ -234,9 +235,7 @@
         "phoneRequired": "ଫୋନ୍ ନମ୍ବର ଆବଶ୍ୟକ",
         "email": "ଇମେଲ୍",
         "emailError": "ଅବୈଧ ଇମେଲ୍ ଠିକଣା",
-        "emailRequired": "ଇମେଲ୍ ଆବଶ୍ୟକ",
-        "verifyEmailFirst": "ସଂରକ୍ଷଣ କରିବା ପୂର୍ବରୁ ଦୟାକରି ଆପଣଙ୍କର ଇମେଲ୍ ପ୍ରମାଣୀକରଣ କରନ୍ତୁ।",
-        "noChanges": "ସଂରକ୍ଷଣ କରିବାକୁ କouଣସି ପରିବର୍ତ୍ତନ ନାହିଁ"
+        "emailRequired": "ଇମେଲ୍ ଆବଶ୍ୟକ"
       }
     },
     "ChangePassword": {
@@ -476,11 +475,11 @@
       "skipButton": "ଏବେ ପାଇଁ ଛାଡ଼ନ୍ତୁ"
     },
     "termsAndConditions": {
-    "acceptTerms": "ମୁଁ ସବୁ ଗ୍ରହଣ କରୁଛି",
-    "termsAndConditions": "ସର୍ତ୍ତ ଏବଂ ନୀତିଗୁଡ଼ିକ",
-    "privacyPolicy": "ଗୋପନୀୟତା ନୀତି",
-    "and": "ଏବଂ"
-  }
+      "acceptTerms": "ମୁଁ ସବୁ ଗ୍ରହଣ କରୁଛି",
+      "termsAndConditions": "ସର୍ତ୍ତ ଏବଂ ନୀତିଗୁଡ଼ିକ",
+      "privacyPolicy": "ଗୋପନୀୟତା ନୀତି",
+      "and": "ଏବଂ"
+    }
   },
   "LAB": {
     "COMMON": {},

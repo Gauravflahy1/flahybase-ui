@@ -79,7 +79,8 @@
       "failedDelete": "विलोपित करण्यात अयशस्वी.",
       "catchError": "विनंतीदरम्यान त्रुटी:",
       "formatNotSupported": "फाइल फॉर्मॅट समर्थित नाही.",
-      "fileSizeExceeds": "फाइलचा आकार {imageMaxSize} MB पेक्षा जास्त आहे. कृपया लहान फाइल अपलोड करा."
+      "fileSizeExceeds": "फाइलचा आकार {imageMaxSize} MB पेक्षा जास्त आहे. कृपया लहान फाइल अपलोड करा.",
+      "tryAgain": "त्रुटी आली आहे. कृपया पुन्हा प्रयत्न करा."
     }
   },
   "LanguageSwitch": {
@@ -234,9 +235,7 @@
         "validPhone": "फोन नंबर किमान 10 अंकी असावा",
         "email": "ईमेल",
         "emailError": "अवैध ईमेल पत्ता",
-        "emailRequired": "ईमेल आवश्यक आहे",
-        "verifyEmailFirst": "जतन करण्यापूर्वी कृपया तुमचा ईमेल सत्यापित करा.",
-        "noChanges": "जतन करण्यासाठी कोणतेही बदल नाहीत"
+        "emailRequired": "ईमेल आवश्यक आहे"
       }
     },
     "ChangePassword": {
@@ -476,11 +475,11 @@
       "skipButton": "आता वगळा"
     },
     "termsAndConditions": {
-    "acceptTerms": "मी सर्व स्वीकारतो",
-    "termsAndConditions": "अटी आणि शर्ती",
-    "privacyPolicy": "गोपनीयता धोरण",
-    "and": "आणि"
-  }
+      "acceptTerms": "मी सर्व स्वीकारतो",
+      "termsAndConditions": "अटी आणि शर्ती",
+      "privacyPolicy": "गोपनीयता धोरण",
+      "and": "आणि"
+    }
   },
   "LAB": {
     "COMMON": {},
