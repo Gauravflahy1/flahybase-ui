@@ -234,7 +234,9 @@
         "phoneRequired": "ଫୋନ୍ ନମ୍ବର ଆବଶ୍ୟକ",
         "email": "ଇମେଲ୍",
         "emailError": "ଅବୈଧ ଇମେଲ୍ ଠିକଣା",
-        "emailRequired": "ଇମେଲ୍ ଆବଶ୍ୟକ"
+        "emailRequired": "ଇମେଲ୍ ଆବଶ୍ୟକ",
+        "verifyEmailFirst": "ସଂରକ୍ଷଣ କରିବା ପୂର୍ବରୁ ଦୟାକରି ଆପଣଙ୍କର ଇମେଲ୍ ପ୍ରମାଣୀକରଣ କରନ୍ତୁ।",
+        "noChanges": "ସଂରକ୍ଷଣ କରିବାକୁ କouଣସି ପରିବର୍ତ୍ତନ ନାହିଁ"
       }
     },
     "ChangePassword": {

@@ -2,16 +2,20 @@
 
 import fetchWrapper from "@/api/fetchWrapper";
 import { getServerCookie } from "./setEncryptedCookie";
+import { getCookieInClient } from "@/utils/functions/getCookieInClient";
+import { defaultLocale } from "@/utils/constants";
 
 export async function login(email, password, userType = "admin") {
   const loginUrl = `/api/auth/${userType}/login`;
   const deviceToken = (await getServerCookie("deviceToken")) || null;
+  const locale = getCookieInClient('NEXT_LOCALE') || defaultLocale
   try {
     const response = await fetchWrapper(loginUrl, {
       method: "POST",
-      body: JSON.stringify({ email, password, userType }),
+      body: JSON.stringify({ email, password, user_type:userType }),
       headers: {
         "Content-Type": "application/json",
+        "Accept-Language":  locale, 
         "device-token": deviceToken || "",
       },
     });

@@ -51,7 +51,7 @@ export default function ProfileMenuLandingPage({ onLogout }) {
           <div className="flex bg-white justify-between items-center rounded-xl w-full">
             <div className="flex items-center gap-3 ">
               <span className="text-base font-bold min-w-10 w-10 h-10 rounded-full flex justify-center items-center bg-[#75BAD8] text-white leading-7">
-                {getFirstLetter(user?.name)}
+                {getFirstLetter(user?.name || user?.first_name)}
               </span>
             </div>
             <Image

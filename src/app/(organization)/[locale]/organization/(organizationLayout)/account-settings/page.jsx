@@ -14,6 +14,7 @@ import ChangePassword from "@/components/shared/ChangePassword";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 import AccountSettingNavTabs from "@/components/shared/AccountSettingNavTabs";
 import TwoFactorAuthSetings from "@/components/shared/TwoFactorAuthSetings";
+import { getValidPayload } from "@/utils";
 
 export default function AccountSettings() {
   const t = useTranslations("AdminAccountSettings");
@@ -24,7 +25,7 @@ export default function AccountSettings() {
 
   // user profile Validation
   const profileValidationSchema = Yup.object().shape({
-    first_name: Yup.string()
+    name: Yup.string()
       .matches(noSpacesRegex, t("Profile.form.nameError"))
       .required(t("Profile.form.nameRequired")),
     contact: Yup.string()
@@ -58,19 +59,14 @@ export default function AccountSettings() {
   // Formik instances
   const profileFormik = useFormik({
     initialValues: {
-      first_name: userData?.name ?? "",
+      name: userData?.name ?? "",
       contact: userData?.contact ?? "",
       email: userData?.email ?? "",
     },
     enableReinitialize: true,
     validationSchema: profileValidationSchema,
     onSubmit: async (values) => {
-      const changedValues = Object.keys(values).reduce((acc, key) => {
-        if (values[key] !== userData[key]) {
-          acc[key] = values[key];
-        }
-        return acc;
-      }, {});
+      const changedValues = getValidPayload(values);
 
       updateUserDetails(changedValues);
     },
@@ -80,7 +76,7 @@ export default function AccountSettings() {
     setIsLoading(true);
     try {
       const response = await fetchWrapper(
-        `${adminApiRoutes.userUpdate}/${userData.id}`,
+        `/api/lab/${userData.id}`,
         {
           method: "PUT",
           body: JSON.stringify(values),
@@ -113,14 +109,15 @@ export default function AccountSettings() {
               className="grid grid-cols-1 md:grid-cols-2 gap-6"
             >
               <InputField
-                name="first_name"
+                name="name"
                 label={t("Profile.form.name")}
                 type="text"
                 placeholder="Name"
-                value={profileFormik.values.first_name}
+                value={profileFormik.values.name}
                 onChange={profileFormik.handleChange}
                 onBlur={profileFormik.handleBlur}
-                disabled={userData?.name}
+                error={profileFormik.errors.name}
+                touched={profileFormik.touched.name}
               />
               <InputField
                 name="contact"
@@ -130,6 +127,8 @@ export default function AccountSettings() {
                 value={profileFormik.values.contact}
                 onChange={profileFormik.handleChange}
                 onBlur={profileFormik.handleBlur}
+                error={profileFormik.errors.contact}
+                touched={profileFormik.touched.contact}
               />
               <InputField
                 name="email"
@@ -140,6 +139,8 @@ export default function AccountSettings() {
                 onChange={profileFormik.handleChange}
                 onBlur={profileFormik.handleBlur}
                 disabled={userData.email}
+                error={profileFormik.errors.email}
+                touched={profileFormik.touched.email}
               />
               <InputField
                 name="location"
@@ -149,6 +150,8 @@ export default function AccountSettings() {
                 value={profileFormik.values.location}
                 onChange={profileFormik.handleChange}
                 onBlur={profileFormik.handleBlur}
+                error={profileFormik.errors.location}
+                touched={profileFormik.touched.location}
               />
               <div className="md:col-span-2 flex justify-end">
                 <button

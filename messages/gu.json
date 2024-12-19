@@ -472,6 +472,12 @@
       "confirmPasswordRequired": "પાસવર્ડની પુષ્ટિ જરૂરી છે",
       "saveButton": "સાચવો",
       "skipButton": "હવે માટે છોડી દો"
+    },
+    "termsAndConditions": {
+      "acceptTerms": "હું બધા સ્વીકારું છું",
+      "termsAndConditions": "નિયમો અને શરતો",
+      "privacyPolicy": "ગોપનીયતા નીતિ",
+      "and": "અને"
     }
   },
   "LAB": {

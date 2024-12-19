@@ -19,8 +19,9 @@ import { patientApiRoutes } from "@/api/apiRoutes";
 import * as Yup from "yup";
 import { useFormik } from "formik";
 import InputField from "@/ui/form/InputField";
-import { noSpacesRegex } from "@/utils/regex";
-import { todayDate, toLowerCase } from "@/utils";
+import { isValidNumber, noSpacesRegex } from "@/utils/regex";
+import { getValidPayload, todayDate, toLowerCase } from "@/utils";
+import Select from "@/ui/form/Select";
 
 export default function Signup() {
   // hooks
@@ -35,6 +36,10 @@ export default function Signup() {
   const [acceptTerms, setAcceptTerms] = useState("");
   const loggedInUser = JSON.parse(getCookieInClient("user"));
   const reportId = getCookieInClient(localstorageKeys.loginUserId);
+  const translatedGenderOptions = gender.map((option) => ({
+    ...option,
+    label: optionsT(`form.genderOptions.${option.value}`),
+  }));
 
   const validationSchema = Yup.object({
     firstName: Yup.string()
@@ -139,17 +144,17 @@ export default function Signup() {
         }
         await fetchWrapper(patientApiRoutes.verifyContact, {
           method: "POST",
-          body: JSON.stringify({
-            contact: formik.values.phoneNumber,
-            report_id: reportId,
-          }),
+          body: JSON.stringify(getValidPayload
+            ({
+              contact: formik.values.phoneNumber,
+              report_id: reportId,
+            })),
         }).then((res) => {
           if (res.errors) {
             toast.error(res.errors[0].message);
             setError(res.errors[0].message);
             return;
           }
-
           setOtpSentStatus(res.message);
           setOtp(true);
         });
@@ -223,10 +228,10 @@ export default function Signup() {
               onBlur={formik.handleBlur}
               error={formik.errors.firstName}
               touched={formik.touched.firstName}
-              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.firstName && formik.errors.firstName
-                  ? "border-red-500"
-                  : "border-gray-300"
-                } `}
+              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${(formik.touched.firstName && formik.errors.firstName)
+                ? "border-red-500"
+                : "border-gray-300"
+                }`}
             />
           </div>
 
@@ -244,8 +249,8 @@ export default function Signup() {
               error={formik.errors.middleName}
               touched={formik.touched.middleName}
               className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.middleName && formik.errors.middleName
-                  ? "border-red-500"
-                  : "border-gray-300"
+                ? "border-red-500"
+                : "border-gray-300"
                 } `}
             />
           </div>
@@ -264,8 +269,8 @@ export default function Signup() {
               error={formik.errors.lastName}
               touched={formik.touched.lastName}
               className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.lastName && formik.errors.lastName
-                  ? "border-red-500"
-                  : "border-gray-300"
+                ? "border-red-500"
+                : "border-gray-300"
                 } `}
             />
           </div>
@@ -282,8 +287,8 @@ export default function Signup() {
               touched={formik.touched.email}
               disabled={loggedInUser?.email ? true : false}
               className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.email && formik.errors.email
-                  ? "border-red-500 "
-                  : "border-gray-300"
+                ? "border-red-500 "
+                : "border-gray-300"
                 } ${loggedInUser?.email && "cursor-not-allowed"} `}
             />
           </div>
@@ -306,6 +311,11 @@ export default function Signup() {
                 value={formik.values.phoneNumber}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
+                onInput={(e) => {
+                  e.target.value = e.target.value
+                    .replace(isValidNumber, "")
+                    .slice(0, 10);
+                }}
                 error={formik.errors.phoneNumber}
                 touched={formik.touched.phoneNumber}
                 disabled={loggedInUser?.contact ? true : false}
@@ -350,8 +360,8 @@ export default function Signup() {
               error={formik.errors.dob}
               touched={formik.touched.dob}
               className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.dob && formik.errors.dob
-                  ? "border-red-500"
-                  : "border-gray-300"
+                ? "border-red-500"
+                : "border-gray-300"
                 } `}
             />
           </div>
@@ -369,8 +379,8 @@ export default function Signup() {
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
               className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.errors.otp && formik.touched.phoneNumber
-                  ? "border-red-500"
-                  : "border-gray-300"
+                ? "border-red-500"
+                : "border-gray-300"
                 } `}
             />
             {formik.errors.otp && formik.touched.phoneNumber && (
@@ -380,36 +390,14 @@ export default function Signup() {
             )}
           </div>
           <div className="w-full sm:w-1/2">
-            <label
-              htmlFor="gender"
-              className="block text-sm font-medium text-lightBlack pb-2"
-            >
-              {t("AdminPatients.AdminPatientsTableColumns.gender")}
-            </label>
-            <select
-              id="gender"
+            <Select
               name="gender"
+              label={optionsT("form.labels.gender")}
+              options={translatedGenderOptions}
               value={formik.values.gender}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              className={`h-[42px] border text-lightBlack   rounded-md  py-[10px] px-3 w-full focus:outline-none text-sm  bg-white ${formik.touched.dob && formik.errors.dob
-                  ? "border-red-500"
-                  : "border-inputBorder"
-                }  `}
-            >
-              {gender.map((item, index) => {
-                return (
-                  <option
-                    className="display-style"
-                    key={`gender-${index}`}
-                    value={item.value}
-                  >
-                    {optionsT(`form.genderOptions.${item.label.toLowerCase()}`)}
-                  </option>
-                );
-              })}
-            </select>
-
+            />
             {formik.touched.gender && formik.errors.gender && (
               <p className={`text-sm text-red-500 mt-1 `}>
                 {formik.errors.gender}

@@ -234,7 +234,9 @@
         "validPhone": "फोन नंबर किमान 10 अंकी असावा",
         "email": "ईमेल",
         "emailError": "अवैध ईमेल पत्ता",
-        "emailRequired": "ईमेल आवश्यक आहे"
+        "emailRequired": "ईमेल आवश्यक आहे",
+        "verifyEmailFirst": "जतन करण्यापूर्वी कृपया तुमचा ईमेल सत्यापित करा.",
+        "noChanges": "जतन करण्यासाठी कोणतेही बदल नाहीत"
       }
     },
     "ChangePassword": {

@@ -234,7 +234,9 @@
         "phoneRequired": "Phone is required",
         "email": "Email",
         "emailError": "Invalid email address",
-        "emailRequired": "Email is required"
+        "emailRequired": "Email is required",
+        "verifyEmailFirst": "Please verify your email before saving.",
+        "noChanges":"There are no changes to save"
       }
     },
     "ChangePassword": {

@@ -234,7 +234,9 @@
         "phoneRequired": "ਫੋਨ ਲੋੜੀਂਦਾ ਹੈ",
         "email": "ਈਮੇਲ",
         "emailError": "ਗਲਤ ਈਮੇਲ ਐਡਰਸ",
-        "emailRequired": "ਈਮੇਲ ਲੋੜੀਂਦਾ ਹੈ"
+        "emailRequired": "ਈਮੇਲ ਲੋੜੀਂਦਾ ਹੈ",
+        "verifyEmailFirst": "ਸੰਭਾਲਣ ਤੋਂ ਪਹਿਲਾਂ ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੀ ਈਮੇਲ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।",
+        "noChanges": "ਸੰਭਾਲਣ ਲਈ ਕੋਈ ਬਦਲਾਅ ਨਹੀਂ ਹੈ"
       }
     },
     "ChangePassword": {
