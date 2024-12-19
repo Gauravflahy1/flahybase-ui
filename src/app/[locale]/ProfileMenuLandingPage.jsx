@@ -19,10 +19,7 @@ export default function ProfileMenuLandingPage({ onLogout }) {
 
   const toggleMenu = () => setIsOpen((prev) => !prev);
 
-  const handleCreateAccount = () => {
-    setIsRestrictedOpen(true)
-    // router.push(patientRoutes.setDetails) TODO
-  }
+  const handleCreateAccount = () => router.push(patientRoutes.setDetails)
 
   const handleClickOutside = (event) => {
     if (menuRef.current && !menuRef.current.contains(event.target)) {

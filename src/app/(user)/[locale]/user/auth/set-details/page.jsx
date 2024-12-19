@@ -210,6 +210,8 @@ export default function Signup() {
     }
   };
 
+  const handleTermsAndConditions = (link)=> window.open(link, '_blank'); 
+
   return (
     <div>
       <p className="text-sm text-textGray mb-6 ">
@@ -416,13 +418,13 @@ export default function Signup() {
           />
           <label htmlFor="terms" className="text-sm text-[#818995]">
             {t("patientModule.termsAndConditions.acceptTerms")}{" "}
-            <a href={`${publicRoutes.terms}`} className="text-primary">
+            <span onClick={()=> handleTermsAndConditions(publicRoutes.terms)} className="text-primary cursor-pointer">
               {t("patientModule.termsAndConditions.termsAndConditions")}
-            </a>{" "}
+            </span>{" "}
             {t("patientModule.termsAndConditions.and")}{" "}
-            <a href={publicRoutes.privacy} className="text-primary">
+            <span onClick={()=> handleTermsAndConditions(publicRoutes.privacy)} className="text-primary cursor-pointer">
               {t("patientModule.termsAndConditions.privacyPolicy")}
-            </a>
+            </span>
             .
           </label>
         </div>

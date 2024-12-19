@@ -15,12 +15,14 @@ import { adminRoutes } from "@/utils/routes";
 import { isValidNumber, noSpacesRegex } from "@/utils/regex";
 import InputField from "@/ui/form/InputField";
 import { toLowerCase } from "@/utils";
+import { addPatientValidationSchema } from "@/utils/validationSchemas/add-patient-schema";
 const AddNewPatient = () => {
   const t = useTranslations("adminAddNewPatient");
   const responseTranslation = useTranslations("responses");
   const router = useRouter();
   const [roles, setRoles] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
+  const validationSchema = addPatientValidationSchema(t)
 
   useEffect(() => {
     getRoles();
@@ -35,28 +37,6 @@ const AddNewPatient = () => {
       toast.error(error || `${responseT("error.catchError")}`);
     }
   };
-
-  const validationSchema = Yup.object({
-    first_name: Yup.string()
-      .max(50, t("validationMessages.max.firstName"))
-      .matches(noSpacesRegex, t("validationMessages.invalid.firstName"))
-      .required(t("validationMessages.required.firstName")),
-    last_name: Yup.string()
-      .matches(noSpacesRegex, t("validationMessages.invalid.lastName"))
-      .required(t("validationMessages.required.lastName")),
-    email: Yup.string()
-      .trim()
-      .transform((value) => value && value.toLowerCase())
-      .email(t("validationMessages.invalid.email"))
-      .required(t("validationMessages.required.email")),
-    contact: Yup.string()
-      .matches(/^\d{10}$/, t("validationMessages.invalid.phone"))
-      .required(t("validationMessages.required.phone")),
-    date_of_birth: Yup.date()
-      .max(new Date(), `${t("validationMessages.invalid.dob")}`)
-      .required(t("validationMessages.required.dob")),
-    gender: Yup.string().required(t("validationMessages.required.gender")),
-  });
 
   const addPatient = async (values) => {
     setIsLoading(true);

@@ -18,7 +18,6 @@ import ChangePassword from "@/components/shared/ChangePassword";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 import AccountSettingNavTabs from "@/components/shared/AccountSettingNavTabs";
 import {
-  deleteCookieInClient,
   getCookieInClient,
 } from "@/utils/functions/getCookieInClient";
 import { isValidNumber } from "@/utils/regex";

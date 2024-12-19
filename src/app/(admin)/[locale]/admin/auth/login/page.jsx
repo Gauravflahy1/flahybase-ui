@@ -20,6 +20,7 @@ import { useAppContext } from "@/context";
 import { localstorageKeys } from "@/utils/constants";
 import FullScreenLoader from "@/components/shared/FullScreenLoader";
 import { toLowerCase } from "@/utils";
+import { loginValidationSchema } from "@/utils/validationSchemas/login-schema";
 
 export default function LoginPage() {
   const t = useTranslations("AdminLogin");
@@ -28,25 +29,12 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
   const { setAuthData } = useAppContext();
   const [imageLoaded, setImageLoaded] = useState(false);
+  const validationSchema = loginValidationSchema(t)
 
   useEffect(() => {
     setImageLoaded(true);
   }, [imageLoaded]);
 
-  const validationSchema = Yup.object({
-    email: Yup.string()
-      .trim()
-      .email(t("validations.email.invalid"))
-      .required(t("validations.email.required")),
-    password: Yup.string()
-      .test(
-        "no-trimmed-spaces",
-        t("validations.password.incorrectpassword"),
-        (value) => value === value?.trim()
-      )
-      .min(6, t("validations.password.incorrectpassword"))
-      .required(t("validations.password.required")),
-  });
 
   const router = useRouter();
   const formik = useFormik({
