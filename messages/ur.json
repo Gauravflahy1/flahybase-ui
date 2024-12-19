@@ -79,7 +79,8 @@
       "failedDelete": "حذف کرنے میں ناکامی",
       "catchError": "درخواست کے دوران خرابی:",
       "formatNotSupported": "فائل فارمیٹ معاون نہیں ہے۔",
-      "fileSizeExceeds": "فائل کا سائز {imageMaxSize} MB سے زیادہ ہے۔ براہ کرم ایک چھوٹی فائل اپلوڈ کریں۔"
+      "fileSizeExceeds": "فائل کا سائز {imageMaxSize} MB سے زیادہ ہے۔ براہ کرم ایک چھوٹی فائل اپلوڈ کریں۔",
+      "tryAgain": "ایک خرابی پیش آگئی۔ براہ کرم دوبارہ کوشش کریں۔"
     }
   },
   "LanguageSwitch": {
@@ -234,9 +235,7 @@
         "phoneRequired": "فون نمبر ضروری ہے",
         "email": "ای میل",
         "emailError": "غلط ای میل ایڈریس",
-        "emailRequired": "ای میل ضروری ہے",
-        "verifyEmailFirst": "محفوظ کرنے سے پہلے براہ کرم اپنا ای میل تصدیق کریں۔",
-        "noChanges": "محفوظ کرنے کے لیے کوئی تبدیلیاں نہیں ہیں"
+        "emailRequired": "ای میل ضروری ہے"
       }
     },
     "ChangePassword": {
@@ -476,11 +475,11 @@
       "skipButton": "ابھی چھوڑ دیں"
     },
     "termsAndConditions": {
-    "acceptTerms": "میں سب قبول کرتا ہوں",
-    "termsAndConditions": "شرائط و ضوابط",
-    "privacyPolicy": "رازداری کی پالیسی",
-    "and": "اور"
-  }
+      "acceptTerms": "میں سب قبول کرتا ہوں",
+      "termsAndConditions": "شرائط و ضوابط",
+      "privacyPolicy": "رازداری کی پالیسی",
+      "and": "اور"
+    }
   },
   "LAB": {
     "COMMON": {},

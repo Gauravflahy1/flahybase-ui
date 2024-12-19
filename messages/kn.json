@@ -79,7 +79,8 @@
       "failedDelete": "ಅಳಿಸಲು ವಿಫಲವಾಗಿದೆ.",
       "catchError": "ಅನುರೋಧದಲ್ಲಿ ದೋಷ:",
       "formatNotSupported": "ಫೈಲ್ ಫಾರ್ಮಾಟ್ ಬೆಂಬಲಿಸಲಾಗುವುದಿಲ್ಲ.",
-      "fileSizeExceeds": "ಫೈಲ್ ಗಾತ್ರ {imageMaxSize} MB ಗಿಂತ ಹೆಚ್ಚು. ದಯವಿಟ್ಟು ಸಣ್ಣ ಫೈಲ್ ಅಪ್ಲೋಡ್ ಮಾಡಿ."
+      "fileSizeExceeds": "ಫೈಲ್ ಗಾತ್ರ {imageMaxSize} MB ಗಿಂತ ಹೆಚ್ಚು. ದಯವಿಟ್ಟು ಸಣ್ಣ ಫೈಲ್ ಅಪ್ಲೋಡ್ ಮಾಡಿ.",
+      "tryAgain": "ತಪ್ಪು ಸಂಭವಿಸಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
     }
   },
   "LanguageSwitch": {
@@ -234,9 +235,7 @@
         "phoneRequired": "ಫೋನ್ ಅಗತ್ಯವಿದೆ",
         "email": "ಇಮೇಲ್",
         "emailError": "ಅಮಾನ್ಯ ಇಮೇಲ್ ವಿಳಾಸ",
-        "emailRequired": "ಇಮೇಲ್ ಅಗತ್ಯವಿದೆ",
-        "verifyEmailFirst": "ಉಳಿಸುವ ಮೊದಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ ಇಮೇಲ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ.",
-        "noChanges": "ಉಳಿಸಲು ಬದಲಾವಣೆಗಳಿಲ್ಲ"
+        "emailRequired": "ಇಮೇಲ್ ಅಗತ್ಯವಿದೆ"
       }
     },
     "ChangePassword": {
@@ -476,11 +475,11 @@
       "skipButton": "ಈಗ ಬೇಡ"
     },
     "termsAndConditions": {
-    "acceptTerms": "ನಾನು ಎಲ್ಲಾ ಒಪ್ಪುತ್ತೇನೆ",
-    "termsAndConditions": "ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳು",
-    "privacyPolicy": "ಗೋಪನೀಯತಾ ನೀತಿ",
-    "and": "ಮತ್ತು"
-  }
+      "acceptTerms": "ನಾನು ಎಲ್ಲಾ ಒಪ್ಪುತ್ತೇನೆ",
+      "termsAndConditions": "ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳು",
+      "privacyPolicy": "ಗೋಪನೀಯತಾ ನೀತಿ",
+      "and": "ಮತ್ತು"
+    }
   },
   "LAB": {
     "COMMON": {},
