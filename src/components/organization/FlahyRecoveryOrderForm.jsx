@@ -45,7 +45,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
         const data = await fetchWrapper(adminApiRoutes.getCancerType);
         setCancerTypes(data?.data || []); // Handle undefined `data`
       } catch (error) {
-        toast.error(error?.message || `${responseT("tryAgain")}`);
+        toast.error(error?.message);
       }
     };
     fetchCancerTypes();
