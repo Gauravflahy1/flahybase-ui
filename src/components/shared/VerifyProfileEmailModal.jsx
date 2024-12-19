@@ -37,7 +37,7 @@ const VerifyProfileEmailModal = ({ show, onClose, handleOtpChange, handleVerifyO
 
                 {/* Resend Otp */}
                 <p className="mt-4 text-sm text-gray-500 text-center">
-                    Didn't receive the OTP?{" "}
+                    Didn&apos;t receive the OTP?
                     <span
                         onClick={handleSendOtp}
                         className="text-primary cursor-pointer hover:underline"
