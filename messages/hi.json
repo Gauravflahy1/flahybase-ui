@@ -474,7 +474,13 @@
       "confirmPasswordRequired": "पासवर्ड की पुष्टि आवश्यक है",
       "saveButton": "सहेजें",
       "skipButton": "अभी के लिए छोड़ें"
-    }
+    },
+    "termsAndConditions": {
+    "acceptTerms": "मैं सभी को स्वीकार करता हूँ",
+    "termsAndConditions": "नियम और शर्तें",
+    "privacyPolicy": "गोपनीयता नीति",
+    "and": "और"
+  }
   },
   "LAB": {
     "COMMON": {},

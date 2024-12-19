@@ -474,7 +474,13 @@
       "confirmPasswordRequired": "ಪಾಸ್ವರ್ಡ್ ದೃಢೀಕರಣ ಅಗತ್ಯವಿದೆ",
       "saveButton": "ಉಳಿಸು",
       "skipButton": "ಈಗ ಬೇಡ"
-    }
+    },
+    "termsAndConditions": {
+    "acceptTerms": "ನಾನು ಎಲ್ಲಾ ಒಪ್ಪುತ್ತೇನೆ",
+    "termsAndConditions": "ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳು",
+    "privacyPolicy": "ಗೋಪನೀಯತಾ ನೀತಿ",
+    "and": "ಮತ್ತು"
+  }
   },
   "LAB": {
     "COMMON": {},

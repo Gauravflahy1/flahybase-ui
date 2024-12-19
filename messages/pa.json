@@ -475,7 +475,13 @@
       "confirmPasswordRequired": "ਪਾਸਵਰਡ ਦੀ ਪੁਸ਼ਟੀ ਲੋੜੀਂਦੀ ਹੈ",
       "saveButton": "ਸੰਭਾਲੋ",
       "skipButton": "ਅਜੇ ਲਈ ਛੱਡੋ"
-    }
+    },
+    "termsAndConditions": {
+    "acceptTerms": "ਮੈਂ ਸਭ ਕੁਝ ਸਵੀਕਾਰਦਾ ਹਾਂ",
+    "termsAndConditions": "ਸ਼ਰਤਾਂ ਅਤੇ ਨੀਤੀਆਂ",
+    "privacyPolicy": "ਗੋਪਨੀਯਤਾ ਨੀਤੀ",
+    "and": "ਅਤੇ"
+  }
   },
   "LAB": {
     "COMMON": {},

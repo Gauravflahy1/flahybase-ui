@@ -474,7 +474,13 @@
       "confirmPasswordRequired": "ପାସୱାର୍ଡ ନିଶ୍ଚିତ କରିବା ଆବଶ୍ୟକ",
       "saveButton": "ସେଭ୍ କରନ୍ତୁ",
       "skipButton": "ଏବେ ପାଇଁ ଛାଡ଼ନ୍ତୁ"
-    }
+    },
+    "termsAndConditions": {
+    "acceptTerms": "ମୁଁ ସବୁ ଗ୍ରହଣ କରୁଛି",
+    "termsAndConditions": "ସର୍ତ୍ତ ଏବଂ ନୀତିଗୁଡ଼ିକ",
+    "privacyPolicy": "ଗୋପନୀୟତା ନୀତି",
+    "and": "ଏବଂ"
+  }
   },
   "LAB": {
     "COMMON": {},

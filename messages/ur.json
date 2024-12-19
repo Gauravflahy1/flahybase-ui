@@ -474,7 +474,13 @@
       "confirmPasswordRequired": "پاس ورڈ کی تصدیق ضروری ہے",
       "saveButton": "محفوظ کریں",
       "skipButton": "ابھی چھوڑ دیں"
-    }
+    },
+    "termsAndConditions": {
+    "acceptTerms": "میں سب قبول کرتا ہوں",
+    "termsAndConditions": "شرائط و ضوابط",
+    "privacyPolicy": "رازداری کی پالیسی",
+    "and": "اور"
+  }
   },
   "LAB": {
     "COMMON": {},

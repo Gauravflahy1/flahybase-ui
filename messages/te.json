@@ -474,7 +474,13 @@
       "confirmPasswordRequired": "పాస్వర్డ్ నిర్ధారణ అవసరం",
       "saveButton": "సేవ్ చేయండి",
       "skipButton": "ఇప్పుడు తప్పించండి"
-    }
+    },
+    "termsAndConditions": {
+    "acceptTerms": "నేను అన్నీ అంగీకరిస్తున్నాను",
+    "termsAndConditions": "నియమాలు మరియు షరతులు",
+    "privacyPolicy": "గోప్యతా విధానం",
+    "and": "మరియు"
+  }
   },
   "LAB": {
     "COMMON": {},

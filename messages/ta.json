@@ -474,6 +474,12 @@
       "confirmPasswordRequired": "கடவுச்சொல் உறுதிப்படுத்தல் தேவை",
       "saveButton": "சேமிக்கவும்",
       "skipButton": "இப்போதிருப்பட்டம்"
+    },
+    "termsAndConditions": {
+      "acceptTerms": "நான் அனைத்தையும் ஏற்கிறேன்",
+      "termsAndConditions": "விதிமுறைகள் மற்றும் நிபந்தனைகள்",
+      "privacyPolicy": "தனியுரிமைக் கொள்கை",
+      "and": "மற்றும்"
     }
   },
   "LAB": {

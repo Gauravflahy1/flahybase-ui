@@ -474,6 +474,12 @@
       "confirmPasswordRequired": "പാസ്വേഡ് സ്ഥിരീകരിക്കൽ ആവശ്യമാണ്",
       "saveButton": "സംരക്ഷിക്കുക",
       "skipButton": "ഇപ്പോൾ ഒഴിവാക്കുക"
+    },
+    "termsAndConditions": {
+      "acceptTerms": "ഞാൻ എല്ലാം സ്വീകരിക്കുന്നു",
+      "termsAndConditions": "നിബന്ധനകളും വ്യവസ്ഥകളും",
+      "privacyPolicy": "സ്വകാര്യതാനയം",
+      "and": "കൂടാതെ"
     }
   },
   "LAB": {
