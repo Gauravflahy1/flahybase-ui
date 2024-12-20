@@ -1,6 +1,9 @@
 "use client";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 import React from "react";
+import Heading from "./heading";
+import SectionWrapper from "./section-wrapper";
+import Introduction from "./introduction";
 
 const page = () => {
   return (
@@ -18,11 +21,12 @@ const page = () => {
               Effective Date: <strong>{new Date().getFullYear()}</strong>
             </p>
           </header>
+          <SectionWrapper>
+            <Introduction />
+          </SectionWrapper>
 
-          <section className="mb-8">
-            <h2 className="text-2xl font-semibold text-gray-800 mb-3">
-              1. Introduction
-            </h2>
+          {/* <section className="mb-8">
+            <Heading title="hfjsd" />
             <p className="text-gray-700 leading-relaxed">
               At{" "}
               <a href={"/"}>
@@ -113,21 +117,19 @@ const page = () => {
               be reflected on this page, and major updates will be communicated
               to you directly.
             </p>
-          </section>
+          </section> */}
 
           <footer className="mt-8">
             <p className="text-gray-600 text-sm">
               If you have any questions or concerns, please contact us at{" "}
               <a
-                href={`mailto:${
-                  process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL ||
+                href={`mailto:${process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL ||
                   "contact@flahybase.com"
-                }`}
+                  }`}
               >
-                <strong className="text-primary">{`${
-                  process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL ||
+                <strong className="text-primary">{`${process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL ||
                   "contact@flahybase.com"
-                }`}</strong>
+                  }`}</strong>
               </a>{" "}
               .
             </p>
