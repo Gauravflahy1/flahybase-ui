@@ -25,6 +25,28 @@ export default function DashboardPage() {
     totalPatients: 0,
   });
 
+  const fetchDashboard = useCallback(async () => {
+    setLoading(true);
+    try {
+      const response = await fetchWrapper(`/api/lab/dashboard`);
+      if (response?.errors) {
+        toast.error(response?.errors?.[0]?.message || error.message || `${responseT("tryAgain")}`);
+        return;
+      }
+      setDashboardData({
+        todaySample: response.todaySample || 0,
+        totalReports: response.totalReports || 0,
+        totalPatients: response.totalPatients || 0,
+      });
+      setReadyReportsData(response?.latestReports || []);
+      setPendingReportsData(response?.latestSample || []);
+    } catch (error) {
+      toast.error(error?.errors?.[0]?.message || error.message || `${responseT("tryAgain")}`);
+    } finally {
+      setLoading(false);
+    }
+  }, [responseT]);
+
   useEffect(() => {
     fetchDashboard();
   }, [fetchDashboard]);
@@ -84,27 +106,6 @@ export default function DashboardPage() {
     },
   ];
 
-  const fetchDashboard = useCallback(async () => {
-    setLoading(true);
-    try {
-      const response = await fetchWrapper(`/api/lab/dashboard`);
-      if (response?.errors) {
-        toast.error(response?.errors?.[0]?.message || error.message || `${responseT("tryAgain")}`);
-        return;
-      }
-      setDashboardData({
-        todaySample: response.todaySample || 0,
-        totalReports: response.totalReports || 0,
-        totalPatients: response.totalPatients || 0,
-      });
-      setReadyReportsData(response?.latestReports || []);
-      setPendingReportsData(response?.latestSample || []);
-    } catch (error) {
-      toast.error(error?.errors?.[0]?.message || error.message || `${responseT("tryAgain")}`);
-    } finally {
-      setLoading(false);
-    }
-  }, [responseT]);
 
 
   const handleDownloadReport = async (path) => {

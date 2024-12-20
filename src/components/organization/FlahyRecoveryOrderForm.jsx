@@ -28,7 +28,6 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
   const t = useTranslations("LAB.ADD_FLAHY_RECOVERY_ORDER");
   const responseT = useTranslations("responses.error");
   const uploadT = useTranslations("adminUploadReportForm");
-  const adminT = useTranslations("adminAddNewPartner");
   const formT = useTranslations("adminAddNewPatient");
   const router = useRouter();
   const pathname = usePathname();
@@ -74,7 +73,6 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
       contact: Yup.string()
         .matches(/^\d{10}$/, `${uploadT("validation.contact.valid")}`)
         .required(`${uploadT("validation.contact.valid")}`),
-      dob: Yup.date().max(new Date(), adminT("adminAddNewPatient.validationMessages.invalid.dob")), // Ensure the date is not in the future
     }),
     onSubmit: async (values) => {
       try {
