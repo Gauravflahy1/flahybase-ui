@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
@@ -92,19 +92,9 @@ export default function FlahyRecoveryReports() {
     },
   ];
 
-  useEffect(() => {
-    setTimeout(() => {
-      fetchReports();
-    }, 500);
-  }, [pageIndex, searchTerm, pageSize, selectedFilter]);
-
-  //functions
-
-  // function to fecth all reports
-  const fetchReports = async () => {
+  const fetchReports = useCallback(async () => {
     setLoading(true);
     try {
-      // Parse selectedFilter to get the start and end dates
       const { start, end } = JSON.parse(selectedFilter);
       const response = await fetchWrapper(
         `${patientApiRoutes.reportList}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}`
@@ -119,7 +109,15 @@ export default function FlahyRecoveryReports() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [selectedFilter, pageIndex, pageSize, searchTerm, responseT]);
+
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      fetchReports();
+    }, 500);
+
+    return () => clearTimeout(timeoutId);
+  }, [fetchReports]);
 
   // handling filterd data for searching
   const filteredData = (reportList ?? []).filter((item) =>

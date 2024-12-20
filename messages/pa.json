@@ -84,7 +84,9 @@
     }
   },
   "LanguageSwitch": {
-    "name": "ਭਾਸ਼ਾ"
+    "name": "ਭਾਸ਼ਾ",
+    "title": "ਭਾਸ਼ਾ ਚੁਣੋ",
+    "proceed": "ਅੱਗੇ ਵਧੋ"
   },
   "Header": {
     "orderText": "ਫਲਾਹੀ ਰੀਕਵਰੀ ਆਰਡਰ",
@@ -416,6 +418,7 @@
     "message": "ਕੀ ਤੁਸੀਂ ਸਚਮੁੱਚ {name} ਨੂੰ ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ? ਇਹ ਕਾਰਵਾਈ ਵਾਪਸ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ।"
   },
   "patientModule": {
+    "continueProfile": "ਪ੍ਰੋਫਾਈਲ ਜਾਰੀ ਰੱਖੋ",
     "download": "ਡਾਊਨਲੋਡ ਕਰੋ",
     "delete": "ਮਿਟਾਓ",
     "clickToCapture": "ਰਿਪੋਰਟ ਕੈਪਚਰ ਕਰਨ ਲਈ ਕਲਿੱਕ ਕਰੋ",

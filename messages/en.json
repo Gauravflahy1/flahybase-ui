@@ -84,7 +84,9 @@
     }
   },
   "LanguageSwitch": {
-    "name": "Language"
+    "name": "Language",
+    "title":"Select Language",
+    "proceed":"Proceed"
   },
   "Header": {
     "orderText": "FlahyRecovery Order",
@@ -418,6 +420,7 @@
     "message": "Do you really want to delete this {name}? This action cannot be undone."
   },
   "patientModule": {
+    "continueProfile":"Continue Profile",
     "download": "Download",
     "delete": "Delete",
     "clickToCapture": "Click to Capture Report",

@@ -210,6 +210,8 @@ export default function Signup() {
     }
   };
 
+  const handleTermsAndConditions = (link)=> window.open(link, '_blank'); 
+
   return (
     <div>
       <p className="text-sm text-textGray mb-6 ">
@@ -222,6 +224,7 @@ export default function Signup() {
               name="firstName"
               label={t("adminAddNewPatient.form.labels.firstName")}
               type="text"
+              maxLength={50}
               placeholder={t("adminAddNewPatient.form.placeholders.firstName")}
               value={formik.values.firstName}
               onChange={formik.handleChange}
@@ -242,6 +245,7 @@ export default function Signup() {
                 optional: "",
               })} ${t("adminAddNewPatient.form.labels.optional")}`}
               type="text"
+              maxLength={50}
               placeholder={t("adminAddNewPatient.form.placeholders.middleName")}
               value={formik.values.middleName}
               onChange={formik.handleChange}
@@ -262,6 +266,7 @@ export default function Signup() {
               name="lastName"
               label={t("adminAddNewPatient.form.labels.lastName")}
               type="text"
+              maxLength={50}
               placeholder={t("adminAddNewPatient.form.placeholders.lastName")}
               value={formik.values.lastName}
               onChange={formik.handleChange}
@@ -416,18 +421,18 @@ export default function Signup() {
           />
           <label htmlFor="terms" className="text-sm text-[#818995]">
             {t("patientModule.termsAndConditions.acceptTerms")}{" "}
-            <a href={`${publicRoutes.terms}`} className="text-primary">
+            <span onClick={()=> handleTermsAndConditions(publicRoutes.terms)} className="text-primary cursor-pointer">
               {t("patientModule.termsAndConditions.termsAndConditions")}
-            </a>{" "}
+            </span>{" "}
             {t("patientModule.termsAndConditions.and")}{" "}
-            <a href={publicRoutes.privacy} className="text-primary">
+            <span onClick={()=> handleTermsAndConditions(publicRoutes.privacy)} className="text-primary cursor-pointer">
               {t("patientModule.termsAndConditions.privacyPolicy")}
-            </a>
+            </span>
             .
           </label>
         </div>
         <PrimaryButton type={"submit"}>
-          {loading ? <CircularProgressLoader /> : "Continue Profile"}
+          {loading ? <CircularProgressLoader /> : `${t("patientModule.continueProfile")}`}
         </PrimaryButton>
       </form>{" "}
     </div>

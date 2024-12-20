@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
@@ -27,7 +27,7 @@ export default function DashboardPage() {
 
   useEffect(() => {
     fetchDashboard();
-  }, []);
+  }, [fetchDashboard]);
 
   const latestReadyReportsColumns = [
     {
@@ -84,7 +84,7 @@ export default function DashboardPage() {
     },
   ];
 
-  const fetchDashboard = async () => {
+  const fetchDashboard = useCallback(async () => {
     setLoading(true);
     try {
       const response = await fetchWrapper(`/api/lab/dashboard`);
@@ -96,15 +96,15 @@ export default function DashboardPage() {
         todaySample: response.todaySample || 0,
         totalReports: response.totalReports || 0,
         totalPatients: response.totalPatients || 0,
-      })
-      setReadyReportsData(response?.latestReports || [])
-      setPendingReportsData(response?.latestSample || [])
+      });
+      setReadyReportsData(response?.latestReports || []);
+      setPendingReportsData(response?.latestSample || []);
     } catch (error) {
       toast.error(error?.errors?.[0]?.message || error.message || `${responseT("tryAgain")}`);
     } finally {
       setLoading(false);
     }
-  };
+  }, [responseT]);
 
 
   const handleDownloadReport = async (path) => {

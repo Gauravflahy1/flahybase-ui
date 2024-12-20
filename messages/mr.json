@@ -84,7 +84,9 @@
     }
   },
   "LanguageSwitch": {
-    "name": "भाषा"
+    "name": "भाषा",
+    "title": "भाषा निवडा",
+    "proceed": "पुढे जा"
   },
   "Header": {
     "orderText": "फ्लाही रिकव्हरी ऑर्डर",
@@ -415,6 +417,7 @@
     "message": "तुम्ही हे {name} निश्चितपणे हटवू इच्छिता का? ही क्रिया मागे घेता येणार नाही."
   },
   "patientModule": {
+    "continueProfile": "प्रोफाइल सुरू ठेवा",
     "download": "डाउनलोड करा",
     "delete": "हटवा",
     "clickToCapture": "रिपोर्ट पकडण्यासाठी क्लिक करा",
