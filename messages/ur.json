@@ -84,7 +84,9 @@
     }
   },
   "LanguageSwitch": {
-    "name": "زبان"
+    "name": "زبان",
+    "title": "زبان منتخب کریں",
+    "proceed": "آگے بڑھیں"
   },
   "Header": {
     "orderText": "فلاہی ریکوری آرڈر",
@@ -415,6 +417,7 @@
     "message": "کیا آپ واقعی اس {name} کو حذف کرنا چاہتے ہیں؟ یہ کارروائی واپس نہیں کی جا سکتی۔"
   },
   "patientModule": {
+    "continueProfile": "پروفائل جاری رکھیں",
     "download": "ڈاؤن لوڈ",
     "delete": "حذف کریں",
     "clickToCapture": "رپورٹ لینے کے لیے کلک کریں",

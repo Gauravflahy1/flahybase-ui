@@ -7,6 +7,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useState, useRef, useEffect } from "react";
 import RestrictionForm from "./AccessRestricted";
+import LanguageSelector from "@/components/shared/components/LanguageSelect";
 
 export default function ProfileMenuLandingPage({ onLogout }) {
   const loggedInUser = getCookieInClient("auth_token");
@@ -14,16 +15,21 @@ export default function ProfileMenuLandingPage({ onLogout }) {
   const t = useTranslations("Header");
   const menuRef = useRef(null);
   const router = useRouter();
-  const [isOpen, setIsOpen] = useState(false);
-  const [isRestrictedOpen, setIsRestrictedOpen] = useState(false);
 
-  const toggleMenu = () => setIsOpen((prev) => !prev);
+  const [modalState, setModalState] = useState({
+    menuOpen: false,
+    languageOpen: false,
+    restrictedOpen: false,
+  });
 
-  const handleCreateAccount = () => router.push(patientRoutes.setDetails)
+  const toggleMenu = () =>
+    setModalState((prev) => ({ ...prev, menuOpen: !prev.menuOpen }));
+
+  const handleCreateAccount = () => router.push(patientRoutes.setDetails);
 
   const handleClickOutside = (event) => {
     if (menuRef.current && !menuRef.current.contains(event.target)) {
-      setIsOpen(false);
+      setModalState((prev) => ({ ...prev, menuOpen: false }));
     }
   };
 
@@ -40,28 +46,50 @@ export default function ProfileMenuLandingPage({ onLogout }) {
     <div>
       <div className="relative" ref={menuRef}>
         {loggedInUser ? (
-          <button
-            aria-label="Open profile menu"
-            onClick={toggleMenu}
-            className="rounded-full bg-white focus:outline-none h-[52px] w-[92px] border border-[#D8E8D4] p-[6px]"
-          >
-            <div className="flex bg-white justify-between items-center rounded-xl w-full">
-              <div className="flex items-center gap-3 ">
-                <span className="text-base font-bold min-w-10 w-10 h-10 rounded-full flex justify-center items-center bg-[#75BAD8] text-white leading-7">
-                  {getFirstLetter(user?.name)}
-                </span>
-              </div>
+          <div className="flex gap-4">
+            <button
+              onClick={() => setModalState((prev) => ({ ...prev, languageOpen: true }))}
+            >
               <Image
-                src={"/setting.svg"}
-                alt="settings"
-                width={22}
-                height={22}
-                className="w-[22px] h-[22px] rounded-lg overflow-hidden object-cover"
+                src={"/multiLangIcon.svg"}
+                alt="multiLang"
+                width={35}
+                height={35}
               />
-            </div>
-          </button>
+            </button>
+            <button
+              aria-label="Open profile menu"
+              onClick={toggleMenu}
+              className="rounded-full bg-white focus:outline-none h-[52px] w-[92px] border border-[#D8E8D4] p-[6px]"
+            >
+              <div className="flex bg-white justify-between items-center rounded-xl w-full">
+                <div className="flex items-center gap-3 ">
+                  <span className="text-base font-bold min-w-10 w-10 h-10 rounded-full flex justify-center items-center bg-[#75BAD8] text-white leading-7">
+                    {getFirstLetter(user?.name)}
+                  </span>
+                </div>
+                <Image
+                  src={"/setting.svg"}
+                  alt="settings"
+                  width={22}
+                  height={22}
+                  className="w-[22px] h-[22px] rounded-lg overflow-hidden object-cover"
+                />
+              </div>
+            </button>
+          </div>
         ) : (
-          <div className="flex gap-2">
+          <div className="flex gap-4">
+            <button
+              onClick={() => setModalState((prev) => ({ ...prev, languageOpen: true }))}
+            >
+              <Image
+                src={"/multiLangIcon.svg"}
+                alt="multiLang"
+                width={55}
+                height={55}
+              />
+            </button>
             <button
               className={`bg-[#2CAEA6] text-white font-semibold p-2 rounded-md hover:bg-darkGreen hover:text-white w-full`}
               onClick={handleCreateAccount}
@@ -74,11 +102,10 @@ export default function ProfileMenuLandingPage({ onLogout }) {
             >
               {t("login")}
             </button>
-
           </div>
         )}
 
-        {isOpen && (
+        {modalState.menuOpen && (
           <div className="popover-custom absolute px-3 right-0 mt-2 w-[253px] bg-white rounded-md shadow-lg border border-gray">
             <ul className="py-2">
               <li>
@@ -108,17 +135,18 @@ export default function ProfileMenuLandingPage({ onLogout }) {
                     height={15}
                     className="mr-2"
                   />
-
                   {loggedInUser ? t("logout") : "login"}
                 </button>
               </li>
             </ul>
           </div>
         )}
-
       </div>
-      <Modal show={isRestrictedOpen}>
-        <RestrictionForm onClose={() => setIsRestrictedOpen(false)} />
+      <Modal show={modalState.languageOpen}>
+        <LanguageSelector onClose={() => setModalState((prev) => ({ ...prev, languageOpen: false }))} />
+      </Modal>
+      <Modal show={modalState.restrictedOpen}>
+        <RestrictionForm onClose={() => setModalState((prev) => ({ ...prev, restrictedOpen: false }))} />
       </Modal>
     </div>
   );

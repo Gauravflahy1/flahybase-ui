@@ -64,7 +64,7 @@ const FirebaseMessaging = () => {
   }, []);
 
   const requestPermissionAndGetToken = async (registration) => {
-    if (!messagingInstance) return;
+    if (!messagingInstance && !isLoggedIn) return;
     try {
       const permission = await Notification.requestPermission();
       if (permission === "granted" && !isdeviceTokenSaved) {

@@ -84,7 +84,9 @@
     }
   },
   "LanguageSwitch": {
-    "name": "ભાષા"
+    "name": "ભાષા",
+    "title": "ભાષા પસંદ કરો",
+    "proceed": "આગળ વધો"
   },
   "Header": {
     "orderText": "ફ્લાહી રિકવરી ઓર્ડર",
@@ -415,6 +417,7 @@
     "message": "શું તમે ખરેખર આ {name} ડિલીટ કરવું માંગો છો? આ ક્રિયા રદ કરી શકાતી નથી."
   },
   "patientModule": {
+    "continueProfile": "પ્રોફાઇલ ચાલુ રાખો",
     "download": "ડાઉનલોડ",
     "delete": "હટાવો",
     "clickToCapture": "રિપોર્ટ પકડી માટે ક્લિક કરો",

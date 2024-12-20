@@ -224,6 +224,7 @@ export default function Signup() {
               name="firstName"
               label={t("adminAddNewPatient.form.labels.firstName")}
               type="text"
+              maxLength={50}
               placeholder={t("adminAddNewPatient.form.placeholders.firstName")}
               value={formik.values.firstName}
               onChange={formik.handleChange}
@@ -244,6 +245,7 @@ export default function Signup() {
                 optional: "",
               })} ${t("adminAddNewPatient.form.labels.optional")}`}
               type="text"
+              maxLength={50}
               placeholder={t("adminAddNewPatient.form.placeholders.middleName")}
               value={formik.values.middleName}
               onChange={formik.handleChange}
@@ -264,6 +266,7 @@ export default function Signup() {
               name="lastName"
               label={t("adminAddNewPatient.form.labels.lastName")}
               type="text"
+              maxLength={50}
               placeholder={t("adminAddNewPatient.form.placeholders.lastName")}
               value={formik.values.lastName}
               onChange={formik.handleChange}
@@ -429,7 +432,7 @@ export default function Signup() {
           </label>
         </div>
         <PrimaryButton type={"submit"}>
-          {loading ? <CircularProgressLoader /> : "Continue Profile"}
+          {loading ? <CircularProgressLoader /> : `${t("patientModule.continueProfile")}`}
         </PrimaryButton>
       </form>{" "}
     </div>
