@@ -34,7 +34,10 @@
   },
   "termsAndConditionPage": {
     "heading": "Terms and Conditions"
-  },
+  },"privacypolicyPage": {
+    "heading": "Privacy and Policy",
+    "effectiveDate": "Effective Date"
+  }, 
   "twoFactorAuth": {
     "enable": "Enable Two-Factor Authentication",
     "disable": "Disable Two-Factor Authentication",

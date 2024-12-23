@@ -15,11 +15,12 @@ import CrossBorderTransfer from "./sections/cross-border-transfer-data";
 import BusinessTransitions from "./sections/business-transition";
 import ChangePrivacyPolicy from "./sections/change-policy";
 import GrevianceOfficer from "./sections/greviance-officer";
-
+import { useTranslations } from "next-intl";
 
 const page = () => {
+  const t = useTranslations("privacypolicyPage")
   const currentYear = new Date().getFullYear();
-  const contactEmail = process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL || "contact@flahybase.com";
+  // const contactEmail = process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL || "contact@flahybase.com";
   const sections = [
     { component: Introduction },
     { component: DataWeCollect },
@@ -38,12 +39,12 @@ const page = () => {
 
   return (
     <div>
-      <HeaderWithBackButton heading={"Privacy and Policy"} />
+      <HeaderWithBackButton heading={t("heading")} />
       <div className="bg-gray-50 min-h-screen">
         <div className="container mx-auto p-8 max-w-4xl bg-white shadow-md rounded-lg">
           <header className="mb-8">
-            <h1 className="text-4xl font-bold text-primary mb-2">Privacy Policy</h1>
-            <p className="text-gray-600 text-sm">Effective Date: <strong>{currentYear}</strong></p>
+            <h1 className="text-4xl font-bold text-primary mb-2">{t("heading")}</h1>
+            <p className="text-gray-600 text-sm">{t("effectiveDate")}: <strong>{currentYear}</strong></p>
           </header>
 
           {sections.map(({ component: Component }, index) => (
@@ -52,14 +53,14 @@ const page = () => {
             </SectionWrapper>
           ))}
 
-          <footer className="mt-8">
+          {/* <footer className="mt-8">
             <p className="text-gray-600 text-sm">
-              If you have any questions or concerns, please contact us at
+              If you have any questions or concerns, please contact us at {" "}
               <a href={`mailto:${contactEmail}`}>
                 <strong className="text-primary">{contactEmail}</strong>
               </a>
             </p>
-          </footer>
+          </footer> */}
         </div>
       </div>
     </div>
