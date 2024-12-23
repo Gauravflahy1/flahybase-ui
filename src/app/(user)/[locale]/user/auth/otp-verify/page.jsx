@@ -47,8 +47,15 @@ export default function OTPVerification() {
           toast.error(response.errors[0].message);
           return;
         }
+        if (response.show_password) {
+          setCookieInClient(localstorageKeys.loginUserId, loggedInUser?.contact || userId);
+          if (response?.token) {
+            setCookieInClient(localstorageKeys.token, response.token);
+          }
+          router.push(patientRoutes.setPassword);
+        }
         // Handle success response
-        if (response?.token && response?.user) {
+        else if (response?.token && response?.user) {
           setCookieInClient("auth_token", response.token);
           setCookieInClient("user", JSON.stringify(response.user));
           setCookieInClient("user_type", "user");

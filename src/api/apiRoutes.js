@@ -6,6 +6,7 @@ export const patientApiRoutes = {
   resetPassword: "/api/user/reset-password",
   createPassword: "/api/user/create-password",
   saveMissingFields: "/api/user/save-missing-details",
+  newUser:"/api/user/register-user",
   sendOtp: "/api/auth/user/send-otp",
   verifyContact: "/api/auth/user/verify-contact",
   uploadReport: "/api/user/my-upload",

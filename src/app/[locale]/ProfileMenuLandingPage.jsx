@@ -25,7 +25,12 @@ export default function ProfileMenuLandingPage({ onLogout }) {
   const toggleMenu = () =>
     setModalState((prev) => ({ ...prev, menuOpen: !prev.menuOpen }));
 
-  const handleCreateAccount = () => router.push(patientRoutes.setDetails);
+  const handleCreateAccount = () => {
+    document.cookie = "user=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+    document.cookie =
+      "login_user_id=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+    router.push(patientRoutes.setDetails)
+  };
 
   const handleClickOutside = (event) => {
     if (menuRef.current && !menuRef.current.contains(event.target)) {

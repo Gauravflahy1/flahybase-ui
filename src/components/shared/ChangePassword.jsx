@@ -10,14 +10,25 @@ import { passwordValidationSchema } from "@/utils/validationSchemas/account-sett
 import { useDeviceType } from "@/hooks/useDeviceType";
 import { handleLogout } from "@/utils/functions/helperFunctions";
 import { PasswordVisibilityToggle } from "./components/PasswordEye";
+import { getCookieInClient } from "@/utils/functions/getCookieInClient";
+import { localstorageKeys, userTypes } from "@/utils/constants";
+import { setPasswordApiRequest } from "@/actions/userLogin/setPassword";
 
-export default function ChangePassword() {
+export default function ChangePassword({ userData }) {
   const t = useTranslations("AdminAccountSettings");
   const [isSmallDevice] = useDeviceType();
   const [newPasswordVisible, setNewPasswordVisible] = useState(false);
   const [confirmNewPasswordVisible, setConfirmNewPasswordVisible] =
     useState(false);
+  const userType =
+    getCookieInClient(localstorageKeys.userType)
+
   const [loading, setLoading] = useState(false);
+
+  // check the user type and then checking that the password needs to set or changed
+  const setPassword = userType != userTypes.user
+    ? true
+    : (userData != undefined && userData?.password_created ? true : false);
 
   // Formik validation schema for change password form
 
@@ -27,15 +38,21 @@ export default function ChangePassword() {
       newPassword: "",
       confirmPassword: "",
     },
-    validationSchema: passwordValidationSchema(t),
+    validationSchema: passwordValidationSchema(t, setPassword),
     onSubmit: async (values) => {
       setLoading(true);
       try {
-        const response = await changePasswordRequest(
+        const response = setPassword ? await changePasswordRequest(
           values.currentPassword,
           values.newPassword,
           values.confirmPassword
-        );
+        ) :
+          await setPasswordApiRequest(
+            {
+              newPassword: values.newPassword,
+              confirmPassword: values.confirmPassword,
+            }
+          )
 
         if (response) {
           // Show success message or redirect to dashboard
@@ -69,26 +86,44 @@ export default function ChangePassword() {
   const toggleConfirmPasswordVisibility = () => {
     setConfirmNewPasswordVisible((prevState) => !prevState);
   };
-
   return (
     <div>
       <form
         onSubmit={formik.handleSubmit}
         className="grid grid-cols-1 md:grid-cols-2 gap-6"
       >
-        <InputField
-          name="currentPassword"
-          label={t("ChangePassword.currentPasswordPlaceholder")}
-          placeholder={t("ChangePassword.currentPasswordPlaceholder")}
-          type="password"
-          value={formik.values.currentPassword}
-          onChange={formik.handleChange}
-          onBlur={formik.handleBlur}
-          error={formik.errors.currentPassword}
-          touched={formik.touched.currentPassword}
-        />
+        {setPassword && <>
+          <InputField
+            name="currentPassword"
+            label={t("ChangePassword.currentPasswordPlaceholder")}
+            placeholder={t("ChangePassword.currentPasswordPlaceholder")}
+            type="password"
+            value={formik.values.currentPassword}
+            onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
+            error={formik.errors.currentPassword}
+            touched={formik.touched.currentPassword}
+          />
+          {!isSmallDevice && <div></div>}
+        </>
+        }
+        {userData == undefined && userData?.password_created && userType != userTypes.user && (
+          <>
+            <InputField
+              name="currentPassword"
+              label={t("ChangePassword.currentPasswordPlaceholder")}
+              placeholder={t("ChangePassword.currentPasswordPlaceholder")}
+              type="password"
+              value={formik.values.currentPassword}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              error={formik.errors.currentPassword}
+              touched={formik.touched.currentPassword}
+            />
 
-        {!isSmallDevice && <div></div>}
+            {!isSmallDevice && <div></div>}
+          </>
+        )}
 
         <InputField
           name="newPassword"
