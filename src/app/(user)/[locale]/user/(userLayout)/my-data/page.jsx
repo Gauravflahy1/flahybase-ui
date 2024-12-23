@@ -253,7 +253,7 @@ export default function MyData() {
         <ConfirmDeleteModal
           onClose={() => setReportId(null)}
           onConfirm={handleDelete}
-          message={selectT("common.names.report")}
+          message={t("common.names.report")}
         />
       </Modal>
     </div>
