@@ -24,7 +24,7 @@ export default function LanguageSelector({ onClose }) {
     return (
         <div>
             <div className="flex items-center max-w-[771px]">
-                <h2 className="text-lg text-center w-[95%] font-medium text-[34px] leading-[43.88px]">{t("title")}</h2>
+                <h2 className="text-3xl text-center w-[95%] font-semibold leading-[43.88px]">{t("title")}</h2>
                 <CloseModalButton onClose={onClose} />
             </div>
             <div className="space-y-2 flex flex-wrap gap-4 items-center p-8">

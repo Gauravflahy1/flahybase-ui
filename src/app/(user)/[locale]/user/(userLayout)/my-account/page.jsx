@@ -322,7 +322,7 @@ export default function AccountSettings() {
               </div>
             </form>
           )}
-          {activeTab === activeTabs.changePassword && <ChangePassword />}
+          {activeTab === activeTabs.changePassword && <ChangePassword userData={userData} />}
         </div>
       </div>
       <VerifyProfileEmailModal
