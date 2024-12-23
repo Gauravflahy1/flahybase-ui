@@ -72,10 +72,6 @@ export default function Signup() {
       t("adminAddNewPatient.validationMessages.required.dob")
     ),
 
-    otp: Yup.string()
-      .required(t("adminAddNewPatient.validationMessages.required.otp"))
-      .max(6),
-
     gender: Yup.string().required(
       t("adminAddNewPatient.validationMessages.required.gender")
     ),
@@ -90,7 +86,7 @@ export default function Signup() {
       email: "",
       phoneNumber: "",
       dob: "",
-      otp: "",
+      // otp: "",
       gender: "",
     },
     validationSchema,
@@ -115,58 +111,56 @@ export default function Signup() {
   }, []);
 
   // function for send otp and verify number
-  const handleVerifyNumber = async () => {
-    if (!formik.values.phoneNumber) {
-      setError(t("patientModule.enterPhoneNumber"));
-      return false;
-    }
+  // const handleVerifyNumber = async () => {
+  //   if (!formik.values.phoneNumber) {
+  //     setError(t("patientModule.enterPhoneNumber"));
+  //     return false;
+  //   }
 
-    if (
-      formik?.values.phoneNumber &&
-      isValidPhoneNumber(formik.values.phoneNumber)
-    ) {
-      try {
-        if (!!loggedInUser?.contact) {
-          await fetchWrapper(patientApiRoutes.sendOtp, {
-            method: "POST",
-            body: JSON.stringify({ contact: formik.values.phoneNumber }),
-          }).then((res) => {
-            if (res.errors) {
-              toast.error(res.errors[0].message);
-              setError(res.errors[0].message);
-              return;
-            }
+  //   if (
+  //     formik?.values.phoneNumber &&
+  //     isValidPhoneNumber(formik.values.phoneNumber)
+  //   ) {
+  //     try {
+  //       if (!!loggedInUser?.contact) {
+  //         await fetchWrapper(patientApiRoutes.sendOtp, {
+  //           method: "POST",
+  //           body: JSON.stringify({ contact: formik.values.phoneNumber }),
+  //         }).then((res) => {
+  //           if (res.errors) {
+  //             toast.error(res.errors[0].message);
+  //             setError(res.errors[0].message);
+  //             return;
+  //           }
 
-            setOtpSentStatus(res.message);
-            setOtp(true);
-          });
-          return;
-        }
-        await fetchWrapper(patientApiRoutes.verifyContact, {
-          method: "POST",
-          body: JSON.stringify(getValidPayload
-            ({
-              contact: formik.values.phoneNumber,
-              report_id: reportId,
-            })),
-        }).then((res) => {
-          if (res.errors) {
-            toast.error(res.errors[0].message);
-            setError(res.errors[0].message);
-            return;
-          }
-          setOtpSentStatus(res.message);
-          setOtp(true);
-        });
-      } catch (err) {
-        console.log({ err });
-      }
-    }
-  };
+  //           setOtpSentStatus(res.message);
+  //           setOtp(true);
+  //         });
+  //         return;
+  //       }
+  //       await fetchWrapper(patientApiRoutes.verifyContact, {
+  //         method: "POST",
+  //         body: JSON.stringify(getValidPayload
+  //           ({
+  //             contact: formik.values.phoneNumber,
+  //             report_id: reportId,
+  //           })),
+  //       }).then((res) => {
+  //         if (res.errors) {
+  //           toast.error(res.errors[0].message);
+  //           setError(res.errors[0].message);
+  //           return;
+  //         }
+  //         setOtpSentStatus(res.message);
+  //         setOtp(true);
+  //       });
+  //     } catch (err) {
+  //       console.log({ err });
+  //     }
+  //   }
+  // };
 
-  const handleChangeTerms = () => {
-    setAcceptTerms((prev) => !prev);
-  };
+  const handleChangeTerms = () => setAcceptTerms((prev) => !prev);
 
   const handleFormSubmit = async (values) => {
     // API Call to save user details
@@ -185,9 +179,10 @@ export default function Signup() {
         user_type: userTypes.user,
         date_of_birth: values.dob,
         gender: values.gender,
-        otp: values.otp,
+        consent: acceptTerms,
+        // otp: values.otp,
       };
-      await fetchWrapper(patientApiRoutes.saveMissingFields, {
+      await fetchWrapper(patientApiRoutes.newUser, {
         method: "POST",
         body: JSON.stringify(requestedPayload),
       }).then((response) => {
@@ -196,12 +191,14 @@ export default function Signup() {
           toast.error(response?.errors[0]?.message);
           return;
         }
+        setCookieInClient(localstorageKeys.loginUserId, values.phoneNumber);
         if (response.token) {
           setCookieInClient(localstorageKeys.token, response.token);
         }
         toast.success(response.message);
         // Redirect to reset password page
-        router.push(patientRoutes.setPassword);
+        router.push(patientRoutes.verifyOtp);
+        // router.push(patientRoutes.setPassword);
       });
     } catch (error) {
       console.log({ error });
@@ -210,7 +207,7 @@ export default function Signup() {
     }
   };
 
-  const handleTermsAndConditions = (link)=> window.open(link, '_blank'); 
+  const handleTermsAndConditions = (link) => window.open(link, '_blank');
 
   return (
     <div>
@@ -326,7 +323,7 @@ export default function Signup() {
                 disabled={loggedInUser?.contact ? true : false}
                 className="h-[42px] text-lightBlack border border-inputBorder rounded  py-[10px] px-3 w-full focus:outline-none text-sm font-medium pr-20"
               />
-              <span
+              {/* <span
                 onClick={handleVerifyNumber} // Handle verify action
                 className="absolute right-1 top-1/2 transform -translate-y-1/2 px-2 py-2 mt-[2px] text-primary text-sm rounded-md focus:outline-none cursor-pointer"
               >
@@ -341,7 +338,7 @@ export default function Signup() {
                 ) : (
                   t("patientModule.verify")
                 )}
-              </span>
+              </span> */}
             </div>
             {formik.touched.phoneNumber && formik.errors.phoneNumber ? (
               <p className={`text-sm text-red-500 mt-1 `}>
@@ -373,7 +370,7 @@ export default function Signup() {
         </div>
 
         <div className="flex gap-4 text-left justify-between flex-wrap  sm:flex-nowrap sm:mb-6 mb-4">
-          <div className="w-full sm:w-1/2">
+          {/* <div className="w-full sm:w-1/2">
             <InputField
               name="otp"
               label={t("adminAddNewPatient.form.labels.otp")}
@@ -393,7 +390,7 @@ export default function Signup() {
                 {formik.errors.otp}
               </p>
             )}
-          </div>
+          </div> */}
           <div className="w-full sm:w-1/2">
             <Select
               name="gender"
@@ -421,11 +418,11 @@ export default function Signup() {
           />
           <label htmlFor="terms" className="text-sm text-[#818995]">
             {t("patientModule.termsAndConditions.acceptTerms")}{" "}
-            <span onClick={()=> handleTermsAndConditions(publicRoutes.terms)} className="text-primary cursor-pointer">
+            <span onClick={() => handleTermsAndConditions(publicRoutes.terms)} className="text-primary cursor-pointer">
               {t("patientModule.termsAndConditions.termsAndConditions")}
             </span>{" "}
             {t("patientModule.termsAndConditions.and")}{" "}
-            <span onClick={()=> handleTermsAndConditions(publicRoutes.privacy)} className="text-primary cursor-pointer">
+            <span onClick={() => handleTermsAndConditions(publicRoutes.privacy)} className="text-primary cursor-pointer">
               {t("patientModule.termsAndConditions.privacyPolicy")}
             </span>
             .

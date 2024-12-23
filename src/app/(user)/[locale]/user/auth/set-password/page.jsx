@@ -15,7 +15,7 @@ import { useTranslations } from "next-intl";
 
 export default function SetPassword() {
   const t = useTranslations("patientModule.setPassword");
-  const errorT = useTranslations("error");
+  const errorT = useTranslations("responses.error");
   const router = useRouter();
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [cnfrmPasswordVisible, setCnfrmPasswordVisible] = useState(false);
