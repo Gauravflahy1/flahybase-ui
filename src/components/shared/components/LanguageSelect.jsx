@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { defaultLocale, languages } from "@/utils/constants";
 import CloseModalButton from "../CloseModal";
+import InputField from "@/ui/form/InputField";
 
 export default function LanguageSelector({ onClose }) {
     const languageNameCookie = getCookieInClient("NEXT_LOCALE");
@@ -22,32 +23,36 @@ export default function LanguageSelector({ onClose }) {
     };
 
     return (
-        <div>
-            <div className="flex items-center max-w-[771px]">
-                <h2 className="text-3xl text-center w-[95%] font-semibold leading-[43.88px]">{t("title")}</h2>
-                <CloseModalButton onClose={onClose} />
+        <div className="fixed inset-0 flex items-center justify-center p-4 bg-black bg-opacity-30">
+            <div className="bg-white rounded-lg w-full max-w-[651px] p-6 shadow-lg max-h-[90vh] overflow-y-auto">
+                <div>
+                    <div className="flex items-center">
+                        <h2 className="text-3xl text-center w-[95%] font-semibold leading-[43.88px]">{t("title")}</h2>
+                        <CloseModalButton onClose={onClose} />
+                    </div>
+                    <div className="space-y-2 flex flex-wrap gap-4 items-center justify-center p-12">
+                        {languages.map((language) => (
+                            <label key={language.code} className={`w-[155px] flex items-center space-x-2 text-xl ${selectedLanguage === language.code ? "font-semibold" : ""}`}>
+                                <InputField
+                                    type="radio"
+                                    name="language" 
+                                    value={language.code}
+                                    checked={selectedLanguage === language.code}
+                                    onChange={() => handleLanguageChange(language.code)}
+                                    className="form-radio text-blue-600"
+                                />
+                                <span>{language.name}</span>
+                            </label>
+                        ))}
+                    </div>
+                    <button
+                        onClick={() => handleSubmit(selectedLanguage)}
+                        className={`bg-[#2CAEA6] text-white font-semibold p-2 rounded-md hover:bg-darkGreen hover:text-white w-[183px]`}
+                    >
+                        {t("proceed")}
+                    </button>
+                </div>
             </div>
-            <div className="space-y-2 flex flex-wrap gap-4 items-center p-8">
-                {languages.map((language) => (
-                    <label key={language.code} className={`w-[101px] flex items-center space-x-2 text-xl ${selectedLanguage === language.code ? "font-semibold" : ""}`}>
-                        <input
-                            type="radio"
-                            name="language"
-                            value={language.code}
-                            checked={selectedLanguage === language.code}
-                            onChange={() => handleLanguageChange(language.code)}
-                            className="form-radio text-blue-600"
-                        />
-                        <span>{language.name}</span>
-                    </label>
-                ))}
-            </div>
-            <button
-                onClick={() => handleSubmit(selectedLanguage)}
-                className={`bg-[#2CAEA6] text-white font-semibold p-2 rounded-md hover:bg-darkGreen hover:text-white w-[183px]`}
-            >
-                {t("proceed")}
-            </button>
         </div>
     );
 }

@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import React, { useState, useRef, useEffect } from "react";
 import { toast } from "react-toastify";
 import Modal from "../modals/Modal";
-import TermsAndConditionsContent from "@/app/[locale]/(terms-condition-privacy-policy)/terms-condition/content";
+import TermsAndConditions from "@/app/[locale]/(terms-condition-privacy-policy)/terms-condition/page";
 
 export default function ProfileMenu({ onLogout, onAccountSettings }) {
   const isLoggedInUser = getCookieInClient(localstorageKeys.token);
@@ -141,7 +141,7 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
       <Modal show={isTermsCondition}>
         <div className="fixed inset-0 flex items-center justify-center p-4 bg-black bg-opacity-30">
           <div className="bg-white rounded-lg w-full max-w-3xl p-6 shadow-lg max-h-[90vh] overflow-y-auto">
-            <TermsAndConditionsContent setIsTermsCondition={setIsTermsCondition} />
+            <TermsAndConditions />
           </div>
         </div>
       </Modal>

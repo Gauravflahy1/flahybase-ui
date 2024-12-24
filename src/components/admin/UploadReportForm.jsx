@@ -456,7 +456,7 @@ export default function UploadTestReportForm({
                 {personalInfoFormik.errors.specimenId}
               </div>
             )}
-          <div class="border-b border-gray-100 h-3 border-[#b4b2af]"></div>
+          <div classname="border-b border-gray-100 h-3 border-[#b4b2af]"></div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <Select

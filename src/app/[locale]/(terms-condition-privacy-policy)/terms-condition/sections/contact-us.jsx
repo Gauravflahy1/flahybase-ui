@@ -1,0 +1,20 @@
+import React from 'react'
+import { useTranslations } from 'next-intl'
+import Heading from '../../privacy-policy/sections/heading'
+
+const contactEmail = process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL || "contact@flahybase.com";
+
+const ContactUs = () => {
+    const t = useTranslations('termsAndConditionPage.contactUs');
+
+    return (
+        <>
+            <Heading title={t('title')} />
+            <p>
+                {t('message', { email: contactEmail })}
+            </p>
+        </>
+    )
+}
+
+export default ContactUs
