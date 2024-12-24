@@ -20,7 +20,7 @@ const PersonalDataUse = () => {
         t('purpose9'),
         t('purpose10')
     ]
-    
+
     return (
         <>
             <Heading title={t('howWeUseYourPersonalDataTitle')} />

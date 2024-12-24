@@ -61,6 +61,9 @@ const TermsAndConditions = () => {
     toast.success(response.message);
     setIsTermsCondition(false)
   }
+
+  const translationTermsConditionKeys = ["description", "bindingContract", "labPartners", "consentAgreement"];
+
   return (
     <div className="overflow-hidden">
       <div>
@@ -80,14 +83,9 @@ const TermsAndConditions = () => {
             </header>
           </div>
           <div className="flex flex-col gap-2">
-            <p>
-              {t("description")}</p>
-            <p>
-              {t("bindingContract")}</p>
-            <p>
-              {t("labPartners")}</p>
-            <p>
-              {t("consentAgreement")}</p>
+            {translationTermsConditionKeys.map(key => (
+              <p key={`terms-and-condition-keys-${key}`}>{t(key)}</p>
+            ))}
           </div>
 
           {sections.map(({ component: Component }, index) => (
