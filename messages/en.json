@@ -166,7 +166,97 @@
   },
   "privacypolicyPage": {
     "heading": "Privacy and Policy",
-    "effectiveDate": "Effective Date"
+    "effectiveDate": "Effective Date",
+    "introduction": {
+      "introductionTitle": "INTRODUCTION",
+      "privacyPolicy": "This Privacy Policy (“Policy”) outlines FLH Technologies Private Limited’s (“FLH”, “we”, “our”, or “us”) practices concerning the storage, use, processing, and disclosure of personal data that (a) has been shared with us by you to avail and access the Software; (b) has been shared with us by Lab Partners with whom you have shared your personal data authorising them to access and use the Software on your behalf; or (c) may be accessed by us through our website (https://www.flahyrecovery.com/).",
+      "capitalizedTerms": "Please note that unless specifically defined in this Policy, capitalised terms shall have the same meaning as ascribed to them in our Terms and Conditions that are available at Terms and Conditions (“Terms”). Please read this Policy in consonance with the Terms.",
+      "dataPrivacy": "At FLH, we care about keeping your personal data safe and respecting your privacy. Please read this Policy carefully to understand how we handle personal data.",
+      "diagnosticTool": "We provide an in-vitro diagnostic tool to assist in analysing tumour microenvironment to generate a report indicating the immune activity within the tumour, allowing clinicians to design precise treatments, and improve health outcomes for patients. Where required under applicable laws, we only process your personal data based on the consent that you grant to us or Lab Partners (as the case may be)."
+    },
+    "dataWeCollect": {
+      "dataWeCollectTitle": "THE DATA WE COLLECT ABOUT YOU",
+      "patientTitle": "If you are a Patient: We may process the following personal data about you:",
+      "patientIdentityData": "Identity Data: This includes data such as your first and last name, email, date of birth, gender, title, address and identification documents.",
+      "patientContactData": "Contact Data: This includes data such as your phone number, and email address.",
+      "patientHealthData": "Health Data: This includes data such as your genetic information, DNA information, pathology reports and other test reports and treatment plans.",
+      "patientUsageData": "Usage Data: This includes the data relating to how the Software or our website is being used, for how long it is used, and when it is used.",
+      "patientGovernmentIdentifiers": "Government Identifiers: This includes information such as Aadhaar numbers, PAN numbers, or other such government-issued identifiers that would help us provide our services.",
+      "partnerTitle": "If You are Staff of a Lab Partner: We may process the following personal data about you.",
+      "partnerIdentityData": "Identity Data: This includes data such as your first and last name, email, date of birth, gender, title, address and identification documents.",
+      "partnerContactData": "Contact Data: This includes data such as your phone number, and email address.",
+      "partnerUsageData": "Usage Data: This includes the data relating to how the Software or our website is being used, for how long it is used, and when it is used."
+    },
+    "howWeCollectData": {
+      "howWeCollectDataTitle": "HOW WE COLLECT DATA ABOUT YOU",
+      "directInteractions": "Direct Interactions: We collect data directly from you if and when you provide it to us to avail our Software or our website, or through any other interaction with our team.",
+      "informationThroughLabPartners": "Information through Lab Partners: We receive your data from Lab Partners with whom you share your data to avail our Service or to access and use the Software.",
+      "automaticTechnologies": "Automatic Technologies or Interactions: As you use, interact with, and navigate the Software, we will automatically collect data about your usage patterns. We collect this data by using server logs and other similar technologies.",
+      "informationAboutDevice": "Information we collect about you and your device: Each time you visit our website, we automatically collect computer metadata through the use of cookies and other similar technologies to provide, improve, and maintain the Website."
+    },
+    "personalDataUse": {
+      "howWeUseYourPersonalDataTitle": "HOW WE USE YOUR PERSONAL DATA AND FOR WHAT PURPOSES",
+      "usePersonalDataDescription": "We will only use your personal data in accordance with applicable laws. Most commonly, we will use your personal data to provide you services in relation to the Software, to meet our contractual obligations with Lab Partners with whom you have shared your personal data, or where we need to comply with a legal obligation.",
+      "generalPurposeIntro": "In general, we will not use or disclose personal data except in accordance with the following purposes or activities to:",
+      "purpose1": "perform our obligations with you in relation to the Software;",
+      "purpose2": "perform our obligations that arise out of the arrangement we have entered into with Lab Partners in connection with you;",
+      "purpose3": "administer and protect our business and the Software, including troubleshooting, data analysis, system testing, and performing internal operations;",
+      "purpose4": "monitor trends so we can improve the Software;",
+      "purpose5": "get appropriate regulatory approvals, improve our business and delivery models;",
+      "purpose6": "enforce our Terms;",
+      "purpose7": "respond to court orders, establish or exercise our legal rights, or defend ourselves against legal claims and detect, respond to and recover from cybersecurity incidents;",
+      "purpose8": "investigate, prevent, and take action against illegal or suspected fraud and conduct forensic audits;",
+      "purpose9": "address your grievances, feedback, or inquiries;",
+      "purpose10": "ensure compliance with applicable laws."
+    },
+    "softwareProcessing": {
+      "softwareProcessingTitle": "SOFTWARE AND WEBSITE PROCESSING",
+      "patientProcessingDescription": "If you are a patient, we process the personal data that you or Lab Partners choose to provide us to (i) enable your access to the Software by registering your profile with the Software; (ii) enable the use of a Software feature or for reporting a problem with the Software; and (iii) provide you with the diagnostic reports.",
+      "labPartnerProcessingDescription": "If you are a staff of Lab Partner, we process your personal data to (i) enable your access to the Software by registering your profile with the Software; and (ii) enable the use of a Software feature or for reporting a problem with the Software.",
+      "websiteProcessingDescription": "If you visit our website: We automatically collect personal data including device and usage data through cookies and other similar technologies.",
+      "cookiesDescription": "Cookies are small data files that are stored on your device. We use cookies and other tracking technologies to distinguish you from other individuals and to remember your preferences. This helps us provide you with a good experience and also allows us to improve the Platform.",
+      "cookiesIdentificationDescription": "We identify you by way of using cookies. The cookies shall not provide access to data in your device such as email addresses or any other data that can be traced to you personally. The data collected by way of cookies will allow us to provide you with a tailored and user-friendly experience. The cookies shall enable access to certain features of the Platform in connection with you. Most devices can be set to notify you when you receive a cookie or prevent cookies from being sent. If you prevent cookies from being sent, it may limit the functionality that we can provide on the Platform in connection with you.",
+      "thirdPartyCookiesDescription": "Additionally, you may encounter cookies or other similar technologies on certain pages of the Platform that are placed by third parties. We do not control the use of cookies by such third parties."
+    },
+    "howWeShareData": {
+      "howWeShareYourPersonalDataTitle": "HOW WE SHARE YOUR PERSONAL DATA",
+      "dataSharingDescription": "Your personal data may be shared by us with third parties including financial institutions, vendors, service providers, and business partners, for the purposes detailed in this Policy, or under your consent where required under applicable laws.",
+      "dataSharingLegalDisclosure": "We may share data where we are required by law, any court, government agency, or authority to disclose such personal data. Such disclosures are made in good faith and belief that it is reasonably necessary to do so for enforcing this Policy or the Terms, or in order to comply with any applicable laws and regulations."
+    },
+    "dataSecurity": {
+      "dataSecurityTitle": "DATA SECURITY",
+      "dataSecurityDescription": "We implement adequate security measures to protect your personal data from unauthorised access and such security measures are in compliance with the security practices and procedures as prescribed under applicable law."
+    },
+    "dataRetention": {
+      "dataRetentionTitle": "DATA RETENTION AND DESTRUCTION",
+      "dataRetentionDescription1": "We will only retain your personal data for as long as reasonably necessary to fulfil the purposes we collected it for, including for the purposes of satisfying any legal, regulatory, or reporting requirements. We may retain your personal data for a longer period in the event of a complaint or if we reasonably believe there is a prospect of litigation with respect to our relationship with you.",
+      "dataRetentionDescription2": "Upon completion of the retention period for each category of personal data as described above, we shall delete or destroy, to the extent technically possible, personal data in our possession or control, or render the personal data into anonymised data, so that it no longer constitutes personal data, in which case we may use this information indefinitely without further notice to you."
+    },
+    "legalRights": {
+      "legalRightsTitle": "YOUR LEGAL RIGHTS",
+      "legalRightsDescription1": "Under certain circumstances and subject to applicable laws and the Terms, you may have certain rights in respect of your personal data such as the right to review and correct your personal data, or revoke or deny consent.",
+      "legalRightsDescription2": "If you wish to exercise any of the rights set out above, please write an email to the Grievance Officer, whose details are mentioned in Section 13 of this Policy."
+    },
+    "crossBorderTransfer": {
+      "crossBorderTransferTitle": "CROSS-BORDER TRANSFERS OF PERSONAL DATA",
+      "crossBorderTransferDescription": "The personal data that we process will be stored in India, unless it is necessary to transfer the data to countries other than India to better serve the use of the Software. Where applicable law permits such transfer, we rely on consent to transfer such data."
+    },
+    "businessTransitions": {
+      "businessTransitionsTitle": "BUSINESS TRANSITIONS",
+      "businessTransitionsDescription": "You agree and acknowledge that in the event we go through a business transition, such as a merger, acquisition by another organisation, or sale of all or a portion of our assets, your personal data may be among the assets transferred."
+    },
+    "changePrivacyPolicy": {
+      "changePrivacyPolicyTitle": "CHANGE IN PRIVACY POLICY",
+      "changePrivacyPolicyDescription1": "We keep our Policy under regular review and may amend it from time to time, at our sole discretion.",
+      "changePrivacyPolicyDescription2": "The terms of this Policy may change and if they do, these changes will be posted on this page and, where required by applicable laws, notified to you."
+    },
+    "grevianceOfficer": {
+      "grievanceOfficerTitle": "GRIEVANCE OFFICER",
+      "grievanceOfficerDescription": "You may contact us at {contactEmail} with any enquiry relating to this Policy or an enquiry relating to your personal data (including reviewing or updating). You can also do so by writing to our Grievance Officer at the address provided below:",
+      "grievanceOfficerName": "Name: __",
+      "grievanceOfficerAddress": "Address: __",
+      "grievanceOfficerEmail": "Email Address:"
+    }
   },
   "twoFactorAuth": {
     "enable": "Enable Two-Factor Authentication",

@@ -1,16 +1,20 @@
 import React from 'react'
+import { useTranslations } from 'next-intl'
 import Heading from './heading'
 import ListItem from './list-items'
 
 const ChangePrivacyPolicy = () => {
-    const title = "CHANGE IN PRIVACY POLICY "
+    const t = useTranslations('privacypolicyPage.changePrivacyPolicy')
+
     const content = [
-        "We keep our Policy under regular review and may amend it from time to time, at our sole discretion.",
-        "The terms of this Policy may change and if they do, these changes will be posted on this page and, where required by applicable laws, notified to you."]
+        t('changePrivacyPolicyDescription1'),
+        t('changePrivacyPolicyDescription2')
+    ]
+
     return (
         <>
-            <Heading title={title} />
-            <ListItem title={title} items={content} />
+            <Heading title={t('changePrivacyPolicyTitle')} />
+            <ListItem title={t('changePrivacyPolicyTitle')} items={content} />
         </>
     )
 }

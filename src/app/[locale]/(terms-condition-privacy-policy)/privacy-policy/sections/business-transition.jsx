@@ -1,15 +1,19 @@
 import React from 'react'
+import { useTranslations } from 'next-intl'
 import Heading from './heading'
 import ListItem from './list-items'
 
 const BusinessTransitions = () => {
-    const title = "BUSINESS TRANSITIONS"
+    const t = useTranslations('privacypolicyPage.businessTransitions')
+
     const content = [
-        "You agree and acknowledge that in the event we go through a business transition, such as a merger, acquisition by another organisation, or sale of all or a portion of our assets, your personal data may be among the assets transferred. "]
+        t('businessTransitionsDescription')
+    ]
+
     return (
         <>
-            <Heading title={title} />
-            <ListItem title={title} items={content} />
+            <Heading title={t('businessTransitionsTitle')} />
+            <ListItem title={t('businessTransitionsTitle')} items={content} />
         </>
     )
 }

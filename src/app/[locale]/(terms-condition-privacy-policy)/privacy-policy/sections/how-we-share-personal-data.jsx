@@ -1,18 +1,20 @@
 import React from 'react'
+import { useTranslations } from 'next-intl'
 import Heading from './heading'
 import ListItem from './list-items'
 
 const HowWeShareData = () => {
-    const title = "HOW WE SHARE YOUR PERSONAL DATA "
+    const t = useTranslations('privacypolicyPage.howWeShareData')
+
     const content = [
-        "Your personal data may be shared by us with third parties including financial institutions, vendors, service providers, and business partners, for the purposes detailed in this Policy, or under your consent where required under applicable laws.",
-        "We may share data where we are required by law, any court, government agency, or authority to disclose such personal data. Such disclosures are made in good faith and belief that it is reasonably necessary to do so for enforcing this Policy or the Terms, or in order to comply with any applicable laws and regulations."
+        t('dataSharingDescription'),
+        t('dataSharingLegalDisclosure')
     ]
 
     return (
         <>
-            <Heading title={title} />
-            <ListItem title={title} items={content} />
+            <Heading title={t('howWeShareYourPersonalDataTitle')} />
+            <ListItem title={t('howWeShareYourPersonalDataTitle')} items={content} />
         </>
     )
 }
