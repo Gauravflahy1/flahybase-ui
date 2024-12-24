@@ -1,19 +1,17 @@
-
-
-import React from 'react'
-import Heading from '../../privacy-policy/sections/heading'
+import React from 'react';
+import Heading from '../../privacy-policy/sections/heading';
+import { useTranslations } from 'next-intl';
 
 const Consideration = () => {
-    const title = "CONSIDERATION"
+  const t = useTranslations('termsAndConditionPage.consideration');
+  const title = t('title');
 
-    return (
-        <>
-            <Heading title={title} />
-            <p>
-                If you are a patient, in consideration of accessing and using the Software, you acknowledge and consent to the processing of your personal data as part of this exchange.
-            </p>
-        </>
-    )
-}
+  return (
+    <>
+      <Heading title={title} />
+      <p>{t('content')}</p>
+    </>
+  );
+};
 
-export default Consideration
+export default Consideration;

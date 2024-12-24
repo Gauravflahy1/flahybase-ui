@@ -23,6 +23,7 @@ import ForceMajeure from "./sections/force-majeure";
 import Governinglaws from "./sections/governing-law";
 import Miscelleneous from "./sections/miscellaneous";
 import ContactUs from "./sections/contact-us";
+import PrimaryButton from "@/ui/buttons/PrimaryButton";
 
 const TermsAndConditions = () => {
   const sections = [
@@ -42,7 +43,7 @@ const TermsAndConditions = () => {
     { component: ForceMajeure },
     { component: Governinglaws },
     { component: Miscelleneous },
-    { component: ContactUs },    
+    { component: ContactUs },
   ];
 
   const t = useTranslations("termsAndConditionPage")
@@ -74,23 +75,19 @@ const TermsAndConditions = () => {
                 {t('heading')}
               </h1>
               <p className="text-gray-600 text-sm">
-                Last Updated: <strong>{new Date().getFullYear()}</strong>
+                {t("lastUpdated")}: <strong>{new Date().getFullYear()}</strong>
               </p>
             </header>
           </div>
           <div className="flex flex-col gap-2">
             <p>
-              These terms and conditions (“Terms”) govern the use of FlahyRecovery, an in-vitro diagnostic tool developed and offered by FLH to process genetic information and generate a report indicating the immune activity within a tumour (“Software”). These Terms also include FLH’s privacy policy, available at [link] (“Privacy Policy”), and any other guidelines, additional terms, policies, or disclaimers made available or issued by FLH from time to time.
-            </p>
+              {t("description")}</p>
             <p>
-              These Terms constitute a binding and enforceable contract between FLH Technologies Private Limited (“FLH”, “we”, “our”, or “us”) and the user of the Software (“you”). You represent and warrant that you have full legal capacity and authority to agree and bind yourself to these Terms. If you are using the Software on behalf of another party (for example, a company or an organisation), you represent and warrant that you have the authority to enter into these Terms on behalf of such party and bind such party to these Terms.
-            </p>
+              {t("bindingContract")}</p>
             <p>
-              If you are a laboratory that we have partnered with in relation to the Software (“Lab Partner(s)”), these Terms will act as additional terms, requirements, and conditions based on which you will use the Software under the agreement executed between FLH and you (“Agreement”). Notwithstanding anything mentioned in the Terms or the Agreement, if there is a conflict between the provisions of these Terms and the provisions of the Agreement, the provisions of the Agreement will prevail.
-            </p>
+              {t("labPartners")}</p>
             <p>
-              By using the Software, you agree that you have read, understood, and be bound by these Terms as amended from time to time, and that you comply with its requirements.
-            </p>
+              {t("consentAgreement")}</p>
           </div>
 
           {sections.map(({ component: Component }, index) => (
@@ -98,16 +95,16 @@ const TermsAndConditions = () => {
               <Component />
             </SectionWrapper>
           ))}
-        </div>
 
-        {checkDashboard && <div className="w-[100%] pt-2 flex flex-col gap-2 items-center">
-          <strong>By clicking Accept, you agree to the Terms and Conditions</strong>
-          <div className="w-[105px]">
-            <PrimaryButton onClick={handleAcceptConditions}>
-              Accept
-            </PrimaryButton>
-          </div>
-        </div>}
+          {checkDashboard && <div className="w-[100%] pt-2 flex flex-col gap-2 items-center">
+            <strong>{t("acceptTermsPrompt")}</strong>
+            <div className="w-[105px]">
+              <PrimaryButton onClick={handleAcceptConditions}>
+                {t("acceptButton")}
+              </PrimaryButton>
+            </div>
+          </div>}
+        </div>
       </div>
     </div>
   );
