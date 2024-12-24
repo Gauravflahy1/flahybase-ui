@@ -17,7 +17,7 @@ import ChangePrivacyPolicy from "./sections/change-policy";
 import GrevianceOfficer from "./sections/greviance-officer";
 import { useTranslations } from "next-intl";
 
-const page = () => {
+const PrivacyPolicyPage = () => {
   const t = useTranslations("privacypolicyPage")
   const currentYear = new Date().getFullYear();
   // const contactEmail = process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL || "contact@flahybase.com";
@@ -67,4 +67,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default PrivacyPolicyPage;
