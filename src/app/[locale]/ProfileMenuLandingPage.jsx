@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import React, { useState, useRef, useEffect } from "react";
 import RestrictionForm from "./AccessRestricted";
 import LanguageSelector from "@/components/shared/components/LanguageSelect";
+import fetchWrapper from "@/api/fetchWrapper";
 
 export default function ProfileMenuLandingPage({ onLogout }) {
   const loggedInUser = getCookieInClient("auth_token");
@@ -25,11 +26,28 @@ export default function ProfileMenuLandingPage({ onLogout }) {
   const toggleMenu = () =>
     setModalState((prev) => ({ ...prev, menuOpen: !prev.menuOpen }));
 
+  const checkLocationSupport = () => {
+    fetch("https://ipinfo.io/json").then((response) => {
+      if (response.ok) {
+        response.json().then((data) => {
+          const checkLocationUrl = `/get-location/${data.ip}`;
+          fetchWrapper(checkLocationUrl)
+            .then(() => {
+              handleCreateAccount();
+            })
+            .catch(() => {
+              setModalState((prev) => ({ ...prev, restrictedOpen: true }));
+            });
+        });
+      }
+    });
+  };
+
   const handleCreateAccount = () => {
     document.cookie = "user=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
     document.cookie =
       "login_user_id=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
-    router.push(patientRoutes.setDetails)
+    router.push(patientRoutes.setDetails);
   };
 
   const handleClickOutside = (event) => {
@@ -49,81 +67,81 @@ export default function ProfileMenuLandingPage({ onLogout }) {
 
   return (
     <div>
-      <div className="relative" ref={menuRef}>
+      <div
+        className='relative'
+        ref={menuRef}>
         {loggedInUser ? (
-          <div className="flex gap-4">
+          <div className='flex gap-4'>
             <button
-              onClick={() => setModalState((prev) => ({ ...prev, languageOpen: true }))}
-            >
+              onClick={() =>
+                setModalState((prev) => ({ ...prev, languageOpen: true }))
+              }>
               <Image
                 src={"/multiLangIcon.svg"}
-                alt="multiLang"
+                alt='multiLang'
                 width={35}
                 height={35}
               />
             </button>
             <button
-              aria-label="Open profile menu"
+              aria-label='Open profile menu'
               onClick={toggleMenu}
-              className="rounded-full bg-white focus:outline-none h-[52px] w-[92px] border border-[#D8E8D4] p-[6px]"
-            >
-              <div className="flex bg-white justify-between items-center rounded-xl w-full">
-                <div className="flex items-center gap-3 ">
-                  <span className="text-base font-bold min-w-10 w-10 h-10 rounded-full flex justify-center items-center bg-[#75BAD8] text-white leading-7">
+              className='rounded-full bg-white focus:outline-none h-[52px] w-[92px] border border-[#D8E8D4] p-[6px]'>
+              <div className='flex bg-white justify-between items-center rounded-xl w-full'>
+                <div className='flex items-center gap-3 '>
+                  <span className='text-base font-bold min-w-10 w-10 h-10 rounded-full flex justify-center items-center bg-[#75BAD8] text-white leading-7'>
                     {getFirstLetter(user?.name)}
                   </span>
                 </div>
                 <Image
                   src={"/setting.svg"}
-                  alt="settings"
+                  alt='settings'
                   width={22}
                   height={22}
-                  className="w-[22px] h-[22px] rounded-lg overflow-hidden object-cover"
+                  className='w-[22px] h-[22px] rounded-lg overflow-hidden object-cover'
                 />
               </div>
             </button>
           </div>
         ) : (
-          <div className="flex gap-4">
+          <div className='flex gap-4'>
             <button
-              onClick={() => setModalState((prev) => ({ ...prev, languageOpen: true }))}
-            >
+              onClick={() =>
+                setModalState((prev) => ({ ...prev, languageOpen: true }))
+              }>
               <Image
                 src={"/multiLangIcon.svg"}
-                alt="multiLang"
+                alt='multiLang'
                 width={55}
                 height={55}
               />
             </button>
             <button
               className={`bg-[#2CAEA6] text-white font-semibold p-2 rounded-md hover:bg-darkGreen hover:text-white w-full`}
-              onClick={handleCreateAccount}
-            >
+              onClick={checkLocationSupport}>
               {t("createAccount")}
             </button>
             <button
               className={`bg-white text-primary font-semibold p-2 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen `}
-              onClick={handleLogin}
-            >
+              onClick={handleLogin}>
               {t("login")}
             </button>
           </div>
         )}
 
         {modalState.menuOpen && (
-          <div className="popover-custom absolute px-3 right-0 mt-2 w-[253px] bg-white rounded-md shadow-lg border border-gray">
-            <ul className="py-2">
+          <div className='popover-custom absolute px-3 right-0 mt-2 w-[253px] bg-white rounded-md shadow-lg border border-gray'>
+            <ul className='py-2'>
               <li>
                 <button
                   onClick={() => router.push(`${patientRoutes.dashboard}`)}
-                  className="flex items-center py-2 text-sm font-medium text-textLight hover:bg-gray-100 w-full text-left"
-                >
+                  className='flex items-center py-2 text-sm font-medium text-textLight hover:bg-gray-100 w-full text-left'>
                   <Image
-                    src="/images/dashboardIcon-grey.svg"
-                    alt="Logout Icon"
+                    src='/images/dashboardIcon-grey.svg'
+                    alt='Logout Icon'
                     width={15}
                     height={15}
-                    className="mr-2"
+                    className='mr-2'
                   />
                   {t("dashboard")}
                 </button>
@@ -131,14 +149,13 @@ export default function ProfileMenuLandingPage({ onLogout }) {
               <li>
                 <button
                   onClick={loggedInUser ? onLogout : handleLogin}
-                  className="flex items-center py-2 text-sm font-medium text-textLight hover:bg-gray-100 w-full text-left"
-                >
+                  className='flex items-center py-2 text-sm font-medium text-textLight hover:bg-gray-100 w-full text-left'>
                   <Image
-                    src="/logout.svg"
-                    alt="Logout Icon"
+                    src='/logout.svg'
+                    alt='Logout Icon'
                     width={15}
                     height={15}
-                    className="mr-2"
+                    className='mr-2'
                   />
                   {loggedInUser ? t("logout") : "login"}
                 </button>
@@ -148,7 +165,11 @@ export default function ProfileMenuLandingPage({ onLogout }) {
         )}
       </div>
       <Modal show={modalState.languageOpen}>
-        <LanguageSelector onClose={() => setModalState((prev) => ({ ...prev, languageOpen: false }))} />
+        <LanguageSelector
+          onClose={() =>
+            setModalState((prev) => ({ ...prev, languageOpen: false }))
+          }
+        />
       </Modal>
       <Modal show={modalState.restrictedOpen}>
         <RestrictionForm onClose={() => setModalState((prev) => ({ ...prev, restrictedOpen: false }))} />
