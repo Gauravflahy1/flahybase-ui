@@ -5,9 +5,13 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { toLowerCase } from "@/utils";
 import CloseModalButton from "@/components/shared/CloseModal";
+import { toast } from "react-toastify";
 
 const RestrictionForm = ({ onClose }) => {
     const t = useTranslations("landingPage.restrictionForm");
+    const tMessages= useTranslations("landingPage");
+    const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    const API_URL=process.env.NEXT_PUBLIC_API_URL;
 
     const validationSchema = Yup.object({
         email: Yup.string()
@@ -16,11 +20,37 @@ const RestrictionForm = ({ onClose }) => {
             .required(t("emailRequired")),
     });
 
-    const handleSubmit = (values, { resetForm }) => {
-        //TODO
-        console.log("Submitted Data:", toLowerCase(values.email));
-        resetForm();
-        onClose();
+    const handleSubmit = async(values, { resetForm, setFieldError  }) => {        
+            // Validate email format
+            if (!values.email || !emailPattern.test(values.email)) {
+              setFieldError("email",tMessages("footer.errorMessage"));
+              return;
+            }
+                
+            try {
+              const response = await fetch(
+                `${API_URL}/show-interest`,
+                {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                  },
+                  body: JSON.stringify({ email: values.email }), // Sending email as JSON payload
+                }
+              );
+        
+              if (response.status === 200) {
+                toast.success(tMessages("footer.successMessage"));
+                resetForm();
+                onClose();
+              } else {
+                const errorData = await response.json();
+                setFieldError("email", errorData.message || tMessages("footer.errorMessage"));
+              }
+            } catch (error) {
+                setFieldError("email", error?.data?.response?.message || tMessages("footer.errorMessage"));
+            }
+                      
     };
 
     return (
