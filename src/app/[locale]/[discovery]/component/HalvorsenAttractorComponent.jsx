@@ -32,8 +32,15 @@ const HalvorsenAttractorComponent = () => {
         let names = ["PUSL1", "PEX10", "CPTP", "SKI", "MEGF6", "TAS1R3", "ERRFI1", "PEX14", "ENO1", "TP73", "HES5", "PARK7", "CLIC4", "GPR3", "SDC3", "SYTL1", "EYA3", "FABP3", "EPHA2", "PAX7", "EXTL1", "CASZ1", "AGMAT", "FHL3", "RLF", "GNL2", "GJA4", "ERI3", "CZIB", "PCSK9", "TTC4", "KLF17", "PLPP3", "RSPO1", "SNIP1", "CPT2", "FOXJ3", "TUT4"];
 
         // Add preload to load the font
+        // p.preload = () => {
+        //     font = p.loadFont('https://cdnjs.cloudflare.com/ajax/libs/topcoat/0.8.0/font/SourceSansPro-Regular.otf');
+        // };
         p.preload = () => {
-            font = p.loadFont('https://cdnjs.cloudflare.com/ajax/libs/topcoat/0.8.0/font/SourceSansPro-Regular.otf');
+            console.log('Loading font...');
+            font = p.loadFont('https://cdnjs.cloudflare.com/ajax/libs/topcoat/0.8.0/font/SourceSansPro-Regular.otf', 
+                () => console.log('Font loaded successfully'),
+                (err) => console.error('Font loading error:', err)
+            );
         };
 
         // Add this before p.setup
@@ -198,34 +205,62 @@ const HalvorsenAttractorComponent = () => {
 
         class Particle {
             constructor(_x, _y, _z, _t, _h, text) {
+                // this.x = _x;
+                // this.y = _y;
+                // this.z = _z;
+                // this.time = _t;
+                // this.radius = 0.2;
+                // this.h = _h;
+                // this.r = p.random(255);
+                // this.g = p.random(200, 255);
+                // this.b = p.random(200, 255);
+                // this.text = text;
                 this.x = _x;
                 this.y = _y;
                 this.z = _z;
                 this.time = _t;
-                this.radius = 0.2;
                 this.h = _h;
+                this.text = text;
+                
+                // Add offset properties (reduced offset values)
+                this.offset = {
+                    x: p.random(-0.2, 0.2),
+                    y: p.random(-0.2, 0.2),
+                    z: p.random(-0.2, 0.2)
+                };
+                
+                // Color properties with higher opacity
                 this.r = p.random(255);
                 this.g = p.random(200, 255);
                 this.b = p.random(200, 255);
-                this.text = text;
+                // this.opacity = 255; // Full opacity
+                
+                // Initialize smooth position
+                this.smoothX = this.x;
+                this.smoothY = this.y;
+                this.smoothZ = this.z;
             }
 
             update() {
                 let tmp = rungeKutta(this.time, this.x, this.y, this.z, this.h);
+        
                 this.x = tmp.u;
                 this.y = tmp.v;
                 this.z = tmp.w;
+                
+                // Smoother movement
+                this.smoothX = p.lerp(this.smoothX, this.x + this.offset.x, 0.05);
+                this.smoothY = p.lerp(this.smoothY, this.y + this.offset.y, 0.05);
+                this.smoothZ = p.lerp(this.smoothZ, this.z + this.offset.z, 0.05);
+                
                 this.time += this.h;
             }
 
             display() {
                 p.push();
-                p.translate(this.x, this.y, this.z);
-
-                p.noStroke();
-                p.fill(this.r, this.g, this.b);
-
-                // Rotate text to face the camera
+                p.translate(this.smoothX, this.smoothY, this.smoothZ);
+                
+                // Ensure text faces camera
                 if (easycam) {
                     let state = easycam.getState();
                     p.rotateX(360);
@@ -233,12 +268,17 @@ const HalvorsenAttractorComponent = () => {
                     p.rotateZ(15);
                 }
                 
+                p.noStroke();
+                p.fill(this.r, this.g, this.b, this.opacity);
+                
+                // Increase text size and ensure font is used
                 if (font) {
                     p.textFont(font);
-                    p.textSize(0.5);
+                    p.textSize(0.3); // Reduced text size
                     p.textAlign(p.CENTER, p.CENTER);
                     p.text(this.text, 0, 0);
                 }
+                
                 p.pop();
             }
         }
@@ -293,12 +333,12 @@ const HalvorsenAttractorComponent = () => {
 
             // Create particles
             particles = [];
-            let m = 20;
             for (let i = 0; i < numMax; i++) {
+                let startPoint = points[Math.floor(p.random(0, points.length))];
                 particles[i] = new Particle(
-                    p.random(-m, m),
-                    p.random(-m, m),
-                    p.random(-m, m),
+                    startPoint.x,
+                    startPoint.y,
+                    startPoint.z,
                     t,
                     h,
                     names[Math.floor(p.random(0, names.length))]
