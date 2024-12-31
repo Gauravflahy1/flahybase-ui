@@ -24,22 +24,22 @@ export default function LanguageSelector({ onClose }) {
 
     return (
         <div className="fixed inset-0 flex items-center justify-center p-4 bg-black bg-opacity-30">
-            <div className="bg-white rounded-lg w-full max-w-[651px] p-6 shadow-lg max-h-[90vh] overflow-y-auto">
-                <div>
-                    <div className="flex items-center">
+            <div className="bg-white rounded-lg w-full max-w-[651px] shadow-lg max-h-[90vh] overflow-y-auto">
+                <div className="pb-4">
+                    <div className="flex items-center p-4 border-b-2 border-gray">
                         <h2 className="text-3xl text-center w-[95%] font-semibold leading-[43.88px]">{t("title")}</h2>
                         <CloseModalButton onClose={onClose} />
                     </div>
-                    <div className="space-y-2 flex flex-wrap gap-4 items-center justify-center p-12">
+                    <div className="space-y-2 flex flex-wrap gap-4 items-center justify-center p-8">
                         {languages.map((language) => (
-                            <label key={language.code} className={`w-[155px] flex items-center space-x-2 text-xl ${selectedLanguage === language.code ? "font-semibold" : ""}`}>
+                            <label key={language.code} className={`w-[155px] flex items-center space-x-2 text-2xl ${selectedLanguage === language.code ? "font-bold" : "font-medium"}`}>
                                 <InputField
                                     type="radio"
-                                    name="language" 
+                                    name="language"
                                     value={language.code}
                                     checked={selectedLanguage === language.code}
                                     onChange={() => handleLanguageChange(language.code)}
-                                    className="form-radio text-blue-600"
+                                    className="w-4 h-4 text-black checked:bg-black"
                                 />
                                 <span>{language.name}</span>
                             </label>

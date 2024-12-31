@@ -19,9 +19,9 @@ const GrevianceOfficer = () => {
             <p>{t('grievanceOfficerName')}</p>
             <p>{t('grievanceOfficerAddress')}</p>
             <p>
-                {t('grievanceOfficerEmail')}:
+                {t('grievanceOfficerEmail')}
                 <a href={`mailto:${contactEmail}`}>
-                    <strong className="text-primary">{contactEmail}</strong>
+                    <strong className="text-primary">{" "}{contactEmail}</strong>
                 </a>
             </p>
         </>
