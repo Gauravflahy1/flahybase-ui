@@ -26,7 +26,7 @@ export default function LanguageSwitcher() {
     };
 
     return (
-        <div onClick={() => setIsOpen(!isOpen)} className="bg-[#FFF8E1] h-9 w-9 rounded-md flex items-center justify-center cursor-pointer">
+        <div onClick={() => setIsOpen(true)} className="bg-[#FFF8E1] h-9 w-9 rounded-md flex items-center justify-center cursor-pointer">
             {/* Language Switch Button */}
             <button>
                 <Image
