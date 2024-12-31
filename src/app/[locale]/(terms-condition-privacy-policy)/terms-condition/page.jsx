@@ -66,15 +66,15 @@ const TermsAndConditions = () => {
 
   return (
     <div className="overflow-hidden">
-      <div>
+      {/* <div>
         <HeaderWithBackButton heading={`${t('heading')}`} />
-      </div>
+      </div> */}
       <div className="bg-gray-50 min-h-screen">
         <div className="container mx-auto p-8 max-w-4xl bg-white shadow-md rounded-lg">
           <div className={`${checkDashboard ? "max-h-[70vh]" : ""} overflow-auto`}>
             {/* Header Section */}
             <header className="mb-8">
-              <h1 className="text-4xl font-bold text-primary mb-2">
+              <h1 className="text-4xl font-bold text-primary mb-2 pt-4">
                 {t('heading')}
               </h1>
               <p className="text-gray-600 text-sm">
