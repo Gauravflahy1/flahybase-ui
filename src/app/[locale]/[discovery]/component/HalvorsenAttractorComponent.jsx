@@ -30,7 +30,8 @@ const HalvorsenAttractorComponent = () => {
         let currentParticle = 0;
         let font;
         let names = ["PUSL1", "PEX10", "CPTP", "SKI", "MEGF6", "TAS1R3", "ERRFI1", "PEX14", "ENO1", "TP73", "HES5", "PARK7", "CLIC4", "GPR3", "SDC3", "SYTL1", "EYA3", "FABP3", "EPHA2", "PAX7", "EXTL1", "CASZ1", "AGMAT", "FHL3", "RLF", "GNL2", "GJA4", "ERI3", "CZIB", "PCSK9", "TTC4", "KLF17", "PLPP3", "RSPO1", "SNIP1", "CPT2", "FOXJ3", "TUT4"];
-
+        let centerText;
+        let circularName = "AGCT";
         // Add preload to load the font
         // p.preload = () => {
         //     font = p.loadFont('https://cdnjs.cloudflare.com/ajax/libs/topcoat/0.8.0/font/SourceSansPro-Regular.otf');
@@ -126,6 +127,11 @@ const HalvorsenAttractorComponent = () => {
                 p.vertex(v.x, v.y, v.z);
             }
             p.endShape();
+
+            if (centerText) {
+                centerText.update();
+                centerText.display();
+            }
 
             if (parDef.Particles == true) {
                 //updating and displaying the particles
@@ -284,24 +290,7 @@ const HalvorsenAttractorComponent = () => {
         }
 
         function initSketch() {
-            // attractor = {
-            //     a: 1.89,
-            //     x: -1.48,
-            //     y: -1.51,
-            //     z: 2.04
-            // };
-
-            // for (let i = 0; i < NUM_POINTS; i++) {
-            //     let result = rungeKutta(t, attractor.x, attractor.y, attractor.z, h);
-            //     points.push({ x: result.u, y: result.v, z: result.w });
-            //     t += h;
-            // }
-
-            // for (let i = 0; i < numMax; i++) {
-            //     particles.push(new Particle(attractor.x, attractor.y, attractor.z, t, h, names[i % names.length]));
-            // }
-            
-             // Initialize point with attractor's initial values
+            // Initialize point with attractor's initial values
             let point = {
                 x: attractor.x,
                 y: attractor.y,
@@ -344,16 +333,11 @@ const HalvorsenAttractorComponent = () => {
                     names[Math.floor(p.random(0, names.length))]
                 );
             }
+
+            centerText = new CenterText(p, easycam, font, "TGAGGCTTGTGAGGCCATTT");
         }
 
         function randomCurve() {
-            // attractor.a = p.random(1.4, 1.9);
-            // attractor.x = p.random(-2, 2);
-            // attractor.y = p.random(-2, 2);
-            // attractor.z = p.random(-2, 2);
-            // points = [];
-            // t = 0;
-            // initSketch();
             attractor.randomize();
             initSketch();
         }
@@ -388,6 +372,74 @@ const HalvorsenAttractorComponent = () => {
             this.x = this.p.random(-5, 5);
             this.y = this.p.random(-5, 5);
             this.z = this.p.random(-5, 5);
+        }
+    }
+
+    class CenterText {
+        constructor(p5Instance, easycamInstance, fontInstance, text) {
+            this.p = p5Instance;
+            this.easycam = easycamInstance;
+            this.font = fontInstance;
+            this.text = text;
+            this.centerX = 0.1;
+            this.centerY = 0;
+            this.centerZ = 0;
+            this.angle = 0.5;
+            this.radius = 1.2;
+            this.speed = 0.02;
+            this.charSpacingAngle = 2; // Spacing between characters in degrees
+            
+            // Color properties
+            this.r = 255;
+            this.g = 193;
+            this.b = 255;
+            this.opacity = 255;
+        }
+    
+    
+        update() {
+            this.angle += this.speed;
+        }
+    
+        display() {
+            this.p.push();
+            
+            // Set text properties
+            if (this.font) {
+                this.p.textFont(this.font);
+                this.p.textSize(0.3);
+                this.p.textAlign(this.p.CENTER, this.p.CENTER);
+                this.p.noStroke();
+                this.p.fill(this.r, this.g, this.b, this.opacity);
+            }
+
+            // Draw text along circular path
+            const chars = this.text.split('');
+            const angleStep = this.p.PI / 12.5;
+
+            chars.forEach((char, i) => {
+                const charAngle = this.angle + i * angleStep;
+                const x = this.centerX + this.radius * this.p.cos(charAngle);
+                const y = this.centerY + this.radius * this.p.sin(charAngle);
+                
+                this.p.push();
+                this.p.translate(x, y, this.centerZ);
+                
+                // Rotate each character to face outward
+                const rotationAngle = charAngle + this.p.PI / 2;
+                this.p.rotateZ(rotationAngle);
+                
+                // Additional rotation to keep text readable
+                if (this.easycam) {
+                    this.p.rotateX(-100);
+                    this.p.rotateY(-160);
+                }
+                
+                this.p.text(char, -0.5, -0.4);
+                this.p.pop();
+            });
+            
+            this.p.pop();
         }
     }
 
