@@ -32,7 +32,7 @@ export default function LanguageSelector({ onClose }) {
                     </div>
                     <div className="space-y-2 flex flex-wrap gap-4 items-center justify-center p-8">
                         {languages.map((language) => (
-                            <label key={language.code} className={`w-[155px] flex items-center space-x-2 text-2xl ${selectedLanguage === language.code ? "font-bold" : "font-semibold"}`}>
+                            <label key={language.code} className={`w-[155px] flex items-center space-x-2 text-2xl ${selectedLanguage === language.code ? "font-bold" : "font-medium"}`}>
                                 <InputField
                                     type="radio"
                                     name="language"
