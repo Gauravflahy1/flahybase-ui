@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
@@ -26,23 +26,23 @@ export default function LanguageSwitcher() {
     };
 
     return (
-        <div onClick={() => setIsOpen(true)} className="bg-[#FFF8E1] h-9 w-9 rounded-md flex items-center justify-center cursor-pointer">
-            {/* Language Switch Button */}
-            <button>
-                <Image
-                    src={"/multiLangIcon.svg"}
-                    alt='multiLang'
-                    width={22}
-                    height={22}
-                />
-            </button>
 
-            {/* Language Switcher Popup */}
-            <Modal show={isOpen}>
-                <LanguageSelector onClose={() => setIsOpen(false)} />
-            </Modal>
+        <React.Fragment>
+            <div onClick={() => setIsOpen(true)} className="bg-[#FFF8E1] h-9 w-9 rounded-md flex items-center justify-center cursor-pointer">
+                {/* Language Switch Button */}
+                <button>
+                    <Image
+                        src={"/multiLangIcon.svg"}
+                        alt='multiLang'
+                        width={22}
+                        height={22}
+                    />
+                </button>
 
-            {/* <div
+                {/* Language Switcher Popup */}
+
+
+                {/* <div
                 className={`fixed top-0 right-0 h-screen w-64 bg-white shadow-lg transform transition-transform duration-300 z-40 ${isOpen ? "translate-x-0" : "translate-x-full"
                     }`}
             >
@@ -77,13 +77,17 @@ export default function LanguageSwitcher() {
                 </ul>
             </div> */}
 
-            {/* Overlay */}
-            {/* {isOpen && (
+                {/* Overlay */}
+                {/* {isOpen && (
                 <div
                     className="fixed inset-0 bg-black bg-opacity-30 z-30"
                     onClick={() => setIsOpen(false)}
                 ></div>
             )} */}
-        </div>
+            </div>
+            <Modal show={isOpen}>
+                <LanguageSelector onClose={() => setIsOpen(false)} />
+            </Modal>
+        </React.Fragment>
     );
 }
