@@ -5,7 +5,8 @@ import { useRouter, usePathname } from "next/navigation";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
-import { languages } from "@/utils/constants";
+import Modal from "@/ui/modals/Modal";
+import LanguageSelector from "./components/LanguageSelect";
 
 export default function LanguageSwitcher() {
     const router = useRouter();
@@ -25,11 +26,9 @@ export default function LanguageSwitcher() {
     };
 
     return (
-        <div className="bg-[#FFF8E1] h-9 w-9 rounded-md flex items-center justify-center cursor-pointer">
+        <div onClick={() => setIsOpen(!isOpen)} className="bg-[#FFF8E1] h-9 w-9 rounded-md flex items-center justify-center cursor-pointer">
             {/* Language Switch Button */}
-            <button
-                onClick={() => setIsOpen(!isOpen)}
-            >
+            <button>
                 <Image
                     src={"/multiLangIcon.svg"}
                     alt='multiLang'
@@ -38,8 +37,12 @@ export default function LanguageSwitcher() {
                 />
             </button>
 
-            {/* Language Switcher Drawer */}
-            <div
+            {/* Language Switcher Popup */}
+            <Modal show={isOpen}>
+                <LanguageSelector onClose={() => setIsOpen(false)} />
+            </Modal>
+
+            {/* <div
                 className={`fixed top-0 right-0 h-screen w-64 bg-white shadow-lg transform transition-transform duration-300 z-40 ${isOpen ? "translate-x-0" : "translate-x-full"
                     }`}
             >
@@ -72,15 +75,15 @@ export default function LanguageSwitcher() {
                         </li>
                     ))}
                 </ul>
-            </div>
+            </div> */}
 
             {/* Overlay */}
-            {isOpen && (
+            {/* {isOpen && (
                 <div
                     className="fixed inset-0 bg-black bg-opacity-30 z-30"
                     onClick={() => setIsOpen(false)}
                 ></div>
-            )}
+            )} */}
         </div>
     );
 }

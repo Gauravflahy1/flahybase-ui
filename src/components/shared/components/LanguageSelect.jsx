@@ -27,12 +27,12 @@ export default function LanguageSelector({ onClose }) {
             <div className="bg-white rounded-lg w-full max-w-[651px] shadow-lg max-h-[90vh] overflow-y-auto">
                 <div className="pb-4">
                     <div className="flex items-center p-4 border-b-2 border-gray">
-                        <h2 className="text-3xl text-center w-[95%] font-semibold leading-[43.88px]">{t("title")}</h2>
+                        <h2 className="text-xl sm:text-3xl text-center w-[95%] font-semibold leading-[43.88px]">{t("title")}</h2>
                         <CloseModalButton onClose={onClose} />
                     </div>
-                    <div className="space-y-2 flex flex-wrap gap-4 items-center justify-center p-8">
+                    <div className="space-y-2 flex flex-wrap gap-1 sm:gap-4 items-center justify-center p-2 sm:p-8">
                         {languages.map((language) => (
-                            <label key={language.code} className={`w-[155px] flex items-center space-x-2 text-2xl ${selectedLanguage === language.code ? "font-bold" : "font-medium"}`}>
+                            <label key={language.code} className={`w-[110px] sm:w-[155px] flex items-center space-x-2 text-xl sm:text-2xl ${selectedLanguage === language.code ? "font-bold" : "font-medium"}`}>
                                 <InputField
                                     type="radio"
                                     name="language"
@@ -45,12 +45,14 @@ export default function LanguageSelector({ onClose }) {
                             </label>
                         ))}
                     </div>
-                    <button
-                        onClick={() => handleSubmit(selectedLanguage)}
-                        className={`bg-[#2CAEA6] text-white font-semibold p-2 rounded-md hover:bg-darkGreen hover:text-white w-[183px]`}
-                    >
-                        {t("proceed")}
-                    </button>
+                    <div className="flex justify-center">
+                        <button
+                            onClick={() => handleSubmit(selectedLanguage)}
+                            className={`bg-[#2CAEA6] text-white font-semibold p-2 rounded-md hover:bg-darkGreen hover:text-white w-[183px]`}
+                        >
+                            {t("proceed")}
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
