@@ -23,8 +23,8 @@ const HalvorsenAttractorComponent = () => {
         let particles = [];
         let points = [];
         let attractor;
-        let NUM_POINTS = 3500;
-        let numMax = 100;
+        let NUM_POINTS = 3000;
+        let numMax = 50;
         let t = 0;
         let h = 0.009;
         let currentParticle = 0;
@@ -122,7 +122,7 @@ const HalvorsenAttractorComponent = () => {
 
             p.beginShape(p.LINE_STRIP);
             for (let v of points) {
-                p.stroke(234, 193, 255);
+                p.stroke(255, 255, 255);
                 p.strokeWeight(0.05);
                 p.vertex(v.x, v.y, v.z);
             }
@@ -275,7 +275,7 @@ const HalvorsenAttractorComponent = () => {
                 }
                 
                 p.noStroke();
-                p.fill(this.r, this.g, this.b, this.opacity);
+                p.fill(255, 255, 255, this.opacity);
                 
                 // Increase text size and ensure font is used
                 if (font) {
@@ -334,7 +334,7 @@ const HalvorsenAttractorComponent = () => {
                 );
             }
 
-            centerText = new CenterText(p, easycam, font, "TGAGGCTTGTGAGGCCATTT");
+            centerText = new CenterText(p, easycam, font, "TCGATGGGAATCTGTTGAGGCTTGT");
         }
 
         function randomCurve() {
@@ -391,7 +391,7 @@ const HalvorsenAttractorComponent = () => {
             
             // Color properties
             this.r = 255;
-            this.g = 193;
+            this.g = 255;
             this.b = 255;
             this.opacity = 255;
         }
@@ -410,7 +410,7 @@ const HalvorsenAttractorComponent = () => {
                 this.p.textSize(0.3);
                 this.p.textAlign(this.p.CENTER, this.p.CENTER);
                 this.p.noStroke();
-                this.p.fill(this.r, this.g, this.b, this.opacity);
+                this.p.fill(255, 255, 255, this.opacity);
             }
 
             // Draw text along circular path
