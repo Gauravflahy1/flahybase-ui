@@ -1,6 +1,6 @@
 import Modal from "@/ui/modals/Modal";
 import { getFirstLetter } from "@/utils/constants";
-import { getCookieInClient } from "@/utils/functions/getCookieInClient";
+import { getCookieInClient, setCookieInClient } from "@/utils/functions/getCookieInClient";
 import { patientRoutes } from "@/utils/routes";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
@@ -44,6 +44,7 @@ export default function ProfileMenuLandingPage({ onLogout }) {
   };
 
   const handleCreateAccount = () => {
+    setCookieInClient("is_new_user", true);
     document.cookie = "user=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
     document.cookie =
       "login_user_id=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
@@ -63,7 +64,9 @@ export default function ProfileMenuLandingPage({ onLogout }) {
     };
   }, []);
 
-  const handleLogin = () => router.push(`${patientRoutes.login}`);
+  const handleLogin = () => {
+    document.cookie = "is_new_user=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+    router.push(`${patientRoutes.login}`);}
 
   return (
     <div>

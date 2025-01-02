@@ -34,7 +34,7 @@ export default function Signup() {
   const [otpSentStatus, setOtpSentStatus] = useState("");
   const [otp, setOtp] = useState(false);
   const [acceptTerms, setAcceptTerms] = useState("");
-  const loggedInUser = JSON.parse(getCookieInClient("user"));
+  const loggedInUser = JSON.parse(getCookieInClient(localstorageKeys.user));
   const reportId = getCookieInClient(localstorageKeys.loginUserId);
   const translatedGenderOptions = gender.map((option) => ({
     ...option,
@@ -186,7 +186,6 @@ export default function Signup() {
         method: "POST",
         body: JSON.stringify(requestedPayload),
       }).then((response) => {
-
         if (response?.errors) {
           toast.error(response?.errors[0]?.message);
           return;
@@ -416,7 +415,7 @@ export default function Signup() {
             checked={acceptTerms}
             onChange={handleChangeTerms}
           />
-          <label htmlFor="terms" className="text-sm text-[#818995]">
+          <label className="text-sm text-[#818995]">
             {t("patientModule.termsAndConditions.acceptTerms")}{" "}
             <span onClick={() => handleTermsAndConditions(publicRoutes.terms)} className="text-primary cursor-pointer">
               {t("patientModule.termsAndConditions.termsAndConditions")}

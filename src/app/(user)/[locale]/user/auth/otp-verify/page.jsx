@@ -43,16 +43,31 @@ export default function OTPVerification() {
           values.otp,
           loginType.otp
         );
+        
+        const isNewUser = getCookieInClient("is_new_user") ?? false
+
         if (response?.errors) {
           toast.error(response.errors[0].message);
           return;
         }
         if (response.show_password) {
-          setCookieInClient(localstorageKeys.loginUserId, loggedInUser?.contact || userId);
-          if (response?.token) {
-            setCookieInClient(localstorageKeys.token, response.token);
+          // handle new user setpassword
+          if (isNewUser) {
+            setCookieInClient(localstorageKeys.loginUserId, loggedInUser?.contact || userId);
+            if (response?.token) {
+              setCookieInClient(localstorageKeys.token, response.token);
+            }
+            router.push(patientRoutes.setPassword);
+          } else {
+            // handle old user login
+            setCookieInClient("auth_token", response.token);
+            setCookieInClient("user", JSON.stringify(response.user));
+            setCookieInClient("user_type", "user");
+            if (response?.message) {
+              toast.success(response.message);
+            }
+            router.replace(patientRoutes.dashboard);
           }
-          router.push(patientRoutes.setPassword);
         }
         // Handle success response
         else if (response?.token && response?.user) {

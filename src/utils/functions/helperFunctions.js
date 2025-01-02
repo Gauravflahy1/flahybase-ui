@@ -10,6 +10,7 @@ export const isValidPhoneNumber = (value) => {
 export const handleLogout = async () => {
   sessionStorage.clear();
   document.cookie = "user_type=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+  document.cookie = "is_new_user=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
   document.cookie =
     "auth_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
   document.cookie = "user=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";

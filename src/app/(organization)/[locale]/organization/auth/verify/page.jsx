@@ -8,7 +8,6 @@ import { verify2fa } from "@/actions/userLogin/2faVerification";
 import { toast } from "react-toastify";
 import Image from "next/image";
 import {
-  deleteCookieInClient,
   setCookieInClient,
 } from "@/utils/functions/getCookieInClient";
 import { useTranslations } from "next-intl";
