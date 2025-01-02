@@ -95,7 +95,7 @@ const HalvorsenAttractorComponent = () => {
             // let canvas = p.createCanvas(p.windowWidth   , p.windowHeight, p.WEBGL);
 
             // chaneg to make it in half screen
-            let canvas = p.createCanvas(p.windowWidth   , p.windowHeight, p.WEBGL);
+            let canvas = p.createCanvas(p.windowWidth * 0.65   , p.windowHeight, p.WEBGL);
             // let canvas = p.createCanvas(p.windowWidth    , p.windowHeight, p.WEBGL);
 
             p.setAttributes('antialias', true);
@@ -120,7 +120,7 @@ const HalvorsenAttractorComponent = () => {
             p.perspective(60 * p.PI / 180, p.width / p.height, 1, 5000);
 
             // BG
-            p.background(5, 8, 40);
+            p.background(7,11,39);
             p.translate(0, 0, -5);
             p.rotateX(-0.5);
             p.rotateY(p.PI / 2 + 0.7);
