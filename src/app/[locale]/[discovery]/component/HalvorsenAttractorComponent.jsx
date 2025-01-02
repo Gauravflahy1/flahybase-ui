@@ -115,7 +115,7 @@ const HalvorsenAttractorComponent = () => {
             p.perspective(60 * p.PI / 180, p.width / p.height, 1, 5000);
 
             // BG
-            p.background(0);
+            p.background(5, 8, 40);
             p.translate(0, 0, -5);
             p.rotateX(-0.5);
             p.rotateY(p.PI / 2 + 0.7);
