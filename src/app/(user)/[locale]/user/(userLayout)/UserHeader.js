@@ -34,7 +34,6 @@ export default function UserHeader() {
     const type = getUserType();
     setUserType(type);
   }, [getUserType]);
-
   const handleAccountSettings = () => router.push(`/${userType}/my-account`);
 
   useEffect(() => {

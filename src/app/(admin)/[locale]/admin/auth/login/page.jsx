@@ -3,7 +3,6 @@ import Image from "next/image";
 import { login } from "@/actions/login";
 import { toast } from "react-toastify";
 import { useFormik } from "formik";
-import * as Yup from "yup";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import { useEffect, useState } from "react";
 import eyeClosedIcon from "@/ui/icons/eyeClosedIcon.svg";
