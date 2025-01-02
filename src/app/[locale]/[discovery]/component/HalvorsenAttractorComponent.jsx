@@ -92,7 +92,12 @@ const HalvorsenAttractorComponent = () => {
             attractor = new HalvorsenAttractor(p);
             p.pixelDensity(1);
 
-            let canvas = p.createCanvas(p.windowWidth, p.windowHeight, p.WEBGL);
+            // let canvas = p.createCanvas(p.windowWidth   , p.windowHeight, p.WEBGL);
+
+            // chaneg to make it in half screen
+            let canvas = p.createCanvas(p.windowWidth   , p.windowHeight, p.WEBGL);
+            // let canvas = p.createCanvas(p.windowWidth    , p.windowHeight, p.WEBGL);
+
             p.setAttributes('antialias', true);
 
             // Create EasyCam after ensuring it's loaded
