@@ -1,10 +1,20 @@
 'use client';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ReactP5Wrapper } from 'react-p5-wrapper';
 // import { useP5 } from '../../../hooks/useP5';
 import p5 from 'p5';
+import { useDeviceType } from '@/hooks/useDeviceType';
 
 const HalvorsenAttractorComponent = () => {
+    const [isSmallDevice] = useDeviceType();
+    const [isCanvasWidthFull, setIsCanvasWidthFull] = useState(true)
+
+  // Update className for mobile device
+  useEffect(() => {
+    if (isSmallDevice) {
+      setIsCanvasWidthFull(false); // Default class for mobile
+    }
+  }, [isSmallDevice, setIsCanvasWidthFull]);
 
     useEffect(() => {
         if (typeof window !== 'undefined') {
@@ -32,6 +42,7 @@ const HalvorsenAttractorComponent = () => {
         let names = ["PUSL1", "PEX10", "CPTP", "SKI", "MEGF6", "TAS1R3", "ERRFI1", "PEX14", "ENO1", "TP73", "HES5", "PARK7", "CLIC4", "GPR3", "SDC3", "SYTL1", "EYA3", "FABP3", "EPHA2", "PAX7", "EXTL1", "CASZ1", "AGMAT", "FHL3", "RLF", "GNL2", "GJA4", "ERI3", "CZIB", "PCSK9", "TTC4", "KLF17", "PLPP3", "RSPO1", "SNIP1", "CPT2", "FOXJ3", "TUT4"];
         let centerText;
         let circularName = "AGCT";
+        const canvasWidth = !isCanvasWidthFull ? p.windowWidth : p.windowWidth * 0.65;
         // Add preload to load the font
         // p.preload = () => {
         //     font = p.loadFont('https://cdnjs.cloudflare.com/ajax/libs/topcoat/0.8.0/font/SourceSansPro-Regular.otf');
@@ -92,12 +103,7 @@ const HalvorsenAttractorComponent = () => {
             attractor = new HalvorsenAttractor(p);
             p.pixelDensity(1);
 
-            // let canvas = p.createCanvas(p.windowWidth   , p.windowHeight, p.WEBGL);
-
-            // chaneg to make it in half screen
-            let canvas = p.createCanvas(p.windowWidth * 0.65   , p.windowHeight, p.WEBGL);
-            // let canvas = p.createCanvas(p.windowWidth    , p.windowHeight, p.WEBGL);
-
+            let canvas = p.createCanvas(canvasWidth, p.windowHeight, p.WEBGL);
             p.setAttributes('antialias', true);
 
             // Create EasyCam after ensuring it's loaded
@@ -120,7 +126,7 @@ const HalvorsenAttractorComponent = () => {
             p.perspective(60 * p.PI / 180, p.width / p.height, 1, 5000);
 
             // BG
-            p.background(7,11,39);
+            p.background(5, 8, 40);
             p.translate(0, 0, -5);
             p.rotateX(-0.5);
             p.rotateY(p.PI / 2 + 0.7);
