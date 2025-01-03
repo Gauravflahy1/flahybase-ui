@@ -7,15 +7,6 @@ import { useDeviceType } from '@/hooks/useDeviceType';
 
 const HalvorsenAttractorComponent = () => {
     const [isSmallDevice, isMediumDevice, isLargeDevice] = useDeviceType();
-    const [isCanvasWidthFull, setIsCanvasWidthFull] = useState(true)
-
-    // Update className for mobile device
-    useEffect(() => {
-        if (isSmallDevice) {
-            setIsCanvasWidthFull(false); // Default class for mobile
-        }
-    }, [isSmallDevice, setIsCanvasWidthFull]);
-
     useEffect(() => {
         if (typeof window !== 'undefined') {
             window.p5 = p5;
