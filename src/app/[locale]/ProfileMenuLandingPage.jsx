@@ -66,7 +66,8 @@ export default function ProfileMenuLandingPage({ onLogout }) {
 
   const handleLogin = () => {
     document.cookie = "is_new_user=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
-    router.push(`${patientRoutes.login}`);}
+    router.push(`${patientRoutes.login}`);
+  }
 
   return (
     <div>
@@ -107,7 +108,7 @@ export default function ProfileMenuLandingPage({ onLogout }) {
             </button>
           </div>
         ) : (
-          <div className='flex gap-4'>
+          <div className='flex gap-1 sm:gap-4'>
             <button
               onClick={() =>
                 setModalState((prev) => ({ ...prev, languageOpen: true }))
@@ -117,19 +118,31 @@ export default function ProfileMenuLandingPage({ onLogout }) {
                 alt='multiLang'
                 width={55}
                 height={55}
+                className="min-w-[40px]"
               />
             </button>
             <button
               className={`bg-[#2CAEA6] text-white font-semibold p-2 rounded-md hover:bg-darkGreen hover:text-white w-full`}
               onClick={checkLocationSupport}>
-              {t("createAccount")}
+              <span className="hidden sm:inline">{t("createAccount")}</span>
+              <span className="sm:hidden flex items-center justify-center">
+                <Image
+                  src="/images/plus.svg"
+                  alt="FashyBase"
+                  title="FashyBase"
+                  width={13}
+                  height={13}
+                  className="w-[13px]"
+                />
+              </span>
             </button>
             <button
               className={`bg-white text-primary font-semibold p-2 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen `}
               onClick={handleLogin}>
-              {t("login")}
+              <span>{t("login")}</span>
             </button>
           </div>
+
         )}
 
         {modalState.menuOpen && (

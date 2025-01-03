@@ -74,7 +74,14 @@ const LandingPage = () => {
         <header className="header">
           <div className="container flex justify-between items-center gap-2">
             <div className="logo">
-              <Image src="/images/flahybase-logo.svg" alt="FlahyRecovery" width={258} height={50} />
+              <Image className="hidden sm:inline" src="/images/flahybase-logo.svg" alt="FlahyRecovery" width={258} height={50} />
+              <Image
+                src="/images/logo-icon.svg"
+                alt="Logo"
+                width={41}
+                height={36}
+                className="logo-icon min-w-[41px] inline sm:hidden"
+              />
             </div>
             <ProfileMenuLandingPage onLogout={handleLogout} />
           </div>
@@ -90,7 +97,7 @@ const LandingPage = () => {
           />
           <div className="container coming-soon">
             <div className="text-section">
-            <h1>{t("content.comingSoon")}</h1>
+              <h1>{t("content.comingSoon")}</h1>
               <h2>
                 {t.rich("content.precisionWithAI", {
                   highlight: <span className="highlight">AI</span>,
@@ -103,7 +110,7 @@ const LandingPage = () => {
                 {t("content.description")}
               </p>
               <button onClick={handleRegisterClick} className="register-button">
-              {t("content.registerInterest")}
+                {t("content.registerInterest")}
               </button>
             </div>
 
@@ -116,7 +123,7 @@ const LandingPage = () => {
         </div>
 
         <footer className="footer">
-        <p>{t("footer.description")}</p>
+          <p>{t("footer.description")}</p>
           <div ref={emailSectionRef} className="email-section">
             <input
               ref={emailRef}
@@ -131,7 +138,7 @@ const LandingPage = () => {
               onClick={handleSubmit}
               disabled={loading} // Disable button while loading
             >
-               {loading ? t("footer.submitButton.loading") : t("footer.submitButton.default")}
+              {loading ? t("footer.submitButton.loading") : t("footer.submitButton.default")}
             </button>
           </div>
           <div className="alert-message">
@@ -140,7 +147,7 @@ const LandingPage = () => {
           </div>
           <div className="footer-text">
             <p>
-            {t("footer.copyRight")}{" "}
+              {t("footer.copyRight")}{" "}
               <a
                 rel="noreferrer"
                 target="_blank"
