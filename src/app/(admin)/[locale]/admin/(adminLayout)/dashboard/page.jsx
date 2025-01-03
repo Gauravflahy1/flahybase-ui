@@ -286,7 +286,7 @@ export default function Dashboard() {
       </div>
 
       {/* Latest Specimens Section */}
-      <div className='rounded-lg  bg-white rounded-lg p-4'>
+      <div className='rounded-lg  bg-white p-4'>
         <div className='flex justify-between items-center mb-4'>
           <h2 className='text-lg font-bold text-black font-semibold'>
             {t("specimensTableheading")}
@@ -301,7 +301,7 @@ export default function Dashboard() {
         />
       </div>
 
-      <div className='rounded-lg bg-white rounded-lg p-4 min-h-[calc(100vh-541px)]'>
+      <div className='rounded-lg bg-white p-4 min-h-[calc(100vh-541px)]'>
         <div className='flex justify-between items-center mb-4'>
           <h2 className='text-lg font-bold text-black font-semibold'>
             {t("reportsTableHeading")}
