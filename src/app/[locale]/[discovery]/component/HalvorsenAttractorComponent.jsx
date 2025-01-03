@@ -6,16 +6,7 @@ import p5 from 'p5';
 import { useDeviceType } from '@/hooks/useDeviceType';
 
 const HalvorsenAttractorComponent = () => {
-    const [isSmallDevice] = useDeviceType();
-    const [isCanvasWidthFull, setIsCanvasWidthFull] = useState(true)
-
-  // Update className for mobile device
-  useEffect(() => {
-    if (isSmallDevice) {
-      setIsCanvasWidthFull(false); // Default class for mobile
-    }
-  }, [isSmallDevice, setIsCanvasWidthFull]);
-
+    const [isSmallDevice, isMediumDevice, isLargeDevice] = useDeviceType();
     useEffect(() => {
         if (typeof window !== 'undefined') {
             window.p5 = p5;
@@ -42,14 +33,15 @@ const HalvorsenAttractorComponent = () => {
         let names = ["PUSL1", "PEX10", "CPTP", "SKI", "MEGF6", "TAS1R3", "ERRFI1", "PEX14", "ENO1", "TP73", "HES5", "PARK7", "CLIC4", "GPR3", "SDC3", "SYTL1", "EYA3", "FABP3", "EPHA2", "PAX7", "EXTL1", "CASZ1", "AGMAT", "FHL3", "RLF", "GNL2", "GJA4", "ERI3", "CZIB", "PCSK9", "TTC4", "KLF17", "PLPP3", "RSPO1", "SNIP1", "CPT2", "FOXJ3", "TUT4"];
         let centerText;
         let circularName = "AGCT";
-        const canvasWidth = !isCanvasWidthFull ? p.windowWidth : p.windowWidth * 0.65;
+        const canvasWidth = p.windowWidth;
+        // const canvasWidth = !isCanvasWidthFull ? p.windowWidth : p.windowWidth * 0.65;
         // Add preload to load the font
         // p.preload = () => {
         //     font = p.loadFont('https://cdnjs.cloudflare.com/ajax/libs/topcoat/0.8.0/font/SourceSansPro-Regular.otf');
         // };
         p.preload = () => {
             console.log('Loading font...');
-            font = p.loadFont('https://cdnjs.cloudflare.com/ajax/libs/topcoat/0.8.0/font/SourceSansPro-Regular.otf', 
+            font = p.loadFont('https://cdnjs.cloudflare.com/ajax/libs/topcoat/0.8.0/font/SourceSansPro-Regular.otf',
                 () => console.log('Font loaded successfully'),
                 (err) => console.error('Font loading error:', err)
             );
@@ -86,7 +78,7 @@ const HalvorsenAttractorComponent = () => {
 
             // let canvas = p.createCanvas(p.windowWidth, p.windowHeight, p.WEBGL);
             // p.setAttributes('antialias', true);
-            
+
 
             // // Wait for a short moment to ensure EasyCam is loaded
             // await new Promise(resolve => setTimeout(resolve, 100));
@@ -108,7 +100,7 @@ const HalvorsenAttractorComponent = () => {
 
             // Create EasyCam after ensuring it's loaded
             if (typeof p.createEasyCam === 'function') {
-                easycam = p.createEasyCam({distance: 15});
+                easycam = p.createEasyCam({ distance: isSmallDevice ? 35 : isMediumDevice ? 23 : isLargeDevice ? 17 : 13 });
             }
 
             // Initialize the sketch
@@ -121,13 +113,13 @@ const HalvorsenAttractorComponent = () => {
                 console.error('Not in WEBGL mode');
                 return;
             }
-            
+
             // projection
             p.perspective(60 * p.PI / 180, p.width / p.height, 1, 5000);
 
             // BG
             p.background(5, 8, 40);
-            p.translate(0, 0, -5);
+            p.translate(-1.5, 0, -5);
             p.rotateX(-0.5);
             p.rotateY(p.PI / 2 + 0.7);
 
@@ -238,20 +230,20 @@ const HalvorsenAttractorComponent = () => {
                 this.time = _t;
                 this.h = _h;
                 this.text = text;
-                
+
                 // Add offset properties (reduced offset values)
                 this.offset = {
                     x: p.random(-0.2, 0.2),
                     y: p.random(-0.2, 0.2),
                     z: p.random(-0.2, 0.2)
                 };
-                
+
                 // Color properties with higher opacity
                 this.r = p.random(255);
                 this.g = p.random(200, 255);
                 this.b = p.random(200, 255);
                 // this.opacity = 255; // Full opacity
-                
+
                 // Initialize smooth position
                 this.smoothX = this.x;
                 this.smoothY = this.y;
@@ -260,23 +252,23 @@ const HalvorsenAttractorComponent = () => {
 
             update() {
                 let tmp = rungeKutta(this.time, this.x, this.y, this.z, this.h);
-        
+
                 this.x = tmp.u;
                 this.y = tmp.v;
                 this.z = tmp.w;
-                
+
                 // Smoother movement
                 this.smoothX = p.lerp(this.smoothX, this.x + this.offset.x, 0.05);
                 this.smoothY = p.lerp(this.smoothY, this.y + this.offset.y, 0.05);
                 this.smoothZ = p.lerp(this.smoothZ, this.z + this.offset.z, 0.05);
-                
+
                 this.time += this.h;
             }
 
             display() {
                 p.push();
                 p.translate(this.smoothX, this.smoothY, this.smoothZ);
-                
+
                 // Ensure text faces camera
                 if (easycam) {
                     let state = easycam.getState();
@@ -284,10 +276,10 @@ const HalvorsenAttractorComponent = () => {
                     p.rotateY(150);
                     p.rotateZ(15);
                 }
-                
+
                 p.noStroke();
                 p.fill(255, 255, 255, this.opacity);
-                
+
                 // Increase text size and ensure font is used
                 if (font) {
                     p.textFont(font);
@@ -295,7 +287,7 @@ const HalvorsenAttractorComponent = () => {
                     p.textAlign(p.CENTER, p.CENTER);
                     p.text(this.text, 0, 0);
                 }
-                
+
                 p.pop();
             }
         }
@@ -314,7 +306,7 @@ const HalvorsenAttractorComponent = () => {
             // Generate points for the curve
             for (let j = 0; j < NUM_POINTS; j++) {
                 let newPoint = attractor.generatePoint(point.x, point.y, point.z);
-                
+
                 if (isNaN(newPoint.x) || isNaN(newPoint.y) || isNaN(newPoint.z)) {
                     console.log('Failed, retry');
                     randomCurve();
@@ -363,7 +355,7 @@ const HalvorsenAttractorComponent = () => {
             this.y = -1.51;
             this.z = 2.04;
             this.h = 0.03;
-            this.scale = 0.6;
+            this.scale = isMediumDevice ? 0.4 : isLargeDevice ? 0.5 : 0.58;
         }
 
         generatePoint(x, y, z) {
@@ -399,22 +391,22 @@ const HalvorsenAttractorComponent = () => {
             this.radius = 1.2;
             this.speed = 0.02;
             this.charSpacingAngle = 2; // Spacing between characters in degrees
-            
+
             // Color properties
             this.r = 255;
             this.g = 255;
             this.b = 255;
             this.opacity = 255;
         }
-    
-    
+
+
         update() {
             this.angle += this.speed;
         }
-    
+
         display() {
             this.p.push();
-            
+
             // Set text properties
             if (this.font) {
                 this.p.textFont(this.font);
@@ -432,24 +424,24 @@ const HalvorsenAttractorComponent = () => {
                 const charAngle = this.angle + i * angleStep;
                 const x = this.centerX + this.radius * this.p.cos(charAngle);
                 const y = this.centerY + this.radius * this.p.sin(charAngle);
-                
+
                 this.p.push();
                 this.p.translate(x, y, this.centerZ);
-                
+
                 // Rotate each character to face outward
                 const rotationAngle = charAngle + this.p.PI / 2;
                 this.p.rotateZ(rotationAngle);
-                
+
                 // Additional rotation to keep text readable
                 if (this.easycam) {
                     this.p.rotateX(-100);
                     this.p.rotateY(-160);
                 }
-                
+
                 this.p.text(char, -0.5, -0.4);
                 this.p.pop();
             });
-            
+
             this.p.pop();
         }
     }
