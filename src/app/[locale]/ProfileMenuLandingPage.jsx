@@ -139,8 +139,7 @@ export default function ProfileMenuLandingPage({ onLogout }) {
             <button
               className={`bg-white text-primary font-semibold p-2 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen `}
               onClick={handleLogin}>
-              <span className="hidden sm:inline">{t("login")}</span>
-              <span className="sm:hidden">Login</span>
+              <span>{t("login")}</span>
             </button>
           </div>
 
