@@ -1,7 +1,8 @@
+"use client"
 import React, { memo, useEffect } from 'react';
 import { ReactP5Wrapper } from 'react-p5-wrapper';
 import p5 from 'p5';
-import { useDeviceType } from '../hooks/useDeviceType';
+import { useDeviceType } from '@/hooks/useDeviceType';
 
 const HalvorsenAttractorComponent = memo(() => {
     const [isSmallDevice, isMediumDevice, isLargeDevice] = useDeviceType();
