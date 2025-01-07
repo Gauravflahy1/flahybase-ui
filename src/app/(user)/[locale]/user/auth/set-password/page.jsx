@@ -15,6 +15,7 @@ import { useTranslations } from "next-intl";
 
 export default function SetPassword() {
   const t = useTranslations("patientModule.setPassword");
+  const passwordT = useTranslations("AdminLogin.validations");
   const errorT = useTranslations("responses.error");
   const router = useRouter();
   const [passwordVisible, setPasswordVisible] = useState(false);
@@ -27,7 +28,9 @@ export default function SetPassword() {
       confirmPassword: "",
     },
     validationSchema: Yup.object({
-      newPassword: Yup.string().required(t("newPasswordRequired")),
+      newPassword: Yup.string()
+      .min(6, passwordT("password.minLength"))
+      .required(t("newPasswordRequired")),
       confirmPassword: Yup.string()
         .required(t("confirmPasswordRequired"))
         .oneOf([Yup.ref("newPassword"), null], t("passwordMismatch")),
