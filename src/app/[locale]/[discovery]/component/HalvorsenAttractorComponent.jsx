@@ -1,11 +1,9 @@
-'use client';
-import React, { useEffect, useState } from 'react';
+import React, { memo, useEffect } from 'react';
 import { ReactP5Wrapper } from 'react-p5-wrapper';
-// import { useP5 } from '../../../hooks/useP5';
 import p5 from 'p5';
-import { useDeviceType } from '@/hooks/useDeviceType';
+import { useDeviceType } from '../hooks/useDeviceType';
 
-const HalvorsenAttractorComponent = () => {
+const HalvorsenAttractorComponent = memo(() => {
     const [isSmallDevice, isMediumDevice, isLargeDevice] = useDeviceType();
     useEffect(() => {
         if (typeof window !== 'undefined') {
@@ -34,13 +32,7 @@ const HalvorsenAttractorComponent = () => {
         let centerText;
         let circularName = "AGCT";
         const canvasWidth = p.windowWidth;
-        // const canvasWidth = !isCanvasWidthFull ? p.windowWidth : p.windowWidth * 0.65;
-        // Add preload to load the font
-        // p.preload = () => {
-        //     font = p.loadFont('https://cdnjs.cloudflare.com/ajax/libs/topcoat/0.8.0/font/SourceSansPro-Regular.otf');
-        // };
         p.preload = () => {
-            console.log('Loading font...');
             font = p.loadFont('https://cdnjs.cloudflare.com/ajax/libs/topcoat/0.8.0/font/SourceSansPro-Regular.otf',
                 () => console.log('Font loaded successfully'),
                 (err) => console.error('Font loading error:', err)
@@ -73,24 +65,10 @@ const HalvorsenAttractorComponent = () => {
         };
 
         p.setup = async () => {
-            // attractor = new HalvorsenAttractor(p);
-            // p.pixelDensity(1);
-
-            // let canvas = p.createCanvas(p.windowWidth, p.windowHeight, p.WEBGL);
-            // p.setAttributes('antialias', true);
-
-
-            // // Wait for a short moment to ensure EasyCam is loaded
-            // await new Promise(resolve => setTimeout(resolve, 100));
-
-            // // Create camera after ensuring EasyCam is loaded
-            // if (typeof p.createEasyCam === 'function') {
-            //     easycam = p.createEasyCam({distance: 15});
-            // } else {
-            //     console.error('EasyCam not loaded properly');
-            // }
-
-            // initSketch();
+            const existingCanvas = document.querySelector('canvas');
+            if (existingCanvas) {
+                existingCanvas.remove();
+            }
 
             attractor = new HalvorsenAttractor(p);
             p.pixelDensity(1);
@@ -100,7 +78,7 @@ const HalvorsenAttractorComponent = () => {
 
             // Create EasyCam after ensuring it's loaded
             if (typeof p.createEasyCam === 'function') {
-                easycam = p.createEasyCam({ distance: isSmallDevice ? 35 : isMediumDevice ? 23 : isLargeDevice ? 17 : 13 });
+                easycam = p.createEasyCam({ distance: isSmallDevice ? 30 : isMediumDevice ? 23 : isLargeDevice ? 17 : 14 });
             }
 
             // Initialize the sketch
@@ -119,7 +97,7 @@ const HalvorsenAttractorComponent = () => {
 
             // BG
             p.background(5, 8, 40);
-            p.translate(-1.5, 0, -5);
+            p.translate(isSmallDevice ? 0 : -1.5, 0, -5);
             p.rotateX(-0.5);
             p.rotateY(p.PI / 2 + 0.7);
 
@@ -214,16 +192,6 @@ const HalvorsenAttractorComponent = () => {
 
         class Particle {
             constructor(_x, _y, _z, _t, _h, text) {
-                // this.x = _x;
-                // this.y = _y;
-                // this.z = _z;
-                // this.time = _t;
-                // this.radius = 0.2;
-                // this.h = _h;
-                // this.r = p.random(255);
-                // this.g = p.random(200, 255);
-                // this.b = p.random(200, 255);
-                // this.text = text;
                 this.x = _x;
                 this.y = _y;
                 this.z = _z;
@@ -355,7 +323,7 @@ const HalvorsenAttractorComponent = () => {
             this.y = -1.51;
             this.z = 2.04;
             this.h = 0.03;
-            this.scale = isMediumDevice ? 0.4 : isLargeDevice ? 0.5 : 0.58;
+            this.scale = isSmallDevice ? 0.5 : isMediumDevice ? 0.4 : isLargeDevice ? 0.5 : 0.58;
         }
 
         generatePoint(x, y, z) {
@@ -445,8 +413,7 @@ const HalvorsenAttractorComponent = () => {
             this.p.pop();
         }
     }
-
     return <ReactP5Wrapper sketch={sketch} />;
-};
+});
 
 export default HalvorsenAttractorComponent;
