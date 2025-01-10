@@ -159,7 +159,11 @@ body {
   padding-top: 175px;
   z-index: 999999;
 }
-
+.tabs {
+  padding: 20px 0;
+  background: #f8f8f8;
+  z-index: 9999;
+}
 /* Footer */
 .footer {
   padding: 25px 20px 20px 20px;
@@ -167,7 +171,6 @@ body {
   text-align: center;
   z-index: 9999;
 }
-
 .footer p {
   font-size: 16px;
   margin-bottom: 20px;
