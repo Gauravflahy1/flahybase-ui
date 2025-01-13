@@ -72,10 +72,10 @@ const Overview = () => {
 
             <section className='bg-[#F6F6F2] py-4 lg:py-12'>
                 <div className="container">
-                    <h2 className='text-dark2 text-35 font-medium leading-10 pb-2 text-left'>
+                    <h2 className='text-dark2 text-35 font-medium leading-10 pb-2 text-left pb-3'>
                     Immune States of the TME
                     </h2>
-                    <div className='flex gap-4 flex-wrap max-w-[522px] bg-white rounded-lg p-3 border border-dashed border-2 border-[#E6EDF2] mb-3'>
+                    <div className='flex gap-4 flex-wrap max-w-[522px] bg-white rounded-lg p-5 border border-dashed border-2 border-[#E6EDF2] mb-3 lg:min-w-[550px]'>
                         {cellTypes.map((item, index) => {
                             return <div key={`${item.name}-${index}`} className='flex gap-2'>
                                 <Image
