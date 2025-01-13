@@ -1,6 +1,4 @@
-/* General Styles */
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -18,115 +16,214 @@
   }
 }
 
-
 body {
-  margin: 0;
-  font-family: "Montserrat", Inter;
-  color: #333;
+  color: #000000;
+  background-color: #edeef1;
+  font-family: "Montserrat", serif;
+  overflow-x: hidden;
 }
 
-
-.logo img {
-  max-width: 120px;
-  height: 41px;
-  width: 50px;
+.display-style {
+  color: #1b2c3f;
 }
-
-.logo p {
-  margin-left: 20px;
-  font-weight: 400;
-  font-size: 22px;
-  line-height: 28px;
+input,
+.select-style {
+  color: #818995;
 }
-
-
-.email-section {
+.admin-sidebar {
+  width: 244px;
+  min-width: 244px;
+  position: relative;
+  padding: 0 0 17px 0;
+  transition: all 0.35s ease-in-out;
+}
+.admin-sidebar .sidebar-collapse-btn {
+  height: 32px;
+  width: 32px;
+  border-radius: 5px;
+  background: #d0e0cc;
   display: flex;
   align-items: center;
-  max-width: 448px;
-  margin: 0 auto;
-  border: 1px solid #2caea6;
-  border-radius: 5px;
-  justify-content: space-between;
-  padding: 0;
-  background: #fff;
+  justify-content: center;
+  position: absolute;
+  top: 20px;
+  right: -50px;
 }
-.focussed {
-  border: 1px solid #2caea6;
+.sidebarOpen.admin-sidebar .sidebar-collapse-btn img {
+  transform: rotate(180deg);
 }
-.email-input,
-.email-input:focus {
-  padding: 10px;
-  font-size: 1rem;
-  border-radius: 0;
-  width: 100%;
+.sidebarOpen .logo-icon {
+  opacity: 0;
+  display: none;
+  transition: all 0.35s ease-in-out;
+}
+.sidebarClose .logo-full {
+  opacity: 0;
+  display: none;
+}
+.sidebarOpen nav .menuItem span {
+  opacity: 1;
+  width: auto;
+  transition: all 0.35s ease-in-out;
+}
+.sidebarClose nav .menuItem span {
+  opacity: 0;
+  width: 0;
+  white-space: nowrap;
+  transition: all 0.15s ease-in-out;
+}
+.admin-sidebar.sidebarClose {
+  width: 55px;
+  min-width: 55px;
+  transition: all 0.35s ease-in-out;
+}
+.admin-sidebar.sidebarClose nav {
+  overflow-x: hidden;
+}
+nav .menuItem img {
+  width: 24px;
+  height: 24px;
+  filter: grayscale(1);
+}
+nav .menuItem:hover img {
+  width: 24px;
+  height: 24px;
+  filter: grayscale(0);
+}
+nav .menuItem {
+  font-size: 16px;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0;
+  border-radius: 5px 0 0 5px;
+  padding: 14px 5px 14px 15px;
+  white-space: nowrap;
+}
+.nav-logo-outer {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px 0 10px;
+}
+.all-patient-record table thead th:nth-last-child(1),
+.all-patient-record table tbody td:nth-last-child(1) {
+  text-align: center;
+}
+.table-responsive table thead tr {
+  background: #fff !important;
+}
+.table-responsive tbody tr:hover,
+.table-responsive tbody tr:nth-child(odd):hover {
+  background: #efffee;
+}
+
+.table-responsive tbody tr {
   border: none;
-  background: #ffffff;
-  outline: none;
-  opacity: 0.6;
+}
+.table-responsive tbody tr:nth-child(odd) {
+  background: #f9fafc;
+}
+.table-responsive {
+  border: 1px solid #e0e7ed;
+  border-radius: 5px;
+  overflow: auto;
+  overflow-x: auto;
+  min-height: 200px;
+}
+.table-responsive tr td:nth-child(1), .table-responsive tr th:nth-child(1) {
+  padding-left: 29px;
+}
+.table-responsive td, .table-responsive th {
+  padding: 5px 15px;
+}
+.next-prev:hover img {
+  filter: none;
+}
+.table-responsive table {
+  border: none;
+  min-width: 991px;
+  width: 100%;
+}
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 5px;
 }
 
-.submit-button,
-.submit-button:hover {
-  background-color: #2caea6 !important;
-  color: #fff;
-  border: 2px solid #2caea6 !important;
-  padding: 13px 20px;
-  font-size: 1rem;
-  border-radius: 0px 5px 5px 0px;
-  cursor: pointer;
-  margin: 0;
-  outline: none;
+::-webkit-scrollbar-track {
+  background-color: #ebebeb;
 }
 
-.submit-button:hover {
-  background-color: #238fb1;
+::-webkit-scrollbar-thumb {
+  background: #6d6d6d;
 }
-.alert-message {
-  display: flex;
-    align-items: center;
-    max-width: 448px;
-    margin: 0 auto;
+.arrow-pop {
+  position: absolute;
+  top: -10px;
+  right: 15px;
 }
-.alert-message  p {
-  margin: 5px 0;
-  color: green;
+.popover-custom:before {
+  background-image: url(/images/triangle-arrow.svg);
+  width: 25px;
+  height: 20px;
+  position: absolute;
+  content: "";
+  top: -17px;
+  right: 33px;
 }
-.alert-message  p.error-message {
-  color: red
+.popover-custom {
+  margin-top: 18px;
+  z-index: 999;
 }
-.footer-text p {
-  font-size: 12px;
-  color: #9a9898;
-  font-weight: 500;
-  padding-top: 25px;
-  margin-bottom: 0;
+.popover-custom.table-popover {
+  box-shadow: 0px 0px 14px #d5d5d5;
+  margin-top: 13px;
+  left: 12px;
 }
-.alert-message {
-  display: flex;
-    align-items: center;
-    max-width: 448px;
-    margin: 0 auto;
+.menuItem.active-tab span {
+  color: #3b8c27;
 }
-.alert-message  p {
-  margin: 5px 0;
-  color: #007c00;
-  font-size: 14px;
-  font-weight: 400;
+.table-responsive table thead th:nth-last-child(1), .table-responsive table tbody td:nth-last-child(1) {
+  text-align: center;
+  width: 220px;
 }
-.alert-message p.error-message {
-  color: #ff0000cc;
-  font-size: 14px;
-  font-weight: 400;
-}
-/* Responsive Styles */
 
+.menuItem.active-tab img {
+  filter: grayscale(0);
+}
 
-@media (max-width: 480px) {
-  .email-input, .email-input:focus {
-    font-size: 14px;
+.fixed select, .fixed input[type='date']{
+  height: 44px;
+}
+
+nav {
+  max-height: calc(100vh - 90px);
+  overflow-y: auto;
+}
+
+@media (max-width: 1023px) {
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
   }
-  .submit-button, .submit-button:hover {
-    padding: 13px 13px;
+  .admin-sidebar.sidebarClose {
+    min-width: 0;
+    width: 0;
+  }
+  .sidebarClose .nav-logo-outer {
+    display: none;
+  }
+
+  .admin-sidebar {
+    position: fixed;
+    box-shadow: 0px 0px 10px #e1dfdf;
+    z-index: 9;
+  }
+  .admin-sidebar .sidebar-collapse-btn {
+    border-radius: 0 5px 5px 0;
+    top: 22px;
+    right: -31px;
   }
 }
