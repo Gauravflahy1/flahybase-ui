@@ -7,7 +7,7 @@ const ImmuneStatesCards = ({ heading, content, color, imageSrc }) => {
     return (
         <div className='flex'>
             <div>
-                <p>{heading}</p>
+                <p className='tme-badge'>{heading}</p>
                 <ListItem title="Details" items={content} dotColor={color ?? "red"} dotSize={10} />
             </div>
             <Image
