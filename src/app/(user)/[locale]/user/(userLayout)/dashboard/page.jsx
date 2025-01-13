@@ -3,20 +3,20 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { patientRoutes } from "@/utils/routes";
+import UserDashboard from "./user-dashboard";
 
 export default function Dashboard() {
   const t = useTranslations("");
 
   return (
     <div className="m-3 p-5 bg-white rounded-lg min-h-[calc(100vh-100px)]">
-      <h1 className="text-xl font-semibold">
+      {/* <h1 className="text-xl font-semibold">
         {t("AdminSidebarOptions.dashboardTitle")}
-      </h1>
-      <div className="grid sm:grid-cols-2 gap-4 mt-4">
+      </h1> */}
+      {/* <div className="grid sm:grid-cols-2 gap-4 mt-4"> */}
         {/* FlahyRecovery Reports Card */}
-        <Link
-          href={`${patientRoutes.flayhReports}`}
+        {/* <Link
+          href="/user/flahy-reports"
           className="p-6  rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]"
         >
           <h4 className="mt-2 text-lg sm:text-xl xl:text-2xl font-semibold md:leading-7">
@@ -32,11 +32,11 @@ export default function Dashboard() {
               className="min-w-8 h-8 sm:w-[88px] sm:h-[88px]"
             />
           </div>
-        </Link>
+        </Link> */}
 
         {/* My Data Card */}
-        <Link
-          href={`${patientRoutes.myData}`}
+        {/* <Link
+          href="/user/my-data"
           className="p-6  rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]"
         >
           <h4 className="mt-2 text-lg sm:text-xl xl:text-2xl font-semibold leading-6">
@@ -52,11 +52,11 @@ export default function Dashboard() {
               className="min-w-8 h-8 sm:w-[88px] sm:h-[88px]"
             />
           </div>
-        </Link>
+        </Link> */}
 
         {/* Upload Report Card */}
-        <Link
-          href={`${patientRoutes.uploadReport}`}
+        {/* <Link
+          href="/user/upload-report"
           className="p-6  rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]"
         >
           <h4 className="mt-2 text-lg sm:text-xl xl:text-2xl font-semibold leading-6">
@@ -72,11 +72,11 @@ export default function Dashboard() {
               className="min-w-8 h-8 sm:w-[88px] sm:h-[88px]"
             />
           </div>
-        </Link>
+        </Link> */}
 
         {/* My Account Card */}
-        <Link
-          href={`${patientRoutes.myAccount}`}
+        {/* <Link
+          href="/user/my-account"
           className="p-6  rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]"
         >
           <h4 className="mt-2 text-lg sm:text-xl xl:text-2xl font-semibold leading-6">
@@ -92,8 +92,9 @@ export default function Dashboard() {
               className="min-w-8 h-8 sm:w-[88px] sm:h-[88px]"
             />
           </div>
-        </Link>
-      </div>
+        </Link> */}
+      {/* </div> */}
+      <UserDashboard />
     </div>
   );
 }
