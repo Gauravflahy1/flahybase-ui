@@ -7,28 +7,33 @@ const Tabs = ({ tabs, isOrderText = false }) => {
     return (
         <div className="w-full">
             {/* Tab Headers */}
-            <div className='flex justify-between'>
-                <div className="flex">
-                    {tabs.map((tab, index) => (
-                        <button
-                            key={index}
-                            onClick={() => setActiveTab(index)}
-                            className={`px-4 py-2 font-medium ${activeTab === index
-                                ? 'border-b-2 border-blue-500 text-blue-500'
-                                : 'text-gray-600 hover:text-blue-500'
-                                }`}
-                        >
-                            {tab.label}
-                        </button>
-                    ))}
+            <div className='flex justify-between border-b-2 border-[#D5D5D5] bg-white'>
+                <div className='container'>
+                    <div className='flex flex-nowrap justify-between items-center'>
+                        <div className="flex gap2 lg:gap-5 xl:gap-24">
+                            {tabs.map((tab, index) => (
+                                <button
+                                    key={index}
+                                    onClick={() => setActiveTab(index)}
+                                    className={`leading-[40px] lg:leading-[60px] text-base md:text-lg font-medium border-b-4 border-white px-4 py-2 font-medium  hover:text-textPrimary text-dark ${activeTab === index
+                                        ? 'border-b-4 border-textPrimary  text-textPrimary'
+                                        : ' '
+                                        }`}
+                                >
+                                    {tab.label}
+                                </button>
+                            ))}
+                        </div>
+                        {isOrderText && <button className='bg-textPrimary text-lg text-white rounded-md px-3 py-2 hover:bg-darkGreen'>
+                        Order the Test
+                    </button>}
                 </div>
-                {isOrderText && <button>
-                    Order the Test
-                </button>}
+                </div>
+                
             </div>
 
             {/* Tab Content */}
-            <div className="p-4">
+            <div>
                 {tabs[activeTab] && tabs[activeTab].content}
             </div>
         </div>

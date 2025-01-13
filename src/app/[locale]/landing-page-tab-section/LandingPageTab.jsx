@@ -13,7 +13,7 @@ const LandingPageTab = () => {
     { label: 'FAQ', content: <FAQ /> },
   ];
   return (
-    <div className='tabs'>
+    <div className='tabs bg-lightGreen'>
       <Tabs tabs={tabData} isOrderText={true} />
     </div>
   )
