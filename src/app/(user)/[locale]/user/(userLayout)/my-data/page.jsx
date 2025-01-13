@@ -3,7 +3,7 @@ import TableComponent from "@/utils/Table";
 import React, { useCallback, useEffect, useState } from "react";
 import "../../user.css";
 import fetchWrapper from "@/api/fetchWrapper";
-import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
+import { formatToCustomDate } from "@/utils/functions/dateFormat";
 import { downloadApi, patientApiRoutes } from "@/api/apiRoutes";
 import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
@@ -15,7 +15,6 @@ import {
 import { toast } from "react-toastify";
 import { downloadBlob } from "@/utils/functions/downloadFile";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
-import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 import { useTranslations } from "next-intl";
 import ActionMenu from "@/components/shared/ActionMenu";
 import Image from "next/image";
@@ -47,7 +46,7 @@ export default function MyData({ type = 'list' }) {
     {
       Header: t("AdminDashboard.latestReportsColumns.date"),
       accessor: "created_at",
-      Cell: ({ value }) => formatDateToDDMMYYYY(value) || "--",
+      Cell: ({ value }) => formatToCustomDate(value) || "--",
     },
     {
       Header: t("AdminDashboard.latestReportsColumns.action"),
@@ -249,10 +248,10 @@ export default function MyData({ type = 'list' }) {
               pageSizeIndex={pageIndex}
             />
             :
-            <div className=' flex gap-2 flex-wrap p-2'>
+            <div className='w-[1003px] flex gap-4 flex-wrap'>
               {filteredData.map(item => (
-                <div key={item.id} className='flex flex-col bg-[#F9FAFC] h-[154px] max-w-[295px] p-2'>
-                  <div className='flex justify-between'>
+                <div key={item.id} className='flex flex-col rounded-lg font-medium bg-[#F9FAFC] w-[321px] h-[245px] p-2'>
+                  <div className='flex justify-between items-center'>
                     <div>
                       {item.file_name}
                     </div>
@@ -290,10 +289,9 @@ export default function MyData({ type = 'list' }) {
                       }
                     </ActionMenu>
                   </div>
-
-                  <div className='flex-grow h-full bg-white m-2'></div>
+                  <div className='flex-grow max-w-[295px] min-h-[154px] bg-white m-2'></div>
                   <div>
-                    {item.created_at}
+                    {formatToCustomDate(item.created_at) ?? "--"}
                   </div>
                 </div>
               ))}
