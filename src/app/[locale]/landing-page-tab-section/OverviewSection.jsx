@@ -90,7 +90,8 @@ const Overview = () => {
                             </div>
                         })}
                     </div>
-                    <div className='flex flex-col'>
+
+                    <div className='flex flex-col max-w-[556px] bg-white rounded-md shadow-md border border-[#E6EDF2] p-4 text-left'>
                         {immuneStates.map((section, index) => (
                             <ImmuneStatesCards
                                 key={index}
