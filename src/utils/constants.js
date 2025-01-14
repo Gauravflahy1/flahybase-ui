@@ -89,6 +89,13 @@ export const gender = [
   { label: "Other", value: "other" },
 ];
 
+export const countries = [
+  { label: "Country *", value: "" },
+  { label: "India", value: "IN" },
+  { label: "United States", value: "US" },
+  { label: "Canada", value: "CA" },
+];
+
 export const activeTabs = {
   profile: "profile",
   changePassword: "change-password",

@@ -108,7 +108,7 @@ export default function ProfileMenuLandingPage({ onLogout }) {
             </button>
           </div>
         ) : (
-          <div className='flex gap-1 sm:gap-4'>
+          <div className='flex gap-2 sm:gap-4'>
             <button
               onClick={() =>
                 setModalState((prev) => ({ ...prev, languageOpen: true }))
@@ -122,10 +122,10 @@ export default function ProfileMenuLandingPage({ onLogout }) {
               />
             </button>
             <button
-              className={`bg-[#2CAEA6] text-white font-semibold p-2 rounded-md hover:bg-darkGreen hover:text-white w-full`}
+              className={`bg-[#2CAEA6] text-white font-semibold p-2 rounded-md hover:bg-darkGreen hover:text-white min-w-11 w-11 md:w-full`}
               onClick={checkLocationSupport}>
-              <span className="hidden sm:inline">{t("createAccount")}</span>
-              <span className="sm:hidden flex items-center justify-center">
+              <span className="hidden md:inline">{t("createAccount")}</span>
+              <span className="md:hidden flex items-center justify-center">
                 <Image
                   src="/images/plus.svg"
                   alt="FashyBase"

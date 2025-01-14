@@ -1,0 +1,158 @@
+import Image from 'next/image'
+import React, { useState, useEffect } from 'react'
+import MyData from '../my-data/page';
+import CaptureShot from '../upload-report/CaptureShot';
+import { getCookieInClient, setCookieInClient } from '@/utils/functions/getCookieInClient';
+import UploadReportDashboard from '../upload-report/UploadReport';
+import Modal from '@/ui/modals/Modal';
+import UserDownloadReport from './downloadModal';
+import { useTranslations } from 'next-intl';
+import { fileType } from '@/utils/constants';
+
+const UserDashboard = () => {
+    const t = useTranslations();
+    const [selectedTab, setSelectedTab] = useState(() => {
+        return getCookieInClient('selectedTab') || "list";
+    });
+    const [image, setImage] = useState();
+    const [searchTerm, setSearchTerm] = useState("");
+    const [isOpenModal, setisOpenModal] = useState(false);
+    const [refreshData, setRefreshData] = useState(false);
+
+    useEffect(() => {
+        setCookieInClient('selectedTab', selectedTab);
+    }, [selectedTab]);
+
+    const handleModalToggle = () => {
+        setisOpenModal((prev) => !prev);
+    };
+
+    const handleUploadComplete = () => {
+        setRefreshData(prev => !prev);
+    };
+
+    return (
+
+        <div>
+            <Modal show={isOpenModal}>
+                <UserDownloadReport onClose={handleModalToggle} />
+            </Modal>
+            <h1 className="text-xl pb-5 font-semibold">
+                {t("patientModule.welcome")}
+            </h1>
+            <div class="mx-auto pl-4 flex items-center text-[#6C7074] bg-[#F7F9FB] p-2 w-full  max-w-[687px] max-h-[49px] shadow-sm rounded-3xl">
+                <Image
+                    width={15}
+                    height={15}
+                    src="/images/search.svg" />
+                <input
+                    type="text"
+                    placeholder={t("patientModule.searchPlaceholder")}
+                    class="bg-transparent w-full px-4 py-2 text-gray-700 outline-none placeholder-gray-500"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                />
+            </div>
+            <div className="grid sm:grid-cols-3 gap-4 mt-4">
+                <div
+                    className="p-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC] cursor-pointer"
+                    onClick={handleModalToggle}
+                >
+                    <div className="bg-teal-100 p-4 flex justify-center items-center">
+                        <Image
+                            layout="fixed"
+                            width={20}
+                            height={20}
+                            src="/report.svg"
+                            alt="Report Icon"
+                            className="min-w-8 h-8 sm:max-w-[51px] sm:max-h-[51px]"
+                        />
+                    </div>
+                    <h4 className="mt-2 text-lg sm:text-xl xl:text-2xl font-normal md:leading-7">
+                        {t("patientModule.downloadReport")}
+                    </h4>
+                    <div className="flex justify-center items-center">
+                        <Image
+                            layout="fixed"
+                            width={20}
+                            height={20}
+                            src="/images/download-report-green-icon.svg"
+                            alt="Report Icon"
+                            className="min-w-8 h-8 sm:max-w-[51px] sm:max-h-[51px]"
+                        />
+                    </div>
+                </div>
+                <div className='p-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]'>
+                    <UploadReportDashboard onUploadComplete={handleUploadComplete} />
+                </div>
+                <div className='p-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC] cursor-pointer'>
+                    <CaptureShot setImage={setImage} image={image} />
+                </div>
+            </div>
+            <div className=''>
+                <div className="p-6 flex justify-between">
+                    <h2 className="text-xl font-semibold mb-4">
+                        {t("patientModule.userData")}
+                    </h2>
+                    <div className="flex gap-2 max-w-[373px]">
+                        <select
+                            className="bg-[#F7F9FB] w-full max-w-[171px] p-2 rounded-lg text-gray-700"
+                        >
+                            <option value="">{t("patientModule.selectFileType")}</option>
+                            {fileType.map((type)=>{
+                                return <option key={`filetype-${type}`} value={type}>{type}</option>
+
+                            })}
+                        </select>
+                        <div className="flex bg-[#F7F9FB] rounded-lg z-10">
+                            <button
+                                className={`flex justify-center items-center w-[48px] ${selectedTab === "list"
+                                    ? "bg-[#2CAEA6]"
+                                    : ""
+                                    } rounded-l-lg`}
+                                onClick={() => setSelectedTab("list")}
+                            >
+                                <Image
+                                    width={20}
+                                    height={20}
+                                    src="/images/list-icon.svg"
+                                    alt="List view reports"
+
+                                />
+                            </button>
+                            <button
+                                className={`flex justify-center items-center w-[48px] ${selectedTab === "grid"
+                                    ? "bg-[#2CAEA6]"
+                                    : ""
+                                    } rounded-r-lg`}
+                                onClick={() => setSelectedTab("grid")}
+                            >
+                                <Image
+                                    width={20}
+                                    height={20}
+                                    src="/images/grid-icon.svg"
+                                    alt="Grid view reports"
+                                />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div className='flex flex-col justify-center items-center w-full'>
+                    {selectedTab === "list" && (
+                        <div className='max-w-[1003px]'>
+                            <MyData type={selectedTab} searchTerm={searchTerm} refresh={refreshData} />
+                        </div>
+                    )}
+                    {selectedTab === "grid" && (
+                        <div className='sm:max-w-[1003px]'>
+                            <MyData type={selectedTab} searchTerm={searchTerm} refresh={refreshData} />
+                        </div>
+                    )}
+                </div>
+            </div>
+        </div>
+
+    )
+}
+
+export default UserDashboard
