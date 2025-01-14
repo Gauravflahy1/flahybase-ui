@@ -646,6 +646,11 @@
     "message": "کیا آپ واقعی اس {name} کو حذف کرنا چاہتے ہیں؟ یہ کارروائی واپس نہیں کی جا سکتی۔"
   },
   "patientModule": {
+    "welcome": "ڈیش بورڈ میں خوش آمدید",
+    "searchPlaceholder": "تلاش کریں",
+    "downloadReport": "آپ کی رپورٹ ڈاؤن لوڈ کریں",
+    "userData": "میرا ڈیٹا",
+    "selectFileType": "فائل کی قسم منتخب کریں",
     "continueProfile": "پروفائل جاری رکھیں",
     "download": "ڈاؤن لوڈ",
     "delete": "حذف کریں",

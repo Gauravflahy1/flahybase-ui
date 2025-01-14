@@ -76,7 +76,7 @@ const UserDashboard = () => {
                             layout="fixed"
                             width={20}
                             height={20}
-                            src="/images/download-icon.svg"
+                            src="/images/download-report-green-icon.svg"
                             alt="Report Icon"
                             className="min-w-8 h-8 sm:max-w-[51px] sm:max-h-[51px]"
                         />
