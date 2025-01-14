@@ -652,6 +652,8 @@
   },
   "patientModule": {
     "welcome": "டாஷ்போர்டில் வரவேற்கிறேன்",
+    "downloadFlahyReport": "பிளாஹீரிகவரி அறிக்கையை பதிவிறக்கவும்",
+    "camera": "கேமரா",
     "searchPlaceholder": "தேடுங்கள்",
     "downloadReport": "உங்கள் அறிக்கையை பதிவிறக்கம் செய்யவும்",
     "userData": "என் தரவுகள்",

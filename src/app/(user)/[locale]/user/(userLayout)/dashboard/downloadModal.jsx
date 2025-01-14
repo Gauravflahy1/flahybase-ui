@@ -15,6 +15,7 @@ export default function UserDownloadReport({
     onClose,
 }) {
     const responseTranslation = useTranslations("responses");
+    const downloadT = useTranslations("patientModule");
 
     //local states
     const [searchTerm, setSearchTerm] = useState("");
@@ -82,7 +83,7 @@ export default function UserDownloadReport({
             <div className="bg-white rounded-lg w-full max-w-3xl p-6 shadow-lg max-h-[80vh] md:max-h-[90vh] overflow-y-auto">
                 {/* Header */}
                 <div className="flex justify-between items-center border-b border-[#F3F3F3] pb-4">
-                    <h2 className="text-xl text-black font-medium">Download Flahyrecovery Report</h2>
+                    <h2 className="text-xl text-black font-medium">{downloadT("downloadFlahyReport")}</h2>
                     <CloseModalButton onClose={onClose} />
                 </div>
                 {loading ? <CircularProgressLoader color="green" /> : <div className="flex flex-col w-full justify-between gap-2">

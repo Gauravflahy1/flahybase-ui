@@ -647,6 +647,8 @@
   },
   "patientModule": {
     "welcome": "ડેશબોર્ડમાં સ્વાગત છે",
+    "downloadFlahyReport": "ફ્લાહાયરીકવરી રિપોર્ટ ડાઉનલોડ કરો",
+    "camera": "કેમેરા",
     "searchPlaceholder": "શોધો",
     "downloadReport": "તમારી રિપોર્ટ ડાઉનલોડ કરો",
     "userData": "મારું ડેટા",

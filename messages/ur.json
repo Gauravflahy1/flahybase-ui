@@ -652,6 +652,8 @@
   },
   "patientModule": {
     "welcome": "ڈیش بورڈ میں خوش آمدید",
+    "downloadFlahyReport": "فلاہیرِیکوری رپورٹ ڈاؤن لوڈ کریں",
+    "camera": "کیمرہ",
     "searchPlaceholder": "تلاش کریں",
     "downloadReport": "آپ کی رپورٹ ڈاؤن لوڈ کریں",
     "userData": "میرا ڈیٹا",

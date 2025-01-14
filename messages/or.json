@@ -645,6 +645,8 @@
   },
   "patientModule": {
     "welcome": "ଡ୍ୟାଶବୋର୍ଡରେ ସ୍ୱାଗତ",
+    "downloadFlahyReport": "ଫ୍ଲାହିରିକଭେରି ରିପୋର୍ଟ୍ ଡାଉନଲୋଡ୍ କରନ୍ତୁ",
+    "camera": "କ୍ୟାମେରା",
     "searchPlaceholder": "ଖୋଜନ୍ତୁ",
     "downloadReport": "ଆପଣଙ୍କର ରିପୋର୍ଟ ଡାଉନଲୋଡ୍ କରନ୍ତୁ",
     "userData": "ମୋ ତଥ୍ୟ",

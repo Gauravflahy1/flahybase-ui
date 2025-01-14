@@ -649,6 +649,8 @@
   },
   "patientModule": {
     "welcome": "ਡੈਸ਼ਬੋਰਡ 'ਤੇ ਤੁਹਾਡਾ ਸਵਾਗਤ ਹੈ",
+    "downloadFlahyReport": "ਫਲਾਹੀਰੀਕਵਰੀ ਰਿਪੋਰਟ ਡਾਊਨਲੋਡ ਕਰੋ",
+    "camera": "ਕੈਮਰਾ",
     "searchPlaceholder": "ਖੋਜੋ",
     "downloadReport": "ਤੁਹਾਡੀ ਰਿਪੋਰਟ ਡਾਊਨਲੋਡ ਕਰੋ",
     "userData": "ਮੇਰੇ ਡੇਟਾ",

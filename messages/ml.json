@@ -649,6 +649,8 @@
   },
   "patientModule": {
     "welcome": "ഡാഷ്ബോർഡിൽ സ്വാഗതം",
+    "downloadFlahyReport": "ഫ്ലാഹിരികവറി റിപ്പോർട്ട് ഡൗൺലോഡ് ചെയ്യുക",
+    "camera": "ക്യാമറ",
     "searchPlaceholder": "തിരയുക",
     "downloadReport": "നിങ്ങളുടെ റിപ്പോർട്ട് ഡൗൺലോഡ് ചെയ്യുക",
     "userData": "എന്റെ ഡാറ്റ",

@@ -651,6 +651,8 @@
   },
   "patientModule": {
     "welcome": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಸ್ವಾಗತ",
+    "downloadFlahyReport": "ಫ್ಲಾಹಿರಿಕವರಿ ವರದಿ ಡೌನ್ಲೋಡ್ ಮಾಡಿ",
+    "camera": "ಕ್ಯಾಮೆರಾ",
     "searchPlaceholder": "ಹುಡುಕಿ",
     "downloadReport": "ನಿಮ್ಮ ವರದಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
     "userData": "ನನ್ನ ಡೇಟಾ",

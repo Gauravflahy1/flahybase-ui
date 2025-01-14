@@ -652,6 +652,8 @@
   },
   "patientModule": {
     "welcome": "డాష్‌బోర్డుకు స్వాగతం",
+    "downloadFlahyReport": "ఫ్లాహిరికవరీ రిపోర్ట్ డౌన్లోడ్ చేయండి",
+    "camera": "కెమెరా",
     "searchPlaceholder": "శోధించండి",
     "downloadReport": "మీ నివేదికను డౌన్‌లోడ్ చేయండి",
     "userData": "నా డేటా",
