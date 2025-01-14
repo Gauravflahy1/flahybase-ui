@@ -3,7 +3,7 @@ import Heading from '../../privacy-policy/sections/heading';
 import ListItem from '../../privacy-policy/sections/list-items';
 import { useTranslations } from 'next-intl';
 
-const IntellectualProperty = () => {
+const IntellectualProperty = ({ index }) => {
     const t = useTranslations('termsAndConditionPage.intellectualProperty');
 
     const title = t('title');
@@ -14,7 +14,7 @@ const IntellectualProperty = () => {
 
     return (
         <>
-            <Heading title={title} />
+                <Heading title={title}  index={index} />
             <ListItem title={title} items={content} />
         </>
     );

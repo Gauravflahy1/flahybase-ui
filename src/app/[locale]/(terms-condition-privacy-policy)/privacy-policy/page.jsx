@@ -49,7 +49,7 @@ const PrivacyPolicyPage = () => {
 
           {sections.map(({ component: Component }, index) => (
             <SectionWrapper key={`privacyPolicySection-${index}`}>
-              <Component />
+              <Component index={index + 1} />
             </SectionWrapper>
           ))}
 

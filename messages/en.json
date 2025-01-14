@@ -35,7 +35,7 @@
   "termsAndConditionPage": {
     "heading": "Terms and Conditions",
     "lastUpdated": "Last Updated",
-    "description": "These terms and conditions (“Terms”) govern the use of FlahyRecovery, an in-vitro diagnostic tool developed and offered by Flahy to process genetic information and generate a report indicating the immune activity within a tumour (“Software”). These Terms also include any other guidelines, additional terms, policies, or disclaimers made available or issued by FLH Technologies Private Limited (“Flahy”, “we”, “our”, or “us”) from time to time.",
+    "description": "These terms and conditions (“Terms”) govern the use of FlahyRecovery, an in-vitro diagnostic tool developed and offered by Flahy to process genetic information and generate a report indicating the immune activity within a tumour (“Software”). These Terms also include any other guidelines, additional terms, policies, or disclaimers made available or issued by Flahy Technologies Private Limited (“Flahy”, “we”, “our”, or “us”) from time to time.",
     "bindingContract": "These Terms constitute a binding and enforceable contract between Flahy and the user of the Software (“you”). You represent and warrant that you have full legal capacity and authority to agree and bind yourself to these Terms. If you are using the Software on behalf of another party (for example, a company or an organisation), you represent and warrant that you have the authority to enter into these Terms on behalf of such party and bind such party to these Terms.",
     "labPartners": "If you are a laboratory that we have partnered with in relation to the Software (“Lab Partner(s)”), these Terms will act as additional terms, requirements, and conditions based on which you will use the Software under the agreement executed between Flahy and you (“Agreement”). Notwithstanding anything mentioned in the Terms or the Agreement, if there is a conflict between the provisions of these Terms and the provisions of the Agreement, the provisions of the Agreement will prevail.",
     "consentAgreement": "By using the Software, you agree that you have read, understood, and are bound by these Terms as amended from time to time, and that you comply with its requirements.",
@@ -44,8 +44,8 @@
     "theSoftware": {
       "title": "THE SOFTWARE",
       "description1": "The Software is an artificial intelligence-enabled in-vitro diagnostic tool to assist in analysing tumour microenvironment to generate a report indicating the immune activity within a tumour, allowing clinicians to design precise treatments and improve health outcomes for patients.",
-      "description2": "To use the Software, you will have to complete the registration and the sign on process on FlahyRecovery\u2019s website. FLH reserves the right to offer its users with free trials and evaluation products. These Terms shall also apply for free trials or evaluation products.",
-      "description3": "You are responsible and liable for all activities that take place on or through the Software. FLH is not liable for any unauthorised access to the Software, including but not limited to hacking and security breaches. FLH reserves, at its sole discretion, the right to revoke your use of the Software if it is of the opinion that the Software is being used by an unauthorised party or in an unauthorised manner."
+      "description2": "To use the Software, you will have to complete the registration and the sign on process on FlahyRecovery\u2019s website. Flahy reserves the right to offer its users with free trials and evaluation products. These Terms shall also apply for free trials or evaluation products.",
+      "description3": "You are responsible and liable for all activities that take place on or through the Software. Flahy is not liable for any unauthorised access to the Software, including but not limited to hacking and security breaches. Flahy reserves, at its sole discretion, the right to revoke your use of the Software if it is of the opinion that the Software is being used by an unauthorised party or in an unauthorised manner."
     },
     "reports": {
       "title": "REPORTS",
@@ -56,16 +56,18 @@
     },
     "yourResponsibility": {
       "title": "YOUR RESPONSIBILITIES",
-      "introText": "If you are a patient, you represent and warrant that:",
+      "introText": "If you are a individual, you represent and warrant that:",
       "patientResponsibility1": "you have consented to processing your personal data;",
       "patientResponsibility2": "you are solely responsible for all activities that occur on or through the Software; and",
-      "patientResponsibility3": "you are solely responsible for the accuracy, correctness and completeness of the Patient Data that you provide to us.",
-      "labPartnerResponsibility1": "you own and have obtained all necessary permissions and consents under applicable laws, including data protection laws to provide and upload Patient Data on the Software and to grant the licences under these Terms;",
-      "labPartnerResponsibility2": "you are solely responsible for the accuracy, correctness and completeness of the Patient Data that you provide to us;",
+      "patientResponsibility3": "you are solely responsible for the accuracy, correctness and completeness of the Medical Data that you provide to us.",
+      "labIntroText":"If you are a Lab Partner, you represent and warrant that:",
+      "labPartnerResponsibility1": "you own and have obtained all necessary permissions and consents under applicable laws, including data protection laws to provide and upload Medical Data on the Software and to grant the licences under these Terms;",
+      "labPartnerResponsibility2": "you are solely responsible for the accuracy, correctness and completeness of the Medical Data that you provide to us;",
       "labPartnerResponsibility3": "you are solely responsible for all activities that occur on or through the Software;",
-      "labPartnerResponsibility4": "the Patient Data does not and shall not violate your obligations or responsibilities under other agreements;",
-      "labPartnerResponsibility5": "the Patient Data does not and shall not violate, or infringe any applicable laws; and",
-      "labPartnerResponsibility6": "the Patient Data shall not misappropriate or violate any third-party rights.",
+      "labPartnerResponsibility4": "the Medical Data does not and shall not violate your obligations or responsibilities under other agreements;",
+      "labPartnerResponsibility5": "the Medical Data does not and shall not violate, or infringe any applicable laws; and",
+      "labPartnerResponsibility6": "the Medical Data shall not misappropriate or violate any third-party rights.",
+      "softwraeIntroText":"You shall not use the Software in any manner except as expressly permitted in these Terms. Without limiting the generality of the preceding sentence, you shall not:",
       "softwareProhibitedUse1": "infringe any proprietary rights, including but not limited to copyrights, patents, trademarks, or trade secrets, belonging to us, or any third party;",
       "softwareProhibitedUse2": "except as may be provided hereunder, access, use, distribute, modify, reverse engineer, create any derivative works, sell, rent, use artificial intelligence or other such tools, or license the Software or any portion thereof;",
       "softwareProhibitedUse3": "use the Software to transmit any data or send or upload any material that contains viruses, Trojan horses, worms, time-bombs, cancelbots, keystroke loggers, spyware, adware, or any other harmful programmes or similar computer code designed to adversely affect the operation of any computer software or hardware;",
@@ -74,12 +76,12 @@
       "softwareProhibitedUse6": "violate applicable laws in any manner.",
       "userObligation1": "You shall obtain and maintain at your own expense all the necessary computer hardware, software, modems, connections to the Internet, and other items required for the access to and use of the Software.",
       "userObligation2": "You agree to upgrade your hardware and systems for smooth access of the Software as and when required in order to be compatible with the upgraded version of the Software, if any.",
-      "marketingCooperation": "You shall cooperate with FLH in developing and sharing testimonials, anonymous case studies, marketing materials, return-on-investment calculations, and measurement criteria for the value, benefits, and cost savings derived from the Software. You agree to make available all such content to FLH as mutually agreed between you and FLH in writing.",
-      "feedbackRights": "FLH may request you to submit suggestions and other feedback, including bug reports, relating to the Software from time to time ('Feedback'). You grant FLH the right to freely use, copy, disclose, create derivative works on, publish, display, distribute, and exploit the Feedback without any payment of royalty, acknowledgement, prior consent, or any other form of restriction arising out of your intellectual property rights.",
-      "cooperationForBreach": "You shall extend full cooperation, at your cost, to FLH in its defence of any proceedings that may be initiated against it due to a breach of your obligations or covenants under these Terms."
+      "marketingCooperation": "You shall cooperate with Flahy in developing and sharing testimonials, anonymous case studies, marketing materials, return-on-investment calculations, and measurement criteria for the value, benefits, and cost savings derived from the Software. You agree to make available all such content to Flahy as mutually agreed between you and Flahy in writing.",
+      "feedbackRights": "Flahy may request you to submit suggestions and other feedback, including bug reports, relating to the Software from time to time ('Feedback'). You grant Flahy the right to freely use, copy, disclose, create derivative works on, publish, display, distribute, and exploit the Feedback without any payment of royalty, acknowledgement, prior consent, or any other form of restriction arising out of your intellectual property rights.",
+      "cooperationForBreach": "You shall extend full cooperation, at your cost, to Flahy in its defence of any proceedings that may be initiated against it due to a breach of your obligations or covenants under these Terms."
     },
     "intellectualProperty": {
-      "title": "FLH’s INTELLECTUAL PROPERTY",
+      "title": "INTELLECTUAL PROPERTY",
       "content1": "All rights, title, and interest in and to the Software, including all intellectual property rights arising out of the Software, are owned by or otherwise licensed to Flahy. Subject to your compliance with these Terms, Flahy grants you a non-exclusive, non-transferable, non-sublicensable, royalty-free, revocable, and limited licence to use the Software in accordance with its features.",
       "content2": "Except as stated in these Terms, nothing in these Terms should be construed as conferring any right in or license to Flahy ’s or any third party’s intellectual property rights."
     },
@@ -90,21 +92,21 @@
     "termAndTermination": {
       "title": "TERM AND TERMINATION",
       "content1": "These Terms shall remain in effect (i) unless terminated in accordance with the terms hereunder; or (ii) if you are a Lab Partner, until the expiry or the termination of the Agreement.",
-      "content2": "Termination for Convenience: FLH may terminate these Terms at any time by providing a prior written notice of 30 (Thirty) days to you.",
-      "content3": "Termination for Cause: Without prejudice to any of its rights or remedies, FLH may at any time terminate these Terms with immediate effect by giving written notice to the other party if (i) you commit a breach of any provision of these Terms and (if such breach is remediable) fails to remedy that breach within 30 (Thirty) days after being notified in writing to do so; or (ii) you are dissolved, wound-up, surrenders its charter documents, files a petition for bankruptcy, makes a proposal to its creditors, or has a receiving order made against it.",
+      "content2": "Termination for Convenience: Flahy may terminate these Terms at any time by providing a prior written notice of 30 (Thirty) days to you.",
+      "content3": "Termination for Cause: Without prejudice to any of its rights or remedies, Flahy may at any time terminate these Terms with immediate effect by giving written notice to the other party if (i) you commit a breach of any provision of these Terms and (if such breach is remediable) fails to remedy that breach within 30 (Thirty) days after being notified in writing to do so; or (ii) you are dissolved, wound-up, surrenders its charter documents, files a petition for bankruptcy, makes a proposal to its creditors, or has a receiving order made against it.",
       "content4": "Upon termination of these terms and conditions:",
-      "content5": "you shall not be permitted to use the Software, and you agree to provide reasonable assistance to FLH and its personnel for disconnecting the Software from your company systems;",
+      "content5": "you shall not be permitted to use the Software, and you agree to provide reasonable assistance to Flahy and its personnel for disconnecting the Software from your company systems;",
       "content6": "these Terms shall terminate, except for those clauses that expressly or are intended to survive termination or expiry."
     },
     "disclaimersAndWarranties": {
       "title": "DISCLAIMERS AND WARRANTIES",
       "intro": "You agree that your use of the Software is at your sole risk.",
-      "content1": "FLH does not recommend, endorse, or make any representation about the efficacy, appropriateness or suitability of any Patient Data that is uploaded on the Software and disclaims all liabilities or warranties arising out of or in connection with any Patient Data.",
-      "content2": "The Software is provided on an “as is” and “as available” basis. FLH does not warrant that the operation of the Software will be uninterrupted or error-free or that the functions contained in the Software will meet your requirements.",
-      "content3": "FLH does not warrant or represent that the Software will be compatible with any third-party hardware or software. It shall be your responsibility to ensure compatibility of the Software prior to the use.",
-      "content4": "To the fullest extent permissible under applicable law, FLH expressly disclaims all warranties of any kind, express or implied, arising out of the Software, including warranties of merchantability, fitness for a particular purpose, satisfactory quality, accuracy, title and non-infringement, compatibility, applicability, usability, appropriateness, and any warranty that may arise out of the course of performance, course of dealing, or usage of trade.",
-      "content5": "You hereby accept full responsibility for any consequences that may arise from your use of the Software, and expressly agree and acknowledge that FLH shall have no liability with respect to the Software.",
-      "content6": "To the fullest extent permissible by law, FLH disclaims all liability to you for any loss or damage arising out of or due to:",
+      "content1": "Flahy does not recommend, endorse, or make any representation about the efficacy, appropriateness or suitability of any Medical Data that is uploaded on the Software and disclaims all liabilities or warranties arising out of or in connection with any Medical Data.",
+      "content2": "The Software is provided on an “as is” and “as available” basis. Flahy does not warrant that the operation of the Software will be uninterrupted or error-free or that the functions contained in the Software will meet your requirements.",
+      "content3": "Flahy does not warrant or represent that the Software will be compatible with any third-party hardware or software. It shall be your responsibility to ensure compatibility of the Software prior to the use.",
+      "content4": "To the fullest extent permissible under applicable law, Flahy expressly disclaims all warranties of any kind, express or implied, arising out of the Software, including warranties of merchantability, fitness for a particular purpose, satisfactory quality, accuracy, title and non-infringement, compatibility, applicability, usability, appropriateness, and any warranty that may arise out of the course of performance, course of dealing, or usage of trade.",
+      "content5": "You hereby accept full responsibility for any consequences that may arise from your use of the Software, and expressly agree and acknowledge that Flahy shall have no liability with respect to the Software.",
+      "content6": "To the fullest extent permissible by law, Flahy disclaims all liability to you for any loss or damage arising out of or due to:",
       "content7": "your use of, inability to use, or availability or unavailability of the Software or any part thereof;",
       "content8": "the Software being infected with any malicious code or viruses; or",
       "content9": "the failure of the Software to remain operational for any period of time."
@@ -163,12 +165,12 @@
   },
   "privacypolicyPage": {
     "heading": "Privacy and Policy",
-    "effectiveDate": "Effective Date",
+    "effectiveDate": "Last Updated",
     "introduction": {
       "introductionTitle": "INTRODUCTION",
-      "privacyPolicy": "This Privacy Policy (“Policy”) outlines FLH Technologies Private Limited’s (“FLH”, “we”, “our”, or “us”) practices concerning the storage, use, processing, and disclosure of personal data that (a) has been shared with us by you to avail and access the Software; (b) has been shared with us by Lab Partners with whom you have shared your personal data authorising them to access and use the Software on your behalf; or (c) may be accessed by us through our website (https://www.flahyrecovery.com/).",
-      "capitalizedTerms": "Please note that unless specifically defined in this Policy, capitalised terms shall have the same meaning as ascribed to them in our Terms and Conditions that are available at Terms and Conditions (“Terms”). Please read this Policy in consonance with the Terms.",
-      "dataPrivacy": "At FLH, we care about keeping your personal data safe and respecting your privacy. Please read this Policy carefully to understand how we handle personal data.",
+      "privacyPolicy": "This Privacy Policy (“Policy”) outlines FLH Technologies Private Limited’s ( Flahy, “we”, “our”, or “us”) practices concerning the storage, use, processing, and disclosure of personal data that (a) has been shared with us by you to avail and access the Software; (b) has been shared with us by Lab Partners with whom you have shared your personal data authorising them to access and use the SoLware on your behalf; or (c) may be accessed by us through our website (https://www.flahyrecovery.com/).",
+      "capitalizedTerms": "Please note that unless specifically defined in this Policy, capitalised terms shall have the same meaning as ascribed to them in our Terms and Conditions that are available at https://www.flahyrecovery.com/terms-condition (“Terms”). Please read this Policy in consonance with the Terms.",
+      "dataPrivacy": "At Flahy, we care about keeping your personal data safe and respecting your privacy. Please read this Policy carefully to understand how we handle personal data.",
       "diagnosticTool": "We provide an in-vitro diagnostic tool to assist in analysing tumour microenvironment to generate a report indicating the immune activity within the tumour, allowing clinicians to design precise treatments, and improve health outcomes for patients. Where required under applicable laws, we only process your personal data based on the consent that you grant to us or Lab Partners (as the case may be)."
     },
     "dataWeCollect": {
@@ -176,7 +178,7 @@
       "patientTitle": "If you are a Patient: We may process the following personal data about you:",
       "patientIdentityData": "Identity Data: This includes data such as your first and last name, email, date of birth, gender, title, address and identification documents.",
       "patientContactData": "Contact Data: This includes data such as your phone number, and email address.",
-      "patientHealthData": "Health Data: This includes data such as your genetic information, DNA information, pathology reports and other test reports and treatment plans.",
+      "patientHealthData": "Medical Data: This includes data such as your biological informaGon, geneGc informaGon, pathology reports and other test reports and treatment plans.",
       "patientUsageData": "Usage Data: This includes the data relating to how the Software or our website is being used, for how long it is used, and when it is used.",
       "patientGovernmentIdentifiers": "Government Identifiers: This includes information such as Aadhaar numbers, PAN numbers, or other such government-issued identifiers that would help us provide our services.",
       "partnerTitle": "If You are Staff of a Lab Partner: We may process the following personal data about you.",
@@ -186,6 +188,7 @@
     },
     "howWeCollectData": {
       "howWeCollectDataTitle": "HOW WE COLLECT DATA ABOUT YOU",
+      "title":"We use different methods to collect data from and about you including:",
       "directInteractions": "Direct Interactions: We collect data directly from you if and when you provide it to us to avail our Software or our website, or through any other interaction with our team.",
       "informationThroughLabPartners": "Information through Lab Partners: We receive your data from Lab Partners with whom you share your data to avail our Service or to access and use the Software.",
       "automaticTechnologies": "Automatic Technologies or Interactions: As you use, interact with, and navigate the Software, we will automatically collect data about your usage patterns. We collect this data by using server logs and other similar technologies.",
@@ -203,12 +206,13 @@
       "purpose6": "enforce our Terms;",
       "purpose7": "respond to court orders, establish or exercise our legal rights, or defend ourselves against legal claims and detect, respond to and recover from cybersecurity incidents;",
       "purpose8": "investigate, prevent, and take action against illegal or suspected fraud and conduct forensic audits;",
-      "purpose9": "address your grievances, feedback, or inquiries;",
+      "purpose9": "address your grievances, feedback, or inquiries; or",
       "purpose10": "ensure compliance with applicable laws."
     },
     "softwareProcessing": {
       "softwareProcessingTitle": "SOFTWARE AND WEBSITE PROCESSING",
-      "patientProcessingDescription": "If you are a patient, we process the personal data that you or Lab Partners choose to provide us to (i) enable your access to the Software by registering your profile with the Software; (ii) enable the use of a Software feature or for reporting a problem with the Software; and (iii) provide you with the diagnostic reports.",
+      "title": "SoLware Processing",
+      "patientProcessingDescription": "If you are a individual, we process the personal data that you or Lab Partners choose to provide us to (i) enable your access to the Software by registering your profile with the Software; (ii) enable the use of a Software feature or for reporting a problem with the Software; and (iii) provide you with the diagnostic reports.",
       "labPartnerProcessingDescription": "If you are a staff of Lab Partner, we process your personal data to (i) enable your access to the Software by registering your profile with the Software; and (ii) enable the use of a Software feature or for reporting a problem with the Software.",
       "websiteProcessingDescription": "If you visit our website: We automatically collect personal data including device and usage data through cookies and other similar technologies.",
       "cookiesDescription": "Cookies are small data files that are stored on your device. We use cookies and other tracking technologies to distinguish you from other individuals and to remember your preferences. This helps us provide you with a good experience and also allows us to improve the Platform.",
@@ -227,12 +231,12 @@
     "dataRetention": {
       "dataRetentionTitle": "DATA RETENTION AND DESTRUCTION",
       "dataRetentionDescription1": "We will only retain your personal data for as long as reasonably necessary to fulfil the purposes we collected it for, including for the purposes of satisfying any legal, regulatory, or reporting requirements. We may retain your personal data for a longer period in the event of a complaint or if we reasonably believe there is a prospect of litigation with respect to our relationship with you.",
-      "dataRetentionDescription2": "Upon completion of the retention period for each category of personal data as described above, we shall delete or destroy, to the extent technically possible, personal data in our possession or control, or render the personal data into anonymised data, so that it no longer constitutes personal data, in which case we may use this information indefinitely without further notice to you."
+      "dataRetentionDescription2": "Upon compleGon of the retenGon period for each category of personal data as described above, we shall delete or destroy, to the extent technically possible, personal data in our possession or control, or render the personal data into anonymised data, so that it no longer consGtutes personal data, in which case we may use this informaGon indefinitely without further noGce to you."
     },
     "legalRights": {
       "legalRightsTitle": "YOUR LEGAL RIGHTS",
       "legalRightsDescription1": "Under certain circumstances and subject to applicable laws and the Terms, you may have certain rights in respect of your personal data such as the right to review and correct your personal data, or revoke or deny consent.",
-      "legalRightsDescription2": "If you wish to exercise any of the rights set out above, please write an email to the Grievance Officer, whose details are mentioned in Section 13 of this Policy."
+      "legalRightsDescription2": "If you wish to exercise any of the rights set out above, please write an email to the Grievance Officer, whose details are mentioned in 13 of this Policy."
     },
     "crossBorderTransfer": {
       "crossBorderTransferTitle": "CROSS-BORDER TRANSFERS OF PERSONAL DATA",
@@ -250,15 +254,15 @@
     "grevianceOfficer": {
       "grievanceOfficerTitle": "GRIEVANCE OFFICER",
       "grievanceOfficerDescription": "You may contact us at {contactEmail} with any enquiry relating to this Policy or an enquiry relating to your personal data (including reviewing or updating). You can also do so by writing to our Grievance Officer at the address provided below:",
-      "grievanceOfficerName": "Name: __",
-      "grievanceOfficerAddress": "Address: __",
-      "grievanceOfficerEmail": "Email Address:"
+      "grievanceOfficerName": "Name: ",
+      "grievanceOfficerAddress": "Address: ",
+      "grievanceOfficerEmail": "Email Address: "
     }
   },
   "Waiver": {
     "heading": "LIMITATIONS AND DISCLAIMER",
     "disclaimer1": "Please note that inconclusive results do not rule out the possibility of underlying health issues.",
-    "disclaimer2": "You understand that the interpretation of the results, including any potential inaccuracies, is not the responsibility of FLH Technologies Private Limited (hereinafter referred to as “Flahy”). The interpretation of this report is inherently subjective and may differ among healthcare providers, as each healthcare provider may take into consideration other relevant factors they may be aware of regarding the patient’s medical history and other relevant clinical information.",
+    "disclaimer2": "You understand that the interpretation of the results, including any potential inaccuracies, is not the responsibility of Flahy Technologies Private Limited (hereinafter referred to as “Flahy”). The interpretation of this report is inherently subjective and may differ among healthcare providers, as each healthcare provider may take into consideration other relevant factors they may be aware of regarding the patient’s medical history and other relevant clinical information.",
     "disclaimer3": "Flahy disclaims any liability for claims, demands, or liabilities related to treatment decisions, adverse effects arising from such treatments, or any actions taken based on this report.",
     "disclaimer4": "You agree that measurements of immunity should be considered in the context of your medical history and in conjunction with other diagnostic procedures and comprehensive clinical evaluations. There is a possibility that, due to reasons such as errors during sample collection and labelling, storage, processing, quality or technical errors, this result may be inaccurate and you agree that Flahy shall not be liable for any claim, loss, or liability arising out of or in connection with the report in such situation, including but not limited to the partial or inaccurate result.",
     "disclaimer5": "This report is generated within a specific timeframe known as the turnaround time (TAT). However, the actual TAT may differ based on the complexity of the analysis required and information provided along with the sample. We cannot be held liable for any delays that occur beyond the mentioned TAT.",

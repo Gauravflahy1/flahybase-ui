@@ -3,7 +3,7 @@ import Heading from '../../privacy-policy/sections/heading';
 import ListItem from '../../privacy-policy/sections/list-items';
 import { useTranslations } from 'next-intl';
 
-const YourResponsibility = () => {
+const YourResponsibility = ({ index }) => {
   const t = useTranslations('termsAndConditionPage.yourResponsibility');
 
   const title = t('title');
@@ -32,7 +32,7 @@ const YourResponsibility = () => {
 
   return (
     <>
-      <Heading title={title} />
+        <Heading title={title}  index={index}/>
       <p>{t('introText')}</p>
       <ListItem title={title} items={content} />
     </>
