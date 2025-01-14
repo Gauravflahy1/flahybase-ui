@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl'
 import Heading from './heading'
 import ListItem from './list-items'
 
-const CrossBorderTransfer = () => {
+const CrossBorderTransfer = ({index}) => {
     const t = useTranslations('privacypolicyPage.crossBorderTransfer')
 
     const content = [
@@ -12,7 +12,7 @@ const CrossBorderTransfer = () => {
 
     return (
         <>
-            <Heading title={t('crossBorderTransferTitle')} />
+            <Heading title={t('crossBorderTransferTitle')} index={index} />
             <ListItem title={t('crossBorderTransferTitle')} items={content} />
         </>
     )

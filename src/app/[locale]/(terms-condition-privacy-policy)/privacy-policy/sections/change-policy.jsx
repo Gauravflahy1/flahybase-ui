@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl'
 import Heading from './heading'
 import ListItem from './list-items'
 
-const ChangePrivacyPolicy = () => {
+const ChangePrivacyPolicy = ({index}) => {
     const t = useTranslations('privacypolicyPage.changePrivacyPolicy')
 
     const content = [
@@ -13,7 +13,7 @@ const ChangePrivacyPolicy = () => {
 
     return (
         <>
-            <Heading title={t('changePrivacyPolicyTitle')} />
+            <Heading title={t('changePrivacyPolicyTitle')} index={index} />
             <ListItem title={t('changePrivacyPolicyTitle')} items={content} />
         </>
     )

@@ -145,13 +145,13 @@ const CaptureShot = ({ setImage, image }) => {
           onClick={() => setOpenCamera(true)}
         >
           <Image src="/images/captureCamera.svg" width={55} height={42} alt="Capture Report" />
-          {/* <p className="leading-[18px] text-sm text-primary font-medium">
+          <p className="leading-[18px] text-sm font-medium">
             <span
               dangerouslySetInnerHTML={{
-                __html: t("patientModule.openCameraToClick"),
+                __html: t("patientModule.camera"),
               }}
             />
-          </p> */}
+          </p>
         </div>
       )}
 
@@ -171,10 +171,10 @@ const CaptureShot = ({ setImage, image }) => {
             {loading ? (
               "Loading..."
             ) : (
-              <p className="leading-[18px] text-sm text-primary font-medium">
+              <p className="leading-[18px] text-smfont-medium">
                 <span
                   dangerouslySetInnerHTML={{
-                    __html: t("patientModule.openCameraToClick"),
+                    __html: t("patientModule.camera"),
                   }}
                 />
               </p>
