@@ -3,7 +3,7 @@ import Heading from '../../privacy-policy/sections/heading';
 import ListItem from '../../privacy-policy/sections/list-items';
 import { useTranslations } from 'next-intl';
 
-const TheSoftware = ({index}) => {
+const TheSoftware = ({ index }) => {
   const t = useTranslations('termsAndConditionPage.theSoftware');
 
   const title = t('title');
@@ -15,7 +15,7 @@ const TheSoftware = ({index}) => {
 
   return (
     <div className='pt-4'>
-         <Heading title={title}  index={index}/>
+      <Heading title={title} index={index} />
       <ListItem title={title} items={content} />
     </div>
   );

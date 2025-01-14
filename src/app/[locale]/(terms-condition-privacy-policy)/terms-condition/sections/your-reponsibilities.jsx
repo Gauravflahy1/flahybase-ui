@@ -32,7 +32,7 @@ const YourResponsibility = ({ index }) => {
 
   return (
     <>
-        <Heading title={title}  index={index}/>
+      <Heading title={title} index={index} />
       <p>{t('introText')}</p>
       <ListItem title={title} items={content} />
     </>

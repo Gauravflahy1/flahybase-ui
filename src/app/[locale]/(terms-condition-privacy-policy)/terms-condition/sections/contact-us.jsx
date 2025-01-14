@@ -9,8 +9,8 @@ const ContactUs = ({ index }) => {
 
     return (
         <>
-                <Heading title={t('title')} index={index} />
-            <p>
+            <Heading title={t('title')} index={index} />
+            <p className='pl-6'>
                 {t('message', { email: contactEmail })}
             </p>
         </>

@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl'
 import Heading from './heading'
 import ListItem from './list-items'
 
-const HowWeCollectData = ({index}) => {
+const HowWeCollectData = ({ index }) => {
     const t = useTranslations('privacypolicyPage.howWeCollectData')
 
     const content = [
@@ -15,7 +15,7 @@ const HowWeCollectData = ({index}) => {
 
     return (
         <>
-            <Heading title={t('howWeCollectDataTitle')}  index={index} />
+            <Heading title={t('howWeCollectDataTitle')} index={index} />
             <p>{t('howWeCollectDataTitle')}</p>
             <ListItem title={t('howWeCollectDataTitle')} items={content} />
         </>

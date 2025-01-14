@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl'
 import Heading from './heading'
 import ListItem from './list-items'
 
-const SoftwareProcessing = ({index}) => {
+const SoftwareProcessing = ({ index }) => {
     const t = useTranslations('privacypolicyPage.softwareProcessing')
 
     const content = [

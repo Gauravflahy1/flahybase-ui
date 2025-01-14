@@ -35,7 +35,7 @@
   "termsAndConditionPage": {
     "heading": "Terms and Conditions",
     "lastUpdated": "Last Updated",
-    "description": "These terms and conditions (“Terms”) govern the use of FlahyRecovery, an in-vitro diagnostic tool developed and offered by Flahy to process genetic information and generate a report indicating the immune activity within a tumour (“Software”). These Terms also include any other guidelines, additional terms, policies, or disclaimers made available or issued by Flahy Technologies Private Limited (“Flahy”, “we”, “our”, or “us”) from time to time.",
+    "description": "These terms and conditions (“Terms”) govern the use of FlahyRecovery, an in-vitro diagnostic tool developed and offered by Flahy to process genetic information and generate a report indicating the immune activity within a tumour (“Software”). These Terms also include any other guidelines, additional terms, policies, or disclaimers made available or issued by FLH Technologies Private Limited (“Flahy”, “we”, “our”, or “us”) from time to time.",
     "bindingContract": "These Terms constitute a binding and enforceable contract between Flahy and the user of the Software (“you”). You represent and warrant that you have full legal capacity and authority to agree and bind yourself to these Terms. If you are using the Software on behalf of another party (for example, a company or an organisation), you represent and warrant that you have the authority to enter into these Terms on behalf of such party and bind such party to these Terms.",
     "labPartners": "If you are a laboratory that we have partnered with in relation to the Software (“Lab Partner(s)”), these Terms will act as additional terms, requirements, and conditions based on which you will use the Software under the agreement executed between Flahy and you (“Agreement”). Notwithstanding anything mentioned in the Terms or the Agreement, if there is a conflict between the provisions of these Terms and the provisions of the Agreement, the provisions of the Agreement will prevail.",
     "consentAgreement": "By using the Software, you agree that you have read, understood, and are bound by these Terms as amended from time to time, and that you comply with its requirements.",
@@ -127,11 +127,11 @@
       "title": "SERVICE LEVELS",
       "scheduledMaintenance": "Scheduled Maintenance: Flahy reserves, solely at its discretion, the right to make the Software unavailable for access for scheduled maintenance.",
       "reporting": "Reporting: You agree to report any unscheduled system downtime and any error, bug, or defect in the Software to contact@flahybase.com immediately upon becoming aware or receiving notice of such system downtime, error, bug, or defect.",
-      "exemptions": "The provisions of this clause shall not apply to any performance issues (i) caused by factors or circumstances outside of FLH’s reasonable control, including the conditions detailed in Clause 14; (ii) that result from your equipment or third party equipment, or both; (iii) that result from cloud service providers, or their equipment or services; (iv) caused by the termination of your access to the Software pursuant to Flahy's rights under these Terms; or (v) caused by misuse of the Software, including use of the Software in breach of these Terms, or other than in accordance with instructions that FLH may provide from time to time."
+      "exemptions": "The provisions of this clause shall not apply to any performance issues (i) caused by factors or circumstances outside of Flahy's reasonable control, including the conditions detailed in Clause 14; (ii) that result from your equipment or third party equipment, or both; (iii) that result from cloud service providers, or their equipment or services; (iv) caused by the termination of your access to the Software pursuant to Flahy's rights under these Terms; or (v) caused by misuse of the Software, including use of the Software in breach of these Terms, or other than in accordance with instructions that FLH may provide from time to time."
     },
     "modificationOfSoftware": {
       "title": "MODIFICATION OF SOFTWARE",
-      "content": "FLH reserves the right at any time to modify, suspend or discontinue, temporarily or permanently, the Software (or any part thereof) with or without notice or cause, and you agree to provide all reasonable assistance to FLH in this regard. You agree and acknowledge that FLH shall not be liable to you or to any third party for any such modification, suspension or discontinuation of the Software."
+      "content": "Flahy reserves the right at any time to modify, suspend or discontinue, temporarily or permanently, the Software (or any part thereof) with or without notice or cause, and you agree to provide all reasonable assistance to FLH in this regard. You agree and acknowledge that FLH shall not be liable to you or to any third party for any such modification, suspension or discontinuation of the Software."
     },
     "updates": {
       "title": "UPDATES",
@@ -262,7 +262,7 @@
   "Waiver": {
     "heading": "LIMITATIONS AND DISCLAIMER",
     "disclaimer1": "Please note that inconclusive results do not rule out the possibility of underlying health issues.",
-    "disclaimer2": "You understand that the interpretation of the results, including any potential inaccuracies, is not the responsibility of Flahy Technologies Private Limited (hereinafter referred to as “Flahy”). The interpretation of this report is inherently subjective and may differ among healthcare providers, as each healthcare provider may take into consideration other relevant factors they may be aware of regarding the patient’s medical history and other relevant clinical information.",
+    "disclaimer2": "You understand that the interpretation of the results, including any potential inaccuracies, is not the responsibility of FLH Technologies Private Limited (hereinafter referred to as “Flahy”). The interpretation of this report is inherently subjective and may differ among healthcare providers, as each healthcare provider may take into consideration other relevant factors they may be aware of regarding the patient’s medical history and other relevant clinical information.",
     "disclaimer3": "Flahy disclaims any liability for claims, demands, or liabilities related to treatment decisions, adverse effects arising from such treatments, or any actions taken based on this report.",
     "disclaimer4": "You agree that measurements of immunity should be considered in the context of your medical history and in conjunction with other diagnostic procedures and comprehensive clinical evaluations. There is a possibility that, due to reasons such as errors during sample collection and labelling, storage, processing, quality or technical errors, this result may be inaccurate and you agree that Flahy shall not be liable for any claim, loss, or liability arising out of or in connection with the report in such situation, including but not limited to the partial or inaccurate result.",
     "disclaimer5": "This report is generated within a specific timeframe known as the turnaround time (TAT). However, the actual TAT may differ based on the complexity of the analysis required and information provided along with the sample. We cannot be held liable for any delays that occur beyond the mentioned TAT.",
@@ -657,6 +657,7 @@
   },
   "patientModule": {
     "welcome": "Welcome to Dashboard",
+    "camera": "Camera",
     "searchPlaceholder": "Search",
     "downloadReport": "Download Your Flahyrecovery Report",
     "userData": "My Data",

@@ -8,7 +8,7 @@ const ModificationOfSoftware = ({ index }) => {
     return (
         <>
             <Heading title={t('title')} index={index} />
-            <p>{t('content')}</p>
+            <p className='pl-6'>{t('content')}</p>
         </>
     )
 }

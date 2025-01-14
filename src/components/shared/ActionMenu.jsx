@@ -1,3 +1,4 @@
+import Image from "next/image";
 import React, { useState, useRef, useEffect } from "react";
 
 const ActionMenu = ({ children }) => {
@@ -26,18 +27,15 @@ const ActionMenu = ({ children }) => {
   return (
     <div style={{ position: "relative" }}>
       {/* Action button (3 dots) */}
-      <button
+      <Image
         ref={buttonRef}
         onClick={handleMenuToggle}
-        style={{
-          fontSize: "24px",
-          border: "none",
-          background: "none",
-          cursor: "pointer",
-        }}
-      >
-        &#8942; {/* Vertical ellipsis */}
-      </button>
+        height={5}
+        width={5}
+        src="/images/action-dots-icon.svg"
+        alt="action icon"
+        className="cursor-pointer"
+      />
 
       {/* Dropdown menu */}
       {isMenuVisible && (

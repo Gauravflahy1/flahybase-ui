@@ -12,8 +12,10 @@ const Governinglaws = ({ index }) => {
     return (
         <>
             <Heading title={t('title')} index={index} />
-            <p>{t('paragraph')}</p>
-            <ListItem title={t('title')} items={content} />
+            <div className='pl-6'>
+                <p>{t('paragraph')}</p>
+                <ListItem title={t('title')} items={content} />
+            </div>
         </>
     )
 }

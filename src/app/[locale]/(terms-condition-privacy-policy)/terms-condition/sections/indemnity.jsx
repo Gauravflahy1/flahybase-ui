@@ -8,8 +8,8 @@ const Indemnity = ({ index }) => {
 
   return (
     <>
-        <Heading title={title}  index={index}/>
-      <p>{t('content')}</p>
+      <Heading title={title} index={index} />
+      <p className='pl-6'>{t('content')}</p>
     </>
   );
 };

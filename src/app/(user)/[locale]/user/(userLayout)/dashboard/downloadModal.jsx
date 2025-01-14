@@ -14,8 +14,6 @@ import { toast } from "react-toastify";
 export default function UserDownloadReport({
     onClose,
 }) {
-
-    const t = useTranslations("");
     const responseTranslation = useTranslations("responses");
 
     //local states
@@ -27,7 +25,7 @@ export default function UserDownloadReport({
     const [pageSize, setPageSize] = useState(10);
     const [pageIndex, setPageIndex] = useState(1);
     const [totalRecords, setTotalRecords] = useState(0);
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(false);
     const fetchMyData = useCallback(async () => {
         try {
             setLoading(true);
@@ -41,11 +39,11 @@ export default function UserDownloadReport({
             setMyDataList(data || []);
             setTotalRecords(meta?.total);
         } catch (e) {
-            toast.error(e.message || `${t("error.catchError")}`)
+            toast.error(e.message || `${responseTranslation("error.catchError")}`)
         } finally {
             setLoading(false);
         }
-    }, [pageIndex, pageSize, searchTerm, selectedFilter, t]);
+    }, [pageIndex, pageSize, searchTerm, selectedFilter, responseTranslation]);
 
     useEffect(() => {
         const timeoutId = setTimeout(() => {
@@ -59,6 +57,7 @@ export default function UserDownloadReport({
         item?.file_name?.toLowerCase()?.includes(searchTerm.toLowerCase())
     );
     const handleDownload = async (path) => {
+        setLoading(true)
         try {
             const response = await downloadWrapper(
                 `${downloadApi.downloadReport}/${path.id}`
@@ -72,6 +71,9 @@ export default function UserDownloadReport({
                 error.message || `${responseTranslation("error.failedDownloadReport")}`
             );
         }
+        finally{
+            setLoading(false)
+        }
     };
 
 
@@ -79,11 +81,11 @@ export default function UserDownloadReport({
         <div className="text-black fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center p-4">
             <div className="bg-white rounded-lg w-full max-w-3xl p-6 shadow-lg max-h-[80vh] md:max-h-[90vh] overflow-y-auto">
                 {/* Header */}
-                <div className="flex justify-between items-cente  border-b border-[#F3F3F3] pb-4">
+                <div className="flex justify-between items-center border-b border-[#F3F3F3] pb-4">
                     <h2 className="text-xl text-black font-medium">Download Flahyrecovery Report</h2>
                     <CloseModalButton onClose={onClose} />
                 </div>
-                {loading ?  <CircularProgressLoader color="green" /> : <div className="flex flex-col w-full justify-between gap-2">
+                {loading ? <CircularProgressLoader color="green" /> : <div className="flex flex-col w-full justify-between gap-2">
                     {filteredData.map((report, index) => {
                         return <div key={`report-${report.id}`} className="pt-4 pb-4 w-full flex justify-between gap-2">
                             <div>

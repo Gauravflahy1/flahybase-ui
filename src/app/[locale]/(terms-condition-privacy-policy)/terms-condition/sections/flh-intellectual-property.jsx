@@ -14,7 +14,7 @@ const IntellectualProperty = ({ index }) => {
 
     return (
         <>
-                <Heading title={title}  index={index} />
+            <Heading title={title} index={index} />
             <ListItem title={title} items={content} />
         </>
     );

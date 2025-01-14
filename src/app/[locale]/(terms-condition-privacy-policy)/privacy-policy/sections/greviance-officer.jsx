@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl'
 import Heading from './heading'
 import ListItem from './list-items'
 
-const GrevianceOfficer = ({index}) => {
+const GrevianceOfficer = ({ index }) => {
     const t = useTranslations('privacypolicyPage.grevianceOfficer')
 
     const contactEmail = process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL || "contact@flahybase.com";
@@ -17,7 +17,7 @@ const GrevianceOfficer = ({index}) => {
 
     return (
         <>
-            <Heading title={title}  index={index}/>
+            <Heading title={title} index={index} />
             <ListItem title={title} items={content} />
             <p>{t('grievanceOfficerName')} {name}</p>
             <p>{t('grievanceOfficerAddress')} {address}</p>
