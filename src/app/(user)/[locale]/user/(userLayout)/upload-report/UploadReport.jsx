@@ -7,7 +7,7 @@ import { toast } from "react-toastify";
 import { useTranslations } from "next-intl";
 import { defaultLocale, imageMaxSize, localstorageKeys } from "@/utils/constants";
 
-export default function UploadReportDashboard() {
+export default function UploadReportDashboard({ onUploadComplete }) {
   //hooks
   const t = useTranslations();
   const locale = getCookieInClient('NEXT_LOCALE') || defaultLocale
@@ -62,6 +62,7 @@ export default function UploadReportDashboard() {
 
             if (result) {
               toast.success(result.message);
+              onUploadComplete();
             }
           })
           .catch((err) => {

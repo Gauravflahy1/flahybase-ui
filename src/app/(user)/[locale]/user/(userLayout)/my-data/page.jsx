@@ -19,12 +19,11 @@ import { useTranslations } from "next-intl";
 import ActionMenu from "@/components/shared/ActionMenu";
 import Image from "next/image";
 
-export default function MyData({ type = 'list' }) {
+export default function MyData({ type = 'list', refresh, searchTerm }) {
   //hooks
   const t = useTranslations("");
 
   //local states
-  const [searchTerm, setSearchTerm] = useState("");
   const [myDataList, setMyDataList] = useState([]);
   const [reportId, setReportId] = useState(null);
   const [selectedFilter, setSelectedFilter] = useState(
@@ -69,7 +68,6 @@ export default function MyData({ type = 'list' }) {
                   {t("patientModule.download")}
                 </button>
               )}
-
               <button
                 onClick={() => setReportId(row.original.id)}
                 className="flex items-center w-full gap-2 px-4 py-2 text-left text-textRed hover:bg-gray-100 bg-white"
@@ -115,11 +113,15 @@ export default function MyData({ type = 'list' }) {
 
     return () => clearTimeout(timeoutId); // Clean up the timeout on unmount or when dependencies change
   }, [fetchMyData]);
+
+  useEffect(() => {
+    fetchMyData(); // Call the fetch function to refresh data
+  }, [type, refresh]); // Add refresh to dependencies
+
   // handle filtered data  serached by name
   const filteredData = (myDataList ?? []).filter((item) =>
     item?.file_name?.toLowerCase()?.includes(searchTerm.toLowerCase())
   );
-  console.log('filteredData', filteredData)
 
   // functions for download report
   const handleDownloadReport = async (path) => {
