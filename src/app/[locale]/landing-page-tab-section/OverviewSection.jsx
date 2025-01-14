@@ -57,7 +57,7 @@ const Overview = () => {
                                     alt='Add Report'
                                 />
                                 <h3 className='text-xl font-medium text-left'>
-                                FlahyRecovery's Innovative  <br />Tumor Assessment
+                                FlahyRecoverys Innovative  <br />Tumor Assessment
                                 </h3>
                             </div>
                             <p className='text-base text-left mb-1 text-[#425563] font-light'>

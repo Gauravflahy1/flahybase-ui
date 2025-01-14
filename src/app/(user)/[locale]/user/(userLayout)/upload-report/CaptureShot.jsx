@@ -137,21 +137,21 @@ const CaptureShot = ({ setImage, image }) => {
   };
 
   return (
-    <div className="webcam-border-wrapper">
+    <div className="w-full">
       {/* code for open webcam in popup */}
       {!isSmallDevice && (
         <div
-          className="flex items-center gap-4 justify-center"
+          className="w-full flex flex-col items-center gap-4 justify-center"
           onClick={() => setOpenCamera(true)}
         >
           <Image src="/images/captureCamera.svg" width={55} height={42} alt="Capture Report" />
-          <p className="leading-[18px] text-sm text-primary font-medium">
+          {/* <p className="leading-[18px] text-sm text-primary font-medium">
             <span
               dangerouslySetInnerHTML={{
                 __html: t("patientModule.openCameraToClick"),
               }}
             />
-          </p>
+          </p> */}
         </div>
       )}
 

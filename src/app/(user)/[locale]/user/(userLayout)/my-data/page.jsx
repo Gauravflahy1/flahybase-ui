@@ -3,7 +3,7 @@ import TableComponent from "@/utils/Table";
 import React, { useCallback, useEffect, useState } from "react";
 import "../../user.css";
 import fetchWrapper from "@/api/fetchWrapper";
-import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
+import { formatToCustomDate } from "@/utils/functions/dateFormat";
 import { downloadApi, patientApiRoutes } from "@/api/apiRoutes";
 import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
@@ -15,17 +15,15 @@ import {
 import { toast } from "react-toastify";
 import { downloadBlob } from "@/utils/functions/downloadFile";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
-import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 import { useTranslations } from "next-intl";
 import ActionMenu from "@/components/shared/ActionMenu";
 import Image from "next/image";
 
-export default function MyData() {
+export default function MyData({ type = 'list', refresh, searchTerm }) {
   //hooks
   const t = useTranslations("");
 
   //local states
-  const [searchTerm, setSearchTerm] = useState("");
   const [myDataList, setMyDataList] = useState([]);
   const [reportId, setReportId] = useState(null);
   const [selectedFilter, setSelectedFilter] = useState(
@@ -47,7 +45,7 @@ export default function MyData() {
     {
       Header: t("AdminDashboard.latestReportsColumns.date"),
       accessor: "created_at",
-      Cell: ({ value }) => formatDateToDDMMYYYY(value) || "--",
+      Cell: ({ value }) => formatToCustomDate(value) || "--",
     },
     {
       Header: t("AdminDashboard.latestReportsColumns.action"),
@@ -70,7 +68,6 @@ export default function MyData() {
                   {t("patientModule.download")}
                 </button>
               )}
-
               <button
                 onClick={() => setReportId(row.original.id)}
                 className="flex items-center w-full gap-2 px-4 py-2 text-left text-textRed hover:bg-gray-100 bg-white"
@@ -116,6 +113,11 @@ export default function MyData() {
 
     return () => clearTimeout(timeoutId); // Clean up the timeout on unmount or when dependencies change
   }, [fetchMyData]);
+
+  useEffect(() => {
+    fetchMyData(); // Call the fetch function to refresh data
+  }, [type, refresh]); // Add refresh to dependencies
+
   // handle filtered data  serached by name
   const filteredData = (myDataList ?? []).filter((item) =>
     item?.file_name?.toLowerCase()?.includes(searchTerm.toLowerCase())
@@ -186,13 +188,13 @@ export default function MyData() {
   };
   return (
     <div className="p-4">
-      <HeaderWithBackButton
+      {/* <HeaderWithBackButton
         heading={t("patientModule.myData")}
         displayAddReport={true}
-      />
+      /> */}
       <div className="bg-white p-4 rounded min-h-[calc(100vh-221px)]">
         <div className="flex flex-wrap gap-4 justify-between items-center bg-white mb-2 text-black">
-          <div className="flex gap-3 items-center bg-white rounded  text-black">
+          {/* <div className="flex gap-3 items-center bg-white rounded  text-black">
             <select
               value={selectedFilter}
               onChange={(e) => {
@@ -209,9 +211,9 @@ export default function MyData() {
                 );
               })}
             </select>
-          </div>
+          </div> */}
 
-          <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
+          {/* <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
             <svg
               width="20"
               height="21"
@@ -231,21 +233,72 @@ export default function MyData() {
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full text-base pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-[#6C7074]"
             />
-          </div>
+          </div> */}
         </div>
         <div className="mt-4">
-          <TableComponent
-            columns={columns}
-            data={filteredData}
-            searchTerm={searchTerm}
-            pageSize={pageSize}
-            showPagination={true}
-            onPageSizeChange={handlePageSizeChange}
-            onPageChange={handlePageChange}
-            totalRecords={totalRecords}
-            loading={loading}
-            pageSizeIndex={pageIndex}
-          />
+          {type == 'list' ?
+            <TableComponent
+              columns={columns}
+              data={filteredData}
+              searchTerm={searchTerm}
+              pageSize={pageSize}
+              showPagination={true}
+              onPageSizeChange={handlePageSizeChange}
+              onPageChange={handlePageChange}
+              totalRecords={totalRecords}
+              loading={loading}
+              pageSizeIndex={pageIndex}
+            />
+            :
+            <div className='w-[1003px] flex gap-4 flex-wrap'>
+              {filteredData.map(item => (
+                <div key={item.id} className='flex flex-col rounded-lg font-medium bg-[#F9FAFC] w-[321px] h-[245px] p-2'>
+                  <div className='flex justify-between items-center'>
+                    <div>
+                      {item.file_name}
+                    </div>
+                    <ActionMenu>
+                      {
+                        <div className="popover-custom -left-[2px] table-popover absolute py-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10">
+                          {item.file_name && (
+                            <button
+                              onClick={() => handleDownloadReport(item)}
+                              className="flex items-center w-full gap-2 px-4 py-2 text-left text-[#5A6A85] hover:bg-gray-100 bg-white border-b border-[#DEE1E7]"
+                            >
+                              <Image
+                                width={15}
+                                height={15}
+                                src="/images/downloadIcon.svg"
+                                alt="Download Report"
+                              />
+                              {t("patientModule.download")}
+                            </button>
+                          )}
+
+                          <button
+                            onClick={() => setReportId(item.id)}
+                            className="flex items-center w-full gap-2 px-4 py-2 text-left text-textRed hover:bg-gray-100 bg-white"
+                          >
+                            <Image
+                              width={15}
+                              height={15}
+                              src="/images/deleteIcon.svg"
+                              alt="Delete Report"
+                            />
+                            {t("patientModule.delete")}
+                          </button>
+                        </div>
+                      }
+                    </ActionMenu>
+                  </div>
+                  <div className='flex-grow max-w-[295px] min-h-[154px] bg-white m-2'></div>
+                  <div>
+                    {formatToCustomDate(item.created_at) ?? "--"}
+                  </div>
+                </div>
+              ))}
+            </div>
+          }
         </div>
       </div>
 
@@ -256,6 +309,8 @@ export default function MyData() {
           message={t("common.names.report")}
         />
       </Modal>
+
+
     </div>
   );
 }
