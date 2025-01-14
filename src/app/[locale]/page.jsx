@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 import { toLowerCase } from "@/utils";
 import LandingPageTab from "./landing-page-tab-section/LandingPageTab";
 import ReachOutForm from "./reach-out-section/ReachOutSection";
+import Image from 'next/image';
 
 const LandingPage = () => {
     const emailSectionRef = useRef();
