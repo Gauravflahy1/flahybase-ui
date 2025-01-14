@@ -3,10 +3,8 @@ import React, { useRef, useState } from 'react'; // <-- Make sure to import useS
 import "../landingPage.css";
 import HomeEffect from './HomeEffect';
 import { handleLogout } from "@/utils/functions/helperFunctions";
-
 import ProfileMenuLandingPage from "./ProfileMenuLandingPage";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
 import { toLowerCase } from "@/utils";
 import LandingPageTab from "./landing-page-tab-section/LandingPageTab";
 import ReachOutForm from "./reach-out-section/ReachOutSection";
@@ -14,7 +12,8 @@ import ReachOutForm from "./reach-out-section/ReachOutSection";
 const LandingPage = () => {
     const emailSectionRef = useRef();
     const emailRef = useRef(null);
-  const t = useTranslations("landingPage");
+    const t = useTranslations("landingPage");
+    const currentYear = new Date().getFullYear();
     const [email, setEmail] = useState(""); // Track email input
     const [loading, setLoading] = useState(false); // Track submission state
     const [error, setError] = useState(""); // Track error message
@@ -154,7 +153,15 @@ const LandingPage = () => {
                         {success && <p className="success-message">{success}</p>}
                     </div>
                     <div className="footer-text">
-                        <p>2024 © Flahy. All Rights Reserved | Powered By <a rel='noreferrer' target='_blank' href='https://www.flahybase.com'><u>Flahybase.com</u></a></p>
+                        <p> {t("footer.copyRight")}{" "}
+                            <a
+                                rel="noreferrer"
+                                target="_blank"
+                                href="https://www.flahybase.com"
+                            >
+                                <u>{t("footer.poweredBy")}</u>
+                            </a>
+                        </p>
                     </div>
                 </footer>
             </div>
