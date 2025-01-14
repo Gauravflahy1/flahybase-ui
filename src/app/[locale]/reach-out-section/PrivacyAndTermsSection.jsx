@@ -4,25 +4,30 @@ import React from 'react'
 
 const PrivacyAndTermsSection = () => {
     return (
-        <p className="text-sm text-gray-500">
+        <p className="text-md text-left text-white font-light">
             FlahyRecovery would like to send you information about our products
             and services. You may unsubscribe from these communications at any
-            time. By submitting your information, you are agreeing to Nateras
-            <Link
-                href={publicRoutes.terms}
-                className="text-teal-600 underline hover:text-teal-800"
-                target="_blank"
-            >
-                terms of use
-            </Link>
-            and
-            <Link
-                href={publicRoutes.privacy}
-                className="text-teal-600 underline hover:text-teal-800"
-                target="_blank"
-            >
-                privacy policy
-            </Link>
+            time. By submitting your information, you are agreeing to Nateras 
+               
+            <span className='px-2'> 
+                <Link
+                    href={publicRoutes.terms}
+                    className="text-white-600 font-semibold hover:"
+                    target="_blank"
+                >
+                    terms of use
+                </Link> 
+            </span> 
+            and  
+             <span className='px-2'>
+                <Link
+                    href={publicRoutes.privacy}
+                    className="text-white-600 font-semibold hover:text-teal-800"
+                    target="_blank"
+                >
+                    privacy policy
+                </Link>
+            </span>
             .
         </p>
     )

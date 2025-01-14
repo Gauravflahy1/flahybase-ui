@@ -9,14 +9,14 @@ const Tabs = ({ tabs, isOrderText = false }) => {
             {/* Tab Headers */}
             <div className='flex justify-between border-b-2 border-[#D5D5D5] bg-white'>
                 <div className='container'>
-                    <div className='flex flex-nowrap justify-between items-center'>
+                    <div className='flex flex-nowrap justify-between items-center mobile-tabs lg:pb-0 pb-3'>
                         <div className="flex gap2 lg:gap-5 xl:gap-24">
                             {tabs.map((tab, index) => (
                                 <button
                                     key={index}
                                     onClick={() => setActiveTab(index)}
-                                    className={`leading-[40px] lg:leading-[60px] text-base md:text-lg font-medium border-b-4 border-white px-4 py-2 font-medium  hover:text-textPrimary text-dark ${activeTab === index
-                                        ? 'border-b-4 border-textPrimary  text-textPrimary'
+                                    className={`leading-[40px] lg:leading-[60px] text-base md:text-lg font-medium px-4 py-2 font-medium  hover:text-textPrimary text-dark ${activeTab === index
+                                        ? 'border-b-4 border-[#2caea6]  text-textPrimary'
                                         : ' '
                                         }`}
                                 >

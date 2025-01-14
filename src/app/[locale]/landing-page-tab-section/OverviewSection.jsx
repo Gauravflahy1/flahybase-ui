@@ -72,26 +72,77 @@ const Overview = () => {
 
             <section className='bg-[#F6F6F2] py-4 lg:py-12'>
                 <div className="container">
-                    <h2 className='text-dark2 text-35 font-medium leading-10 pb-2 text-left pb-3'>
+                    <h2 className='text-dark2 text-35 font-medium leading-10 text-left pb-7'>
                     Immune States of the TME
                     </h2>
-                    <div className='flex gap-4 flex-wrap max-w-[522px] bg-white rounded-lg p-5 border border-dashed border-2 border-[#E6EDF2] mb-3 lg:min-w-[550px]'>
-                        {cellTypes.map((item, index) => {
-                            return <div key={`${item.name}-${index}`} className='flex gap-2'>
+                    <div className='flex flex-row justify-between  lg:max-w-[549px] bg-white rounded-lg lg:p-5 p-[10px] border-dashed border-2 gap-4 border-[#E6EDF2] mb-3 lg:min-w-[550px] w-[100%] immune-top-list'>
+                        <div className='lg:w-[35%] saprator-line relative'>
+                            <div className='flex items-center lg:gap-3 gap-1 mb-3'>
                                 <Image
-                                    width={40}
-                                    height={40}
+                                    width={30}
+                                    height={30}
+                                    src='/images/cancer-cell.svg'
+                                    alt='Add Report'
+                                />
+                                <p className='text-[13px] font-medium'>Cancer Cell</p>
+                            </div>
+                            <div className='flex items-center lg:gap-3 gap-1'>
+                                <Image
+                                    width={30}
+                                    height={30}
+                                    src='/images/tumor-associated-macrophages.svg'
+                                    alt='Add Report'
+                                />
+                                <p className='text-[13px] font-medium text-left special-width'>Tumor-Associated Macrophages</p>
+                            </div>
+                        </div>
+                        <div className='w-[30%]'>
+                            <div className='flex items-center lg:gap-3 gap-1 mb-3'>
+                                <Image
+                                    width={30}
+                                    height={30}
+                                    src='/images/natural-killer.svg'
+                                    alt='Add Report'
+                                />
+                                <p className='text-[13px] font-medium text-left'>Natural Killer (NK)</p>
+                            </div>
+                            <div className='flex items-center lg:gap-3 gap-1'>
+                                <Image
+                                    width={30}
+                                    height={30}
+                                    src='/images/dendritic-cell.svg'
+                                    alt='Add Report'
+                                />
+                                <p className='text-[13px] font-medium'>Dendritic cell</p>
+                            </div>
+                        </div>
+                        <div className='w-[25%]'>
+                            <div className='flex items-center lg:gap-3 gap-1 mb-3'>
+                                <Image
+                                    width={30}
+                                    height={30}
+                                    src='/images/t-cell.svg'
+                                    alt='Add Report'
+                                />
+                                <p className='text-[13px] font-medium'>T-Cell</p>
+                            </div>
+                        </div>
+                        {/* {cellTypes.map((item, index) => {
+                            return <div key={`${item.name}-${index}`} className='flex px-4 gap-2 items-center'>
+                                <Image
+                                    width={30}
+                                    height={30}
                                     src={item.icon}
                                     alt='Add Report'
                                 />
-                                <p>
+                                <p className='text-[13px]'>
                                     {item.name}
                                 </p>
                             </div>
-                        })}
+                        })} */}
                     </div>
 
-                    <div className='flex flex-col max-w-[556px] bg-white rounded-md shadow-md border border-[#E6EDF2] p-4 text-left'>
+                    <div className='flex relative lg:gap-0 gap-6 flex-wrap lg:h-[450px] h-auto immune-state-cards'>
                         {immuneStates.map((section, index) => (
                             <ImmuneStatesCards
                                 key={index}
