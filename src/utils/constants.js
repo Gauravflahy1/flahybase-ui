@@ -90,7 +90,7 @@ export const gender = [
 ];
 
 export const countries = [
-  { label: "Country *", value: "" },
+  { label: "Select Country", value: "" },
   { label: "India", value: "IN" },
   { label: "United States", value: "US" },
   { label: "Canada", value: "CA" },

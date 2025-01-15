@@ -22,7 +22,7 @@ const PartnerWithUsForm = () => {
         email: Yup.string()
             .email(validationT("validation.email.invalid"))
             .required(validationT("validation.email.required")),
-        gender: Yup.string().required(validationT("validation.gender")),
+        gender: Yup.string(),
         contact: Yup.string()
             .matches(/^\d{10}$/, validationT("validation.contact.valid"))
             .required(validationT("validation.contact.required")),
@@ -80,7 +80,7 @@ const PartnerWithUsForm = () => {
                     </div>
                     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Email Address<span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Email Address</label>
                             <Field
                                 name="email"
                                 type="email"
@@ -102,7 +102,7 @@ const PartnerWithUsForm = () => {
                     </div>
                     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Zip Code<span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Zip Code</label>
                             <Field
                                 name="zipCode"
                                 type="text"
@@ -112,7 +112,7 @@ const PartnerWithUsForm = () => {
                             <ErrorMessage name="zipCode" component="div" className="text-red-500 text-sm" />
                         </div>
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Country<span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Country</label>
                             <Field
                                 name="country"
                                 as="select"
@@ -129,7 +129,7 @@ const PartnerWithUsForm = () => {
                     </div>
                     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
                         <div className='text-left'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Gender<span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Gender</label>
                             <Field
                                 as="select"
                                 name="gender"
@@ -146,7 +146,7 @@ const PartnerWithUsForm = () => {
                             <ErrorMessage name="gender" component="div" className="text-red-500 text-sm" />
                         </div>
                         <div className='text-left'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Company<span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Company</label>
                             <Field
                                 type="text"
                                 name="company"
@@ -156,7 +156,7 @@ const PartnerWithUsForm = () => {
                         </div>
                     </div>
                     <div className='text-left mb-4'>
-                        <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Comments<span>*</span></label>
+                        <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Comments</label>
                         <Field
                             name="comments"
                             as="textarea"
