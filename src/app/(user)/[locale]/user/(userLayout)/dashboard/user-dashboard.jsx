@@ -28,7 +28,6 @@ const UserDashboard = () => {
     const handleUploadComplete = () => setRefreshData(prev => !prev);
 
     return (
-
         <div>
             <Modal show={isOpenModal}>
                 <UserDownloadReport onClose={handleModalToggle} />

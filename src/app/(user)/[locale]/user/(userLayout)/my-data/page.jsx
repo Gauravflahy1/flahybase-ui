@@ -265,13 +265,14 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
                                       </div>
                                     }
                                   </ActionMenu>
-                                  <Image
-                                    height={20}
-                                    width={20}
-                                    src="/images/download-icon.svg"
-                                    alt="download report"
-                                  />
-
+                                  <div className="cursor-pointer" onClick={() => handleDownloadReport(file)}>
+                                    <Image
+                                      height={20}
+                                      width={20}
+                                      src="/images/download-icon.svg"
+                                      alt="download report"
+                                    />
+                                  </div>
                                 </td>
                               </tr>
                             ))}
