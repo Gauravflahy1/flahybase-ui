@@ -39,6 +39,7 @@ const UserDashboard = () => {
                 <Image
                     width={15}
                     height={15}
+                    alt="search report"
                     src="/images/search.svg" />
                 <input
                     type="text"

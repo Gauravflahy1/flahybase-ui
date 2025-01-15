@@ -102,7 +102,7 @@ export default function AccountSettings() {
       customerId: "",
       dob: dayjs(userData.date_of_birth).format("YYYY-MM-DD") || "",
       gender: userData.gender || "",
-      email: userData.email || "",
+      email: userData.email || userData?.unverified_email || "",
     },
     enableReinitialize: true,
     validationSchema: validationSchemaProfile,

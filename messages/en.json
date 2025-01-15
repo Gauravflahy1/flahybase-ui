@@ -750,6 +750,7 @@
       "latestReadyReports": "Latest Ready Reports",
       "pendingReports": "Pending Reports",
       "downloadReport": "Download Report",
+      "downloadingReport":"Downloading Report..",
       "LATEST_READY_REPORTS": {
         "name": "Name",
         "sourceID": "Source ID",

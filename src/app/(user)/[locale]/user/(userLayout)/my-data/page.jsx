@@ -189,13 +189,19 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
   const handlePageSizeChange = (newSize) => setPageSize(newSize);
 
   // Handler for page index change
-  const handlePageChange = (newPageIndex) => {
-    setPageIndex(newPageIndex + 1);
-  };
+  const handlePageChange = (newPageIndex) => setPageIndex(newPageIndex + 1);
 
   return (
     <div className="p-1 lg:p-4">
-      {isDownloading && <CircularProgressLoader color="green" />}
+      {isDownloading && (
+        <div
+          className={`bg-gray text-black p-4 fixed top-5 right-5 m-4 z-50 rounded-lg shadow-lg flex items-center gap-2 transition-all duration-300 ease-in-out`}
+        >
+          <div>
+            {t("LAB.LAB_DASHBOARD.downloadingReport")}
+          </div>
+        </div>
+      )}
       <div className="bg-white p-1 lg:p-4 rounded min-h-[calc(100vh-221px)]">
         <div className="mt-4">
           {type == 'list' ?
