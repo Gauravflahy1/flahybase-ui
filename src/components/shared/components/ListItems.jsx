@@ -11,7 +11,7 @@ const ListItem = ({ items, dotColor, dotSize }) => {
               backgroundColor: dotColor,
             }}
           ></span>
-          <span className='text-left text-[#425563] text-[15px]'>{item}</span>
+          <span className='text-left text-[#425563] text-base'>{item}</span>
         </li>
       ))}
     </ul>
