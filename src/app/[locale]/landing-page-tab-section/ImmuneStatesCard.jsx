@@ -3,7 +3,6 @@ import Image from 'next/image'
 import ListItem from '@/components/shared/components/ListItems'
 
 const ImmuneStatesCards = ({ heading, content, color, imageSrc }) => {
-    console.log('colorcolorcolor', color)
     return (
         <div className=' border rounded-[10px] bg-white border-[#E6EDF2]  border-1 lg:absolute xl:w-[45%] static w-[100%] immune-cards'>
             <div className='flex lg:flex-row flex-col-reverse items-center relative lg:p-[22px] p-4'>
