@@ -112,9 +112,9 @@ const PartnerWithUsForm = () => {
                             <ErrorMessage name="country" component="div" className="text-red-500 text-sm" />
                         </div>
                     </div>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
                         <div className='text-left'>
-                             <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Country<span>*</span></label>
+                             <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Gender<span>*</span></label>
                             <Field
                                 as="select"
                                 name="gender"

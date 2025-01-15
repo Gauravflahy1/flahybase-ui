@@ -386,7 +386,9 @@ body {
 .footer-links ul li:last-child{
   border: none;
 }
-
+.immune-top-list p{
+  text-align: left;
+}
 
 @keyframes animName {
   0%{
@@ -688,6 +690,12 @@ body {
   .immune-top-list div:nth-child(3){
     width: 20%;
   }
+  .mobile-view-natural{
+    white-space: nowrap !important;
+  }
+  .mobile-width{
+    width: 40% !important;
+  }
 }
 
 @media (max-width: 480px) {
@@ -702,4 +710,13 @@ body {
     padding: 13px 13px;
   }
 
+}
+
+@media (max-width: 376px){
+  .mobile-view-natural{
+    white-space: normal !important;
+  }
+  .mobile-width{
+    width: 35% !important;
+  }
 }

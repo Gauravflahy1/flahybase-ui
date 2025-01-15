@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl'
 import Heading from './heading'
 import ListItem from './list-items'
 
-const DataRetention = () => {
+const DataRetention = ({index}) => {
     const t = useTranslations('privacypolicyPage.dataRetention')
 
     const content = [
@@ -13,7 +13,7 @@ const DataRetention = () => {
 
     return (
         <>
-            <Heading title={t('dataRetentionTitle')} />
+            <Heading title={t('dataRetentionTitle')} index={index} />
             <ListItem title={t('dataRetentionTitle')} items={content} />
         </>
     )

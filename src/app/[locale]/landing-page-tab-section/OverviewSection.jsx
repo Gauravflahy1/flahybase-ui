@@ -84,7 +84,7 @@ const Overview = () => {
                                     src='/images/cancer-cell.svg'
                                     alt='Add Report'
                                 />
-                                <p className='text-[13px] font-medium'>Cancer Cell</p>
+                                <p className='text-[13px] font-medium whitespace-nowrap'>Cancer Cell</p>
                             </div>
                             <div className='flex items-center lg:gap-3 gap-1'>
                                 <Image
@@ -96,7 +96,7 @@ const Overview = () => {
                                 <p className='text-[13px] font-medium text-left special-width'>Tumor-Associated Macrophages</p>
                             </div>
                         </div>
-                        <div className='w-[30%]'>
+                        <div className='w-[30%] mobile-width'>
                             <div className='flex items-center lg:gap-3 gap-1 mb-3'>
                                 <Image
                                     width={30}
@@ -104,7 +104,7 @@ const Overview = () => {
                                     src='/images/natural-killer.svg'
                                     alt='Add Report'
                                 />
-                                <p className='text-[13px] font-medium text-left'>Natural Killer (NK)</p>
+                                <p className='text-[13px] font-medium text-left mobile-view-natural'>Natural Killer (NK)</p>
                             </div>
                             <div className='flex items-center lg:gap-3 gap-1'>
                                 <Image
@@ -113,7 +113,7 @@ const Overview = () => {
                                     src='/images/dendritic-cell.svg'
                                     alt='Add Report'
                                 />
-                                <p className='text-[13px] font-medium'>Dendritic cell</p>
+                                <p className='text-[13px] font-medium whitespace-nowrap'>Dendritic cell</p>
                             </div>
                         </div>
                         <div className='w-[25%]'>
@@ -124,7 +124,7 @@ const Overview = () => {
                                     src='/images/t-cell.svg'
                                     alt='Add Report'
                                 />
-                                <p className='text-[13px] font-medium'>T-Cell</p>
+                                <p className='text-[13px] font-medium whitespace-nowrap'>T-Cell</p>
                             </div>
                         </div>
                         {/* {cellTypes.map((item, index) => {

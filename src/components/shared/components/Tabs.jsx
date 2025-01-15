@@ -9,7 +9,7 @@ const Tabs = ({ tabs, isOrderText = false }) => {
             {/* Tab Headers */}
             <div className='flex justify-between border-b-2 border-[#D5D5D5] bg-white'>
                 <div className='container'>
-                    <div className='flex flex-nowrap justify-between items-center mobile-tabs lg:pb-0 pb-3'>
+                    <div className='flex flex-nowrap justify-between items-center mobile-tabs'>
                         <div className="flex gap2 lg:gap-5 xl:gap-24">
                             {tabs.map((tab, index) => (
                                 <button

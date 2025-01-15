@@ -23,7 +23,7 @@ const VideoStepPlayer = () => {
                 <h2 className='text-dark2 text-35 font-medium leading-10 text-center pb-8'>
                      The FlahyRecovery™ Process Step By Step
                 </h2>
-                <div className="flex mb-7 justify-between timer-step pl-[22px] lg:pb-0 pb-2 mobile-tabs">
+                <div className="flex mb-7 justify-between timer-step pl-[22px] mobile-tabs">
                     {steps.map((step, index) => (
                         <div
                             key={step.id}
@@ -50,7 +50,7 @@ const VideoStepPlayer = () => {
                         onEnded={handleVideoEnd}
                         className="w-full rounded-lg shadow-lg"
                     />
-                    <p className="text-[#425563] text-lg">The FlahyRecovery™ process begins with obtaining a very small sample of the preserved tumour biopsy or surgically removed tumour tissue.</p>
+                    <p className="text-[#425563] text-lg mt-5 text-left">The FlahyRecovery™ process begins with obtaining a very small sample of the preserved tumour biopsy or surgically removed tumour tissue.</p>
                 </div>
             </div>
         </div>

@@ -90,7 +90,7 @@ const TermsAndConditions = () => {
 
           {sections.map(({ component: Component }, index) => (
             <SectionWrapper key={`term-and-conditions-${index}`}>
-              <Component />
+              <Component index={index + 1} />
             </SectionWrapper>
           ))}
 

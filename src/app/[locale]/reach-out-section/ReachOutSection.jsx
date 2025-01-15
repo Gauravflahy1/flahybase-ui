@@ -24,7 +24,7 @@ export default function ReachOut() {
                                 </button>
                                 <button
                                     className={`px-4 py-2 text-sm font-medium grow rounded-md ${activeTab === "Partner With Us"
-                                        ? "bg-[rgba(40,169,161,0.1)] text-white"
+                                        ? "bg-teal-600 text-white"
                                         : "bg-teal-200 text-teal-700"
                                         }`}
                                     onClick={() => setActiveTab("Partner With Us")}

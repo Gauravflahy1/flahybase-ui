@@ -3,7 +3,7 @@ import Heading from '../../privacy-policy/sections/heading';
 import ListItem from '../../privacy-policy/sections/list-items';
 import { useTranslations } from 'next-intl';
 
-const Consent = () => {
+const Consent = ({ index }) => {
   const t = useTranslations('termsAndConditionPage.consent');
   const title = t('title');
   const content = [
@@ -14,7 +14,7 @@ const Consent = () => {
 
   return (
     <>
-      <Heading title={title} />
+        <Heading title={title} index={index} />
       <ListItem title={title} items={content} />
     </>
   );

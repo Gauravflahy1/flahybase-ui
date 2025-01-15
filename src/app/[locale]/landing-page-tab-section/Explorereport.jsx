@@ -3,35 +3,47 @@ import Image from 'next/image';
 
 const Explorereport = () => {
     return (
-        <section className=''>
-            <p>
-                The FlahyRecovery™ Report And It’s Sections
-            </p>
-            <div className="container">
-                <div className="flex flex-wrap">
+        <section className='bg-[#FDAF8238] py-[50px]'>
+            <div className="container mx-auto">
+                 <h2 className='text-dark2 text-35 font-medium leading-10 text-center pb-8'>
+                     The FlahyRecovery™ Process Step By Step
+                </h2>
+                <div className="grid lg:grid-cols-2 grid-cols-1 gap-y-8">
                     <div
-                        className="flex-1 min-w-[calc(50%-0.5rem)] md:min-w-[calc(50%-1rem)] p-4 m-1 rounded-md"
+                        className=""
                     >
                         <Image
                             width={676}
                             height={100}
                             className='w-full'  
-                            src="/images/Flahyrecovery.png" alt="" />
+                            src="/images/report-1.svg" alt="" />
                     </div>
                     <div
-                        className="flex-1 min-w-[calc(50%-0.5rem)] md:min-w-[calc(50%-1rem)] bg-white p-4 m-1 rounded-md"
+                        className=""
                     >
-                        <p className="text-center text-gray-700 font-medium">Image2</p>
+                        <Image
+                            width={676}
+                            height={100}
+                            className='w-full'  
+                            src="/images/report-2.svg" alt="" />
                     </div>
                     <div
-                        className="flex-1 min-w-[calc(50%-0.5rem)] md:min-w-[calc(50%-1rem)] bg-white p-4 m-1 rounded-md"
+                        className=""
                     >
-                        <p className="text-center text-gray-700 font-medium">Image3 </p>
+                        <Image
+                            width={676}
+                            height={100}
+                            className='w-full'  
+                            src="/images/report-3.svg" alt="" />
                     </div>
                     <div
-                        className="flex-1 min-w-[calc(50%-0.5rem)] md:min-w-[calc(50%-1rem)] bg-white p-4 m-1 rounded-md"
+                        className=""
                     >
-                        <p className="text-center text-gray-700 font-medium">Image4</p>
+                        <Image
+                            width={676}
+                            height={100}
+                            className='w-full'  
+                            src="/images/report-4.svg" alt="" />
                     </div>
                 </div>
             </div>

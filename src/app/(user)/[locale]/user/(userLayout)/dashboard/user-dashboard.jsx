@@ -23,13 +23,9 @@ const UserDashboard = () => {
         setCookieInClient('selectedTab', selectedTab);
     }, [selectedTab]);
 
-    const handleModalToggle = () => {
-        setisOpenModal((prev) => !prev);
-    };
+    const handleModalToggle = () => setisOpenModal((prev) => !prev);
 
-    const handleUploadComplete = () => {
-        setRefreshData(prev => !prev);
-    };
+    const handleUploadComplete = () => setRefreshData(prev => !prev);
 
     return (
 
@@ -53,7 +49,7 @@ const UserDashboard = () => {
                     onChange={(e) => setSearchTerm(e.target.value)}
                 />
             </div>
-            <div className="grid sm:grid-cols-3 gap-4 mt-4">
+            <div className="grid sm:grid-cols-3 gap-4 mt-8">
                 <div
                     className="p-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC] cursor-pointer"
                     onClick={handleModalToggle}
@@ -89,7 +85,7 @@ const UserDashboard = () => {
                     <CaptureShot setImage={setImage} image={image} />
                 </div>
             </div>
-            <div className=''>
+            <div>
                 <div className="p-6 flex justify-between">
                     <h2 className="text-xl font-semibold mb-4">
                         {t("patientModule.userData")}
@@ -99,7 +95,7 @@ const UserDashboard = () => {
                             className="bg-[#F7F9FB] w-full max-w-[171px] p-2 rounded-lg text-gray-700"
                         >
                             <option value="">{t("patientModule.selectFileType")}</option>
-                            {fileType.map((type)=>{
+                            {fileType.map((type) => {
                                 return <option key={`filetype-${type}`} value={type}>{type}</option>
 
                             })}
@@ -115,7 +111,7 @@ const UserDashboard = () => {
                                 <Image
                                     width={20}
                                     height={20}
-                                    src="/images/list-icon.svg"
+                                    src={`/images/${selectedTab === 'grid' ? 'list-icon-black.svg' : 'list-icon.svg'}`}
                                     alt="List view reports"
 
                                 />
@@ -130,7 +126,7 @@ const UserDashboard = () => {
                                 <Image
                                     width={20}
                                     height={20}
-                                    src="/images/grid-icon.svg"
+                                    src={`/images/${selectedTab === 'grid' ? 'grid-icon-white.svg' : 'grid-icon.svg'}`}
                                     alt="Grid view reports"
                                 />
                             </button>
