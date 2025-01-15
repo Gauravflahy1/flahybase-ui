@@ -15,9 +15,9 @@ const Tabs = ({ tabs, isOrderText = false }) => {
                                 <button
                                 key={`tab-button-${index}`}
                                     onClick={() => setActiveTab(index)}
-                                    className={`leading-[40px] lg:leading-[60px] text-base md:text-lg font-medium px-4 py-2 font-medium  hover:text-textPrimary text-dark ${activeTab === index
+                                    className={`leading-[40px] lg:leading-[60px] text-base md:text-lg font-medium px-4 py-2 font-medium border-b-4 hover:text-textPrimary text-dark ${activeTab === index
                                         ? 'border-b-4 border-[#2caea6]  text-textPrimary'
-                                        : ' '
+                                        : ' border-[#fff] '
                                         }`}
                                 >
                                     {tab.label}
