@@ -1,19 +1,18 @@
 import Image from 'next/image'
 import React from 'react'
-import { cellTypes, getOverviewImmuneStates } from '../data'
+import { getOverviewImmuneStates } from '../data'
 import VideoStepPlayer from './VideoPlayerSection'
-import ListItem from '@/components/shared/components/ListItems'
 import ImmuneStatesCards from './ImmuneStatesCard'
 
 const Overview = () => {
 
-    const immuneStates = getOverviewImmuneStates(false);
+    const immuneStates = getOverviewImmuneStates(true);
     return (
         <div>
             {/* Personalizing Clinical Management by Capturing The TME.*/}
             <section className='bg-lightGreen'>
                 <div className='container flex flex-col gap-6 py-4 lg:pt-12 lg-pb-4'>
-                    <div className='flex justify-between gap-5 items-center flex-wrap lg:flex-nowrap gap-5 lg:gap-10 xl:gap-32'>
+                    <div className='flex justify-between items-center flex-wrap lg:flex-nowrap gap-5 lg:gap-10 xl:gap-32'>
                         <div className='text-left max-w-[515px] w-full'>
                             <h2 className='text-dark2 lg:text-35 text-25 font-medium leading-10 pb-2'>
                                 Personalizing Clinical Management by <span className='font-bold'>Capturing The TME.</span>
@@ -61,13 +60,13 @@ const Overview = () => {
                                 </h3>
                             </div>
                             <p className='text-base text-left mb-1 text-[#425563] font-light'>
-                            FlahyRecovery™ utilizes a statisitcal algorithm to assess the expression of a comprehensive gene panel of genes involved in immune system functioning and tumor response. This results in an accurate assessment of the whether the tumor is hot, intermediate, or cold, from the immunological standpoint.
+                                FlahyRecovery™ utilizes a statisitcal algorithm to assess the expression of a comprehensive gene panel of genes involved in immune system functioning and tumor response. This results in an accurate assessment of the whether the tumor is hot, intermediate, or cold, from the immunological standpoint.
                             </p>
                         </div>
                     </div>
                 </div>
             </section>
-            
+
             {/* Immune States of the TME */}
 
             <section className='bg-[#F6F6F2] py-4 lg:py-12'>
@@ -145,7 +144,7 @@ const Overview = () => {
                     <div className='flex relative lg:gap-0 gap-6 flex-wrap lg:h-[450px] h-auto immune-state-cards'>
                         {immuneStates.map((section, index) => (
                             <ImmuneStatesCards
-                                key={index}
+                            key={`immune-state-cards-${index}`}
                                 heading={section.heading}
                                 content={section.content}
                                 imageSrc={section.imageSrc}

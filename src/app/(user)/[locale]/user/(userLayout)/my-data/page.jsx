@@ -17,22 +17,25 @@ import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { useTranslations } from "next-intl";
 import ActionMenu from "@/components/shared/ActionMenu";
 import Image from "next/image";
+import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 
 export default function MyData({ type = 'list', refresh, searchTerm }) {
   //hooks
   const t = useTranslations("");
-
-
   //local states
   const [myDataList, setMyDataList] = useState([]);
   const [reportId, setReportId] = useState(null);
   const [selectedFilter, setSelectedFilter] = useState(
     JSON.stringify(getCurrentWeekDates())
   );
-  const [pageSize, setPageSize] = useState(10);
   const [pageIndex, setPageIndex] = useState(1);
   const [totalRecords, setTotalRecords] = useState(0);
+  const [pageSize, setPageSize] = useState(10);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    setPageSize(totalRecords)
+  }, [totalRecords])
 
   // columns for my data list table
   const columns = [
@@ -189,18 +192,97 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
       <div className="bg-white p-1 lg:p-4 rounded min-h-[calc(100vh-221px)]">
         <div className="mt-4">
           {type == 'list' ?
-            <TableComponent
-              columns={columns}
-              data={filteredData}
-              searchTerm={searchTerm}
-              pageSize={pageSize}
-              showPagination={true}
-              onPageSizeChange={handlePageSizeChange}
-              onPageChange={handlePageChange}
-              totalRecords={totalRecords}
-              loading={loading}
-              pageSizeIndex={pageIndex}
-            />
+            <>
+              <div className="p-6 w-full">
+                <div className="shadow-md rounded-lg">
+                  {loading ? <div>
+                    <CircularProgressLoader color="green" />
+                  </div> :
+                    <table className="min-w-full divide-y divide-gray-200">
+                      <thead className="bg-gray-50">
+                        <tr>
+                          <th
+                            scope="col"
+                            className="px-6 py-3 text-left text-xs font-medium text-gray-500"
+                          >
+                            {t("AdminDashboard.latestReportsColumns.reports")}
+                          </th>
+                          <th
+                            scope="col"
+                            className="px-6 py-3 text-left text-xs font-medium text-gray-500"
+                          >
+                            {t("AdminDashboard.latestReportsColumns.date")}
+                          </th>
+                          <th
+                            scope="col"
+                            className="px-6 py-3 text-left text-xs font-medium text-gray-500"
+                          >
+                            {t("AdminDashboard.latestReportsColumns.date")}
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody className="bg-white divide-y divide-gray-200">
+                        {filteredData.length > 0 ?
+                          <>
+                            {filteredData.map((file, index) => (
+                              <tr key={`report-table-${index}`}>
+                                <td className="px-6 py-4 text-sm font-medium text-gray-900">
+                                  {file.file_name}
+                                </td>
+                                <td className="px-6 py-4 text-sm text-gray-500">
+                                  {formatToCustomDate(file.created_at) ?? "--"}
+                                </td>
+                                <td className="px-6 py-4 flex space-x-4">
+                                  <ActionMenu>
+                                    {
+                                      <div className="popover-custom -left-[2px] table-popover absolute py-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10">
+                                        {file.file_name && (
+                                          <button
+                                            onClick={() => handleDownloadReport(file)}
+                                            className="flex items-center w-full gap-2 px-4 py-2 text-left text-[#5A6A85] hover:bg-gray-100 bg-white border-b border-[#DEE1E7]"
+                                          >
+                                            <Image
+                                              width={15}
+                                              height={15}
+                                              src="/images/downloadIcon.svg"
+                                              alt="Download Report"
+                                            />
+                                            {t("patientModule.download")}
+                                          </button>
+                                        )}
+                                        <button
+                                          onClick={() => setReportId(file.id)}
+                                          className="flex items-center w-full gap-2 px-4 py-2 text-left text-textRed hover:bg-gray-100 bg-white"
+                                        >
+                                          <Image
+                                            width={15}
+                                            height={15}
+                                            src="/images/deleteIcon.svg"
+                                            alt="Delete Report"
+                                          />
+                                          {t("patientModule.delete")}
+                                        </button>
+                                      </div>
+                                    }
+                                  </ActionMenu>
+                                  <Image
+                                    height={20}
+                                    width={20}
+                                    src="/images/download-icon.svg"
+                                    alt="download report"
+                                  />
+
+                                </td>
+                              </tr>
+                            ))}
+                          </> : <div>
+                            {t("TableComponent.noDataFound")}
+                          </div>}
+                      </tbody>
+                    </table>}
+                </div>
+              </div>
+            </>
             :
             <div>
               {filteredData.length > 0 ? <div className=' w-full lg:w-[1003px] flex gap-4 flex-wrap'>

@@ -27,15 +27,17 @@ const ActionMenu = ({ children }) => {
   return (
     <div style={{ position: "relative" }}>
       {/* Action button (3 dots) */}
-      <Image
-        ref={buttonRef}
-        onClick={handleMenuToggle}
-        height={5}
-        width={5}
-        src="/images/action-dots-icon.svg"
-        alt="action icon"
-        className="cursor-pointer"
-      />
+      <div className="flex justify-center">
+        <Image
+          ref={buttonRef}
+          onClick={handleMenuToggle}
+          height={5}
+          width={5}
+          src="/images/action-dots-icon.svg"
+          alt="action icon"
+          className="cursor-pointer"
+        />
+      </div>
 
       {/* Dropdown menu */}
       {isMenuVisible && (
