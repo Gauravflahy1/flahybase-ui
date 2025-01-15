@@ -7,7 +7,9 @@ const ImmuneStatesCards = ({ heading, content, color, imageSrc }) => {
         <div className=' border rounded-[10px] bg-white border-[#E6EDF2]  border-1 lg:absolute xl:w-[45%] static w-[100%] immune-cards'>
             <div className='flex lg:flex-row flex-col-reverse items-center relative lg:p-[22px] p-4'>
                 <div className='mt-6'>
-                    <p className='tme-badge px-4 text-left lg:py-3 py-2 cards-heading absolute top-0 left-0 text-white font-semibold lg:text-md text-sm'>{heading}</p>
+                    <p
+                        style={{ backgroundColor: color ?? '#000' }}
+                        className='tme-badge px-4 text-left lg:py-3 py-2 cards-heading absolute top-0 left-0 text-white font-semibold lg:text-md text-sm'>{heading}</p>
                     <ListItem title="Details" items={content} dotColor={color ?? "red"} dotSize={10} />
                 </div>
                 <Image
