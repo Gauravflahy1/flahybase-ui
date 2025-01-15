@@ -150,7 +150,9 @@ const LandingPage = () => {
                         </div>
                     </footer>
                     <div className="footer-text">
-                        <p className='text-[#425563] text-base'>{t("footer.copyRight")}</p>
+                        <p className='text-[#425563] text-base'>
+                            {t("footer.copyRight", { year: currentYear })}
+                        </p>
                     </div>
                 </div>
 

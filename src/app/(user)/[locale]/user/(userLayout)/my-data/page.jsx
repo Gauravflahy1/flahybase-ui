@@ -225,7 +225,7 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
                         {filteredData.length > 0 ?
                           <>
                             {filteredData.map((file, index) => (
-                              <tr key={index}>
+                              <tr key={`report-table-${index}`}>
                                 <td className="px-6 py-4 text-sm font-medium text-gray-900">
                                   {file.file_name}
                                 </td>

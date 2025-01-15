@@ -99,7 +99,7 @@ const FAQ = () => {
                     </div>
                     <div className="mt-4 flex-grow">
                         {data[activeTab].map((item, index) => (
-                            <Accordion key={index} heading={item.heading} content={item.content} />
+                            <Accordion key={`accordian-${index}`} heading={item.heading} content={item.content} />
                         ))}
                     </div>
                 </div>

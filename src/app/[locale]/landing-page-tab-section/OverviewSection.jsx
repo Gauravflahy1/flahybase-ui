@@ -144,7 +144,7 @@ const Overview = () => {
                     <div className='flex relative lg:gap-0 gap-6 flex-wrap lg:h-[450px] h-auto immune-state-cards'>
                         {immuneStates.map((section, index) => (
                             <ImmuneStatesCards
-                                key={index}
+                            key={`immune-state-cards-${index}`}
                                 heading={section.heading}
                                 content={section.content}
                                 imageSrc={section.imageSrc}

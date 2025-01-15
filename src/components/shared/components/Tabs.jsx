@@ -13,7 +13,7 @@ const Tabs = ({ tabs, isOrderText = false }) => {
                         <div className="flex gap2 lg:gap-5 xl:gap-24">
                             {tabs.map((tab, index) => (
                                 <button
-                                    key={index}
+                                key={`tab-button-${index}`}
                                     onClick={() => setActiveTab(index)}
                                     className={`leading-[40px] lg:leading-[60px] text-base md:text-lg font-medium px-4 py-2 font-medium  hover:text-textPrimary text-dark ${activeTab === index
                                         ? 'border-b-4 border-[#2caea6]  text-textPrimary'
