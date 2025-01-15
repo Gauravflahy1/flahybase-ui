@@ -12,9 +12,9 @@ const Overview = () => {
             {/* Personalizing Clinical Management by Capturing The TME.*/}
             <section className='bg-lightGreen'>
                 <div className='container flex flex-col gap-6 py-4 lg:pt-12 lg-pb-4'>
-                    <div className='flex justify-between gap-5 items-center flex-wrap lg:flex-nowrap gap-5 lg:gap-10 xl:gap-32'>
+                    <div className='flex justify-between items-center flex-wrap lg:flex-nowrap gap-5 lg:gap-10 xl:gap-32'>
                         <div className='text-left max-w-[515px] w-full'>
-                            <h2 className='text-dark2 text-35 font-medium leading-10 pb-2'>
+                            <h2 className='text-dark2 lg:text-35 text-25 font-medium leading-10 pb-2'>
                                 Personalizing Clinical Management by <span className='font-bold'>Capturing The TME.</span>
                             </h2>
                             <p className='text-base text-[#425563]'>
@@ -38,7 +38,7 @@ const Overview = () => {
                                     src='/images/overview-tme.svg'
                                     alt='Add Report'
                                 />
-                                <h3 className='text-xl font-medium text-left'>
+                                <h3 className='lg:text-xl text-lg font-medium text-left'>
                                     Understanding the  <br />Tumor Microenvironment (TME)
                                 </h3>
                             </div>
@@ -55,8 +55,8 @@ const Overview = () => {
                                     src='/images/overview-tme.svg'
                                     alt='Add Report'
                                 />
-                                <h3 className='text-xl font-medium text-left'>
-                                    FlahyRecoverys Innovative  <br />Tumor Assessment
+                                <h3 className='lg:text-xl text-lg font-medium text-left'>
+                                FlahyRecoverys Innovative  <br />Tumor Assessment
                                 </h3>
                             </div>
                             <p className='text-base text-left mb-1 text-[#425563] font-light'>
@@ -71,8 +71,8 @@ const Overview = () => {
 
             <section className='bg-[#F6F6F2] py-4 lg:py-12'>
                 <div className="container">
-                    <h2 className='text-dark2 text-35 font-medium leading-10 text-left pb-7'>
-                        Immune States of the TME
+                    <h2 className='text-dark2 lg:text-35 text-25 font-medium leading-10 text-left pb-7'>
+                    Immune States of the TME
                     </h2>
                     <div className='flex flex-row justify-between  lg:max-w-[549px] bg-white rounded-lg lg:p-5 p-[10px] border-dashed border-2 gap-4 border-[#E6EDF2] mb-3 lg:min-w-[550px] w-[100%] immune-top-list'>
                         <div className='lg:w-[35%] saprator-line relative'>

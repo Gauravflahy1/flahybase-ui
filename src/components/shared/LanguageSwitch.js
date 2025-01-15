@@ -26,6 +26,7 @@ export default function LanguageSwitcher() {
     };
 
     return (
+        
 
         <React.Fragment>
             <div onClick={() => setIsOpen(true)} className="bg-[#FFF8E1] h-9 w-9 rounded-md flex items-center justify-center cursor-pointer">

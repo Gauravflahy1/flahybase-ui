@@ -9,113 +9,123 @@ const ClinicalUtility = () => {
 
     const cancerTypes = [
         { name: "Breast Cancer", src: "/images/breast-cancer.svg" },
-        { name: "Breast Cancer", src: "/images/breast-cancer.svg" },
-        { name: "Breast Cancer", src: "/images/breast-cancer.svg" },
-        { name: "Breast Cancer", src: "/images/breast-cancer.svg" },
-        { name: "Breast Cancer", src: "/images/breast-cancer.svg" },
-        { name: "Breast Cancer", src: "/images/breast-cancer.svg" },
-        { name: "Breast Cancer", src: "/images/breast-cancer.svg" },
-        { name: "Breast Cancer", src: "/images/breast-cancer.svg" },
-        { name: "Breast Cancer", src: "/images/breast-cancer.svg" },
-        { name: "Breast Cancer", src: "/images/breast-cancer.svg" },
-        { name: "Breast Cancer", src: "/images/breast-cancer.svg" },
-        { name: "Breast Cancer", src: "/images/breast-cancer.svg" },
-        { name: "Breast Cancer", src: "/images/breast-cancer.svg" },
-        // { name: "Non Small Cell Lung Cancer", src: "/images/non-small-cell-lung-cancer.svg" },
-        // { name: "Gastric Cancer", src: "/images/gastric-cancer.svg" },
-        // { name: "Head and Neck Cancer", src: "/images/head-and-neck-cancer.svg" },
-        // { name: "Skin Cancer", src: "/images/skin-cancer.svg" },
-        // { name: "Colon Cancer", src: "/images/colon-cancer.svg" },
-        // { name: "Kidney Cancer", src: "/images/kidney-cancer.svg" },
-        // { name: "Pancreatic Cancer", src: "/images/pancreatic-cancer.svg" },
-        // { name: "Brain Cancer", src: "/images/brain-cancer.svg" },
-        // { name: "Esophageal Cancer", src: "/images/esophageal-cancer.svg" },
-        // { name: "Prostate Cancer", src: "/images/prostate-cancer.svg" },
-        // { name: "Bladder Cancer", src: "/images/bladder-cancer.svg" }
+        { name: "Non Small Cell Lung Cancer", src: "/images/non-small-cell-lung-cancer.svg" },
+        { name: "Gastric Cancer", src: "/images/gastric-cancer.svg" },
+        { name: "Head and Neck Cancer", src: "/images/head-and-neck-cancer.svg" },
+        { name: "Skin Cancer", src: "/images/skin-cancer.svg" },
+        { name: "Colon Cancer", src: "/images/colon-cancer.svg" },
+        { name: "Kidney Cancer", src: "/images/kidney-cancer.svg" },
+        { name: "Pancreatic Cancer", src: "/images/pancreatic-cancer.svg" },
+        { name: "Brain Cancer", src: "/images/brain-cancer.svg" },
+        { name: "Esophageal Cancer", src: "/images/esophageal-cancer.svg" },
+        { name: "Prostate Cancer", src: "/images/prostate-cancer.svg" },
+        { name: "Bladder Cancer", src: "/images/bladder-cancer.svg" }
     ];
 
     return (
         <div>
-            <section className='bg-[#EAF7F7]'>
-                <p>
-                    Leverage the Power of Targeted RNA Sequencing To Digitize Relevant TME Biology & an AI Algorithm To Process It
-                </p>
-                <div className="flex flex-wrap">
-                    <div
-                        className="flex-1 min-w-[calc(50%-0.5rem)] md:min-w-[calc(50%-1rem) p-4 m-1 rounded-md"
-                    >
-                        <p>
-                            Focusing on the RNA is key to digitizing gene expression. RNA is the instruction set for protein synthesis.
-                        </p>
-                        <p>
-                            Targeting specific RNA Transcripts linked to the FlahyRecovery Gene Panel improves digitization robustness and use of FFPE.
-                        </p>
-                    </div>
-                    <div
-                        className="flex-1 min-w-[calc(50%-0.5rem)] md:min-w-[calc(50%-1rem) p-4 m-1 rounded-md"
-                    >
-                        <p>The FlahyRecovery Gene Panel consists if 1275 genes associated to immune system functioning. Click here to view the panel</p>
-                        <p>A trained AI algorithm allows to comprehensible process the digitized biology.</p>
+            <section className='bg-lightGreen lg:py-[50px] py-[30px]'>
+                <div className='container mx-auto'>
+                    <h2 className='text-dark2 lg:text-35 text-25 font-medium pb-2'>
+                        Leverage the Power of Targeted RNA Sequencing To Digitize Relevant TME Biology & an AI Algorithm To Process It
+                    </h2>
+                    
+                    <div className="grid lg:grid-cols-2 grid-cols-1 lg:gap-10 gap-5 mt-8">
+                        <div className='flex gap-4 items-center '>
+                            <div className='flex flex-col justify-between lg:gap-20 md:gap-10 gap-5'>
+                                <p className='text-left lg:text-lg text-sm text-[#425563]'>Focusing on the RNA is key to digitizing gene expression. RNA is the instruction set for protein synthesis.</p>
+                                <p className='text-left lg:text-lg text-sm text-[#425563]'>Targeting specific RNA Transcripts linked to the FlahyRecovery Gene Panel improves digitization robustness and use of FFPE.</p>
+                            </div>
+                            <Image 
+                                width={290}
+                                height={293}
+                                className='w-full leverage-img-mob'
+                                alt='flahyrecovery leverage'
+                                src='/images/flahy-leverage-1.svg'
+                            />
+                        </div>
+                        <div className='flex gap-4 items-center'>
+                            <Image 
+                                width={290}
+                                height={293}
+                                className='w-full leverage-img-mob'
+                                alt='flahyrecovery leverage'
+                                src='/images/flahy-leverage-2.svg'
+                            />
+                            <div className='flex flex-col justify-between lg:gap-20 md:gap-10 gap-5'>
+                                <p className='text-left lg:text-lg text-sm  text-[#425563]'>Focusing on the RNA is key to digitizing gene expression. RNA is the instruction set for protein synthesis.</p>
+                                <p className='text-left lg:text-lg text-sm text-[#425563]'>Targeting specific RNA Transcripts linked to the FlahyRecovery Gene Panel improves digitization robustness and use of FFPE.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
-            <section className='bg-[#F6F6F2]'>
-                Summary Descriptions on Clinical Utility of FlahyRecovery™ Subtype Results  <div>
-                    <div className='flex flex-col'>
+            <section className='bg-[#F6F6F2] lg:py-[50px] py-[30px]'>
+                <div className="container">
+                    <h2 className='text-dark2 lg:text-35 text-25 font-medium leading-10 text-center pb-7'>
+                        Summary Descriptions on Clinical Utility of FlahyRecovery™ Subtype Results 
+                    </h2>
+                    <div className='subtype-result lg:mb-0 mb-7'>
                         {immuneStates.map((item, index) => {
-                            return <div key={`${item.heading}-${index}`} className='flex'>
-                                <div>
+                            return <div key={`${item.heading}-${index}`} className='grid grid-cols-12 lg:mb-10 mb-5 lg:mt-8 mt-4 elevated-grid gap-[10px]'>
+                                <div className='lg:col-span-6 col-span-12 lg:p-10 p-4 flex items-center justify-center bg-[#FD8C58] lg:rounded-[80px] rounded-[40px] modern-order-1'>
                                     <Image
-                                        width={200}
-                                        height={200}
+                                        width={329}
+                                        height={348}
                                         src={item.imageSrc}
                                         alt={`immune-state-${index}`}
                                     />
                                 </div>
-                                <div className='flex flex-col'>
-                                    <p>{item.heading}</p>
+                                <div className='col-span-1'></div>
+                                <div className='lg:col-span-5 col-span-12 flex flex-col modern-order-2'>
+                                    <p className='text-[#2D394B] lg:text-35 uppercase text-25 text-medium text-left'>{item.heading}</p>
                                     <ListItem items={item.content} dotColor={item.color} dotSize={10} />
-
                                 </div>
+                            </div>
+                        })}
+                    </div>
+                </div>
+            </section>
+            <section className='bg-lightGreen lg:py-[50px] py-[30px]'>
+                <div className="container">
+                    <h2 className='text-dark2 lg:text-35 text-25 font-medium pb-2 lg:px-20 px-0'>
+                        FlahyRecovery™ provides actionable results on the following solid tumors.
+                    </h2>
+                    <div className='grid lg:grid-cols-6 md:grid-cols-3 grid-cols-2 lg:gap-y-7 gap-y-4 lg:mt-8 mt-4'>
+                        {cancerTypes.map((cancerType, index) => {
+                            return <div key={`${cancerType}-${index}`} className='flex flex-col justify-center items-center gap-3'>
+                                <div className='bg-white border-2 border-[#2CAEA6] flex justify-center items-center w-[150px] h-[150px] rounded-full'>
+                                    <Image
+                                        width={50}
+                                        height={50}
+                                        // className='w-full'
+                                        alt='flahy recovery tumors'
+                                        src={cancerType.src}
+                                    />
+                                </div>
+                                <p className='text-[#2D394B] font-medium'>
+                                    {cancerType.name}
+                                </p>
                             </div>
                         })}
                     </div>
                 </div>
 
             </section>
-            <section className='bg-[#D8EFEE]'>
-                <p>
-                    FlahyRecovery™ provides actionable results on the following solid tumors.
-                </p>
-                <div className='flex gap-4'>
-                    {cancerTypes.map((cancerType, index) => {
-                        return <div key={`${cancerType}-${index}`} className='flex flex-col'>
-                            <div className='bg-white'>
-                                <Image
-                                    width={100}
-                                    height={100}
-                                    src={cancerType.src}
-                                />
-                            </div>
-                            <p>
-                                {cancerType.name}
-                            </p>
+            <section className='bg-white lg:py-[50px] py-[30px]'> 
+                <div className="container">
+                    <div className="flex lg:flex-row flex-col lg:gap-10 gap-4 justify-center items-center">
+                        <Image
+                            width={177}
+                            height={141}
+                            src="/images/the-FlahyRecovery-test.svg"
+                        />
+                        <div>
+                            <p className='text-left text-[#2D394B] lg:text-35 text-25 mb-5 font-medium'>The FlahyRecovery test has:</p>
+                            <ListItem dotColor={"#2CAEA6"} items={content} dotSize={10} />
                         </div>
-                    })}
+                    </div>
                 </div>
-
-            </section>
-            <section>
-                <p>
-                    The FlahyRecovery test has:
-                </p>
-                <Image
-                    width={100}
-                    height={100}
-                    src="/images/the-FlahyRecovery-test.svg"
-
-                />
-                <ListItem dotColor={"#2CAEA6"} items={content} dotSize={10} />
             </section>
         </div>
     )

@@ -18,10 +18,10 @@ const VideoStepPlayer = () => {
     };
 
     return (
-        <div className="bg-[#FDAF8238] py-[50px] min-h-screen">
+        <div className="bg-[#FDAF8238] py-[50px]">
             <div className="container mx-auto">
-                <h2 className='text-dark2 text-35 font-medium leading-10 text-center pb-8'>
-                    The FlahyRecovery™ Process Step By Step
+                <h2 className='text-dark2 lg:text-35 text-25 font-medium leading-10 text-center pb-8'>
+                     The FlahyRecovery™ Process Step By Step
                 </h2>
                 <div className="flex mb-7 justify-between timer-step pl-[22px] mobile-tabs">
                     {steps.map((step, index) => (
@@ -48,7 +48,7 @@ const VideoStepPlayer = () => {
                         autoPlay
                         muted
                         onEnded={handleVideoEnd}
-                        className="w-full rounded-lg shadow-lg"
+                        className="w-full"
                     />
                     <p className="text-[#425563] text-lg mt-5 text-left">
 
