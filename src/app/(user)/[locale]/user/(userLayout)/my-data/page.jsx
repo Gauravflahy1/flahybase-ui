@@ -32,6 +32,7 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
   const [totalRecords, setTotalRecords] = useState(0);
   const [pageSize, setPageSize] = useState(10);
   const [loading, setLoading] = useState(false);
+  const [isDownloading, setIsDownloading] = useState(false);
 
   useEffect(() => {
     setPageSize(totalRecords)
@@ -126,7 +127,9 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
 
   // functions for download report
   const handleDownloadReport = async (path) => {
+    if (isDownloading) return;
     try {
+      setIsDownloading(true);
       await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}${downloadApi.downloadReport}/${path?.id}`,
         {
@@ -149,6 +152,8 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
         });
     } catch (error) {
       toast.error(error.message || "Failed to delete.");
+    } finally {
+      setIsDownloading(false);
     }
   };
 
@@ -187,8 +192,10 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
   const handlePageChange = (newPageIndex) => {
     setPageIndex(newPageIndex + 1);
   };
+
   return (
     <div className="p-1 lg:p-4">
+      {isDownloading && <CircularProgressLoader color="green" />}
       <div className="bg-white p-1 lg:p-4 rounded min-h-[calc(100vh-221px)]">
         <div className="mt-4">
           {type == 'list' ?
@@ -217,7 +224,7 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
                             scope="col"
                             className="px-6 py-3 text-left text-xs font-medium text-gray-500"
                           >
-                            {t("AdminDashboard.latestReportsColumns.date")}
+                            {t("AdminDashboard.latestReportsColumns.action")}
                           </th>
                         </tr>
                       </thead>
@@ -238,6 +245,7 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
                                       <div className="popover-custom -left-[2px] table-popover absolute py-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10">
                                         {file.file_name && (
                                           <button
+                                            disabled={isDownloading}
                                             onClick={() => handleDownloadReport(file)}
                                             className="flex items-center w-full gap-2 px-4 py-2 text-left text-[#5A6A85] hover:bg-gray-100 bg-white border-b border-[#DEE1E7]"
                                           >
@@ -251,6 +259,7 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
                                           </button>
                                         )}
                                         <button
+                                          disabled={isDownloading}
                                           onClick={() => setReportId(file.id)}
                                           className="flex items-center w-full gap-2 px-4 py-2 text-left text-textRed hover:bg-gray-100 bg-white"
                                         >
@@ -265,14 +274,14 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
                                       </div>
                                     }
                                   </ActionMenu>
-                                  <div className="cursor-pointer" onClick={() => handleDownloadReport(file)}>
+                                  <button disabled={isDownloading} className={`${isDownloading ? 'cursor-not-allowed' : 'cursor-pointer'} `} onClick={() => handleDownloadReport(file)}>
                                     <Image
                                       height={20}
                                       width={20}
                                       src="/images/download-icon.svg"
                                       alt="download report"
                                     />
-                                  </div>
+                                  </button>
                                 </td>
                               </tr>
                             ))}
@@ -348,6 +357,7 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
           message={t("common.names.report")}
         />
       </Modal>
+
 
 
     </div>
