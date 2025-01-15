@@ -3,25 +3,40 @@ import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
 import { countries, gender } from '@/utils/constants';
 import PrivacyAndTermsSection from './PrivacyAndTermsSection';
+import { useTranslations } from 'next-intl';
+import { noSpacesRegex } from '@/utils/regex';
 
 const PartnerWithUsForm = () => {
+
+    const t = useTranslations("adminAddNewPatient");
+    const validationT = useTranslations("adminUploadReportForm");
     const validationSchema = Yup.object({
-        firstName: Yup.string().required('First Name is required'),
-        lastName: Yup.string().required('Last Name is required'),
-        email: Yup.string().email('Invalid email address').required('Email Address is required'),
-        phone: Yup.string().required('Phone is required'),
-        zipCode: Yup.string().required('Zip Code is required'),
-        country: Yup.string().required('Country is required'),
-        gender: Yup.string().required('Gender is required'),
+        first_name: Yup.string()
+            .max(50)
+            .matches(noSpacesRegex, validationT("validation.invalid.firstName"))
+            .required(validationT("validation.firstName")),
+        last_name: Yup.string()
+            .max(50)
+            .matches(noSpacesRegex, validationT("validation.invalid.lastName"))
+            .required(validationT("validation.lastName")),
+        email: Yup.string()
+            .email(validationT("validation.email.invalid"))
+            .required(validationT("validation.email.required")),
+        gender: Yup.string().required(validationT("validation.gender")),
+        contact: Yup.string()
+            .matches(/^\d{10}$/, validationT("validation.contact.valid"))
+            .required(validationT("validation.contact.required")),
+        zipCode: Yup.string(),
+        country: Yup.string(),
         company: Yup.string(),
         comments: Yup.string(),
     });
 
     const initialValues = {
-        firstName: '',
-        lastName: '',
+        first_name: '',
+        last_name: '',
         email: '',
-        phone: '',
+        contact: '',
         zipCode: '',
         country: '',
         gender: '',
@@ -45,22 +60,22 @@ const PartnerWithUsForm = () => {
                         <div className='text-left mb-4 mb-4'>
                             <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>First Name <span>*</span></label>
                             <Field
-                                name="firstName"
+                                name="first_name"
                                 type="text"
-                                className={`w-full bg-transparent border-t-0 rounded-none border-l-0 text-white border-r-0 px-0 py-2 !focus:shadow-none border-[rgba(255,255,255,0.7)] border ${errors.firstName && touched.firstName ? 'border-red-500' : 'border-gray-300'
+                                className={`w-full bg-transparent border-t-0 rounded-none border-l-0 text-white border-r-0 px-0 py-2 !focus:shadow-none border-[rgba(255,255,255,0.7)] border ${errors.first_name && touched.first_name ? 'border-red-500' : 'border-gray-300'
                                     } rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none`}
                             />
-                            <ErrorMessage name="firstName" component="div" className="text-red-500 text-sm" />
+                            <ErrorMessage name="first_name" component="div" className="text-red-500 text-sm" />
                         </div>
                         <div className='text-left mb-4'>
                             <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Last Name <span>*</span></label>
                             <Field
-                                name="lastName"
+                                name="last_name"
                                 type="text"
-                                className={`w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 text-white px-0 py-2 !focus:shadow-none border-[rgba(255,255,255,0.7)] border ${errors.lastName && touched.lastName ? 'border-red-500' : 'border-gray-300'
+                                className={`w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 text-white px-0 py-2 !focus:shadow-none border-[rgba(255,255,255,0.7)] border ${errors.last_name && touched.last_name ? 'border-red-500' : 'border-gray-300'
                                     } rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none`}
                             />
-                            <ErrorMessage name="lastName" component="div" className="text-red-500 text-sm" />
+                            <ErrorMessage name="last_name" component="div" className="text-red-500 text-sm" />
                         </div>
                     </div>
                     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
@@ -77,12 +92,12 @@ const PartnerWithUsForm = () => {
                         <div className='text-left mb-4'>
                             <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Phone<span>*</span></label>
                             <Field
-                                name="phone"
+                                name="contact"
                                 type="tel"
-                                className={`w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 text-white px-0 py-2 !focus:shadow-none border-[rgba(255,255,255,0.7)] border ${errors.phone && touched.phone ? 'border-red-500' : 'border-gray-300'
+                                className={`w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 text-white px-0 py-2 !focus:shadow-none border-[rgba(255,255,255,0.7)] border ${errors.contact && touched.contact ? 'border-red-500' : 'border-gray-300'
                                     } rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none`}
                             />
-                            <ErrorMessage name="phone" component="div" className="text-red-500 text-sm" />
+                            <ErrorMessage name="contact" component="div" className="text-red-500 text-sm" />
                         </div>
                     </div>
                     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
@@ -114,29 +129,30 @@ const PartnerWithUsForm = () => {
                     </div>
                     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
                         <div className='text-left'>
-                             <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Gender<span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Gender<span>*</span></label>
                             <Field
                                 as="select"
                                 name="gender"
-                                className={`w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 px-0 text-white !focus:shadow-none py-[9px] border-[rgba(255,255,255,0.7)] border ${errors.country && touched.country ? 'border-red-500' : 'border-gray-300'
-                                } rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none`}
-                        >
-                                {gender.map((gender) => {
-                                    return <option key={`gender-${gender.label}`} value={gender.value}>{gender.label}</option>
+                                className={`w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 px-0 text-white !focus:shadow-none py-2 border-[rgba(255,255,255,0.7)] border ${errors.gender && touched.gender ? 'border-red-500' : 'border-gray-300'
+                                    } rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none`}
+                            >
+                                <option value="">{t("form.genderOptions.default")}</option>
+                                {gender.map((gendr) => {
+                                    return <option key={`gender-${gendr.label}`} value={gendr.value}>
+                                        {t(`form.genderOptions.${gendr.label.toLowerCase()}`)}
+                                    </option>
                                 })}
                             </Field>
-                            {touched.gender && errors.gender && (
-                                <div className="text-red-500 text-sm">{errors.gender}</div>
-                            )}
+                            <ErrorMessage name="gender" component="div" className="text-red-500 text-sm" />
                         </div>
                         <div className='text-left'>
-                        <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Company<span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Company<span>*</span></label>
                             <Field
                                 type="text"
                                 name="company"
-                                className={`w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 px-0 text-white !focus:shadow-none py-2 border-[rgba(255,255,255,0.7)] border ${errors.country && touched.country ? 'border-red-500' : 'border-gray-300'
-                                } rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none`}
-                         />
+                                className={`w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 px-0 text-white !focus:shadow-none py-2 border-[rgba(255,255,255,0.7)] border 'border-gray-300'
+                                    } rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none`}
+                            />
                         </div>
                     </div>
                     <div className='text-left mb-4'>

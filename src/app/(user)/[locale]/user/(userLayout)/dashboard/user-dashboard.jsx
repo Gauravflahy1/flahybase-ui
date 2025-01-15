@@ -28,7 +28,6 @@ const UserDashboard = () => {
     const handleUploadComplete = () => setRefreshData(prev => !prev);
 
     return (
-
         <div>
             <Modal show={isOpenModal}>
                 <UserDownloadReport onClose={handleModalToggle} />
@@ -40,6 +39,7 @@ const UserDashboard = () => {
                 <Image
                     width={15}
                     height={15}
+                    alt="search report"
                     src="/images/search.svg" />
                 <input
                     type="text"

@@ -23,6 +23,7 @@ export default function UserDownloadReport({
     const [selectedFilter, setSelectedFilter] = useState(
         JSON.stringify(getCurrentWeekDates())
     );
+    const [isDownloading, setIsDownloading] = useState(false);
     const [pageSize, setPageSize] = useState(10);
     const [pageIndex, setPageIndex] = useState(1);
     const [totalRecords, setTotalRecords] = useState(0);
@@ -58,8 +59,9 @@ export default function UserDownloadReport({
         item?.file_name?.toLowerCase()?.includes(searchTerm.toLowerCase())
     );
     const handleDownload = async (path) => {
-        setLoading(true)
+        if (isDownloading) return
         try {
+            setIsDownloading(true)
             const response = await downloadWrapper(
                 `${downloadApi.downloadReport}/${path.id}`
             );
@@ -72,8 +74,8 @@ export default function UserDownloadReport({
                 error.message || `${responseTranslation("error.failedDownloadReport")}`
             );
         }
-        finally{
-            setLoading(false)
+        finally {
+            setIsDownloading(false)
         }
     };
 
@@ -92,8 +94,9 @@ export default function UserDownloadReport({
                             <div>
                                 {report.file_name}
                             </div>
-                            <div
-                                className="bg-[#2CAEA6] p-2 rounded-lg cursor-pointer"
+                            <button
+                                disabled={isDownloading}
+                                className={`bg-[#2CAEA6] p-2 rounded-lg ${isDownloading ? 'cursor-not-allowed' : 'cursor-pointer'}`}
                                 onClick={() => handleDownload(report)}
                             >
                                 <Image
@@ -102,7 +105,7 @@ export default function UserDownloadReport({
                                     src='/images/user-download-icon.svg'
                                     alt='Download Report'
                                 />
-                            </div>
+                            </button>
                         </div>
                     })}
                 </div>
