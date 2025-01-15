@@ -390,6 +390,10 @@ body {
   text-align: left;
 }
 
+.image-shadow{
+  box-shadow: 0 0 10px 5px rgb(0, 0, 0, 0.1);
+}
+
 @keyframes animName {
   0%{
      transform: rotate(0deg);
@@ -608,6 +612,9 @@ body {
     overflow-x: scroll;
     white-space: nowrap;
   }
+  .tabs-mobile-width{
+    width: 60%;
+  }
 }
 
 @media (max-width: 768px) {
@@ -695,6 +702,9 @@ body {
   }
   .mobile-width{
     width: 40% !important;
+  }
+  .tabs-mobile-width{
+    width: 100%;
   }
 }
 

@@ -12,7 +12,7 @@ export default function ReachOut() {
                 <div className="tabs flex relative z-40">
                     <div className="grid grid-cols-12">
                         <div className="xl:col-span-4 col-span-12">
-                            <div className="flex gap-3 p-[7px] rounded-[10px] bg-white mb-6">
+                            <div className="flex gap-3 p-[7px] rounded-[10px] bg-white mb-6 tabs-mobile-width">
                                 <button
                                     className={`px-4 py-2 text-sm font-medium grow rounded-md ${activeTab === "Reach Out to Us"
                                         ? "bg-teal-600 text-white"
@@ -54,6 +54,7 @@ export default function ReachOut() {
                 <Image
                     width={300}
                     height={300}
+                    alt='flayrecovery reach out'
                     src='/images/footer-img-1.svg'
                 />
             </div>
@@ -61,6 +62,7 @@ export default function ReachOut() {
                 <Image
                     width={150}
                     height={150}
+                    alt='flayrecovery reach out'
                     src='/images/footer-img-2.svg'
                 />
             </div>

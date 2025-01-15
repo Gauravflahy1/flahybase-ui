@@ -5,18 +5,25 @@ const Explorereport = () => {
     return (
         <section className='bg-[#FDAF8238] py-[50px]'>
             <div className="container mx-auto">
-                 <h2 className='text-dark2 text-35 font-medium leading-10 text-center pb-8'>
-                     The FlahyRecovery™ Process Step By Step
+                 <h2 className='text-dark2 lg:text-35 text-25 font-medium leading-10 lg:text-center text-left pb-8'>
+                     The FlahyRecovery™ Report And It's Sections
                 </h2>
-                <div className="grid lg:grid-cols-2 grid-cols-1 gap-y-8">
+                <div className="grid lg:grid-cols-2 grid-cols-1 lg:gap-y-8 gap-y-6">
                     <div
                         className=""
                     >
                         <Image
                             width={676}
                             height={100}
-                            className='w-full'  
-                            src="/images/report-1.svg" alt="" />
+                            alt='flayrecovery tm report'
+                            className='w-full lg:block hidden'  
+                            src="/images/flayrecovery-report-1.svg"/>
+                        <Image
+                            width={676}
+                            height={100}
+                            alt='flayrecovery tm report'
+                            className='w-full lg:hidden block'  
+                            src="/images/flayrecovery-report-mob-1.svg" />
                     </div>
                     <div
                         className=""
@@ -24,8 +31,16 @@ const Explorereport = () => {
                         <Image
                             width={676}
                             height={100}
-                            className='w-full'  
-                            src="/images/report-2.svg" alt="" />
+                            alt='flayrecovery tm report'
+                            className='w-full lg:block hidden'  
+                            src="/images/flayrecovery-report-2.svg" />
+
+                        <Image
+                            width={676}
+                            height={100}
+                            alt='flayrecovery tm report'
+                            className='w-full lg:hidden block'  
+                            src="/images/flayrecovery-report-mob-2.svg" />
                     </div>
                     <div
                         className=""
@@ -33,8 +48,15 @@ const Explorereport = () => {
                         <Image
                             width={676}
                             height={100}
-                            className='w-full'  
-                            src="/images/report-3.svg" alt="" />
+                            alt='flayrecovery tm report'
+                            className='w-full lg:block hidden'  
+                            src="/images/flayrecovery-report-3.svg"/>
+                        <Image
+                            width={676}
+                            height={100}
+                            alt='flayrecovery tm report'
+                            className='w-full lg:hidden block'  
+                            src="/images/flayrecovery-report-mob-3.svg"/>
                     </div>
                     <div
                         className=""
@@ -42,8 +64,15 @@ const Explorereport = () => {
                         <Image
                             width={676}
                             height={100}
-                            className='w-full'  
-                            src="/images/report-4.svg" alt="" />
+                            alt='flayrecovery tm report'
+                            className='w-full lg:block hidden'  
+                            src="/images/flayrecovery-report-4.svg" />
+                        <Image
+                            width={676}
+                            height={100}
+                            alt='flayrecovery tm report'
+                            className='w-full lg:hidden block'  
+                            src="/images/flayrecovery-report-mob-4.svg" />
                     </div>
                 </div>
             </div>
