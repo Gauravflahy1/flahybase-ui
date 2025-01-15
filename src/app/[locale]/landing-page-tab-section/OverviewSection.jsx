@@ -1,8 +1,7 @@
 import Image from 'next/image'
 import React from 'react'
-import { cellTypes, getOverviewImmuneStates } from '../data'
+import { getOverviewImmuneStates } from '../data'
 import VideoStepPlayer from './VideoPlayerSection'
-import ListItem from '@/components/shared/components/ListItems'
 import ImmuneStatesCards from './ImmuneStatesCard'
 
 const Overview = () => {
@@ -57,23 +56,23 @@ const Overview = () => {
                                     alt='Add Report'
                                 />
                                 <h3 className='text-xl font-medium text-left'>
-                                FlahyRecoverys Innovative  <br />Tumor Assessment
+                                    FlahyRecoverys Innovative  <br />Tumor Assessment
                                 </h3>
                             </div>
                             <p className='text-base text-left mb-1 text-[#425563] font-light'>
-                            FlahyRecovery™ utilizes a statisitcal algorithm to assess the expression of a comprehensive gene panel of genes involved in immune system functioning and tumor response. This results in an accurate assessment of the whether the tumor is hot, intermediate, or cold, from the immunological standpoint.
+                                FlahyRecovery™ utilizes a statisitcal algorithm to assess the expression of a comprehensive gene panel of genes involved in immune system functioning and tumor response. This results in an accurate assessment of the whether the tumor is hot, intermediate, or cold, from the immunological standpoint.
                             </p>
                         </div>
                     </div>
                 </div>
             </section>
-            
+
             {/* Immune States of the TME */}
 
             <section className='bg-[#F6F6F2] py-4 lg:py-12'>
                 <div className="container">
                     <h2 className='text-dark2 text-35 font-medium leading-10 text-left pb-7'>
-                    Immune States of the TME
+                        Immune States of the TME
                     </h2>
                     <div className='flex flex-row justify-between  lg:max-w-[549px] bg-white rounded-lg lg:p-5 p-[10px] border-dashed border-2 gap-4 border-[#E6EDF2] mb-3 lg:min-w-[550px] w-[100%] immune-top-list'>
                         <div className='lg:w-[35%] saprator-line relative'>
@@ -145,7 +144,7 @@ const Overview = () => {
                     <div className='flex relative lg:gap-0 gap-6 flex-wrap lg:h-[450px] h-auto immune-state-cards'>
                         {immuneStates.map((section, index) => (
                             <ImmuneStatesCards
-                                key={index}
+                            key={`immune-state-cards-${index}`}
                                 heading={section.heading}
                                 content={section.content}
                                 imageSrc={section.imageSrc}

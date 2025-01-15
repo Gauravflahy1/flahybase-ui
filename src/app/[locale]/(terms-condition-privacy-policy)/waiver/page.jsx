@@ -24,7 +24,7 @@ const WaiverPage = () => {
         <div className="text-base space-y-2">
           <ul className="list-decimal pl-6 text-gray-700 space-y-2">
             {waiverDisclaimers.map((disclaimer, index) => (
-              <li key={index}>{disclaimer}</li>
+              <li key={`waiver-${index}`}>{disclaimer}</li>
             ))}
           </ul>
         </div>

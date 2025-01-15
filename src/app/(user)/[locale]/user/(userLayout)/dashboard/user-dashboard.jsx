@@ -33,7 +33,7 @@ const UserDashboard = () => {
             <Modal show={isOpenModal}>
                 <UserDownloadReport onClose={handleModalToggle} />
             </Modal>
-            <h1 className="text-xl pb-5 font-semibold">
+            <h1 className="text-center text-xl pb-5 font-semibold">
                 {t("patientModule.welcome")}
             </h1>
             <div class="mx-auto pl-4 flex items-center text-[#6C7074] bg-[#F7F9FB] p-2 w-full  max-w-[687px] max-h-[49px] shadow-sm rounded-3xl">
