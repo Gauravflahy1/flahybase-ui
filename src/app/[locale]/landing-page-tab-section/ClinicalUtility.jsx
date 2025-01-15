@@ -1,10 +1,9 @@
 import React from 'react'
-import { getOverviewImmuneStates } from '../data'
+import { clinicalUtilityStates, getOverviewImmuneStates } from '../data'
 import Image from 'next/image'
 import ListItem from '@/components/shared/components/ListItems'
 
 const ClinicalUtility = () => {
-    const immuneStates = getOverviewImmuneStates(false)
     const content = ['A specificity exceeding 70% across all three subtypes: EI/MI/SI.', 'A sensitivity exceeding 70% across all three subtypes: EI/MI/SI.']
 
     const cancerTypes = [
@@ -66,9 +65,9 @@ const ClinicalUtility = () => {
                         Summary Descriptions on Clinical Utility of FlahyRecovery™ Subtype Results 
                     </h2>
                     <div className='subtype-result lg:mb-0 mb-7'>
-                        {immuneStates.map((item, index) => {
+                        {clinicalUtilityStates.map((item, index) => {
                             return <div key={`${item.heading}-${index}`} className='grid grid-cols-12 lg:mb-10 mb-5 lg:mt-8 mt-4 elevated-grid gap-[10px]'>
-                                <div className='lg:col-span-6 col-span-12 lg:p-10 p-4 flex items-center justify-center bg-[#FD8C58] lg:rounded-[80px] rounded-[40px] modern-order-1'>
+                                <div style={{backgroundColor: item.bgColor}} className='lg:col-span-6 col-span-12 lg:p-10 p-4 flex items-center justify-center lg:rounded-[80px] rounded-[40px] modern-order-1'>
                                     <Image
                                         width={329}
                                         height={348}

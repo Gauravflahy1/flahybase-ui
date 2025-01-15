@@ -17,15 +17,14 @@ const ReachOutForm = () => {
             .max(50)
             .matches(noSpacesRegex, t("validation.invalid.lastName"))
             .required(t("validation.lastName")),
-        email: Yup.string()
-            .email(t("validation.email.invalid"))
-            .required(t("validation.email.required")),
-        gender: Yup.string().required(t("validation.gender")),
+        email: Yup.string(),
+        gender: Yup.string(),
         contact: Yup.string()
             .matches(/^\d{10}$/, t("validation.contact.valid"))
             .required(t("validation.contact.required")),
         zipCode: Yup.string(),
         country: Yup.string(),
+        comments: Yup.string(),
     });
 
     return (
@@ -34,7 +33,7 @@ const ReachOutForm = () => {
                 first_name: '',
                 last_name: '',
                 email: '',
-                phone: '',
+                contact: '',
                 zipCode: '',
                 country: '',
                 comments: '',
@@ -71,7 +70,7 @@ const ReachOutForm = () => {
                     </div>
                     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Email Address<span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Email Address</label>
                             <Field
                                 name="email"
                                 type="email"
@@ -81,19 +80,19 @@ const ReachOutForm = () => {
                             <ErrorMessage name="email" component="div" className="text-red-500 text-sm" />
                         </div>
                         <div className='text-left mb-4'>
-                             <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Phone<span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Phone<span>*</span></label>
                             <Field
-                                name="phone"
+                                name="contact"
                                 type="tel"
-                                className={`w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 text-white px-0 py-2 !focus:shadow-none border-[rgba(255,255,255,0.7)] border ${errors.phone && touched.phone ? 'border-red-500' : 'border-gray-300'
+                                className={`w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 text-white px-0 py-2 !focus:shadow-none border-[rgba(255,255,255,0.7)] border ${errors.contact && touched.contact ? 'border-red-500' : 'border-gray-300'
                                     } rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none`}
                             />
-                            <ErrorMessage name="phone" component="div" className="text-red-500 text-sm" />
+                            <ErrorMessage name="contact" component="div" className="text-red-500 text-sm" />
                         </div>
                     </div>
                     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Zip Code<span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Zip Code</label>
                             <Field
                                 name="zipCode"
                                 type="text"
@@ -103,7 +102,7 @@ const ReachOutForm = () => {
                             <ErrorMessage name="zipCode" component="div" className="text-red-500 text-sm" />
                         </div>
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Country<span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Country</label>
                             <Field
                                 name="country"
                                 as="select"
@@ -119,7 +118,7 @@ const ReachOutForm = () => {
                         </div>
                     </div>
                     <div className='text-left mb-4'>
-                        <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Comments<span>*</span></label>
+                        <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Comments</label>
                         <Field
                             name="comments"
                             as="textarea"
