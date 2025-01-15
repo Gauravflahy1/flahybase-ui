@@ -18,35 +18,40 @@ const VideoStepPlayer = () => {
     };
 
     return (
-        <div className="flex flex-col items-center bg-[#FDAF8238] p-8 min-h-screen">
-            <p className="pb-6">
-                The FlahyRecovery™ Process Step By Step
-            </p>
-            <div className="flex space-x-4 mb-6">
-                {steps.map((step, index) => (
-                    <div
-                        key={step.id}
-                        className={`flex items-center justify-center w-12 h-12 rounded-full 
-              ${index <= currentStep ? "bg-green-500 text-white" : "bg-gray-200 text-gray-500"}
-              font-bold transition duration-300`}
-                    >
-                        {step.label}
-                    </div>
-                ))}
-            </div>
+        <div className="bg-[#FDAF8238] py-[50px] min-h-screen">
+            <div className="container mx-auto">
+                <h2 className='text-dark2 text-35 font-medium leading-10 text-center pb-8'>
+                     The FlahyRecovery™ Process Step By Step
+                </h2>
+                <div className="flex mb-7 justify-between timer-step pl-[22px] mobile-tabs">
+                    {steps.map((step, index) => (
+                        <div
+                            key={step.id}
+                            className={`flex items-center justify-center timer-content grow  video-tab-mob  py-4 xl:px-10 relative
+                ${index <= currentStep ? "bg-[#2CAEA6] text-white" : "bg-white text-gray-500"}
+                font-medium transition duration-300`}
+                        >
+                            {step.label}
+                            <div className="absolute top-0 left-[-22px] flex justify-center items-center w-[56px] h-[56px] rounded-full bg-white border-[3px] border-[#F0F4F7]">
+                                <p className="text-[#525E6F] font-semibold text-xl">01</p>
+                            </div>
+                        </div>
+                    ))}
+                </div>
 
-            {/* Video Player */}
-            <div className="w-full max-w-lg">
-                <video
-                    ref={videoRef}
-                    src={steps[currentStep].video}
-                    // controls
-                    autoPlay
-                    muted
-                    onEnded={handleVideoEnd}
-                    className="w-full rounded-lg shadow-lg"
-                />
-                The FlahyRecovery™ process begins with obtaining a very small sample of the preserved tumour biopsy or surgically removed tumour tissue.
+                {/* Video Player */}
+                <div className="w-full xl:px-20 xl:py-10  bg-[#fff] rounded-xl">
+                    <video
+                        ref={videoRef}
+                        src={steps[currentStep].video}
+                        // controls
+                        autoPlay
+                        muted
+                        onEnded={handleVideoEnd}
+                        className="w-full rounded-lg shadow-lg"
+                    />
+                    <p className="text-[#425563] text-lg mt-5 text-left">The FlahyRecovery™ process begins with obtaining a very small sample of the preserved tumour biopsy or surgically removed tumour tissue.</p>
+                </div>
             </div>
         </div>
     );

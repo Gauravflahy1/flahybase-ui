@@ -2,18 +2,16 @@ import React from 'react';
 
 const ListItem = ({ items, dotColor, dotSize }) => {
   return (
-    <ul className="space-y-2">
+    <ul className="space-y-2 mt-3 ">
       {items.map((item, index) => (
-        <li key={index} className="flex items-center space-x-2">
+        <li key={index} className="flex items-baseline gap-3">
           <span
-            className="rounded-full"
+            className="rounded-full !min-w-[10px] h-[10px]"
             style={{
               backgroundColor: dotColor,
-              width: dotSize,
-              height: dotSize,
             }}
           ></span>
-          <span>{item}</span>
+          <span className='text-left text-[#425563] text-[15px]'>{item}</span>
         </li>
       ))}
     </ul>
