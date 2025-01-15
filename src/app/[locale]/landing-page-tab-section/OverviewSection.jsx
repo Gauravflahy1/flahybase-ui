@@ -5,7 +5,6 @@ import VideoStepPlayer from './VideoPlayerSection'
 import ImmuneStatesCards from './ImmuneStatesCard'
 
 const Overview = () => {
-    const content =["1",'2']
 
     const immuneStates = getOverviewImmuneStates(true);
     return (
