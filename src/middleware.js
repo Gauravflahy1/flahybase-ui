@@ -102,5 +102,6 @@ export const config = {
     "/auth/otp-verify",
     "/terms-condition",
     "/privacy-policy",
+    "/waiver",
   ],
 };
