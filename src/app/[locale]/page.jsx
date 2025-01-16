@@ -75,7 +75,7 @@ const LandingPage = () => {
 
                 <div className='inner-content'>
                     <div className='tabs bg-lightGreen'>
-                        <Tabs tabs={landingPageTabs} isOrderText={true} scrollTo={scrollToReachOutForm} />
+                        {isClient && <Tabs tabs={landingPageTabs} isOrderText={true} scrollTo={scrollToReachOutForm} />}
                     </div>
                     <div ref={reachOutFormRef}>
                         <ReachOutForm />
