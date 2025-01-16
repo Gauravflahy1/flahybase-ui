@@ -12,6 +12,12 @@ import Tabs from '@/components/shared/components/Tabs';
 import { footerItems, landingPageTabs } from './landing-page-tab-section/data';
 
 const LandingPage = () => {
+    const [isClient, setIsClient] = useState(false)
+ 
+  useEffect(() => {
+    setIsClient(true)
+  }, [])
+  
     const reachOutFormRef = useRef(null);
     const t = useTranslations("landingPage");
     const currentYear = new Date().getFullYear();
@@ -27,9 +33,8 @@ const LandingPage = () => {
     };
 
     return (
-        <>
             <div className="landing-page">
-                <header className="header">
+               {isClient && <header className="header">
                     <div className='container flex flex-nowrap justify-between'>
                         <div style={{ display: "flex", alignItems: "center" }} className="logo">
                             <img src="/images/logo-icon.svg" alt="FlahyRecovery" />
@@ -37,7 +42,7 @@ const LandingPage = () => {
                         </div>
                         <ProfileMenuLandingPage onLogout={handleLogout} />
                     </div>
-                </header>
+                </header>}
                 <div className='top-banner'>
                     <HomeEffect />
                     <div className="content">
@@ -103,7 +108,6 @@ const LandingPage = () => {
                     </div>
                 </div>
             </div>
-        </>
     );
 };
 
