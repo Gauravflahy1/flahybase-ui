@@ -31,7 +31,7 @@ const ClinicalUtility = () => {
                     
                     <div className="grid lg:grid-cols-2 grid-cols-1 lg:gap-10 gap-5 mt-8">
                         <div className='flex gap-4 items-center '>
-                            <div className='flex flex-col justify-between lg:gap-20 md:gap-10 gap-5'>
+                            <div className='flex flex-col justify-between md:gap-20 gap-5'>
                                 <p className='text-left lg:text-lg text-sm text-[#425563]'>Focusing on the RNA is key to digitizing gene expression. RNA is the instruction set for protein synthesis.</p>
                                 <p className='text-left lg:text-lg text-sm text-[#425563]'>Targeting specific RNA Transcripts linked to the FlahyRecovery Gene Panel improves digitization robustness and use of FFPE.</p>
                             </div>
@@ -51,7 +51,7 @@ const ClinicalUtility = () => {
                                 alt='flahyrecovery leverage'
                                 src='/images/flahy-leverage-2.svg'
                             />
-                            <div className='flex flex-col justify-between lg:gap-20 md:gap-10 gap-5'>
+                            <div className='flex flex-col justify-between md:gap-20 gap-5'>
                                 <p className='text-left lg:text-lg text-sm  text-[#425563]'>Focusing on the RNA is key to digitizing gene expression. RNA is the instruction set for protein synthesis.</p>
                                 <p className='text-left lg:text-lg text-sm text-[#425563]'>Targeting specific RNA Transcripts linked to the FlahyRecovery Gene Panel improves digitization robustness and use of FFPE.</p>
                             </div>
@@ -66,7 +66,7 @@ const ClinicalUtility = () => {
                     </h2>
                     <div className='subtype-result lg:mb-0 mb-7'>
                         {clinicalUtilityStates.map((item, index) => {
-                            return <div key={`${item.heading}-${index}`} className='grid grid-cols-12 lg:mb-10 mb-5 lg:mt-8 mt-4 elevated-grid gap-[10px]'>
+                            return <div key={`${item.heading}-${index}`} className='grid grid-cols-12 lg:mb-10 mb-6 lg:mt-8 mt-4 elevated-grid gap-[10px]'>
                                 <div style={{backgroundColor: item.bgColor}} className='lg:col-span-6 col-span-12 lg:p-10 p-4 flex items-center justify-center lg:rounded-[80px] rounded-[40px] modern-order-1'>
                                     <Image
                                         width={329}
@@ -122,6 +122,34 @@ const ClinicalUtility = () => {
                         <div>
                             <p className='text-left text-[#2D394B] lg:text-35 text-25 mb-5 font-medium'>The FlahyRecovery test has:</p>
                             <ListItem dotColor={"#2CAEA6"} items={content} dotSize={10} />
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section className='bg-[#F0F4F7] lg:py-[50px] py-[30px]'> 
+                <div className="container">
+                    <div className='lg:max-w-[75%] max-w-[100%] mx-auto'>
+                        <div className='lg:px-5 px-[13px] lg:py-3 py-2 bg-[#2caea536] rounded-[5px] mx-auto w-fit mb-[15px]'>
+                            <Image 
+                                width={50}
+                                height={63}
+                                className='w-full file-icon-image'
+                                alt='FlahyRecovery icon file'
+                                src='/images/flahyfile-icon.svg'
+                            />
+                        </div>
+                        <h2 className='text-dark2 lg:text-35 text-25 font-medium'>
+                        Understand How FlahyRecovery Works in Detail
+                        </h2>
+                        <div className='flex lg:flex-nowrap flex-wrap items-center lg:gap-24 gap-[25px] lg:mt-[25px] mt-[18px] lg:mb-[20px]'>
+                            <div className='text-left text-lg'>
+                                <p>The FlahyRecovery™ Immune Subtyping Assay Paper with Analytical Validation</p>
+                                <button className="register-button flex gap-[10px] !mt-3"><span><Image width={22} height={20} src='/images/download-icon-new.svg' /></span>Download analytic validation</button>
+                            </div>
+                            <div className='text-left text-lg'>
+                                <p>FlahyRecovery™ Instructions For Use</p>
+                                <button className="register-button flex gap-[10px] !mt-3"><span><Image width={22} height={20} src='/images/download-icon-new.svg' /></span>Download publication</button>
+                            </div>
                         </div>
                     </div>
                 </div>
