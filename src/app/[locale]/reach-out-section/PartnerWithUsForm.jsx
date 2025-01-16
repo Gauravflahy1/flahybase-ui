@@ -24,7 +24,7 @@ const PartnerWithUsForm = () => {
         contact: Yup.string()
             .matches(/^\d{10}$/, validationT("validation.contact.valid"))
             .required(validationT("validation.contact.required")),
-        zipCode: Yup.string(),
+        zipCode: Yup.string().min(6),
         country: Yup.string(),
         company: Yup.string(),
         comments: Yup.string(),

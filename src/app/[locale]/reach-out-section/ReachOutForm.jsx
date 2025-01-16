@@ -22,7 +22,7 @@ const ReachOutForm = () => {
         contact: Yup.string()
             .matches(/^\d{10}$/, t("validation.contact.valid"))
             .required(t("validation.contact.required")),
-        zipCode: Yup.string(),
+        zipCode: Yup.string().min(6),
         country: Yup.string(),
         comments: Yup.string(),
     });
