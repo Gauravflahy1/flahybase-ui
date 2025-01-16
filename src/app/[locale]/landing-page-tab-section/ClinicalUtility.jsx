@@ -121,7 +121,7 @@ const ClinicalUtility = () => {
                         />
                         <div>
                             <p className='text-left text-[#2D394B] lg:text-35 text-25 mb-5 font-medium'>The FlahyRecovery test has:</p>
-                            <ListItem dotColor={"#2CAEA6"} items={content} dotSize={10} />
+                            <ListItem dotColor={"#2CAEA6"} items={content} dotSize={10} dotBgColor={"#2caea63d"} />
                         </div>
                     </div>
                 </div>
@@ -144,11 +144,11 @@ const ClinicalUtility = () => {
                         <div className='flex lg:flex-nowrap flex-wrap items-center lg:gap-24 gap-[25px] lg:mt-[25px] mt-[18px] lg:mb-[20px]'>
                             <div className='text-left text-lg'>
                                 <p>The FlahyRecovery™ Immune Subtyping Assay Paper with Analytical Validation</p>
-                                <button className="register-button flex gap-[10px] !mt-3"><span><Image width={22} height={20} src='/images/download-icon-new.svg' /></span>Download analytic validation</button>
+                                <button className="register-button flex gap-[10px] !mt-3"><span><Image width={22} height={20} src='/images/download-icon-new.svg' /></span>Coming Soon</button>
                             </div>
                             <div className='text-left text-lg'>
                                 <p>FlahyRecovery™ Instructions For Use</p>
-                                <button className="register-button flex gap-[10px] !mt-3"><span><Image width={22} height={20} src='/images/download-icon-new.svg' /></span>Download publication</button>
+                                <button className="register-button flex gap-[10px] !mt-3"><span><Image width={22} height={20} src='/images/download-icon-new.svg' /></span>Download</button>
                             </div>
                         </div>
                     </div>

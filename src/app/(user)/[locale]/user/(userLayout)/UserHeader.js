@@ -12,6 +12,7 @@ import fetchWrapper from "@/api/fetchWrapper";
 import { notifications } from "@/api/apiRoutes";
 import Notification from "@/components/shared/Notification";
 import { localstorageKeys } from "@/utils/constants";
+import { publicRoutes } from "@/utils/routes";
 
 export default function UserHeader() {
   const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
@@ -58,7 +59,7 @@ export default function UserHeader() {
   }, []);
 
   const handleRouting = () => {
-    router.push("/");
+    router.push(publicRoutes.baseRoute);
   };
 
   return (

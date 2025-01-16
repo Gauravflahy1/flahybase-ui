@@ -6,16 +6,16 @@ export const patientApiRoutes = {
   resetPassword: "/api/user/reset-password",
   createPassword: "/api/user/create-password",
   saveMissingFields: "/api/user/save-missing-details",
-  newUser:"/api/user/register-user",
+  newUser: "/api/user/register-user",
   sendOtp: "/api/auth/user/send-otp",
   verifyContact: "/api/auth/user/verify-contact",
   uploadReport: "/api/user/my-upload",
   downloadReports: "/api/report/download-report",
   reportList: "/api/report/report-list",
   report: "/api/report",
-  sendEmailOtp:"/api/auth/user/verify-email",
-  verifyEmailOtp:"/api/auth/user/verify-email-otp",
-  acceptTerms:"/api/user/accept-consent"
+  sendEmailOtp: "/api/auth/user/verify-email",
+  verifyEmailOtp: "/api/auth/user/verify-email-otp",
+  acceptTerms: "/api/user/accept-consent"
 };
 
 export const adminApiRoutes = {
@@ -23,7 +23,7 @@ export const adminApiRoutes = {
   allPartners: "/api/admin/all-partner",
   allPatients: "/api/admin/all-patient",
   getRoles: "/api/admin/get-roles",
-  updateSample:"/api/admin/update-sample",
+  updateSample: "/api/admin/update-sample",
   createPartner: "/api/admin/create-partner",
   createPatient: "/api/admin/create-patient",
   downloadReport: "/api/report/download-report",
@@ -58,6 +58,10 @@ export const notifications = {
   readNotification: "/api/notifications/read",
 };
 
-export const labRoutes ={
+export const labRoutes = {
   updateTwoFA: "/api/user/update-two-fa"
+}
+
+export const landingPageRoutes = {
+  reachOut: "/show-interest"
 }

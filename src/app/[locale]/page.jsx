@@ -1,5 +1,5 @@
 "use client"
-import React, { useRef, useState } from 'react'; // <-- Make sure to import useState here
+import React, { useEffect, useRef, useState } from 'react'; // <-- Make sure to import useState here
 import "../landingPage.css";
 import HomeEffect from './HomeEffect';
 import { handleLogout } from "@/utils/functions/helperFunctions";
@@ -12,65 +12,12 @@ import Tabs from '@/components/shared/components/Tabs';
 import { footerItems, landingPageTabs } from './landing-page-tab-section/data';
 
 const LandingPage = () => {
-    const emailSectionRef = useRef();
-    const emailRef = useRef(null);
     const reachOutFormRef = useRef(null);
     const t = useTranslations("landingPage");
     const currentYear = new Date().getFullYear();
-    const [email, setEmail] = useState(""); // Track email input
-    const [loading, setLoading] = useState(false); // Track submission state
-    const [error, setError] = useState(""); // Track error message
-    const [success, setSuccess] = useState(""); // Track success message
-    // Email validation regex pattern
-    const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-
-    const handleRegisterClick = () => {
-        if (emailRef.current) {
-            emailRef.current.scrollIntoView({ behavior: "smooth" });
-            emailRef.current.focus();
-        }
-        if (emailSectionRef.current) {
-            emailSectionRef.current.classList.add("focussed");
-        }
-    };
-
-    const handleSubmit = async () => {
-        setError(""); // Clear any previous error
-        setSuccess(""); // Clear any previous success
-
-        // Validate email format
-        if (!email || !emailPattern.test(email)) {
-            setError(t("footer.errorMessage"));
-            return;
-        }
-
-        setLoading(true);
-
-        try {
-            const response = await fetch(
-                "https://api-flahyrecovery.lusites.xyz/show-interest",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify({ email }), // Sending email as JSON payload
-                }
-            );
-
-            if (response.ok) {
-                setSuccess(t("footer.successMessage"));
-                setEmail(""); // Clear the input after successful submission
-            } else {
-                const errorData = await response.json();
-                setError(errorData.message || t("footer.errorMessage"));
-            }
-        } catch (error) {
-            setError(t("footer.errorMessage"));
-        } finally {
-            setLoading(false);
-        }
-    };
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, []);
 
     // this function will scroll to reach out form if clicked on order the test button
     const scrollToReachOutForm = () => {
@@ -147,9 +94,6 @@ const LandingPage = () => {
                                     })}
                                 </ul>
                             </div>
-                            <div className=''>
-
-                            </div>
                         </div>
                     </footer>
                     <div className="footer-text">
@@ -158,7 +102,6 @@ const LandingPage = () => {
                         </p>
                     </div>
                 </div>
-
             </div>
         </>
     );

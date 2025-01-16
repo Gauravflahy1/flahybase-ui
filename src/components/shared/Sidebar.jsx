@@ -1,5 +1,6 @@
 "use client";
 import { useDeviceType } from "@/hooks/useDeviceType";
+import { publicRoutes } from "@/utils/routes";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -28,7 +29,7 @@ export default function Sidebar({ menuOptions, className, setClassName }) {
       className={`${className} admin-sidebar bg-[#fff] text-black p-6 min-h-screen`}
     >
       <span className="nav-logo-outer"> 
-        <Link href="/">
+        <Link href={publicRoutes.baseRoute}>
           <Image
             src="/images/flahybase-logo.svg"
             alt="Logo"

@@ -37,15 +37,12 @@ export default function ReachOut() {
                                 Order / Know more about FlahyRecovery
                             </h1>
                             <p className="text-white text-left text-md font-light mb-6">
-                                CConnect with us via submitting this form or call us at <span className="font-bold">+91 8288003902</span>  to know more. 
+                                Connect with us via submitting this form or call us at <span className="font-bold">+91 8288003902</span>  to know more.
                             </p>
                         </div>
                         <div className="xl-col-span-1"></div>
                         <div className="xl:col-span-7 col-span-12">
-                            {activeTab === "Reach Out to Us" ?
-                                <ReachOutForm />
-                                :
-                                <PartnerWithUsForm />}
+                            {activeTab === "Reach Out to Us" ? <ReachOutForm /> : <PartnerWithUsForm />}
                         </div>
                     </div>
                 </div>
