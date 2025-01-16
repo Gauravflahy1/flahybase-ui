@@ -109,7 +109,7 @@ const LandingPage = () => {
                                     </span>{" "}
                                     {t("content.description")}
                                 </p>
-                                <button onClick={handleRegisterClick} className="register-button">Register Interest</button>
+                                <button onClick={scrollToReachOutForm} className="register-button">{t("content.registerInterest")}</button>
                             </div>
 
                             <div className="image-section">
