@@ -1,7 +1,7 @@
 // components/Tabs.js
 import { useState } from 'react';
 
-const Tabs = ({ tabs, isOrderText = false }) => {
+const Tabs = ({ tabs, isOrderText = false, scrollTo }) => {
     const [activeTab, setActiveTab] = useState(0);
 
     return (
@@ -24,7 +24,7 @@ const Tabs = ({ tabs, isOrderText = false }) => {
                                 </button>
                             ))}
                         </div>
-                        {isOrderText && <button className='bg-textPrimary text-lg text-white rounded-md px-3 py-2 hover:bg-darkGreen'>
+                        {isOrderText && <button  onClick={scrollTo} className='bg-textPrimary text-lg text-white rounded-md px-3 py-2 hover:bg-darkGreen'>
                         Order the Test
                     </button>}
                 </div>

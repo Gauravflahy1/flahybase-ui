@@ -5,15 +5,16 @@ import HomeEffect from './HomeEffect';
 import { handleLogout } from "@/utils/functions/helperFunctions";
 import ProfileMenuLandingPage from "./ProfileMenuLandingPage";
 import { useTranslations } from "next-intl";
-import { toLowerCase } from "@/utils";
-import LandingPageTab from "./landing-page-tab-section/LandingPageTab";
 import ReachOutForm from "./reach-out-section/ReachOutSection";
 import Image from 'next/image';
 import Link from 'next/link';
+import Tabs from '@/components/shared/components/Tabs';
+import { footerItems, landingPageTabs } from './landing-page-tab-section/data';
 
 const LandingPage = () => {
     const emailSectionRef = useRef();
     const emailRef = useRef(null);
+    const reachOutFormRef = useRef(null);
     const t = useTranslations("landingPage");
     const currentYear = new Date().getFullYear();
     const [email, setEmail] = useState(""); // Track email input
@@ -71,12 +72,12 @@ const LandingPage = () => {
         }
     };
 
-    const footerItems = [
-        { label: 'Waiver', link: '/waiver' },
-        { label: 'Privacy Policy', link: '/privacy-policy' },
-        { label: 'Terms & Conditions', link: '/terms-condition' },
-        { label: 'Sitemap', link: '#' }
-    ];
+    // this function will scroll to reach out form if clicked on order the test button
+    const scrollToReachOutForm = () => {
+        if (reachOutFormRef.current) {
+            reachOutFormRef.current.scrollIntoView({ behavior: "smooth" });
+        }
+    };
 
     return (
         <>
@@ -93,7 +94,6 @@ const LandingPage = () => {
 
                 <div className='top-banner'>
                     <HomeEffect />
-
                     <div className="content">
                         <img className="circle-bg" src="/bg-circle.png" alt="FlahyRecovery" />
                         <div className="container top-section justify-between !px-0">
@@ -123,8 +123,12 @@ const LandingPage = () => {
                 </div>
 
                 <div className='inner-content'>
-                    <LandingPageTab />
-                    <ReachOutForm />
+                    <div className='tabs bg-lightGreen'>
+                        <Tabs tabs={landingPageTabs} isOrderText={true} scrollTo={scrollToReachOutForm} />
+                    </div>
+                    <div ref={reachOutFormRef}>
+                        <ReachOutForm />
+                    </div>
 
                     <footer className="footer !bg-[#2C3F4D] !py-0">
                         <div className="container flex justify-between items-center">
