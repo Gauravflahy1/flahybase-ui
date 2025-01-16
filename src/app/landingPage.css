@@ -157,7 +157,7 @@ body {
   background-color: #2caea6 !important;
   color: #fff;
   border: none;
-  padding: 15px;
+  padding: 10px 15px;
   font-size: 18px;
   font-weight: 500;
   line-height: 22px;
@@ -735,7 +735,7 @@ body {
     width: 40% !important;
   }
   .tabs-mobile-width{
-    width: 100%;
+    width: 85%;
   }
   .text-25{
     line-height: 30px;
@@ -755,6 +755,10 @@ body {
   .register-button:hover {
     padding: 12px;
     font-size: 16px;
+  }
+  .file-icon-image{
+    width: 38px;
+    height: 48px;
   }
 }
 

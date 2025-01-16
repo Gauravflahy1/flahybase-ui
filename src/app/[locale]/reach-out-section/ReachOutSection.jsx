@@ -14,7 +14,7 @@ export default function ReachOut() {
                         <div className="xl:col-span-4 col-span-12">
                             <div className="flex gap-3 p-[7px] rounded-[10px] bg-white mb-6 tabs-mobile-width">
                                 <button
-                                    className={`px-4 py-2 text-sm font-medium grow rounded-md ${activeTab === "Reach Out to Us"
+                                    className={`md:px-4 px-2 py-2  md:text-sm text-[12px] font-medium grow rounded-md ${activeTab === "Reach Out to Us"
                                         ? "bg-teal-600 text-white"
                                         : "bg-teal-200 text-teal-700"
                                         }`}
@@ -23,7 +23,7 @@ export default function ReachOut() {
                                     Reach Out to Us
                                 </button>
                                 <button
-                                    className={`px-4 py-2 text-sm font-medium grow rounded-md ${activeTab === "Partner With Us"
+                                    className={`md:px-4 px-2 py-2 md:text-sm text-[12px] font-medium grow rounded-md ${activeTab === "Partner With Us"
                                         ? "bg-teal-600 text-white"
                                         : "bg-teal-200 text-teal-700"
                                         }`}
