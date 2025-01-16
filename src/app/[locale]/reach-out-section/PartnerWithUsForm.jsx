@@ -52,7 +52,7 @@ const PartnerWithUsForm = () => {
             validationSchema={validationSchema}
             onSubmit={handleSubmit}
         >
-            {({ setFieldValue, values, errors, touched }) => (
+            {({ errors, touched }) => (
                 <Form className="space-y-4 reachout-form">
                     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
                         <div className='text-left mb-4'>

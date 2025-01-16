@@ -1,5 +1,4 @@
 "use client";
-
 import fetchWrapper from "@/api/fetchWrapper";
 import Modal from "@/ui/modals/Modal";
 import TableComponent from "@/utils/Table";
