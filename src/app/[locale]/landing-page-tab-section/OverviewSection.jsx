@@ -56,7 +56,7 @@ const Overview = () => {
                                     alt='Add Report'
                                 />
                                 <h3 className='lg:text-xl text-lg font-medium text-left'>
-                                FlahyRecoverys Innovative  <br />Tumor Assessment
+                                    FlahyRecoverys Innovative  <br />Tumor Assessment
                                 </h3>
                             </div>
                             <p className='text-base text-left mb-1 text-[#425563] font-light'>
@@ -72,7 +72,7 @@ const Overview = () => {
             <section className='bg-[#F6F6F2] py-4 lg:py-12'>
                 <div className="container">
                     <h2 className='text-dark2 lg:text-35 text-25 font-medium leading-10 text-left pb-7'>
-                    Immune States of the TME
+                        Immune States of the TME
                     </h2>
                     <div className='flex flex-row justify-between  lg:max-w-[549px] bg-white rounded-lg lg:p-5 p-[10px] border-dashed border-2 gap-4 border-[#E6EDF2] mb-3 lg:min-w-[550px] w-[100%] immune-top-list'>
                         <div className='lg:w-[35%] saprator-line relative'>
@@ -144,11 +144,12 @@ const Overview = () => {
                     <div className='flex relative lg:gap-0 gap-5 flex-wrap lg:h-[450px] h-auto immune-state-cards'>
                         {immuneStates.map((section, index) => (
                             <ImmuneStatesCards
-                            key={`immune-state-cards-${index}`}
+                                key={`immune-state-cards-${index}`}
                                 heading={section.heading}
                                 content={section.content}
                                 imageSrc={section.imageSrc}
                                 color={section.color}
+                                bgColor={section.bgColor}
                             />
                         ))}
                     </div>

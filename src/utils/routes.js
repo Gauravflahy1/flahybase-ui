@@ -32,6 +32,9 @@ export const labRoutes = {
 };
 
 export const publicRoutes = {
+  baseRoute: "/",
   terms: "/terms-condition",
   privacy: "/privacy-policy",
+  wavier: "/waiver",
+  sitemap: "/sitemap",
 };

@@ -15,6 +15,7 @@ export default function UserDownloadReport({
     onClose,
 }) {
     const responseTranslation = useTranslations("responses");
+    const t = useTranslations("");
     const downloadT = useTranslations("patientModule");
 
     //local states
@@ -82,6 +83,15 @@ export default function UserDownloadReport({
 
     return (
         <div className="text-black fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center p-4">
+            {isDownloading && (
+                <div
+                    className={`bg-[#F9FAFC] text-black p-4 fixed top-14 right-5 m-4 z-50 rounded-lg shadow-lg flex items-center gap-2 transition-all duration-300 ease-in-out`}
+                >
+                    <div>
+                        {t("LAB.LAB_DASHBOARD.downloadingReport")}
+                    </div>
+                </div>
+            )}
             <div className="bg-white rounded-lg w-full max-w-3xl p-6 shadow-lg max-h-[80vh] md:max-h-[90vh] overflow-y-auto">
                 {/* Header */}
                 <div className="flex justify-between items-center border-b border-[#F3F3F3] pb-4">

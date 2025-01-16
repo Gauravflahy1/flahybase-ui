@@ -1,13 +1,13 @@
 import React from 'react';
 
-const ListItem = ({ items, dotColor, dotSize }) => {
+const ListItem = ({ items, dotColor, dotBgColor }) => {
   return (
     <ul className="space-y-2 mt-3 ">
       {items.map((item, index) => (
         <li key={index} className="flex items-baseline gap-3">
           <span className='relative rounded-full lg:!min-w-[18px] lg:h-[18px] !min-w-[10px] h-[10px] z-10'
             style={{
-              backgroundColor: '#fd8c5870', 
+              backgroundColor: dotBgColor ?? '#fd8c5870', 
             }}
           >
             <span

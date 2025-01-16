@@ -1,9 +1,16 @@
 // components/Tabs.js
-import { useState } from 'react';
+import { getCookieInClient, setCookieInClient } from '@/utils/functions/getCookieInClient';
+import { useEffect, useState } from 'react';
 
 const Tabs = ({ tabs, isOrderText = false, scrollTo }) => {
-    const [activeTab, setActiveTab] = useState(0);
+    // On refresh the tab will remain selected whch was selected earlier
+    const [activeTab, setActiveTab] = useState(() => {
+        return Number(getCookieInClient('activeTab')) || 0;
+    });
 
+    useEffect(() => {
+        setCookieInClient('activeTab', activeTab);
+    }, [activeTab]);
     return (
         <div className="w-full">
             {/* Tab Headers */}

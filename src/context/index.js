@@ -1,4 +1,5 @@
 'use client'
+
 const { createContext, useState, useContext, useEffect } = require("react");
 import AOS from 'aos';
 import 'aos/dist/aos.css';
