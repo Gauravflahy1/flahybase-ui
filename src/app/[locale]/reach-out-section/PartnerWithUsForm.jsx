@@ -27,7 +27,7 @@ const PartnerWithUsForm = () => {
         zipCode: Yup.string().min(6),
         country: Yup.string(),
         company: Yup.string(),
-        comments: Yup.string(),
+        comments: Yup.string().max(250),
     });
 
     const initialValues = {

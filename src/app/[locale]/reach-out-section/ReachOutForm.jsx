@@ -24,7 +24,7 @@ const ReachOutForm = () => {
             .required(t("validation.contact.required")),
         zipCode: Yup.string().min(6),
         country: Yup.string(),
-        comments: Yup.string(),
+        comments: Yup.string().max(250),
     });
 
     return (
