@@ -13,7 +13,7 @@ body {
   background-position: center;
   background-repeat: no-repeat;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: hidden !important;
 }
 
 .container {
@@ -429,13 +429,13 @@ body {
 }
 @media (min-width: 1024px){
   .immune-state-cards div:nth-child(1) {
-    top: 30%;
+    top: 37%;
     left: 0;
     z-index: 15;
   }
   
   .immune-state-cards div:nth-child(2) {
-    top: 0;
+    top: 7%;
     left: 50%;
     transform: translateX(-50%);
     z-index: 10;
@@ -751,7 +751,11 @@ body {
   .leverage-img-mob{
     width: 175px;
   }
-  
+  .register-button,
+  .register-button:hover {
+    padding: 12px;
+    font-size: 16px;
+  }
 }
 
 @media (max-width: 480px) {

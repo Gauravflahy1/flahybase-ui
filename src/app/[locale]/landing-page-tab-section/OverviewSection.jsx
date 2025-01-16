@@ -103,7 +103,7 @@ const Overview = () => {
                                     src='/images/natural-killer.svg'
                                     alt='Add Report'
                                 />
-                                <p className='text-[13px] font-medium text-left mobile-view-natural'>Natural Killer (NK)</p>
+                                <p className='text-[13px] font-medium text-left mobile-view-natural lg:whitespace-nowrap whitespace-normal'>Natural Killer (NK)</p>
                             </div>
                             <div className='flex items-center lg:gap-3 gap-1'>
                                 <Image
@@ -141,7 +141,7 @@ const Overview = () => {
                         })} */}
                     </div>
 
-                    <div className='flex relative lg:gap-0 gap-6 flex-wrap lg:h-[450px] h-auto immune-state-cards'>
+                    <div className='flex relative lg:gap-0 gap-5 flex-wrap lg:h-[450px] h-auto immune-state-cards'>
                         {immuneStates.map((section, index) => (
                             <ImmuneStatesCards
                             key={`immune-state-cards-${index}`}

@@ -18,7 +18,7 @@ const VideoStepPlayer = () => {
     };
 
     return (
-        <div className="bg-[#FDAF8238] py-[50px]">
+        <div className="bg-[#FDAF8238] py-[50px] h-auto">
             <div className="container mx-auto">
                 <h2 className='text-dark2 lg:text-35 text-25 font-medium leading-10 text-center pb-8'>
                      The FlahyRecovery™ Process Step By Step
@@ -40,18 +40,20 @@ const VideoStepPlayer = () => {
                 </div>
 
                 {/* Video Player */}
-                <div className="w-full xl:px-20 xl:py-10  bg-[#fff] rounded-xl">
-                    <video
-                        ref={videoRef}
-                        src={steps[currentStep].video}
-                        // controls
-                        autoPlay
-                        muted
-                        onEnded={handleVideoEnd}
-                        className="w-full"
-                    />
-                    <p className="text-[#425563] text-lg mt-5 text-left">
+                <div className="w-full  bg-[#fff] rounded-xl xl:px-20 xl:py-10 py-[15px] px-[15px] h-[100%]">
+                    <div className="w-full lg:h-[438px] h-[301px]">
+                        <video
+                            ref={videoRef}
+                            src={steps[currentStep].video}
+                            // controls
+                            autoPlay
+                            muted
+                            onEnded={handleVideoEnd}
+                            className=" h-full mx-auto"
+                        />
 
+                    </div>
+                    <p className="text-[#425563] lg:text-lg lg:leading-8 leading-6 text-sm text-left ">
                         {steps[currentStep].description ?? ""}
                     </p>
                 </div>

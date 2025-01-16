@@ -47,7 +47,7 @@ const ReachOutForm = () => {
             {({ errors, touched }) => (
                 <Form className="space-y-4 reachout-form">
                     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
-                        <div className='text-left mb-4 mb-4'>
+                        <div className='text-left mb-4'>
                             <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>First Name <span>*</span></label>
                             <Field
                                 name="first_name"
@@ -106,7 +106,7 @@ const ReachOutForm = () => {
                             <Field
                                 name="country"
                                 as="select"
-                                className={`w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 px-0 text-white !focus:shadow-none py-2 border-[rgba(255,255,255,0.7)] border ${errors.country && touched.country ? 'border-red-500' : 'border-gray-300'
+                                className={`w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 px-0 text-white !focus:shadow-none py-[9px] border-[rgba(255,255,255,0.7)] border ${errors.country && touched.country ? 'border-red-500' : 'border-gray-300'
                                     } rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none`}
                             >
                                 {countries.map((country) => {
@@ -122,7 +122,7 @@ const ReachOutForm = () => {
                         <Field
                             name="comments"
                             as="textarea"
-                            className="w-full text-white bg-transparent border-t-0 rounded-none border-l-0 border-r-0 px-0 py-2 !focus:shadow-none border-[rgba(255,255,255,0.7)] border border-gray-300 rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none"
+                            className="w-full text-white bg-transparent border-t-0 rounded-none border-l-0 border-r-0 px-0 py-2 !focus:shadow-none border-[rgba(255,255,255,0.7)] border border-gray-300 focus:ring-2 focus:ring-teal-600 focus:outline-none"
                             rows="2"
                         />
                     </div>
