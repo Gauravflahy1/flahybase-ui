@@ -91,14 +91,13 @@ const LandingPage = () => {
                         <ProfileMenuLandingPage onLogout={handleLogout} />
                     </div>
                 </header>
-
                 <div className='top-banner'>
                     <HomeEffect />
                     <div className="content">
                         <img className="circle-bg" src="/bg-circle.png" alt="FlahyRecovery" />
                         <div className="container top-section justify-between !px-0">
                             <div className="text-section">
-                                <h1>{t("content.comingSoon")}</h1>
+                                <h1>{t("content.heading")}</h1>
                                 <h2>
                                     {t.rich("content.precisionWithAI", {
                                         highlight: <span className="highlight">AI</span>,
@@ -142,7 +141,7 @@ const LandingPage = () => {
                             <div className='footer-links'>
                                 <ul className='flex items-center'>
                                     {footerItems.map((item) => {
-                                        return <li key={`${item.label}`} className='py-7 px-8 border-r border-[#D8D8D8] border-solid'>
+                                        return <li key={`footer-${item.label}`} className='py-7 px-8 border-r border-[#D8D8D8] border-solid'>
                                             <Link href={item.link} className='text-white font-medium'>{item.label}</Link>
                                         </li>
                                     })}
