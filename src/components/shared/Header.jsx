@@ -14,7 +14,7 @@ import Notification from "./Notification";
 import fetchWrapper from "@/api/fetchWrapper";
 import { notifications } from "@/api/apiRoutes";
 import { handleLogout } from "@/utils/functions/helperFunctions";
-import { adminRoutes } from "@/utils/routes";
+import { adminRoutes, publicRoutes } from "@/utils/routes";
 import { localstorageKeys } from "@/utils/constants";
 
 const userTypeObj = {
@@ -88,7 +88,7 @@ export default function Header() {
           {userType === "user" ? (
             <div
               onClick={() => {
-                router.push("/");
+                router.push(publicRoutes.baseRoute);
               }}
             >
               <Image

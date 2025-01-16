@@ -1,6 +1,6 @@
 import React from 'react';
 
-const ListItem = ({ items, dotColor, dotSize, dotBgColor }) => {
+const ListItem = ({ items, dotColor, dotBgColor }) => {
   return (
     <ul className="space-y-2 mt-3 ">
       {items.map((item, index) => (

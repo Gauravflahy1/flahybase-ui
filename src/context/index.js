@@ -1,7 +1,5 @@
 'use client'
 
-import CircularProgressLoader from "@/ui/loaders/CircularProgress";
-
 const { createContext, useState, useContext, useEffect } = require("react");
 
 const AppContext = createContext();
@@ -12,14 +10,7 @@ export const AppContextWrapper = ({ children }) => {
         qrCodeDataUrl: '',
         email: ''
     })
-    const [loading, setLoading] = useState(false);
-
-    useEffect(() => {
-        setLoading(true);
-        const timer = setTimeout(() => setLoading(false), 1000); // Simulate loading time
-        return () => clearTimeout(timer);
-    }, []);
-
+    
     // Load data from sessionStorage when the app initializes
     useEffect(() => {
         const authSecret = sessionStorage.getItem('authSecret');
@@ -53,7 +44,6 @@ export const AppContextWrapper = ({ children }) => {
             authData,
             setAuthData,
         }}>
-            {loading && <CircularProgressLoader color="green" />}
             {children}
         </AppContext.Provider>
     )

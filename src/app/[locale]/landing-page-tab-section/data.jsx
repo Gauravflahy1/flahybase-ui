@@ -1,3 +1,4 @@
+import { publicRoutes } from "@/utils/routes";
 import ClinicalUtility from "./ClinicalUtility";
 import Explorereport from "./Explorereport";
 import FAQ from "./FAQ";
@@ -11,9 +12,9 @@ export const landingPageTabs = [
 ];
 
 export const footerItems = [
-    { label: 'About Us', link: '/' },
-    { label: 'Waiver', link: '/waiver' },
-    { label: 'Privacy Policy', link: '/privacy-policy' },
-    { label: 'Terms & Conditions', link: '/terms-condition' },
-    { label: 'Sitemap', link: '/' }
+    { label: 'About Us', link: publicRoutes.baseRoute },
+    { label: 'Privacy Policy', link: publicRoutes.privacy },
+    { label: 'Terms & Conditions', link: publicRoutes.terms },
+    { label: 'Waiver', link: publicRoutes.wavier },
+    { label: 'Sitemap', link: publicRoutes.sitemap }
 ];

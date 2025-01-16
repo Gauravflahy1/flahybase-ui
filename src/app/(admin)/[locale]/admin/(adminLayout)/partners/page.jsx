@@ -152,7 +152,7 @@ export default function PatientsList() {
         <h1 className="text-xl font-bold text-black">{t("heading")}</h1>
         <div>
           <button
-            className="bg-primary text-white flex items-center justify-center gap-1 px-4 py-[10px] font-semibold whitespace-nowrap w-full text-sm text-white rounded-md hover:bg-darkGreen"
+            className="bg-primary text-white flex items-center justify-center gap-1 px-4 py-[10px] font-semibold whitespace-nowrap w-full text-sm rounded-md hover:bg-darkGreen"
             onClick={handleNewPartner}
           >
             <Image

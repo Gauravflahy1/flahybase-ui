@@ -4,7 +4,7 @@ import * as Yup from 'yup';
 import { countries, gender } from '@/utils/constants';
 import PrivacyAndTermsSection from './PrivacyAndTermsSection';
 import { useTranslations } from 'next-intl';
-import { noSpacesRegex } from '@/utils/regex';
+import { emailPattern, isValidNumber, noSpacesRegex } from '@/utils/regex';
 
 const PartnerWithUsForm = () => {
 
@@ -19,15 +19,15 @@ const PartnerWithUsForm = () => {
             .max(50)
             .matches(noSpacesRegex, validationT("validation.invalid.lastName"))
             .required(validationT("validation.lastName")),
-        email: Yup.string(),
+        email: Yup.string().matches(emailPattern, validationT("validation.email.invalid")),
         gender: Yup.string(),
         contact: Yup.string()
             .matches(/^\d{10}$/, validationT("validation.contact.valid"))
             .required(validationT("validation.contact.required")),
-        zipCode: Yup.string(),
+        zipCode: Yup.string().min(6),
         country: Yup.string(),
         company: Yup.string(),
-        comments: Yup.string(),
+        comments: Yup.string().max(250),
     });
 
     const initialValues = {
@@ -92,6 +92,12 @@ const PartnerWithUsForm = () => {
                             <Field
                                 name="contact"
                                 type="tel"
+                                maxLength={10}
+                                onInput={(e) => {
+                                    e.target.value = e.target.value
+                                        .replace(isValidNumber, "")
+                                        .slice(0, 10);
+                                }}
                                 className={`w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 text-white px-0 py-2 !focus:shadow-none border-[rgba(255,255,255,0.7)] border ${errors.contact && touched.contact ? 'border-red-500' : 'border-gray-300'
                                     } rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none`}
                             />
@@ -104,6 +110,12 @@ const PartnerWithUsForm = () => {
                             <Field
                                 name="zipCode"
                                 type="text"
+                                maxLength={6}
+                                onInput={(e) => {
+                                    e.target.value = e.target.value
+                                        .replace(isValidNumber, "")
+                                        .slice(0, 6);
+                                }}
                                 className={`w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 text-white px-0 py-2 !focus:shadow-none border-[rgba(255,255,255,0.7)] border ${errors.zipCode && touched.zipCode ? 'border-red-500' : 'border-gray-300'
                                     } rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none`}
                             />

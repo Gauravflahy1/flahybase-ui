@@ -3,14 +3,13 @@ import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { toLowerCase } from "@/utils";
 import CloseModalButton from "@/components/shared/CloseModal";
 import { toast } from "react-toastify";
+import { emailPattern } from "@/utils/regex";
 
 const RestrictionForm = ({ onClose }) => {
     const t = useTranslations("landingPage.restrictionForm");
     const tMessages= useTranslations("landingPage");
-    const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     const API_URL=process.env.NEXT_PUBLIC_API_URL;
 
     const validationSchema = Yup.object({
