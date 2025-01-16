@@ -19,9 +19,7 @@ const PartnerWithUsForm = () => {
             .max(50)
             .matches(noSpacesRegex, validationT("validation.invalid.lastName"))
             .required(validationT("validation.lastName")),
-        email: Yup.string()
-            .email(validationT("validation.email.invalid"))
-            .required(validationT("validation.email.required")),
+        email: Yup.string(),
         gender: Yup.string(),
         contact: Yup.string()
             .matches(/^\d{10}$/, validationT("validation.contact.valid"))
