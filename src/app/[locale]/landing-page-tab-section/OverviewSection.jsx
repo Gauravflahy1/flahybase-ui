@@ -26,7 +26,7 @@ const Overview = () => {
                             height={474}
                             className='w-full'
                             src='/images/overeview-personalizing-clinical.svg'
-                            alt='Capturing The TME'
+                            alt='Capturing The TME' 
                         />
                     </div>
                     <div className='flex justify-between gap-2 lg:gap-8 flex-wrap lg:flex-nowrap py-5'>

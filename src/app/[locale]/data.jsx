@@ -63,7 +63,7 @@ export const clinicalUtilityStates = [
       "Importantly the EI tumour has a positive prognosis under immune checkpoint inhibitor administration. This is due to Immune Infiltration within the TME and increased expression of immune checkpoint, due to late stage activation or exhaustion of Immune-Cells. With checkpoint inhibition, the immune cells can effectively recognize the tumour cells.",
     ],
     color: "#FD8C58",
-    bgColor: "#fd8c585c",
+    bgColor: "#F7E1D3",
     imageSrc: '/images/elevated-immunity-clinical-utility.svg',
   },
   {
@@ -74,7 +74,7 @@ export const clinicalUtilityStates = [
       "Given the suppressed nature of the TME, it is beneficial to assess these tumours as frequently and thoroughly as possible, for accurate response assessment and in-time clinical management changes. Combination therapies that targeted the immune-suppressive cells are likely to improve treatment outcomes. ",
     ],
     color: "#8601B0",
-    bgColor: "#8601b042",
+    bgColor: "#E0C5E5",
     imageSrc: '/images/suppressed-immunity.svg',
   },
   {
@@ -85,7 +85,7 @@ export const clinicalUtilityStates = [
       "Given the inactive status of the immune cells, combination treatment procedures that include activation of T-Cells, followed by checkpoint inhibition may improve treatment outcome. ",
     ],
     color: "#754C29",
-    bgColor: "#754c295c",
+    bgColor: "#DCD4CA",
     imageSrc: '/images/moderate-immunity.svg',
   },
 ];

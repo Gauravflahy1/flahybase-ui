@@ -2,6 +2,7 @@ import React from 'react'
 import { clinicalUtilityStates, getOverviewImmuneStates } from '../data'
 import Image from 'next/image'
 import ListItem from '@/components/shared/components/ListItems'
+import Aos from 'aos'
 
 const ClinicalUtility = () => {
     const content = ['A specificity exceeding 70% across all three subtypes: EI/MI/SI.', 'A sensitivity exceeding 70% across all three subtypes: EI/MI/SI.']
@@ -21,6 +22,7 @@ const ClinicalUtility = () => {
         { name: "Bladder Cancer", src: "/images/bladder-cancer.svg" }
     ];
 
+
     return (
         <div>
             <section className='bg-lightGreen lg:py-[50px] py-[30px]'>
@@ -30,7 +32,7 @@ const ClinicalUtility = () => {
                     </h2>
                     
                     <div className="grid lg:grid-cols-2 grid-cols-1 lg:gap-10 gap-5 mt-8">
-                        <div className='flex gap-4 items-center '>
+                        <div className='flex gap-4 items-center ' data-aos="fade-right">
                             <div className='flex flex-col justify-between md:gap-20 gap-5'>
                                 <p className='text-left lg:text-lg text-sm text-[#425563]'>Focusing on the RNA is key to digitizing gene expression. RNA is the instruction set for protein synthesis.</p>
                                 <p className='text-left lg:text-lg text-sm text-[#425563]'>Targeting specific RNA Transcripts linked to the FlahyRecovery Gene Panel improves digitization robustness and use of FFPE.</p>
@@ -43,7 +45,7 @@ const ClinicalUtility = () => {
                                 src='/images/flahy-leverage-1.svg'
                             />
                         </div>
-                        <div className='flex gap-4 items-center'>
+                        <div className='flex gap-4 items-center' data-aos="fade-left">
                             <Image 
                                 width={290}
                                 height={293}
@@ -93,13 +95,14 @@ const ClinicalUtility = () => {
                     <div className='grid lg:grid-cols-6 md:grid-cols-3 grid-cols-2 lg:gap-y-7 gap-y-4 lg:mt-8 mt-4'>
                         {cancerTypes.map((cancerType, index) => {
                             return <div key={`${cancerType}-${index}`} className='flex flex-col justify-center items-center gap-3'>
-                                <div className='bg-white border-2 border-[#2CAEA6] flex justify-center items-center w-[150px] h-[150px] rounded-full'>
+                                <div className='bg-white border-2 border-[#2CAEA6] flex justify-center items-center md:w-[170px] w-[150px] md:h-[170px] h-[150px] rounded-full cancer-image-section hover:bg-[#f5f5f5] ease-in duration-300 overflow-hidden solid-tumor-box'>
                                     <Image
                                         width={50}
                                         height={50}
                                         // className='w-full'
                                         alt='flahy recovery tumors'
                                         src={cancerType.src}
+                                        className=''
                                     />
                                 </div>
                                 <p className='text-[#2D394B] font-medium'>
@@ -147,7 +150,7 @@ const ClinicalUtility = () => {
                                 <button className="register-button flex gap-[10px] !mt-3"><span><Image width={22} height={20} src='/images/download-icon-new.svg' /></span>Download analytic validation</button>
                             </div>
                             <div className='text-left text-lg'>
-                                <p>FlahyRecovery™ Instructions For Use</p>
+                                <p className='lg:whitespace-nowrap'>FlahyRecovery™ Instructions For Use</p>
                                 <button className="register-button flex gap-[10px] !mt-3"><span><Image width={22} height={20} src='/images/download-icon-new.svg' /></span>Download publication</button>
                             </div>
                         </div>

@@ -35,7 +35,7 @@ const ActionMenu = ({ children, menuTypeOf = 'admin' }) => {
           width={5}
           src="/images/action-dots-icon.svg"
           alt="action icon"
-          className="cursor-pointer"
+          className="cursor-pointer three-dots-image"
         />
       </div>
 

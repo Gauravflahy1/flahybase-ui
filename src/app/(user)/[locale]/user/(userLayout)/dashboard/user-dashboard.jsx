@@ -32,13 +32,13 @@ const UserDashboard = () => {
             <Modal show={isOpenModal}>
                 <UserDownloadReport onClose={handleModalToggle} />
             </Modal>
-            <h1 className="text-center text-xl pb-5 font-semibold">
+            <h1 className="text-center lg:text-xl text-base pb-5 text-[#1B2C3F] font-medium">
                 {t("patientModule.welcome")}
             </h1>
-            <div class="mx-auto pl-4 flex items-center text-[#6C7074] bg-[#F7F9FB] p-2 w-full  max-w-[687px] max-h-[49px] shadow-sm rounded-3xl">
+            <div class="mx-auto pl-6 flex items-center text-[#6C7074] bg-[#F7F9FB] p-2 w-full  max-w-[687px] max-h-[49px] shadow-sm rounded-3xl">
                 <Image
-                    width={15}
-                    height={15}
+                    width={16}
+                    height={16}
                     alt="search report"
                     src="/images/search.svg" />
                 <input
@@ -49,24 +49,26 @@ const UserDashboard = () => {
                     onChange={(e) => setSearchTerm(e.target.value)}
                 />
             </div>
-            <div className="grid sm:grid-cols-3 gap-4 mt-8">
+            <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-4 mt-8">
                 <div
-                    className="p-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC] cursor-pointer"
+                    className="lg:p-6 px-3 py-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC] cursor-pointer"
                     onClick={handleModalToggle}
                 >
-                    <div className="bg-teal-100 p-4 flex justify-center items-center">
-                        <Image
-                            layout="fixed"
-                            width={20}
-                            height={20}
-                            src="/report.svg"
-                            alt="Report Icon"
-                            className="min-w-8 h-8 sm:max-w-[51px] sm:max-h-[51px]"
-                        />
+                    <div className='flex items-center md:gap-5 gap-2'>
+                        <div className="bg-teal-100 md:p-4 p-2 flex justify-center items-center">
+                            <Image
+                                layout="fixed"
+                                width={20}
+                                height={20}
+                                src="/report.svg"
+                                alt="Report Icon"
+                                className="min-w-8 h-8 sm:max-w-[51px] sm:max-h-[51px]"
+                            />
+                        </div>
+                        <h4 className="mt-2 lg:text-lg text-base font-medium md:leading-7">
+                            {t("patientModule.downloadReport")}
+                        </h4>
                     </div>
-                    <h4 className="mt-2 text-lg sm:text-xl xl:text-2xl font-normal md:leading-7">
-                        {t("patientModule.downloadReport")}
-                    </h4>
                     <div className="flex justify-center items-center">
                         <Image
                             layout="fixed"
@@ -86,13 +88,13 @@ const UserDashboard = () => {
                 </div>
             </div>
             <div>
-                <div className="p-6 flex justify-between">
-                    <h2 className="text-xl font-semibold mb-4">
+                <div className="lg:py-6 lg:px-6 py-8 px-0 lg:pl-40 flex justify-between items-center dashboard-menu-mob">
+                    <h2 className="md:text-xl text-base font-semibold">
                         {t("patientModule.userData")}
                     </h2>
                     <div className="flex gap-2 max-w-[373px]">
                         <select
-                            className="bg-[#F7F9FB] w-full max-w-[171px] p-2 rounded-lg text-gray-700"
+                            className="bg-[#F7F9FB] w-full max-w-[171px] py-2 md:px-5 rounded-lg text-gray-700"
                         >
                             <option value="">{t("patientModule.selectFileType")}</option>
                             {fileType.map((type) => {
@@ -102,7 +104,7 @@ const UserDashboard = () => {
                         </select>
                         <div className="flex bg-[#F7F9FB] rounded-lg z-10">
                             <button
-                                className={`flex justify-center items-center w-[48px] ${selectedTab === "list"
+                                className={`flex justify-center items-center lg:p-3 p-2 w-[48px] ${selectedTab === "list"
                                     ? "bg-[#2CAEA6]"
                                     : ""
                                     } rounded-l-lg`}
@@ -133,14 +135,14 @@ const UserDashboard = () => {
                         </div>
                     </div>
                 </div>
-                <div className='flex flex-col justify-center items-center w-full'>
+                <div className='flex flex-col justify-center items-center w-full lg:mt-5'>
                     {selectedTab === "list" && (
-                        <div className='max-w-[1003px]'>
+                        <div className='lg:w-[783px] w-[100%]'>
                             <MyData type={selectedTab} searchTerm={searchTerm} refresh={refreshData} />
                         </div>
                     )}
                     {selectedTab === "grid" && (
-                        <div className='sm:max-w-[1003px]'>
+                        <div className='lg:max-w-[1003px] w-[100%]'>
                             <MyData type={selectedTab} searchTerm={searchTerm} refresh={refreshData} />
                         </div>
                     )}

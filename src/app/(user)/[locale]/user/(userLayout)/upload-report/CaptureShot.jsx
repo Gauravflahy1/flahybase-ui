@@ -141,11 +141,11 @@ const CaptureShot = ({ setImage, image }) => {
       {/* code for open webcam in popup */}
       {!isSmallDevice && (
         <div
-          className="w-full flex flex-col items-center gap-4 justify-center"
+          className="w-full flex items-center gap-4 justify-center"
           onClick={() => setOpenCamera(true)}
         >
           <Image src="/images/captureCamera.svg" width={55} height={42} alt="Capture Report" />
-          <p className="leading-[18px] text-sm font-medium">
+          <p className="leading-[18px] md:text-lg text-base font-medium">
             <span
               dangerouslySetInnerHTML={{
                 __html: t("patientModule.camera"),
@@ -156,7 +156,7 @@ const CaptureShot = ({ setImage, image }) => {
       )}
 
       {isSmallDevice && (
-        <div style={{ textAlign: "center", padding: "20px" }}>
+        <div style={{ textAlign: "center", padding: "9px" }}>
           <div
             className="flex items-center gap-4 justify-center"
             onClick={handleDivClick} // Trigger input click on div click
