@@ -4,6 +4,7 @@
       "logoAlt": "FlahyRecovery"
     },
     "content": {
+      "heading":"FlahyRecovery",
       "comingSoon": "Coming Soon..",
       "precisionWithAI": "Enabling Precision with {highlight}",
       "descriptionSpan": "FlahyRecovery™ is an algorithmic immune subtyping test that leverages Artificial Intelligence to analyze the Tumor Microenvironment (TME).",

@@ -18,6 +18,8 @@ import { useTranslations } from "next-intl";
 import ActionMenu from "@/components/shared/ActionMenu";
 import Image from "next/image";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
+import downloadWrapper from "@/api/downloadReport";
+import CommonActionMenu from "@/components/shared/CommonActionMenu";
 
 export default function MyData({ type = 'list', refresh, searchTerm }) {
   //hooks
@@ -118,7 +120,7 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
 
   useEffect(() => {
     fetchMyData(); // Call the fetch function to refresh data
-  }, [type, refresh]); // Add refresh to dependencies
+  }, [refresh]); // Add refresh to dependencies
 
   // handle filtered data  serached by name
   const filteredData = (myDataList ?? []).filter((item) =>
@@ -190,6 +192,35 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
 
   // Handler for page index change
   const handlePageChange = (newPageIndex) => setPageIndex(newPageIndex + 1);
+  const handleShareReport = async (path) => {
+    try {
+      const response = await downloadWrapper(
+        `${patientApiRoutes.downloadReports}/${path.id}`
+      );
+      const blob = await response.blob();
+
+      // Step 2: Create a file from the Blob
+      const fileName = path.file_name; // Customize the file name as needed
+      const file = new File([blob], fileName, { type: blob.type });
+
+      // Step 3: Check if Web Share API supports file sharing
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          title: "Download Report",
+          text: "Here's the report you requested.",
+          files: [file],
+        });
+      } else {
+        // Fallback: Open the file in a new tab if sharing isn't supported
+        const blobUrl = URL.createObjectURL(blob);
+        window.open(blobUrl, "_blank");
+      }
+    } catch (error) {
+      toast.error(
+        error.message || `${responseTranslation("error.failedOpenReport")}`
+      );
+    }
+  };
 
   return (
     <div className="p-1 lg:p-4">
@@ -246,40 +277,14 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
                                   {formatToCustomDate(file.created_at) ?? "--"}
                                 </td>
                                 <td className="px-6 py-4 flex space-x-4">
-                                  <ActionMenu>
-                                    {
-                                      <div className="popover-custom -left-[2px] table-popover absolute py-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10">
-                                        {file.file_name && (
-                                          <button
-                                            disabled={isDownloading}
-                                            onClick={() => handleDownloadReport(file)}
-                                            className="flex items-center w-full gap-2 px-4 py-2 text-left text-[#5A6A85] hover:bg-gray-100 bg-white border-b border-[#DEE1E7]"
-                                          >
-                                            <Image
-                                              width={15}
-                                              height={15}
-                                              src="/images/downloadIcon.svg"
-                                              alt="Download Report"
-                                            />
-                                            {t("patientModule.download")}
-                                          </button>
-                                        )}
-                                        <button
-                                          disabled={isDownloading}
-                                          onClick={() => setReportId(file.id)}
-                                          className="flex items-center w-full gap-2 px-4 py-2 text-left text-textRed hover:bg-gray-100 bg-white"
-                                        >
-                                          <Image
-                                            width={15}
-                                            height={15}
-                                            src="/images/deleteIcon.svg"
-                                            alt="Delete Report"
-                                          />
-                                          {t("patientModule.delete")}
-                                        </button>
-                                      </div>
-                                    }
-                                  </ActionMenu>
+                                  <CommonActionMenu
+                                    file={file}
+                                    handleDownload={() => handleDownloadReport(file)}
+                                    handleShare={() => handleShareReport(file)}
+                                    handleDelete={() => setReportId(file.id)}
+                                    isDownloading={isDownloading}
+                                    t={t}
+                                  />
                                   <button disabled={isDownloading} className={`${isDownloading ? 'cursor-not-allowed' : 'cursor-pointer'} `} onClick={() => handleDownloadReport(file)}>
                                     <Image
                                       height={20}
@@ -308,39 +313,14 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
                       <div className="pl-3">
                         {item.file_name}
                       </div>
-                      <ActionMenu>
-                        {
-                          <div className="popover-custom -left-[2px] table-popover absolute py-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10">
-                            {item.file_name && (
-                              <button
-                                onClick={() => handleDownloadReport(item)}
-                                className="flex items-center w-full gap-2 px-4 py-2 text-left text-[#5A6A85] hover:bg-gray-100 bg-white border-b border-[#DEE1E7]"
-                              >
-                                <Image
-                                  width={15}
-                                  height={15}
-                                  src="/images/downloadIcon.svg"
-                                  alt="Download Report"
-                                />
-                                {t("patientModule.download")}
-                              </button>
-                            )}
-
-                            <button
-                              onClick={() => setReportId(item.id)}
-                              className="flex items-center w-full gap-2 px-4 py-2 text-left text-textRed hover:bg-gray-100 bg-white"
-                            >
-                              <Image
-                                width={15}
-                                height={15}
-                                src="/images/deleteIcon.svg"
-                                alt="Delete Report"
-                              />
-                              {t("patientModule.delete")}
-                            </button>
-                          </div>
-                        }
-                      </ActionMenu>
+                      <CommonActionMenu
+                        file={item}
+                        handleDownload={() => handleDownloadReport(item)}
+                        handleShare={() => handleShareReport(item)}
+                        handleDelete={() => setReportId(item.id)}
+                        isDownloading={isDownloading}
+                        t={t}
+                      />
                     </div>
                     <div className='flex-grow max-w-[295px] min-h-[154px] bg-white m-2'></div>
                     <div className="text-[#5A6A85] pl-3">
