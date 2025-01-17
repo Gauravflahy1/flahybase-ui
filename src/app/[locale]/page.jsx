@@ -31,6 +31,8 @@ const LandingPage = () => {
             reachOutFormRef.current.scrollIntoView({ behavior: "smooth" });
         }
     };
+    const landingPageTab = landingPageTabs(t)
+    const footerItem = footerItems(t)
 
     return (
             <div className="landing-page">
@@ -75,7 +77,7 @@ const LandingPage = () => {
 
                 <div className='inner-content'>
                     <div className='tabs bg-lightGreen'>
-                        {isClient && <Tabs tabs={landingPageTabs} isOrderText={true} scrollTo={scrollToReachOutForm} />}
+                        {isClient && <Tabs tabs={landingPageTab} isOrderText={true} scrollTo={scrollToReachOutForm} />}
                     </div>
                     <div ref={reachOutFormRef}>
                         <ReachOutForm />
@@ -92,13 +94,14 @@ const LandingPage = () => {
                             </div>
                             <div className='footer-links'>
                                 <ul className='flex items-center'>
-                                    {footerItems.map((item) => {
+                                    {footerItem.map((item) => {
                                         return <li key={`footer-${item.label}`} className='py-7 px-8 border-r border-[#D8D8D8] border-solid'>
                                             <Link href={item.link} className='text-white font-medium'>{item.label}</Link>
                                         </li>
                                     })}
                                 </ul>
                             </div>
+                            <div></div>
                         </div>
                     </footer>
                     <div className="footer-text">

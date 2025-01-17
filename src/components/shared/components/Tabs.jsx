@@ -1,8 +1,10 @@
 // components/Tabs.js
 import { getCookieInClient, setCookieInClient } from '@/utils/functions/getCookieInClient';
+import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
 const Tabs = ({ tabs, isOrderText = false, scrollTo }) => {
+    const t = useTranslations('landingPage.tabs')
     // On refresh the tab will remain selected whch was selected earlier
     const [activeTab, setActiveTab] = useState(() => {
         return Number(getCookieInClient('activeTab')) || 0;
@@ -14,7 +16,7 @@ const Tabs = ({ tabs, isOrderText = false, scrollTo }) => {
     return (
         <div className="w-full">
             {/* Tab Headers */}
-            <div className='flex justify-between border-b-2 border-[#D5D5D5] bg-white'>
+            <div className='flex justify-between border-b-2 border-[#D5D5D5] bg-white sticky top-0 z-[999]'>
                 <div className='container'>
                     <div className='flex flex-nowrap justify-between items-center mobile-tabs'>
                         <div className="flex gap2 lg:gap-5 xl:gap-24">
@@ -32,7 +34,7 @@ const Tabs = ({ tabs, isOrderText = false, scrollTo }) => {
                             ))}
                         </div>
                         {isOrderText && <button  onClick={scrollTo} className='bg-textPrimary text-lg text-white rounded-md px-3 py-2 hover:bg-darkGreen'>
-                        Order the Test
+                        {t("orderTheTest")}
                     </button>}
                 </div>
                 </div>

@@ -9,25 +9,26 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "aos": "^2.3.4",
     "crypto-js": "^4.2.0",
     "dayjs": "^1.11.13",
     "firebase": "^11.0.2",
     "formik": "^2.4.6",
     "next": "14.2.0",
     "next-intl": "^3.25.1",
+    "p5": "^1.11.2",
+    "p5.easycam": "^1.2.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-p5": "^1.4.1",
+    "react-p5-wrapper": "^4.1.2",
     "react-particles": "^2.12.2",
     "react-table": "^7.8.0",
     "react-toastify": "^10.0.6",
     "react-webcam": "^7.2.0",
     "tsparticles-slim": "^2.12.0",
     "use-sync-external-store": "^1.2.2",
-    "yup": "^1.4.0",
-    "p5": "^1.11.2",
-    "p5.easycam": "^1.2.3",
-    "react-p5": "^1.4.1",
-    "react-p5-wrapper": "^4.1.2"
+    "yup": "^1.4.0"
   },
   "devDependencies": {
     "eslint": "^8",

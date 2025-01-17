@@ -1,7 +1,7 @@
 import React from 'react';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
-import { countries, gender } from '@/utils/constants';
+import { countries } from '@/utils/constants';
 import PrivacyAndTermsSection from './PrivacyAndTermsSection';
 import { useTranslations } from 'next-intl';
 import { emailPattern, isValidNumber, noSpacesRegex } from '@/utils/regex';
@@ -9,22 +9,22 @@ import { emailPattern, isValidNumber, noSpacesRegex } from '@/utils/regex';
 const PartnerWithUsForm = () => {
 
     const t = useTranslations("adminAddNewPatient");
-    const validationT = useTranslations("adminUploadReportForm");
+    const validationT = useTranslations("landingPage.reachOut.form");
+
     const validationSchema = Yup.object({
         first_name: Yup.string()
             .max(50)
-            .matches(noSpacesRegex, validationT("validation.invalid.firstName"))
-            .required(validationT("validation.firstName")),
+            .matches(noSpacesRegex, validationT("firstName.validation.invalid"))
+            .required(validationT("firstName.validation.required")),
         last_name: Yup.string()
             .max(50)
-            .matches(noSpacesRegex, validationT("validation.invalid.lastName"))
-            .required(validationT("validation.lastName")),
-        email: Yup.string().matches(emailPattern, validationT("validation.email.invalid")),
-        gender: Yup.string(),
+            .matches(noSpacesRegex, validationT("lastName.validation.invalid"))
+            .required(validationT("lastName.validation.required")),
+        email: Yup.string().matches(emailPattern, validationT("email.validation.invalid")),
         contact: Yup.string()
-            .matches(/^\d{10}$/, validationT("validation.contact.valid"))
-            .required(validationT("validation.contact.required")),
-        zipCode: Yup.string().min(6),
+            .matches(/^\d{10}$/, validationT("contact.validation.valid"))
+            .required(validationT("contact.validation.required")),
+        zipCode: Yup.string().min(6, validationT("zipCode.validation.invalid")),
         country: Yup.string(),
         company: Yup.string(),
         comments: Yup.string().max(250),
@@ -37,7 +37,6 @@ const PartnerWithUsForm = () => {
         contact: '',
         zipCode: '',
         country: '',
-        gender: '',
         company: '',
         comments: '',
     };
@@ -56,7 +55,7 @@ const PartnerWithUsForm = () => {
                 <Form className="space-y-4 reachout-form">
                     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>First Name <span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>{validationT("firstName.label")} <span>*</span></label>
                             <Field
                                 name="first_name"
                                 type="text"
@@ -66,7 +65,7 @@ const PartnerWithUsForm = () => {
                             <ErrorMessage name="first_name" component="div" className="text-red-500 text-sm" />
                         </div>
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Last Name <span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>{validationT("lastName.label")} <span>*</span></label>
                             <Field
                                 name="last_name"
                                 type="text"
@@ -78,7 +77,7 @@ const PartnerWithUsForm = () => {
                     </div>
                     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Email Address</label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>{validationT("email.label")}</label>
                             <Field
                                 name="email"
                                 type="email"
@@ -88,7 +87,7 @@ const PartnerWithUsForm = () => {
                             <ErrorMessage name="email" component="div" className="text-red-500 text-sm" />
                         </div>
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Phone<span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>{validationT("contact.label")}<span>*</span></label>
                             <Field
                                 name="contact"
                                 type="tel"
@@ -106,7 +105,7 @@ const PartnerWithUsForm = () => {
                     </div>
                     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Zip Code</label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>{validationT("zipCode.label")}</label>
                             <Field
                                 name="zipCode"
                                 type="text"
@@ -137,26 +136,9 @@ const PartnerWithUsForm = () => {
                             <ErrorMessage name="country" component="div" className="text-red-500 text-sm" />
                         </div>
                     </div>
-                    <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
+                    <div className="gap-4">
                         <div className='text-left'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Gender</label>
-                            <Field
-                                as="select"
-                                name="gender"
-                                className={`w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 px-0 text-white !focus:shadow-none py-[9px] border-[rgba(255,255,255,0.7)] border ${errors.gender && touched.gender ? 'border-red-500' : 'border-gray-300'
-                                    } rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none`}
-                            >
-                                <option value="">{t("form.genderOptions.default")}</option>
-                                {gender.map((gendr) => {
-                                    return <option key={`gender-${gendr.label}`} value={gendr.value}>
-                                        {t(`form.genderOptions.${gendr.label.toLowerCase()}`)}
-                                    </option>
-                                })}
-                            </Field>
-                            <ErrorMessage name="gender" component="div" className="text-red-500 text-sm" />
-                        </div>
-                        <div className='text-left'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Company</label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>{validationT("company.label")}</label>
                             <Field
                                 type="text"
                                 name="company"
@@ -166,7 +148,7 @@ const PartnerWithUsForm = () => {
                         </div>
                     </div>
                     <div className='text-left mb-4'>
-                        <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Comments</label>
+                        <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>{validationT("comments.label")}</label>
                         <Field
                             name="comments"
                             as="textarea"
@@ -179,7 +161,7 @@ const PartnerWithUsForm = () => {
                         type="submit"
                         className="py-2 px-5 block border border-white bg-white text-[#2CAEA6] font-normal rounded-md hover:bg-transparent hover:text-white"
                     >
-                        Submit
+                        {validationT("submitButton")}
                     </button>
                 </Form>
             )}
