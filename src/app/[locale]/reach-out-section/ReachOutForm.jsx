@@ -38,7 +38,7 @@ const ReachOutForm = () => {
         setLoading(true)
         const payload = getValidPayload(values)
         try {
-            const response = await fetchWrapper(landingPageRoutes.reachOut, {
+            const response = await fetchWrapper(landingPageRoutes.userReachOut, {
                 method: "POST",
                 body: JSON.stringify(payload),
             });
@@ -98,11 +98,11 @@ const ReachOutForm = () => {
                     </div>
                     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{t("email.label")} <span>*</span></label>
+                            <label htmlFor="" className='text-white font-normal text-lg'>{t("email.label")} <span>*</span></label>
                             <Field
                                 name="email"
                                 type="email"
-                                className={`w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 px-0 py-2 !focus:shadow-none border-[rgba(255,255,255,0.7)] border ${errors.email && touched.email ? 'border-red-500' : 'border-gray-300'
+                                className={`text-white w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 px-0 py-2 !focus:shadow-none border-[rgba(255,255,255,0.7)] border ${errors.email && touched.email ? 'border-red-500' : 'border-gray-300'
                                     } rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none`}
                             />
                             <ErrorMessage name="email" component="div" className="text-red-500 text-sm" />
@@ -126,7 +126,7 @@ const ReachOutForm = () => {
                     </div>
                     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{t("zipCode.label")} <span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{t("zipCode.label")}</label>
                             <Field
                                 name="zipCode"
                                 type="text"
@@ -142,7 +142,7 @@ const ReachOutForm = () => {
                             <ErrorMessage name="zipCode" component="div" className="text-red-500 text-sm" />
                         </div>
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{t("country.label")} <span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{t("country.label")}</label>
                             <Field
                                 name="country"
                                 as="select"
