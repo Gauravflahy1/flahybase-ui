@@ -16,5 +16,5 @@ export const footerItems = (t) => [
     { label: t('footerLinks.waiver'), link: publicRoutes.wavier },
     { label: t('footerLinks.privacyPolicy'), link: publicRoutes.privacy },
     { label: t('footerLinks.termsConditions'), link: publicRoutes.terms },
-    { label: t('footerLinks.sitemap'), link: publicRoutes.baseRoute }
+    { label: t('footerLinks.sitemap'), link: publicRoutes.sitemap }
 ];

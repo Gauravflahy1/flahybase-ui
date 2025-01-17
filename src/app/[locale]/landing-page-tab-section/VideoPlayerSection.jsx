@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 
 const VideoStepPlayer = () => {
     const t = useTranslations("landingPage");
@@ -12,58 +12,87 @@ const VideoStepPlayer = () => {
 
     const [currentStep, setCurrentStep] = useState(0);
     const videoRef = useRef(null);
+    const [isVideoCompleted, setIsVideoCompleted] = useState(false);
+    const [currentTime, setCurrentTime] = useState(0);
+    const [duration, setDuration] = useState(0);
 
     const handleVideoEnd = () => {
-        if (currentStep < steps.length - 1) {
-            setCurrentStep((prevStep) => prevStep + 1);
-        }
+        setIsVideoCompleted(true);
     };
-     const handleLabelClick = (index) => {
+    const handleLabelClick = (index) => {
         if (currentStep === steps.length - 1 || index === currentStep + 1) {
             setCurrentStep(index);
         }
     };
 
+    const handleVideoTimeUpdate = () => {
+        if (videoRef.current) {
+            setCurrentTime(videoRef.current.currentTime);
+            setDuration(videoRef.current.duration);
+        }
+    };
+
+    useEffect(() => {
+        const videoElement = videoRef.current;
+        if (videoElement) {
+            videoElement.addEventListener('timeupdate', handleVideoTimeUpdate);
+            return () => {
+                videoElement.removeEventListener('timeupdate', handleVideoTimeUpdate);
+            };
+        }
+    }, []);
+
     return (
-        <div className="bg-[#FFEDE3] py-[50px] h-auto">
-            <div className="container mx-auto">
-                <h2 className='text-dark2 lg:text-35 text-25 font-medium leading-10 text-center pb-8'>
-                    {t("videoSteps.title")}
-                </h2>
-                <div className="flex mb-7 justify-between timer-step pl-[22px] mobile-tabs">
-                    {steps.map((step, index) => (
-                        <div
-                            key={step.id}
-                            className={`flex items-center justify-center timer-content grow  video-tab-mob  py-4 xl:px-10 relative
+        <div className={`video-player-section ${isVideoCompleted ? 'bg-filled' : ''}`}>
+            <div className="bg-[#FFEDE3] py-[50px] h-auto">
+                <div className="container mx-auto">
+                    <h2 className='text-dark2 lg:text-35 text-25 font-medium leading-10 text-center pb-8'>
+                        {t("videoSteps.title")}
+                    </h2>
+                    <div>
+                        <div className="flex justify-between timer-step pl-[22px] mobile-tabs">
+                            {steps.map((step, index) => (
+                                <div
+                                    key={step.id}
+                                    className={`flex items-center justify-center timer-content grow  video-tab-mob  py-4 xl:px-10 relative
                 ${index <= currentStep ? "bg-[#2CAEA6] text-white" : "bg-white text-gray-500"}
                 font-medium transition duration-300`}
-                            onClick={() => handleLabelClick(index)}
-                        >
-                            {step.label}
-                            <div className={`absolute top-0 left-[-22px] flex justify-center items-center w-[56px] h-[56px] rounded-full ${index <= currentStep ? "bg-[#2CAEA6] text-white" : "bg-white text-gray-500"} border-[3px] border-[#F0F4F7]`}>
-                                <p className={`text-${index <= currentStep ?"white":"[#525E6F]"} font-semibold text-xl`}>0{index + 1}</p>
-                            </div>
+                                    onClick={() => handleLabelClick(index)}
+                                >
+                                    {step.label}
+                                    <div className={`absolute top-0 left-[-22px] flex justify-center items-center w-[56px] h-[56px] rounded-full ${index <= currentStep ? "bg-[#2CAEA6] text-white" : "bg-white text-gray-500"} border-[3px] border-[#F0F4F7]`}>
+                                        <p className={`text-${index <= currentStep ? "white" : "[#525E6F]"} font-semibold text-xl`}>0{index + 1}</p>
+                                    </div>
+                                </div>
+                            ))}
                         </div>
-                    ))}
-                </div>
-
-                {/* Video Player */}
-                <div className="w-full  bg-[#fff] rounded-xl xl:px-20 xl:py-10 py-[15px] px-[15px] h-[100%]">
-                    <div className="w-full lg:h-[438px] h-[301px]">
-                        <video
-                            ref={videoRef}
-                            src={steps[currentStep].video}
-                            // controls
-                            autoPlay
-                            muted
-                            onEnded={handleVideoEnd}
-                            className=" h-full mx-auto"
-                        />
-
+                        <div className=" mb-7 relative w-full h-2 bg-gray-200 rounded">
+                            <div
+                                className="absolute h-full bg-[#2CAEA6] rounded"
+                                style={{ width: `${(currentTime / duration) * 100}%` }}
+                            />
+                        </div>
                     </div>
-                    <p className="text-[#425563] lg:text-lg lg:leading-8 leading-6 text-sm text-left ">
-                        {steps[currentStep].description ?? ""}
-                    </p>
+
+
+                    {/* Video Player */}
+                    <div className="w-full  bg-[#fff] rounded-xl xl:px-20 xl:py-10 py-[15px] px-[15px] h-[100%]">
+                        <div className="w-full lg:h-[438px] h-[301px]">
+                            <video
+                                ref={videoRef}
+                                src={steps[currentStep].video}
+                                // controls
+                                autoPlay
+                                muted
+                                onEnded={handleVideoEnd}
+                                className=" h-full mx-auto"
+                            />
+
+                        </div>
+                        <p className="text-[#425563] lg:text-lg lg:leading-8 leading-6 text-sm text-left ">
+                            {steps[currentStep].description ?? ""}
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>

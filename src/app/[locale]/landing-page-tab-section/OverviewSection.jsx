@@ -139,19 +139,7 @@ const Overview = () => {
                                     <p className='text-[13px] font-medium whitespace-nowrap'>{t('tCell')}</p>
                                 </div>
                             </div>
-                            <div className='w-[25%]'>
-                                <div className='flex items-center lg:gap-3 gap-1 mb-3'>
-                                    <Image
-                                        width={30}
-                                        height={30}
-                                        src='/images/t-cell.svg'
-                                        alt='Add Report'
-                                    />
-                                    <p className='text-[13px] font-medium whitespace-nowrap'>T-Cell</p>
-                                </div>
-                            </div>
                         </div>
-
                         <div className='flex lg:gap-0 gap-5 flex-wrap lg:min-h-[591px] h-auto immune-state-cards'>
                             {immuneStates.map((section, index) => (
                                 <ImmuneStatesCards

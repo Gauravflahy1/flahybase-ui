@@ -60,7 +60,7 @@
       },
       "tmeUnderstanding": "Understanding the Tumor Microenvironment (TME)",
       "tmeDescription": "The Tumor Microenvironment is the biological environment surrounding cancer cells, and understanding its condition especially with regards to the immune system activity is key to detecting how the tumour is progressing in the body, and how the immune system is reacting to it.",
-      "flahyRecoveryTitle": "FlahyRecovery™'s Innovative Tumor Assessment",
+      "flahyRecoveryTitle": "FlahyRecovery's Innovative Tumor Assessment",
       "flahyRecoveryDescription": "FlahyRecovery™ utilizes a statistical algorithm to assess the expression of a comprehensive gene panel of genes involved in immune system functioning and tumor response. This results in an accurate assessment of whether the tumor is hot, intermediate, or cold, from the immunological standpoint.",
       "cancerCell": "Cancer Cell",
       "tumorMacrophages": "Tumor-Associated Macrophages",
@@ -257,7 +257,7 @@
       },
       "errorMessage": "Please enter a valid email address.",
       "successMessage": "We will contact you soon!",
-      "copyRight": "{year} © Flahy. All Rights Reserved | Powered By Flahy Flahy",
+      "copyRight": "{year} © Flahy. All Rights Reserved | Powered By Flahy",
       "poweredBy": "Flahybase.com"
     }
   },
