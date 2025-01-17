@@ -69,7 +69,7 @@ const ClinicalUtility = () => {
                     <div className='subtype-result lg:mb-0 mb-7'>
                         {clinicalUtilityStates.map((item, index) => {
                             return <div key={`${item.heading}-${index}`} className='grid grid-cols-12 lg:mb-10 mb-6 lg:mt-8 mt-4 elevated-grid gap-[10px]'>
-                                <div style={{backgroundColor: item.bgColor}} className='lg:col-span-6 col-span-12 lg:p-10 p-4 flex items-center justify-center lg:rounded-[80px] rounded-[40px] modern-order-1'>
+                                <div style={{backgroundColor: item.bgColor}} className='lg:col-span-6 col-span-12 lg:p-10 p-4 flex items-center justify-center lg:rounded-[80px] rounded-[40px] modern-order-1' data-aos={`${index == 1 ? "fade-left" : "fade-right"}`}>
                                     <Image
                                         width={329}
                                         height={348}
@@ -78,7 +78,7 @@ const ClinicalUtility = () => {
                                     />
                                 </div>
                                 <div className='col-span-1'></div>
-                                <div className='lg:col-span-5 col-span-12 flex flex-col modern-order-2'>
+                                <div className='lg:col-span-5 col-span-12 flex flex-col modern-order-2' data-aos={`${index == 1 ? "fade-right" : "fade-left"}`}>
                                     <p className='text-[#2D394B] lg:text-35 uppercase text-25 text-medium text-left'>{item.heading}</p>
                                     <ListItem items={item.content} dotColor={item.color} dotSize={10} />
                                 </div>

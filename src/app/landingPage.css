@@ -438,24 +438,53 @@ body {
 }
 @media (min-width: 1024px){
   .immune-state-cards div:nth-child(1) {
-    top: 37%;
-    left: 0;
-    z-index: 15;
+    top: 0;
+    right: 0;
+    z-index: 5;
   }
   
   .immune-state-cards div:nth-child(2) {
-    top: 7%;
+    top: 24%;
     left: 50%;
-    transform: translateX(-50%);
+    transform: translate(5%, -33%);
     z-index: 10;
+    animation: childTwo 1.5s cubic-bezier(0.4, 0.0, 0.2, 1) forwards; /* Smooth easing */
+    animation-play-state: paused; /* Default paused */
+  }
+  
+  @keyframes childTwo {
+    from {
+      transform: translate(5%, -33%);
+    }
+    to {
+      transform: translate(-50%, 0%);
+    }
   }
   
   .immune-state-cards div:nth-child(3) {
-    top: -30%;
-    left: 100%;
-    z-index: 5;
-    transform: translateX(-100%);
+    top: 48%;
+    left: 0;
+    transform: translate(109%, -66%);
+    z-index: 15;
+    animation: childThree 1.5s cubic-bezier(0.4, 0.0, 0.2, 1) forwards; /* Smooth easing */
+    animation-play-state: paused; /* Default paused */
   }
+  
+  @keyframes childThree {
+    from {
+      transform: translate(109%, -66%);
+    }
+    to {
+      transform: translate(0%, 0%);
+    }
+  }
+  
+  /* Class to trigger animation */
+  .animate-child {
+    animation-play-state: running !important;
+  }
+  
+  
 }
 
 /* Responsive Styles */
