@@ -1,16 +1,16 @@
 
 export const getOverviewImmuneStates = (t) => [
   {
-    heading: `${t('immuneStates.elevated.label')}`,
+    heading: "Suppressed Immunity",
     content: [
-      `${t('immuneStates.elevated.content1')}`,
-      `${t('immuneStates.elevated.content2')}`,
-      `${t('immuneStates.elevated.content3')}`,
+      `${t('immuneStates.suppressed.content1')}`,
+      `${t('immuneStates.suppressed.content2')}`,
+      `${t('immuneStates.suppressed.content3')}`,
     ],
-    bgColor: "#fd8c585c",
-    color: "#FD8C58",
-    imageSrc: '/images/elevated-immunity.svg',
-  },
+    bgColor: "#8601b042",
+    color: "#8601B0",
+    imageSrc: '/images/suppressed-immunity.svg',
+  }, 
   {
     heading: `${t('immuneStates.moderate.label')}`,
     content: [
@@ -23,16 +23,17 @@ export const getOverviewImmuneStates = (t) => [
     imageSrc: '/images/moderate-immunity.svg',
   },
   {
-    heading: "Suppressed Immunity",
+    heading: `${t('immuneStates.elevated.label')}`,
     content: [
-      `${t('immuneStates.suppressed.content1')}`,
-      `${t('immuneStates.suppressed.content2')}`,
-      `${t('immuneStates.suppressed.content3')}`,
+      `${t('immuneStates.elevated.content1')}`,
+      `${t('immuneStates.elevated.content2')}`,
+      `${t('immuneStates.elevated.content3')}`,
     ],
-    bgColor: "#8601b042",
-    color: "#8601B0",
-    imageSrc: '/images/suppressed-immunity.svg',
+    bgColor: "#fd8c585c",
+    color: "#FD8C58",
+    imageSrc: '/images/elevated-immunity.svg',
   },
+  
 ];
 
 export const clinicalUtilityStates=(t) => [

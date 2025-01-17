@@ -5,12 +5,13 @@ const Accordion = ({ heading, content }) => {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
-        <div className="rounded-[10px] border border-[#0046771A] lg:py-6 py-5 lg:px-7 px-4 accordian-faq">
+        <div className="rounded-[10px] border border-[#0046771A] lg:py-6 py-5 lg:px-7 px-4">
             <button
                 className="flex justify-between items-center w-full text-left"
+                onClick={() => setIsOpen(!isOpen)}
             >
                 <span className="text-base font-semibold text-[#2CAEA6] lg:w-100 w-[90%]">{heading}</span>
-                <span className="text-xl" onClick={() => setIsOpen(!isOpen)}>
+                <span className="text-xl">
                     {isOpen ?
                         <Image
                             width={22}

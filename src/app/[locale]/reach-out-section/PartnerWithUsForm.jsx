@@ -55,7 +55,7 @@ const PartnerWithUsForm = () => {
                 <Form className="space-y-4 reachout-form">
                     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>{validationT("firstName.label")} <span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{validationT("firstName.label")} <span>*</span></label>
                             <Field
                                 name="first_name"
                                 type="text"
@@ -65,7 +65,7 @@ const PartnerWithUsForm = () => {
                             <ErrorMessage name="first_name" component="div" className="text-red-500 text-sm" />
                         </div>
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>{validationT("lastName.label")} <span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{validationT("lastName.label")} <span>*</span></label>
                             <Field
                                 name="last_name"
                                 type="text"
@@ -77,7 +77,7 @@ const PartnerWithUsForm = () => {
                     </div>
                     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>{validationT("email.label")}</label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{validationT("email.label")}</label>
                             <Field
                                 name="email"
                                 type="email"
@@ -87,7 +87,7 @@ const PartnerWithUsForm = () => {
                             <ErrorMessage name="email" component="div" className="text-red-500 text-sm" />
                         </div>
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>{validationT("contact.label")}<span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{validationT("contact.label")}<span>*</span></label>
                             <Field
                                 name="contact"
                                 type="tel"
@@ -105,7 +105,7 @@ const PartnerWithUsForm = () => {
                     </div>
                     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>{validationT("zipCode.label")}</label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg   '>{validationT("zipCode.label")}</label>
                             <Field
                                 name="zipCode"
                                 type="text"
@@ -121,7 +121,7 @@ const PartnerWithUsForm = () => {
                             <ErrorMessage name="zipCode" component="div" className="text-red-500 text-sm" />
                         </div>
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Country</label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>Country</label>
                             <Field
                                 name="country"
                                 as="select"
@@ -138,7 +138,7 @@ const PartnerWithUsForm = () => {
                     </div>
                     <div className="gap-4">
                         <div className='text-left'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>{validationT("company.label")}</label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{validationT("company.label")}</label>
                             <Field
                                 type="text"
                                 name="company"
@@ -148,7 +148,7 @@ const PartnerWithUsForm = () => {
                         </div>
                     </div>
                     <div className='text-left mb-4'>
-                        <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>{validationT("comments.label")}</label>
+                        <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{validationT("comments.label")}</label>
                         <Field
                             name="comments"
                             as="textarea"
@@ -159,7 +159,7 @@ const PartnerWithUsForm = () => {
                     <PrivacyAndTermsSection />
                     <button
                         type="submit"
-                        className="py-2 px-5 block border border-white bg-white text-[#2CAEA6] font-normal rounded-md hover:bg-transparent hover:text-white"
+                        className="py-2 px-5 block border border-white bg-white text-[17px] text-[#2CAEA6] font-normal rounded-md hover:bg-transparent hover:text-white"
                     >
                         {validationT("submitButton")}
                     </button>

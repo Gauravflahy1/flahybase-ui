@@ -78,7 +78,7 @@ const ClinicalUtility = () => {
                     </h2>
                     <div className='subtype-result lg:mb-0 mb-7'>
                         {clinicalUtilityStates(t).map((item, index) => {
-                            return <div key={`${item.heading}-${index}`} className='grid grid-cols-12 lg:mb-10 mb-6 lg:mt-8 mt-4 elevated-grid gap-[10px]'>
+                            return <div key={`${item.heading}-${index}`} className='grid grid-cols-12 lg:mb-10 mb-6 lg:mt-8 mt-4 elevated-grid gap-[10px] items-center'>
                                 <div style={{ backgroundColor: item.bgColor }} className='lg:col-span-6 col-span-12 lg:p-10 p-4 flex items-center justify-center lg:rounded-[80px] rounded-[40px] modern-order-1' data-aos={`${index == 1 ? "fade-left" : "fade-right"}`}>
                                     <Image
                                         width={329}
