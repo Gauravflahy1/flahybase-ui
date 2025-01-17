@@ -1,34 +1,38 @@
 "use client";
 
-import { useTranslations } from 'next-intl'
 import React from 'react'
-import { footerItems } from '../landing-page-tab-section/data';
 import Link from 'next/link';
 import { publicRoutes } from '@/utils/routes';
+import { useTranslations } from 'next-intl';
 
 const SiteMapPage = () => {
+    const t = useTranslations("landingPage.footerLinks")
 
     const footerItems = [
-        { label: "Landing Page", link: publicRoutes.baseRoute },
-        { label: "Waiver", link: publicRoutes.wavier },
-        { label: "Privacy and Policy", link: publicRoutes.privacy },
-        { label: "Terms and Conditions", link: publicRoutes.terms },
+        { label: "Landing Page", link: publicRoutes.baseRoute, liveLink: "https://flahyrecovery.lusites.xyz/en" },
+        { label: "Waiver", link: publicRoutes.wavier, liveLink: "https://flahyrecovery.lusites.xyz/en/waiver" },
+        { label: "Privacy and Policy", link: publicRoutes.privacy , liveLink: "https://flahyrecovery.lusites.xyz/enprivacy-policy"},
+        { label: "Terms and Conditions", link: publicRoutes.terms, liveLink: "https://flahyrecovery.lusites.xyz/en/terms-condition" },
     ];
 
     return (
-        <div className='bg-white text-black w-screen h-screen p-4'>
-            <h1>
-                Site Map
-            </h1>
-            <ul className='flex flex-col'>
+        <div className="bg-gray-50 w-full min-h-full">
+      <div className="mx-auto p-8 max-w-4xl bg-white shadow-md rounded-lg">
+        <header className="mb-8">
+          <h1 className="text-4xl font-bold text-primary mb-2 pt-4">SiteMap</h1>
+        </header>
+        <div className="text-base space-y-2">
+          <ul className='flex flex-col'>
                 {footerItems.map((item) => {
-                    return <li key={`footer-${item.label}`}>
-                        <Link href={item.link} className='text-black font-medium'>{item.label}</Link>
+                    return <li className='grid lg:grid-cols-3 grid-cols-1 gap-4 mb-3' key={`footer-${item.label}`}>
+                        <Link href={item.link} className='text-black font-medium '>{item.label} : </Link>
+                        <Link href={item.link} className='font-medium underline text-blue-500'>{item.liveLink}</Link>
                     </li>
                 })}
             </ul>
-
         </div>
+      </div>
+    </div>
     )
 }
 

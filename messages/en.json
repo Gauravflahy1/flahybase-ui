@@ -25,6 +25,7 @@
       "clinicalUtility": "Clinical Utility",
       "exploreReport": "Explore the Report",
       "faq": "FAQ",
+      "filterTopic":"Filter by topic",
       "orderTheTest": "Order the Test"
     },
     "footerLinks": {

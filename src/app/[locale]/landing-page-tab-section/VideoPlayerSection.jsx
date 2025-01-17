@@ -17,6 +17,10 @@ const VideoStepPlayer = () => {
     const [duration, setDuration] = useState(0);
 
     const handleVideoEnd = () => {
+        if (currentStep < steps.length - 1) {
+            setCurrentStep((prevStep) => prevStep + 1);
+            setIsVideoCompleted(true);
+        }
         setIsVideoCompleted(true);
     };
     const handleLabelClick = (index) => {
@@ -66,17 +70,16 @@ const VideoStepPlayer = () => {
                                 </div>
                             ))}
                         </div>
-                        <div className=" mb-7 relative w-full h-2 bg-gray-200 rounded">
-                            <div
-                                className="absolute h-full bg-[#2CAEA6] rounded"
-                                style={{ width: `${(currentTime / duration) * 100}%` }}
-                            />
-                        </div>
+                        
                     </div>
 
 
                     {/* Video Player */}
-                    <div className="w-full  bg-[#fff] rounded-xl xl:px-20 xl:py-10 py-[15px] px-[15px] h-[100%]">
+                    <div className="mt-7 w-full relative bg-[#fff] rounded-xl xl:px-20 xl:py-10 py-[15px] px-[15px] h-[100%]">
+                            <div
+                                className="mr-[30px] absolute h-1 bg-[#2CAEA6] rounded-t top-0 left-1"
+                                style={{ width: `calc(${(currentTime / duration) * 100}% - 10px)` }}
+                            />
                         <div className="w-full lg:h-[438px] h-[301px]">
                             <video
                                 ref={videoRef}

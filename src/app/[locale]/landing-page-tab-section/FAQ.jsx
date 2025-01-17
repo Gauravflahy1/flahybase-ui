@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 
 const FAQ = () => {
     const t = useTranslations('landingPage.faq');
+    const tabT = useTranslations('landingPage.tabs');
     const [activeTab, setActiveTab] = useState("general");
 
     const tabs = [
@@ -67,11 +68,17 @@ const FAQ = () => {
                 </h2>
                 <div className='grid grid-cols-12 lg:gap-0 gap-5'>
                     <div className="lg:col-span-3 col-span-12 flex items-start flex-col">
+                        <p className='text-[#2CAEA6] text-sm md:hidden block font-medium'>{tabT("filterTopic")}</p>
+                        <select className='md:hidden block focus:outline-none w-full border-b border-[#D5D5D5] py-[18px] font-medium text-[#1D252D]' onChange={(e) => setActiveTab(e.target.value)}>
+                            {tabs.map((tab) => (
+                                <option value={tab.id}>{tab.label}</option>
+                            ))}
+                        </select>
                         {tabs.map((tab) => (
-                            <button
+                            <button 
                                 key={tab.id}
                                 onClick={() => setActiveTab(tab.id)}
-                                className={` py-2 font-medium text-[13px] uppercase ${activeTab === tab.id
+                                className={`hidden md:block py-2 font-medium text-[13px] uppercase ${activeTab === tab.id
                                     ? "text-[#1D252D]"
                                     : "text-[#7B8892]"
                                     }`}
@@ -79,6 +86,7 @@ const FAQ = () => {
                                 {tab.label}
                             </button>
                         ))}
+                        
                     </div>
                     <div className='col-span-1 lg:block hidden'></div>
                     <div className=" lg:col-span-8 col-span-12 flex flex-col gap-5">

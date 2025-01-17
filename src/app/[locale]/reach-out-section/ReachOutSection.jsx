@@ -3,11 +3,13 @@ import ReachOutForm from "./ReachOutForm";
 import Image from 'next/image'
 import PartnerWithUsForm from "./PartnerWithUsForm";
 import { useTranslations } from 'next-intl';
+import { countryCodeIndia } from "@/utils/constants";
 
 export default function ReachOut() {
     const [activeTab, setActiveTab] = useState("ReachOut");
     const t = useTranslations('landingPage.reachOut');
-
+    const contactNumber = process.env.NEXT_PUBLIC_APP_OFFICE_NUMBER || 8288003902;
+    
     return (
         <div className="reachout-section relative">
             <div className="container mx-auto">
@@ -40,7 +42,7 @@ export default function ReachOut() {
                             </h1>
                             <p className="text-white text-left lg:text-xl text-[15px] font-light mb-6">
                                 {t('contactInfo')}
-                                <a href="tel:8288003902" className="font-bold">+91 8288003902</a>{" "}
+                                <a href={`tel:${contactNumber}`} className="font-bold"> {countryCodeIndia} {contactNumber}</a>{" "}
                                 <span>
                                     {t('knowMore')}
                                 </span>
