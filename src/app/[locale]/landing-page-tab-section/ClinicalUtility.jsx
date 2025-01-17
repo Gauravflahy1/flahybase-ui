@@ -3,7 +3,10 @@ import { clinicalUtilityStates } from '../data'
 import Image from 'next/image'
 import ListItem from '@/components/shared/components/ListItems'
 import Aos from 'aos'
+<<<<<<< HEAD
 import { useTranslations } from 'next-intl'
+=======
+>>>>>>> 162efc6e18108b8ac51f44e9cdd460de2d3ab6b1
 
 const ClinicalUtility = () => {
     const t = useTranslations('landingPage.ClinicalUtility');
@@ -27,6 +30,7 @@ const ClinicalUtility = () => {
         { name: t('cancerTypes.prostateCancer'), src: "/images/prostate-cancer.svg" },
         { name: t('cancerTypes.bladderCancer'), src: "/images/bladder-cancer.svg" }
     ];
+
 
     return (
         <div>
@@ -55,7 +59,11 @@ const ClinicalUtility = () => {
                             />
                         </div>
                         <div className='flex gap-4 items-center' data-aos="fade-left">
+<<<<<<< HEAD
                             <Image
+=======
+                            <Image 
+>>>>>>> 162efc6e18108b8ac51f44e9cdd460de2d3ab6b1
                                 width={290}
                                 height={293}
                                 className='w-full leverage-img-mob'
@@ -78,7 +86,11 @@ const ClinicalUtility = () => {
                     <div className='subtype-result lg:mb-0 mb-7'>
                         {clinicalUtilityStates(t).map((item, index) => {
                             return <div key={`${item.heading}-${index}`} className='grid grid-cols-12 lg:mb-10 mb-6 lg:mt-8 mt-4 elevated-grid gap-[10px]'>
+<<<<<<< HEAD
                                 <div style={{ backgroundColor: item.bgColor }} className='lg:col-span-6 col-span-12 lg:p-10 p-4 flex items-center justify-center lg:rounded-[80px] rounded-[40px] modern-order-1' data-aos={`${index == 1 ? "fade-left" : "fade-right"}`}>
+=======
+                                <div style={{backgroundColor: item.bgColor}} className='lg:col-span-6 col-span-12 lg:p-10 p-4 flex items-center justify-center lg:rounded-[80px] rounded-[40px] modern-order-1' data-aos={`${index == 1 ? "fade-left" : "fade-right"}`}>
+>>>>>>> 162efc6e18108b8ac51f44e9cdd460de2d3ab6b1
                                     <Image
                                         width={329}
                                         height={348}
@@ -168,6 +180,7 @@ const ClinicalUtility = () => {
                                 </button>
                             </div>
                             <div className='text-left text-lg'>
+<<<<<<< HEAD
                                 <p className='lg:whitespace-nowrap'>
                                     {t('instructionsForUse')}
                                 </p>
@@ -177,6 +190,10 @@ const ClinicalUtility = () => {
                                     </span>
                                     {t('download')}
                                 </button>
+=======
+                                <p className='lg:whitespace-nowrap'>FlahyRecovery™ Instructions For Use</p>
+                                <button className="register-button flex gap-[10px] !mt-3"><span><Image width={22} height={20} src='/images/download-icon-new.svg' /></span>Download</button>
+>>>>>>> 162efc6e18108b8ac51f44e9cdd460de2d3ab6b1
                             </div>
                         </div>
                     </div>
