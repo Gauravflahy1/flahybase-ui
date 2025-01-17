@@ -25,7 +25,7 @@ const Tabs = ({ tabs, isOrderText = false, scrollTo }) => {
                                 key={`tab-button-${index}`}
                                     onClick={() => setActiveTab(index)}
                                     className={`leading-[40px] lg:leading-[60px] text-base md:text-lg font-medium px-4 py-2 border-b-4 hover:text-textPrimary text-dark ${activeTab === index
-                                        ? 'border-b-4 border-[#2caea6]  text-textPrimary'
+                                        ? 'md:border-b-4 md:border-[#2caea6] text-textPrimary tab-border-active'
                                         : ' border-[#fff] '
                                         }`}
                                 >

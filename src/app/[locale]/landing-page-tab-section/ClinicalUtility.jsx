@@ -102,7 +102,7 @@ const ClinicalUtility = () => {
                     <h2 className='text-dark2 lg:text-35 text-25 font-medium pb-2 lg:px-20 px-0'>
                         {t('actionableResultsHeader')}
                     </h2>
-                    <div className='grid lg:grid-cols-6 md:grid-cols-3 grid-cols-2 lg:gap-y-7 gap-y-4 lg:mt-8 mt-4'>
+                    <div className='grid lg:grid-cols-6 md:grid-cols-3 grid-cols-2 lg:gap-y-7 gap-y-4 lg:mt-8 mt-4 items-start'>
                         {cancerTypes.map((cancerType, index) => {
                             return <div key={`${cancerType}-${index}`} className='flex flex-col justify-center items-center gap-3'>
                                 <div className='bg-white border-2 border-[#2CAEA6] flex justify-center items-center md:w-[170px] w-[150px] md:h-[170px] h-[150px] rounded-full cancer-image-section hover:bg-[#f5f5f5] ease-in duration-300 overflow-hidden solid-tumor-box'>
@@ -126,7 +126,7 @@ const ClinicalUtility = () => {
             </section>
             <section className='bg-white lg:py-[50px] py-[30px]'>
                 <div className="container">
-                    <div className="flex lg:flex-row flex-col lg:gap-10 gap-4 justify-center items-center flahy-text">
+                    <div className="flex lg:flex-row flex-col lg:gap-10 gap-4 justify-center items-center flahy-text description-flahy">
                         <Image
                             width={177}
                             height={141}
@@ -172,6 +172,7 @@ const ClinicalUtility = () => {
                                 <p className='lg:whitespace-nowrap'>
                                     {t('instructionsForUse')}
                                 </p>
+                                <p className='invisible'>FlahyRecovery</p>
                                 <button className="register-button flex gap-[10px] !mt-3">
                                     <span>
                                         <Image width={22} height={20} src='/images/download-icon-new.svg' />
