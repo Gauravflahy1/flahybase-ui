@@ -817,9 +817,10 @@ body {
   .tab-border-active{
     border: none;
   }
-  .mobile-tabs{
+  .mobile-tab-100{
     width: 100vw;
   }
+  
 }
 
 @media (max-width: 480px) {
