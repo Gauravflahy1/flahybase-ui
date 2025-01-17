@@ -1,12 +1,19 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
 import PrivacyAndTermsSection from './PrivacyAndTermsSection';
 import { countries } from '@/utils/constants';
 import { useTranslations } from 'next-intl';
 import { emailPattern, isValidNumber, noSpacesRegex } from '@/utils/regex';
+import fetchWrapper from '@/api/fetchWrapper';
+import { landingPageRoutes, patientApiRoutes } from '@/api/apiRoutes';
+import { getValidPayload } from '@/utils';
+import { toast } from 'react-toastify';
+import CircularProgressLoader from '@/ui/loaders/CircularProgress';
 
 const ReachOutForm = () => {
+    const errorT = useTranslations("");
+    const [loading, setLoading] = useState(false)
     const t = useTranslations("landingPage.reachOut.form");
     const validationSchema = Yup.object({
         first_name: Yup.string()
@@ -17,7 +24,7 @@ const ReachOutForm = () => {
             .max(50)
             .matches(noSpacesRegex, t("lastName.validation.invalid"))
             .required(t("lastName.validation.required")),
-        email: Yup.string().matches(emailPattern, t("email.validation.invalid")),
+        email: Yup.string().matches(emailPattern, t("email.validation.invalid")).required(t("email.validation.required")),
         gender: Yup.string(),
         contact: Yup.string()
             .matches(/^\d{10}$/, t("contact.validation.valid"))
@@ -26,6 +33,28 @@ const ReachOutForm = () => {
         country: Yup.string(),
         comments: Yup.string().max(250),
     });
+
+    const handleSubmit = async (values) => {
+        setLoading(true)
+        const payload = getValidPayload(values)
+        console.log('payload', payload)
+        try {
+            const response = await fetchWrapper(landingPageRoutes.reachOut, {
+                method: "POST",
+                body: JSON.stringify(payload),
+            });
+
+            if (response.errors) {
+                toast.error(response.errors[0]?.message || `${errorT("error.catchError")}`);
+                return;
+            }
+            toast.success(response.message);
+        } catch (error) {
+            toast.error(`${errorT("error.catchError")}`);
+        } finally {
+            setLoading(false)
+        }
+    };
 
     return (
         <Formik
@@ -40,7 +69,7 @@ const ReachOutForm = () => {
             }}
             validationSchema={validationSchema}
             onSubmit={(values) => {
-                console.log('Form data', values);
+                handleSubmit(values)
                 // Add your form submission logic here
             }}
         >
@@ -139,12 +168,16 @@ const ReachOutForm = () => {
                         />
                     </div>
                     <PrivacyAndTermsSection />
-                    <button
-                        type="submit"
-                        className="py-2 px-5 block border border-white text-[17px] bg-white text-[#2CAEA6] font-normal rounded-md hover:bg-transparent hover:text-white"
-                    >
-                        {t("submitButton")}
-                    </button>
+                    {
+                        loading ?
+                            <CircularProgressLoader color='green' />
+                            : <button
+                                disabled={loading}
+                                type="submit"
+                                className="py-2 px-5 block border border-white text-[17px] bg-white text-[#2CAEA6] font-normal rounded-md hover:bg-transparent hover:text-white"
+                            >
+                                {t("submitButton")}
+                            </button>}
                 </Form>
             )}
         </Formik>

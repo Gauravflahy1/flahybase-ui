@@ -63,5 +63,7 @@ export const labRoutes = {
 }
 
 export const landingPageRoutes = {
-  reachOut: "/show-interest"
+  reachOut: "/show-interest",
+  userReachOut: "/user-lead-interest",
+  partnerReachOut: "/partner-lead-interest"
 }
