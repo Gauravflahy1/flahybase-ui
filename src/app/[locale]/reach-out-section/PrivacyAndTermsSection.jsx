@@ -1,36 +1,33 @@
 import { publicRoutes } from '@/utils/routes'
 import Link from 'next/link'
 import React from 'react'
-
+import { useTranslations } from 'next-intl'
 const PrivacyAndTermsSection = () => {
-    return (
-        <p className="text-md text-left text-white font-light">
-            FlahyRecovery would like to send you information about our products
-            and services. You may unsubscribe from these communications at any
-            time. By submitting your information, you are agreeing to Nateras 
+    const t = useTranslations("landingPage.reachOut");
+    return  <p className="text-md text-left text-white font-light">
+    {t("privacyPolicyDescription")}
                
             <span className='px-2'> 
                 <Link
                     href={publicRoutes.terms}
-                    className="text-white-600 font-semibold hover:"
+                    className="text-white-600 font-semibold hover:text-teal-800"
                     target="_blank"
                 >
-                    terms of use
+            {t("terms")}
                 </Link> 
             </span> 
-            and  
+    {t("and")}
              <span className='px-2'>
                 <Link
                     href={publicRoutes.privacy}
                     className="text-white-600 font-semibold hover:text-teal-800"
                     target="_blank"
                 >
-                    privacy policy
+            {t("privacyPolicy")}
                 </Link>
             </span>
             .
         </p>
-    )
 }
 
 export default PrivacyAndTermsSection

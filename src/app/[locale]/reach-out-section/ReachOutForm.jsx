@@ -1,31 +1,59 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
 import PrivacyAndTermsSection from './PrivacyAndTermsSection';
 import { countries } from '@/utils/constants';
 import { useTranslations } from 'next-intl';
 import { emailPattern, isValidNumber, noSpacesRegex } from '@/utils/regex';
+import fetchWrapper from '@/api/fetchWrapper';
+import { landingPageRoutes, patientApiRoutes } from '@/api/apiRoutes';
+import { getValidPayload } from '@/utils';
+import { toast } from 'react-toastify';
+import CircularProgressLoader from '@/ui/loaders/CircularProgress';
 
 const ReachOutForm = () => {
-    const t = useTranslations("adminUploadReportForm");
+    const errorT = useTranslations("");
+    const [loading, setLoading] = useState(false)
+    const t = useTranslations("landingPage.reachOut.form");
     const validationSchema = Yup.object({
         first_name: Yup.string()
             .max(50)
-            .matches(noSpacesRegex, t("validation.invalid.firstName"))
-            .required(t("validation.firstName")),
+            .matches(noSpacesRegex, t("firstName.validation.invalid"))
+            .required(t("firstName.validation.required")),
         last_name: Yup.string()
             .max(50)
-            .matches(noSpacesRegex, t("validation.invalid.lastName"))
-            .required(t("validation.lastName")),
-        email: Yup.string().matches(emailPattern, t("validation.email.invalid")),
+            .matches(noSpacesRegex, t("lastName.validation.invalid"))
+            .required(t("lastName.validation.required")),
+        email: Yup.string().matches(emailPattern, t("email.validation.invalid")).required(t("email.validation.required")),
         gender: Yup.string(),
         contact: Yup.string()
-            .matches(/^\d{10}$/, t("validation.contact.valid"))
-            .required(t("validation.contact.required")),
-        zipCode: Yup.string().min(6),
+            .matches(/^\d{10}$/, t("contact.validation.valid"))
+            .required(t("contact.validation.required")),
+        zipCode: Yup.string().min(6, t("zipCode.validation.invalid")),
         country: Yup.string(),
         comments: Yup.string().max(250),
     });
+
+    const handleSubmit = async (values) => {
+        setLoading(true)
+        const payload = getValidPayload(values)
+        try {
+            const response = await fetchWrapper(landingPageRoutes.reachOut, {
+                method: "POST",
+                body: JSON.stringify(payload),
+            });
+
+            if (response.errors) {
+                toast.error(response.errors[0]?.message || `${errorT("error.catchError")}`);
+                return;
+            }
+            toast.success(response.message);
+        } catch (error) {
+            toast.error(`${errorT("error.catchError")}`);
+        } finally {
+            setLoading(false)
+        }
+    };
 
     return (
         <Formik
@@ -40,7 +68,7 @@ const ReachOutForm = () => {
             }}
             validationSchema={validationSchema}
             onSubmit={(values) => {
-                console.log('Form data', values);
+                handleSubmit(values)
                 // Add your form submission logic here
             }}
         >
@@ -48,7 +76,7 @@ const ReachOutForm = () => {
                 <Form className="space-y-4 reachout-form">
                     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>First Name <span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{t("firstName.label")} <span>*</span></label>
                             <Field
                                 name="first_name"
                                 type="text"
@@ -58,7 +86,7 @@ const ReachOutForm = () => {
                             <ErrorMessage name="first_name" component="div" className="text-red-500 text-sm" />
                         </div>
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Last Name <span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{t("lastName.label")} <span>*</span></label>
                             <Field
                                 name="last_name"
                                 type="text"
@@ -70,7 +98,7 @@ const ReachOutForm = () => {
                     </div>
                     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Email Address</label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{t("email.label")} <span>*</span></label>
                             <Field
                                 name="email"
                                 type="email"
@@ -80,7 +108,7 @@ const ReachOutForm = () => {
                             <ErrorMessage name="email" component="div" className="text-red-500 text-sm" />
                         </div>
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Phone<span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{t("contact.label")}<span>*</span></label>
                             <Field
                                 name="contact"
                                 type="tel"
@@ -98,7 +126,7 @@ const ReachOutForm = () => {
                     </div>
                     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Zip Code</label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{t("zipCode.label")} <span>*</span></label>
                             <Field
                                 name="zipCode"
                                 type="text"
@@ -114,7 +142,7 @@ const ReachOutForm = () => {
                             <ErrorMessage name="zipCode" component="div" className="text-red-500 text-sm" />
                         </div>
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Country</label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{t("country.label")} <span>*</span></label>
                             <Field
                                 name="country"
                                 as="select"
@@ -130,7 +158,7 @@ const ReachOutForm = () => {
                         </div>
                     </div>
                     <div className='text-left mb-4'>
-                        <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Comments</label>
+                        <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{t("comments.label")}</label>
                         <Field
                             name="comments"
                             as="textarea"
@@ -139,12 +167,16 @@ const ReachOutForm = () => {
                         />
                     </div>
                     <PrivacyAndTermsSection />
-                    <button
-                        type="submit"
-                        className="py-2 px-5 block border border-white bg-white text-[#2CAEA6] font-normal rounded-md hover:bg-transparent hover:text-white"
-                    >
-                        Submit
-                    </button>
+                    {
+                        loading ?
+                            <CircularProgressLoader color='green' />
+                            : <button
+                                disabled={loading}
+                                type="submit"
+                                className="py-2 px-5 block border border-white text-[17px] bg-white text-[#2CAEA6] font-normal rounded-md hover:bg-transparent hover:text-white"
+                            >
+                                {t("submitButton")}
+                            </button>}
                 </Form>
             )}
         </Formik>

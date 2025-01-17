@@ -1,10 +1,38 @@
+"use client";
+
 import React from 'react'
+import Link from 'next/link';
+import { publicRoutes } from '@/utils/routes';
+import { useTranslations } from 'next-intl';
 
 const SiteMapPage = () => {
+    const t = useTranslations("landingPage.footerLinks")
+
+    const footerItems = [
+        { label: "Landing Page", link: publicRoutes.baseRoute, liveLink: "https://flahyrecovery.lusites.xyz/en" },
+        { label: "Waiver", link: publicRoutes.wavier, liveLink: "https://flahyrecovery.lusites.xyz/en/waiver" },
+        { label: "Privacy and Policy", link: publicRoutes.privacy , liveLink: "https://flahyrecovery.lusites.xyz/enprivacy-policy"},
+        { label: "Terms and Conditions", link: publicRoutes.terms, liveLink: "https://flahyrecovery.lusites.xyz/en/terms-condition" },
+    ];
+
     return (
-        <div className='w-screen h-screen p-4'>
-            <iframe className='w-full h-full' src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3429.574872389892!2d76.80808487601637!3d30.730349785747183!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390fed2446f65525%3A0x979c826847e65181!2sg03%2C%203%2C%20Sector%2026%20Rd%2C%20Sector%2026%2C%20Chandigarh%2C%20160019!5e0!3m2!1sen!2sin!4v1737013728370!5m2!1sen!2sin" width="600" height="450" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div className="bg-gray-50 w-full min-h-full">
+      <div className="mx-auto p-8 max-w-4xl bg-white shadow-md rounded-lg">
+        <header className="mb-8">
+          <h1 className="text-4xl font-bold text-primary mb-2 pt-4">SiteMap</h1>
+        </header>
+        <div className="text-base space-y-2">
+          <ul className='flex flex-col'>
+                {footerItems.map((item) => {
+                    return <li className='grid lg:grid-cols-3 grid-cols-1 gap-4 mb-3' key={`footer-${item.label}`}>
+                        <Link href={item.link} className='text-black font-medium '>{item.label} : </Link>
+                        <Link href={item.link} className='font-medium underline text-blue-500'>{item.liveLink}</Link>
+                    </li>
+                })}
+            </ul>
         </div>
+      </div>
+    </div>
     )
 }
 

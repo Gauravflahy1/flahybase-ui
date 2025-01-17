@@ -1,30 +1,35 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
-import { countries, gender } from '@/utils/constants';
+import { countries } from '@/utils/constants';
 import PrivacyAndTermsSection from './PrivacyAndTermsSection';
 import { useTranslations } from 'next-intl';
 import { emailPattern, isValidNumber, noSpacesRegex } from '@/utils/regex';
+import fetchWrapper from '@/api/fetchWrapper';
+import { landingPageRoutes } from '@/api/apiRoutes';
+import { getValidPayload } from '@/utils';
+import { toast } from 'react-toastify';
+import CircularProgressLoader from '@/ui/loaders/CircularProgress';
 
 const PartnerWithUsForm = () => {
+    const errorT = useTranslations("");
+    const [loading, setLoading] = useState(false)
+    const formT = useTranslations("landingPage.reachOut.form");
 
-    const t = useTranslations("adminAddNewPatient");
-    const validationT = useTranslations("adminUploadReportForm");
     const validationSchema = Yup.object({
         first_name: Yup.string()
             .max(50)
-            .matches(noSpacesRegex, validationT("validation.invalid.firstName"))
-            .required(validationT("validation.firstName")),
+            .matches(noSpacesRegex, formT("firstName.validation.invalid"))
+            .required(formT("firstName.validation.required")),
         last_name: Yup.string()
             .max(50)
-            .matches(noSpacesRegex, validationT("validation.invalid.lastName"))
-            .required(validationT("validation.lastName")),
-        email: Yup.string().matches(emailPattern, validationT("validation.email.invalid")),
-        gender: Yup.string(),
+            .matches(noSpacesRegex, formT("lastName.validation.invalid"))
+            .required(formT("lastName.validation.required")),
+        email: Yup.string().matches(emailPattern, formT("email.validation.invalid")).required(formT("email.validation.required")),
         contact: Yup.string()
-            .matches(/^\d{10}$/, validationT("validation.contact.valid"))
-            .required(validationT("validation.contact.required")),
-        zipCode: Yup.string().min(6),
+            .matches(/^\d{10}$/, formT("contact.validation.valid"))
+            .required(formT("contact.validation.required")),
+        zipCode: Yup.string().min(6, formT("zipCode.validation.invalid")),
         country: Yup.string(),
         company: Yup.string(),
         comments: Yup.string().max(250),
@@ -37,26 +42,42 @@ const PartnerWithUsForm = () => {
         contact: '',
         zipCode: '',
         country: '',
-        gender: '',
         company: '',
         comments: '',
     };
 
-    const handleSubmit = (values) => {
-        console.log('Form values:', values);
-    };
 
+    const handleSubmit = async (values) => {
+        setLoading(true)
+        const payload = getValidPayload(values)
+        try {
+            const response = await fetchWrapper(landingPageRoutes.partnerReachOut, {
+                method: "POST",
+                body: JSON.stringify(payload),
+            });
+
+            if (response.errors) {
+                toast.error(response.errors[0]?.message || `${errorT("error.catchError")}`);
+                return;
+            }
+            toast.success(response.message);
+        } catch (error) {
+            toast.error(`${errorT("error.catchError")}`);
+        } finally {
+            setLoading(false)
+        }
+    };
     return (
         <Formik
             initialValues={initialValues}
             validationSchema={validationSchema}
             onSubmit={handleSubmit}
         >
-            {({ setFieldValue, values, errors, touched }) => (
+            {({ errors, touched }) => (
                 <Form className="space-y-4 reachout-form">
                     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>First Name <span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{formT("firstName.label")} <span>*</span></label>
                             <Field
                                 name="first_name"
                                 type="text"
@@ -66,7 +87,7 @@ const PartnerWithUsForm = () => {
                             <ErrorMessage name="first_name" component="div" className="text-red-500 text-sm" />
                         </div>
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Last Name <span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{formT("lastName.label")} <span>*</span></label>
                             <Field
                                 name="last_name"
                                 type="text"
@@ -78,7 +99,7 @@ const PartnerWithUsForm = () => {
                     </div>
                     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Email Address</label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{formT("email.label")} <span>*</span></label>
                             <Field
                                 name="email"
                                 type="email"
@@ -88,7 +109,7 @@ const PartnerWithUsForm = () => {
                             <ErrorMessage name="email" component="div" className="text-red-500 text-sm" />
                         </div>
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Phone<span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{formT("contact.label")}<span>*</span></label>
                             <Field
                                 name="contact"
                                 type="tel"
@@ -106,7 +127,7 @@ const PartnerWithUsForm = () => {
                     </div>
                     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Zip Code</label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg   '>{formT("zipCode.label")}</label>
                             <Field
                                 name="zipCode"
                                 type="text"
@@ -122,7 +143,7 @@ const PartnerWithUsForm = () => {
                             <ErrorMessage name="zipCode" component="div" className="text-red-500 text-sm" />
                         </div>
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Country</label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{formT("country.label")}</label>
                             <Field
                                 name="country"
                                 as="select"
@@ -137,26 +158,9 @@ const PartnerWithUsForm = () => {
                             <ErrorMessage name="country" component="div" className="text-red-500 text-sm" />
                         </div>
                     </div>
-                    <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
+                    <div className="gap-4">
                         <div className='text-left'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Gender</label>
-                            <Field
-                                as="select"
-                                name="gender"
-                                className={`w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 px-0 text-white !focus:shadow-none py-[9px] border-[rgba(255,255,255,0.7)] border ${errors.gender && touched.gender ? 'border-red-500' : 'border-gray-300'
-                                    } rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none`}
-                            >
-                                <option value="">{t("form.genderOptions.default")}</option>
-                                {gender.map((gendr) => {
-                                    return <option key={`gender-${gendr.label}`} value={gendr.value}>
-                                        {t(`form.genderOptions.${gendr.label.toLowerCase()}`)}
-                                    </option>
-                                })}
-                            </Field>
-                            <ErrorMessage name="gender" component="div" className="text-red-500 text-sm" />
-                        </div>
-                        <div className='text-left'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Company</label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{formT("company.label")}</label>
                             <Field
                                 type="text"
                                 name="company"
@@ -166,7 +170,7 @@ const PartnerWithUsForm = () => {
                         </div>
                     </div>
                     <div className='text-left mb-4'>
-                        <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal'>Comments</label>
+                        <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{formT("comments.label")}</label>
                         <Field
                             name="comments"
                             as="textarea"
@@ -175,12 +179,16 @@ const PartnerWithUsForm = () => {
                         />
                     </div>
                     <PrivacyAndTermsSection />
-                    <button
-                        type="submit"
-                        className="py-2 px-5 block border border-white bg-white text-[#2CAEA6] font-normal rounded-md hover:bg-transparent hover:text-white"
-                    >
-                        Submit
-                    </button>
+                    {
+                        loading ?
+                            <CircularProgressLoader color='green' />
+                            : <button
+                                disabled={loading}
+                                type="submit"
+                                className="py-2 px-5 block border border-white text-[17px] bg-white text-[#2CAEA6] font-normal rounded-md hover:bg-transparent hover:text-white"
+                            >
+                                {formT("submitButton")}
+                            </button>}
                 </Form>
             )}
         </Formik>

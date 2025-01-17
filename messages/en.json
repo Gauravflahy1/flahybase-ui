@@ -1,10 +1,10 @@
 {
   "landingPage": {
     "header": {
-      "logoAlt": "FlahyRecovery"
+      "logoAlt": "FlahyRecovery™"
     },
     "content": {
-      "heading":"FlahyRecovery",
+      "heading": "FlahyRecovery™",
       "comingSoon": "Coming Soon..",
       "precisionWithAI": "Enabling Precision with {highlight}",
       "descriptionSpan": "FlahyRecovery™ is an algorithmic immune subtyping test that leverages Artificial Intelligence to analyze the Tumor Microenvironment (TME).",
@@ -20,6 +20,235 @@
       "submitButton": "Submit",
       "submitting": "Submitting..."
     },
+    "tabs": {
+      "overview": "Overview",
+      "clinicalUtility": "Clinical Utility",
+      "exploreReport": "Explore the Report",
+      "faq": "FAQ",
+      "filterTopic":"Filter by topic",
+      "orderTheTest": "Order the Test"
+    },
+    "footerLinks": {
+      "aboutUs": "About Us",
+      "privacyPolicy": "Privacy Policy",
+      "termsConditions": "Terms & Conditions",
+      "waiver": "Waiver",
+      "sitemap": "Sitemap"
+    },
+    "overview": {
+      "title": "Personalizing Clinical Management by Capturing The TME.",
+      "description": "The FlahyRecovery™ test is built to address the difference in tumour progression across individuals resulting from variations in their genetic profiles.",
+      "immuneStatesTitle": "Immune States of the TME",
+      "immuneStates": {
+        "elevated": {
+          "label": "Elevated Immunity",
+          "content1": "The EI Tumor is 'Hot' from the immunological standpoint.",
+          "content2": "The immune system has detected the tumor and is in active state.",
+          "content3": "This is shown via high immune cell presence in the TME."
+        },
+        "moderate": {
+          "label": "Moderate Immunity",
+          "content1": "The MI Tumor is “Intermediate” from the immunological standpoint.",
+          "content2": "The Tumor is able mostly progress undetected by the immune system.",
+          "content3": "This is shown via reduced immune cell presence in the TME versus the EI Tumor."
+        },
+        "suppressed": {
+          "label": "Suppressed Immunity",
+          "content1": "The SI Tumour is 'Cold' from the immunological standpoint. ",
+          "content2": "The tumor has suppressed immune system activity within the TME. ",
+          "content3": "The tumor has suppressed immune system activity within the TME. "
+        }
+      },
+      "tmeUnderstanding": "Understanding the Tumor Microenvironment (TME)",
+      "tmeDescription": "The Tumor Microenvironment is the biological environment surrounding cancer cells, and understanding its condition especially with regards to the immune system activity is key to detecting how the tumour is progressing in the body, and how the immune system is reacting to it.",
+      "flahyRecoveryTitle": "FlahyRecovery's Innovative Tumor Assessment",
+      "flahyRecoveryDescription": "FlahyRecovery™ utilizes a statistical algorithm to assess the expression of a comprehensive gene panel of genes involved in immune system functioning and tumor response. This results in an accurate assessment of whether the tumor is hot, intermediate, or cold, from the immunological standpoint.",
+      "cancerCell": "Cancer Cell",
+      "tumorMacrophages": "Tumor-Associated Macrophages",
+      "naturalKiller": "Natural Killer (NK)",
+      "dendriticCell": "Dendritic Cell",
+      "tCell": "T-Cell",
+      "cancerCellAlt": "Add Report for Cancer Cell",
+      "tumorMacrophagesAlt": "Add Report for Tumor-Associated Macrophages",
+      "naturalKillerAlt": "Add Report for Natural Killer",
+      "dendriticCellAlt": "Add Report for Dendritic Cell",
+      "tCellAlt": "Add Report for T-Cell"
+    },
+    "ClinicalUtility": {
+      "leverageHeading": "Leverage the Power of Targeted RNA Sequencing To Digitize Relevant TME Biology & an AI Algorithm To Process It",
+      "specificity": "A specificity exceeding 70% across all three subtypes: EI/MI/SI.",
+      "sensitivity": "A sensitivity exceeding 70% across all three subtypes: EI/MI/SI.",
+      "header": "Leverage the Power of Targeted RNA Sequencing To Digitize Relevant TME Biology & an AI Algorithm To Process It",
+      "description1": "Focusing on the RNA is key to digitizing gene expression. RNA is the instruction set for protein synthesis.",
+      "description2": "Targeting specific RNA Transcripts linked to the FlahyRecovery™ Gene Panel improves digitization robustness and use of FFPE.",
+      "description3": "The FlahyRecovery™ Gene Panel consists if 1275 genes associated to immune system functioning. Click here to view the panel",
+      "description4": "A trained AI algorithm allows to comprehensible process the digitized biology.",
+      "summaryHeader": "Summary Descriptions on Clinical Utility of FlahyRecovery™ Subtype Results",
+      "immuneStates": {
+        "elevated": {
+          "label": "Elevated Immunity",
+          "content1": "The EI Tumor has elevated immune cell signalling and immune signal transduction.",
+          "content2": "The active immune system status gives these tumours the best overall prognosis versus SI and MI tumours.",
+          "content3": "Importantly the EI tumour has a positive prognosis under immune checkpoint inhibitor administration. This is due to Immune Infiltration within the TME and increased expression of immune checkpoint, due to late stage activation or exhaustion of Immune-Cells. With checkpoint inhibition, the immune cells can effectively recognize the tumour cells."
+        },
+        "moderate": {
+          "label": "Moderate Immunity",
+          "content1": "The MI tumor has moderate immune cell signalling and signalling transduction. The immune cells are not activated, there is reduced checkpoint expression versus EI Tumors.",
+          "content2": "These tumours have a better overall prognosis and survival than the SI tumor.",
+          "content3": "Given the inactive status of the immune cells, combination treatment procedures that include activation of T-Cells, followed by checkpoint inhibition may improve treatment outcome."
+        },
+        "suppressed": {
+          "label": "Suppressed Immunity",
+          "content1": "The SI tumour has suppressed immune cell signalling and signal transduction.",
+          "content2": "The SI tumours have a worse overall prognosis versus EI & MI tumours.",
+          "content3": "Given the suppressed nature of the TME, it is beneficial to assess these tumours as frequently and thoroughly as possible, for accurate response assessment and in-time clinical management changes. Combination therapies that targeted the immune-suppressive cells are likely to improve treatment outcomes."
+        }
+      },
+      "actionableResultsHeader": "FlahyRecovery™ provides actionable results on the following solid tumors.",
+      "testDescription": "Description of the FlahyRecovery™ test.",
+      "understandHowWorksHeader": "Understand How FlahyRecovery™ Works in Detail",
+      "assayPaperDescription": "The FlahyRecovery™ Immune Subtyping Assay Paper with Analytical Validation",
+      "comingSoon": "Coming Soon",
+      "instructionsForUse": "FlahyRecovery™ Instructions For Use",
+      "download": "Download",
+      "cancerTypes": {
+        "breastCancer": "Breast Cancer",
+        "nonSmallCellLungCancer": "Non Small Cell Lung Cancer",
+        "gastricCancer": "Gastric Cancer",
+        "headAndNeckCancer": "Head and Neck Cancer",
+        "skinCancer": "Skin Cancer",
+        "colonCancer": "Colon Cancer",
+        "kidneyCancer": "Kidney Cancer",
+        "pancreaticCancer": "Pancreatic Cancer",
+        "brainCancer": "Brain Cancer",
+        "esophagealCancer": "Esophageal Cancer",
+        "prostateCancer": "Prostate Cancer",
+        "bladderCancer": "Bladder Cancer"
+      }
+    },
+    "faq": {
+      "heading": "FlahyRecovery™ Frequently Asked Questions",
+      "general": {
+        "label": "GENERAL",
+        "heading1": "How does FlahyRecovery™ inform clinical management?",
+        "content1": "Flahybase is an immune subtyping assay for solid tumors that assess the tumor microenvironment from the immunological standpoint. The subtype results are informative of how the tumor is progressing in the body and if the immune system is responding to it. This informs clinical management.",
+        "heading2": "What is needed for the FlahyRecovery™ test?",
+        "content2": "The tissue sample/specimen in FFPE form. These are also known as tissue blocks.",
+        "heading3": "How is FlahyRecovery™ different from a DNA sequencing-based test?",
+        "content3": "FlahyRecovery™ utilizes targeted RNA sequencing versus DNA sequencing which looks at the DNA. As RNA is the instruction set for gene expression, focusing on it gives a clear picture of the tumor microenvironment from an immunological standpoint.",
+        "heading4": "What is the turnaround time?",
+        "content4": "The turnaround time is 2-3 weeks and will be 2 weeks for most cases.",
+        "heading5": "When is the ideal time to order the FlahyRecovery™ test?",
+        "content5": "The ideal time is right after a cancer diagnosis, or right after the surgical removal of the tumor tissue."
+      },
+      "reports": {
+        "label": "REPORTS",
+        "heading1": "How will I receive the FlahyRecovery™ Report?",
+        "content1": "The FlahyRecovery™ report will be delivered via the FlahyRecovery™ web application. Users will receive a notification on their mobile number/email once their report is ready. The report will show up on the user dashboard upon login. You can then share the report with your clinician/oncologist."
+      },
+      "ordering": {
+        "label": "ORDERING & LOGISTICS",
+        "heading1": "How to order FlahyRecovery™?",
+        "content1": "You can order FlahyRecovery™ by filling in the order form. A Flahy associate will then reach out to you and guide you on the simple process, which involves connecting you to our diagnostic lab partner that is nearest to your location.",
+        "heading2": "Will I have to ship the specimen?",
+        "content2": "There is no need for you to send the specimen to us. Flahy or our diagnostic lab partners will handle the logistics from and to the medical center that is housing your specimen."
+      },
+      "billing": {
+        "label": "BILLING",
+        "heading1": "How to pay for FlahyRecovery™?",
+        "content1": "Flahy does not accept direct payments for FlahyRecovery™. You would pay directly to our lab partner that would be handling your FlahyRecovery™ order. A Flahy associate will guide you on that."
+      }
+    },
+    "exploreReport": {
+      "heading": "The FlahyRecovery™ Report And Its Sections"
+    },
+    "videoSteps": {
+      "title": "The FlahyRecovery™ Process Step By Step",
+      "steps1": {
+        "label": "Obtaining The Specimen",
+        "description": "The FlahyRecovery™ process begins with obtaining a very small sample of the preserved tumour biopsy or surgically removed tumour tissue."
+      },
+      "steps2": {
+        "label": "Digitizing TME Biology",
+        "description": "The relevant biological information is then digitised via a specialised machine in a process also known as Next Generation Sequencing."
+      },
+      "steps3": {
+        "label": "Processing The Biology",
+        "description": "This digitised biology is then fed to a trained algorithm that processes it to assess the status of the TME from the immunological standpoint."
+      },
+      "steps4": {
+        "label": "Reporting The Result",
+        "description": "The result is then put on a report with relevant supporting information and shared via the FlahyRecovery™ application."
+      }
+    },
+    "reachOut": {
+      "title": "Order / Know more about FlahyRecovery™",
+      "contactInfo": "Connect with us via submitting this form or call us at ",
+      "knowMore": "to know more.",
+      "reachOutButton": "Reach Out to Us",
+      "partnerButton": "Partner With Us",
+      "form": {
+        "submitButton": "Submit",
+        "firstName": {
+          "label": "First Name",
+          "validation": {
+            "required": "First Name is required",
+            "invalid": "Please enter a valid first name"
+          }
+        },
+        "lastName": {
+          "label": "Last Name",
+          "validation": {
+            "required": "Last Name is required",
+            "invalid": "Please enter a valid last name"
+          }
+        },
+        "email": {
+          "label": "Email Address",
+          "validation": {
+            "required": "Email Address is required",
+            "invalid": "Please enter a valid email address"
+          }
+        },
+        "contact": {
+          "label": "Phone",
+          "validation": {
+            "required": "Phone number is required",
+            "valid": "Please enter a valid phone number"
+          }
+        },
+        "zipCode": {
+          "label": "Zip Code",
+          "validation": {
+            "required": "Zip Code is required",
+            "invalid": "Please enter a valid zip code"
+          }
+        },
+        "country": {
+          "label": "Country",
+          "validation": {
+            "required": "Country is required",
+            "invalid": "Please enter a valid country"
+          }
+        },
+        "company": {
+          "label": "Company",
+          "validation": {
+            "invalid": "Please enter a valid company name"
+          }
+        },
+        "comments": {
+          "label": "Comments",
+          "validation": {
+            "invalid": "Please enter a valid comments"
+          }
+        }
+      },
+      "privacyPolicyDescription": " FlahyRecovery™ would like to send you information about our products and services. You may unsubscribe from these communications at any time. By submitting your information, you are agreeing to Natera's",
+      "and": "and",
+      "terms": "terms of use",
+      "privacyPolicy": "privacy policy"
+    },
     "footer": {
       "description": "Want to know more or get the FlahyRecovery™ test done? Please enter your email and our team will get in touch with details and updates.",
       "emailPlaceholder": "Enter Your Email",
@@ -29,14 +258,14 @@
       },
       "errorMessage": "Please enter a valid email address.",
       "successMessage": "We will contact you soon!",
-      "copyRight": "{year} © Flahy. All Rights Reserved | Powered By",
+      "copyRight": "{year} © Flahy. All Rights Reserved | Powered By Flahy",
       "poweredBy": "Flahybase.com"
     }
   },
   "termsAndConditionPage": {
     "heading": "Terms and Conditions",
     "lastUpdated": "Last Updated",
-    "description": "These terms and conditions (“Terms”) govern the use of FlahyRecovery, an in-vitro diagnostic tool developed and offered by Flahy to process genetic information and generate a report indicating the immune activity within a tumour (“Software”). These Terms also include any other guidelines, additional terms, policies, or disclaimers made available or issued by FLH Technologies Private Limited (“Flahy”, “we”, “our”, or “us”) from time to time.",
+    "description": "These terms and conditions (“Terms”) govern the use of FlahyRecovery™, an in-vitro diagnostic tool developed and offered by Flahy to process genetic information and generate a report indicating the immune activity within a tumour (“Software”). These Terms also include any other guidelines, additional terms, policies, or disclaimers made available or issued by FLH Technologies Private Limited (“Flahy”, “we”, “our”, or “us”) from time to time.",
     "bindingContract": "These Terms constitute a binding and enforceable contract between Flahy and the user of the Software (“you”). You represent and warrant that you have full legal capacity and authority to agree and bind yourself to these Terms. If you are using the Software on behalf of another party (for example, a company or an organisation), you represent and warrant that you have the authority to enter into these Terms on behalf of such party and bind such party to these Terms.",
     "labPartners": "If you are a laboratory that we have partnered with in relation to the Software (“Lab Partner(s)”), these Terms will act as additional terms, requirements, and conditions based on which you will use the Software under the agreement executed between Flahy and you (“Agreement”). Notwithstanding anything mentioned in the Terms or the Agreement, if there is a conflict between the provisions of these Terms and the provisions of the Agreement, the provisions of the Agreement will prevail.",
     "consentAgreement": "By using the Software, you agree that you have read, understood, and are bound by these Terms as amended from time to time, and that you comply with its requirements.",
@@ -45,7 +274,7 @@
     "theSoftware": {
       "title": "THE SOFTWARE",
       "description1": "The Software is an artificial intelligence-enabled in-vitro diagnostic tool to assist in analysing tumour microenvironment to generate a report indicating the immune activity within a tumour, allowing clinicians to design precise treatments and improve health outcomes for patients.",
-      "description2": "To use the Software, you will have to complete the registration and the sign on process on FlahyRecovery\u2019s website. Flahy reserves the right to offer its users with free trials and evaluation products. These Terms shall also apply for free trials or evaluation products.",
+      "description2": "To use the Software, you will have to complete the registration and the sign on process on FlahyRecovery™\u2019s website. Flahy reserves the right to offer its users with free trials and evaluation products. These Terms shall also apply for free trials or evaluation products.",
       "description3": "You are responsible and liable for all activities that take place on or through the Software. Flahy is not liable for any unauthorised access to the Software, including but not limited to hacking and security breaches. Flahy reserves, at its sole discretion, the right to revoke your use of the Software if it is of the opinion that the Software is being used by an unauthorised party or in an unauthorised manner."
     },
     "reports": {
@@ -268,7 +497,7 @@
     "disclaimer4": "You agree that measurements of immunity should be considered in the context of your medical history and in conjunction with other diagnostic procedures and comprehensive clinical evaluations. There is a possibility that, due to reasons such as errors during sample collection and labelling, storage, processing, quality or technical errors, this result may be inaccurate and you agree that Flahy shall not be liable for any claim, loss, or liability arising out of or in connection with the report in such situation, including but not limited to the partial or inaccurate result.",
     "disclaimer5": "This report is generated within a specific timeframe known as the turnaround time (TAT). However, the actual TAT may differ based on the complexity of the analysis required and information provided along with the sample. We cannot be held liable for any delays that occur beyond the mentioned TAT.",
     "disclaimer6": "This report is strictly not a medical diagnostic report and you acknowledge and accept that the report is intended solely for informational purposes and shall not be construed as a medical certificate, medical laboratory report, or diagnostic report. This report is not a substitute for professional medical advice, and you should consult a qualified healthcare professional for a comprehensive evaluation and interpretation of your result.",
-    "disclaimer7": "FlahyRecovery conducts its analysis based solely on the observations derived from the submitted sample.",
+    "disclaimer7": "FlahyRecovery™ conducts its analysis based solely on the observations derived from the submitted sample.",
     "disclaimer8": "The test is not intended for individuals under 18 years of age.",
     "disclaimer9": "You confirm that you have read and fully understand this waiver."
   },
@@ -326,7 +555,7 @@
     "proceed": "Proceed"
   },
   "Header": {
-    "orderText": "FlahyRecovery Order",
+    "orderText": "FlahyRecovery™ Order",
     "reportText": "Upload Report",
     "createAccount": "Create Flahy Account",
     "accountSettings": "Account Settings",
@@ -380,7 +609,7 @@
   },
   "AdminDashboard": {
     "patientsTitle": "FR Users",
-    "reportsTitle": "FlahyRecovery Reports",
+    "reportsTitle": "FlahyRecovery™ Reports",
     "partnersTitle": "Commercial Partners",
     "specimenTodayTitle": "Order Generated Today",
     "specimensTableheading": "Latest Specimens",
@@ -746,12 +975,12 @@
     "LAB_DASHBOARD": {
       "dashboard": "Dashboard",
       "orderAddedToday": "Order Added Today",
-      "flahyRecoveryReports": "FlahyRecovery Reports",
+      "flahyRecoveryReports": "FlahyRecovery™ Reports",
       "patients": "FR Users",
       "latestReadyReports": "Latest Ready Reports",
       "pendingReports": "Pending Reports",
       "downloadReport": "Download Report",
-      "downloadingReport":"Downloading Report..",
+      "downloadingReport": "Downloading Report..",
       "LATEST_READY_REPORTS": {
         "name": "Name",
         "sourceID": "Source ID",
@@ -787,7 +1016,7 @@
       "action": "Action"
     },
     "ADD_FLAHY_RECOVERY_ORDER": {
-      "heading": "Add FlahyRecovery Order",
+      "heading": "Add FlahyRecovery™ Order",
       "patientPhoneOrFlahyID": "FR User Phone Number/Flahy ID",
       "patientPhoneOrFlahyIDPlaceholder": "Enter FR User Phone No./Flahy ID to Search",
       "lookUp": "Look up",
@@ -804,9 +1033,10 @@
       "save": "Save",
       "createNewOne": "Create a new one",
       "subHeading": "Lookup an existing patient via Phone number/Flahy ID or create a new by filling in the details",
-      "flahyAddedSuccess": "FlahyRecovery order added successfully",
+      "flahyAddedSuccess": "FlahyRecovery™ order added successfully",
       "flahyUserFetchSuccess": "Flahy User details fetched successfully",
       "flahyIDError": "Flahy ID is required for lookup."
     }
-  }
+  },
+  "contactInfo": "Connect with us via submitting this form or call us at <strong>{phone}</strong> to know more."
 }

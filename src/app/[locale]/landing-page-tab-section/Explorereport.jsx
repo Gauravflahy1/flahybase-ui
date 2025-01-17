@@ -1,12 +1,14 @@
 import React from 'react';
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 
-const Explorereport = () => {
+const ExploreReport = () => {
+    const t = useTranslations("landingPage")
     return (
-        <section className='bg-[#FDAF8238] py-[50px]'>
+        <section className='bg-[#F1EEEA] py-[50px]'>
             <div className="container mx-auto">
                 <h2 className='text-dark2 lg:text-35 text-25 font-medium leading-10 lg:text-center text-left pb-8'>
-                    The FlahyRecovery™ Report And Its Sections
+                    {t("exploreReport.heading")}
                 </h2>
                 <div className="grid lg:grid-cols-2 grid-cols-1 lg:gap-y-8 gap-y-6">
                     <div
@@ -78,4 +80,4 @@ const Explorereport = () => {
     )
 }
 
-export default Explorereport
+export default ExploreReport

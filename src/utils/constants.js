@@ -14,6 +14,8 @@ export const languages = [
   { code: "ml", name: "മലയാളം" },
 ];
 
+export const countryCodeIndia = "+91"
+
 export const defaultLocale = "en"
 
 export const locales = ['en', 'hi', 'bn', 'mr', 'ta', 'te', 'gu', 'ur', 'pa', 'kn', 'or', 'ml']

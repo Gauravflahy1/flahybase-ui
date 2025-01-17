@@ -1,7 +1,8 @@
 "use client";
-import { patientRoutes } from "@/utils/routes";
+import { patientRoutes, publicRoutes } from "@/utils/routes";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export default function AuthLayout({ children }) {
@@ -12,7 +13,7 @@ export default function AuthLayout({ children }) {
   return (
     <div className='flex min-h-screen h-auto items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>
       <div className="rounded-xl px-8 py-10 w-[calc(100%-30px)] max-w-[487px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
-        <div className="text-center mb-6">
+        <Link to={publicRoutes.baseRoute} className="text-center mb-6 cursor-pointer">
           <Image
             width={345}
             height={47}
@@ -20,7 +21,7 @@ export default function AuthLayout({ children }) {
             alt="Logo"
             className="m-auto"
           />
-        </div>
+        </Link>
        {checkLoginScreen && <h2 className="text-2xl font-semibold display-style mb-2">
           {t("adminAddNewPatient.welCome")}
         </h2>}

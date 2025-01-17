@@ -22,7 +22,7 @@ const geistMono = localFont({
 });
 
 export const metadata = {
-  title: "FlahyRecovery",
+  title: "FlahyRecovery™",
   description: "Enabling Precision with AI",
 };
 
