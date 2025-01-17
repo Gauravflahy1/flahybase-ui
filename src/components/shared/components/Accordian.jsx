@@ -28,7 +28,7 @@ const Accordion = ({ heading, content }) => {
                         />}
                 </span>
             </button>
-            {isOpen && <p className="pt-[10px] text-[#425563]  text-left">{content}</p>}
+            {isOpen && <p className="pt-[10px] text-[#425563]   text-left">{content}</p>}
         </div>
     );
 };

@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 const ExploreReport = () => {
     const t = useTranslations("landingPage")
     return (
-        <section className='bg-[#FDAF8238] py-[50px]'>
+        <section className='bg-[#F1EEEA] py-[50px]'>
             <div className="container mx-auto">
                 <h2 className='text-dark2 lg:text-35 text-25 font-medium leading-10 lg:text-center text-left pb-8'>
                     {t("exploreReport.heading")}

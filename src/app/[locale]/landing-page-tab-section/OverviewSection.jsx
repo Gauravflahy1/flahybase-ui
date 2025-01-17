@@ -10,7 +10,7 @@ const Overview = () => {
 
     document.addEventListener('scroll', () => {
         const scrollPosition = window.scrollY;
-        const triggerPoint = 200;
+        const triggerPoint = 1200;
       
         const childTwo = document.querySelector('.immune-state-cards div:nth-child(2)');
         const childThree = document.querySelector('.immune-state-cards div:nth-child(3)');
@@ -31,15 +31,15 @@ const Overview = () => {
                             <h2 className='text-dark2 lg:text-35 text-25 font-medium leading-10 pb-2'>
                                 {t('title')}
                             </h2>
-                            <p className='text-base text-[#425563]'>
+                            <p className='md:text-base text-sm text-[#425563]'>
                                 {t('description')}
                             </p>
                         </div>
                         <Image
                             width={676}
                             height={474}
-                            className='w-full'
-                            src='/images/overeview-personalizing-clinical.svg'
+                            className=''
+                            src='/images/overeview-personalizing-clinical.webp'
                             alt='Capturing The TME' 
                         />
                     </div>
@@ -56,7 +56,7 @@ const Overview = () => {
                                     {t('tmeUnderstanding')}
                                 </h3>
                             </div>
-                            <p className='text-base text-left mb-1 text-[#425563] font-light'>
+                            <p className='md:text-base text-sm text-left mb-1 text-[#425563] font-light'>
                                 {t('tmeDescription')}
                             </p>
                         </div>
@@ -73,7 +73,7 @@ const Overview = () => {
                                     {t('flahyRecoveryTitle')}
                                 </h3>
                             </div>
-                            <p className='text-base text-left mb-1 text-[#425563] font-light'>
+                            <p className='md:text-base text-sm text-left mb-1 text-[#425563] font-light'>
                                 {t('flahyRecoveryDescription')}
                             </p>
                         </div>
