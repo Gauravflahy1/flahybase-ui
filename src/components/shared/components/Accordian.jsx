@@ -2,7 +2,6 @@ import Image from "next/image";
 import { useState } from "react";
 
 const Accordion = ({ heading, content, item }) => {
-    console.log('item', item)
     const [isOpen, setIsOpen] = useState(false);
 
     return (
