@@ -50,7 +50,6 @@ const PartnerWithUsForm = () => {
     const handleSubmit = async (values) => {
         setLoading(true)
         const payload = getValidPayload(values)
-        console.log('payload', payload)
         try {
             const response = await fetchWrapper(landingPageRoutes.partnerReachOut, {
                 method: "POST",
