@@ -99,6 +99,7 @@ const LandingPage = () => {
                                     })}
                                 </ul>
                             </div>
+                            <div></div>
                         </div>
                     </footer>
                     <div className="footer-text">

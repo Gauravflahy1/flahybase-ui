@@ -223,7 +223,7 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
   };
 
   return (
-    <div className="p-1 lg:p-4">
+    <div className="">
       {isDownloading && (
         <div
           className={`bg-[#F9FAFC] text-black p-4 fixed top-14 right-5 m-4 z-50 rounded-lg shadow-lg flex items-center gap-2 transition-all duration-300 ease-in-out`}
@@ -233,50 +233,51 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
           </div>
         </div>
       )}
-      <div className="bg-white p-1 lg:p-4 rounded min-h-[calc(100vh-221px)]">
+      <div className="  min-h-[calc(100vh-221px)]">
         <div className="mt-4">
           {type == 'list' ?
             <>
-              <div className="p-6 w-full">
-                <div className="shadow-md rounded-lg">
+              <div className="lg:p-6  w-full">
+                <div className=" md:block hidden">
                   {loading ? <div>
                     <CircularProgressLoader color="green" />
                   </div> :
-                    <table className="min-w-full divide-y divide-gray-200">
-                      <thead className="bg-gray-50">
+                    <table className="min-w-full md:divide-y md:divide-[#E0E7ED]">
+                      <thead className="bg-gray-50 t-head-mobile">
                         <tr>
                           <th
                             scope="col"
-                            className="px-6 py-3 text-left text-xs font-medium text-gray-500"
+                            className="px-6 py-4 text-left text-[#4B5564] text-lg font-semibold"
                           >
                             {t("AdminDashboard.latestReportsColumns.reports")}
                           </th>
                           <th
                             scope="col"
-                            className="px-6 py-3 text-left text-xs font-medium text-gray-500"
+                            className="px-6 py-4 text-left text-[#4B5564] text-lg font-semibold"
                           >
                             {t("AdminDashboard.latestReportsColumns.date")}
                           </th>
                           <th
                             scope="col"
-                            className="px-6 py-3 text-left text-xs font-medium text-gray-500"
+                            className="px-6 py-4 text-left text-[#4B5564] text-lg font-semibold"
                           >
                             {t("AdminDashboard.latestReportsColumns.action")}
                           </th>
                         </tr>
                       </thead>
-                      <tbody className="bg-white divide-y divide-gray-200">
+                      <tbody className="bg-white divide-y divide-[#E0E7ED]">
                         {filteredData.length > 0 ?
                           <>
                             {filteredData.map((file, index) => (
                               <tr key={`report-table-${index}`}>
-                                <td className="px-6 py-4 text-sm font-medium text-gray-900">
+                                <td className="px-6 py-5 text-lg font-medium text-black">
                                   {file.file_name}
+                                  <p className="md:hidden block font-normal text-sm">Jun24,2024</p>
                                 </td>
-                                <td className="px-6 py-4 text-sm text-gray-500">
+                                <td className="px-6 py-5 text-lg font-medium text-black">
                                   {formatToCustomDate(file.created_at) ?? "--"}
                                 </td>
-                                <td className="px-6 py-4 flex space-x-4">
+                                <td className="px-6 py-5 text-lg font-medium text-black flex items-center gap-5">
                                   <CommonActionMenu
                                     file={file}
                                     handleDownload={() => handleDownloadReport(file)}
@@ -302,15 +303,60 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
                       </tbody>
                     </table>}
                 </div>
+
+                {/* mobile view table start */}
+
+                <div className="md:hidden block">
+                  {loading ? <div>
+                    <CircularProgressLoader color="green" />
+                  </div> :
+                    <table className="min-w-full md:divide-y md:divide-[#E0E7ED]">
+                      <tbody className="bg-white divide-y divide-[#E0E7ED]">
+                        {filteredData.length > 0 ?
+                          <>
+                            {filteredData.map((file, index) => (
+                              <tr key={`report-table-${index}`}>
+                                <td className="px-2 py-5 text-lg font-medium text-black">
+                                  {file.file_name}
+                                  <p className="md:hidden block font-normal text-sm">{formatToCustomDate(file.created_at) ?? "--"}</p>
+                                </td>
+                                <td className="px-2 py-5 text-lg font-medium text-black flex items-center gap-5">
+                                  <CommonActionMenu
+                                    file={file}
+                                    handleDownload={() => handleDownloadReport(file)}
+                                    handleShare={() => handleShareReport(file)}
+                                    handleDelete={() => setReportId(file.id)}
+                                    isDownloading={isDownloading}
+                                    t={t}
+                                  />
+                                  <button disabled={isDownloading} className={`${isDownloading ? 'cursor-not-allowed' : 'cursor-pointer'} `} onClick={() => handleDownloadReport(file)}>
+                                    <Image
+                                      height={20}
+                                      width={20}
+                                      src="/images/download-icon.svg"
+                                      alt="download report"
+                                    />
+                                  </button>
+                                </td>
+                              </tr>
+                            ))}
+                          </> : <div>
+                            {t("TableComponent.noDataFound")}
+                          </div>}
+                      </tbody>
+                    </table>}
+                </div>
+                  {/* mobile view table end */}
+
               </div>
             </>
             :
             <div>
-              {filteredData.length > 0 ? <div className=' w-full lg:w-[1003px] flex gap-4 flex-wrap'>
+              {filteredData.length > 0 ? <div className=' w-full grid lg:grid-cols-3 grid-cols-2 md:gap-x-5 gap-x-2 gap-y-5'>
                 {filteredData.map(item => (
-                  <div key={item.id} className='flex flex-col rounded-lg font-medium bg-[#F9FAFC] w-[321px] h-[245px] p-2'>
+                  <div key={item.id} className='flex flex-col rounded-lg font-medium bg-[#F9FAFC] md:h-[245px] h-[200px] p-2 grid-type-box'>
                     <div className='flex justify-between items-center'>
-                      <div className="pl-3">
+                      <div className="pl-3 md:text-sm text-[12px]">
                         {item.file_name}
                       </div>
                       <CommonActionMenu
@@ -322,8 +368,8 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
                         t={t}
                       />
                     </div>
-                    <div className='flex-grow max-w-[295px] min-h-[154px] bg-white m-2'></div>
-                    <div className="text-[#5A6A85] pl-3">
+                    <div className='flex-grow max-w-[295px] md:min-h-[154px] min-h-[110px]  bg-white m-2'></div>
+                    <div className="text-[#5A6A85] pl-3 md:text-sm text-[12px]">
                       {formatToCustomDate(item.created_at) ?? "--"}
                     </div>
                   </div>

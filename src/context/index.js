@@ -1,7 +1,8 @@
 'use client'
 
 const { createContext, useState, useContext, useEffect } = require("react");
-
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 const AppContext = createContext();
 
 export const AppContextWrapper = ({ children }) => {
@@ -10,7 +11,13 @@ export const AppContextWrapper = ({ children }) => {
         qrCodeDataUrl: '',
         email: ''
     })
-    
+    useEffect(() => {
+        AOS.init({
+             duration: 800,
+             once: false,
+           })
+     }, [])
+
     // Load data from sessionStorage when the app initializes
     useEffect(() => {
         const authSecret = sessionStorage.getItem('authSecret');

@@ -88,7 +88,7 @@ export default function UploadReportDashboard({ onUploadComplete }) {
   };
 
   return (
-    <div className="w-full p-4">
+    <div className="w-full p-[9px]">
       <form className="flex gap-8 items-center flex-wrap sm:flex-nowrap">
         {/* Upload report by drag and drop */}
         <div
@@ -113,7 +113,7 @@ export default function UploadReportDashboard({ onUploadComplete }) {
                   {loading ? `${t("patientModule.processingText")}` : uploadFile.name}
                 </p>
               ) : (
-                <p className="leading-[18px] text-sm font-medium">
+                <p className="leading-[18px] md:text-lg text-base font-medium">
                   <span
                     dangerouslySetInnerHTML={{
                       __html: "Upload",

@@ -11,12 +11,12 @@ export default function ReachOut() {
             <div className="container mx-auto">
                 <div className="tabs flex relative z-40">
                     <div className="grid grid-cols-12">
-                        <div className="xl:col-span-4 col-span-12">
+                        <div className="xl:col-span-3 col-span-12">
                             <div className="flex gap-3 p-[7px] rounded-[10px] bg-white mb-6 tabs-mobile-width">
                                 <button
                                     className={`md:px-4 px-2 py-2  md:text-sm text-[12px] font-medium grow rounded-md ${activeTab === "ReachOut"
                                         ? "bg-teal-600 text-white"
-                                        : "bg-teal-200 text-teal-700"
+                                        : "bg-[#E9F6F6] text-[#2BADA5]"
                                         }`}
                                     onClick={() => setActiveTab("ReachOut")}
                                 >
@@ -25,7 +25,7 @@ export default function ReachOut() {
                                 <button
                                     className={`md:px-4 px-2 py-2 md:text-sm text-[12px] font-medium grow rounded-md ${activeTab === "Partner"
                                         ? "bg-teal-600 text-white"
-                                        : "bg-teal-200 text-teal-700"
+                                        : "bg-[#E9F6F6] text-[#2BADA5]"
                                         }`}
                                     onClick={() => setActiveTab("Partner")}
                                 >
@@ -40,7 +40,7 @@ export default function ReachOut() {
                                 Connect with us via submitting this form or call us at <span className="font-bold">+91 8288003902</span>  to know more.
                             </p>
                         </div>
-                        <div className="xl-col-span-1"></div>
+                        <div className="xl-col-span-2"></div>
                         <div className="xl:col-span-7 col-span-12">
                             {activeTab === "ReachOut" ? <ReachOutForm /> : <PartnerWithUsForm />}
                         </div>

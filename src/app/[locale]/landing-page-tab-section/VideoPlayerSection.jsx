@@ -18,7 +18,7 @@ const VideoStepPlayer = () => {
     };
 
     return (
-        <div className="bg-[#FDAF8238] py-[50px] h-auto">
+        <div className="bg-[#FFEDE3] py-[50px] h-auto">
             <div className="container mx-auto">
                 <h2 className='text-dark2 lg:text-35 text-25 font-medium leading-10 text-center pb-8'>
                      The FlahyRecovery™ Process Step By Step
