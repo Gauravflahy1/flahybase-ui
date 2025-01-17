@@ -5,14 +5,14 @@ import React from 'react'
 const PrivacyAndTermsSection = () => {
     return (
         <p className="text-md text-left text-white font-light">
-            FlahyRecovery would like to send you information about our products
+            FlahyRecovery™ would like to send you information about our products
             and services. You may unsubscribe from these communications at any
-            time. By submitting your information, you are agreeing to Nateras 
+            time. By submitting your information, you are agreeing to Natera's 
                
             <span className='px-2'> 
                 <Link
                     href={publicRoutes.terms}
-                    className="text-white-600 font-semibold hover:"
+                    className="text-white-600 font-semibold hover:text-teal-800"
                     target="_blank"
                 >
                     terms of use

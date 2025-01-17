@@ -69,9 +69,9 @@ const FAQ = () => {
                             <button
                                 key={tab.id}
                                 onClick={() => setActiveTab(tab.id)}
-                                className={` py-2 font-medium ${activeTab === tab.id
-                                    ? "font-extrabold"
-                                    : "font-light"
+                                className={` py-2 font-medium text-[13px] uppercase ${activeTab === tab.id
+                                    ? "text-[#1D252D]"
+                                    : "text-[#7B8892]"
                                     }`}
                             >
                                 {tab.label}

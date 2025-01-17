@@ -20,8 +20,8 @@ const Accordion = ({ heading, content }) => {
                         />
                         :
                         <Image
-                            width={22}
-                            height={22}
+                            width={25}
+                            height={25}
                             src='/images/accordian-close-icon.svg'
                             alt='Add Report'
                         />}
