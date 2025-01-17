@@ -126,7 +126,7 @@ const ClinicalUtility = () => {
             </section>
             <section className='bg-white lg:py-[50px] py-[30px]'>
                 <div className="container">
-                    <div className="flex lg:flex-row flex-col lg:gap-10 gap-4 justify-center items-center">
+                    <div className="flex lg:flex-row flex-col lg:gap-10 gap-4 justify-center items-center flahy-text">
                         <Image
                             width={177}
                             height={141}
