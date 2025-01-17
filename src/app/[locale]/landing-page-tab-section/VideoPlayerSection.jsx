@@ -28,7 +28,7 @@ const VideoStepPlayer = () => {
         <div className="bg-[#FFEDE3] py-[50px] h-auto">
             <div className="container mx-auto">
                 <h2 className='text-dark2 lg:text-35 text-25 font-medium leading-10 text-center pb-8'>
-                    The FlahyRecovery™ Process Step By Step
+                    {t("videoSteps.title")}
                 </h2>
                 <div className="flex mb-7 justify-between timer-step pl-[22px] mobile-tabs">
                     {steps.map((step, index) => (
@@ -37,7 +37,7 @@ const VideoStepPlayer = () => {
                             className={`flex items-center justify-center timer-content grow  video-tab-mob  py-4 xl:px-10 relative
                 ${index <= currentStep ? "bg-[#2CAEA6] text-white" : "bg-white text-gray-500"}
                 font-medium transition duration-300`}
-                            onClick={() => handleLabelClick(index)} // Add onClick handler here
+                            onClick={() => handleLabelClick(index)}
                         >
                             {step.label}
                             <div className={`absolute top-0 left-[-22px] flex justify-center items-center w-[56px] h-[56px] rounded-full ${index <= currentStep ? "bg-[#2CAEA6] text-white" : "bg-white text-gray-500"} border-[3px] border-[#F0F4F7]`}>

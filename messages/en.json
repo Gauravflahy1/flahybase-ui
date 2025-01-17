@@ -36,7 +36,7 @@
     },
     "overview": {
       "title": "Personalizing Clinical Management by Capturing The TME.",
-      "description": "The FlahyRecovery test is built to address the difference in tumour progression across individuals resulting from variations in their genetic profiles.",
+      "description": "The FlahyRecovery™ test is built to address the difference in tumour progression across individuals resulting from variations in their genetic profiles.",
       "immuneStatesTitle": "Immune States of the TME",
       "immuneStates": {
         "elevated": {
@@ -60,7 +60,7 @@
       },
       "tmeUnderstanding": "Understanding the Tumor Microenvironment (TME)",
       "tmeDescription": "The Tumor Microenvironment is the biological environment surrounding cancer cells, and understanding its condition especially with regards to the immune system activity is key to detecting how the tumour is progressing in the body, and how the immune system is reacting to it.",
-      "flahyRecoveryTitle": "FlahyRecovery's Innovative Tumor Assessment",
+      "flahyRecoveryTitle": "FlahyRecovery™'s Innovative Tumor Assessment",
       "flahyRecoveryDescription": "FlahyRecovery™ utilizes a statistical algorithm to assess the expression of a comprehensive gene panel of genes involved in immune system functioning and tumor response. This results in an accurate assessment of whether the tumor is hot, intermediate, or cold, from the immunological standpoint.",
       "cancerCell": "Cancer Cell",
       "tumorMacrophages": "Tumor-Associated Macrophages",
@@ -79,8 +79,8 @@
       "sensitivity": "A sensitivity exceeding 70% across all three subtypes: EI/MI/SI.",
       "header": "Leverage the Power of Targeted RNA Sequencing To Digitize Relevant TME Biology & an AI Algorithm To Process It",
       "description1": "Focusing on the RNA is key to digitizing gene expression. RNA is the instruction set for protein synthesis.",
-      "description2": "Targeting specific RNA Transcripts linked to the FlahyRecovery Gene Panel improves digitization robustness and use of FFPE.",
-      "description3": "The FlahyRecovery Gene Panel consists if 1275 genes associated to immune system functioning. Click here to view the panel",
+      "description2": "Targeting specific RNA Transcripts linked to the FlahyRecovery™ Gene Panel improves digitization robustness and use of FFPE.",
+      "description3": "The FlahyRecovery™ Gene Panel consists if 1275 genes associated to immune system functioning. Click here to view the panel",
       "description4": "A trained AI algorithm allows to comprehensible process the digitized biology.",
       "summaryHeader": "Summary Descriptions on Clinical Utility of FlahyRecovery™ Subtype Results",
       "immuneStates": {
@@ -104,8 +104,8 @@
         }
       },
       "actionableResultsHeader": "FlahyRecovery™ provides actionable results on the following solid tumors.",
-      "testDescription": "Description of the FlahyRecovery test.",
-      "understandHowWorksHeader": "Understand How FlahyRecovery Works in Detail",
+      "testDescription": "Description of the FlahyRecovery™ test.",
+      "understandHowWorksHeader": "Understand How FlahyRecovery™ Works in Detail",
       "assayPaperDescription": "The FlahyRecovery™ Immune Subtyping Assay Paper with Analytical Validation",
       "comingSoon": "Coming Soon",
       "instructionsForUse": "FlahyRecovery™ Instructions For Use",
@@ -181,7 +181,7 @@
       }
     },
     "reachOut": {
-      "title": "Order / Know more about FlahyRecovery",
+      "title": "Order / Know more about FlahyRecovery™",
       "contactInfo": "Connect with us via submitting this form or call us at ",
       "knowMore": "to know more.",
       "reachOutButton": "Reach Out to Us",
@@ -243,7 +243,7 @@
           }
         }
       },
-      "privacyPolicyDescription": " FlahyRecovery would like to send you information about our products and services. You may unsubscribe from these communications at any time. By submitting your information, you are agreeing to Nateras",
+      "privacyPolicyDescription": " FlahyRecovery™ would like to send you information about our products and services. You may unsubscribe from these communications at any time. By submitting your information, you are agreeing to Nateras",
       "and": "and",
       "terms": "terms of use",
       "privacyPolicy": "privacy policy"
@@ -496,7 +496,7 @@
     "disclaimer4": "You agree that measurements of immunity should be considered in the context of your medical history and in conjunction with other diagnostic procedures and comprehensive clinical evaluations. There is a possibility that, due to reasons such as errors during sample collection and labelling, storage, processing, quality or technical errors, this result may be inaccurate and you agree that Flahy shall not be liable for any claim, loss, or liability arising out of or in connection with the report in such situation, including but not limited to the partial or inaccurate result.",
     "disclaimer5": "This report is generated within a specific timeframe known as the turnaround time (TAT). However, the actual TAT may differ based on the complexity of the analysis required and information provided along with the sample. We cannot be held liable for any delays that occur beyond the mentioned TAT.",
     "disclaimer6": "This report is strictly not a medical diagnostic report and you acknowledge and accept that the report is intended solely for informational purposes and shall not be construed as a medical certificate, medical laboratory report, or diagnostic report. This report is not a substitute for professional medical advice, and you should consult a qualified healthcare professional for a comprehensive evaluation and interpretation of your result.",
-    "disclaimer7": "FlahyRecovery conducts its analysis based solely on the observations derived from the submitted sample.",
+    "disclaimer7": "FlahyRecovery™ conducts its analysis based solely on the observations derived from the submitted sample.",
     "disclaimer8": "The test is not intended for individuals under 18 years of age.",
     "disclaimer9": "You confirm that you have read and fully understand this waiver."
   },
@@ -554,7 +554,7 @@
     "proceed": "Proceed"
   },
   "Header": {
-    "orderText": "FlahyRecovery Order",
+    "orderText": "FlahyRecovery™ Order",
     "reportText": "Upload Report",
     "createAccount": "Create Flahy Account",
     "accountSettings": "Account Settings",
@@ -608,7 +608,7 @@
   },
   "AdminDashboard": {
     "patientsTitle": "FR Users",
-    "reportsTitle": "FlahyRecovery Reports",
+    "reportsTitle": "FlahyRecovery™ Reports",
     "partnersTitle": "Commercial Partners",
     "specimenTodayTitle": "Order Generated Today",
     "specimensTableheading": "Latest Specimens",
@@ -974,7 +974,7 @@
     "LAB_DASHBOARD": {
       "dashboard": "Dashboard",
       "orderAddedToday": "Order Added Today",
-      "flahyRecoveryReports": "FlahyRecovery Reports",
+      "flahyRecoveryReports": "FlahyRecovery™ Reports",
       "patients": "FR Users",
       "latestReadyReports": "Latest Ready Reports",
       "pendingReports": "Pending Reports",
@@ -1015,7 +1015,7 @@
       "action": "Action"
     },
     "ADD_FLAHY_RECOVERY_ORDER": {
-      "heading": "Add FlahyRecovery Order",
+      "heading": "Add FlahyRecovery™ Order",
       "patientPhoneOrFlahyID": "FR User Phone Number/Flahy ID",
       "patientPhoneOrFlahyIDPlaceholder": "Enter FR User Phone No./Flahy ID to Search",
       "lookUp": "Look up",
@@ -1032,7 +1032,7 @@
       "save": "Save",
       "createNewOne": "Create a new one",
       "subHeading": "Lookup an existing patient via Phone number/Flahy ID or create a new by filling in the details",
-      "flahyAddedSuccess": "FlahyRecovery order added successfully",
+      "flahyAddedSuccess": "FlahyRecovery™ order added successfully",
       "flahyUserFetchSuccess": "Flahy User details fetched successfully",
       "flahyIDError": "Flahy ID is required for lookup."
     }
