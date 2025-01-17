@@ -91,8 +91,7 @@ const FAQ = () => {
                     <div className='col-span-1 lg:block hidden'></div>
                     <div className=" lg:col-span-8 col-span-12 flex flex-col gap-5">
                         {data[activeTab].map((item, index) => (
-                            <Accordion key={`accordian-${index}`} heading={item.heading} content={item.content} activeTab={activeTab}
-                                tabId={item.id} />
+                            <Accordion key={`accordian-${index}`} heading={item.heading} content={item.content} />
                         ))}
                     </div>
                 </div>
