@@ -54,7 +54,7 @@ const VideoStepPlayer = () => {
                         {t("videoSteps.title")}
                     </h2>
                     <div>
-                        <div className="flex justify-between timer-step pl-[22px] mobile-tabs">
+                        <div className="flex justify-between timer-step pl-[22px] mobile-tabs mobile-tab-100">
                             {steps.map((step, index) => (
                                 <div
                                     key={step.id}
