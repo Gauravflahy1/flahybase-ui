@@ -93,9 +93,9 @@ export const gender = [
 
 export const countries = [
   { label: "Select Country", value: "" },
-  { label: "India", value: "IN" },
-  { label: "United States", value: "US" },
-  { label: "Canada", value: "CA" },
+  { label: "India", value: "INDIA" },
+  { label: "United States", value: "USA" },
+  { label: "Canada", value: "CANADA" },
 ];
 
 export const activeTabs = {

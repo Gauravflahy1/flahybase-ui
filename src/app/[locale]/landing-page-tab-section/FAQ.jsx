@@ -70,12 +70,12 @@ const FAQ = () => {
                     <div className="lg:col-span-3 col-span-12 flex items-start flex-col">
                         <p className='text-[#2CAEA6] text-sm md:hidden block font-medium'>{tabT("filterTopic")}</p>
                         <select className='md:hidden block focus:outline-none w-full border-b border-[#D5D5D5] py-[18px] font-medium text-[#1D252D]' onChange={(e) => setActiveTab(e.target.value)}>
-                            {tabs.map((tab) => (
-                                <option value={tab.id}>{tab.label}</option>
+                            {tabs.map((tab, index) => (
+                                <option key={`faq-tab-${index}`} value={tab.id}>{tab.label}</option>
                             ))}
                         </select>
                         {tabs.map((tab) => (
-                            <button 
+                            <button
                                 key={tab.id}
                                 onClick={() => setActiveTab(tab.id)}
                                 className={`hidden md:block py-2 font-medium text-[13px] uppercase ${activeTab === tab.id
@@ -86,12 +86,13 @@ const FAQ = () => {
                                 {tab.label}
                             </button>
                         ))}
-                        
+
                     </div>
                     <div className='col-span-1 lg:block hidden'></div>
                     <div className=" lg:col-span-8 col-span-12 flex flex-col gap-5">
+                        {console.log('data[activeTab]', data[activeTab])}
                         {data[activeTab].map((item, index) => (
-                            <Accordion key={`accordian-${index}`} heading={item.heading} content={item.content} />
+                            <Accordion key={`accordian-${index}`} heading={item.heading} content={item.content} item={item} />
                         ))}
                     </div>
                 </div>
