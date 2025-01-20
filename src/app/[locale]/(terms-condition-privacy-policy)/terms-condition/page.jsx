@@ -24,6 +24,7 @@ import Governinglaws from "./sections/governing-law";
 import Miscelleneous from "./sections/miscellaneous";
 import ContactUs from "./sections/contact-us";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
+import TermsLayout from "../termsLayout";
 
 const TermsAndConditions = () => {
   const sections = [
@@ -69,8 +70,9 @@ const TermsAndConditions = () => {
       {/* <div>
         <HeaderWithBackButton heading={`${t('heading')}`} />
       </div> */}
+      <TermsLayout>
       <div className="bg-gray-50 min-h-screen">
-        <div className="container mx-auto p-8 max-w-4xl bg-white shadow-md rounded-lg">
+        <div className="container mx-auto p-8 max-w-4xl bg-white rounded-lg">
           <div className={`${checkDashboard ? "max-h-[70vh]" : ""} overflow-auto`}>
             {/* Header Section */}
             <header className="mb-8">
@@ -104,6 +106,7 @@ const TermsAndConditions = () => {
           </div>}
         </div>
       </div>
+      </TermsLayout>
     </div>
   );
 };
