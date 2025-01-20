@@ -98,7 +98,7 @@ const ReachOutForm = () => {
                     </div>
                     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-white font-normal text-lg'>{t("email.label")} <span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)]  font-normal text-lg'>{t("email.label")} <span>*</span></label>
                             <Field
                                 name="email"
                                 type="email"

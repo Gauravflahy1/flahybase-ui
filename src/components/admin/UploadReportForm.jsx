@@ -693,7 +693,7 @@ export default function UploadTestReportForm({
                 setPushNotification(false);
                 personalInfoFormik.handleSubmit();
               }}
-              className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-darkGreen w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingNotify || loading
+              className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-[#868686] w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingNotify || loading
                 ? "opacity-50 cursor-not-allowed"
                 : ""
                 }`}
@@ -711,7 +711,7 @@ export default function UploadTestReportForm({
                 setPushNotification(true);
                 personalInfoFormik.handleSubmit();
               }}
-              className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingSave || loading
+              className={`bg-white text-primary font-semibold px-3 py-3 rounded-md hover:bg-[#868686] hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingSave || loading
                 ? "opacity-50 cursor-not-allowed"
                 : ""
                 }`}

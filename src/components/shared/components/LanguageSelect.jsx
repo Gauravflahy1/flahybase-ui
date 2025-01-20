@@ -23,7 +23,7 @@ export default function LanguageSelector({ onClose }) {
     };
 
     return (
-        <div className="fixed inset-0 flex items-center justify-center p-4 bg-black bg-opacity-30">
+        <div className="fixed inset-0 flex items-center justify-center p-4 bg-black bg-opacity-50">
             <div className="bg-white rounded-lg w-full max-w-[651px] shadow-lg max-h-[90vh] overflow-y-auto">
                 <div className="pb-4">
                     <div className="flex items-center p-4 border-b-2 border-gray">
@@ -48,7 +48,7 @@ export default function LanguageSelector({ onClose }) {
                     <div className="flex justify-center">
                         <button
                             onClick={() => handleSubmit(selectedLanguage)}
-                            className={`bg-[#2CAEA6] text-white font-semibold p-2 rounded-md hover:bg-darkGreen hover:text-white w-[183px]`}
+                            className={`bg-[#2CAEA6] text-white font-semibold p-2 rounded-md hover:bg-[#868686] hover:text-white w-[183px]`}
                         >
                             {t("proceed")}
                         </button>

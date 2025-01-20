@@ -1,4 +1,5 @@
 import { useTranslations } from 'next-intl';
+import TermsLayout from '../termsLayout';
 
 const WaiverPage = () => {
   const t = useTranslations('Waiver');
@@ -16,20 +17,22 @@ const WaiverPage = () => {
   ];
 
   return (
-    <div className="bg-gray-50 w-full min-h-full">
-      <div className="mx-auto p-8 max-w-4xl bg-white shadow-md rounded-lg">
-        <header className="mb-8">
-          <h1 className="text-4xl font-bold text-primary mb-2 pt-4">{heading}</h1>
-        </header>
-        <div className="text-base space-y-2">
-          <ul className="list-decimal pl-6 text-gray-700 space-y-2">
-            {waiverDisclaimers.map((disclaimer, index) => (
-              <li key={`waiver-${index}`}>{disclaimer}</li>
-            ))}
-          </ul>
+    <TermsLayout>
+      <div className="bg-gray-50 w-full min-h-full">
+        <div className="mx-auto p-8 max-w-4xl bg-white rounded-lg">
+          <header className="mb-8">
+            <h1 className="text-4xl font-bold text-primary mb-2 pt-4">{heading}</h1>
+          </header>
+          <div className="text-base space-y-2">
+            <ul className="list-decimal pl-6 text-gray-700 space-y-2">
+              {waiverDisclaimers.map((disclaimer, index) => (
+                <li key={`waiver-${index}`}>{disclaimer}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
-    </div>
+    </TermsLayout>
   )
 }
 

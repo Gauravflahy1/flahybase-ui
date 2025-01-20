@@ -88,7 +88,7 @@ export const filterReport = (t) => {
 export const gender = [
   { label: "Male", value: "male" },
   { label: "Female", value: "female" },
-  { label: "Other", value: "other" },
+  { label: "Non-binary", value: "other" },
 ];
 
 export const countries = [

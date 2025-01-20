@@ -59,28 +59,28 @@ const VideoStepPlayer = () => {
                                 <div
                                     key={step.id}
                                     className={`flex items-center justify-center timer-content grow  video-tab-mob  py-4 xl:px-10 relative
-                ${index <= currentStep ? "bg-[#2CAEA6] text-white" : "bg-white text-gray-500"}
+                ${index == currentStep ? "bg-[#2CAEA6] text-white" : "bg-white text-gray-500"}
                 font-medium transition duration-300`}
                                     onClick={() => handleLabelClick(index)}
                                 >
                                     {step.label}
-                                    <div className={`absolute top-0 left-[-22px] flex justify-center items-center w-[56px] h-[56px] rounded-full ${index <= currentStep ? "bg-[#2CAEA6] text-white" : "bg-white text-gray-500"} border-[3px] border-[#F0F4F7]`}>
-                                        <p className={`text-${index <= currentStep ? "white" : "[#525E6F]"} font-semibold text-xl`}>0{index + 1}</p>
+                                    <div className={`absolute top-0 left-[-22px] flex justify-center items-center w-[56px] h-[56px] rounded-full ${index == currentStep ? "bg-[#2CAEA6] text-white" : "bg-white text-gray-500"} border-[3px] border-[#F0F4F7]`}>
+                                        <p className={`text-${index == currentStep ? "white" : "[#525E6F]"} font-semibold text-xl`}>0{index + 1}</p>
                                     </div>
                                 </div>
                             ))}
                         </div>
-                        
+
                     </div>
 
 
                     {/* Video Player */}
                     <div className="mt-7 w-full relative bg-[#fff] rounded-xl xl:px-20 xl:py-10 py-[15px] px-[15px] h-[100%]">
-                            <div
-                                className="mr-[30px] absolute h-1 bg-[#2CAEA6] rounded-t top-0 left-1"
-                                style={{ width: `calc(${(currentTime / duration) * 100}% - 10px)` }}
-                            />
-                        <div className="w-full lg:h-[438px] h-[301px]">
+                        <div
+                            className="mr-[30px] absolute h-1 bg-[#2CAEA6] rounded-t top-0 left-1 transition-all duration-500 ease-in-out"
+                            style={{ width: `calc(${(currentTime / duration) * 100}% - 10px)` }}
+                        />
+                        <div className="overflow-hidden w-full lg:h-[438px] h-[301px]">
                             <video
                                 ref={videoRef}
                                 src={steps[currentStep].video}
@@ -88,7 +88,7 @@ const VideoStepPlayer = () => {
                                 autoPlay
                                 muted
                                 onEnded={handleVideoEnd}
-                                className=" h-full mx-auto"
+                                className={`${currentStep == 3 ? "scale-150	" : ""} h-full mx-auto`}
                             />
 
                         </div>

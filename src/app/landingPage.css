@@ -2,9 +2,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
 
-html{
-  overflow-x: hidden;
-}
+
 body {
   margin: 0;
   font-family: "Montserrat", Inter;
@@ -36,7 +34,7 @@ body {
 
 .landing-page .inner-content {
   background: #ffffff;
-  z-index: 999;
+  z-index: 800;
 }
 
 .content .container {
@@ -106,6 +104,7 @@ body {
   justify-content: space-around;
   padding: 20px;
   min-height: 770px;
+  /* height: calc(100vh - 200px); */
 }
 
 .text-section {
@@ -206,6 +205,8 @@ body {
 .product-box img {
   padding-top: 30px;
   z-index: 999999;
+  width: 100%;
+  /* min-width: 600px; */
   width: 865px;
   min-width: 865px;
   margin-left: -150px;
@@ -455,6 +456,9 @@ body {
     right: 0;
     z-index: 5;
   }
+  .inner-content{
+    margin-top: -100px;
+  }
   
   .immune-state-cards div:nth-child(2) {
     top: 24%;
@@ -594,6 +598,11 @@ body {
 }
 
 @media all and (max-width: 991px) {
+
+  html{
+    overflow-x: hidden;
+  }
+
   .header .container {
     flex-direction: row;
     align-items: flex-start;

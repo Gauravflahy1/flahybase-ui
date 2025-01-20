@@ -91,6 +91,7 @@ const LandingPage = () => {
                                 width={54}
                                 height={44}
                                 src='/images/logo-icon.svg'
+                                alt="flahyrecovery"
                             />
                         </Link>
                         <div className='footer-links'>

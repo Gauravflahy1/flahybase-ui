@@ -16,6 +16,7 @@ import BusinessTransitions from "./sections/business-transition";
 import ChangePrivacyPolicy from "./sections/change-policy";
 import GrevianceOfficer from "./sections/greviance-officer";
 import { useTranslations } from "next-intl";
+import TermsLayout from "../termsLayout";
 
 const PrivacyPolicyPage = () => {
   const t = useTranslations("privacypolicyPage")
@@ -39,21 +40,22 @@ const PrivacyPolicyPage = () => {
 
   return (
     <div>
-      {/* <HeaderWithBackButton heading={t("heading")} /> */}
-      <div className="bg-gray-50 min-h-screen">
-        <div className="container mx-auto p-8 max-w-4xl bg-white shadow-md rounded-lg">
-          <header className="mb-8">
-            <h1 className="text-4xl font-bold text-primary mb-2 pt-4">{t("heading")}</h1>
-            <p className="text-gray-600 text-sm">{t("effectiveDate")}: <strong>{currentYear}</strong></p>
-          </header>
+      <TermsLayout>
+        {/* <HeaderWithBackButton heading={t("heading")} /> */}
+        <div className="bg-gray-50 min-h-screen">
+          <div className="container mx-auto p-8 max-w-4xl bg-white rounded-lg">
+            <header className="mb-8">
+              <h1 className="text-4xl font-bold text-primary mb-2 pt-4">{t("heading")}</h1>
+              <p className="text-gray-600 text-sm">{t("effectiveDate")}: <strong>{currentYear}</strong></p>
+            </header>
 
-          {sections.map(({ component: Component }, index) => (
-            <SectionWrapper key={`privacyPolicySection-${index}`}>
-              <Component index={index + 1} />
-            </SectionWrapper>
-          ))}
+            {sections.map(({ component: Component }, index) => (
+              <SectionWrapper key={`privacyPolicySection-${index}`}>
+                <Component index={index + 1} />
+              </SectionWrapper>
+            ))}
 
-          {/* <footer className="mt-8">
+            {/* <footer className="mt-8">
             <p className="text-gray-600 text-sm">
               If you have any questions or concerns, please contact us at {" "}
               <a href={`mailto:${contactEmail}`}>
@@ -61,8 +63,10 @@ const PrivacyPolicyPage = () => {
               </a>
             </p>
           </footer> */}
+          </div>
         </div>
-      </div>
+      </TermsLayout>
+
     </div>
   );
 };
