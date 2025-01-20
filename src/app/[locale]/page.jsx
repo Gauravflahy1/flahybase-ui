@@ -22,6 +22,9 @@ const LandingPage = () => {
     const reachOutFormRef = useRef(null);
     const t = useTranslations("landingPage");
     const currentYear = new Date().getFullYear();
+
+    const tabsRef = useRef(null);
+
     useEffect(() => {
         window.scrollTo(0, 0);
     }, []);
@@ -32,6 +35,13 @@ const LandingPage = () => {
             reachOutFormRef.current.scrollIntoView({ behavior: "smooth" });
         }
     };
+
+    const scrollToTab = () => {
+        if (tabsRef.current) {
+            tabsRef.current.scrollIntoView({ behavior: "smooth" });
+        }
+    };
+
     const landingPageTab = landingPageTabs(t)
     const footerItem = footerItems(t)
 
@@ -41,7 +51,7 @@ const LandingPage = () => {
                 <div className='container flex flex-nowrap justify-between'>
                     <div style={{ display: "flex", alignItems: "center" }} className="logo">
                         <img src="/images/logo-icon.svg" alt="FlahyRecovery" />
-                        <p className='hidden md:block'><b>FLAHY</b>RECOVERY</p>
+                        <p className='hidden md:block'><b>FLAHY</b>RECOVERY™</p>
                     </div>
                     <ProfileMenuLandingPage onLogout={handleLogout} />
                 </div>
@@ -77,8 +87,8 @@ const LandingPage = () => {
             </div>
 
             <div className='inner-content'>
-                <div className='tabs bg-lightGreen'>
-                    {isClient && <Tabs tabs={landingPageTab} isOrderText={true} scrollTo={scrollToReachOutForm} />}
+                <div ref={tabsRef} className='tabs bg-lightGreen'>
+                    {isClient && <Tabs tabs={landingPageTab} isOrderText={true} scrollTo={scrollToReachOutForm}  scrollToTab={scrollToTab} />}
                 </div>
                 <div ref={reachOutFormRef}>
                     <ReachOutForm />
