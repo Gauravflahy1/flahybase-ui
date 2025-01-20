@@ -147,10 +147,10 @@ const PartnerWithUsForm = () => {
                             <Field
                                 name="country"
                                 as="select"
-                                className={`w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 px-0 text-white !focus:shadow-none py-[9px] border-[rgba(255,255,255,0.7)] border ${errors.country && touched.country ? 'border-red-500' : 'border-gray-300'
+                                className={`w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 px-0 text-white !focus:shadow-none pt-[9px] pb-[10px] border-[rgba(255,255,255,0.7)] border ${errors.country && touched.country ? 'border-red-500' : 'border-gray-300'
                                     } rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none`}
                             >
-                                {countries.map((country) => {
+                                {countries(errorT).map((country) => {
                                     return <option className='text-[#2caea6]' key={`country-${country.label}`} value={country.value}>{country.label}</option>
                                 })}
 

@@ -91,8 +91,8 @@ export const gender = [
   { label: "Non-binary", value: "other" },
 ];
 
-export const countries = [
-  { label: "Select Country", value: "" },
+export const countries =(t) => [
+  { label: t("common.selectText"), value: "" },
   { label: "India", value: "INDIA" },
   { label: "United States", value: "USA" },
   { label: "Canada", value: "CANADA" },

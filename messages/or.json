@@ -182,8 +182,73 @@
       }
     },
     "reachOut": {
-      "title": "ଆମସହିତ ଯୋଗାଯୋଗ କରନ୍ତୁ କିମ୍ବା ଅଧିକ ଜାଣିବା।"
+    "title": "Order / Know more about FlahyRecovery™",
+    "contactInfo": "Connect with us via submitting this form or call us at ",
+    "knowMore": "to know more.",
+    "reachOutButton": "Reach Out to Us",
+    "partnerButton": "Partner With Us",
+    "form": {
+      "submitButton": "Submit",
+      "firstName": {
+        "label": "First Name",
+        "validation": {
+          "required": "First Name is required",
+          "invalid": "Please enter a valid first name"
+        }
+      },
+      "lastName": {
+        "label": "Last Name",
+        "validation": {
+          "required": "Last Name is required",
+          "invalid": "Please enter a valid last name"
+        }
+      },
+      "email": {
+        "label": "Email Address",
+        "validation": {
+          "required": "Email Address is required",
+          "invalid": "Please enter a valid email address"
+        }
+      },
+      "contact": {
+        "label": "Phone",
+        "validation": {
+          "required": "Phone number is required",
+          "valid": "Please enter a valid phone number"
+        }
+      },
+      "zipCode": {
+        "label": "Zip Code",
+        "validation": {
+          "required": "Zip Code is required",
+          "invalid": "Please enter a valid zip code"
+        }
+      },
+      "country": {
+        "label": "Country",
+        "validation": {
+          "required": "Country is required",
+          "invalid": "Please enter a valid country"
+        }
+      },
+      "company": {
+        "label": "Company",
+        "validation": {
+          "invalid": "Please enter a valid company name"
+        }
+      },
+      "comments": {
+        "label": "Comments",
+        "validation": {
+          "invalid": "Please enter a valid comments"
+        }
+      }
     },
+    "privacyPolicyDescription": "Flahy would like to send you information about our products and services. You may unsubscribe from these communications at any time. By submitting your information you are agreeing to Flahy’s",
+    "and": "and",
+    "terms": "terms",
+    "privacyPolicy": "privacy policy"
+  },
     "footer": {
       "description": "ଅଧିକ ଜାଣିବା ପାଇଁ ଅଂଶଗୁଡିକ ଭରନ୍ତୁ।",
       "emailPlaceholder": "ଆପଣଙ୍କ ଇମେଲ୍ ଭରନ୍ତୁ।",
@@ -728,7 +793,7 @@
         "default": "ଲିଙ୍ଗ ଚୟନ କରନ୍ତୁ",
         "male": "ପୁରୁଷ",
         "female": "ମହିଳା",
-        "other": "ଅନ୍ୟ"
+        "other": "ନନ୍-ବାଇନରୀ"
       },
       "submitButton": "ସେଭ୍ କରନ୍ତୁ"
     },
@@ -781,7 +846,7 @@
         "default": "ଲିଙ୍ଗ ବାଛନ୍ତୁ",
         "male": "ପୁରୁଷ",
         "female": "ସ୍ତ୍ରୀ",
-        "other": "ଅନ୍ୟ"
+        "other": "ନନ୍-ବାଇନରୀ"
       },
       "submitButton": "ସଂରକ୍ଷିତ କରନ୍ତୁ"
     },
@@ -959,5 +1024,6 @@
       "flahyUserFetchSuccess": "ଫ୍ଲାହି ବ୍ୟବହାରକାରୀଙ୍କ ତଥ୍ୟ ସଫଳତାର ସହିତ ଆଣାଯାଇଛି",
       "flahyIDError": "ଲୁକଅପ୍ ପାଇଁ ଫ୍ଲାହି ଆଇଡି ଆବଶ୍ୟକ।"
     }
-  }
+  },
+  "contactInfo": "Connect with us via submitting this form or call us at "
 }

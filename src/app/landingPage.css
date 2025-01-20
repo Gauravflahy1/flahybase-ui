@@ -29,7 +29,7 @@ body {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  min-height: calc(100vh - 290px);
+  min-height: calc(100vh - 180px);
 }
 
 .landing-page .inner-content {
@@ -103,8 +103,8 @@ body {
   align-items: center;
   justify-content: space-around;
   padding: 20px;
-  min-height: 770px;
-  /* height: calc(100vh - 200px); */
+  /* min-height: 770px; */
+  height: calc(100vh - 200px);
 }
 
 .text-section {
@@ -203,13 +203,13 @@ body {
 }
 
 .product-box img {
-  padding-top: 30px;
+  padding-top: 80px;
   z-index: 999999;
   width: 100%;
-  /* min-width: 600px; */
-  width: 865px;
+  min-width: 600px;
+  /* width: 865px;
   min-width: 865px;
-  margin-left: -150px;
+  margin-left: -150px; */
 }
 
 /* Footer */
@@ -435,6 +435,7 @@ body {
 .description-flahy ul li{
   font-size: 16px !important;
 }
+
 @keyframes animName {
   0%{
      transform: rotate(0deg);
@@ -457,7 +458,7 @@ body {
     z-index: 5;
   }
   .inner-content{
-    margin-top: -100px;
+    margin-top: -40px; 
   }
   
   .immune-state-cards div:nth-child(2) {
@@ -512,7 +513,7 @@ body {
   } */
   .image-section {
     margin-left: -220px;
-    z-index: 999;
+    z-index: 700;
   }
 }
 
@@ -829,6 +830,26 @@ body {
   .mobile-tab-100{
     width: 100vw;
   }
+
+  /* width */
+.mobile-tab-100::-webkit-scrollbar {
+  width: 0 !important;
+}
+
+/* Track */
+.mobile-tab-100::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+/* Handle */
+.mobile-tab-100::-webkit-scrollbar-thumb {
+  background: transparent !important;
+}
+
+/* Handle on hover */
+.mobile-tab-100::-webkit-scrollbar-thumb:hover {
+  background: transparent !important;
+}
   
 }
 
