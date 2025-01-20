@@ -244,7 +244,7 @@
           }
         }
       },
-      "privacyPolicyDescription": "Flahy would like to send you information about our products and services. You may unsubscribe from these communications at any time. By submitting your information you are agreeing to Flahy’s ",
+      "privacyPolicyDescription": "Flahy would like to send you information about our products and services. You may unsubscribe from these communications at any time. By submitting your information you are agreeing to Flahy’s",
       "and": "and",
       "terms": "terms",
       "privacyPolicy": "privacy policy"
@@ -857,7 +857,7 @@
         "default": "Select Gender",
         "male": "Male",
         "female": "Female",
-        "other": "Other"
+        "other": "Non-binary"
       },
       "submitButton": "Save"
     },
