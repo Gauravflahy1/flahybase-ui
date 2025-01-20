@@ -286,7 +286,7 @@
     },
     "yourResponsibility": {
       "title": "YOUR RESPONSIBILITIES",
-      "introText": "If you are a individual, you represent and warrant that:",
+      "introText": "If you are an individual, you represent and warrant that:",
       "patientResponsibility1": "you have consented to processing your personal data;",
       "patientResponsibility2": "you are solely responsible for all activities that occur on or through the Software; and",
       "patientResponsibility3": "you are solely responsible for the accuracy, correctness and completeness of the Medical Data that you provide to us.",

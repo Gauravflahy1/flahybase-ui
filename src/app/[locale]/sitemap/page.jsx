@@ -17,8 +17,8 @@ const SiteMapPage = () => {
 
   return (
     <TermsLayout>
-      <div className="bg-gray-50 w-full min-h-screen">
-        <div className="mx-auto p-8 max-w-4xl bg-white shadow-md rounded-lg">
+      <div className="bg-gray-50 w-full sitemap">
+        <div className="mx-auto p-8 max-w-4xl bg-white rounded-lg">
           <header className="mb-8">
             <h1 className="text-4xl font-bold text-primary mb-2 pt-4">SiteMap</h1>
           </header>

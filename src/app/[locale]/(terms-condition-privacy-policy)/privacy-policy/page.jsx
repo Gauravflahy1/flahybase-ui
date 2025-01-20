@@ -46,7 +46,7 @@ const PrivacyPolicyPage = () => {
           <div className="container mx-auto p-8 max-w-4xl bg-white rounded-lg">
             <header className="mb-8">
               <h1 className="text-4xl font-bold text-primary mb-2 pt-4">{t("heading")}</h1>
-              <p className="text-gray-600 text-sm">{t("effectiveDate")}: <strong>{currentYear}</strong></p>
+              <p className="text-gray-600 text-sm">{t("effectiveDate")}: <strong>09/01/2025</strong></p>
             </header>
 
             {sections.map(({ component: Component }, index) => (

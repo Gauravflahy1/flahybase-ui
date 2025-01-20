@@ -888,3 +888,7 @@ body {
 .progress-bar {
   animation: progress 500ms ease-in-out;
 }
+
+.sitemap {
+  min-height: calc(100vh - 234px);
+}
