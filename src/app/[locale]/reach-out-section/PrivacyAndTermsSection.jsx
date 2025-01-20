@@ -23,10 +23,9 @@ const PrivacyAndTermsSection = () => {
                     className="text-white-600 font-semibold hover:text-teal-800"
                     target="_blank"
                 >
-            {t("privacyPolicy")}
-                </Link>
+            {t("privacyPolicy")}.</Link>
             </span>
-            .
+            
         </p>
 }
 

@@ -18,7 +18,6 @@ const SoftwareProcessing = ({ index }) => {
     return (
         <>
             <Heading title={t('softwareProcessingTitle')} index={index} />
-            <p>{t('softwareProcessingTitle')}</p>
             <ListItem title={t('softwareProcessingTitle')} items={content} />
         </>
     )

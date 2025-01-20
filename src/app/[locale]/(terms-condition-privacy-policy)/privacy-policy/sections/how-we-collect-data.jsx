@@ -16,7 +16,6 @@ const HowWeCollectData = ({ index }) => {
     return (
         <>
             <Heading title={t('howWeCollectDataTitle')} index={index} />
-            <p>{t('howWeCollectDataTitle')}</p>
             <ListItem title={t('howWeCollectDataTitle')} items={content} />
         </>
     )
