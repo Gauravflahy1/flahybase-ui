@@ -3,7 +3,7 @@ import { getCookieInClient, setCookieInClient } from '@/utils/functions/getCooki
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
-const Tabs = ({ tabs, isOrderText = false, scrollTo }) => {
+const Tabs = ({ tabs, isOrderText = false, scrollTo, scrollToTab }) => {
     const t = useTranslations('landingPage.tabs')
     // On refresh the tab will remain selected whch was selected earlier
     const [activeTab, setActiveTab] = useState(() => {
@@ -22,8 +22,11 @@ const Tabs = ({ tabs, isOrderText = false, scrollTo }) => {
                         <div className="flex gap2 lg:gap-5 xl:gap-24">
                             {tabs.map((tab, index) => (
                                 <button
-                                key={`tab-button-${index}`}
-                                    onClick={() => setActiveTab(index)}
+                                    key={`tab-button-${index}`}
+                                    onClick={() => {
+                                        setActiveTab(index)
+                                        scrollToTab()
+                                    }}
                                     className={`leading-[40px] lg:leading-[60px] text-base md:text-lg font-semibold px-4 py-2 border-b-4 hover:text-textPrimary text-dark ${activeTab === index
                                         ? 'md:border-b-4 border-[#fff] md:border-[#2caea6] text-textPrimary'
                                         : 'border-[#fff]'
@@ -33,12 +36,12 @@ const Tabs = ({ tabs, isOrderText = false, scrollTo }) => {
                                 </button>
                             ))}
                         </div>
-                        {isOrderText && <button  onClick={scrollTo} className='bg-textPrimary text-lg text-white rounded-md px-3 py-2 hover:bg-[#868686]     lg:ml-0 ml-[15px]'>
-                        {t("orderTheTest")}
-                    </button>}
+                        {isOrderText && <button onClick={scrollTo} className='bg-textPrimary text-lg text-white rounded-md px-3 py-2 hover:bg-[#868686]     lg:ml-0 ml-[15px]'>
+                            {t("orderTheTest")}
+                        </button>}
+                    </div>
                 </div>
-                </div>
-                
+
             </div>
 
             {/* Tab Content */}

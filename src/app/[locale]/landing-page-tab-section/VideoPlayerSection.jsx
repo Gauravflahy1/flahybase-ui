@@ -101,7 +101,7 @@ const VideoStepPlayer = () => {
                     {/* Video Player */}
                     <div className="mt-7 w-full relative bg-[#fff] rounded-xl xl:px-20 xl:py-10 py-[15px] px-[15px] h-[100%]">
                         <div
-                            className="mr-[30px] absolute h-1 bg-[#2CAEA6] rounded-t top-0 left-1 transition-all duration-500 ease-in-out"
+                            className="antialiased appearance-none mr-[30px] absolute h-1 bg-[#2CAEA6] rounded-t top-0 left-1 progress-bar"
                             style={{ width: `calc(${(currentTime / duration) * 100}% - 10px)` }}
                         />
                         <div className="overflow-hidden w-full lg:h-[438px] h-[301px]">

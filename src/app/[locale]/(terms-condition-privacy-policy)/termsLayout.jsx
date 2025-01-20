@@ -31,7 +31,7 @@ const TermsLayout = ({ children }) => {
                     <Link href={publicRoutes.baseRoute}>
                     <div style={{ display: "flex", alignItems: "center" }} className="logo">
                         <img src="/images/logo-icon.svg" alt="FlahyRecovery" />
-                        <p className='hidden md:block'><b>FLAHY</b>RECOVERY</p>
+                        <p className='hidden md:block'><b>FLAHY</b>RECOVERY™</p>
                     </div>
                     </Link>
 
