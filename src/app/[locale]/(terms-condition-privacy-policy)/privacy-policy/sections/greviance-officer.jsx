@@ -19,14 +19,16 @@ const GrevianceOfficer = ({ index }) => {
         <>
             <Heading title={title} index={index} />
             <ListItem title={title} items={content} />
-            <p>{t('grievanceOfficerName')} {name}</p>
-            <p>{t('grievanceOfficerAddress')} {address}</p>
-            <p>
-                {t('grievanceOfficerEmail')}
-                <a href={`mailto:${contactEmail}`}>
-                    <strong className="text-primary">{" "}{contactEmail}</strong>
-                </a>
-            </p>
+            <div className='pl-6'>
+                <p>{t('grievanceOfficerName')} {name}</p>
+                <p>{t('grievanceOfficerAddress')} {address}</p>
+                <p>
+                    {t('grievanceOfficerEmail')}
+                    <a href={`mailto:${contactEmail}`}>
+                        <strong className="text-primary">{" "}{contactEmail}</strong>
+                    </a>
+                </p>
+            </div>
         </>
     )
 }
