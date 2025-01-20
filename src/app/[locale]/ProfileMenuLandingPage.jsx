@@ -62,7 +62,21 @@ export default function ProfileMenuLandingPage({ onLogout }) {
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
+    
   }, []);
+
+  useEffect(() => {
+    if (modalState.languageOpen) {
+      document.body.classList.add("overflow-hidden");
+    } else {
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    // Cleanup to ensure class is removed when the component unmounts
+    return () => {
+      document.body.classList.remove("overflow-hidden");
+    };
+  }, [modalState.languageOpen]);
 
   const handleLogin = () => {
     document.cookie = "is_new_user=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
@@ -122,7 +136,7 @@ export default function ProfileMenuLandingPage({ onLogout }) {
               />
             </button>
             <button
-              className={`bg-[#2CAEA6] text-white font-semibold p-2 rounded-md hover:bg-darkGreen hover:text-white min-w-11 w-11 md:w-full`}
+              className={`bg-[#2CAEA6] text-white font-semibold p-2 rounded-md hover:bg-[#868686] hover:text-white min-w-11 w-11 md:w-full`}
               onClick={checkLocationSupport}>
               <span className="hidden md:inline">{t("createAccount")}</span>
               <span className="md:hidden flex items-center justify-center">
@@ -137,7 +151,7 @@ export default function ProfileMenuLandingPage({ onLogout }) {
               </span>
             </button>
             <button
-              className={`bg-white text-primary font-semibold p-2 rounded-md hover:bg-darkGreen hover:text-white w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen `}
+              className={`bg-white text-[#2CAEA6] font-semibold p-2 rounded-md hover:bg-[#2CAEA6] hover:text-white w-full sm:w-[160px] border-2 border-[#2CAEA6] hover:border-[#2CAEA6] `}
               onClick={handleLogin}>
               <span>{t("login")}</span>
             </button>

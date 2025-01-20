@@ -26,7 +26,7 @@ const HeaderWithBackButton = ({ heading, displayAddReport = false }) => {
         <div>
           <button
             onClick={() => router.push(patientRoutes.uploadReport)}
-            className="bg-primary  flex items-center justify-center gap-1 px-4 py-[10px] font-semibold whitespace-nowrap w-full text-sm text-white rounded-md hover:bg-darkGreen"
+            className="bg-primary  flex items-center justify-center gap-1 px-4 py-[10px] font-semibold whitespace-nowrap w-full text-sm text-white rounded-md hover:bg-[#868686]"
           >
             <Image
               alt="FashyBase"

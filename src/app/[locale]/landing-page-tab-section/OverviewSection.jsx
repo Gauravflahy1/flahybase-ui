@@ -39,7 +39,7 @@ const Overview = () => {
                             width={676}
                             height={474}
                             className=''
-                            src='/images/overeview-personalizing-clinical.svg'
+                            src='/images/overeview-personalizing-clinical.svg'  
                             alt='Capturing The TME' 
                         />
                     </div>

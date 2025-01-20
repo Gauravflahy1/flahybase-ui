@@ -11,7 +11,6 @@ const SiteMapPage = () => {
 
   const footerItems = [
     { label: "Landing Page", link: publicRoutes.baseRoute, liveLink: "https://flahyrecovery.lusites.xyz/en" },
-    { label: "Waiver", link: publicRoutes.wavier, liveLink: "https://flahyrecovery.lusites.xyz/en/waiver" },
     { label: "Privacy and Policy", link: publicRoutes.privacy, liveLink: "https://flahyrecovery.lusites.xyz/enprivacy-policy" },
     { label: "Terms and Conditions", link: publicRoutes.terms, liveLink: "https://flahyrecovery.lusites.xyz/en/terms-condition" },
   ];

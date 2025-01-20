@@ -25,7 +25,7 @@
       "clinicalUtility": "Clinical Utility",
       "exploreReport": "Explore the Report",
       "faq": "FAQ",
-      "filterTopic":"Filter by topic",
+      "filterTopic": "Filter by topic",
       "orderTheTest": "Order the Test"
     },
     "footerLinks": {
@@ -63,12 +63,12 @@
       "tmeDescription": "The Tumor Microenvironment is the biological environment surrounding cancer cells, and understanding its condition especially with regards to the immune system activity is key to detecting how the tumour is progressing in the body, and how the immune system is reacting to it.",
       "flahyRecoveryTitle": "FlahyRecovery's Innovative Tumor Assessment",
       "flahyRecoveryDescription": "FlahyRecovery™ utilizes a statistical algorithm to assess the expression of a comprehensive gene panel of genes involved in immune system functioning and tumor response. This results in an accurate assessment of whether the tumor is hot, intermediate, or cold, from the immunological standpoint.",
-      "cancerCell": "Cancer Cell",
+      "cancerCell": "Tumor Cell",
       "tumorMacrophages": "Tumor-Associated Macrophages",
       "naturalKiller": "Natural Killer (NK)",
       "dendriticCell": "Dendritic Cell",
       "tCell": "T-Cell",
-      "cancerCellAlt": "Add Report for Cancer Cell",
+      "cancerCellAlt": "Add Report for Tumor Cell",
       "tumorMacrophagesAlt": "Add Report for Tumor-Associated Macrophages",
       "naturalKillerAlt": "Add Report for Natural Killer",
       "dendriticCellAlt": "Add Report for Dendritic Cell",
@@ -76,8 +76,8 @@
     },
     "ClinicalUtility": {
       "leverageHeading": "Leverage the Power of Targeted RNA Sequencing To Digitize Relevant TME Biology & an AI Algorithm To Process It",
-      "specificity": "A specificity exceeding 70% across all three subtypes: EI/MI/SI.",
-      "sensitivity": "A sensitivity exceeding 70% across all three subtypes: EI/MI/SI.",
+      "specificity": "Mean Immune Subtype Sensitivity of ~78% across EI, MI, & SI Tumors.",
+      "sensitivity": "Mean Immune Subtype Specificity of ~88% across EI, MI, & SI Tumors.",
       "header": "Leverage the Power of Targeted RNA Sequencing To Digitize Relevant TME Biology & an AI Algorithm To Process It",
       "description1": "Focusing on the RNA is key to digitizing gene expression. RNA is the instruction set for protein synthesis.",
       "description2": "Targeting specific RNA Transcripts linked to the FlahyRecovery™ Gene Panel improves digitization robustness and use of FFPE.",
@@ -105,7 +105,7 @@
         }
       },
       "actionableResultsHeader": "FlahyRecovery™ provides actionable results on the following solid tumors.",
-      "testDescription": "Description of the FlahyRecovery™ test.",
+      "testDescription": "Metrics of FlahyRecovery™",
       "understandHowWorksHeader": "Understand How FlahyRecovery™ Works in Detail",
       "assayPaperDescription": "The FlahyRecovery™ Immune Subtyping Assay Paper with Analytical Validation",
       "comingSoon": "Coming Soon",
@@ -137,7 +137,7 @@
         "heading3": "How is FlahyRecovery™ different from a DNA sequencing-based test?",
         "content3": "FlahyRecovery™ utilizes targeted RNA sequencing versus DNA sequencing which looks at the DNA. As RNA is the instruction set for gene expression, focusing on it gives a clear picture of the tumor microenvironment from an immunological standpoint.",
         "heading4": "What is the turnaround time?",
-        "content4": "The turnaround time is 2-3 weeks and will be 2 weeks for most cases.",
+        "content4": "The turnaround time is 2-3 weeks and will be 2 weeks for most cases. We are working to reduce this to 1 week.",
         "heading5": "When is the ideal time to order the FlahyRecovery™ test?",
         "content5": "The ideal time is right after a cancer diagnosis, or right after the surgical removal of the tumor tissue."
       },
@@ -149,9 +149,9 @@
       "ordering": {
         "label": "ORDERING & LOGISTICS",
         "heading1": "How to order FlahyRecovery™?",
-        "content1": "You can order FlahyRecovery™ by filling in the order form. A Flahy associate will then reach out to you and guide you on the simple process, which involves connecting you to our diagnostic lab partner that is nearest to your location.",
+        "content1": "You can order FlahyRecovery™ by filling in the order form, a Flahy associate will then reach out to you and guide you on the simple process, which involves connecting you to our diagnostic lab partner that is nearest to your location.",
         "heading2": "Will I have to ship the specimen?",
-        "content2": "There is no need for you to send the specimen to us. Flahy or our diagnostic lab partners will handle the logistics from and to the medical center that is housing your specimen."
+        "content2": "There is no need for you to send the specimen to us. Flahy or our diagnostic lab partners will handle the logistics from and to the medical center, that is housing your specimen."
       },
       "billing": {
         "label": "BILLING",
@@ -244,9 +244,9 @@
           }
         }
       },
-      "privacyPolicyDescription": " FlahyRecovery™ would like to send you information about our products and services. You may unsubscribe from these communications at any time. By submitting your information you are agreeing to Natera's",
+      "privacyPolicyDescription": "Flahy would like to send you information about our products and services. You may unsubscribe from these communications at any time. By submitting your information you are agreeing to Flahy’s ",
       "and": "and",
-      "terms": "terms of use",
+      "terms": "terms",
       "privacyPolicy": "privacy policy"
     },
     "footer": {
@@ -258,7 +258,7 @@
       },
       "errorMessage": "Please enter a valid email address.",
       "successMessage": "We will contact you soon!",
-      "copyRight": "{year} © Flahy. All Rights Reserved | Powered By Flahy",
+      "copyRight": "{year} © Flahy Inc. All Rights Reserved",
       "poweredBy": "Flahybase.com"
     }
   },
@@ -398,7 +398,7 @@
     "effectiveDate": "Last Updated",
     "introduction": {
       "introductionTitle": "INTRODUCTION",
-      "privacyPolicy": "This Privacy Policy (“Policy”) outlines FLH Technologies Private Limited’s ( Flahy, “we”, “our”, or “us”) practices concerning the storage, use, processing, and disclosure of personal data that (a) has been shared with us by you to avail and access the Software; (b) has been shared with us by Lab Partners with whom you have shared your personal data authorising them to access and use the SoLware on your behalf; or (c) may be accessed by us through our website (https://www.flahyrecovery.com/).",
+      "privacyPolicy": "This Privacy Policy (“Policy”) outlines FLH Technologies Private Limited’s ( Flahy, “we”, “our”, or “us”) practices concerning the storage, use, processing, and disclosure of personal data that (a) has been shared with us by you to avail and access the Software; (b) has been shared with us by Lab Partners with whom you have shared your personal data authorising them to access and use the Software on your behalf; or (c) may be accessed by us through our website (https://www.flahyrecovery.com/).",
       "capitalizedTerms": "Please note that unless specifically defined in this Policy, capitalised terms shall have the same meaning as ascribed to them in our Terms and Conditions that are available at https://www.flahyrecovery.com/terms-condition (“Terms”). Please read this Policy in consonance with the Terms.",
       "dataPrivacy": "At Flahy, we care about keeping your personal data safe and respecting your privacy. Please read this Policy carefully to understand how we handle personal data.",
       "diagnosticTool": "We provide an in-vitro diagnostic tool to assist in analysing tumour microenvironment to generate a report indicating the immune activity within the tumour, allowing clinicians to design precise treatments, and improve health outcomes for patients. Where required under applicable laws, we only process your personal data based on the consent that you grant to us or Lab Partners (as the case may be)."
@@ -408,7 +408,7 @@
       "patientTitle": "If you are a Patient: We may process the following personal data about you:",
       "patientIdentityData": "Identity Data: This includes data such as your first and last name, email, date of birth, gender, title, address and identification documents.",
       "patientContactData": "Contact Data: This includes data such as your phone number, and email address.",
-      "patientHealthData": "Medical Data: This includes data such as your biological informaGon, geneGc informaGon, pathology reports and other test reports and treatment plans.",
+      "patientHealthData": "Medical Data: This includes data such as your biological information, genetic information, pathology reports and other test reports and treatment plans.",
       "patientUsageData": "Usage Data: This includes the data relating to how the Software or our website is being used, for how long it is used, and when it is used.",
       "patientGovernmentIdentifiers": "Government Identifiers: This includes information such as Aadhaar numbers, PAN numbers, or other such government-issued identifiers that would help us provide our services.",
       "partnerTitle": "If You are Staff of a Lab Partner: We may process the following personal data about you.",
@@ -441,7 +441,7 @@
     },
     "softwareProcessing": {
       "softwareProcessingTitle": "SOFTWARE AND WEBSITE PROCESSING",
-      "title": "SoLware Processing",
+      "title": "Software Processing",
       "patientProcessingDescription": "If you are a individual, we process the personal data that you or Lab Partners choose to provide us to (i) enable your access to the Software by registering your profile with the Software; (ii) enable the use of a Software feature or for reporting a problem with the Software; and (iii) provide you with the diagnostic reports.",
       "labPartnerProcessingDescription": "If you are a staff of Lab Partner, we process your personal data to (i) enable your access to the Software by registering your profile with the Software; and (ii) enable the use of a Software feature or for reporting a problem with the Software.",
       "websiteProcessingDescription": "If you visit our website: We automatically collect personal data including device and usage data through cookies and other similar technologies.",
@@ -804,7 +804,7 @@
         "default": "Select Gender",
         "male": "Male",
         "female": "Female",
-        "other": "Other"
+        "other": "Non-binary"
       },
       "submitButton": "Save"
     },

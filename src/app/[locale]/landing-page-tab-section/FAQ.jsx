@@ -67,9 +67,9 @@ const FAQ = () => {
                     {t('heading')}
                 </h2>
                 <div className='grid grid-cols-12 lg:gap-0 gap-5'>
-                    <div className="lg:col-span-3 col-span-12 flex items-start flex-col">
+                    <div className="lg:col-span-3 col-span-12 flex items-start flex-col gap-3">
                         <p className='text-[#2CAEA6] text-sm md:hidden block font-medium'>{tabT("filterTopic")}</p>
-                        <select className='md:hidden block focus:outline-none w-full border-b border-[#D5D5D5] py-[18px] font-medium text-[#1D252D]' onChange={(e) => setActiveTab(e.target.value)}>
+                        <select className='md:hidden block focus:outline-none w-full border-b border-[#D5D5D5] py-[18px] font-medium text-[#1D252D] bg-white' onChange={(e) => setActiveTab(e.target.value)}>
                             {tabs.map((tab, index) => (
                                 <option key={`faq-tab-${index}`} value={tab.id}>{tab.label}</option>
                             ))}

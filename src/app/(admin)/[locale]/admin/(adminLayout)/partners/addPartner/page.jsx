@@ -273,7 +273,7 @@ const AddNewPartner = () => {
         <div className="mt-6 text-right">
           <button
             type="submit"
-            className="bg-primary text-white font-semibold px-6 py-3 rounded-md hover:bg-darkGreen"
+            className="bg-primary text-white font-semibold px-6 py-3 rounded-md hover:bg-[#868686]"
             disabled={isLoading}
           >
             {isLoading ? (

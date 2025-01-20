@@ -39,7 +39,7 @@ const TermsLayout = ({ children }) => {
                 </div>
             </header>}
 
-            <div className='inner-content'>
+            <div className='bg-white'>
                 <div className='text-left'>
                     {children}
                 </div>

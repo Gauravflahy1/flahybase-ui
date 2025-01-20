@@ -16,7 +16,7 @@ const Tabs = ({ tabs, isOrderText = false, scrollTo }) => {
     return (
         <div className="w-full">
             {/* Tab Headers */}
-            <div className='flex justify-between border-b-2 border-[#D5D5D5] bg-white sticky top-0 z-[999]'>
+            <div className='flex justify-between border-b-2 border-[#D5D5D5] bg-white !sticky top-0 z-[800]'>
                 <div className='container'>
                     <div className='flex flex-nowrap justify-between items-center mobile-tabs'>
                         <div className="flex gap2 lg:gap-5 xl:gap-24">
@@ -24,16 +24,16 @@ const Tabs = ({ tabs, isOrderText = false, scrollTo }) => {
                                 <button
                                 key={`tab-button-${index}`}
                                     onClick={() => setActiveTab(index)}
-                                    className={`leading-[40px] lg:leading-[60px] text-base md:text-lg font-medium px-4 py-2 border-b-4 hover:text-textPrimary text-dark ${activeTab === index
-                                        ? 'md:border-b-4 md:border-[#2caea6] text-textPrimary tab-border-active'
-                                        : ' border-[#fff] '
+                                    className={`leading-[40px] lg:leading-[60px] text-base md:text-lg font-semibold px-4 py-2 border-b-4 hover:text-textPrimary text-dark ${activeTab === index
+                                        ? 'md:border-b-4 border-[#fff] md:border-[#2caea6] text-textPrimary'
+                                        : 'border-[#fff]'
                                         }`}
                                 >
                                     {tab.label}
                                 </button>
                             ))}
                         </div>
-                        {isOrderText && <button  onClick={scrollTo} className='bg-textPrimary text-lg text-white rounded-md px-3 py-2 hover:bg-darkGreen'>
+                        {isOrderText && <button  onClick={scrollTo} className='bg-textPrimary text-lg text-white rounded-md px-3 py-2 hover:bg-[#868686]     lg:ml-0 ml-[15px]'>
                         {t("orderTheTest")}
                     </button>}
                 </div>
