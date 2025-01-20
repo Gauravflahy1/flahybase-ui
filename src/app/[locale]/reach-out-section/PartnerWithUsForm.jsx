@@ -158,8 +158,8 @@ const PartnerWithUsForm = () => {
                             <ErrorMessage name="country" component="div" className="text-red-500 text-sm" />
                         </div>
                     </div>
-                    <div className="gap-4">
-                        <div className='text-left'>
+                    <div className='grid grid-cols-1 gap-4'>
+                        <div className='text-left mb-4'>
                             <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{formT("company.label")}</label>
                             <Field
                                 type="text"
@@ -169,8 +169,8 @@ const PartnerWithUsForm = () => {
                             />
                         </div>
                     </div>
-                    <div className='text-left mb-4'>
-                        <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{formT("comments.label")}</label>
+                    <div className='text-left gap-4'>
+                        <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg mt-4'>{formT("comments.label")}</label>
                         <Field
                             name="comments"
                             as="textarea"

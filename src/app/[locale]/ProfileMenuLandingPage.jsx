@@ -62,7 +62,21 @@ export default function ProfileMenuLandingPage({ onLogout }) {
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
+    
   }, []);
+
+  useEffect(() => {
+    if (modalState.languageOpen) {
+      document.body.classList.add("overflow-hidden");
+    } else {
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    // Cleanup to ensure class is removed when the component unmounts
+    return () => {
+      document.body.classList.remove("overflow-hidden");
+    };
+  }, [modalState.languageOpen]);
 
   const handleLogin = () => {
     document.cookie = "is_new_user=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
