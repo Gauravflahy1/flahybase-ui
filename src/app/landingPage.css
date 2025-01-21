@@ -452,7 +452,7 @@ body {
   } */
 
 }
-@media (min-width: 1024px){
+@media (min-width: 1025px){
   .immune-state-cards div:nth-child(1) {
     top: 0;
     right: 0;
@@ -470,6 +470,8 @@ body {
     animation: childTwo 2s cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
     animation-play-state: paused;
   }
+
+
   
   @keyframes childTwo {
     from {
@@ -504,6 +506,13 @@ body {
   }
   
   
+}
+
+@media (max-width: 1024px) {
+    .immune-cards{
+      position: static;
+      width: 100%;
+    }
 }
 
 /* Responsive Styles */
@@ -703,6 +712,9 @@ body {
   }
   .leverage-img-mob{
     width: 200px;
+  }
+  .terms-and-privacy-page ol{
+    padding: 0 20px;
   }
 }
 

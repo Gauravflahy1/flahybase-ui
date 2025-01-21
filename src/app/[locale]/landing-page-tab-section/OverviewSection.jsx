@@ -26,9 +26,9 @@ const Overview = () => {
         <div>
             <section className='bg-lightGreen'>
                 <div className='container flex flex-col gap-6 py-4 lg:pt-12 lg-pb-4'>
-                    <div className='flex justify-between items-center flex-wrap lg:flex-nowrap gap-5 lg:gap-10 xl:gap-32'>
-                        <div className='text-left max-w-[515px] w-full'>
-                            <h2 className='text-dark2 lg:text-35 text-25 font-medium leading-10 pb-2'>
+                    <div className='flex lg:justify-between md:justify-center items-center flex-wrap lg:flex-nowrap gap-5 lg:gap-10 xl:gap-32 '>
+                        <div className='text-left max-w-[515px] lg:mx-0 md:mx-auto mx-0 w-full'>
+                            <h2 className='text-dark2 lg:text-35 lg:text-left md:text-center text-left text-25 font-medium leading-10 pb-2'>
                                 {t('title')}
                             </h2>
                             <p className='md:text-base text-sm text-[#425563]'>
@@ -86,9 +86,9 @@ const Overview = () => {
                     <h2 className='text-dark2 lg:text-35 text-25 font-medium leading-10 text-left pb-7'>
                         {t('immuneStatesTitle')}
                     </h2>
-                    <div className='grid lg:grid-cols-2 grid-cols-1 relative'>
+                    <div className='grid xl:grid-cols-2 grid-cols-1 relative'>
                         <div className='flex flex-row justify-between  lg:max-w-[549px] bg-white rounded-lg lg:p-5 p-[10px] border-dashed border-2 gap-4 border-[#E6EDF2] mb-3 h-fit lg:min-w-[550px] w-[100%] immune-top-list'>
-                            <div className='lg:w-[35%] saprator-line relative'>
+                            <div className='md:w-[35%] saprator-line relative'>
                                 <div className='flex items-center lg:gap-3 gap-1 mb-3'>
                                     <Image
                                         width={30}
@@ -140,7 +140,7 @@ const Overview = () => {
                                 </div>
                             </div>
                         </div>
-                        <div className='flex lg:gap-0 gap-5 flex-wrap lg:min-h-[591px] h-auto immune-state-cards'>
+                        <div className='flex xl:gap-0 gap-5 flex-wrap lg:min-h-[591px] h-auto immune-state-cards'>
                             {immuneStates.map((section, index) => (
                                 <ImmuneStatesCards
                                     key={`immune-state-cards-${index}`}

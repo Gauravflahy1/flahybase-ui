@@ -62,6 +62,7 @@ export default function UploadReportDashboard({ onUploadComplete }) {
 
             if (result) {
               toast.success(result.message);
+              setUploadFile({});
               onUploadComplete();
             }
           })
@@ -127,7 +128,7 @@ export default function UploadReportDashboard({ onUploadComplete }) {
               id="dropzone-file"
               type="file"
               className="hidden"
-              accept="application/pdf"
+              accept=".pdf,.jpg,.jpeg,.png,.dcm"
               onChange={(e) => onSelectFile(e)}
             />
           </label>
