@@ -94,11 +94,12 @@ const UserDashboard = () => {
                     </h2>
                     <div className="flex gap-2 max-w-[373px]">
                         <select
-                            className="bg-[#F7F9FB] w-full max-w-[171px] py-2 md:px-5 rounded-lg text-gray-700"
+                            className="bg-[#F7F9FB] w-full max-w-[171px] py-2 md:px-3 rounded-lg text-gray-700"
+                            onChange={(e) => setSearchTerm(e.target.value)}
                         >
                             <option value="">{t("patientModule.selectFileType")}</option>
                             {fileType.map((type) => {
-                                return <option key={`filetype-${type}`} value={type}>{type}</option>
+                                return <option key={`filetype-${type}`} value={`.${type}`}>{type}</option>
 
                             })}
                         </select>

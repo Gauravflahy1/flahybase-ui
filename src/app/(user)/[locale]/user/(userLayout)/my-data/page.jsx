@@ -346,13 +346,13 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
                       </tbody>
                     </table>}
                 </div>
-                  {/* mobile view table end */}
+                {/* mobile view table end */}
 
               </div>
             </>
             :
             <div>
-              {filteredData.length > 0 ? <div className=' w-full grid lg:grid-cols-3 grid-cols-2 md:gap-x-5 gap-x-2 gap-y-5'>
+              {filteredData.length > 0 ? <div className='w-full grid lg:grid-cols-4 grid-cols-2 md:gap-x-5 gap-x-2 gap-y-5'>
                 {filteredData.map(item => (
                   <div key={item.id} className='flex flex-col rounded-lg font-medium bg-[#F9FAFC] md:h-[245px] h-[200px] p-2 grid-type-box'>
                     <div className='flex justify-between items-center'>
@@ -368,7 +368,12 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
                         t={t}
                       />
                     </div>
-                    <div className='flex-grow max-w-[295px] md:min-h-[154px] min-h-[110px]  bg-white m-2'></div>
+                    <div className='flex-grow max-w-[295px] md:min-h-[154px] min-h-[110px]  bg-white m-2'>
+                      {item.report_url && <img className='w-full h-full'
+                        src={item.report_url}
+                        alt="report"
+                      />}
+                    </div>
                     <div className="text-[#5A6A85] pl-3 md:text-sm text-[12px]">
                       {formatToCustomDate(item.created_at) ?? "--"}
                     </div>
