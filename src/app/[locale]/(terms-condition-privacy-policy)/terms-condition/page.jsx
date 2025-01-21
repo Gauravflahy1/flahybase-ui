@@ -36,7 +36,7 @@ const TermsAndConditions = () => {
       </div> */}
       <TermsLayout>
         <div className="bg-gray-50 min-h-screen">
-          <div className="container mx-auto p-8 max-w-4xl bg-white rounded-lg">
+          <div className="container mx-auto p-8 max-w-4xl bg-white rounded-lg terms-and-privacy-page">
             <div className={`${checkDashboard ? "max-h-[70vh]" : ""} overflow-auto`}>
               {/* Header Section */}
               <header className="mb-8">

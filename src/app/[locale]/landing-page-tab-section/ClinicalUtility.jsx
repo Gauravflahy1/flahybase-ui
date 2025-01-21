@@ -156,24 +156,23 @@ const ClinicalUtility = () => {
                         <h2 className='text-dark2 lg:text-35 text-25 font-medium'>
                             {t('understandHowWorksHeader')}
                         </h2>
-                        <div className='flex lg:flex-nowrap flex-wrap items-center lg:gap-24 gap-[25px] lg:mt-[25px] mt-[18px] lg:mb-[20px]'>
-                            <div className='text-left text-lg'>
-                                <p>
+                        <div className='flex lg:flex-nowrap flex-wrap lg:gap-24 gap-[25px] lg:mt-[25px] mt-[18px] lg:mb-[20px] items-stretch'>
+                            <div className='text-left text-lg flex flex-col justify-between'>
+                                <p className=' mb-4'>
                                     {t('assayPaperDescription')}
                                 </p>
-                                <button className="register-button flex gap-[10px] !mt-3">
+                                <button className="register-button flex gap-[10px] w-fit !mt-0">
                                     <span>
                                         <Image width={22} height={20} src='/images/download-icon-new.svg' />
                                     </span>
                                     {t('comingSoon')}
                                 </button>
                             </div>
-                            <div className='text-left text-lg'>
-                                <p className='lg:whitespace-nowrap'>
+                            <div className='text-left text-lg flex flex-col justify-between'>
+                                <p className='lg:whitespace-nowrap  mb-4'>
                                     {t('instructionsForUse')}
                                 </p>
-                                <p className='invisible'>FlahyRecovery</p>
-                                <button className="register-button flex gap-[10px] !mt-3">
+                                <button className="register-button flex gap-[10px] w-fit !mt-0">
                                     <span>
                                         <Image width={22} height={20} src='/images/download-icon-new.svg' />
                                     </span>
