@@ -26,7 +26,7 @@ const SiteMapPage = () => {
             <ul className='flex flex-col'>
               {footerItems.map((item) => {
                 return <li className='grid lg:grid-cols-3 grid-cols-1 gap-4 mb-3' key={`footer-${item.label}`}>
-                  <Link href={item.link} className='text-black font-medium '>{item.label} : </Link>
+                  <div className='text-black font-medium '>{item.label} : </div>
                   <Link href={item.link} className='font-medium underline text-blue-500'>{item.liveLink}</Link>
                 </li>
               })}

@@ -98,27 +98,33 @@ export default function UserDownloadReport({
                     <h2 className="text-xl text-black font-medium">{downloadT("downloadFlahyReport")}</h2>
                     <CloseModalButton onClose={onClose} />
                 </div>
-                {loading ? <CircularProgressLoader color="green" /> : <div className="flex flex-col w-full justify-between gap-2">
-                    {filteredData.map((report, index) => {
-                        return <div key={`report-${report.id}`} className="pt-4 pb-4 w-full flex justify-between gap-2">
-                            <div>
-                                {report.file_name}
-                            </div>
-                            <button
-                                disabled={isDownloading}
-                                className={`bg-[#2CAEA6] p-2 rounded-lg ${isDownloading ? 'cursor-not-allowed' : 'cursor-pointer'}`}
-                                onClick={() => handleDownload(report)}
-                            >
-                                <Image
-                                    width={20}
-                                    height={20}
-                                    src='/images/user-download-icon.svg'
-                                    alt='Download Report'
-                                />
-                            </button>
-                        </div>
-                    })}
-                </div>
+                {loading ? <CircularProgressLoader className="pt-4" color="green" /> :
+                    <>
+                        {filteredData.length > 0 ? <div className="flex flex-col w-full justify-between gap-2">
+
+                            {filteredData.map((report, index) => {
+                                return <div key={`report-${report.id}`} className="pt-4 pb-4 w-full flex justify-between gap-2">
+                                    <div>
+                                        {report.file_name}
+                                    </div>
+                                    <button
+                                        disabled={isDownloading}
+                                        className={`bg-[#2CAEA6] p-2 rounded-lg ${isDownloading ? 'cursor-not-allowed' : 'cursor-pointer'}`}
+                                        onClick={() => handleDownload(report)}
+                                    >
+                                        <Image
+                                            width={20}
+                                            height={20}
+                                            src='/images/user-download-icon.svg'
+                                            alt='Download Report'
+                                        />
+                                    </button>
+                                </div>
+                            })}
+                        </div> : <div className="pt-4 flex w-full justify-center items-center">
+                            {t("TableComponent.noDataFound")}
+                        </div>}
+                    </>
                 }
             </div>
         </div>

@@ -81,7 +81,7 @@
       "header": "Leverage the Power of Targeted RNA Sequencing To Digitize Relevant TME Biology & an AI Algorithm To Process It",
       "description1": "Focusing on the RNA is key to digitizing gene expression. RNA is the instruction set for protein synthesis.",
       "description2": "Targeting specific RNA Transcripts linked to the FlahyRecovery™ Gene Panel improves digitization robustness and use of FFPE.",
-      "description3": "The FlahyRecovery™ Gene Panel consists if 1275 genes associated to immune system functioning. Click here to view the panel",
+      "description3": "The FlahyRecovery™ Gene Panel consists of 1275 genes associated to immune system functioning. Click here to view the panel",
       "description4": "A trained AI algorithm allows to comprehensible process the digitized biology.",
       "summaryHeader": "Summary Descriptions on Clinical Utility of FlahyRecovery™ Subtype Results",
       "immuneStates": {
@@ -405,7 +405,7 @@
     },
     "dataWeCollect": {
       "dataWeCollectTitle": "THE DATA WE COLLECT ABOUT YOU",
-      "patientTitle": "If you are a Patient: We may process the following personal data about you:",
+      "patientTitle": "If you are a individual: We may process the following personal data about you:",
       "patientIdentityData": "Identity Data: This includes data such as your first and last name, email, date of birth, gender, title, address and identification documents.",
       "patientContactData": "Contact Data: This includes data such as your phone number, and email address.",
       "patientHealthData": "Medical Data: This includes data such as your biological information, genetic information, pathology reports and other test reports and treatment plans.",

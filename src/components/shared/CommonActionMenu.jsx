@@ -21,7 +21,7 @@ const CommonActionMenu = ({ file, handleDownload, handleShare, handleDelete, isD
             {t("patientModule.download")}
           </button>
         )}
-        {file.file_name && (
+        {/* {file.file_name && (
           <button
             disabled={isDownloading}
             onClick={handleShare}
@@ -35,7 +35,7 @@ const CommonActionMenu = ({ file, handleDownload, handleShare, handleDelete, isD
             />
             {t("common.actionButtons.share")}
           </button>
-        )}
+        )} */}
         <button
           disabled={isDownloading}
           onClick={handleDelete}
