@@ -147,7 +147,7 @@ const PartnerWithUsForm = () => {
                             <Field
                                 name="country"
                                 as="select"
-                                className={`antialiased appearance-none w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 px-0 text-white !focus:shadow-none pt-[9px] pb-[10px] border-[rgba(255,255,255,0.7)] border ${errors.country && touched.country ? 'border-red-500' : 'border-gray-300'
+                                className={`antialiased appearance-none w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 px-0 text-white !focus:shadow-none pt-[9px] pb-[7px] border-[rgba(255,255,255,0.7)] border ${errors.country && touched.country ? 'border-red-500' : 'border-gray-300'
                                     } rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none`}
                             >
                                 {countries(errorT).map((country) => {
