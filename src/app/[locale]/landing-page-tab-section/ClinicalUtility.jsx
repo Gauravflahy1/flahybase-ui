@@ -90,7 +90,7 @@ const ClinicalUtility = () => {
                                 <div className='col-span-1'></div>
                                 <div className='lg:col-span-5 col-span-12 flex flex-col modern-order-2' data-aos={`${index == 1 ? "fade-right" : "fade-left"}`}>
                                     <p className='text-[#2D394B] lg:text-35 uppercase text-25 text-medium text-left'>{item.heading}</p>
-                                    <ListItem items={item.content} dotColor={item.color} dotSize={10} />
+                                    <ListItem items={item.content} dotColor={item.color} dotSize={10} dotBgColor={item.bgColor} />
                                 </div>
                             </div>
                         })}
