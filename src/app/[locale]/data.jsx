@@ -1,7 +1,7 @@
 
 export const getOverviewImmuneStates = (t) => [
   {
-    heading: "Suppressed Immunity",
+    heading: `${t('immuneStates.suppressed.label')}`,
     content: [
       `${t('immuneStates.suppressed.content1')}`,
       `${t('immuneStates.suppressed.content2')}`,
