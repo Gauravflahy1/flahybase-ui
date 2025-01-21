@@ -1,8 +1,12 @@
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-const Accordion = ({ heading, content }) => {
+const Accordion = ({ heading, content, activeTab }) => {
     const [isOpen, setIsOpen] = useState(false);
+    useEffect(() => {
+        setIsOpen(false)
+    }, [activeTab])
+
 
     return (
         <div className="rounded-[10px] border border-[#0046771A] lg:py-6 py-5 lg:px-7 px-4">

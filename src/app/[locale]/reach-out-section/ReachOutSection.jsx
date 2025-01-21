@@ -8,7 +8,7 @@ import { countryCodeIndia } from "@/utils/constants";
 export default function ReachOut() {
     const [activeTab, setActiveTab] = useState("ReachOut");
     const t = useTranslations('landingPage.reachOut');
-    const contactNumber = process.env.NEXT_PUBLIC_APP_OFFICE_NUMBER || 8288003902;
+    const contactNumber = process.env.NEXT_PUBLIC_APP_OFFICE_NUMBER || 6284486429;
     
     return (
         <div className="reachout-section relative">

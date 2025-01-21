@@ -297,7 +297,7 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
                                 </td>
                               </tr>
                             ))}
-                          </> : <div>
+                          </> : <div className="flex justify-center items-center pt-2">
                             {t("TableComponent.noDataFound")}
                           </div>}
                       </tbody>
@@ -374,7 +374,7 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
                     </div>
                   </div>
                 ))}
-              </div> : <div>
+              </div> : <div className="flex w-full justify-center items-center">
                 {t("TableComponent.noDataFound")}
               </div>}
             </div>
