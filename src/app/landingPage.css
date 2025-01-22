@@ -629,6 +629,14 @@ body {
   .product-box img {
     min-width: 500px;
   }
+  .mobile-tabs{
+    overflow-x: scroll;
+    white-space: nowrap;
+  }
+  .video-tab-mob{
+    padding-left: 40px;
+    padding-right: 30px;
+  }
 }
 
 @media all and (max-width: 991px) {
@@ -720,11 +728,6 @@ body {
     border-bottom: 0.8px solid #D8D8D8;
     width: 100%;
     text-align: left;
-  }
-
-  .video-tab-mob {
-    padding-left: 40px;
-    padding-right: 30px;
   }
 
   .mobile-tabs {

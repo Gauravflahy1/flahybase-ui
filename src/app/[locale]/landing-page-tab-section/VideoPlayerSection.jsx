@@ -79,7 +79,7 @@ const VideoStepPlayer = () => {
                                 <div
                                     key={step.id}
                                     ref={(el) => (labelRefs.current[index] = el)}
-                                    className={`flex items-center justify-center timer-content grow video-tab-mob py-4 xl:px-10 relative
+                                    className={`flex items-center justify-center timer-content grow video-tab-mob py-4 xl:px-10 lg:px-6 relative
                 ${index === currentStep ? "bg-[#2CAEA6] text-white" : "bg-white text-gray-500"}
                 font-medium transition duration-300 ${currentStep === steps.length - 1 || index < currentStep ? "cursor-pointer" : ""}`}
                                     onClick={() => handleLabelClick(index)}
