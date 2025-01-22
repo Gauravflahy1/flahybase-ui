@@ -73,7 +73,7 @@ export default function AccountSettings() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-77px)] bg-gray-100 flex-col p-4 flex justify-center items-center text-black">
+    <div className="min-h-[calc(100vh-77px)] bg-[#EDEEF1] flex-col p-4 flex justify-center items-center text-black">
       <div className="w-full">
         <HeaderWithBackButton heading={t("heading")} />
       </div>

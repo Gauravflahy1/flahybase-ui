@@ -623,6 +623,7 @@
     },
     "latestReportsColumns": {
       "reports": "રિપોર્ટ",
+      "files": "ફાઇલો",
       "date": "તારીખ",
       "customerFlahyID": "ગ્રાહક/ફ્લાહી આઈડી",
       "specimenID": "સેમ્પલ આઈડી",

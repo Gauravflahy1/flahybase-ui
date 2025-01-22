@@ -60,7 +60,6 @@ export default function PatientDashboardLogin() {
           values.password,
           loginType.password
         );
-
         if (response) {
           // Show success message or redirect to dashboard
           if (response?.errors) {

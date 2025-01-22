@@ -621,6 +621,7 @@
     },
     "latestReportsColumns": {
       "reports": "ਰਿਪੋਰਟਸ",
+      "files": "ਫਾਇਲਾਂ",
       "date": "ਤਾਰੀਖ",
       "customerFlahyID": "ਗਾਹਕ/ਫਲਾਹੀ ਆਈਡੀ",
       "specimenID": "ਨਮੂਨਾ ਆਈਡੀ",

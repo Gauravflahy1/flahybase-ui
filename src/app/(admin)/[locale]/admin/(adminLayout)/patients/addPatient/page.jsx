@@ -16,6 +16,7 @@ import { isValidNumber, noSpacesRegex } from "@/utils/regex";
 import InputField from "@/ui/form/InputField";
 import { toLowerCase } from "@/utils";
 import { addPatientValidationSchema } from "@/utils/validationSchemas/add-patient-schema";
+import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 const AddNewPatient = () => {
   const t = useTranslations("adminAddNewPatient");
   const responseTranslation = useTranslations("responses");
@@ -83,21 +84,8 @@ const AddNewPatient = () => {
   });
 
   return (
-    <div className="min-h-[calc(100vh-77px)] mx-auto p-4 bg-gray-100 rounded-lg">
-      <div className="flex items-center gap-2 text-black bg-white mb-4 p-6 rounded">
-        <button
-          onClick={() => router.back(-1)}
-        >
-          <Image
-            className="cursor-pointer"
-            src="/images/back-arrow.svg"
-            alt="back-arrow"
-            width={40}
-            height={40}
-          />
-        </button>
-        <div className="text-xl font-bold text-black">{t("title")}</div>
-      </div>
+    <div className="min-h-[calc(100vh-77px)] mx-auto p-4 bg-[#EDEEF1] rounded-lg">
+      <HeaderWithBackButton heading={t("title")}/>
       <form
         onSubmit={formik.handleSubmit}
         className="bg-white p-4 rounded min-h-[calc(100vh-213px)]"
@@ -260,7 +248,7 @@ const AddNewPatient = () => {
               <option value="">{t("form.genderOptions.default")}</option>
               {gender.map((option) => (
                 <option key={option.value} value={option.value}>
-                  {t(`form.genderOptions.${option.label.toLowerCase()}`)}
+                  {t(`form.genderOptions.${option.value.toLowerCase()}`)}
                 </option>
               ))}
             </select>

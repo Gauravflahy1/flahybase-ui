@@ -22,8 +22,7 @@ const ReachOutForm = () => {
             .required(t("firstName.validation.required")),
         last_name: Yup.string()
             .max(50)
-            .matches(noSpacesRegex, t("lastName.validation.invalid"))
-            .required(t("lastName.validation.required")),
+            .matches(noSpacesRegex, t("lastName.validation.invalid")),
         email: Yup.string().matches(emailPattern, t("email.validation.invalid")).required(t("email.validation.required")),
         gender: Yup.string(),
         contact: Yup.string()
@@ -86,7 +85,7 @@ const ReachOutForm = () => {
                             <ErrorMessage name="first_name" component="div" className="text-red-500 text-sm" />
                         </div>
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{t("lastName.label")} <span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{t("lastName.label")}</label>
                             <Field
                                 name="last_name"
                                 type="text"

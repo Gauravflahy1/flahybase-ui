@@ -5,7 +5,7 @@ import Image from "next/image";
 const CommonActionMenu = ({ file, handleDownload, handleShare, handleDelete, isDownloading, t }) => {
   return (
     <ActionMenu menuTypeOf="user">
-      <div className="popover-custom -left-[2px] table-popover absolute py-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10">
+      <div className="popover-custom -left-[2px] report-table table-popover absolute py-2 right-0 mt-2 w-[145px] bg-white shadow-lg rounded-lg z-10">
         {file.file_name && (
           <button
             disabled={isDownloading}

@@ -626,6 +626,7 @@
     },
     "latestReportsColumns": {
       "reports": "رپورٹس",
+      "files": "فائلیں",
       "date": "تاریخ",
       "customerFlahyID": "کسٹمر/فلاہی آئی ڈی",
       "specimenID": "نمونہ آئی ڈی",

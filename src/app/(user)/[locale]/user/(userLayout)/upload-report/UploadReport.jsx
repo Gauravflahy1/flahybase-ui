@@ -89,7 +89,7 @@ export default function UploadReportDashboard({ onUploadComplete }) {
   };
 
   return (
-    <div className="w-full p-[9px]">
+    <div className="w-full p-[6px]">
       <form className="flex gap-8 items-center flex-wrap sm:flex-nowrap">
         {/* Upload report by drag and drop */}
         <div

@@ -141,7 +141,7 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
       <Modal show={isTermsCondition}>
         <div className="fixed inset-0 flex items-center justify-center p-4 bg-black bg-opacity-30">
           <div className="bg-white rounded-lg w-full max-w-3xl p-6 shadow-lg max-h-[90vh] overflow-y-auto">
-            <TermsAndConditions />
+            <TermsAndConditions setIsTermsCondition={setIsTermsCondition} />
           </div>
         </div>
       </Modal>

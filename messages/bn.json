@@ -623,6 +623,7 @@
     },
     "latestReportsColumns": {
       "reports": "রিপোর্ট",
+      "files": "ফাইলসমূহ",
       "date": "তারিখ",
       "customerFlahyID": "গ্রাহক/ফ্লাহী আইডি",
       "specimenID": "নমুনা আইডি",

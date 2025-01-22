@@ -8,8 +8,7 @@ export const addPatientValidationSchema = (t) => Yup.object({
       .matches(noSpacesRegex, t("validationMessages.invalid.firstName"))
       .required(t("validationMessages.required.firstName")),
     last_name: Yup.string()
-      .matches(noSpacesRegex, t("validationMessages.invalid.lastName"))
-      .required(t("validationMessages.required.lastName")),
+      .matches(noSpacesRegex, t("validationMessages.invalid.lastName")),
     email: Yup.string()
       .trim()
       .transform((value) => value && value.toLowerCase())

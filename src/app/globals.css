@@ -212,7 +212,9 @@ nav .menuItem {
   margin-top: 13px;
   left: 12px;
 }
-
+.report-table{
+  left: 0 !important;
+}
 .menuItem.active-tab span {
   color: #3b8c27;
 }
