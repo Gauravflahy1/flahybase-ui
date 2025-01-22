@@ -1,5 +1,4 @@
 "use client";
-import TableComponent from "@/utils/Table";
 import React, { useCallback, useEffect, useState } from "react";
 import "../../user.css";
 import fetchWrapper from "@/api/fetchWrapper";
@@ -8,88 +7,32 @@ import { downloadApi, patientApiRoutes } from "@/api/apiRoutes";
 import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import {
-  getCurrentWeekDates,
+  getCurrentMonthDates,
   localstorageKeys,
 } from "@/utils/constants";
 import { toast } from "react-toastify";
 import { downloadBlob } from "@/utils/functions/downloadFile";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { useTranslations } from "next-intl";
-import ActionMenu from "@/components/shared/ActionMenu";
 import Image from "next/image";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import downloadWrapper from "@/api/downloadReport";
 import CommonActionMenu from "@/components/shared/CommonActionMenu";
 
-export default function MyData({ type = 'list', refresh, searchTerm,onUploadComplete }) {
+export default function MyData({ type = 'list', refresh, searchTerm, onUploadComplete }) {
   //hooks
   const t = useTranslations("");
   //local states
   const [myDataList, setMyDataList] = useState([]);
   const [reportId, setReportId] = useState(null);
   const [selectedFilter, setSelectedFilter] = useState(
-    JSON.stringify(getCurrentWeekDates())
+    JSON.stringify(getCurrentMonthDates())
   );
   const [pageIndex, setPageIndex] = useState(1);
-  const [totalRecords, setTotalRecords] = useState(0);
   const [pageSize, setPageSize] = useState(10);
   const [loading, setLoading] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
 
-  useEffect(() => {
-    setPageSize(totalRecords)
-  }, [totalRecords])
-
-  // columns for my data list table
-  const columns = [
-    {
-      Header: t("AdminDashboard.latestReportsColumns.reports"),
-      accessor: "file_name",
-    },
-    {
-      Header: t("AdminDashboard.latestReportsColumns.date"),
-      accessor: "created_at",
-      Cell: ({ value }) => formatToCustomDate(value) || "--",
-    },
-    {
-      Header: t("AdminDashboard.latestReportsColumns.action"),
-      accessor: "action",
-      Cell: ({ row }) => (
-        <ActionMenu>
-          {
-            <div className="popover-custom -left-[2px] table-popover absolute py-2 right-0 mt-2 w-[135px] bg-white shadow-lg rounded-lg z-10">
-              {row.original.file_name && (
-                <button
-                  onClick={() => handleDownloadReport(row.original)}
-                  className="flex items-center w-full gap-2 px-4 py-2 text-left text-[#5A6A85] hover:bg-gray-100 bg-white border-b border-[#DEE1E7]"
-                >
-                  <Image
-                    width={15}
-                    height={15}
-                    src="/images/downloadIcon.svg"
-                    alt="Download Report"
-                  />
-                  {t("patientModule.download")}
-                </button>
-              )}
-              <button
-                onClick={() => setReportId(row.original.id)}
-                className="flex items-center w-full gap-2 px-4 py-2 text-left text-textRed hover:bg-gray-100 bg-white"
-              >
-                <Image
-                  width={15}
-                  height={15}
-                  src="/images/deleteIcon.svg"
-                  alt="Delete Report"
-                />
-                {t("patientModule.delete")}
-              </button>
-            </div>
-          }
-        </ActionMenu>
-      ),
-    },
-  ];
 
   const fetchMyData = useCallback(async () => {
     try {
@@ -102,7 +45,7 @@ export default function MyData({ type = 'list', refresh, searchTerm,onUploadComp
       const { data, message, meta } = await response;
 
       setMyDataList(data || []);
-      setTotalRecords(meta?.total);
+      pageIndex != meta?.total && setPageSize(meta?.total);
     } catch (e) {
       toast.error(e.message || `${t("error.catchError")}`)
     } finally {
@@ -188,11 +131,7 @@ export default function MyData({ type = 'list', refresh, searchTerm,onUploadComp
       toast.error(error.message || "Failed to delete.");
     }
   };
-
-  const handlePageSizeChange = (newSize) => setPageSize(newSize);
-
-  // Handler for page index change
-  const handlePageChange = (newPageIndex) => setPageIndex(newPageIndex + 1);
+  
   const handleShareReport = async (path) => {
     try {
       const response = await downloadWrapper(
