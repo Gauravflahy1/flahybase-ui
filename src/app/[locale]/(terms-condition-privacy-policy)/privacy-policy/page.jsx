@@ -13,7 +13,6 @@ const PrivacyPolicyPage = () => {
   return (
     <div>
       <TermsLayout>
-        {/* <HeaderWithBackButton heading={t("heading")} /> */}
         <div className="bg-gray-50 min-h-screen">
           <div className="container mx-auto p-8 max-w-4xl bg-white rounded-lg">
             <header className="mb-8">
@@ -147,18 +146,8 @@ const PrivacyPolicyPage = () => {
                   </span>
                   <p>{t('softwareProcessing.labPartnerProcessingDescription')} </p>
                 </div>
-                {/* <ol class="list-[lower-alpha] lg:pl-12">
-                  <li className="mb-5">{t('softwareProcessing.patientProcessingDescription')} </li>
-                  <li className="mb-5">{t('softwareProcessing.labPartnerProcessingDescription')} </li>
-                </ol> */}
+                
               </div>
-              {/* <div>
-                <ol class="list-[lower-alpha] lg:pl-12">
-                  <li className="mb-5">{t('softwareProcessing.cookiesDescription')} </li>
-                  <li className="mb-5">{t('softwareProcessing.cookiesIdentificationDescription')} </li>
-                  <li className="mb-5">{t('softwareProcessing.thirdPartyCookiesDescription')} </li>
-                </ol>
-              </div> */}
 
             </div>
             
@@ -183,19 +172,7 @@ const PrivacyPolicyPage = () => {
                   </span>
                   <p>{t('privacyCookie.privacyCookieDesc3')} </p>
                 </div>
-                {/* <ol class="list-[lower-alpha] lg:pl-12">
-                  <li className="mb-5">{t('softwareProcessing.patientProcessingDescription')} </li>
-                  <li className="mb-5">{t('softwareProcessing.labPartnerProcessingDescription')} </li>
-                </ol> */}
               </div>
-              {/* <div>
-                <ol class="list-[lower-alpha] lg:pl-12">
-                  <li className="mb-5">{t('softwareProcessing.cookiesDescription')} </li>
-                  <li className="mb-5">{t('softwareProcessing.cookiesIdentificationDescription')} </li>
-                  <li className="mb-5">{t('softwareProcessing.thirdPartyCookiesDescription')} </li>
-                </ol>
-              </div> */}
-
             </div>
 
             <div className="mt-5">
@@ -345,7 +322,6 @@ const PrivacyPolicyPage = () => {
           </div>
         </div>
       </TermsLayout>
-
     </div>
   );
 };

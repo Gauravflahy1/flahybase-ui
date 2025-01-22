@@ -111,11 +111,6 @@ const TermsAndConditions = ({ setIsTermsCondition }) => {
               </ol>
             </div>
 
-            {/* <div className="mt-5">
-              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">5.</span> {t('consideration.title')}</h3>
-              <p>{t('consideration.content')}</p>
-            </div> */}
-
             <div className="mt-5">
             
               <h3 className="mb-5 font-bold text-lg"><span className="mr-3">5.</span> {t('termAndTermination.title')}</h3>
