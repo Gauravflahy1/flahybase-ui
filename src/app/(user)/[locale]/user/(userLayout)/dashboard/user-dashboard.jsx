@@ -23,7 +23,7 @@ const UserDashboard = () => {
     const [refreshData, setRefreshData] = useState(false);
 
     //local states
-    const [myDataList, setMyDataList] = useState([]);
+    const [dataList, setDataList] = useState([]);
     const [pageIndex, setPageIndex] = useState(1);
     const [pageSize, setPageSize] = useState(10);
 
@@ -32,26 +32,25 @@ const UserDashboard = () => {
         setCookieInClient('selectedTab', selectedTab);
     }, [selectedTab]);
 
-    const fetchMyData = useCallback(async () => {
-        try {
-            const response = await fetchWrapper(
-                `${patientApiRoutes.myData}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}`
-            );
-            const { data, message, meta } = await response;
 
-            setMyDataList(data || []);
-        } catch (e) {
-            toast.error(e.message || `${t("error.catchError")}`)
-        }
-    }, [refreshData]);
-
+    
     useEffect(() => {
-        const timeoutId = setTimeout(() => {
-            fetchMyData();
-        }, 500);
-
-        return () => clearTimeout(timeoutId);
-    }, [fetchMyData]);
+        const fetchMyData = async () => {
+            try {
+                const response = await fetchWrapper(
+                    `${patientApiRoutes.myData}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}`
+                );
+                const { data, message, meta } = response; // Ensure this destructures correctly
+    
+                setDataList(data || []);
+            } catch (e) {
+                toast.error(e.message || `${t("error.catchError")}`);
+            }
+        };
+    
+        fetchMyData(); // This call must be inside useEffect
+    }, [refreshData]);
+    
 
     const handleModalToggle = () => setisOpenModal((prev) => !prev);
 
@@ -80,7 +79,7 @@ const UserDashboard = () => {
                 />
             </div>
             <div className="flex lg:flex-row flex-col items-stretch justify-center gap-5 my-5">
-                {myDataList.length > 0 && <div
+                {dataList.length > 0 && <div
                     className="lg:w-[31%]  w-[100%] p-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]"
                     onClick={handleModalToggle}
                 >
@@ -167,16 +166,9 @@ const UserDashboard = () => {
                     </div>
                 </div>
                 <div className='flex flex-col justify-center items-center w-full lg:mt-5'>
-                    {selectedTab === "list" && (
-                        <div className='lg:w-[783px] w-[100%]'>
-                            <MyData type={selectedTab} searchTerm={searchTerm} onUploadComplete={handleUploadComplete} refresh={refreshData} />
-                        </div>
-                    )}
-                    {selectedTab === "grid" && (
-                        <div className='lg:max-w-[1003px] w-[100%]'>
-                            <MyData type={selectedTab} searchTerm={searchTerm} onUploadComplete={handleUploadComplete} refresh={refreshData} />
-                        </div>
-                    )}
+                    <div className='${selectedTab === "list" ? lg:w-[783px] w-[100%] : lg:max-w-[1003px] w-[100%]'>
+                        <MyData type={selectedTab} searchTerm={searchTerm} onUploadComplete={handleUploadComplete} refresh={refreshData} />
+                    </div>
                 </div>
             </div>
         </div>

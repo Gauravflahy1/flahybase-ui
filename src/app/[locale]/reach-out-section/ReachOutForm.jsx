@@ -23,7 +23,6 @@ const ReachOutForm = () => {
         last_name: Yup.string()
             .max(50)
             .matches(noSpacesRegex, t("lastName.validation.invalid")),
-            // .required(t("lastName.validation.required")),
         email: Yup.string().matches(emailPattern, t("email.validation.invalid")).required(t("email.validation.required")),
         gender: Yup.string(),
         contact: Yup.string()

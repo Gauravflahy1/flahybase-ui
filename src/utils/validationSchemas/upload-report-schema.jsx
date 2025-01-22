@@ -13,7 +13,6 @@ export const createPersonalInfoValidationSchema = (t) => Yup.object({
   last_name: Yup.string()
     .max(50)
     .matches(noSpacesRegex, t("validation.invalid.lastName")),
-    // .required(t("validation.lastName")),
   middle_name: Yup.string()
     .max(50)
     .matches(noSpacesRegex, t("validation.invalid.middleName")),

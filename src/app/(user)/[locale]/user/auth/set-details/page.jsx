@@ -57,7 +57,6 @@ export default function Signup() {
         noSpacesRegex,
         t("adminAddNewPatient.validationMessages.invalid.lastName")
       ),
-      // .required(t("adminAddNewPatient.validationMessages.required.lastName")),
     email: Yup.string()
       .trim()
       .email(t("adminAddNewPatient.validationMessages.invalid.email"))

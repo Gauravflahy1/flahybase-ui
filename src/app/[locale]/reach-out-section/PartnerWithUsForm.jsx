@@ -24,7 +24,6 @@ const PartnerWithUsForm = () => {
         last_name: Yup.string()
             .max(50)
             .matches(noSpacesRegex, formT("lastName.validation.invalid")),
-            // .required(formT("lastName.validation.required")),
         email: Yup.string().matches(emailPattern, formT("email.validation.invalid")).required(formT("email.validation.required")),
         contact: Yup.string()
             .matches(/^\d{10}$/, formT("contact.validation.valid"))
