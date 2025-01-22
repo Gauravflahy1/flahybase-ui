@@ -78,7 +78,7 @@ const FAQ = () => {
                             <button
                                 key={tab.id}
                                 onClick={() => setActiveTab(tab.id)}
-                                className={`hidden md:block py-2 font-medium text-[13px] uppercase ${activeTab === tab.id
+                                className={`hidden lg:block py-2 font-medium text-[13px] uppercase ${activeTab === tab.id
                                     ? "text-[#1D252D]"
                                     : "text-[#7B8892]"
                                     }`}

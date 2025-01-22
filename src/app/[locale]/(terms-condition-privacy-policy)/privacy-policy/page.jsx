@@ -3,9 +3,9 @@ import React from "react";
 import { useTranslations } from "next-intl";
 import TermsLayout from "../termsLayout";
 
-const contactEmail = process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL || "contact@flahybase.com";
+const contactEmail = process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL || "contact@flahyrecovery.com";
 const name = process.env.NEXT_PUBLIC_APP_OFFICER_NAME || "Jagjit Singh";
-const address = process.env.NEXT_PUBLIC_APP_OFFICER_ADDRESS || "G03, Plot 3, Sector 26, Chandigarh, India, 160101.";
+const address = process.env.NEXT_PUBLIC_APP_OFFICER_ADDRESS || "G03, Plot 3, Sector 26, Madhya Marg,  Chandigarh, India, 160101.";
 
 const PrivacyPolicyPage = () => {
   const t = useTranslations("privacypolicyPage")
@@ -13,12 +13,11 @@ const PrivacyPolicyPage = () => {
   return (
     <div>
       <TermsLayout>
-        {/* <HeaderWithBackButton heading={t("heading")} /> */}
         <div className="bg-gray-50 min-h-screen">
           <div className="container mx-auto p-8 max-w-4xl bg-white rounded-lg">
             <header className="mb-8">
               <h1 className="text-4xl font-bold text-primary mb-2 pt-4">{t("heading")}</h1>
-              <p className="text-gray-600 text-sm">{t("effectiveDate")}: <strong>09/01/2025</strong></p>
+              <p className="text-gray-600 text-sm">{t("effectiveDate")}: <strong>22/01/2025</strong></p>
             </header>
 
             <div className="mt-5">
@@ -139,35 +138,49 @@ const PrivacyPolicyPage = () => {
                   <span className="">
                     5.1
                   </span>
-                  <p>{t('softwareProcessing.title')} </p>
+                  <p>{t('softwareProcessing.patientProcessingDescription')} </p>
                 </div>
-                <ol class="list-[lower-alpha] lg:pl-12">
-                  <li className="mb-5">{t('softwareProcessing.patientProcessingDescription')} </li>
-                  <li className="mb-5">{t('softwareProcessing.labPartnerProcessingDescription')} </li>
-                </ol>
-              </div>
-              <div>
                 <div className="mb-5 flex gap-4">
                   <span className="">
                     5.2
                   </span>
-                  <p>{t('softwareProcessing.websiteProcessingDescription')} </p>
+                  <p>{t('softwareProcessing.labPartnerProcessingDescription')} </p>
                 </div>
-                <ol class="list-[lower-alpha] lg:pl-12">
-                  <li className="mb-5">{t('softwareProcessing.cookiesDescription')} </li>
-                  <li className="mb-5">{t('softwareProcessing.cookiesIdentificationDescription')} </li>
-                  <li className="mb-5">{t('softwareProcessing.thirdPartyCookiesDescription')} </li>
-                </ol>
+                
               </div>
 
             </div>
-
+            
             <div className="mt-5">
-              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">6.</span> {t('howWeShareData.howWeShareYourPersonalDataTitle')}</h3>
+              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">6.</span> {t('privacyCookie.privacyCookieTitle')}</h3>
               <div>
                 <div className="mb-5 flex gap-4">
                   <span className="">
                     6.1
+                  </span>
+                  <p>{t('privacyCookie.privacyCookieDesc1')} </p>
+                </div>
+                <div className="mb-5 flex gap-4">
+                  <span className="">
+                    6.2
+                  </span>
+                  <p>{t('privacyCookie.privacyCookieDesc2')} </p>
+                </div>
+                <div className="mb-5 flex gap-4">
+                  <span className="">
+                    6.3
+                  </span>
+                  <p>{t('privacyCookie.privacyCookieDesc3')} </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-5">
+              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">7.</span> {t('howWeShareData.howWeShareYourPersonalDataTitle')}</h3>
+              <div>
+                <div className="mb-5 flex gap-4">
+                  <span className="">
+                    7.1
                   </span>
                   <p>{t('howWeShareData.dataSharingDescription')} </p>
                 </div>
@@ -175,7 +188,7 @@ const PrivacyPolicyPage = () => {
               <div>
                 <div className="mb-5 flex gap-4">
                   <span className="">
-                    6.2
+                    7.2
                   </span>
                   <p>{t('howWeShareData.dataSharingLegalDisclosure')} </p>
                 </div>
@@ -184,11 +197,11 @@ const PrivacyPolicyPage = () => {
             </div>
 
             <div className="mt-5">
-              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">7.</span> {t('dataSecurity.dataSecurityTitle')}</h3>
+              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">8.</span> {t('dataSecurity.dataSecurityTitle')}</h3>
               <div>
                 <div className="mb-5 flex gap-4">
                   <span className="">
-                    7.1
+                    8.1
                   </span>
                   <p>{t('dataSecurity.dataSecurityDescription')} </p>
                 </div>
@@ -196,11 +209,11 @@ const PrivacyPolicyPage = () => {
             </div>
 
             <div className="mt-5">
-              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">8.</span> {t('dataRetention.dataRetentionTitle')}</h3>
+              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">9.</span> {t('dataRetention.dataRetentionTitle')}</h3>
               <div>
                 <div className="mb-5 flex gap-4">
                   <span className="">
-                    8.1
+                    9.1
                   </span>
                   <p>{t('dataRetention.dataRetentionDescription1')} </p>
                 </div>
@@ -208,7 +221,7 @@ const PrivacyPolicyPage = () => {
               <div>
                 <div className="mb-5 flex gap-4">
                   <span className="">
-                    8.2
+                    9.2
                   </span>
                   <p>{t('dataRetention.dataRetentionDescription2')} </p>
                 </div>
@@ -217,11 +230,11 @@ const PrivacyPolicyPage = () => {
             </div>
 
             <div className="mt-5">
-              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">9.</span> {t('legalRights.legalRightsTitle')}</h3>
+              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">10.</span> {t('legalRights.legalRightsTitle')}</h3>
               <div>
                 <div className="mb-5 flex gap-4">
                   <span className="">
-                    9.1
+                    10.1
                   </span>
                   <p>{t('legalRights.legalRightsDescription1')} </p>
                 </div>
@@ -229,7 +242,7 @@ const PrivacyPolicyPage = () => {
               <div>
                 <div className="mb-5 flex gap-4">
                   <span className="">
-                    9.2
+                    10.2
                   </span>
                   <p>{t('legalRights.legalRightsDescription2')} </p>
                 </div>
@@ -238,11 +251,11 @@ const PrivacyPolicyPage = () => {
             </div>
 
             <div className="mt-5">
-              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">10.</span> {t('crossBorderTransfer.crossBorderTransferTitle')}</h3>
+              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">11.</span> {t('crossBorderTransfer.crossBorderTransferTitle')}</h3>
               <div>
                 <div className="mb-5 flex gap-4">
                   <span className="">
-                    10.1
+                    11.1
                   </span>
                   <p>{t('crossBorderTransfer.crossBorderTransferDescription')} </p>
                 </div>
@@ -250,11 +263,11 @@ const PrivacyPolicyPage = () => {
             </div>
 
             <div className="mt-5">
-              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">11.</span> {t('businessTransitions.businessTransitionsTitle')}</h3>
+              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">12.</span> {t('businessTransitions.businessTransitionsTitle')}</h3>
               <div>
                 <div className="mb-5 flex gap-4">
                   <span className="">
-                    11.1
+                    12.1
                   </span>
                   <p>{t('businessTransitions.businessTransitionsDescription')} </p>
                 </div>
@@ -262,11 +275,11 @@ const PrivacyPolicyPage = () => {
             </div>
 
             <div className="mt-5">
-              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">12.</span> {t('changePrivacyPolicy.changePrivacyPolicyTitle')}</h3>
+              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">13.</span> {t('changePrivacyPolicy.changePrivacyPolicyTitle')}</h3>
               <div>
                 <div className="mb-5 flex gap-4">
                   <span className="">
-                    12.1
+                    13.1
                   </span>
                   <p>{t('changePrivacyPolicy.changePrivacyPolicyDescription1')} </p>
                 </div>
@@ -274,7 +287,7 @@ const PrivacyPolicyPage = () => {
               <div>
                 <div className="mb-5 flex gap-4">
                   <span className="">
-                    12.2
+                    13.2
                   </span>
                   <p>{t('changePrivacyPolicy.changePrivacyPolicyDescription2')} </p>
                 </div>
@@ -283,11 +296,11 @@ const PrivacyPolicyPage = () => {
             </div>
 
             <div className="mt-5">
-              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">13.</span> {t('grevianceOfficer.grievanceOfficerTitle')}</h3>
+              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">14.</span> {t('grevianceOfficer.grievanceOfficerTitle')}</h3>
               <div>
                 <div className="mb-5 flex gap-4">
                   <span className="">
-                    13.1
+                    14.1
                   </span>
                   <p>{t('grevianceOfficer.grievanceOfficerDescription', { contactEmail })} </p>
                 </div>
@@ -309,7 +322,6 @@ const PrivacyPolicyPage = () => {
           </div>
         </div>
       </TermsLayout>
-
     </div>
   );
 };

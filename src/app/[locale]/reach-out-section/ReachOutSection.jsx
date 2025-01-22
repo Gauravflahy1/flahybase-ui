@@ -14,7 +14,7 @@ export default function ReachOut() {
         <div className="reachout-section relative">
             <div className="container mx-auto">
                 <div className="tabs relative z-40">
-                    <div className="grid grid-cols-12 xl:gap-x-[110px]">
+                    <div className="grid grid-cols-12 xl:gap-x-[110px] lg:gap-x-[30px]">
                         <div className="lg:col-span-5 col-span-12">
                             <div className="flex gap-3 p-[7px] rounded-[10px] bg-white mb-6 tabs-mobile-width">
                                 <button

@@ -160,3 +160,15 @@ export const getFirstLetter = (name) => {
   }
   return ""; // Return an empty string if the input is invalid
 };
+
+// max length handle change
+export const handleInputChange = (e, maxLength, regex = null) => {
+  let value = e.target.value;
+  if (regex) {
+      value = value.replace(regex, '');
+  }
+  if (maxLength) {
+      value = value.slice(0, maxLength);
+  }
+  e.target.value = value;
+};

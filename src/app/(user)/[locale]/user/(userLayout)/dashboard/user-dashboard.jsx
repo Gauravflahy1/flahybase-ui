@@ -38,9 +38,9 @@ const UserDashboard = () => {
         const fetchMyData = async () => {
             try {
                 const response = await fetchWrapper(
-                    `${patientApiRoutes.myData}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}`
+                    `${patientApiRoutes.myData}?page=${pageIndex}&limit=${pageSize}`
                 );
-                const { data, message, meta } = response; // Ensure this destructures correctly
+                const { data } = response;
     
                 setDataList(data || []);
             } catch (e) {
@@ -48,7 +48,7 @@ const UserDashboard = () => {
             }
         };
     
-        fetchMyData(); // This call must be inside useEffect
+        fetchMyData();
     }, [refreshData]);
     
 

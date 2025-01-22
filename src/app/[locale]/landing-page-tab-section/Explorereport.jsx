@@ -19,13 +19,13 @@ const ExploreReport = () => {
                             height={100}
                             alt='flayrecovery tm report'
                             className='w-full lg:block hidden'
-                            src="/images/flayrecovery-report-1.svg" />
+                            src="/images/flayrecovery-report-1.png" />
                         <Image
                             width={676}
                             height={100}
                             alt='flayrecovery tm report'
                             className='w-full lg:hidden block'
-                            src="/images/flayrecovery-report-mob-1.svg" />
+                            src="/images/flayrecovery-report-mob-1.png" />
                     </div>
                     <div>
                         <Image
@@ -33,14 +33,14 @@ const ExploreReport = () => {
                             height={100}
                             alt='flayrecovery tm report'
                             className='w-full lg:block hidden'
-                            src="/images/flayrecovery-report-2.svg" />
+                            src="/images/flayrecovery-report-2.png" />
 
                         <Image
                             width={676}
                             height={100}
                             alt='flayrecovery tm report'
                             className='w-full lg:hidden block'
-                            src="/images/flayrecovery-report-mob-2.svg" />
+                            src="/images/flayrecovery-report-mob-2.png" />
                     </div>
                     <div
                         className=""
@@ -50,13 +50,13 @@ const ExploreReport = () => {
                             height={100}
                             alt='flayrecovery tm report'
                             className='w-full lg:block hidden'
-                            src="/images/flayrecovery-report-3.svg" />
+                            src="/images/flayrecovery-report-3.png" />
                         <Image
                             width={676}
                             height={100}
                             alt='flayrecovery tm report'
                             className='w-full lg:hidden block'
-                            src="/images/flayrecovery-report-mob-3.svg" />
+                            src="/images/flayrecovery-report-mob-3.png" />
                     </div>
                     <div
                         className=""
@@ -66,13 +66,45 @@ const ExploreReport = () => {
                             height={100}
                             alt='flayrecovery tm report'
                             className='w-full lg:block hidden'
-                            src="/images/flayrecovery-report-4.svg" />
+                            src="/images/flayrecovery-report-4.png" />
                         <Image
                             width={676}
                             height={100}
                             alt='flayrecovery tm report'
                             className='w-full lg:hidden block'
-                            src="/images/flayrecovery-report-mob-4.svg" />
+                            src="/images/flayrecovery-report-mob-4.png" />
+                    </div>
+                    <div
+                        className=""
+                    >
+                        <Image
+                            width={676}
+                            height={100}
+                            alt='flayrecovery tm report'
+                            className='w-full lg:block hidden'
+                            src="/images/flayrecovery-report-5.png" />
+                        <Image
+                            width={676}
+                            height={100}
+                            alt='flayrecovery tm report'
+                            className='w-full lg:hidden block'
+                            src="/images/flayrecovery-report-mob-5.png" />
+                    </div>
+                    <div
+                        className=""
+                    >
+                        <Image
+                            width={676}
+                            height={100}
+                            alt='flayrecovery tm report'
+                            className='w-full lg:block hidden'
+                            src="/images/flayrecovery-report-6.png" />
+                        <Image
+                            width={676}
+                            height={100}
+                            alt='flayrecovery tm report'
+                            className='w-full lg:hidden block'
+                            src="/images/flayrecovery-report-mob-6.png" />
                     </div>
                 </div>
             </div>

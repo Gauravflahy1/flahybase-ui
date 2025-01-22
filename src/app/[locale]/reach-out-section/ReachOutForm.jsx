@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
 import PrivacyAndTermsSection from './PrivacyAndTermsSection';
-import { countries } from '@/utils/constants';
+import { countries, handleInputChange } from '@/utils/constants';
 import { useTranslations } from 'next-intl';
 import { emailPattern, isValidNumber, noSpacesRegex } from '@/utils/regex';
 import fetchWrapper from '@/api/fetchWrapper';
-import { landingPageRoutes, patientApiRoutes } from '@/api/apiRoutes';
+import { landingPageRoutes } from '@/api/apiRoutes';
 import { getValidPayload } from '@/utils';
 import { toast } from 'react-toastify';
 import CircularProgressLoader from '@/ui/loaders/CircularProgress';
@@ -79,6 +79,8 @@ const ReachOutForm = () => {
                             <Field
                                 name="first_name"
                                 type="text"
+                                maxLength={50}
+                                onInput={(e) => handleInputChange(e, 50)}
                                 className={`w-full bg-transparent border-t-0 rounded-none border-l-0 text-white border-r-0 px-0 py-2 !focus:shadow-none border-[rgba(255,255,255,0.7)] border ${errors.first_name && touched.first_name ? 'border-red-500' : 'border-gray-300'
                                     } rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none`}
                             />
@@ -89,6 +91,8 @@ const ReachOutForm = () => {
                             <Field
                                 name="last_name"
                                 type="text"
+                                maxLength={50}
+                                onInput={(e) => handleInputChange(e, 50)}
                                 className={`w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 text-white px-0 py-2 !focus:shadow-none border-[rgba(255,255,255,0.7)] border ${errors.last_name && touched.last_name ? 'border-red-500' : 'border-gray-300'
                                     } rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none`}
                             />
@@ -112,11 +116,7 @@ const ReachOutForm = () => {
                                 name="contact"
                                 type="tel"
                                 maxLength={10}
-                                onInput={(e) => {
-                                    e.target.value = e.target.value
-                                        .replace(isValidNumber, "")
-                                        .slice(0, 10);
-                                }}
+                                onInput={(e) => handleInputChange(e, 50, isValidNumber)}
                                 className={`w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 text-white px-0 py-2 !focus:shadow-none border-[rgba(255,255,255,0.7)] border ${errors.contact && touched.contact ? 'border-red-500' : 'border-gray-300'
                                     } rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none`}
                             />
@@ -130,11 +130,7 @@ const ReachOutForm = () => {
                                 name="zipCode"
                                 type="text"
                                 maxLength={6}
-                                onInput={(e) => {
-                                    e.target.value = e.target.value
-                                        .replace(isValidNumber, "")
-                                        .slice(0, 6);
-                                }}
+                                onInput={(e) => handleInputChange(e, 6, isValidNumber)}
                                 className={`w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 text-white px-0 py-2 !focus:shadow-none border-[rgba(255,255,255,0.7)] border ${errors.zipCode && touched.zipCode ? 'border-red-500' : 'border-gray-300'
                                     } rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none`}
                             />
@@ -161,6 +157,8 @@ const ReachOutForm = () => {
                         <Field
                             name="comments"
                             as="textarea"
+                            maxLength={250}
+                            onInput={(e) => handleInputChange(e, 250)}
                             className="w-full text-white bg-transparent border-t-0 rounded-none border-l-0 border-r-0 px-0 py-2 !focus:shadow-none border-[rgba(255,255,255,0.7)] border border-gray-300 focus:ring-2 focus:ring-teal-600 focus:outline-none"
                             rows="2"
                         />
