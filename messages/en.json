@@ -626,6 +626,7 @@
     },
     "latestReportsColumns": {
       "reports": "Reports",
+      "files": "Files",
       "date": "Date",
       "customerFlahyID": "Customer/Flahy ID",
       "specimenID": "Specimen ID",

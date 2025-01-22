@@ -623,6 +623,7 @@
     },
     "latestReportsColumns": {
       "reports": "റിപ്പോർട്ടുകൾ",
+      "files": "ഫയലുകൾ",
       "date": "തിയതി",
       "customerFlahyID": "കസ്റ്റമർ/ഫ്ലാഹി ഐഡി",
       "specimenID": "സാമ്പിൾ ഐഡി",

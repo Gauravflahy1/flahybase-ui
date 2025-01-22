@@ -615,6 +615,7 @@
     },
     "latestReportsColumns": {
       "reports": "ରିପୋର୍ଟସ୍",
+      "files": "ଫାଇଲଗୁଡିକ",
       "date": "ତାରିଖ",
       "customerFlahyID": "ଗ୍ରାହକ/ଫ୍ଲାହି ଆଇଡି",
       "specimenID": "ନମୁନା ଆଇଡି",

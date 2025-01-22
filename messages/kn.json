@@ -623,6 +623,7 @@
     },
     "latestReportsColumns": {
       "reports": "ವರದಿಗಳು",
+      "files": "ಫೈಲ್‌ಗಳು",
       "date": "ತಾರೀಕು",
       "customerFlahyID": "ಗ್ರಾಹಕ/ಫ್ಲಾಹಿ ಐಡಿ",
       "specimenID": "ಮಾದರಿ ಐಡಿ",

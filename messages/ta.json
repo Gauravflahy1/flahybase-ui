@@ -625,6 +625,7 @@
     },
     "latestReportsColumns": {
       "reports": "அறிக்கைகள்",
+      "files": "கோப்புகள்",
       "date": "தேதி",
       "customerFlahyID": "வாடிக்கையாளர்/ஃப்லாஹி ஐடி",
       "specimenID": "மாதிரி ஐடி",

@@ -249,7 +249,7 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
                             scope="col"
                             className="px-6 py-4 text-left text-[#4B5564] text-lg font-semibold"
                           >
-                            {t("AdminDashboard.latestReportsColumns.reports")}
+                            {t("AdminDashboard.latestReportsColumns.files")}
                           </th>
                           <th
                             scope="col"
