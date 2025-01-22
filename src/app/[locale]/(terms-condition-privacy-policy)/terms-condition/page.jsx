@@ -117,14 +117,14 @@ const TermsAndConditions = () => {
               </ol>
             </div>
 
-            <div className="mt-5">
+            {/* <div className="mt-5">
               <h3 className="mb-5 font-bold text-lg"><span className="mr-3">5.</span> {t('consideration.title')}</h3>
               <p>{t('consideration.content')}</p>
-            </div>
+            </div> */}
 
             <div className="mt-5">
             
-              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">6.</span> {t('termAndTermination.title')}</h3>
+              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">5.</span> {t('termAndTermination.title')}</h3>
               <ol class="list-[lower-alpha] lg:pl-12">
               <li className="mb-5">{t('termAndTermination.content1')}</li>
               <li className="mb-5">{t('termAndTermination.content2')}</li>
@@ -138,7 +138,7 @@ const TermsAndConditions = () => {
               </ol>
             </div>
             <div className="mt-5">
-              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">7.</span> {t('disclaimersAndWarranties.title')}</h3>
+              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">6.</span> {t('disclaimersAndWarranties.title')}</h3>
               <ol class="list-[lower-alpha] lg:pl-12">
                 <li className="mb-5">{t('disclaimersAndWarranties.content1')} </li>
                 <li className="mb-5">{t('disclaimersAndWarranties.content2')} </li>
@@ -156,12 +156,12 @@ const TermsAndConditions = () => {
             </div>
 
             <div className="mt-5">
-              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">8.</span> {t('indemnity.title')}</h3>
+              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">7.</span> {t('indemnity.title')}</h3>
               <p>{t('indemnity.content')} </p>
             </div>
 
             <div className="mt-5">
-              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">9.</span> {t('consent.title')} </h3>
+              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">8.</span> {t('consent.title')} </h3>
               <ol class="list-[lower-alpha] lg:pl-12">
               <li className="mb-5">{t('consent.content.analytics')} </li>
                 <li className="mb-5">{t('consent.content.disclosure')} </li>
@@ -170,7 +170,7 @@ const TermsAndConditions = () => {
             </div>
 
             <div className="mt-5">
-              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">10.</span> {t("serviceLevels.title")}</h3>
+              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">9.</span> {t("serviceLevels.title")}</h3>
               <ol class="list-[lower-alpha] lg:pl-12">             
               <li className="mb-5">{t("serviceLevels.scheduledMaintenance")} </li>
               <li className="mb-5">{t("serviceLevels.reporting")} </li>
@@ -179,23 +179,23 @@ const TermsAndConditions = () => {
             </div>
 
             <div className="mt-5">
-              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">11.</span> {t("modificationOfSoftware.title")}</h3>
+              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">10.</span> {t("modificationOfSoftware.title")}</h3>
               <p>{t("modificationOfSoftware.content")} </p>
             </div>
             <div className="mt-5">
-              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">12.</span> {t("updates.title")}</h3>
+              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">11.</span> {t("updates.title")}</h3>
               <p>{t("updates.content")} </p>
             </div>
             <div className="mt-5">
-              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">13.</span> {t("confidentiality.title")}</h3>
+              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">12.</span> {t("confidentiality.title")}</h3>
               <p>{t("confidentiality.content")} </p>
             </div>
             <div className="mt-5">
-              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">14.</span> {t("forceMajeure.title")}</h3>
+              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">13.</span> {t("forceMajeure.title")}</h3>
               <p>{t("forceMajeure.content")} </p>
             </div>
             <div className="mt-5">
-              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">15.</span> {t("governingLaws.title")} </h3>
+              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">14.</span> {t("governingLaws.title")} </h3>
               <ol class="list-[lower-alpha] lg:pl-12">
                 <li className="mb-5">{t('governingLaws.content')} </li>
                 <li className="mb-5">{t('governingLaws.paragraph')} </li>
@@ -203,7 +203,7 @@ const TermsAndConditions = () => {
             </div>
 
             <div className="mt-5">
-              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">16.</span> {t("miscellaneous.title")} </h3>
+              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">15.</span> {t("miscellaneous.title")} </h3>
               <ol class="list-[lower-alpha] lg:pl-12">
               <li className="mb-5">{t('miscellaneous.line1')} </li>
               <li className="mb-5">{t('miscellaneous.line2')} </li>
@@ -214,7 +214,7 @@ const TermsAndConditions = () => {
             </div>
 
             <div className="mt-5">
-              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">17.</span> {t("contactUs.title")}</h3>
+              <h3 className="mb-5 font-bold text-lg"><span className="mr-3">16.</span> {t("contactUs.title")}</h3>
               <p>
               {t('contactUs.message', { email: contactEmail })}
               </p>

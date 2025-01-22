@@ -51,7 +51,7 @@ const LandingPage = () => {
                 <div className='container flex flex-nowrap justify-between'>
                     <div style={{ display: "flex", alignItems: "center" }} className="logo">
                         <img src="/images/logo-icon.svg" alt="FlahyRecovery" />
-                        <p className='hidden md:block'><b>FLAHY</b>RECOVERY™</p>
+                        <p className='hidden lg:block'><b>FLAHY</b>RECOVERY™</p>
                     </div>
                     <ProfileMenuLandingPage onLogout={handleLogout} />
                 </div>
