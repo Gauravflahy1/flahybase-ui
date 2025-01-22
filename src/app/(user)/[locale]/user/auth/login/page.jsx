@@ -97,7 +97,6 @@ export default function PatientDashboardLogin() {
       const sendOtpRequestResponse = await verifyNumber(
         loggedInUser?.contact || userId
       );
-      console.log('sendOtpRequestResponse', sendOtpRequestResponse)
       if (sendOtpRequestResponse) {
         // Show success message or redirect to verify otp screen
         if (sendOtpRequestResponse?.errors) {
