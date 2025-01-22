@@ -111,6 +111,7 @@ const VideoStepPlayer = () => {
                                 src={steps[currentStep].video}
                                 autoPlay
                                 muted
+                                playsInline
                                 onLoadedMetadata={() => (videoRef.current.playbackRate = 0.4)}
                                 onEnded={handleVideoEnd}
                                 className={`${currentStep === 3 ? "scale-150" : ""} h-full mx-auto`}
