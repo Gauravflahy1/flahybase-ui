@@ -81,7 +81,7 @@ const AddNewPartner = () => {
   });
 
   return (
-    <div className="min-h-[calc(100vh-77px)] mx-auto p-4 bg-gray-100 rounded-lg">
+    <div className="min-h-[calc(100vh-77px)] mx-auto p-4 bg-[#EDEEF1] rounded-lg">
       <div className="flex items-center gap-2 text-black bg-white mb-4 p-6 rounded">
         <button onClick={() => router.back(-1)} >
           <Image

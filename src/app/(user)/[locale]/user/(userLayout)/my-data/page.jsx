@@ -21,7 +21,7 @@ import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import downloadWrapper from "@/api/downloadReport";
 import CommonActionMenu from "@/components/shared/CommonActionMenu";
 
-export default function MyData({ type = 'list', refresh, searchTerm }) {
+export default function MyData({ type = 'list', refresh, searchTerm,onUploadComplete }) {
   //hooks
   const t = useTranslations("");
   //local states
@@ -180,6 +180,7 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
 
         myDataClone.splice(findIndexToBeDeleted, 1); // 2nd parameter means remove one item only
       }
+      onUploadComplete()
       setMyDataList(myDataClone);
       toast.success(deleteReportApiRequest.message);
       setReportId(null);

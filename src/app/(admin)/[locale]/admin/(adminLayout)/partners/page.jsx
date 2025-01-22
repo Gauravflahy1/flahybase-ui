@@ -147,7 +147,7 @@ export default function PatientsList() {
   const handleNewPartner = () => router.push(adminRoutes.addPartner);
 
   return (
-    <div className="h-screen bg-gray-100 p-4">
+    <div className="h-screen bg-[#EDEEF1] p-4">
       <div className="bg-white flex flex-wrap justify-between items-center mb-4 p-2 gap-2 sm:p-7 rounded-[10px]">
         <h1 className="text-xl font-bold text-black">{t("heading")}</h1>
         <div>

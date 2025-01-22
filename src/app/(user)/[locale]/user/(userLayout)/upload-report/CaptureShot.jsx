@@ -142,7 +142,7 @@ const CaptureShot = ({ setImage, image, onUploadComplete }) => {
   };
 
   return (
-    <div className="w-full">
+    <div className="w-full p-[6px]">
       {/* code for open webcam in popup */}
       {!isSmallDevice && (
         <div

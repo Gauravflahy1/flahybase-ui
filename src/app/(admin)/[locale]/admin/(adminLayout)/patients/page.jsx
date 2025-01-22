@@ -160,7 +160,7 @@ export default function PatientsList() {
   const handleNewPatient = () => router.push(adminRoutes.addPatient);
 
   return (
-    <div className="min-h-[calc(100vh-233px)] bg-gray-100 p-4">
+    <div className="min-h-[calc(100vh-233px)] bg-[#EDEEF1] p-4">
       <div className="bg-white flex justify-between items-center mb-4 p-2 sm:p-8 rounded-lg">
         <h1 className="text-xl font-bold text-black">{t("heading")}</h1>
         <div>

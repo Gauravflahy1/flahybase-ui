@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import MyData from '../my-data/page';
 import CaptureShot from '../upload-report/CaptureShot';
 import { getCookieInClient, setCookieInClient } from '@/utils/functions/getCookieInClient';
@@ -8,6 +8,9 @@ import Modal from '@/ui/modals/Modal';
 import UserDownloadReport from './downloadModal';
 import { useTranslations } from 'next-intl';
 import { fileType } from '@/utils/constants';
+import { patientApiRoutes } from '@/api/apiRoutes';
+import fetchWrapper from '@/api/fetchWrapper';
+import { toast } from 'react-toastify';
 
 const UserDashboard = () => {
     const t = useTranslations();
@@ -19,9 +22,36 @@ const UserDashboard = () => {
     const [isOpenModal, setisOpenModal] = useState(false);
     const [refreshData, setRefreshData] = useState(false);
 
+    //local states
+    const [myDataList, setMyDataList] = useState([]);
+    const [pageIndex, setPageIndex] = useState(1);
+    const [pageSize, setPageSize] = useState(10);
+
+
     useEffect(() => {
         setCookieInClient('selectedTab', selectedTab);
     }, [selectedTab]);
+
+    const fetchMyData = useCallback(async () => {
+        try {
+            const response = await fetchWrapper(
+                `${patientApiRoutes.myData}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}`
+            );
+            const { data, message, meta } = await response;
+
+            setMyDataList(data || []);
+        } catch (e) {
+            toast.error(e.message || `${t("error.catchError")}`)
+        }
+    }, [refreshData]);
+
+    useEffect(() => {
+        const timeoutId = setTimeout(() => {
+            fetchMyData();
+        }, 500);
+
+        return () => clearTimeout(timeoutId);
+    }, [fetchMyData]);
 
     const handleModalToggle = () => setisOpenModal((prev) => !prev);
 
@@ -49,9 +79,9 @@ const UserDashboard = () => {
                     onChange={(e) => setSearchTerm(e.target.value)}
                 />
             </div>
-            <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-4 mt-8">
-                <div
-                    className="lg:p-6 px-3 py-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC] cursor-pointer"
+            <div className="flex lg:flex-row flex-col items-stretch justify-center gap-5 my-5">
+                {myDataList.length > 0 && <div
+                    className="lg:w-[31%]  w-[100%] p-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]"
                     onClick={handleModalToggle}
                 >
                     <div className='flex items-center md:gap-5 gap-2'>
@@ -79,11 +109,11 @@ const UserDashboard = () => {
                             className="min-w-8 h-8 sm:max-w-[51px] sm:max-h-[51px]"
                         />
                     </div>
-                </div>
-                <div className='p-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]'>
+                </div>}
+                <div className='lg:w-[31%]  w-[100%] p-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]'>
                     <UploadReportDashboard onUploadComplete={handleUploadComplete} />
                 </div>
-                <div className='p-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC] cursor-pointer'>
+                <div className='lg:w-[31%] w-[100%]  p-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC] cursor-pointer'>
                     <CaptureShot setImage={setImage} image={image} onUploadComplete={handleUploadComplete} />
                 </div>
             </div>
@@ -139,12 +169,12 @@ const UserDashboard = () => {
                 <div className='flex flex-col justify-center items-center w-full lg:mt-5'>
                     {selectedTab === "list" && (
                         <div className='lg:w-[783px] w-[100%]'>
-                            <MyData type={selectedTab} searchTerm={searchTerm} refresh={refreshData} />
+                            <MyData type={selectedTab} searchTerm={searchTerm} onUploadComplete={handleUploadComplete} refresh={refreshData} />
                         </div>
                     )}
                     {selectedTab === "grid" && (
                         <div className='lg:max-w-[1003px] w-[100%]'>
-                            <MyData type={selectedTab} searchTerm={searchTerm} refresh={refreshData} />
+                            <MyData type={selectedTab} searchTerm={searchTerm} onUploadComplete={handleUploadComplete} refresh={refreshData} />
                         </div>
                     )}
                 </div>

@@ -234,7 +234,7 @@ export default function Dashboard() {
   };
 
   return (
-    <div className=' bg-gray-100 p-4 space-y-4 '>
+    <div className='bg-[#EDEEF1] p-4 space-y-4 '>
       {/* Stats Section */}
       <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-h-fit'>
         {[
