@@ -23,8 +23,8 @@ const PartnerWithUsForm = () => {
             .required(formT("firstName.validation.required")),
         last_name: Yup.string()
             .max(50)
-            .matches(noSpacesRegex, formT("lastName.validation.invalid"))
-            .required(formT("lastName.validation.required")),
+            .matches(noSpacesRegex, formT("lastName.validation.invalid")),
+            // .required(formT("lastName.validation.required")),
         email: Yup.string().matches(emailPattern, formT("email.validation.invalid")).required(formT("email.validation.required")),
         contact: Yup.string()
             .matches(/^\d{10}$/, formT("contact.validation.valid"))
@@ -87,7 +87,7 @@ const PartnerWithUsForm = () => {
                             <ErrorMessage name="first_name" component="div" className="text-red-500 text-sm" />
                         </div>
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{formT("lastName.label")} <span>*</span></label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{formT("lastName.label")}</label>
                             <Field
                                 name="last_name"
                                 type="text"
