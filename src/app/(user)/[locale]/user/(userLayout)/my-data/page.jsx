@@ -270,7 +270,7 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
                           <>
                             {filteredData.map((file, index) => (
                               <tr key={`report-table-${index}`}>
-                                <td className="px-6 py-5 text-lg font-medium text-black">
+                                <td className="max-w-[85%] px-6 py-5 text-lg font-medium text-black whitespace-nowrap overflow-hidden text-ellipsis">
                                   {file.file_name}
                                   <p className="md:hidden block font-normal text-sm">Jun24,2024</p>
                                 </td>
@@ -316,8 +316,8 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
                           <>
                             {filteredData.map((file, index) => (
                               <tr key={`report-table-${index}`}>
-                                <td className="px-2 py-5 text-lg font-medium text-black">
-                                  {file.file_name}
+                                <td className="image-name-mobile px-2 py-5 text-lg font-medium text-black whitespace-nowrap overflow-hidden text-ellipsis">
+                                  {file.file_name}fdsfsdfdsfdsfdsfdsfdsfdsfdsfdsfdsfdsfdsfdsfdsf
                                   <p className="md:hidden block font-normal text-sm">{formatToCustomDate(file.created_at) ?? "--"}</p>
                                 </td>
                                 <td className="px-2 py-5 text-lg font-medium text-black flex items-center gap-5">
@@ -356,7 +356,7 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
                 {filteredData.map(item => (
                   <div key={item.id} className='flex flex-col rounded-lg font-medium bg-[#F9FAFC] md:h-[245px] h-[200px] p-2 grid-type-box'>
                     <div className='flex justify-between items-center'>
-                      <div className="pl-3 md:text-sm text-[12px]">
+                      <div className="max-w-[88%] pl-3 md:text-sm text-[12px] whitespace-nowrap overflow-hidden text-ellipsis">
                         {item.file_name}
                       </div>
                       <CommonActionMenu
@@ -370,7 +370,7 @@ export default function MyData({ type = 'list', refresh, searchTerm }) {
                     </div>
                     <div className='flex-grow max-w-[295px] md:min-h-[154px] min-h-[110px]  bg-white m-2'>
                       {item.report_url && <img className='w-full h-full'
-                        src={item.report_url}
+                        src={item.report_url.replace(/\s+/g, "")}
                         alt="report"
                       />}
                     </div>

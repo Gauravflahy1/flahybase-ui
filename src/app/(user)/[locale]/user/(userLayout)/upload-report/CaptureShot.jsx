@@ -11,7 +11,7 @@ import { useRef, useState } from "react";
 import { toast } from "react-toastify";
 import Webcam from "react-webcam";
 
-const CaptureShot = ({ setImage, image }) => {
+const CaptureShot = ({ setImage, image, onUploadComplete }) => {
   const t = useTranslations();
   const [isSmallDevice] = useDeviceType();
   const FACING_MODE_USER = "user";
@@ -52,7 +52,12 @@ const CaptureShot = ({ setImage, image }) => {
       )
         .then(async (res) => {
           const result = await res.json();
+          if (result.errors) {
+            toast.error(result.message);
+            return
+          }
           if (result) {
+            onUploadComplete();
             setOpenCamera((prev) => !prev);
             toast.success(result.message);
           }

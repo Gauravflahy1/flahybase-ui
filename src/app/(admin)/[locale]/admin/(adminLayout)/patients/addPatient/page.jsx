@@ -260,7 +260,7 @@ const AddNewPatient = () => {
               <option value="">{t("form.genderOptions.default")}</option>
               {gender.map((option) => (
                 <option key={option.value} value={option.value}>
-                  {t(`form.genderOptions.${option.label.toLowerCase()}`)}
+                  {t(`form.genderOptions.${option.value.toLowerCase()}`)}
                 </option>
               ))}
             </select>

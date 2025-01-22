@@ -28,7 +28,7 @@ const VideoStepPlayer = () => {
     };
 
     const handleLabelClick = (index) => {
-        if (currentStep === steps.length - 1 || index === currentStep + 1) {
+        if (currentStep === steps.length - 1 || index < currentStep) {
             setCurrentStep(index);
         }
     };
@@ -81,7 +81,7 @@ const VideoStepPlayer = () => {
                                     ref={(el) => (labelRefs.current[index] = el)}
                                     className={`flex items-center justify-center timer-content grow video-tab-mob py-4 xl:px-10 relative
                 ${index === currentStep ? "bg-[#2CAEA6] text-white" : "bg-white text-gray-500"}
-                font-medium transition duration-300`}
+                font-medium transition duration-300 ${currentStep === steps.length - 1 || index < currentStep ? "cursor-pointer" : ""}`}
                                     onClick={() => handleLabelClick(index)}
                                 >
                                     {step.label}
@@ -102,7 +102,8 @@ const VideoStepPlayer = () => {
                     <div className="mt-7 w-full relative bg-[#fff] rounded-xl xl:px-20 xl:py-10 py-[15px] px-[15px] h-[100%]">
                         <div
                             className="antialiased appearance-none mr-[30px] absolute h-1 bg-[#2CAEA6] rounded-t top-0 left-1 progress-bar"
-                            style={{ width: `calc(${(currentTime / duration) * 100}% - 10px)` }}
+                            // style={{ width: `calc(${(currentTime / duration) * 100}% - 10px)` }}
+                            style={{ width: `calc(100% - 10px)` }}
                         />
                         <div className="overflow-hidden w-full lg:h-[438px] h-[301px]">
                             <video
@@ -110,6 +111,7 @@ const VideoStepPlayer = () => {
                                 src={steps[currentStep].video}
                                 autoPlay
                                 muted
+                                onLoadedMetadata={() => (videoRef.current.playbackRate = 0.4)}
                                 onEnded={handleVideoEnd}
                                 className={`${currentStep === 3 ? "scale-150" : ""} h-full mx-auto`}
                             />

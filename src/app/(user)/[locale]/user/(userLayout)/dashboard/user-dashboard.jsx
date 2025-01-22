@@ -84,7 +84,7 @@ const UserDashboard = () => {
                     <UploadReportDashboard onUploadComplete={handleUploadComplete} />
                 </div>
                 <div className='p-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC] cursor-pointer'>
-                    <CaptureShot setImage={setImage} image={image} />
+                    <CaptureShot setImage={setImage} image={image} onUploadComplete={handleUploadComplete} />
                 </div>
             </div>
             <div>
