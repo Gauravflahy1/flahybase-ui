@@ -433,11 +433,11 @@ body {
   width: 70px;
 }
 
-.solid-tumor-box img {
+.solid-tumour-box img {
   transition: 0.3s;
 }
 
-.solid-tumor-box:hover img {
+.solid-tumour-box:hover img {
   transform: scale(1.2);
   transition: 0.3s;
 }

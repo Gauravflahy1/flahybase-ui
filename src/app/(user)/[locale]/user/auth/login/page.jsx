@@ -98,14 +98,13 @@ export default function PatientDashboardLogin() {
         loggedInUser?.contact || userId
       );
       if (sendOtpRequestResponse) {
-        console.log('sendOtpRequestResponse', sendOtpRequestResponse)
         // Show success message or redirect to verify otp screen
         if (sendOtpRequestResponse?.errors) {
           toast.error(sendOtpRequestResponse?.errors[0].message);
           return;
         }
         if (sendOtpRequestResponse?.message) {
-          toast.success(`${sendOtpRequestResponse?.message} otp-{${sendOtpRequestResponse?.otp}}`);
+          toast.success(`${sendOtpRequestResponse?.message} {${sendOtpRequestResponse?.otp}}`);
         }
         router.push(patientRoutes.verifyOtp);
       }

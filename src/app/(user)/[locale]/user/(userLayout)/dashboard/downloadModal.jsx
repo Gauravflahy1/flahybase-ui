@@ -22,25 +22,26 @@ export default function UserDownloadReport({
     const [myDataList, setMyDataList] = useState([]);
     const [isDownloading, setIsDownloading] = useState(false);
     const [loading, setLoading] = useState(false);
-    const fetchMyData = useCallback(async () => {
-        try {
-            setLoading(true);
-
-            const response = await fetchWrapper(
-                `${patientApiRoutes.getFlahyReports}`
-            );
-            const { data, meta } = await response;
-
-            setMyDataList(data || []);
-        } catch (e) {
-            toast.error(e.message || `${responseTranslation("error.catchError")}`)
-        } finally {
-            setLoading(false);
-        }
-    }, []);
-
+   
     useEffect(() => {
-        fetchMyData() 
+        const fetchMyData = async () => {
+            try {
+                setLoading(true);
+    
+                const response = await fetchWrapper(
+                    `${patientApiRoutes.getFlahyReports}`
+                );
+                const { data, meta } = await response;
+    
+                setMyDataList(data || []);
+            } catch (e) {
+                toast.error(e.message || `${responseTranslation("error.catchError")}`)
+            } finally {
+                setLoading(false);
+            }
+        }
+        
+        fetchMyData()
     }, []);
     // handle filtered data  serached by name
     const filteredData = (myDataList ?? []).filter((item) =>

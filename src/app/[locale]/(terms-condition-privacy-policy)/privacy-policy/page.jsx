@@ -8,6 +8,7 @@ import { publicRoutes } from "@/utils/routes";
 const contactEmail = process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL || "contact@flahyrecovery.com";
 const name = process.env.NEXT_PUBLIC_APP_OFFICER_NAME || "Jagjit Singh";
 const address = process.env.NEXT_PUBLIC_APP_OFFICER_ADDRESS || "G03, Plot 3, Sector 26, Madhya Marg,  Chandigarh, India, 160101.";
+const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://flahyrecovery.lusites.xyz";
 
 const PrivacyPolicyPage = () => {
   const t = useTranslations("privacypolicyPage")
@@ -37,7 +38,7 @@ const PrivacyPolicyPage = () => {
                   </span>
                   <p>{t.rich("introduction.capitalizedTerms", {
                     termsPage: <Link className="text-primary" href={publicRoutes.baseRoute}>
-                      (https://www.flahyrecovery.com/terms)
+                      ({appUrl})
                     </Link>,
                   })} </p>
                 </div>
@@ -53,7 +54,7 @@ const PrivacyPolicyPage = () => {
                   </span>
                   <p>{t.rich("introduction.diagnosticTool", {
                     homePage: <Link className="text-primary" href={publicRoutes.baseRoute}>
-                      (https://www.flahyrecovery.com/)
+                      ({appUrl})
                     </Link>,
                   })} </p>
                 </div>

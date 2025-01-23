@@ -10,6 +10,8 @@ import { patientApiRoutes } from "@/api/apiRoutes";
 import Link from "next/link";
 import { publicRoutes } from "@/utils/routes";
 const contactEmail = process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL || "contact@flahyrecovery.com";
+const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://flahyrecovery.lusites.xyz";
+
 
 const TermsAndConditions = ({ setIsTermsCondition }) => {
   const router = useRouter();
@@ -49,8 +51,8 @@ const TermsAndConditions = ({ setIsTermsCondition }) => {
         <div className="flex flex-col gap-5">
           <p>
             {t.rich("description", {
-              homePage: <Link href={publicRoutes.baseRoute}>
-                (https://www.flahyrecovery.com/)
+              homePage: <Link className="text-primary" href={publicRoutes.baseRoute}>
+                ({appUrl})
               </Link>,
             })}
           </p>

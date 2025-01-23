@@ -7,7 +7,7 @@
       "heading": "FlahyRecovery™",
       "comingSoon": "Coming Soon..",
       "precisionWithAI": "Enabling Precision with {highlight}",
-      "descriptionSpan": "FlahyRecovery™ is an algorithmic immune subtyping test that leverages Artificial Intelligence to analyze the Tumor Microenvironment (TME).",
+      "descriptionSpan": "FlahyRecovery™ is an algorithmic immune subtyping test that leverages Artificial Intelligence to analyze the Tumour Microenvironment (TME).",
       "description": "The report aids in designing a precise treatment and improving health outcomes.",
       "registerInterest": "Register Interest"
     },
@@ -42,34 +42,34 @@
       "immuneStates": {
         "elevated": {
           "label": "Elevated Immunity",
-          "content1": "The EI Tumor is 'Hot' from the immunological standpoint.",
-          "content2": "The immune system has detected the tumor and is in active state.",
+          "content1": "The EI Tumour is 'Hot' from the immunological standpoint.",
+          "content2": "The immune system has detected the tumour and is in active state.",
           "content3": "This is shown via high immune cell presence in the TME."
         },
         "moderate": {
           "label": "Moderate Immunity",
-          "content1": "The MI Tumor is “Intermediate” from the immunological standpoint.",
-          "content2": "The Tumor is able mostly progress undetected by the immune system.",
-          "content3": "This is shown via reduced immune cell presence in the TME versus the EI Tumor."
+          "content1": "The MI Tumour is “Intermediate” from the immunological standpoint.",
+          "content2": "The Tumour is able mostly progress undetected by the immune system.",
+          "content3": "This is shown via reduced immune cell presence in the TME versus the EI Tumour."
         },
         "suppressed": {
           "label": "Suppressed Immunity",
           "content1": "The SI Tumour is 'Cold' from the immunological standpoint.",
-          "content2": "The tumor has suppressed immune system activity within the TME.",
+          "content2": "The tumour has suppressed immune system activity within the TME.",
           "content3": "This is illustrated via scarce immune cell presence in the TME and the presence of TAMs."
         }
       },
-      "tmeUnderstanding": "Understanding the Tumor Microenvironment (TME)",
-      "tmeDescription": "The Tumor Microenvironment is the biological environment surrounding cancer cells, and understanding its condition especially with regards to the immune system activity is key to detecting how the tumour is progressing in the body, and how the immune system is reacting to it.",
-      "flahyRecoveryTitle": "FlahyRecovery's Innovative Tumor Assessment",
-      "flahyRecoveryDescription": "FlahyRecovery™ utilizes a statistical algorithm to assess the expression of a comprehensive gene panel of genes involved in immune system functioning and tumor response. This results in an accurate assessment of whether the tumor is hot, intermediate, or cold, from the immunological standpoint.",
-      "cancerCell": "Tumor Cell",
-      "tumorMacrophages": "Tumor-Associated Macrophages",
+      "tmeUnderstanding": "Understanding the Tumour Microenvironment (TME)",
+      "tmeDescription": "The Tumour Microenvironment is the biological environment surrounding cancer cells, and understanding its condition especially with regards to the immune system activity is key to detecting how the tumour is progressing in the body, and how the immune system is reacting to it.",
+      "flahyRecoveryTitle": "FlahyRecovery's Innovative Tumour Assessment",
+      "flahyRecoveryDescription": "FlahyRecovery™ utilizes a statistical algorithm to assess the expression of a comprehensive gene panel of genes involved in immune system functioning and tumour response. This results in an accurate assessment of whether the tumour is hot, intermediate, or cold, from the immunological standpoint.",
+      "cancerCell": "Tumour Cell",
+      "tumorMacrophages": "Tumour-Associated Macrophages",
       "naturalKiller": "Natural Killer (NK)",
       "dendriticCell": "Dendritic Cell",
       "tCell": "T-Cell",
-      "cancerCellAlt": "Add Report for Tumor Cell",
-      "tumorMacrophagesAlt": "Add Report for Tumor-Associated Macrophages",
+      "cancerCellAlt": "Add Report for Tumour Cell",
+      "tumorMacrophagesAlt": "Add Report for Tumour-Associated Macrophages",
       "naturalKillerAlt": "Add Report for Natural Killer",
       "dendriticCellAlt": "Add Report for Dendritic Cell",
       "tCellAlt": "Add Report for T-Cell"
@@ -88,19 +88,19 @@
       "immuneStates": {
         "elevated": {
           "label": "Elevated Immunity",
-          "content1": "The EI Tumor has elevated immune cell signalling and immune signal transduction.",
+          "content1": "The EI Tumour has elevated immune cell signaling and immune signal transduction.",
           "content2": "The active immune system status gives these tumours the best overall prognosis versus SI and MI tumours.",
           "content3": "Importantly the EI tumour has a positive prognosis under immune checkpoint inhibitor administration. This is due to Immune Infiltration within the TME and increased expression of immune checkpoint, due to late stage activation or exhaustion of Immune-Cells. With checkpoint inhibition, the immune cells can effectively recognize the tumour cells."
         },
         "moderate": {
           "label": "Moderate Immunity",
-          "content1": "The MI tumor has moderate immune cell signalling and signalling transduction. The immune cells are not activated, there is reduced checkpoint expression versus EI Tumors.",
-          "content2": "These tumours have a better overall prognosis and survival than the SI tumor.",
+          "content1": "The MI tumour has moderate immune cell signaling and signaling transduction. The immune cells are not activated, there is reduced checkpoint expression versus EI Tumors.",
+          "content2": "These tumours have a better overall prognosis and survival than the SI tumour.",
           "content3": "Given the inactive status of the immune cells, combination treatment procedures that include activation of T-Cells, followed by checkpoint inhibition may improve treatment outcome."
         },
         "suppressed": {
           "label": "Suppressed Immunity",
-          "content1": "The SI tumour has suppressed immune cell signalling and signal transduction.",
+          "content1": "The SI tumour has suppressed immune cell signaling and signal transduction.",
           "content2": "The SI tumours have a worse overall prognosis versus EI & MI tumours.",
           "content3": "Given the suppressed nature of the TME, it is beneficial to assess these tumours as frequently and thoroughly as possible, for accurate response assessment and in-time clinical management changes. Combination therapies that targeted the immune-suppressive cells are likely to improve treatment outcomes."
         }
@@ -132,15 +132,15 @@
       "general": {
         "label": "GENERAL",
         "heading1": "How does FlahyRecovery™ inform clinical management?",
-        "content1": "Flahybase is an immune subtyping assay for solid tumors that assess the tumor microenvironment from the immunological standpoint. The subtype results are informative of how the tumor is progressing in the body and if the immune system is responding to it. This informs clinical management.",
+        "content1": "Flahybase is an immune subtyping assay for solid tumors that assess the tumour microenvironment from the immunological standpoint. The subtype results are informative of how the tumour is progressing in the body and if the immune system is responding to it. This informs clinical management.",
         "heading2": "What is needed for the FlahyRecovery™ test?",
         "content2": "The tissue sample/specimen in FFPE form. These are also known as tissue blocks.",
         "heading3": "How is FlahyRecovery™ different from a DNA sequencing-based test?",
-        "content3": "FlahyRecovery™ utilizes targeted RNA sequencing versus DNA sequencing which looks at the DNA. As RNA is the instruction set for gene expression, focusing on it gives a clear picture of the tumor microenvironment from an immunological standpoint.",
+        "content3": "FlahyRecovery™ utilizes targeted RNA sequencing versus DNA sequencing which looks at the DNA. As RNA is the instruction set for gene expression, focusing on it gives a clear picture of the tumour microenvironment from an immunological standpoint.",
         "heading4": "What is the turnaround time?",
         "content4": "The turnaround time is 2-3 weeks and will be 2 weeks for most cases. We are working to reduce this to 1 week.",
         "heading5": "When is the ideal time to order the FlahyRecovery™ test?",
-        "content5": "The ideal time is right after a cancer diagnosis, or right after the surgical removal of the tumor tissue."
+        "content5": "The ideal time is right after a cancer diagnosis, or right after the surgical removal of the tumour tissue."
       },
       "reports": {
         "label": "REPORTS",

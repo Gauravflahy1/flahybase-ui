@@ -8,7 +8,6 @@ import { useRouter } from "next/navigation";
 import AddFlahyRecoveryOrder from "../organization/FlahyRecoveryOrderForm";
 import Image from "next/image";
 import ProfileMenu from "@/ui/miscelleneous/ProfileMenu";
-import LanguageSwitcher from "./LanguageSwitch";
 import { useTranslations } from "next-intl";
 import Notification from "./Notification";
 import fetchWrapper from "@/api/fetchWrapper";
@@ -134,7 +133,7 @@ export default function Header() {
             </div>
           )}
 
-          <LanguageSwitcher />
+          {/* <LanguageSwitcher /> */}
 
           <Notification
             notificationData={notificationData}

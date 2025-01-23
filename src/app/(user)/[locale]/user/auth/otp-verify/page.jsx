@@ -98,7 +98,7 @@ export default function OTPVerification() {
           toast.error(res.errors[0].message);
           return;
         }
-        toast.success(`${res?.message} otp-{${res?.otp}}`);
+        toast.success(`${res?.message} {${res?.otp}}`);
       });
     } catch (err) {
       console.log({ err });
