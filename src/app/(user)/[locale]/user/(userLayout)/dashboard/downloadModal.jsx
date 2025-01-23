@@ -90,8 +90,8 @@ export default function UserDownloadReport({
                         {filteredData.length > 0 ? <div className="flex flex-col w-full justify-between gap-2">
 
                             {filteredData.map((report, index) => {
-                                return <div key={`report-${report.id}`} className="pt-4 pb-4 w-full flex justify-between gap-2">
-                                    <div>
+                                return <div key={`report-${report.id}`} className="pt-4 pb-4 w-full flex justify-between gap-2 items-center">
+                                    <div className="whitespace-nowrap overflow-hidden text-ellipsis">
                                         {report.file_name}
                                     </div>
                                     <button
