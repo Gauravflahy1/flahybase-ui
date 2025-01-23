@@ -405,7 +405,7 @@ export default function Signup() {
             )}
           </div>
         </div>
-        <div className="flex gap-1 text-left mb-6">
+        <div className="flex gap-1 text-left items-center mb-6">
           <input
             type="checkbox"
             id="terms"
