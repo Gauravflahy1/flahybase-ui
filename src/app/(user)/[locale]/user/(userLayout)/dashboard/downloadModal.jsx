@@ -4,7 +4,6 @@ import downloadWrapper from "@/api/downloadReport";
 import fetchWrapper from "@/api/fetchWrapper";
 import CloseModalButton from "@/components/shared/CloseModal";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
-import { getCurrentWeekDates } from "@/utils/constants";
 import { downloadBlob } from "@/utils/functions/downloadFile";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
@@ -21,40 +20,28 @@ export default function UserDownloadReport({
     //local states
     const [searchTerm, setSearchTerm] = useState("");
     const [myDataList, setMyDataList] = useState([]);
-    const [selectedFilter, setSelectedFilter] = useState(
-        JSON.stringify(getCurrentWeekDates())
-    );
     const [isDownloading, setIsDownloading] = useState(false);
-    const [pageSize, setPageSize] = useState(10);
-    const [pageIndex, setPageIndex] = useState(1);
-    const [totalRecords, setTotalRecords] = useState(0);
     const [loading, setLoading] = useState(false);
     const fetchMyData = useCallback(async () => {
         try {
             setLoading(true);
-            const { start, end } = JSON.parse(selectedFilter || "");
 
             const response = await fetchWrapper(
-                `${patientApiRoutes.myData}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}`
+                `${patientApiRoutes.getFlahyReports}`
             );
-            const { data, message, meta } = await response;
+            const { data, meta } = await response;
 
             setMyDataList(data || []);
-            setTotalRecords(meta?.total);
         } catch (e) {
             toast.error(e.message || `${responseTranslation("error.catchError")}`)
         } finally {
             setLoading(false);
         }
-    }, [pageIndex, pageSize, searchTerm, selectedFilter, responseTranslation]);
+    }, []);
 
     useEffect(() => {
-        const timeoutId = setTimeout(() => {
-            fetchMyData();
-        }, 500);
-
-        return () => clearTimeout(timeoutId); // Clean up the timeout on unmount or when dependencies change
-    }, [fetchMyData]);
+        fetchMyData() 
+    }, []);
     // handle filtered data  serached by name
     const filteredData = (myDataList ?? []).filter((item) =>
         item?.file_name?.toLowerCase()?.includes(searchTerm.toLowerCase())

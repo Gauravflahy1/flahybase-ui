@@ -24,33 +24,30 @@ const UserDashboard = () => {
 
     //local states
     const [dataList, setDataList] = useState([]);
-    const [pageIndex, setPageIndex] = useState(1);
-    const [pageSize, setPageSize] = useState(10);
-
 
     useEffect(() => {
         setCookieInClient('selectedTab', selectedTab);
     }, [selectedTab]);
 
 
-    
+
     useEffect(() => {
         const fetchMyData = async () => {
             try {
                 const response = await fetchWrapper(
-                    `${patientApiRoutes.myData}?page=${pageIndex}&limit=${pageSize}`
+                    `${patientApiRoutes.getFlahyReports}`
                 );
                 const { data } = response;
-    
+
                 setDataList(data || []);
             } catch (e) {
                 toast.error(e.message || `${t("error.catchError")}`);
             }
         };
-    
+
         fetchMyData();
     }, [refreshData]);
-    
+
 
     const handleModalToggle = () => setisOpenModal((prev) => !prev);
 

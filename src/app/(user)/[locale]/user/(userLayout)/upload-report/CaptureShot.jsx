@@ -59,6 +59,7 @@ const CaptureShot = ({ setImage, image, onUploadComplete }) => {
           if (result) {
             onUploadComplete();
             setOpenCamera((prev) => !prev);
+            setImage("");
             toast.success(result.message);
           }
         })

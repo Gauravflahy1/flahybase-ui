@@ -12,11 +12,8 @@ const ClinicalUtility = () => {
         t('specificity'),
         t('sensitivity')
     ];
-    const openPdf = () => {
-        //TODO
-        // window.open("/pdf/clinical-utility.pdf", "_blank");
-        return
-    }
+    const openPdf = () => window.open("/pdf/Panel.pdf", "_blank");
+
     const cancerTypes = [
         { name: t('cancerTypes.breastCancer'), src: "/images/breast-cancer.svg" },
         { name: t('cancerTypes.nonSmallCellLungCancer'), src: "/images/non-small-cell-lung-cancer.svg" },
