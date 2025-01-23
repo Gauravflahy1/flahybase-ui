@@ -7,7 +7,7 @@ import { toast } from "react-toastify";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import TermsLayout from "../termsLayout";
 import { patientApiRoutes } from "@/api/apiRoutes";
-const contactEmail = process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL || "contact@flahybase.com";
+const contactEmail = process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL || "contact@flahyrecovery.com";
 
 const TermsAndConditions = ({ setIsTermsCondition }) => {
   const t = useTranslations("termsAndConditionPage")
@@ -134,12 +134,14 @@ const TermsAndConditions = ({ setIsTermsCondition }) => {
                 <li className="mb-5">{t('disclaimersAndWarranties.content3')} </li>
                 <li className="mb-5">{t('disclaimersAndWarranties.content4')} </li>
                 <li className="mb-5">{t('disclaimersAndWarranties.content5')} </li>
+                <li className="mb-5">{t('disclaimersAndWarranties.content6')} </li>
+                <li className="mb-5">{t('disclaimersAndWarranties.content7')} </li>
                 
                 <ol class="list-[lower-roman] lg:pl-8">
                   
-                <li className="mb-5">{t('disclaimersAndWarranties.content6')} </li>
-                <li className="mb-5">{t('disclaimersAndWarranties.content7')} </li>
                 <li className="mb-5">{t('disclaimersAndWarranties.content8')} </li>
+                <li className="mb-5">{t('disclaimersAndWarranties.content9')} </li>
+                <li className="mb-5">{t('disclaimersAndWarranties.content10')} </li>
                 </ol>
               </ol>
             </div>
@@ -162,7 +164,12 @@ const TermsAndConditions = ({ setIsTermsCondition }) => {
               <h3 className="mb-5 font-bold text-lg"><span className="mr-3">9.</span> {t("serviceLevels.title")}</h3>
               <ol class="list-[lower-alpha] lg:pl-12">             
               <li className="mb-5">{t("serviceLevels.scheduledMaintenance")} </li>
-              <li className="mb-5">{t("serviceLevels.reporting")} </li>
+              {t.rich("serviceLevels.reporting", {
+                  email: <a href={`mailto:${contactEmail}`}>
+                  <strong className="text-primary">{" "}{contactEmail}</strong>
+                </a>,
+                })}
+              {/* <li className="mb-5">{t("serviceLevels.reporting")} </li> */}
               <li className="mb-5">{t("serviceLevels.exemptions")} </li>
               </ol>
             </div>
@@ -205,7 +212,13 @@ const TermsAndConditions = ({ setIsTermsCondition }) => {
             <div className="mt-5">
               <h3 className="mb-5 font-bold text-lg"><span className="mr-3">16.</span> {t("contactUs.title")}</h3>
               <p>
-              {t('contactUs.message', { email: contactEmail })}
+
+              {t.rich("contactUs.message", {
+                  email: <a href={`mailto:${contactEmail}`}>
+                  <strong className="text-primary">{" "}{contactEmail}</strong>
+                </a>,
+                })}
+              {/* {t('contactUs.message', { email: contactEmail })} */}
               </p>
             </div>
 
