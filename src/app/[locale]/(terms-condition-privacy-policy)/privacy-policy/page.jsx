@@ -2,6 +2,8 @@
 import React from "react";
 import { useTranslations } from "next-intl";
 import TermsLayout from "../termsLayout";
+import Link from "next/link";
+import { publicRoutes } from "@/utils/routes";
 
 const contactEmail = process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL || "contact@flahyrecovery.com";
 const name = process.env.NEXT_PUBLIC_APP_OFFICER_NAME || "Jagjit Singh";
@@ -33,7 +35,11 @@ const PrivacyPolicyPage = () => {
                   <span className="">
                     1.2
                   </span>
-                  <p>{t('introduction.capitalizedTerms')} </p>
+                  <p>{t.rich("introduction.capitalizedTerms", {
+                    termsPage: <Link className="text-primary" href={publicRoutes.baseRoute}>
+                      (https://www.flahyrecovery.com/terms)
+                    </Link>,
+                  })} </p>
                 </div>
                 <div className="mb-5 flex gap-4">
                   <span className="">
@@ -45,7 +51,11 @@ const PrivacyPolicyPage = () => {
                   <span className="">
                     1.4
                   </span>
-                  <p>{t('introduction.diagnosticTool')} </p>
+                  <p>{t.rich("introduction.diagnosticTool", {
+                    homePage: <Link className="text-primary" href={publicRoutes.baseRoute}>
+                      (https://www.flahyrecovery.com/)
+                    </Link>,
+                  })} </p>
                 </div>
               </div>
             </div>
@@ -146,11 +156,11 @@ const PrivacyPolicyPage = () => {
                   </span>
                   <p>{t('softwareProcessing.labPartnerProcessingDescription')} </p>
                 </div>
-                
+
               </div>
 
             </div>
-            
+
             <div className="mt-5">
               <h3 className="mb-5 font-bold text-lg"><span className="mr-3">6.</span> {t('privacyCookie.privacyCookieTitle')}</h3>
               <div>
@@ -247,9 +257,7 @@ const PrivacyPolicyPage = () => {
                   <p>{t('legalRights.legalRightsDescription2')} </p>
                 </div>
               </div>
-
             </div>
-
             <div className="mt-5">
               <h3 className="mb-5 font-bold text-lg"><span className="mr-3">11.</span> {t('crossBorderTransfer.crossBorderTransferTitle')}</h3>
               <div>
@@ -302,7 +310,12 @@ const PrivacyPolicyPage = () => {
                   <span className="">
                     14.1
                   </span>
-                  <p>{t('grevianceOfficer.grievanceOfficerDescription', { contactEmail })} </p>
+
+                  <p>{t.rich("grevianceOfficer.grievanceOfficerDescription", {
+                    contactEmail: <a href={`mailto:${contactEmail}`}>
+                    <strong className="text-primary">{" "}{contactEmail}</strong>
+                  </a>,
+                  })} </p>
                 </div>
               </div>
               <div>

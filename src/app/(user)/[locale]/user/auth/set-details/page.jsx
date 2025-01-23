@@ -321,22 +321,6 @@ export default function Signup() {
                 disabled={loggedInUser?.contact ? true : false}
                 className="h-[42px] text-lightBlack border border-inputBorder rounded  py-[10px] px-3 w-full focus:outline-none text-sm font-medium pr-20"
               />
-              {/* <span
-                onClick={handleVerifyNumber} // Handle verify action
-                className="absolute right-1 top-1/2 transform -translate-y-1/2 px-2 py-2 mt-[2px] text-primary text-sm rounded-md focus:outline-none cursor-pointer"
-              >
-                {otp ? (
-                  <Image
-                    src="/images/verifiedIcon.svg"
-                    alt="Account Settings Icon"
-                    width={15}
-                    height={15}
-                    className="mr-2"
-                  />
-                ) : (
-                  t("patientModule.verify")
-                )}
-              </span> */}
             </div>
             {formik.touched.phoneNumber && formik.errors.phoneNumber ? (
               <p className={`text-sm text-red-500 mt-1 `}>

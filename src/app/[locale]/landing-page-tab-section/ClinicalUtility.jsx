@@ -12,7 +12,11 @@ const ClinicalUtility = () => {
         t('specificity'),
         t('sensitivity')
     ];
-
+    const openPdf = () => {
+        //TODO
+        // window.open("/pdf/clinical-utility.pdf", "_blank");
+        return
+    }
     const cancerTypes = [
         { name: t('cancerTypes.breastCancer'), src: "/images/breast-cancer.svg" },
         { name: t('cancerTypes.nonSmallCellLungCancer'), src: "/images/non-small-cell-lung-cancer.svg" },
@@ -27,7 +31,6 @@ const ClinicalUtility = () => {
         { name: t('cancerTypes.prostateCancer'), src: "/images/prostate-cancer.svg" },
         { name: t('cancerTypes.bladderCancer'), src: "/images/bladder-cancer.svg" }
     ];
-
 
     return (
         <div>
@@ -64,7 +67,11 @@ const ClinicalUtility = () => {
                                 src='/images/flahy-leverage-2.svg'
                             />
                             <div className='flex flex-col justify-between md:gap-20 gap-5'>
-                                <p className='text-left lg:text-lg text-sm  text-[#425563]'>{t('description3')}</p>
+                                <p className='text-left lg:text-lg text-sm  text-[#425563]'>
+                                    {t.rich("description3", {
+                                        click: <span onClick={openPdf} className="cursor-pointer text:sm font-light">{t("clickHere")}</span>,
+                                    })}
+                                </p>
                                 <p className='text-left lg:text-lg text-sm text-[#425563]'>{t("description4")}</p>
                             </div>
                         </div>

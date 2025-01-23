@@ -96,13 +96,13 @@ export default function AccountSettings() {
 
   const formikProfile = useFormik({
     initialValues: {
-      name: userData.first_name || "",
-      phoneNumber: userData.contact || "",
-      middleName: userData.middle_name || "",
+      name: userData?.first_name || "",
+      phoneNumber: userData?.contact || "",
+      middleName: userData?.middle_name || "",
       customerId: "",
-      dob: dayjs(userData.date_of_birth).format("YYYY-MM-DD") || "",
-      gender: userData.gender || "",
-      email: userData.email || userData?.unverified_email || "",
+      dob: dayjs(userData?.date_of_birth).format("YYYY-MM-DD") || "",
+      gender: userData?.gender || "",
+      email: userData?.email || userData?.unverified_email || "",
     },
     enableReinitialize: true,
     validationSchema: validationSchemaProfile,
@@ -147,10 +147,10 @@ export default function AccountSettings() {
   });
 
   useEffect(() => {
-    if (formikProfile.values.email !== userData.email) {
+    if (formikProfile?.values?.email !== userData?.email) {
       dispatch({ type: "SET_FIELD", key: "hideVerify", value: false });
     }
-  }, [formikProfile.values.email, userData.email]);
+  }, [formikProfile?.values?.email, userData?.email]);
 
   //for getting OTP to verify email
   const handleSendOtp = async () => {
@@ -273,7 +273,7 @@ export default function AccountSettings() {
                 error={formikProfile.errors.email}
                 touched={formikProfile.touched.email}
                 renderProps={() => (
-                  ((formikProfile.values.email !== userData.email) && !hideVerify) && <div className="absolute right-0 top-5 transform -translate-y-1/2 px-2 py-2 mt-[2px] text-primary text-sm rounded-md cursor-pointer">
+                  ((formikProfile?.values?.email !== userData?.email) && !hideVerify) && <div className="absolute right-0 top-5 transform -translate-y-1/2 px-2 py-2 mt-[2px] text-primary text-sm rounded-md cursor-pointer">
                     <PrimaryButton onClick={handleVerify} disabled={loadingStates.sendOtp} bgColour="white">
                       {loadingStates.sendOtp ? <CircularProgressLoader color="green" /> : formT("verify")}
                     </PrimaryButton>
