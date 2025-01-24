@@ -179,7 +179,7 @@ const ClinicalUtility = () => {
                                     <span>
                                         <Image width={22} height={20} src='/images/download-icon-new.svg' />
                                     </span>
-                                    {t('download')}
+                                    {t('comingSoon')}
                                 </button>
                             </div>
                         </div>

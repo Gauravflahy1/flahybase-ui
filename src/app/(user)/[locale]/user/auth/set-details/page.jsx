@@ -352,27 +352,6 @@ export default function Signup() {
         </div>
 
         <div className="flex gap-4 text-left justify-between flex-wrap  sm:flex-nowrap sm:mb-6 mb-4">
-          {/* <div className="w-full sm:w-1/2">
-            <InputField
-              name="otp"
-              label={t("adminAddNewPatient.form.labels.otp")}
-              type="text"
-              disabled={otp ? false : true}
-              placeholder={t("adminAddNewPatient.form.placeholders.otp")}
-              value={formik.values.otp}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.errors.otp && formik.touched.phoneNumber
-                ? "border-red-500"
-                : "border-gray-300"
-                } `}
-            />
-            {formik.errors.otp && formik.touched.phoneNumber && (
-              <p className={`text-sm text-red-500 mt-1 `}>
-                {formik.errors.otp}
-              </p>
-            )}
-          </div> */}
           <div className="w-full sm:w-1/2">
             <Select
               name="gender"
