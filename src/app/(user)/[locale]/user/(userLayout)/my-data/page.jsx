@@ -213,7 +213,6 @@ export default function MyData({ type = 'list', refresh, searchTerm, onUploadCom
                                 <tr key={`report-table-${index}`}>
                                   <td className="max-w-[85%] px-6 py-5 text-lg font-medium text-black whitespace-nowrap overflow-hidden text-ellipsis">
                                     {file.file_name}
-                                    <p className="md:hidden block font-normal text-sm">Jun24,2024</p>
                                   </td>
                                   <td className="px-6 py-5 text-lg font-medium text-black">
                                     {formatToCustomDate(file.created_at) ?? "--"}
@@ -238,9 +237,7 @@ export default function MyData({ type = 'list', refresh, searchTerm, onUploadCom
                                   </td>
                                 </tr>
                               ))}
-                            </>  <div className="flex justify-center items-center pt-2">
-                              {t("TableComponent.noDataFound")}
-                            </div>
+                            </>
                           </tbody>
                         </table> :
                         <div className="flex justify-center items-center pt-2">

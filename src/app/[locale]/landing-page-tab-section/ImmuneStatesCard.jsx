@@ -5,7 +5,7 @@ import ListItem from '@/components/shared/components/ListItems'
 const ImmuneStatesCards = ({ heading, content, color, imageSrc, bgColor }) => {
     return (
         <div className=' border rounded-[10px] bg-white border-[#E6EDF2]  border-1 lg:absolute xl:w-[45%] static w-[100%] immune-cards'>
-            <div className='flex lg:flex-row flex-col-reverse items-center relative lg:py-[30px] py-4 lg:px-[22px] px-4'>
+            <div className='flex lg:flex-row flex-col-reverse relative lg:py-[30px] py-4 lg:px-[22px] px-4'>
                 <div className='lg:mt-6 mt-[10px]'>
                     <p
                         style={{ backgroundColor: color ?? '#000' }}
@@ -13,7 +13,7 @@ const ImmuneStatesCards = ({ heading, content, color, imageSrc, bgColor }) => {
                     <ListItem title="Details" items={content} dotColor={color ?? "red"} dotSize={10} dotBgColor={bgColor} />
                 </div>
                 <Image
-                    className='lg:mt-0 mt-8'
+                    className='lg:mt-0 mt-8 mx-auto'
                     width={220}
                     height={233}
                     src={imageSrc}

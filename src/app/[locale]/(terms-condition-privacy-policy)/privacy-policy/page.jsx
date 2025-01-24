@@ -33,7 +33,7 @@ const PrivacyPolicyPage = () => {
                     1.2
                   </span>
                   <p>{t.rich("introduction.capitalizedTerms", {
-                    termsPage: <Link className="text-primary" href={publicRoutes.baseRoute}>
+                    termsPage: <Link className="text-primary" href={publicRoutes.terms}>
                       ({appUrl}{publicRoutes.terms})
                     </Link>,
                   })} </p>
@@ -66,7 +66,7 @@ const PrivacyPolicyPage = () => {
                   </span>
                   <p>{t('dataWeCollect.patientTitle')} </p>
                 </div>
-                <ol class="list-[lower-alpha] lg:pl-12">
+                <ol class="list-[lower-alpha] pl-12">
                   <li className="mb-5">{t('dataWeCollect.patientIdentityData')} </li>
                   <li className="mb-5">{t('dataWeCollect.patientContactData')} </li>
                   <li className="mb-5">{t('dataWeCollect.patientHealthData')} </li>
@@ -79,7 +79,7 @@ const PrivacyPolicyPage = () => {
                   <p>{t('dataWeCollect.partnerTitle')} </p>
                 </div>
               </div>
-              <ol class="list-[lower-alpha] lg:pl-12">
+              <ol class="list-[lower-alpha] pl-12">
                 <li className="mb-5">{t('dataWeCollect.partnerIdentityData')} </li>
                 <li className="mb-5">{t('dataWeCollect.partnerContactData')} </li>
                 <li className="mb-5">{t('dataWeCollect.partnerUsageData')} </li>
@@ -95,7 +95,7 @@ const PrivacyPolicyPage = () => {
                   </span>
                   <p>{t('howWeCollectData.title')} </p>
                 </div>
-                <ol class="list-[lower-alpha] lg:pl-12">
+                <ol class="list-[lower-alpha] pl-12">
                   <li className="mb-5">{t('howWeCollectData.directInteractions')} </li>
                   <li className="mb-5">{t('howWeCollectData.informationThroughLabPartners')} </li>
                   <li className="mb-5">{t('howWeCollectData.automaticTechnologies')} </li>
@@ -122,7 +122,7 @@ const PrivacyPolicyPage = () => {
                   </span>
                   <p>{t('personalDataUse.generalPurposeIntro')} </p>
                 </div>
-                <ol class="list-[lower-alpha] lg:pl-12">
+                <ol class="list-[lower-alpha] pl-12">
                   <li className="mb-5">{t('personalDataUse.purpose1')} </li>
                   <li className="mb-5">{t('personalDataUse.purpose2')} </li>
                   <li className="mb-5">{t('personalDataUse.purpose3')} </li>
