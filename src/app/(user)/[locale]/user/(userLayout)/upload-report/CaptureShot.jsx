@@ -206,8 +206,10 @@ const CaptureShot = ({ setImage, image, onUploadComplete }) => {
         }}
       >
         <span
-          className="flex justify-end mb-2"
-          onClick={() => setOpenCamera((prev) => !prev)}
+          className="flex justify-end mb-2 cursor-pointer"
+          onClick={() => {
+            setImage("")
+            setOpenCamera((prev) => !prev)}}
         >
           <svg
             width="25"
@@ -286,7 +288,7 @@ const CaptureShot = ({ setImage, image, onUploadComplete }) => {
                       }
                     }}
                   >
-                    <div className="flex gap-2 align-middle justify-center mt-2 hover:bg-white border border-primary text-white bg-primary hover:text-primary rounded-md text-lg text-center font-semibold py-3">
+                    <div className="flex gap-2 cursor-pointer align-middle justify-center mt-2 hover:bg-white border border-primary text-white bg-primary hover:text-primary rounded-md text-lg text-center font-semibold py-3">
                       {" "}
                       {t("patientModule.clickToCapture")}
                     </div>
@@ -299,7 +301,7 @@ const CaptureShot = ({ setImage, image, onUploadComplete }) => {
         {image && (
           <div
             onClick={handleUpload}
-            className="flex gap-2 align-middle justify-center mt-2 hover:bg-white border border-primary text-white bg-primary hover:text-primary rounded-md text-lg text-center font-semibold py-3"
+            className="flex gap-2 cursor-pointer align-middle justify-center mt-2 hover:bg-white border border-primary text-white bg-primary hover:text-primary rounded-md text-lg text-center font-semibold py-3"
           >
             {loading ? <CircularProgressLoader /> : t("patientModule.upload")}
           </div>

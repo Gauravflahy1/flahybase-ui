@@ -726,7 +726,7 @@
       "changePasswordButton": "Change Password",
       "form": {
         "currentPasswordRequired": "Current Password is required",
-        "currentPasswordNoSpaces": "Current Password cant contain spaces",
+        "currentPasswordNoSpaces": "Current Password can't contain spaces",
         "passwordLength": "Password must be at least 6 characters",
         "newPasswordRequired": "New Password is required",
         "passwordMismatch": "Passwords must match",
@@ -828,15 +828,15 @@
         "otp": "OTP is required"
       },
       "invalid": {
-        "firstName": "First name cant contain special characters or spaces",
-        "lastName": "Last name cant contain special characters or spaces",
+        "firstName": "First name can't contain special characters or spaces",
+        "lastName": "Last name can't contain special characters or spaces",
         "email": "Invalid email address",
         "phone": "Phone number must be 10 digits",
-        "dob": "Date of birth cant be of future"
+        "dob": "Date of birth can't be of future"
       },
       "max": {
-        "firstName": "First name cant be more than 50 characters",
-        "lastName": "Last name cant be more than 50 characters"
+        "firstName": "First name can't be more than 50 characters",
+        "lastName": "Last name can't be more than 50 characters"
       }
     }
   },
@@ -882,7 +882,7 @@
         "dob": "Date of birth is required"
       },
       "invalid": {
-        "name": "Name cant contain special characters or spaces",
+        "name": "Name can't contain special characters or spaces",
         "email": "Invalid email address",
         "postal_code": "Invalid postal code",
         "phone": "Phone number must be 10 digits",

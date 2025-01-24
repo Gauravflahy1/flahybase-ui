@@ -66,7 +66,7 @@ const ClinicalUtility = () => {
                             <div className='flex flex-col justify-between md:gap-20 gap-5'>
                                 <p className='text-left lg:text-lg text-sm  text-[#425563]'>
                                     {t.rich("description3", {
-                                        click: <span onClick={openPdf} className="cursor-pointer text:sm font-light">{t("clickHere")}</span>,
+                                        click: <span onClick={openPdf} key="description3" className="cursor-pointer text:sm color black font-bold">{t("clickHere")}</span>,
                                     })}
                                 </p>
                                 <p className='text-left lg:text-lg text-sm text-[#425563]'>{t("description4")}</p>
