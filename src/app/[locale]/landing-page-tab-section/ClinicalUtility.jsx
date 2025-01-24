@@ -109,7 +109,7 @@ const ClinicalUtility = () => {
                     <div className='grid xl:grid-cols-6 lg:grid-cols-4 md:grid-cols-3 grid-cols-2 lg:gap-y-7 gap-y-4 lg:mt-8 mt-4 items-start'>
                         {cancerTypes.map((cancerType, index) => {
                             return <div key={`${cancerType}-${index}`} className='flex flex-col justify-center items-center gap-3'>
-                                <div className='bg-white border-2 border-[#2CAEA6] flex justify-center items-center md:w-[170px] w-[150px] md:h-[170px] h-[150px] rounded-full cancer-image-section hover:bg-[#f5f5f5] ease-in duration-300 overflow-hidden solid-tumour-box'>
+                                <div className='bg-white border-2 border-[#2CAEA6] flex justify-center items-center md:w-[170px] w-[150px] md:h-[170px] h-[150px] rounded-full cancer-image-section hover:bg-[#f5f5f5] ease-in duration-300 overflow-hidden solid-Tumour-box'>
                                     <Image
                                         width={50}
                                         height={50}

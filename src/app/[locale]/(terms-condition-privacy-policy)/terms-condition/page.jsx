@@ -9,8 +9,7 @@ import TermsLayout from "../termsLayout";
 import { patientApiRoutes } from "@/api/apiRoutes";
 import Link from "next/link";
 import { publicRoutes } from "@/utils/routes";
-const contactEmail = process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL || "contact@flahyrecovery.com";
-const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://flahyrecovery.lusites.xyz";
+import { appUrl, contactEmail } from "@/utils/constants";
 
 
 const TermsAndConditions = ({ setIsTermsCondition }) => {
@@ -232,7 +231,6 @@ const TermsAndConditions = ({ setIsTermsCondition }) => {
                 <strong className="text-primary">{" "}{contactEmail}</strong>
               </a>,
             })}
-            {/* {t('contactUs.message', { email: contactEmail })} */}
           </p>
         </div>
 

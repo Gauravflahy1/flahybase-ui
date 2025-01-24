@@ -4,11 +4,7 @@ import { useTranslations } from "next-intl";
 import TermsLayout from "../termsLayout";
 import Link from "next/link";
 import { publicRoutes } from "@/utils/routes";
-
-const contactEmail = process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL || "contact@flahyrecovery.com";
-const name = process.env.NEXT_PUBLIC_APP_OFFICER_NAME || "Jagjit Singh";
-const address = process.env.NEXT_PUBLIC_APP_OFFICER_ADDRESS || "G03, Plot 3, Sector 26, Madhya Marg,  Chandigarh, India, 160101.";
-const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://flahyrecovery.lusites.xyz";
+import { address, name, appUrl, contactEmail } from "@/utils/constants";
 
 const PrivacyPolicyPage = () => {
   const t = useTranslations("privacypolicyPage")
@@ -38,7 +34,7 @@ const PrivacyPolicyPage = () => {
                   </span>
                   <p>{t.rich("introduction.capitalizedTerms", {
                     termsPage: <Link className="text-primary" href={publicRoutes.baseRoute}>
-                      ({appUrl})
+                      ({appUrl}{publicRoutes.terms})
                     </Link>,
                   })} </p>
                 </div>

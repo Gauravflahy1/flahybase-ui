@@ -1,4 +1,9 @@
 
+export const contactEmail = process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL || "contact@flahyrecovery.com";
+export const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://flahyrecovery.com";
+export const name = process.env.NEXT_PUBLIC_APP_OFFICER_NAME || "Jagjit Singh";
+export const address = process.env.NEXT_PUBLIC_APP_OFFICER_ADDRESS || "G03, Plot 3, Sector 26, Madhya Marg,  Chandigarh, India, 160101.";
+
 export const languages = [
   { code: "en", name: "English" },
   { code: "hi", name: "हिंदी" },

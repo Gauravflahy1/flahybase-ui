@@ -343,7 +343,7 @@ export default function Signup() {
               onBlur={formik.handleBlur}
               error={formik.errors.dob}
               touched={formik.touched.dob}
-              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.dob && formik.errors.dob
+              className={`h-[42px] font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.dob && formik.errors.dob
                 ? "border-red-500"
                 : "border-gray-300"
                 } `}
