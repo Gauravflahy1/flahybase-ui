@@ -321,22 +321,6 @@ export default function Signup() {
                 disabled={loggedInUser?.contact ? true : false}
                 className="h-[42px] text-lightBlack border border-inputBorder rounded  py-[10px] px-3 w-full focus:outline-none text-sm font-medium pr-20"
               />
-              {/* <span
-                onClick={handleVerifyNumber} // Handle verify action
-                className="absolute right-1 top-1/2 transform -translate-y-1/2 px-2 py-2 mt-[2px] text-primary text-sm rounded-md focus:outline-none cursor-pointer"
-              >
-                {otp ? (
-                  <Image
-                    src="/images/verifiedIcon.svg"
-                    alt="Account Settings Icon"
-                    width={15}
-                    height={15}
-                    className="mr-2"
-                  />
-                ) : (
-                  t("patientModule.verify")
-                )}
-              </span> */}
             </div>
             {formik.touched.phoneNumber && formik.errors.phoneNumber ? (
               <p className={`text-sm text-red-500 mt-1 `}>
@@ -359,7 +343,7 @@ export default function Signup() {
               onBlur={formik.handleBlur}
               error={formik.errors.dob}
               touched={formik.touched.dob}
-              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.dob && formik.errors.dob
+              className={`h-[42px] font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.dob && formik.errors.dob
                 ? "border-red-500"
                 : "border-gray-300"
                 } `}
@@ -368,27 +352,6 @@ export default function Signup() {
         </div>
 
         <div className="flex gap-4 text-left justify-between flex-wrap  sm:flex-nowrap sm:mb-6 mb-4">
-          {/* <div className="w-full sm:w-1/2">
-            <InputField
-              name="otp"
-              label={t("adminAddNewPatient.form.labels.otp")}
-              type="text"
-              disabled={otp ? false : true}
-              placeholder={t("adminAddNewPatient.form.placeholders.otp")}
-              value={formik.values.otp}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.errors.otp && formik.touched.phoneNumber
-                ? "border-red-500"
-                : "border-gray-300"
-                } `}
-            />
-            {formik.errors.otp && formik.touched.phoneNumber && (
-              <p className={`text-sm text-red-500 mt-1 `}>
-                {formik.errors.otp}
-              </p>
-            )}
-          </div> */}
           <div className="w-full sm:w-1/2">
             <Select
               name="gender"
@@ -405,7 +368,7 @@ export default function Signup() {
             )}
           </div>
         </div>
-        <div className="flex gap-1 text-left mb-6">
+        <div className="flex gap-1 text-left items-center mb-6">
           <input
             type="checkbox"
             id="terms"

@@ -12,6 +12,7 @@ const ClinicalUtility = () => {
         t('specificity'),
         t('sensitivity')
     ];
+    const openPdf = () => window.open("/pdf/Panel.pdf", "_blank");
 
     const cancerTypes = [
         { name: t('cancerTypes.breastCancer'), src: "/images/breast-cancer.svg" },
@@ -27,7 +28,6 @@ const ClinicalUtility = () => {
         { name: t('cancerTypes.prostateCancer'), src: "/images/prostate-cancer.svg" },
         { name: t('cancerTypes.bladderCancer'), src: "/images/bladder-cancer.svg" }
     ];
-
 
     return (
         <div>
@@ -64,7 +64,11 @@ const ClinicalUtility = () => {
                                 src='/images/flahy-leverage-2.svg'
                             />
                             <div className='flex flex-col justify-between md:gap-20 gap-5'>
-                                <p className='text-left lg:text-lg text-sm  text-[#425563]'>{t('description3')}</p>
+                                <p className='text-left lg:text-lg text-sm  text-[#425563]'>
+                                    {t.rich("description3", {
+                                        click: <span onClick={openPdf} className="cursor-pointer text:sm font-light">{t("clickHere")}</span>,
+                                    })}
+                                </p>
                                 <p className='text-left lg:text-lg text-sm text-[#425563]'>{t("description4")}</p>
                             </div>
                         </div>
@@ -105,11 +109,10 @@ const ClinicalUtility = () => {
                     <div className='grid xl:grid-cols-6 lg:grid-cols-4 md:grid-cols-3 grid-cols-2 lg:gap-y-7 gap-y-4 lg:mt-8 mt-4 items-start'>
                         {cancerTypes.map((cancerType, index) => {
                             return <div key={`${cancerType}-${index}`} className='flex flex-col justify-center items-center gap-3'>
-                                <div className='bg-white border-2 border-[#2CAEA6] flex justify-center items-center md:w-[170px] w-[150px] md:h-[170px] h-[150px] rounded-full cancer-image-section hover:bg-[#f5f5f5] ease-in duration-300 overflow-hidden solid-tumor-box'>
+                                <div className='bg-white border-2 border-[#2CAEA6] flex justify-center items-center md:w-[170px] w-[150px] md:h-[170px] h-[150px] rounded-full cancer-image-section hover:bg-[#f5f5f5] ease-in duration-300 overflow-hidden solid-Tumour-box'>
                                     <Image
                                         width={50}
                                         height={50}
-                                        // className='w-full'
                                         alt='flahy recovery tumors'
                                         src={cancerType.src}
                                         className=''
@@ -176,7 +179,7 @@ const ClinicalUtility = () => {
                                     <span>
                                         <Image width={22} height={20} src='/images/download-icon-new.svg' />
                                     </span>
-                                    {t('download')}
+                                    {t('comingSoon')}
                                 </button>
                             </div>
                         </div>

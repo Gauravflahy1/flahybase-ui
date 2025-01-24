@@ -131,7 +131,7 @@ export default function MyData({ type = 'list', refresh, searchTerm, onUploadCom
       toast.error(error.message || "Failed to delete.");
     }
   };
-  
+
   const handleShareReport = async (path) => {
     try {
       const response = await downloadWrapper(
@@ -182,66 +182,73 @@ export default function MyData({ type = 'list', refresh, searchTerm, onUploadCom
                   {loading ? <div>
                     <CircularProgressLoader color="green" />
                   </div> :
-                    <table className="min-w-full md:divide-y md:divide-[#E0E7ED]">
-                      <thead className="bg-gray-50 t-head-mobile">
-                        <tr>
-                          <th
-                            scope="col"
-                            className="px-6 py-4 text-left text-[#4B5564] text-lg font-semibold"
-                          >
-                            {t("AdminDashboard.latestReportsColumns.files")}
-                          </th>
-                          <th
-                            scope="col"
-                            className="px-6 py-4 text-left text-[#4B5564] text-lg font-semibold"
-                          >
-                            {t("AdminDashboard.latestReportsColumns.date")}
-                          </th>
-                          <th
-                            scope="col"
-                            className="px-6 py-4 text-left text-[#4B5564] text-lg font-semibold"
-                          >
-                            {t("AdminDashboard.latestReportsColumns.action")}
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody className="bg-white divide-y divide-[#E0E7ED]">
-                        {filteredData.length > 0 ?
-                          <>
-                            {filteredData.map((file, index) => (
-                              <tr key={`report-table-${index}`}>
-                                <td className="max-w-[85%] px-6 py-5 text-lg font-medium text-black whitespace-nowrap overflow-hidden text-ellipsis">
-                                  {file.file_name}
-                                  <p className="md:hidden block font-normal text-sm">Jun24,2024</p>
-                                </td>
-                                <td className="px-6 py-5 text-lg font-medium text-black">
-                                  {formatToCustomDate(file.created_at) ?? "--"}
-                                </td>
-                                <td className="px-6 py-5 text-lg font-medium text-black flex items-center gap-5">
-                                  <CommonActionMenu
-                                    file={file}
-                                    handleDownload={() => handleDownloadReport(file)}
-                                    handleShare={() => handleShareReport(file)}
-                                    handleDelete={() => setReportId(file.id)}
-                                    isDownloading={isDownloading}
-                                    t={t}
-                                  />
-                                  <button disabled={isDownloading} className={`${isDownloading ? 'cursor-not-allowed' : 'cursor-pointer'} `} onClick={() => handleDownloadReport(file)}>
-                                    <Image
-                                      height={20}
-                                      width={20}
-                                      src="/images/download-icon.svg"
-                                      alt="download report"
+                    <>
+                      {filteredData.length > 0 ?
+                        <table className="min-w-full md:divide-y md:divide-[#E0E7ED]">
+                          <thead className="bg-gray-50 t-head-mobile">
+                            <tr>
+                              <th
+                                scope="col"
+                                className="px-6 py-4 text-left text-[#4B5564] text-lg font-semibold"
+                              >
+                                {t("AdminDashboard.latestReportsColumns.files")}
+                              </th>
+                              <th
+                                scope="col"
+                                className="px-6 py-4 text-left text-[#4B5564] text-lg font-semibold"
+                              >
+                                {t("AdminDashboard.latestReportsColumns.date")}
+                              </th>
+                              <th
+                                scope="col"
+                                className="px-6 py-4 text-left text-[#4B5564] text-lg font-semibold"
+                              >
+                                {t("AdminDashboard.latestReportsColumns.action")}
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody className="bg-white divide-y divide-[#E0E7ED]">
+                            <>
+                              {filteredData.map((file, index) => (
+                                <tr key={`report-table-${index}`}>
+                                  <td className="max-w-[85%] px-6 py-5 text-lg font-medium text-black whitespace-nowrap overflow-hidden text-ellipsis">
+                                    {file.file_name}
+                                    <p className="md:hidden block font-normal text-sm">Jun24,2024</p>
+                                  </td>
+                                  <td className="px-6 py-5 text-lg font-medium text-black">
+                                    {formatToCustomDate(file.created_at) ?? "--"}
+                                  </td>
+                                  <td className="px-6 py-5 text-lg font-medium text-black flex items-center gap-5">
+                                    <CommonActionMenu
+                                      file={file}
+                                      handleDownload={() => handleDownloadReport(file)}
+                                      handleShare={() => handleShareReport(file)}
+                                      handleDelete={() => setReportId(file.id)}
+                                      isDownloading={isDownloading}
+                                      t={t}
                                     />
-                                  </button>
-                                </td>
-                              </tr>
-                            ))}
-                          </> : <div className="flex justify-center items-center pt-2">
-                            {t("TableComponent.noDataFound")}
-                          </div>}
-                      </tbody>
-                    </table>}
+                                    <button disabled={isDownloading} className={`${isDownloading ? 'cursor-not-allowed' : 'cursor-pointer'} `} onClick={() => handleDownloadReport(file)}>
+                                      <Image
+                                        height={20}
+                                        width={20}
+                                        src="/images/download-icon.svg"
+                                        alt="download report"
+                                      />
+                                    </button>
+                                  </td>
+                                </tr>
+                              ))}
+                            </>  <div className="flex justify-center items-center pt-2">
+                              {t("TableComponent.noDataFound")}
+                            </div>
+                          </tbody>
+                        </table> :
+                        <div className="flex justify-center items-center pt-2">
+                          {t("TableComponent.noDataFound")}
+                        </div>
+                      }
+                    </>
+                  }
                 </div>
 
                 {/* mobile view table start */}
@@ -292,7 +299,7 @@ export default function MyData({ type = 'list', refresh, searchTerm, onUploadCom
             </>
             :
             <div>
-              {filteredData.length > 0 ? <div className='w-full grid lg:grid-cols-4 grid-cols-2 md:gap-x-5 gap-x-2 gap-y-5'>
+              {filteredData.length > 0 ? <div className='w-full grid lg:grid-cols-3 grid-cols-2 md:gap-x-5 gap-x-2 gap-y-5'>
                 {filteredData.map(item => (
                   <div key={item.id} className='flex flex-col rounded-lg font-medium bg-[#F9FAFC] md:h-[245px] h-[200px] p-2 grid-type-box'>
                     <div className='flex justify-between items-center'>
@@ -309,7 +316,7 @@ export default function MyData({ type = 'list', refresh, searchTerm, onUploadCom
                       />
                     </div>
                     <div className='flex-grow max-w-[295px] md:min-h-[154px] min-h-[110px]  bg-white m-2'>
-                      {item.report_url && <img className='w-full h-full'
+                      {item.report_url && <img className='w-full h-full object-center'
                         src={item.report_url.replace(/\s+/g, "")}
                         alt="report"
                       />}
@@ -319,7 +326,7 @@ export default function MyData({ type = 'list', refresh, searchTerm, onUploadCom
                     </div>
                   </div>
                 ))}
-              </div> : <div className="flex w-full justify-center items-center">
+              </div> : <div className="lg:p-8 flex w-full justify-center items-center">
                 {t("TableComponent.noDataFound")}
               </div>}
             </div>

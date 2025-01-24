@@ -7,7 +7,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useState, useRef, useEffect } from "react";
 import RestrictionForm from "./AccessRestricted";
-import LanguageSelector from "@/components/shared/components/LanguageSelect";
+// import LanguageSelector from "@/components/shared/components/LanguageSelect";
 import fetchWrapper from "@/api/fetchWrapper";
 
 export default function ProfileMenuLandingPage({ onLogout }) {
@@ -91,17 +91,6 @@ export default function ProfileMenuLandingPage({ onLogout }) {
         {loggedInUser ? (
           <div className='flex gap-4'>
             <button
-              onClick={() =>
-                setModalState((prev) => ({ ...prev, languageOpen: true }))
-              }>
-              <Image
-                src={"/multiLangIcon.svg"}
-                alt='multiLang'
-                width={35}
-                height={35}
-              />
-            </button>
-            <button
               aria-label='Open profile menu'
               onClick={toggleMenu}
               className='rounded-full bg-white focus:outline-none h-[52px] w-[92px] border border-[#D8E8D4] p-[6px]'>
@@ -123,18 +112,6 @@ export default function ProfileMenuLandingPage({ onLogout }) {
           </div>
         ) : (
           <div className='flex gap-2 sm:gap-4'>
-            <button
-              onClick={() =>
-                setModalState((prev) => ({ ...prev, languageOpen: true }))
-              }>
-              <Image
-                src={"/multiLangIcon.svg"}
-                alt='multiLang'
-                width={55}
-                height={55}
-                className="min-w-[40px]"
-              />
-            </button>
             <button
               className={`bg-[#2CAEA6] text-white font-semibold p-2 rounded-md hover:bg-[#868686] hover:text-white min-w-11 w-11 md:w-full`}
               onClick={checkLocationSupport}>
@@ -194,13 +171,13 @@ export default function ProfileMenuLandingPage({ onLogout }) {
           </div>
         )}
       </div>
-      <Modal show={modalState.languageOpen}>
+      {/* <Modal show={modalState.languageOpen}>
         <LanguageSelector
           onClose={() =>
             setModalState((prev) => ({ ...prev, languageOpen: false }))
           }
         />
-      </Modal>
+      </Modal> */}
       <Modal show={modalState.restrictedOpen}>
         <RestrictionForm onClose={() => setModalState((prev) => ({ ...prev, restrictedOpen: false }))} />
       </Modal>

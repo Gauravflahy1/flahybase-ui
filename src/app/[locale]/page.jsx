@@ -11,6 +11,7 @@ import Link from 'next/link';
 import Tabs from '@/components/shared/components/Tabs';
 import { footerItems, landingPageTabs } from './landing-page-tab-section/data';
 import { publicRoutes } from '@/utils/routes';
+import CircularProgressLoader from '@/ui/loaders/CircularProgress';
 
 const LandingPage = () => {
     const [isClient, setIsClient] = useState(false)
@@ -45,9 +46,16 @@ const LandingPage = () => {
     const landingPageTab = landingPageTabs(t)
     const footerItem = footerItems(t)
 
+
+    if (!isClient) {
+        return <div className='w-full h-screen relative flex justify-center items-center'>
+            <CircularProgressLoader className='' color='green' />
+        </div>
+    }
+
     return (
         <div className="landing-page">
-            {isClient && <header className="header">
+            <header className="header">
                 <div className='container flex flex-nowrap justify-between'>
                     <div style={{ display: "flex", alignItems: "center" }} className="logo">
                         <img src="/images/logo-icon.svg" alt="FlahyRecovery" />
@@ -55,7 +63,7 @@ const LandingPage = () => {
                     </div>
                     <ProfileMenuLandingPage onLogout={handleLogout} />
                 </div>
-            </header>}
+            </header>
             <div className='top-banner'>
                 <HomeEffect />
                 <div className="content">
@@ -65,7 +73,7 @@ const LandingPage = () => {
                             <h1>{t("content.heading")}</h1>
                             <h2>
                                 {t.rich("content.precisionWithAI", {
-                                    highlight: <span className="highlight">AI</span>,
+                                    highlight: <span key={'precisionWithAI'} className="highlight">AI</span>,
                                 })}
                             </h2>
                             <p>
@@ -88,7 +96,7 @@ const LandingPage = () => {
 
             <div className='inner-content'>
                 <div ref={tabsRef} className='tabs bg-lightGreen'>
-                    {isClient && <Tabs tabs={landingPageTab} isOrderText={true} scrollTo={scrollToReachOutForm}  scrollToTab={scrollToTab} />}
+                    <Tabs tabs={landingPageTab} isOrderText={true} scrollTo={scrollToReachOutForm} scrollToTab={scrollToTab} />
                 </div>
                 <div ref={reachOutFormRef}>
                     <ReachOutForm />

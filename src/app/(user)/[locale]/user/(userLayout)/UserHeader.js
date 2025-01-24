@@ -85,7 +85,7 @@ export default function UserHeader() {
         </div>
 
         <div className="flex items-center gap-2 sm:gap-4 md:gap-8">
-          <LanguageSwitcher />
+          {/* <LanguageSwitcher /> */}
 
           <Notification
             notificationData={notificationData || []}

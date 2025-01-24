@@ -4,7 +4,6 @@ import downloadWrapper from "@/api/downloadReport";
 import fetchWrapper from "@/api/fetchWrapper";
 import CloseModalButton from "@/components/shared/CloseModal";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
-import { getCurrentWeekDates } from "@/utils/constants";
 import { downloadBlob } from "@/utils/functions/downloadFile";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
@@ -21,40 +20,29 @@ export default function UserDownloadReport({
     //local states
     const [searchTerm, setSearchTerm] = useState("");
     const [myDataList, setMyDataList] = useState([]);
-    const [selectedFilter, setSelectedFilter] = useState(
-        JSON.stringify(getCurrentWeekDates())
-    );
     const [isDownloading, setIsDownloading] = useState(false);
-    const [pageSize, setPageSize] = useState(10);
-    const [pageIndex, setPageIndex] = useState(1);
-    const [totalRecords, setTotalRecords] = useState(0);
     const [loading, setLoading] = useState(false);
-    const fetchMyData = useCallback(async () => {
-        try {
-            setLoading(true);
-            const { start, end } = JSON.parse(selectedFilter || "");
-
-            const response = await fetchWrapper(
-                `${patientApiRoutes.myData}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}`
-            );
-            const { data, message, meta } = await response;
-
-            setMyDataList(data || []);
-            setTotalRecords(meta?.total);
-        } catch (e) {
-            toast.error(e.message || `${responseTranslation("error.catchError")}`)
-        } finally {
-            setLoading(false);
-        }
-    }, [pageIndex, pageSize, searchTerm, selectedFilter, responseTranslation]);
-
+   
     useEffect(() => {
-        const timeoutId = setTimeout(() => {
-            fetchMyData();
-        }, 500);
-
-        return () => clearTimeout(timeoutId); // Clean up the timeout on unmount or when dependencies change
-    }, [fetchMyData]);
+        const fetchMyData = async () => {
+            try {
+                setLoading(true);
+    
+                const response = await fetchWrapper(
+                    `${patientApiRoutes.getFlahyReports}`
+                );
+                const { data, meta } = await response;
+    
+                setMyDataList(data || []);
+            } catch (e) {
+                toast.error(e.message || `${responseTranslation("error.catchError")}`)
+            } finally {
+                setLoading(false);
+            }
+        }
+        
+        fetchMyData()
+    }, []);
     // handle filtered data  serached by name
     const filteredData = (myDataList ?? []).filter((item) =>
         item?.file_name?.toLowerCase()?.includes(searchTerm.toLowerCase())
@@ -103,8 +91,8 @@ export default function UserDownloadReport({
                         {filteredData.length > 0 ? <div className="flex flex-col w-full justify-between gap-2">
 
                             {filteredData.map((report, index) => {
-                                return <div key={`report-${report.id}`} className="pt-4 pb-4 w-full flex justify-between gap-2">
-                                    <div>
+                                return <div key={`report-${report.id}`} className="pt-4 pb-4 w-full flex justify-between gap-2 items-center">
+                                    <div className="whitespace-nowrap overflow-hidden text-ellipsis">
                                         {report.file_name}
                                     </div>
                                     <button

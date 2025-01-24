@@ -24,33 +24,30 @@ const UserDashboard = () => {
 
     //local states
     const [dataList, setDataList] = useState([]);
-    const [pageIndex, setPageIndex] = useState(1);
-    const [pageSize, setPageSize] = useState(10);
-
 
     useEffect(() => {
         setCookieInClient('selectedTab', selectedTab);
     }, [selectedTab]);
 
 
-    
+
     useEffect(() => {
         const fetchMyData = async () => {
             try {
                 const response = await fetchWrapper(
-                    `${patientApiRoutes.myData}?page=${pageIndex}&limit=${pageSize}`
+                    `${patientApiRoutes.getFlahyReports}`
                 );
                 const { data } = response;
-    
+
                 setDataList(data || []);
             } catch (e) {
                 toast.error(e.message || `${t("error.catchError")}`);
             }
         };
-    
+
         fetchMyData();
     }, [refreshData]);
-    
+
 
     const handleModalToggle = () => setisOpenModal((prev) => !prev);
 
@@ -80,7 +77,7 @@ const UserDashboard = () => {
             </div>
             <div className="flex lg:flex-row flex-col items-stretch justify-center gap-5 my-5">
                 {dataList.length > 0 && <div
-                    className="lg:w-[31%]  w-[100%] p-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]"
+                    className="lg:w-[31%] w-[100%] p-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC] cursor-pointer"
                     onClick={handleModalToggle}
                 >
                     <div className='flex items-center md:gap-5 gap-2'>
@@ -112,7 +109,7 @@ const UserDashboard = () => {
                 <div className='lg:w-[31%]  w-[100%] p-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]'>
                     <UploadReportDashboard onUploadComplete={handleUploadComplete} />
                 </div>
-                <div className='lg:w-[31%] w-[100%]  p-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC] cursor-pointer'>
+                <div className='lg:w-[31%] w-[100%]  p-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]'>
                     <CaptureShot setImage={setImage} image={image} onUploadComplete={handleUploadComplete} />
                 </div>
             </div>
