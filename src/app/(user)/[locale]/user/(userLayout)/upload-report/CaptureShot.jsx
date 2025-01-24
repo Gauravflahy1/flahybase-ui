@@ -147,7 +147,7 @@ const CaptureShot = ({ setImage, image, onUploadComplete }) => {
       {/* code for open webcam in popup */}
       {!isSmallDevice && (
         <div
-          className="w-full flex items-center gap-4 justify-center"
+          className="w-full flex items-center gap-4 justify-center cursor-pointer"
           onClick={() => setOpenCamera(true)}
         >
           <Image src="/images/captureCamera.svg" width={55} height={42} alt="Capture Report" />
