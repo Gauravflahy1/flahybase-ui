@@ -113,6 +113,11 @@ const CaptureShot = ({ setImage, image, onUploadComplete }) => {
           )
             .then(async (res) => {
               const result = await res.json();
+              if (response.status == 401) {
+                toast.error(data.errors[0].message);
+                handleLogout();
+                return;
+              }
               if (result) {
                 toast.success(result.message);
               }
