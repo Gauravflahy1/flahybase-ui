@@ -52,7 +52,6 @@ export default function UploadTestReportForm({
   const [disableInputs, setDisableInputs] = useState(false);
   const [userData, setUserData] = useState({});
   const Authorization = `Bearer ${getCookieInClient("auth_token")}`;
-  const deviceToken = `${getCookieInClient("deviceToken")}`;
   const locale = getCookieInClient('NEXT_LOCALE') || defaultLocale
   const personalInfoValidationSchema = createPersonalInfoValidationSchema(t);
   const validationSchema = createValidationSchema(t);

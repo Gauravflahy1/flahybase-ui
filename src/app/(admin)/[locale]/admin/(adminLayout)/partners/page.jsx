@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import TableComponent from "@/utils/Table"; // Update with the correct path
+import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
 import { getCurrentWeekDates, weekFilterData } from "@/utils/constants";

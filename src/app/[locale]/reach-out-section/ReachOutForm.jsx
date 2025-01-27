@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
 import PrivacyAndTermsSection from './PrivacyAndTermsSection';
-import { countries, handleInputChange } from '@/utils/constants';
+import { handleInputChange } from '@/utils/constants';
 import { useTranslations } from 'next-intl';
 import { emailPattern, isValidNumber, noSpacesRegex } from '@/utils/regex';
 import fetchWrapper from '@/api/fetchWrapper';
@@ -29,12 +29,12 @@ const ReachOutForm = () => {
         contact: Yup.string()
             .matches(/^\d{10}$/, t("contact.validation.valid"))
             .required(t("contact.validation.required")),
-        city: Yup.string().min(50, t("city.validation.invalid")),
+        city: Yup.string().max(50, t("city.validation.invalid")),
         country: Yup.string(),
         comments: Yup.string().max(250),
     });
 
-    const handleSubmit = async (values) => {
+    const handleSubmit = async (values, resetForm) => {
         setLoading(true)
         const payload = getValidPayload(values)
         try {
@@ -47,6 +47,7 @@ const ReachOutForm = () => {
                 toast.error(response.errors[0]?.message || `${errorT("error.catchError")}`);
                 return;
             }
+            resetForm()
             toast.success(response.message);
         } catch (error) {
             toast.error(`${errorT("error.catchError")}`);
@@ -67,8 +68,8 @@ const ReachOutForm = () => {
                 comments: '',
             }}
             validationSchema={validationSchema}
-            onSubmit={(values) => {
-                handleSubmit(values)
+            onSubmit={(values, { resetForm }) => {
+                handleSubmit(values, resetForm)
             }}
         >
             {({ errors, touched }) => (

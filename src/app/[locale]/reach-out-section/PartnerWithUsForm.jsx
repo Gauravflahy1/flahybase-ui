@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
-import { countries, handleInputChange } from '@/utils/constants';
+import { handleInputChange } from '@/utils/constants';
 import PrivacyAndTermsSection from './PrivacyAndTermsSection';
 import { useTranslations } from 'next-intl';
 import { emailPattern, isValidNumber, noSpacesRegex } from '@/utils/regex';
@@ -47,7 +47,7 @@ const PartnerWithUsForm = () => {
     };
 
 
-    const handleSubmit = async (values) => {
+    const handleSubmit = async (values, resetForm) => {
         setLoading(true)
         const payload = getValidPayload(values)
         try {
@@ -60,6 +60,7 @@ const PartnerWithUsForm = () => {
                 toast.error(response.errors[0]?.message || `${errorT("error.catchError")}`);
                 return;
             }
+            resetForm()
             toast.success(response.message);
         } catch (error) {
             toast.error(`${errorT("error.catchError")}`);
@@ -71,7 +72,9 @@ const PartnerWithUsForm = () => {
         <Formik
             initialValues={initialValues}
             validationSchema={validationSchema}
-            onSubmit={handleSubmit}
+            onSubmit={(values, { resetForm }) => {
+                handleSubmit(values, resetForm)
+            }}
         >
             {({ errors, touched }) => (
                 <Form className="space-y-4 reachout-form">
