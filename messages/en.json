@@ -63,7 +63,7 @@
       "tmeDescription": "The Tumour Microenvironment is the biological environment surrounding cancer cells, and understanding its condition especially with regards to the immune system activity is key to detecting how the Tumour is progressing in the body, and how the immune system is reacting to it.",
       "flahyRecoveryTitle": "FlahyRecovery's Innovative Tumour Assessment",
       "flahyRecoveryDescription": "FlahyRecovery™ utilizes a statistical algorithm to assess the expression of a comprehensive gene panel of genes involved in immune system functioning and Tumour response. This results in an accurate assessment of whether the Tumour is hot, intermediate, or cold, from the immunological standpoint.",
-      "cancerCell": "Tumour Cell",
+      "tumourCell": "Tumour Cell",
       "tumorMacrophages": "Tumour-Associated Macrophages",
       "naturalKiller": "Natural Killer (NK)",
       "dendriticCell": "Dendritic Cell",
@@ -230,6 +230,13 @@
           "validation": {
             "required": "Country is required",
             "invalid": "Please enter a valid country"
+          }
+        },
+        "city": {
+          "label": "City",
+          "validation": {
+            "required": "City is required",
+            "invalid": "Please enter a valid City"
           }
         },
         "company": {
@@ -565,7 +572,8 @@
   "Header": {
     "orderText": "FlahyRecovery™ Order",
     "reportText": "Upload Report",
-    "createAccount": "Create Flahy Account",
+    "createFlahyAccount": "Create Flahy Account",
+    "createAccount": "Create  Account",
     "accountSettings": "Account Settings",
     "logout": "Logout",
     "login": "Login",
@@ -905,7 +913,7 @@
     "continueProfile": "Continue Profile",
     "download": "Download",
     "delete": "Delete",
-    "clickToCapture": "Click to Capture Report",
+    "clickToCapture": "Click to Capture",
     "upload": "Upload",
     "checkCameraPermission": "check camera permission",
     "somethingWentWrong": "something went wrong",

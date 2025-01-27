@@ -20,7 +20,7 @@ import * as Yup from "yup";
 import { useFormik } from "formik";
 import InputField from "@/ui/form/InputField";
 import { isValidNumber, noSpacesRegex } from "@/utils/regex";
-import { getValidPayload, todayDate, toLowerCase } from "@/utils";
+import { todayDate, toLowerCase } from "@/utils";
 import Select from "@/ui/form/Select";
 
 export default function Signup() {
@@ -30,12 +30,9 @@ export default function Signup() {
   const optionsT = useTranslations("adminAddNewPatient");
   //Local states
   const [loading, setLoading] = useState();
-  const [error, setError] = useState("");
   const [otpSentStatus, setOtpSentStatus] = useState("");
-  const [otp, setOtp] = useState(false);
   const [acceptTerms, setAcceptTerms] = useState("");
   const loggedInUser = JSON.parse(getCookieInClient(localstorageKeys.user));
-  const reportId = getCookieInClient(localstorageKeys.loginUserId);
   const translatedGenderOptions = gender.map((option) => ({
     ...option,
     label: optionsT(`form.genderOptions.${option.value}`),
@@ -193,7 +190,7 @@ export default function Signup() {
         if (response.token) {
           setCookieInClient(localstorageKeys.token, response.token);
         }
-        toast.success(response.message);
+        toast.success(`${response.message} {${response.otp}}`);
         // Redirect to reset password page
         router.push(patientRoutes.verifyOtp);
         // router.push(patientRoutes.setPassword);

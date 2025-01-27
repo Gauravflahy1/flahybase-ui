@@ -7,7 +7,6 @@ import { useTranslations } from "next-intl";
 import fetchWrapper from "@/api/fetchWrapper";
 import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
-import Image from "next/image";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import { userTypes } from "@/utils/constants";
 import { adminRoutes } from "@/utils/routes";

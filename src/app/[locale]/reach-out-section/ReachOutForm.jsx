@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
 import PrivacyAndTermsSection from './PrivacyAndTermsSection';
-import { countries, handleInputChange } from '@/utils/constants';
+import { handleInputChange } from '@/utils/constants';
 import { useTranslations } from 'next-intl';
 import { emailPattern, isValidNumber, noSpacesRegex } from '@/utils/regex';
 import fetchWrapper from '@/api/fetchWrapper';
@@ -10,6 +10,7 @@ import { landingPageRoutes } from '@/api/apiRoutes';
 import { getValidPayload } from '@/utils';
 import { toast } from 'react-toastify';
 import CircularProgressLoader from '@/ui/loaders/CircularProgress';
+import { countryList } from '@/utils/contries';
 
 const ReachOutForm = () => {
     const errorT = useTranslations("");
@@ -28,12 +29,12 @@ const ReachOutForm = () => {
         contact: Yup.string()
             .matches(/^\d{10}$/, t("contact.validation.valid"))
             .required(t("contact.validation.required")),
-        zipCode: Yup.string().min(6, t("zipCode.validation.invalid")),
+        city: Yup.string().max(50, t("city.validation.invalid")),
         country: Yup.string(),
         comments: Yup.string().max(250),
     });
 
-    const handleSubmit = async (values) => {
+    const handleSubmit = async (values, resetForm) => {
         setLoading(true)
         const payload = getValidPayload(values)
         try {
@@ -46,6 +47,7 @@ const ReachOutForm = () => {
                 toast.error(response.errors[0]?.message || `${errorT("error.catchError")}`);
                 return;
             }
+            resetForm()
             toast.success(response.message);
         } catch (error) {
             toast.error(`${errorT("error.catchError")}`);
@@ -61,14 +63,13 @@ const ReachOutForm = () => {
                 last_name: '',
                 email: '',
                 contact: '',
-                zipCode: '',
+                city: '',
                 country: '',
                 comments: '',
             }}
             validationSchema={validationSchema}
-            onSubmit={(values) => {
-                handleSubmit(values)
-                // Add your form submission logic here
+            onSubmit={(values, { resetForm }) => {
+                handleSubmit(values, resetForm)
             }}
         >
             {({ errors, touched }) => (
@@ -125,16 +126,16 @@ const ReachOutForm = () => {
                     </div>
                     <div className="grid lg:grid-cols-2 grid-cols-1 gap-4">
                         <div className='text-left mb-4'>
-                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{t("zipCode.label")}</label>
+                            <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{t("city.label")}</label>
                             <Field
-                                name="zipCode"
+                                name="city"
                                 type="text"
-                                maxLength={6}
-                                onInput={(e) => handleInputChange(e, 6, isValidNumber)}
-                                className={`w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 text-white px-0 py-2 !focus:shadow-none border-[rgba(255,255,255,0.7)] border ${errors.zipCode && touched.zipCode ? 'border-red-500' : 'border-gray-300'
+                                maxLength={50}
+                                onInput={(e) => handleInputChange(e, 50)}
+                                className={`w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 text-white px-0 py-2 !focus:shadow-none border-[rgba(255,255,255,0.7)] border ${errors.city && touched.city ? 'border-red-500' : 'border-gray-300'
                                     } rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none`}
                             />
-                            <ErrorMessage name="zipCode" component="div" className="text-red-500 text-sm" />
+                            <ErrorMessage name="city" component="div" className="text-red-500 text-sm" />
                         </div>
                         <div className='text-left mb-4'>
                             <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{t("country.label")}</label>
@@ -144,8 +145,8 @@ const ReachOutForm = () => {
                                 className={`antialiased appearance-none w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 px-0 text-white !focus:shadow-none pt-[9px] pb-[7px] border-[rgba(255,255,255,0.7)] border ${errors.country && touched.country ? 'border-red-500' : 'border-gray-300'
                                     } rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none`}
                             >
-                                {countries(errorT).map((country) => {
-                                    return <option className='text-[#2caea6]' key={`country-${country.label}`} value={country.value}>{country.label}</option>
+                                {countryList.map((country) => {
+                                    return <option className='text-[#2caea6]' key={`country-${country.name}`} value={country.name}>{country.name}</option>
                                 })}
 
                             </Field>

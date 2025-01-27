@@ -2,7 +2,6 @@ import React from 'react'
 import { clinicalUtilityStates } from '../data'
 import Image from 'next/image'
 import ListItem from '@/components/shared/components/ListItems'
-import Aos from 'aos'
 import { useTranslations } from 'next-intl'
 
 const ClinicalUtility = () => {

@@ -15,7 +15,6 @@ import { usePathname, useRouter } from "next/navigation";
 import dayjs from "dayjs";
 import { labRoutes } from "@/utils/routes";
 import { isValidNumber, noSpacesRegex } from "@/utils/regex";
-import Image from "next/image";
 import CloseModalButton from "../shared/CloseModal";
 import { adminApiRoutes } from "@/api/apiRoutes";
 

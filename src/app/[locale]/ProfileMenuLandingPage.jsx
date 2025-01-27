@@ -113,19 +113,10 @@ export default function ProfileMenuLandingPage({ onLogout }) {
         ) : (
           <div className='flex gap-2 sm:gap-4'>
             <button
-              className={`bg-[#2CAEA6] text-white font-semibold p-2 rounded-md hover:bg-[#868686] hover:text-white min-w-11 w-11 md:w-full`}
+              className={`bg-[#2CAEA6] text-white font-semibold p-2 rounded-md hover:bg-[#868686] hover:text-white whitespace-nowrap w-full`}
               onClick={checkLocationSupport}>
-              <span className="hidden md:inline">{t("createAccount")}</span>
-              <span className="md:hidden flex items-center justify-center">
-                <Image
-                  src="/images/plus.svg"
-                  alt="FashyBase"
-                  title="FashyBase"
-                  width={13}
-                  height={13}
-                  className="w-[13px]"
-                />
-              </span>
+              <span className="hidden md:inline">{t("createFlahyAccount")}</span>
+              <span className="md:hidden">{t("createAccount")}</span>
             </button>
             <button
               className={`bg-white text-[#2CAEA6] font-semibold p-2 rounded-md hover:bg-[#2CAEA6] hover:text-white w-full sm:w-[160px] border-2 border-[#2CAEA6] hover:border-[#2CAEA6] `}

@@ -96,7 +96,7 @@ const Overview = () => {
                                         src='/images/cancer-cell.svg'
                                         alt={t('cancerCellAlt')}
                                     />
-                                    <p className='text-[13px] font-medium whitespace-nowrap'>{t('cancerCell')}</p>
+                                    <p className='text-[13px] font-medium whitespace-nowrap'>{t('tumourCell')}</p>
                                 </div>
                                 <div className='flex items-center lg:gap-3 gap-1'>
                                     <Image

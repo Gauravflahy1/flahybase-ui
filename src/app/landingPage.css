@@ -637,7 +637,9 @@ input[type="date"] {
 }
 
 @media all and (max-width: 991px) {
-
+  .text-section{
+    padding-bottom: 20px !important;
+  }
   html {
     overflow-x: hidden;
   }
