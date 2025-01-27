@@ -177,7 +177,7 @@ const TermsAndConditions = ({ setIsTermsCondition }) => {
           <h3 className="mb-5 font-bold text-lg"><span className="mr-3">9.</span> {t("serviceLevels.title")}</h3>
           <ol class="list-[lower-alpha] lg:pl-12">
             <li className="mb-5">{t("serviceLevels.scheduledMaintenance")} </li>
-            <li>
+            <li className="mb-5">
             {t.rich("serviceLevels.reporting", {
               email: <a href={`mailto:${contactEmail}`}>
                 <strong className="text-primary">{" "}{contactEmail}</strong>
