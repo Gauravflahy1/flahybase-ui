@@ -572,7 +572,8 @@
   "Header": {
     "orderText": "FlahyRecovery™ Order",
     "reportText": "Upload Report",
-    "createAccount": "Create Flahy Account",
+    "createFlahyAccount": "Create Flahy Account",
+    "createAccount": "Create  Account",
     "accountSettings": "Account Settings",
     "logout": "Logout",
     "login": "Login",

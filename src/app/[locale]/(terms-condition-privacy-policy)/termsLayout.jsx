@@ -27,7 +27,7 @@ const TermsLayout = ({ children }) => {
     return (
         <div className="landing-page">
             {isClient && <header className="header">
-                <div className='container flex flex-nowrap justify-between'>
+                <div className='container flex flex-nowrap justify-between items-center'>
                     <Link href={publicRoutes.baseRoute}>
                     <div style={{ display: "flex", alignItems: "center" }} className="logo">
                         <img src="/images/logo-icon.svg" alt="FlahyRecovery" />
