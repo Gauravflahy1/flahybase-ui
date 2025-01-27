@@ -20,6 +20,7 @@ import { localstorageKeys } from "@/utils/constants";
 import FullScreenLoader from "@/components/shared/FullScreenLoader";
 import { toLowerCase } from "@/utils";
 import { loginValidationSchema } from "@/utils/validationSchemas/login-schema";
+import Link from "next/link";
 
 export default function LoginPage() {
   const t = useTranslations("AdminLogin");
@@ -91,14 +92,14 @@ export default function LoginPage() {
   return (
     <div className='flex min-h-screen items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>
       <div className="rounded-xl md:px-8 px-4 py-10 w-[calc(100%-30px)] max-w-[487px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
-        <div className="flex flex-col items-center mb-6 cursor-pointer" onClick={() => router.push(publicRoutes.baseRoute)}>
+        <Link href={publicRoutes.baseRoute} className="flex flex-col items-center mb-6 cursor-pointer">
           <Image
             src="/images/flahybase-logo.svg"
             alt="Logo"
             width={345}
             height={48}
           />
-        </div>
+        </Link>
 
         <h2 className="text-xl font-bold text-black display-style">
           {t("welcomeText1")}
