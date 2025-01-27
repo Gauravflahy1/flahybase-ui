@@ -122,7 +122,7 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-77px] bg-gray-50">
+    <div className="min-h-[calc(100vh-77px] bg-gray h-[100%]">
       <div className="p-4 mx-auto">
         {/* Stats Section */}
         <div className="mb-4 p-4 bg-white rounded-lg">
