@@ -87,7 +87,7 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
           <ul className="py-2">
             {isLoggedInUser && (
               <div>
-                {userType === userTypes.user ? (
+                {/* {userType === userTypes.user ? (
                   <li>
                     <div className=" text-sm font-medium text-textLight pt-1">
                       <span>{commonT("LAB.LAB_PATIENT.customerID")} : </span>
@@ -96,7 +96,7 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
                       </b>
                     </div>
                   </li>
-                ) : null}
+                ) : null} */}
                 <li className="border-b border-gray">
                   <button
                     onClick={() => {
