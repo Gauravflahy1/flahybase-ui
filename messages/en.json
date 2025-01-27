@@ -526,6 +526,7 @@
   "common": {
     "names": {
       "report": "report",
+      "file": "file",
       "partner": "partner",
       "user": "FR User"
     },
@@ -922,7 +923,7 @@
     "dropFilesHere": " Drop your files<br /> here or browse",
     "uploadReport": "Upload",
     "AddNewReport": "Add New Report",
-    "reportDownloadedSuccessfully": "Report downloaded successfully!",
+    "reportDownloadedSuccessfully": "File downloaded successfully!",
     "enterLoginDetails": "Please enter your login details to access the FR User panel.",
     "continue": "Continue",
     "reportId": "Report ID",

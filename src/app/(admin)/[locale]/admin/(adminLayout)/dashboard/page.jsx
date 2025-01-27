@@ -329,7 +329,7 @@ export default function Dashboard() {
         <ConfirmDeleteModal
           onClose={() => setReportId(null)}
           onConfirm={handleDelete}
-          message={commonTranslations("common.names.report")}
+          message={commonTranslations("common.names.file")}
         />
       </Modal>
     </div>

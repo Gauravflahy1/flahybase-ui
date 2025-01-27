@@ -45,7 +45,7 @@ export default function MyData({ type = 'list', refresh, searchTerm, onUploadCom
       const { data, message, meta } = await response;
 
       setMyDataList(data || []);
-      pageIndex != meta?.total && setPageSize(meta?.total);
+      setPageSize(meta?.total);
     } catch (e) {
       toast.error(e.message || `${t("error.catchError")}`)
     } finally {
@@ -261,7 +261,7 @@ export default function MyData({ type = 'list', refresh, searchTerm, onUploadCom
                             {filteredData.map((file, index) => (
                               <tr key={`report-table-${index}`}>
                                 <td className="image-name-mobile px-2 py-5 text-lg font-medium text-black whitespace-nowrap overflow-hidden text-ellipsis">
-                                  {file.file_name}fdsfsdfdsfdsfdsfdsfdsfdsfdsfdsfdsfdsfdsfdsfdsf
+                                  {file.file_name}
                                   <p className="md:hidden block font-normal text-sm">{formatToCustomDate(file.created_at) ?? "--"}</p>
                                 </td>
                                 <td className="px-2 py-5 text-lg font-medium text-black flex items-center gap-5">
@@ -335,7 +335,7 @@ export default function MyData({ type = 'list', refresh, searchTerm, onUploadCom
         <ConfirmDeleteModal
           onClose={() => setReportId(null)}
           onConfirm={handleDelete}
-          message={t("common.names.report")}
+          message={t("common.names.file")}
         />
       </Modal>
 

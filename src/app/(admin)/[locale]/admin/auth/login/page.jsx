@@ -14,7 +14,7 @@ import {
   setCookieInClient,
 } from "@/utils/functions/getCookieInClient";
 import { useTranslations } from "next-intl";
-import { adminRoutes } from "@/utils/routes";
+import { adminRoutes, publicRoutes } from "@/utils/routes";
 import { useAppContext } from "@/context";
 import { localstorageKeys } from "@/utils/constants";
 import FullScreenLoader from "@/components/shared/FullScreenLoader";
@@ -91,7 +91,7 @@ export default function LoginPage() {
   return (
     <div className='flex min-h-screen items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>
       <div className="rounded-xl md:px-8 px-4 py-10 w-[calc(100%-30px)] max-w-[487px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
-        <div className="flex flex-col items-center mb-6">
+        <div className="flex flex-col items-center mb-6 cursor-pointer" onClick={() => router.push(publicRoutes.baseRoute)}>
           <Image
             src="/images/flahybase-logo.svg"
             alt="Logo"
