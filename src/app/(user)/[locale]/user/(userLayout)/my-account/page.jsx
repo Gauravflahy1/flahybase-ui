@@ -145,7 +145,6 @@ export default function AccountSettings() {
       }
     },
   });
-console.log('formikProfile?.values?.email', formikProfile?.values)
   const checkIsEmailVerified = formikProfile?.values?.email && formikProfile?.values?.email?.length !== userData?.email?.length && formikProfile?.values?.email !== userData?.email 
 
   //for getting OTP to verify email
