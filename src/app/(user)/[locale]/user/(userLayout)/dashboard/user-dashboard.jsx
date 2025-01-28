@@ -106,10 +106,10 @@ const UserDashboard = () => {
                         />
                     </div>
                 </div>}
-                <div className='lg:w-[31%]  w-[100%] p-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]'>
+                <div className='lg:w-[31%]  w-[100%] rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]'>
                     <UploadReportDashboard onUploadComplete={handleUploadComplete} />
                 </div>
-                <div className='lg:w-[31%] w-[100%]  p-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]'>
+                <div className='lg:w-[31%] w-[100%]  rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]'>
                     <CaptureShot setImage={setImage} image={image} onUploadComplete={handleUploadComplete} />
                 </div>
             </div>

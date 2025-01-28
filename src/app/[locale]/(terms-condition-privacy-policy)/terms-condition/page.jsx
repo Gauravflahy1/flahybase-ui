@@ -28,6 +28,7 @@ const TermsAndConditions = ({ setIsTermsCondition }) => {
       return;
     }
     toast.success(response.message);
+    window.location.reload();
     setIsTermsCondition(false)
   }
 

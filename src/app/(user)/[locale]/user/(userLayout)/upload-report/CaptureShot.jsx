@@ -97,7 +97,7 @@ const CaptureShot = ({ setImage, image, onUploadComplete }) => {
             );
             return;
           }
-          formData.append("file", base64String);
+          formData.append("file", file);
           setLoading(true);
           await fetch(
             `${process.env.NEXT_PUBLIC_API_URL}${patientApiRoutes.uploadReport}`,
@@ -147,11 +147,11 @@ const CaptureShot = ({ setImage, image, onUploadComplete }) => {
   };
 
   return (
-    <div className="w-full p-[6px]">
+    <div className="w-full">
       {/* code for open webcam in popup */}
       {!isSmallDevice && (
         <div
-          className="w-full flex items-center gap-4 justify-center cursor-pointer"
+          className="w-full flex items-center gap-4 justify-center cursor-pointer px-6 py-7"
           onClick={() => setOpenCamera(true)}
         >
           <Image src="/images/captureCamera.svg" width={55} height={42} alt="Capture Report" />
@@ -168,7 +168,7 @@ const CaptureShot = ({ setImage, image, onUploadComplete }) => {
       {isSmallDevice && (
         <div style={{ textAlign: "center", padding: "9px" }}>
           <div
-            className="flex items-center gap-4 justify-center"
+            className="flex items-center gap-5 justify-center p-4"
             onClick={handleDivClick} // Trigger input click on div click
             style={{ cursor: "pointer" }} // Add cursor pointer for better UX
           >
@@ -181,7 +181,7 @@ const CaptureShot = ({ setImage, image, onUploadComplete }) => {
             {loading ? (
               "Loading..."
             ) : (
-              <p className="leading-[18px] text-smfont-medium">
+              <p className="leading-[18px] md:text-lg text-base font-medium">
                 <span
                   dangerouslySetInnerHTML={{
                     __html: t("patientModule.camera"),

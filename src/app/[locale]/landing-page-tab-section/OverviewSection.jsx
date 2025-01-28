@@ -38,7 +38,7 @@ const Overview = () => {
                         <Image
                             width={676}
                             height={474}
-                            className=''
+                            className='management-img'
                             src='/images/overeview-personalizing-clinical.svg'  
                             alt='Capturing The TME' 
                         />
