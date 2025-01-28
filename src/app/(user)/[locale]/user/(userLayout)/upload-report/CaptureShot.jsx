@@ -97,7 +97,7 @@ const CaptureShot = ({ setImage, image, onUploadComplete }) => {
             );
             return;
           }
-          formData.append("file", base64String);
+          formData.append("file", file);
           setLoading(true);
           await fetch(
             `${process.env.NEXT_PUBLIC_API_URL}${patientApiRoutes.uploadReport}`,
@@ -168,7 +168,7 @@ const CaptureShot = ({ setImage, image, onUploadComplete }) => {
       {isSmallDevice && (
         <div style={{ textAlign: "center", padding: "9px" }}>
           <div
-            className="flex items-center gap-5 justify-center"
+            className="flex items-center gap-5 justify-center p-4"
             onClick={handleDivClick} // Trigger input click on div click
             style={{ cursor: "pointer" }} // Add cursor pointer for better UX
           >
