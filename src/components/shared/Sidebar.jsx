@@ -31,7 +31,7 @@ export default function Sidebar({ menuOptions, className, setClassName }) {
       <span className="nav-logo-outer"> 
         <Link href={publicRoutes.baseRoute}>
           <Image
-            src="/images/flahybase-logo.svg"
+            src="/images/flahybaseIcon.png"
             alt="Logo"
             width={215}
             height={31}
