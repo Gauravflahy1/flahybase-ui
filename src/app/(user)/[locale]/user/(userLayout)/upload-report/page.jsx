@@ -100,7 +100,7 @@ export default function UploadReport() {
                   alt="Account Settings Icon"
                   width={55}
                   height={42}
-                  className="mr-2"
+                  className=""
                 />
                 {uploadFile?.name ? (
                   <p className="leading-[18px] text-sm text-primary font-medium">

@@ -953,7 +953,11 @@ input[type="date"] {
   .submit-button:hover {
     padding: 13px 13px;
   }
-
+  .management-img{
+    width: 384px;
+    height: 254px;
+    margin: 0 auto;
+  }
 }
 
 @media (max-width: 400px) {

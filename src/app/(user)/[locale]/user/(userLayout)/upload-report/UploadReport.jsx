@@ -89,7 +89,7 @@ export default function UploadReportDashboard({ onUploadComplete }) {
   };
 
   return (
-    <div className="w-full p-[6px]">
+    <div className="w-full">
       <form className="flex gap-8 items-center flex-wrap sm:flex-nowrap">
         {/* Upload report by drag and drop */}
         <div
@@ -99,7 +99,7 @@ export default function UploadReportDashboard({ onUploadComplete }) {
         >
           <label
             htmlFor="dropzone-file"
-            className="flex items-center justify-center w-full cursor-pointer"
+            className="p-6 flex items-center justify-center w-full cursor-pointer"
           >
             <div className="flex items-center gap-4 justify-center">
               <Image
@@ -107,10 +107,10 @@ export default function UploadReportDashboard({ onUploadComplete }) {
                 alt="Account Settings Icon"
                 width={55}
                 height={42}
-                className="mr-2"
+                className=""
               />
               {uploadFile?.name ? (
-                <p className="leading-[18px] text-sm font-medium">
+                <p className="leading-[18px] md:text-lg text-base font-medium">
                   {loading ? `${t("patientModule.processingText")}` : uploadFile.name}
                 </p>
               ) : (
