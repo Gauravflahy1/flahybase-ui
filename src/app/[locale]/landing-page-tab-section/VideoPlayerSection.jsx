@@ -103,6 +103,7 @@ const VideoStepPlayer = () => {
                         />
                         <div className="overflow-hidden w-full lg:h-[438px] h-[301px]">
                             <video
+                                preload="auto"
                                 type='video/mp4'
                                 ref={videoRef}
                                 src={steps[currentStep].video}
