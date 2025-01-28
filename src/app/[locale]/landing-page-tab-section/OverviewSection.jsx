@@ -45,6 +45,13 @@ const Overview = () => {
                             src='/images/overeview-personalizing-clinical.svg'
                             alt='Capturing The TME'
                         />
+                        <Image
+                            width={676}
+                            height={474}
+                            className='management-img lg:hidden block'
+                            src='/images/overeview-personalizing-clinical.webp'  
+                            alt='Capturing The TME' 
+                        />
                     </div>
                     <div className='flex justify-between gap-2 lg:gap-8 flex-wrap lg:flex-nowrap py-5'>
                         <div className='bg-white rounded-lg flex-col gap-3 border border-[#E6EDF2] p-4 hover:shadow-lg'>
@@ -105,7 +112,7 @@ const Overview = () => {
                                     <Image
                                         width={30}
                                         height={30}
-                                        src='/images/tumor-associated-macrophages.svg'
+                                        src='/images/tumour-associated-macrophages.svg'
                                         alt={t('tumorMacrophagesAlt')}
                                     />
                                     <p className='text-[13px] font-medium text-left special-width'>{t('tumorMacrophages')}</p>

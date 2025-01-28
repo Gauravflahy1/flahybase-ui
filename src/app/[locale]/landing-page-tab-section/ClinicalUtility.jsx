@@ -112,7 +112,7 @@ const ClinicalUtility = () => {
                                     <Image
                                         width={50}
                                         height={50}
-                                        alt='flahy recovery tumors'
+                                        alt='flahy recovery tumours'
                                         src={cancerType.src}
                                         className=''
                                     />

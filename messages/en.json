@@ -77,8 +77,8 @@
     },
     "ClinicalUtility": {
       "leverageHeading": "Leverage the Power of Targeted RNA Sequencing To Digitize Relevant TME Biology & an AI Algorithm To Process It",
-      "specificity": "Mean Immune Subtype Sensitivity of ~78% across EI, MI, & SI Tumors.",
-      "sensitivity": "Mean Immune Subtype Specificity of ~88% across EI, MI, & SI Tumors.",
+      "specificity": "Mean Immune Subtype Sensitivity of ~78% across EI, MI, & SI Tumours.",
+      "sensitivity": "Mean Immune Subtype Specificity of ~88% across EI, MI, & SI Tumours.",
       "header": "Leverage The Power of Targeted RNA Sequencing To Digitize Relevant TME Biology & an AI Algorithm To Process It",
       "description1": "Focusing on the RNA is key to digitizing gene expression. RNA is the instruction set for protein synthesis.",
       "description2": "Targeting specific RNA Transcripts linked to the FlahyRecovery™ Gene Panel improves digitization robustness and use of FFPE.",
@@ -95,7 +95,7 @@
         },
         "moderate": {
           "label": "Moderate Immunity",
-          "content1": "The MI Tumour has moderate immune cell signaling and signaling transduction. The immune cells are not activated, there is reduced checkpoint expression versus EI Tumors.",
+          "content1": "The MI Tumour has moderate immune cell signaling and signaling transduction. The immune cells are not activated, there is reduced checkpoint expression versus EI Tumours.",
           "content2": "These Tumours have a better overall prognosis and survival than the SI Tumour.",
           "content3": "Given the inactive status of the immune cells, combination treatment procedures that include activation of T-Cells, followed by checkpoint inhibition may improve treatment outcome."
         },
@@ -106,7 +106,7 @@
           "content3": "Given the suppressed nature of the TME, it is beneficial to assess these Tumours as frequently and thoroughly as possible, for accurate response assessment and in-time clinical management changes. Combination therapies that targeted the immune-suppressive cells are likely to improve treatment outcomes."
         }
       },
-      "actionableResultsHeader": "FlahyRecovery™ Provides Actionable Results on The Following Tumors.",
+      "actionableResultsHeader": "FlahyRecovery™ Provides Actionable Results on The Following Tumours.",
       "testDescription": "Metrics of FlahyRecovery™",
       "understandHowWorksHeader": "Understand How FlahyRecovery™ Works In Detail",
       "assayPaperDescription": "The FlahyRecovery™ Immune Subtyping Assay Paper",
@@ -133,7 +133,7 @@
       "general": {
         "label": "GENERAL",
         "heading1": "How does FlahyRecovery™ inform clinical management?",
-        "content1": "FlahyRecovery™ is an immune subtyping assay for solid tumors that assess the Tumour microenvironment from the immunological standpoint. The subtype results are informative of how the Tumour is progressing in the body and if the immune system is responding to it. This informs clinical management.",
+        "content1": "FlahyRecovery™ is an immune subtyping assay for solid tumours that assess the Tumour microenvironment from the immunological standpoint. The subtype results are informative of how the Tumour is progressing in the body and if the immune system is responding to it. This informs clinical management.",
         "heading2": "What is needed for the FlahyRecovery™ test?",
         "content2": "The tissue sample/specimen in FFPE form. These are also known as tissue blocks.",
         "heading3": "How is FlahyRecovery™ different from a DNA sequencing-based test?",
