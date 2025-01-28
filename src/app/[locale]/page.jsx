@@ -58,7 +58,7 @@ const LandingPage = () => {
             <header className="header">
                 <div className='container flex flex-nowrap justify-between items-center'>
                     <div style={{ display: "flex", alignItems: "center" }} className="logo">
-                        <img src="/images/logo-icon.svg" width={61} height={50} alt="FlahyRecovery" />
+                        <img src="/images/logo-icon.svg" width={50} height={42} alt="FlahyRecovery" />
                         <p className='hidden lg:block'><b>FLAHY</b>RECOVERY™</p>
                     </div>
                     <ProfileMenuLandingPage onLogout={handleLogout} />
@@ -106,8 +106,8 @@ const LandingPage = () => {
                     <div className="container flex justify-between items-center">
                         <Link href={publicRoutes.baseRoute} className='xl:block hidden'>
                             <Image
-                                width={61}
-                                height={50}
+                                width={50}
+                                height={42}
                                 src='/images/logo-icon.svg'
                                 alt="flahyrecovery"
                             />

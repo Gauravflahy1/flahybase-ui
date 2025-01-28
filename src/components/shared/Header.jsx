@@ -102,9 +102,9 @@ export default function Header() {
                 src="/images/logo-icon.svg"
                 alt="FashyBase"
                 title="FashyBase"
-                width={61}
-                height={50}
-                className="w-[61px] sm:hidden"
+                width={50}
+                height={42}
+                className="w-[50px] sm:hidden"
               />
             </div>
           ) : null}
