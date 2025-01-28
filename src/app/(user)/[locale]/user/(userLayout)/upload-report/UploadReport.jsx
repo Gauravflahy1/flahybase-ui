@@ -99,7 +99,7 @@ export default function UploadReportDashboard({ onUploadComplete }) {
         >
           <label
             htmlFor="dropzone-file"
-            className="p-6 flex items-center justify-center w-full cursor-pointer"
+            className="px-6 py-7 flex items-center justify-center w-full cursor-pointer"
           >
             <div className="flex items-center gap-4 justify-center">
               <Image
