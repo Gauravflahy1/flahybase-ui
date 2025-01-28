@@ -92,7 +92,11 @@ export default function LoginPage() {
   return (
     <div className='flex min-h-screen items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>
       <div className="rounded-xl md:px-8 px-4 py-10 w-[calc(100%-30px)] max-w-[487px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
-        <Link href={publicRoutes.baseRoute} className="flex flex-col items-center mb-6 cursor-pointer">
+        <Link
+          href={publicRoutes.baseRoute}
+          aria-label="Navigate to Home"
+          className="flex flex-col items-center mb-6"
+        >
           <Image
             src="/images/flahybase-logo.svg"
             alt="Logo"
