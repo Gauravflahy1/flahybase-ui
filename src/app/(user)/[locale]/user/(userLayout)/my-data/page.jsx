@@ -90,7 +90,7 @@ export default function MyData({ type = 'list', refresh, searchTerm, onUploadCom
           // Convert the response to a Blob
           const blob = await res.blob();
           downloadBlob(blob, path.file_name);
-          toast.success(t("patientModule.reportDownloadedSuccessfully"));
+          toast.success(t("patientModule.fileDownloadedSuccessfully"));
         })
         .catch((err) => {
           console.log(err);

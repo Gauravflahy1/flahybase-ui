@@ -50,8 +50,9 @@ const fetchWrapper = async (url, options = {}) => {
     // Check if the response is ok (status code in the range 200-299)
     if (!response.ok) {
       const data = await response.json();
-      if (response.errors) {
+      if (data.status == 401) {
         toast.error(data.errors[0].message);
+        handleLogout();
         return;
       }
       // You can customize the error handling

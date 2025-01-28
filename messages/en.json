@@ -923,7 +923,8 @@
     "dropFilesHere": " Drop your files<br /> here or browse",
     "uploadReport": "Upload",
     "AddNewReport": "Add New Report",
-    "reportDownloadedSuccessfully": "File downloaded successfully!",
+    "reportDownloadedSuccessfully": "Report downloaded successfully!",
+    "fileDownloadedSuccessfully": "File downloaded successfully!",
     "enterLoginDetails": "Please enter your login details to access the FR User panel.",
     "continue": "Continue",
     "reportId": "Report ID",
@@ -998,7 +999,7 @@
       "latestReadyReports": "Latest Ready Reports",
       "pendingReports": "Pending Reports",
       "downloadReport": "Download Report",
-      "downloadingReport": "Downloading Report..",
+      "downloadingReport": "Downloading File..",
       "LATEST_READY_REPORTS": {
         "name": "Name",
         "sourceID": "Source ID",

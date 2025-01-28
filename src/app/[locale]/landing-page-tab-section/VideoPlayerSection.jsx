@@ -27,9 +27,7 @@ const VideoStepPlayer = () => {
         setIsVideoCompleted(true);
     };
 
-    const handleLabelClick = (index) => {
-                    setCurrentStep(index);
-    };
+    const handleLabelClick = (index) => setCurrentStep(index);
 
     const handleVideoTimeUpdate = () => {
         if (videoRef.current) {
@@ -105,6 +103,7 @@ const VideoStepPlayer = () => {
                         />
                         <div className="overflow-hidden w-full lg:h-[438px] h-[301px]">
                             <video
+                                type='video/mp4'
                                 ref={videoRef}
                                 src={steps[currentStep].video}
                                 autoPlay
