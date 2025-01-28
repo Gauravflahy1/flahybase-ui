@@ -78,9 +78,9 @@ export default function UserHeader() {
             src="/images/logo-icon.svg"
             alt="FashyBase"
             title="FashyBase"
-            width={61}
-            height={50}
-            className="w-[61px] sm:hidden cursor-pointer"
+            width={50}
+            height={42}
+            className="w-[50px] sm:hidden cursor-pointer"
           />
         </div>
 

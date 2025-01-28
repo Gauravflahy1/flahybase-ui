@@ -38,8 +38,15 @@ const Overview = () => {
                         <Image
                             width={676}
                             height={474}
-                            className='management-img'
+                            className='management-img hidden lg:block'
                             src='/images/overeview-personalizing-clinical.svg'  
+                            alt='Capturing The TME' 
+                        />
+                        <Image
+                            width={676}
+                            height={474}
+                            className='management-img lg:hidden block'
+                            src='/images/overeview-personalizing-clinical.webp'  
                             alt='Capturing The TME' 
                         />
                     </div>
@@ -102,7 +109,7 @@ const Overview = () => {
                                     <Image
                                         width={30}
                                         height={30}
-                                        src='/images/tumor-associated-macrophages.svg'
+                                        src='/images/tumour-associated-macrophages.svg'
                                         alt={t('tumorMacrophagesAlt')}
                                     />
                                     <p className='text-[13px] font-medium text-left special-width'>{t('tumorMacrophages')}</p>

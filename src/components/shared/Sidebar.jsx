@@ -40,9 +40,9 @@ export default function Sidebar({ menuOptions, className, setClassName }) {
           <Image
             src="/images/logo-icon.svg"
             alt="Logo"
-            width={61}
-            height={50}
-            className="logo-icon min-w-[61px]"
+            width={50}
+            height={40}
+            className="logo-icon min-w-[50px]"
           />
         </Link>
       </span>
