@@ -91,7 +91,7 @@ export default function AccountSettings() {
   const validationSchemaProfile = Yup.object({
     name: Yup.string().required(t("Profile.form.nameRequired")),
     phoneNumber: Yup.string().required(t("Profile.form.phoneRequired")),
-    email: Yup.string().email(t("Profile.form.emailError")).required(t("Profile.form.emailRequired")),
+    email: Yup.string().email(t("Profile.form.emailError")),
   });
 
   const formikProfile = useFormik({
@@ -145,8 +145,7 @@ export default function AccountSettings() {
       }
     },
   });
-
-  const checkIsEmailVerified = formikProfile?.values?.email?.length !== userData?.email?.length && formikProfile?.values?.email !== userData?.email
+  const checkIsEmailVerified = formikProfile?.values?.email && formikProfile?.values?.email?.length !== userData?.email?.length && formikProfile?.values?.email !== userData?.email 
 
   //for getting OTP to verify email
   const handleSendOtp = async () => {
@@ -253,6 +252,7 @@ export default function AccountSettings() {
                 label={formT("accountSettings.dateOfBirth")}
                 name="dob"
                 type="date"
+                className="text-start"
                 value={formikProfile.values.dob}
                 onChange={formikProfile.handleChange}
                 onBlur={formikProfile.handleBlur}

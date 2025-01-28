@@ -75,7 +75,7 @@ export default function OTPVerification() {
           setCookieInClient("user", JSON.stringify(response.user));
           setCookieInClient("user_type", "user");
           if (response?.message) {
-            toast.success(response.message);
+            toast.success(`${response.message} ${response?.otp  ?? ''}`);
           }
           router.replace(patientRoutes.dashboard);
         }
