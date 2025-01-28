@@ -11,15 +11,15 @@ const Overview = () => {
     document.addEventListener('scroll', () => {
         const scrollPosition = window.scrollY;
         const triggerPoint = 1200;
-      
+
         const childTwo = document.querySelector('.immune-state-cards div:nth-child(2)');
         const childThree = document.querySelector('.immune-state-cards div:nth-child(3)');
-      
+
         if (scrollPosition >= triggerPoint) {
-          childTwo.classList.add('animate-child');
-          childThree.classList.add('animate-child');
+            childTwo.classList.add('animate-child');
+            childThree.classList.add('animate-child');
         }
-      });
+    });
 
     const immuneStates = getOverviewImmuneStates(t);
     return (
@@ -28,8 +28,11 @@ const Overview = () => {
                 <div className='container flex flex-col gap-6 py-4 lg:pt-12 lg-pb-4'>
                     <div className='flex lg:justify-between md:justify-center items-center flex-wrap lg:flex-nowrap gap-5 lg:gap-10 xl:gap-32 '>
                         <div className='text-left max-w-[515px] lg:mx-0 md:mx-auto mx-0 w-full'>
-                            <h2 className='text-dark2 lg:text-35 lg:text-left md:text-center text-left text-25 font-medium leading-10 pb-2'>
+                            <h2 className='text-dark2 lg:text-35 lg:text-left md:text-center text-left text-25 leading-10 pb-2'>
                                 {t('title')}
+                                <span className='font-medium'>
+                                    {t('capturing')}
+                                </span>
                             </h2>
                             <p className='md:text-base text-sm text-[#425563]'>
                                 {t('description')}
@@ -38,9 +41,9 @@ const Overview = () => {
                         <Image
                             width={676}
                             height={474}
-                            className='management-img hidden lg:block'
-                            src='/images/overeview-personalizing-clinical.svg'  
-                            alt='Capturing The TME' 
+                            className='management-img'
+                            src='/images/overeview-personalizing-clinical.svg'
+                            alt='Capturing The TME'
                         />
                         <Image
                             width={676}

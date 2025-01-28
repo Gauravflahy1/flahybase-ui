@@ -91,7 +91,7 @@ export default function Header() {
               }}
             >
               <Image
-                src="/images/flahybase-logo.svg"
+                src="/images/flahybaseIcon.png"
                 alt="FashyBase"
                 title="FashyBase"
                 width={215}

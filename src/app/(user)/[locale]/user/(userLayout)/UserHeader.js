@@ -67,7 +67,7 @@ export default function UserHeader() {
       <header className="flex justify-between items-center bg-white px-5 py-3">
         <div onClick={handleRouting}>
           <Image
-            src="/images/flahybase-logo.svg"
+            src="/images/flahybaseIcon.png"
             alt="FashyBase"
             title="FashyBase"
             width={215}

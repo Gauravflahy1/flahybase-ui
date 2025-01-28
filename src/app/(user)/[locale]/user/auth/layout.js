@@ -15,9 +15,9 @@ export default function AuthLayout({ children }) {
       <div className="rounded-xl md:px-8 px-4 py-10 w-[calc(100%-30px)] max-w-[487px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
         <Link href={publicRoutes.baseRoute} className="text-center mb-6 cursor-pointer">
           <Image
-            width={345}
+            width={50}
             height={47}
-            src="/images/flahybase-logo.svg"
+            src="/images/flahybaseIcon.png"
             alt="Logo"
             className="m-auto"
           />

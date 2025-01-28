@@ -14,7 +14,7 @@ export const AppContextWrapper = ({ children }) => {
     useEffect(() => {
         AOS.init({
              duration: 800,
-             once: false,
+             once: true,
            })
      }, [])
 

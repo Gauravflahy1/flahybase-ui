@@ -116,10 +116,10 @@ export default function LoginPage() {
         {/* Logo */}
         <div className="flex flex-col items-center mb-6">
           <Image
-            src="/images/flahybase-logo.svg"
+            src="/images/flahybaseIcon.png"
             alt="Logo"
-            width={345}
-            height={48}
+            width={50}
+            height={40}
           />
         </div>
 
