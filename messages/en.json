@@ -38,7 +38,7 @@
     "overview": {
       "title": "Personalizing Clinical Management by Capturing The TME.",
       "description": "The FlahyRecovery™ test is built to address the difference in Tumour progression across individuals resulting from variations in their genetic profiles.",
-      "immuneStatesTitle": "Immune States of the TME",
+      "immuneStatesTitle": "Immune States of The TME",
       "immuneStates": {
         "elevated": {
           "label": "Elevated Immunity",
@@ -78,7 +78,7 @@
       "leverageHeading": "Leverage the Power of Targeted RNA Sequencing To Digitize Relevant TME Biology & an AI Algorithm To Process It",
       "specificity": "Mean Immune Subtype Sensitivity of ~78% across EI, MI, & SI Tumors.",
       "sensitivity": "Mean Immune Subtype Specificity of ~88% across EI, MI, & SI Tumors.",
-      "header": "Leverage the Power of Targeted RNA Sequencing To Digitize Relevant TME Biology & an AI Algorithm To Process It",
+      "header": "Leverage The Power of Targeted RNA Sequencing To Digitize Relevant TME Biology & an AI Algorithm To Process It",
       "description1": "Focusing on the RNA is key to digitizing gene expression. RNA is the instruction set for protein synthesis.",
       "description2": "Targeting specific RNA Transcripts linked to the FlahyRecovery™ Gene Panel improves digitization robustness and use of FFPE.",
       "clickHere": "Click Here",
@@ -105,7 +105,7 @@
           "content3": "Given the suppressed nature of the TME, it is beneficial to assess these Tumours as frequently and thoroughly as possible, for accurate response assessment and in-time clinical management changes. Combination therapies that targeted the immune-suppressive cells are likely to improve treatment outcomes."
         }
       },
-      "actionableResultsHeader": "FlahyRecovery™ Provides Actionable Results on The Following Solid tumors.",
+      "actionableResultsHeader": "FlahyRecovery™ Provides Actionable Results on The Following Tumors.",
       "testDescription": "Metrics of FlahyRecovery™",
       "understandHowWorksHeader": "Understand How FlahyRecovery™ Works In Detail",
       "assayPaperDescription": "The FlahyRecovery™ Immune Subtyping Assay Paper",
@@ -266,7 +266,7 @@
       },
       "errorMessage": "Please enter a valid email address.",
       "successMessage": "We will contact you soon!",
-      "copyRight": "{year} © Flahy Inc. All Rights Reserved",
+      "copyRight": "{year} © Flahy. All Rights Reserved.",
       "poweredBy": "Flahybase.com"
     }
   },
