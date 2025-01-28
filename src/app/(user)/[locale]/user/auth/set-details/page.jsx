@@ -55,8 +55,8 @@ export default function Signup() {
       ),
     email: Yup.string()
       .trim(),
-      // .email(t("adminAddNewPatient.validationMessages.invalid.email"))
-      // .required(t("adminAddNewPatient.validationMessages.required.email")),
+    // .email(t("adminAddNewPatient.validationMessages.invalid.email"))
+    // .required(t("adminAddNewPatient.validationMessages.required.email")),
     phoneNumber: Yup.string()
       .matches(
         /^\d{10}$/,
@@ -89,6 +89,8 @@ export default function Signup() {
       handleFormSubmit(values);
     },
   });
+
+  const isNewUser = getCookieInClient("is_new_user") ?? false
 
   // useEffect
   useEffect(() => {
@@ -386,7 +388,7 @@ export default function Signup() {
           </label>
         </div>
         <PrimaryButton type={"submit"}>
-          {loading ? <CircularProgressLoader /> : `${t("patientModule.continueProfile")}`}
+          {loading ? <CircularProgressLoader /> : `${isNewUser ? `${t("patientModule.createAccount")}` : `${t("patientModule.continueProfile")}`}`}
         </PrimaryButton>
       </form>{" "}
     </div>

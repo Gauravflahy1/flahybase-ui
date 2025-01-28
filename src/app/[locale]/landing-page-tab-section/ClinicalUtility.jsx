@@ -159,25 +159,20 @@ const ClinicalUtility = () => {
                             {t('understandHowWorksHeader')}
                         </h2>
                         <div className='flex lg:flex-nowrap flex-wrap lg:gap-24 gap-[25px] lg:mt-[25px] mt-[18px] lg:mb-[20px] items-stretch'>
-                            <div className='text-left text-lg flex flex-col justify-between'>
-                                <p className=' mb-4'>
-                                    {t('assayPaperDescription')}
-                                </p>
-                                <button className="register-button flex gap-[10px] w-fit !mt-0">
-                                    <span>
-                                        <Image width={22} height={20} src='/images/download-icon-new.svg' />
-                                    </span>
-                                    {t('comingSoon')}
-                                </button>
-                            </div>
+                            
                             <div className='text-left text-lg flex flex-col justify-between'>
                                 <p className='lg:whitespace-nowrap  mb-4'>
                                     {t('instructionsForUse')}
                                 </p>
                                 <button className="register-button flex gap-[10px] w-fit !mt-0">
-                                    <span>
-                                        <Image width={22} height={20} src='/images/download-icon-new.svg' />
-                                    </span>
+                                    {t('comingSoon')}
+                                </button>
+                            </div>
+                            <div className='text-left text-lg flex flex-col justify-between'>
+                                <p className=' mb-4'>
+                                    {t('assayPaperDescription')}
+                                </p>
+                                <button className="register-button flex gap-[10px] w-fit !mt-0">
                                     {t('comingSoon')}
                                 </button>
                             </div>

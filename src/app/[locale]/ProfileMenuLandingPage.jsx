@@ -9,8 +9,10 @@ import React, { useState, useRef, useEffect } from "react";
 import RestrictionForm from "./AccessRestricted";
 // import LanguageSelector from "@/components/shared/components/LanguageSelect";
 import fetchWrapper from "@/api/fetchWrapper";
+import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 
 export default function ProfileMenuLandingPage({ onLogout }) {
+  const [loading, setLoading] = useState(false);
   const loggedInUser = getCookieInClient("auth_token");
   const user = JSON.parse(getCookieInClient("user") || null);
   const t = useTranslations("Header");
@@ -27,6 +29,11 @@ export default function ProfileMenuLandingPage({ onLogout }) {
     setModalState((prev) => ({ ...prev, menuOpen: !prev.menuOpen }));
 
   const checkLocationSupport = () => {
+    if (loading) {
+      return
+    }
+    setLoading(true);
+
     fetch("https://ipinfo.io/json").then((response) => {
       if (response.ok) {
         response.json().then((data) => {
@@ -62,7 +69,7 @@ export default function ProfileMenuLandingPage({ onLogout }) {
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-    
+
   }, []);
 
   useEffect(() => {
@@ -80,7 +87,7 @@ export default function ProfileMenuLandingPage({ onLogout }) {
 
   const handleLogin = () => {
     document.cookie = "is_new_user=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
-    router.push(`${patientRoutes.login}`);
+    router.replace(patientRoutes.login);
   }
 
   return (
@@ -113,10 +120,10 @@ export default function ProfileMenuLandingPage({ onLogout }) {
         ) : (
           <div className='flex gap-2 sm:gap-4'>
             <button
-              className={`bg-[#2CAEA6] text-white font-semibold p-2 rounded-md hover:bg-[#868686] hover:text-white whitespace-nowrap w-full`}
+              className={`bg-[#2CAEA6] text-white font-semibold p-2 rounded-md hover:bg-[#868686] hover:text-white whitespace-nowrap w-full ${loading ? "cursor-not-allowed" : ""}`}
               onClick={checkLocationSupport}>
-              <span className="hidden md:inline">{t("createFlahyAccount")}</span>
-              <span className="md:hidden">{t("createAccount")}</span>
+              <span className="hidden md:inline">{loading ? <CircularProgressLoader color="black" /> : `${t("createFlahyAccount")}`}</span>
+              <span className="md:hidden">{loading ? <CircularProgressLoader color="black" /> : `${t("createAccount")}`}</span>
             </button>
             <button
               className={`bg-white text-[#2CAEA6] font-semibold p-2 rounded-md hover:bg-[#2CAEA6] hover:text-white w-full sm:w-[160px] border-2 border-[#2CAEA6] hover:border-[#2CAEA6] `}

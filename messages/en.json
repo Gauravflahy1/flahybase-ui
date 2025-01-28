@@ -36,7 +36,8 @@
       "sitemap": "Sitemap"
     },
     "overview": {
-      "title": "Personalizing Clinical Management by Capturing The TME.",
+      "title": "Personalizing Clinical Management by ",
+      "capturing": "Capturing The TME.",
       "description": "The FlahyRecovery™ test is built to address the difference in Tumour progression across individuals resulting from variations in their genetic profiles.",
       "immuneStatesTitle": "Immune States of The TME",
       "immuneStates": {
@@ -912,6 +913,7 @@
     "userData": "My Data",
     "selectFileType": "Select File Type",
     "continueProfile": "Continue Profile",
+    "createAccount": "Create Account",
     "download": "Download",
     "delete": "Delete",
     "clickToCapture": "Click to Capture",
