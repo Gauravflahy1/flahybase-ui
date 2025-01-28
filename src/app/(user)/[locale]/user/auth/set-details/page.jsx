@@ -1,7 +1,7 @@
 "use client";
 import "../auth.css";
 import React, { useEffect, useState } from "react";
-import Image from "next/image";
+import dayjs from "dayjs";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import { gender, localstorageKeys, userTypes } from "@/utils/constants";
 import { useRouter } from "next/navigation";
@@ -9,7 +9,6 @@ import {
   getCookieInClient,
   setCookieInClient,
 } from "@/utils/functions/getCookieInClient";
-import { isValidPhoneNumber } from "@/utils/functions/helperFunctions";
 import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { patientRoutes, publicRoutes } from "@/utils/routes";
@@ -55,9 +54,9 @@ export default function Signup() {
         t("adminAddNewPatient.validationMessages.invalid.lastName")
       ),
     email: Yup.string()
-      .trim()
-      .email(t("adminAddNewPatient.validationMessages.invalid.email"))
-      .required(t("adminAddNewPatient.validationMessages.required.email")),
+      .trim(),
+      // .email(t("adminAddNewPatient.validationMessages.invalid.email"))
+      // .required(t("adminAddNewPatient.validationMessages.required.email")),
     phoneNumber: Yup.string()
       .matches(
         /^\d{10}$/,
@@ -100,7 +99,7 @@ export default function Signup() {
         lastName: loggedInUser.last_name || "",
         email: loggedInUser.email || "",
         phoneNumber: loggedInUser.contact || "",
-        dob: loggedInUser.date_of_birth,
+        dob: (loggedInUser.date_of_birth && dayjs(loggedInUser.date_of_birth).format("YYYY-MM-DD")) || "",
         gender: loggedInUser.gender || "",
       });
     }

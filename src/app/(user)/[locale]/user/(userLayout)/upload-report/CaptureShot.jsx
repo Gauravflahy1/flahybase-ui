@@ -113,6 +113,10 @@ const CaptureShot = ({ setImage, image, onUploadComplete }) => {
           )
             .then(async (res) => {
               const result = await res.json();
+              if (result.errors) {
+                toast.error(result.errors[0].message);
+                return;
+              }
               if (result) {
                 toast.success(result.message);
               }
@@ -209,7 +213,8 @@ const CaptureShot = ({ setImage, image, onUploadComplete }) => {
           className="flex justify-end mb-2 cursor-pointer"
           onClick={() => {
             setImage("")
-            setOpenCamera((prev) => !prev)}}
+            setOpenCamera((prev) => !prev)
+          }}
         >
           <svg
             width="25"

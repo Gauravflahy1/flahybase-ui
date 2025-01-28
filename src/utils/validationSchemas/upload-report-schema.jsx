@@ -17,8 +17,8 @@ export const createPersonalInfoValidationSchema = (t) => Yup.object({
     .max(50)
     .matches(noSpacesRegex, t("validation.invalid.middleName")),
   email: Yup.string()
-    .email(t("validation.email.invalid"))
-    .required(t("validation.email.required")),
+    .email(t("validation.email.invalid")),
+    // .required(t("validation.email.required")),
   gender: Yup.string().required(t("validation.gender")),
   cancerId: Yup.string().required(t("validation.cancerId")),
   date_of_birth: Yup.date()

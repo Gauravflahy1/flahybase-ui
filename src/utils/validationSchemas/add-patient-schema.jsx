@@ -10,10 +10,10 @@ export const addPatientValidationSchema = (t) => Yup.object({
     last_name: Yup.string()
       .matches(noSpacesRegex, t("validationMessages.invalid.lastName")),
     email: Yup.string()
-      .trim()
-      .transform((value) => value && value.toLowerCase())
-      .email(t("validationMessages.invalid.email"))
-      .required(t("validationMessages.required.email")),
+      .trim(),
+      // .transform((value) => value && value.toLowerCase())
+      // .email(t("validationMessages.invalid.email"))
+      // .required(t("validationMessages.required.email")),
     contact: Yup.string()
       .matches(/^\d{10}$/, t("validationMessages.invalid.phone"))
       .required(t("validationMessages.required.phone")),
