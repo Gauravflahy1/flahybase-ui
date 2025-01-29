@@ -12,7 +12,7 @@
       "registerInterest": "Register Interest"
     },
     "restrictionForm": {
-      "message": "Apologies, we are unable to allow you access to our Flahy FlahyRecovery™ Platform, as we currently do not offer services in your jurisdiction. Please drop your email address here, and we will notify you as soon as we begin operations in your jurisdiction.",
+      "message": "Apologies, we are unable to allow you access to our Flahy User Application, as we currently do not offer services in your jurisdiction. Please drop your email addresses here, and we will notify you as soon as we begin operations in your jurisdiction.",
       "thankYou": "Thank You!",
       "emailPlaceholder": "Enter Your Email",
       "emailError": "Invalid email format",
@@ -779,7 +779,7 @@
       },
       "contact": {
         "valid": "Enter valid Phone No.",
-        "required": "Phone No. is requried"
+        "required": "Phone No. is required"
       },
       "files": {
         "required": "File is required",
