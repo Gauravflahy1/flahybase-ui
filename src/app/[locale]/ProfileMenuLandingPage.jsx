@@ -127,8 +127,8 @@ export default function ProfileMenuLandingPage({ onLogout }) {
             <button
               className={`bg-[#2CAEA6] text-white font-semibold p-2 rounded-md hover:bg-[#868686] hover:text-white whitespace-nowrap w-full ${loading ? "cursor-not-allowed" : ""}`}
               onClick={checkLocationSupport}>
-              <span className="hidden md:inline">{loading ? <CircularProgressLoader color="black" /> : `${t("createFlahyAccount")}`}</span>
-              <span className="md:hidden">{loading ? <CircularProgressLoader color="black" /> : `${t("createAccount")}`}</span>
+              <span className="hidden md:inline">{loading ? <CircularProgressLoader color="white" /> : `${t("createFlahyAccount")}`}</span>
+              <span className="md:hidden">{loading ? <CircularProgressLoader color="white" /> : `${t("createAccount")}`}</span>
             </button>
             <button
               className={`bg-white text-[#2CAEA6] font-semibold p-2 rounded-md hover:bg-[#2CAEA6] hover:text-white w-full sm:w-[160px] border-2 border-[#2CAEA6] hover:border-[#2CAEA6] `}
