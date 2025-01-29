@@ -12,12 +12,9 @@ import Tabs from '@/components/shared/components/Tabs';
 import { footerItems, landingPageTabs } from './landing-page-tab-section/data';
 import { publicRoutes } from '@/utils/routes';
 import CircularProgressLoader from '@/ui/loaders/CircularProgress';
-import Aos from 'aos';
 
 const LandingPage = () => {
     const [isClient, setIsClient] = useState(false)
-    
-    Aos.init();
 
     useEffect(() => {
         setIsClient(true)
