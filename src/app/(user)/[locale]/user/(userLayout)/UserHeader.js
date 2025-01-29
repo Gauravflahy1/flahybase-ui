@@ -75,7 +75,7 @@ export default function UserHeader() {
             className="w-[115px] sm:w-[60px] hidden sm:block cursor-pointer"
           />
           <Image
-            src="/images/logo-icon.svg"
+            src="/images/flahybaseIcon.png"
             alt="FashyBase"
             title="FashyBase"
             width={50}
