@@ -33,7 +33,7 @@ export default function Sidebar({ menuOptions, className, setClassName }) {
           <Image
             src="/images/flahybaseIcon.png"
             alt="Logo"
-            width={215}
+            width={50}
             height={31}
             className="logo-full"
           />
