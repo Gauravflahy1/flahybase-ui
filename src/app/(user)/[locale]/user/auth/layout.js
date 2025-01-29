@@ -13,18 +13,18 @@ export default function AuthLayout({ children }) {
   return (
     <div className='flex min-h-screen h-auto items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>
       <div className="rounded-xl md:px-8 px-4 py-10 w-[calc(100%-30px)] max-w-[487px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
-        <Link href={publicRoutes.baseRoute} className="text-center mb-6 cursor-pointer">
+        <Link href={publicRoutes.baseRoute} className="text-center mb-6 cursor-pointer flex items-center justify-center gap-2">
           <Image
             width={50}
             height={47}
             src="/images/flahybaseIcon.png"
             alt="Logo"
-            className="m-auto"
           />
+          <p ><b>FLAHY</b>RECOVERY™</p>
         </Link>
-       {checkLoginScreen && <h2 className="text-2xl font-semibold display-style my-2 ">
-          {t("adminAddNewPatient.welCome")}
-        </h2>}
+        {checkLoginScreen && <h2 className="text-2xl font-semibold display-style my-2 ">
+            {t("adminAddNewPatient.welCome")}
+          </h2>}
         {children}
       </div>
     </div>
