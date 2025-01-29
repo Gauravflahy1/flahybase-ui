@@ -39,7 +39,12 @@ export default function ProfileMenuLandingPage({ onLogout }) {
         response.json().then((data) => {
           const checkLocationUrl = `/get-location/${data.ip}`;
           fetchWrapper(checkLocationUrl)
-            .then(() => {
+            .then((response) => {
+              if (response.status == 404) {
+                setModalState((prev) => ({ ...prev, restrictedOpen: true }));
+                setLoading(false)
+                return
+              }
               handleCreateAccount();
             })
             .catch(() => {

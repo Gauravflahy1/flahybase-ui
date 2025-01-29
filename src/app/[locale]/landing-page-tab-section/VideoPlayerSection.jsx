@@ -6,10 +6,10 @@ const VideoStepPlayer = () => {
     const [isSmallDevice] = useDeviceType();
     const t = useTranslations("landingPage");
     const steps = [
-        { id: 1, label: `${t("videoSteps.steps1.label")}`, video: "/videos/flayrecovery-step1.mp4", description: `${t("videoSteps.steps1.description")}` },
-        { id: 2, label: `${t("videoSteps.steps2.label")}`, video: "/videos/flayrecovery-step2.mp4", description: `${t("videoSteps.steps2.description")}` },
-        { id: 3, label: `${t("videoSteps.steps3.label")}`, video: "/videos/flayrecovery-step3.mp4", description: `${t("videoSteps.steps3.description")}` },
-        { id: 4, label: `${t("videoSteps.steps4.label")}`, video: "/videos/flayrecovery-step4.mp4", description: `${t("videoSteps.steps4.description")}` },
+        { id: 1, label: `${t("videoSteps.steps1.label")}`, video: "/videos/flayrecovery-step1.m4v", description: `${t("videoSteps.steps1.description")}` },
+        { id: 2, label: `${t("videoSteps.steps2.label")}`, video: "/videos/flayrecovery-step2.m4v", description: `${t("videoSteps.steps2.description")}` },
+        { id: 3, label: `${t("videoSteps.steps3.label")}`, video: "/videos/flayrecovery-step3.m4v", description: `${t("videoSteps.steps3.description")}` },
+        { id: 4, label: `${t("videoSteps.steps4.label")}`, video: "/videos/flayrecovery-step4.m4v", description: `${t("videoSteps.steps4.description")}` },
     ];
 
     const [currentStep, setCurrentStep] = useState(0);
@@ -103,8 +103,6 @@ const VideoStepPlayer = () => {
                         />
                         <div className="overflow-hidden w-full lg:h-[438px] h-[301px]">
                             <video
-                                preload="none"
-                                type='video/mp4'
                                 ref={videoRef}
                                 src={steps[currentStep].video}
                                 autoPlay

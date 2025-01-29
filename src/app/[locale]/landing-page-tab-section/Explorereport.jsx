@@ -11,9 +11,7 @@ const ExploreReport = () => {
                     {t("exploreReport.heading")}
                 </h2>
                 <div className="grid lg:grid-cols-2 grid-cols-1 lg:gap-y-8 gap-y-6">
-                    <div
-                        className=""
-                    >
+                    <div>
                         <Image
                             width={676}
                             height={100}

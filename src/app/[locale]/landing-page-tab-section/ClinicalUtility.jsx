@@ -11,7 +11,7 @@ const ClinicalUtility = () => {
         t('specificity'),
         t('sensitivity')
     ];
-    const openPdf = () => window.open("/pdf/Panel.pdf", "_blank");
+    const openPdf = () => window.open("/pdf/FlahyRecovery™1275GenePanel.pdf", "_blank");
 
     const cancerTypes = [
         { name: t('cancerTypes.breastCancer'), src: "/images/breast-cancer.svg" },

@@ -1,8 +1,8 @@
 'use client'
 
+import 'aos/dist/aos.css';
 const { createContext, useState, useContext, useEffect } = require("react");
 import AOS from 'aos';
-import 'aos/dist/aos.css';
 const AppContext = createContext();
 
 export const AppContextWrapper = ({ children }) => {
@@ -12,11 +12,21 @@ export const AppContextWrapper = ({ children }) => {
         email: ''
     })
     useEffect(() => {
-        AOS.init({
-             duration: 800,
-             once: true,
-           })
-     }, [])
+        setTimeout(() => {
+            AOS.init({
+                duration: 800,
+                offset: 50,
+                easing: "ease-in-out",
+                once: true,
+                throttleDelay: 50,
+                debounceDelay: 50,
+            });
+
+            AOS.refresh();
+        }, 200);
+
+    }, []);
+
 
     // Load data from sessionStorage when the app initializes
     useEffect(() => {
