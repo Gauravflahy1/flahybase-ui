@@ -118,6 +118,7 @@ const CaptureShot = ({ setImage, image, onUploadComplete }) => {
                 return;
               }
               if (result) {
+                onUploadComplete()
                 toast.success(result.message);
               }
             })
