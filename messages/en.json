@@ -95,7 +95,7 @@
         },
         "moderate": {
           "label": "Moderate Immunity",
-          "content1": "The MI Tumour has moderate immune cell signaling and signaling transduction. The immune cells are not activated, there is reduced checkpoint expression versus EI Tumours.",
+          "content1": "The MI Tumour has moderate immune cell signaling and signaling transduction. The immune cells are not activated and there is reduced checkpoint expression versus EI Tumours.",
           "content2": "These Tumours have a better overall prognosis and survival than the SI Tumour.",
           "content3": "Given the inactive status of the immune cells, combination treatment procedures that include activation of T-Cells, followed by checkpoint inhibition may improve treatment outcome."
         },
@@ -103,7 +103,7 @@
           "label": "Suppressed Immunity",
           "content1": "The SI Tumour has suppressed immune cell signaling and signal transduction.",
           "content2": "The SI Tumours have a worse overall prognosis versus EI & MI Tumours.",
-          "content3": "Given the suppressed nature of the TME, it is beneficial to assess these Tumours as frequently and thoroughly as possible, for accurate response assessment and in-time clinical management changes. Combination therapies that targeted the immune-suppressive cells are likely to improve treatment outcomes."
+          "content3": "Given the suppressed nature of the TME, it is beneficial to assess these Tumours as frequently and thoroughly as possible, for accurate response assessment and in-time clinical management changes. Combination therapies that target the Immunosuppressive cells are likely to improve treatment outcomes."
         }
       },
       "actionableResultsHeader": "FlahyRecovery™ Provides Actionable Results on The Following Tumours.",
