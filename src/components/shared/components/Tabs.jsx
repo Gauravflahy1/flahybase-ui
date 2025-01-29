@@ -36,7 +36,7 @@ const Tabs = ({ tabs, isOrderText = false, scrollTo, scrollToTab }) => {
                                 </button>
                             ))}
                         </div>
-                        {isOrderText && <button onClick={scrollTo} className='bg-textPrimary text-lg text-white rounded-md px-3 py-2 hover:bg-[#868686]     lg:ml-0 ml-[15px]'>
+                        {isOrderText && <button onClick={scrollTo} className='bg-textPrimary text-lg text-white rounded-md px-3 py-2 hover:bg-[#868686] lg:ml-0 ml-[25px]'>
                             {t("orderTheTest")}
                         </button>}
                     </div>

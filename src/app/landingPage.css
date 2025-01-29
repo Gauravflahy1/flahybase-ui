@@ -462,6 +462,10 @@ input[type="date"] {
   background: #ffffff;
   width: 100%;
   min-width: 100%;
+  border: 1px solid #e4e9f4;
+  padding: 10px 12px;
+  border-radius: 0.25rem;
+  text-align: left;
 }
 
 @keyframes animName {
