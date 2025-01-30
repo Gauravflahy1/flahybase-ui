@@ -67,7 +67,8 @@ export default function UserHeader() {
       <header className="flex justify-between items-center bg-white px-5 py-3">
         <div onClick={handleRouting}>
           
-          <Image
+         <div className="flex items-center logo">
+         <Image
             src="/images/flahybaseIcon.png"
             alt="flahyrecovery"
             title="flahyrecovery"
@@ -75,6 +76,8 @@ export default function UserHeader() {
             height={30}
             className="w-[115px] sm:w-[60px] hidden sm:block cursor-pointer"
           />  
+          <p className='hidden lg:block'><b>FLAHY</b>RECOVERY™</p>
+         </div>
           <Image
             src="/images/flahybaseIcon.png"
             alt="flahyrecovery"
