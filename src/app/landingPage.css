@@ -95,7 +95,7 @@ body {
 .logo p {
   font-weight: 400;
   font-size: 22px;
-  line-height: 28px;
+  line-height: 42px;
 }
 
 /* Content Section */
@@ -663,6 +663,8 @@ input[type="date"] {
     border: 1px solid #e4e9f4;
     padding: 10px 12px;
     border-radius: 0.25rem;
+    min-width: 100%;
+    background-color: #fff;
     max-width: 455px !important;
     text-align: left !important;
   }
