@@ -48,7 +48,7 @@ export default function Sidebar({ menuOptions, className, setClassName }) {
             className="logo-icon min-w-[50px]"
           />
         </Link>
-      </d>
+      </div>
       <button
         onClick={() => handleClassName()}
         className="sidebar-collapse-btn"
