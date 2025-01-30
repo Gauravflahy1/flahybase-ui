@@ -41,6 +41,9 @@ input,
   padding: 0 0 17px 0;
   transition: all 0.35s ease-in-out;
 }
+.report-images img{ 
+  height: 100%;
+}
 
 .admin-sidebar .sidebar-collapse-btn {
   height: 32px;

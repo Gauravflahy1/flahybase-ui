@@ -27,7 +27,7 @@ export default function AllPatientsReport() {
   const reportColumnst = useTranslations("AdminDashboard.latestReportsColumns");
   const [searchTerm, setSearchTerm] = useState("");
   const initialFilter = JSON.stringify(getCurrentWeekDates());
-  const [selectedFilter, setSelectedFilter] = useState(initialFilter);
+  const [selectedFilter, setSelectedFilter] = useState("");
   const [reportFilter, setReportFilter] = useState("");
   const [isClient, setIsClient] = useState(false);
   const [data, setData] = useState([]);
@@ -55,10 +55,10 @@ export default function AllPatientsReport() {
 
   const fetchReports = useCallback(async () => {
     setLoading(true);
-    const { start, end } = JSON.parse(selectedFilter);
+    const { start, end } = selectedFilter ? JSON.parse(selectedFilter) : "";
     try {
       const response = await fetchWrapper(
-        `/api/report/report-list?page=${pageIndex}&limit=${pageSize}&search=${debouncedSearchTerm}&from=${start}&to=${end}${reportFilter.length > 0 ? `&filter=${reportFilter}` : ""}`
+        `/api/report/report-list?page=${pageIndex}&limit=${pageSize}${debouncedSearchTerm && `&search=${debouncedSearchTerm}`}${selectedFilter && `&from=${start}&to=${end}`}${reportFilter.length > 0 ? `&filter=${reportFilter}` : ""}`
       );
       const data = await response;
       setData(data?.data ?? []);
