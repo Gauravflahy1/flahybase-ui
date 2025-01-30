@@ -33,6 +33,14 @@ export const pageSizeOptions = [5, 10, 20];
 
 export const fileType = ['pdf', 'png', 'jpeg', 'jpg', 'dcm'];
 
+export const mimeTypes = {
+  png: "image/png",
+  jpeg: "image/jpeg",
+  jpg: "image/jpeg",
+  pdf: "application/pdf",
+  dcm: "application/dicom",
+};
+
 export const imageMaxSize = 15;
 
 export const loginType = {
@@ -96,7 +104,7 @@ export const gender = [
   { label: "Non-binary", value: "other" },
 ];
 
-export const countries =(t) => [
+export const countries = (t) => [
   { label: t("common.selectText"), value: "" },
   { label: "India", value: "INDIA" },
   { label: "United States", value: "USA" },
@@ -170,10 +178,10 @@ export const getFirstLetter = (name) => {
 export const handleInputChange = (e, maxLength, regex = null) => {
   let value = e.target.value;
   if (regex) {
-      value = value.replace(regex, '');
+    value = value.replace(regex, '');
   }
   if (maxLength) {
-      value = value.slice(0, maxLength);
+    value = value.slice(0, maxLength);
   }
   e.target.value = value;
 };

@@ -12,7 +12,7 @@ export const landingPageTabs =(t)=> [
 ];
 
 export const footerItems = (t) => [
-    { label: t('footerLinks.aboutUs'), link: publicRoutes.baseRoute },
+    { label: t('footerLinks.aboutUs'), link: 'https://www.flahybase.com' },
     { label: t('footerLinks.privacyPolicy'), link: publicRoutes.privacy },
     { label: t('footerLinks.termsConditions'), link: publicRoutes.terms },
     { label: t('footerLinks.sitemap'), link: publicRoutes.sitemap }
