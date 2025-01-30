@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import TableComponent from "@/utils/Table"; // Update with the correct path
+import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
 import { getCurrentWeekDates, weekFilterData } from "@/utils/constants";
@@ -28,7 +28,7 @@ export default function PatientsList() {
   );
   const [searchTerm, setSearchTerm] = useState("");
   const initialFilter = JSON.stringify(getCurrentWeekDates());
-  const [selectedFilter, setSelectedFilter] = useState(initialFilter);
+  const [selectedFilter, setSelectedFilter] = useState("");
   const [isClient, setIsClient] = useState(false);
   const [data, setData] = useState([]);
   const [pageSize, setPageSize] = useState(10);
@@ -52,10 +52,10 @@ export default function PatientsList() {
 
   const fetchPartners = useCallback(async () => {
     setLoading(true);
-    const { start, end } = JSON.parse(selectedFilter);
+    const { start, end } =selectedFilter ?  JSON.parse(selectedFilter) : "";
     try {
       const response = await fetchWrapper(
-        `${adminApiRoutes.allPartners}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}`
+        `${adminApiRoutes.allPartners}?page=${pageIndex}&limit=${pageSize}${debouncedSearchTerm && `&search=${debouncedSearchTerm}`}${selectedFilter && `&from=${start}&to=${end}`}`
       );
       const data = await response;
       setData(data?.data ?? []);
@@ -65,7 +65,7 @@ export default function PatientsList() {
     } finally {
       setLoading(false);
     }
-  }, [pageIndex, pageSize, debouncedSearchTerm, selectedFilter]);
+  }, [pageIndex, pageSize, debouncedSearchTerm, selectedFilter, responseTranslation]);
 
   useEffect(() => {
     fetchPartners();
@@ -76,9 +76,7 @@ export default function PatientsList() {
       await fetchWrapper(`${adminApiRoutes.deletePartner}${partnerId}`, {
         method: "DELETE",
       });
-      toast.success(
-        `${responseTranslation("success.deleted", { name: "Partner" })}`
-      );
+      toast.success(response.message);
       setPartnerId(null);
       if (data.length === 1 && pageIndex > 1) {
         setPageIndex((prev) => prev - 1);
@@ -149,17 +147,17 @@ export default function PatientsList() {
   const handleNewPartner = () => router.push(adminRoutes.addPartner);
 
   return (
-    <div className="h-screen bg-gray-100 p-4">
+    <div className="h-screen bg-[#EDEEF1] p-4">
       <div className="bg-white flex flex-wrap justify-between items-center mb-4 p-2 gap-2 sm:p-7 rounded-[10px]">
         <h1 className="text-xl font-bold text-black">{t("heading")}</h1>
         <div>
           <button
-            className="bg-primary text-white flex items-center justify-center gap-1 px-4 py-[10px] font-semibold whitespace-nowrap w-full text-sm text-white rounded-md hover:bg-darkGreen"
+            className="bg-primary text-white flex items-center justify-center gap-1 px-4 py-[10px] font-semibold whitespace-nowrap w-full text-sm rounded-md hover:bg-[#868686]"
             onClick={handleNewPartner}
           >
             <Image
-              alt="FashyBase"
-              title="FashyBase"
+              alt="flahyrecovery"
+              title="flahyrecovery"
               width="13"
               height="13"
               src="/images/plus.svg"
@@ -171,21 +169,21 @@ export default function PatientsList() {
       <div className="bg-white rounded-[10px] p-4">
         {isClient && (
           <div className="flex flex-wrap gap-4 items-center bg-white mb-4 text-black justify-between">
-             <div className="flex flex-wrap sm:flex-nowrap gap-2">
-             <FilterIcon />
-             <SelectFilter
-              options={weeklyFilterDropDownData}
-              selectedValue={selectedFilter}
-              onChange={(value) => {
-                setPageIndex(1);
-                setSelectedFilter(value);
-              }}
+            <div className="flex flex-wrap sm:flex-nowrap gap-2">
+              <FilterIcon />
+              <SelectFilter
+                options={weeklyFilterDropDownData}
+                selectedValue={selectedFilter}
+                onChange={(value) => {
+                  setPageIndex(1);
+                  setSelectedFilter(value);
+                }}
               />
             </div>
             <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
               <Image
                 src="/images/search.svg"
-                alt="search-icon"
+                alt="Search Partner"
                 width={16}
                 height={16}
               />
@@ -220,7 +218,7 @@ export default function PatientsList() {
         <ConfirmDeleteModal
           onClose={() => setPartnerId(null)}
           onConfirm={handleDelete}
-          message="partner"
+          message={selectT("common.names.partner")}
         />
       </Modal>
     </div>

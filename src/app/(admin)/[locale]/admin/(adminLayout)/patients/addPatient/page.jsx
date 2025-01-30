@@ -14,12 +14,16 @@ import { adminApiRoutes } from "@/api/apiRoutes";
 import { adminRoutes } from "@/utils/routes";
 import { isValidNumber, noSpacesRegex } from "@/utils/regex";
 import InputField from "@/ui/form/InputField";
+import { toLowerCase } from "@/utils";
+import { addPatientValidationSchema } from "@/utils/validationSchemas/add-patient-schema";
+import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 const AddNewPatient = () => {
   const t = useTranslations("adminAddNewPatient");
   const responseTranslation = useTranslations("responses");
   const router = useRouter();
   const [roles, setRoles] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
+  const validationSchema = addPatientValidationSchema(t)
 
   useEffect(() => {
     getRoles();
@@ -35,33 +39,12 @@ const AddNewPatient = () => {
     }
   };
 
-  const validationSchema = Yup.object({
-    first_name: Yup.string()
-      .max(50, t("validationMessages.max.firstName"))
-      .matches(noSpacesRegex, t("validationMessages.invalid.firstName"))
-      .required(t("validationMessages.required.firstName")),
-    last_name: Yup.string()
-      .matches(noSpacesRegex, t("validationMessages.invalid.lastName"))
-      .required(t("validationMessages.required.lastName")),
-    email: Yup.string()
-      .trim()
-      .email(t("validationMessages.invalid.email"))
-      .required(t("validationMessages.required.email")),
-    contact: Yup.string()
-      .matches(/^\d{10}$/, t("validationMessages.invalid.phone"))
-      .required(t("validationMessages.required.phone")),
-    date_of_birth: Yup.date()
-      .max(new Date(), "Please select valid date")
-      .required(t("validationMessages.required.dob")),
-    gender: Yup.string().required(t("validationMessages.required.gender")),
-  });
-
   const addPatient = async (values) => {
     setIsLoading(true);
     const roleId = roles.filter((role) => {
       return role.name == userTypes.admin;
     })[0]?.id;
-    const payload = { ...values, role_id: roleId };
+    const payload = { ...values, role_id: roleId , email: toLowerCase(values.email)};
 
     try {
       const data = await fetchWrapper(adminApiRoutes.createPatient, {
@@ -101,21 +84,8 @@ const AddNewPatient = () => {
   });
 
   return (
-    <div className="min-h-[calc(100vh-77px)] mx-auto p-4 bg-gray-100 rounded-lg">
-      <div className="flex items-center gap-2 text-black bg-white mb-4 p-6 rounded">
-        <button
-          onClick={() => router.back(-1)}
-        >
-          <Image
-            className="cursor-pointer"
-            src="/images/back-arrow.svg"
-            alt="back-arrow"
-            width={40}
-            height={40}
-          />
-        </button>
-        <div className="text-xl font-bold text-black">{t("title")}</div>
-      </div>
+    <div className="min-h-[calc(100vh-77px)] mx-auto p-4 bg-[#EDEEF1] rounded-lg">
+      <HeaderWithBackButton heading={t("title")}/>
       <form
         onSubmit={formik.handleSubmit}
         className="bg-white p-4 rounded min-h-[calc(100vh-213px)]"
@@ -278,7 +248,7 @@ const AddNewPatient = () => {
               <option value="">{t("form.genderOptions.default")}</option>
               {gender.map((option) => (
                 <option key={option.value} value={option.value}>
-                  {t(`form.genderOptions.${option.label.toLowerCase()}`)}
+                  {t(`form.genderOptions.${option.value.toLowerCase()}`)}
                 </option>
               ))}
             </select>

@@ -1,4 +1,9 @@
 
+export const contactEmail = process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL || "contact@flahyrecovery.com";
+export const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://flahyrecovery.com";
+export const name = process.env.NEXT_PUBLIC_APP_OFFICER_NAME || "Jagjit Singh";
+export const address = process.env.NEXT_PUBLIC_APP_OFFICER_ADDRESS || "G03, Plot 3, Sector 26, Madhya Marg,  Chandigarh, India, 160101.";
+
 export const languages = [
   { code: "en", name: "English" },
   { code: "hi", name: "हिंदी" },
@@ -14,6 +19,8 @@ export const languages = [
   { code: "ml", name: "മലയാളം" },
 ];
 
+export const countryCodeIndia = "+91"
+
 export const defaultLocale = "en"
 
 export const locales = ['en', 'hi', 'bn', 'mr', 'ta', 'te', 'gu', 'ur', 'pa', 'kn', 'or', 'ml']
@@ -25,6 +32,14 @@ export const activeFilterType = {
 export const pageSizeOptions = [5, 10, 20];
 
 export const fileType = ['pdf', 'png', 'jpeg', 'jpg', 'dcm'];
+
+export const mimeTypes = {
+  png: "image/png",
+  jpeg: "image/jpeg",
+  jpg: "image/jpeg",
+  pdf: "application/pdf",
+  dcm: "application/dicom",
+};
 
 export const imageMaxSize = 15;
 
@@ -52,6 +67,10 @@ export const localstorageKeys = {
 
 export const weekFilterData = (t) => {
   return [
+    {
+      label: t("AdminPatients.selectOptions.all"),
+      value: "",
+    },
     {
       label: t("AdminPatients.selectOptions.currentWeek"),
       value: JSON.stringify(getCurrentWeekDates()),
@@ -86,7 +105,14 @@ export const filterReport = (t) => {
 export const gender = [
   { label: "Male", value: "male" },
   { label: "Female", value: "female" },
-  { label: "Other", value: "other" },
+  { label: "Non-binary", value: "other" },
+];
+
+export const countries = (t) => [
+  { label: t("common.selectText"), value: "" },
+  { label: "India", value: "INDIA" },
+  { label: "United States", value: "USA" },
+  { label: "Canada", value: "CANADA" },
 ];
 
 export const activeTabs = {
@@ -150,4 +176,16 @@ export const getFirstLetter = (name) => {
     return name.trim().charAt(0).toUpperCase();
   }
   return ""; // Return an empty string if the input is invalid
+};
+
+// max length handle change
+export const handleInputChange = (e, maxLength, regex = null) => {
+  let value = e.target.value;
+  if (regex) {
+    value = value.replace(regex, '');
+  }
+  if (maxLength) {
+    value = value.slice(0, maxLength);
+  }
+  e.target.value = value;
 };

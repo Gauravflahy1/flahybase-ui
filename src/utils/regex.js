@@ -13,4 +13,6 @@ export const addSpacesToText = (text, chunkSize = 4) => {
     return matched ? matched.join(' ') : '';
 };
 
+export const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
 export const otpRegex = /^[0-9]{6}$/

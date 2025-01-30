@@ -7,15 +7,14 @@ import { imageMaxSize, localstorageKeys } from "@/utils/constants";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { useCallback, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { toast } from "react-toastify";
 import Webcam from "react-webcam";
 
-const CaptureShot = ({ setImage, image }) => {
+const CaptureShot = ({ setImage, image, onUploadComplete }) => {
   const t = useTranslations();
   const [isSmallDevice] = useDeviceType();
   const FACING_MODE_USER = "user";
-  const FACING_MODE_ENVIRONMENT = "environment";
   const videoConstraints = {
     facingMode: FACING_MODE_USER,
   };
@@ -53,8 +52,14 @@ const CaptureShot = ({ setImage, image }) => {
       )
         .then(async (res) => {
           const result = await res.json();
+          if (result.errors) {
+            toast.error(result.message);
+            return
+          }
           if (result) {
+            onUploadComplete();
             setOpenCamera((prev) => !prev);
+            setImage("");
             toast.success(result.message);
           }
         })
@@ -92,7 +97,7 @@ const CaptureShot = ({ setImage, image }) => {
             );
             return;
           }
-          formData.append("file", base64String);
+          formData.append("file", file);
           setLoading(true);
           await fetch(
             `${process.env.NEXT_PUBLIC_API_URL}${patientApiRoutes.uploadReport}`,
@@ -108,7 +113,12 @@ const CaptureShot = ({ setImage, image }) => {
           )
             .then(async (res) => {
               const result = await res.json();
+              if (result.errors) {
+                toast.error(result.errors[0].message);
+                return;
+              }
               if (result) {
+                onUploadComplete()
                 toast.success(result.message);
               }
             })
@@ -138,19 +148,18 @@ const CaptureShot = ({ setImage, image }) => {
   };
 
   return (
-    <div className="webcam-border-wrapper">
+    <div className="w-full">
       {/* code for open webcam in popup */}
       {!isSmallDevice && (
         <div
-          className="flex items-center gap-4 justify-center"
+          className="w-full flex items-center gap-4 justify-center cursor-pointer px-6 py-7"
           onClick={() => setOpenCamera(true)}
         >
-          <Image src="/images/captureCamera.svg" width={55} height={42} />
-
-          <p className="leading-[18px] text-sm text-primary font-medium">
+          <Image src="/images/captureCamera.svg" width={55} height={42} alt="Capture Report" />
+          <p className="leading-[18px] md:text-lg text-base font-medium">
             <span
               dangerouslySetInnerHTML={{
-                __html: t("patientModule.openCameraToClick"),
+                __html: t("patientModule.camera"),
               }}
             />
           </p>
@@ -158,9 +167,9 @@ const CaptureShot = ({ setImage, image }) => {
       )}
 
       {isSmallDevice && (
-        <div style={{ textAlign: "center", padding: "20px" }}>
+        <div style={{ textAlign: "center", padding: "9px" }}>
           <div
-            className="flex items-center gap-4 justify-center"
+            className="flex items-center gap-5 justify-center p-4"
             onClick={handleDivClick} // Trigger input click on div click
             style={{ cursor: "pointer" }} // Add cursor pointer for better UX
           >
@@ -173,10 +182,10 @@ const CaptureShot = ({ setImage, image }) => {
             {loading ? (
               "Loading..."
             ) : (
-              <p className="leading-[18px] text-sm text-primary font-medium">
+              <p className="leading-[18px] md:text-lg text-base font-medium">
                 <span
                   dangerouslySetInnerHTML={{
-                    __html: t("patientModule.openCameraToClick"),
+                    __html: t("patientModule.camera"),
                   }}
                 />
               </p>
@@ -202,8 +211,11 @@ const CaptureShot = ({ setImage, image }) => {
         }}
       >
         <span
-          className="flex justify-end mb-2"
-          onClick={() => setOpenCamera((prev) => !prev)}
+          className="flex justify-end mb-2 cursor-pointer"
+          onClick={() => {
+            setImage("")
+            setOpenCamera((prev) => !prev)
+          }}
         >
           <svg
             width="25"
@@ -282,7 +294,7 @@ const CaptureShot = ({ setImage, image }) => {
                       }
                     }}
                   >
-                    <div className="flex gap-2 align-middle justify-center mt-2 hover:bg-white border border-primary text-white bg-primary hover:text-primary rounded-md text-lg text-center font-semibold py-3">
+                    <div className="flex gap-2 cursor-pointer align-middle justify-center mt-2 hover:bg-white border border-primary text-white bg-primary hover:text-primary rounded-md text-lg text-center font-semibold py-3">
                       {" "}
                       {t("patientModule.clickToCapture")}
                     </div>
@@ -295,7 +307,7 @@ const CaptureShot = ({ setImage, image }) => {
         {image && (
           <div
             onClick={handleUpload}
-            className="flex gap-2 align-middle justify-center mt-2 hover:bg-white border border-primary text-white bg-primary hover:text-primary rounded-md text-lg text-center font-semibold py-3"
+            className="flex gap-2 cursor-pointer align-middle justify-center mt-2 hover:bg-white border border-primary text-white bg-primary hover:text-primary rounded-md text-lg text-center font-semibold py-3"
           >
             {loading ? <CircularProgressLoader /> : t("patientModule.upload")}
           </div>

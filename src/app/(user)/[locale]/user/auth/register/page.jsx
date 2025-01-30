@@ -75,7 +75,7 @@ export default function LoginPage({ setReportLogin }) {
   return (
     <div>
       <p className="text-sm text-textGray mb-6 ">
-        {t("patientModule.enterLoginDetails")}
+        {/* {t("patientModule.enterLoginDetails")} */}
       </p>
       <form onSubmit={formik.handleSubmit} className="space-y-4">
         <div className="text-left mb-3">

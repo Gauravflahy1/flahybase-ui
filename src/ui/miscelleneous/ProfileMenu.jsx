@@ -8,6 +8,8 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useState, useRef, useEffect } from "react";
 import { toast } from "react-toastify";
+import Modal from "../modals/Modal";
+import TermsAndConditions from "@/app/[locale]/(terms-condition-privacy-policy)/terms-condition/page";
 
 export default function ProfileMenu({ onLogout, onAccountSettings }) {
   const isLoggedInUser = getCookieInClient(localstorageKeys.token);
@@ -19,6 +21,7 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [userData, setUserData] = useState({first_name:'?'});
+  const [isTermsCondition, setIsTermsCondition] = useState(false);
 
   const toggleMenu = () => setIsOpen((prev) => !prev);
 
@@ -38,8 +41,13 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
 
   const handleLogin = () => router.push(`${patientRoutes.login}`);
   const fetchUserDetails = async () => {
+
     try {
       const data = await fetchWrapper(adminApiRoutes.userProfile);
+      if (data.status == 412) {
+        setIsTermsCondition(true)
+        return
+      }
       if (data.errors) {
         toast.error(data.errors[0]?.message);
         return;
@@ -79,17 +87,16 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
           <ul className="py-2">
             {isLoggedInUser && (
               <div>
-                {userType === userTypes.user ? (
-                  <li className="">
-                    {" "}
+                {/* {userType === userTypes.user ? (
+                  <li>
                     <div className=" text-sm font-medium text-textLight pt-1">
-                      <span>Customer ID: </span>
+                      <span>{commonT("LAB.LAB_PATIENT.customerID")} : </span>
                       <b className="text-primary  font-semibold">
                         {user?.flahybase_id}
                       </b>
                     </div>
                   </li>
-                ) : null}
+                ) : null} */}
                 <li className="border-b border-gray">
                   <button
                     onClick={() => {
@@ -131,6 +138,13 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
           </ul>
         </div>
       )}
+      <Modal show={isTermsCondition}>
+        <div className="fixed inset-0 flex items-center justify-center p-4 bg-black bg-opacity-30">
+          <div className="bg-white rounded-lg w-full max-w-3xl p-6 shadow-lg max-h-[90vh] overflow-y-auto">
+            <TermsAndConditions setIsTermsCondition={setIsTermsCondition} />
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 }

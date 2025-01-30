@@ -1,162 +1,137 @@
-"use client";
-import React, { useRef, useState } from "react"; // <-- Make sure to import useState here
-import "./landingPage.css";
-import HomeEffect from "./HomeEffect";
-import { useRouter } from "next/navigation";
-import { patientRoutes } from "@/utils/routes";
+"use client"
+import React, { useEffect, useRef, useState } from 'react'; // <-- Make sure to import useState here
+import "../landingPage.css";
+import HomeEffect from './HomeEffect';
 import { handleLogout } from "@/utils/functions/helperFunctions";
 import ProfileMenuLandingPage from "./ProfileMenuLandingPage";
 import { useTranslations } from "next-intl";
+import ReachOutForm from "./reach-out-section/ReachOutSection";
+import Image from 'next/image';
+import Link from 'next/link';
+import Tabs from '@/components/shared/components/Tabs';
+import { footerItems, landingPageTabs } from './landing-page-tab-section/data';
+import { publicRoutes } from '@/utils/routes';
+import CircularProgressLoader from '@/ui/loaders/CircularProgress';
 
 const LandingPage = () => {
-  const router = useRouter();
-  const emailSectionRef = useRef();
-  const emailRef = useRef(null);
-  const t = useTranslations("landingPage");
-  const [email, setEmail] = useState(""); // Track email input
-  const [loading, setLoading] = useState(false); // Track submission state
-  const [error, setError] = useState(""); // Track error message
-  const [success, setSuccess] = useState(""); // Track success message
-  // Email validation regex pattern
-  const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    const [isClient, setIsClient] = useState(false)
 
-  const handleRegisterClick = () => {
-    if (emailRef.current) {
-      emailRef.current.scrollIntoView({ behavior: "smooth" });
-      emailRef.current.focus();
-    }
-    if (emailSectionRef.current) {
-      emailSectionRef.current.classList.add("focussed");
-    }
-  };
+    useEffect(() => {
+        setIsClient(true)
+    }, [])
 
-  const handleAccountSettings = () => {
-    router.push(`${patientRoutes.myAccount}`);
-  };
+    const reachOutFormRef = useRef(null);
+    const t = useTranslations("landingPage");
+    const currentYear = new Date().getFullYear();
 
-  const handleSubmit = async () => {
-    setError(""); // Clear any previous error
-    setSuccess(""); // Clear any previous success
+    const tabsRef = useRef(null);
 
-    // Validate email format
-    if (!email || !emailPattern.test(email)) {
-      setError(t("footer.errorMessage"));
-      return;
-    }
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, []);
 
-    setLoading(true);
-
-    try {
-      const response = await fetch(
-        "https://api-flahyrecovery.lusites.xyz/show-interest",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ email }), // Sending email as JSON payload
+    // this function will scroll to reach out form if clicked on order the test button
+    const scrollToReachOutForm = () => {
+        if (reachOutFormRef.current) {
+            reachOutFormRef.current.scrollIntoView({ behavior: "smooth" });
         }
-      );
+    };
 
-      if (response.ok) {
-        setSuccess(t("footer.successMessage"));
-        setEmail(""); // Clear the input after successful submission
-      } else {
-        const errorData = await response.json();
-        setError(errorData.message || t("footer.errorMessage"));
-      }
-    } catch (error) {
-      setError(t("footer.errorMessage"));
-    } finally {
-      setLoading(false);
-    }
-  };
+    const scrollToTab = () => {
+        if (tabsRef.current) {
+            tabsRef.current.scrollIntoView({ behavior: "smooth" });
+        }
+    };
 
-  return (
-    <div className="coming-soon-main">
-      <HomeEffect />
-      <div className="landing-page">
-        <header className="header">
-          <div className="container flex justify-between items-center gap-2">
-            <div className="logo">
-              <img src="/images/flahybase-logo.svg" alt="FlahyRecovery" />
-            </div>
-            <ProfileMenuLandingPage onLogout={handleLogout} />
-          </div>
-        </header>
+    const landingPageTab = landingPageTabs(t)
+    const footerItem = footerItems(t)
 
-        <div className="content">
-          <img
-            className="circle-bg"
-            src="/images/bg-circle.png"
-            alt="FlahyRecovery"
-          />
-          <div className="container coming-soon">
-            <div className="text-section">
-            <h1>{t("content.comingSoon")}</h1>
-              <h2>
-                {t.rich("content.precisionWithAI", {
-                  highlight: <span className="highlight">AI</span>,
-                })}
-              </h2>
-              <p>
-                <span>
-                  {t("content.descriptionSpan")}
-                </span>{" "}
-                {t("content.description")}
-              </p>
-              <button onClick={handleRegisterClick} className="register-button">
-              {t("content.registerInterest")}
-              </button>
-            </div>
 
-            <div className="image-section">
-              <div className="product-box">
-                <img src="/productImage.png" alt="FlahyRecovery Product" />
-              </div>
-            </div>
-          </div>
+    if (!isClient) {
+        return <div className='w-full h-screen relative flex justify-center items-center'>
+            <CircularProgressLoader className='' color='green' />
         </div>
+    }
 
-        <footer className="footer">
-        <p>{t("footer.description")}</p>
-          <div ref={emailSectionRef} className="email-section">
-            <input
-              ref={emailRef}
-              type="email"
-              placeholder={t("footer.emailPlaceholder")}
-              className="email-input"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)} // Update email state on change
-            />
-            <button
-              className="submit-button"
-              onClick={handleSubmit}
-              disabled={loading} // Disable button while loading
-            >
-               {loading ? t("footer.submitButton.loading") : t("footer.submitButton.default")}
-            </button>
-          </div>
-          <div className="alert-message">
-            {error && <p className="error-message">{error}</p>}
-            {success && <p className="success-message">{success}</p>}
-          </div>
-          <div className="footer-text">
-            <p>
-            {t("footer.copyRight")}{" "}
-              <a
-                rel="noreferrer"
-                target="_blank"
-                href="https://www.flahybase.com"
-              >
-                <u>{t("footer.poweredBy")}</u>
-              </a>
-            </p>
-          </div>
-        </footer>
-      </div>
-    </div>
-  );
+    return (
+        <div className="landing-page">
+            <header className="header">
+                <div className='container flex flex-nowrap justify-between items-center'>
+                    <div className="logo flex align-items-center gap-2">
+                        <img src="/images/flahybaseIcon.png" width={50} height={42} alt="FlahyRecovery" />
+                        <p className='hidden lg:block'><b>FLAHY</b>RECOVERY™</p>
+                    </div>
+                    <ProfileMenuLandingPage onLogout={handleLogout} />
+                </div>
+            </header>
+            <div className='top-banner'>
+                <HomeEffect />
+                <div className="content">
+                    <img className="circle-bg" src="/bg-circle.png" alt="FlahyRecovery" />
+                    <div className="container top-section justify-between !px-0">
+                        <div className="text-section">
+                            <h1>{t("content.heading")}</h1>
+                            <h2>
+                                {t.rich("content.precisionWithAI", {
+                                    highlight: <span key={'precisionWithAI'} className="highlight">AI</span>,
+                                })}
+                            </h2>
+                            <p>
+                                <span>
+                                    {t("content.descriptionSpan")}
+                                </span>{" "}
+                                {t("content.description")}
+                            </p>
+                            <button onClick={scrollToReachOutForm} className="register-button">{t("content.registerInterest")}</button>
+                        </div>
+
+                        <div className="image-section">
+                            <div className="product-box">
+                                <img src="/productImage.png" alt="FlahyRecovery Product" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div className='inner-content'>
+                <div ref={tabsRef} className='tabs bg-lightGreen'>
+                    <Tabs tabs={landingPageTab} isOrderText={true} scrollTo={scrollToReachOutForm} scrollToTab={scrollToTab} />
+                </div>
+                <div ref={reachOutFormRef}>
+                    <ReachOutForm />
+                </div>
+
+                <footer className="footer !bg-[#2C3F4D] !py-0">
+                    <div className="container flex justify-between items-center">
+                        <Link href={publicRoutes.baseRoute} className='xl:block hidden'>
+                            <Image
+                                width={50}
+                                height={42}
+                                src='/images/logo-icon.svg'
+                                alt="flahyrecovery"
+                            />
+                        </Link>
+                        <div className='footer-links'>
+                            <ul className='flex items-center'>
+                                {footerItem.map((item) => {
+                                    return <li key={`footer-${item.label}`} className='py-7 px-8 border-r border-[#D8D8D8] border-solid'>
+                                        <Link href={item.link} className='text-white font-medium'>{item.label}</Link>
+                                    </li>
+                                })}
+                            </ul>
+                        </div>
+                        <div></div>
+                    </div>
+                </footer>
+                <div className="footer-text">
+                    <p className='text-[#425563] lg:text-base text-sm'>
+                        {t("footer.copyRight", { year: currentYear })}
+                    </p>
+                </div>
+            </div>
+        </div>
+    );
 };
 
 export default LandingPage;

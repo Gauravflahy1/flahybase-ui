@@ -3,7 +3,6 @@ import Image from "next/image";
 import { login } from "@/actions/login";
 import { toast } from "react-toastify";
 import { useFormik } from "formik";
-import * as Yup from "yup";
 import PrimaryButton from "@/ui/buttons/PrimaryButton";
 import { useEffect, useState } from "react";
 import eyeClosedIcon from "@/ui/icons/eyeClosedIcon.svg";
@@ -15,10 +14,13 @@ import {
   setCookieInClient,
 } from "@/utils/functions/getCookieInClient";
 import { useTranslations } from "next-intl";
-import { adminRoutes } from "@/utils/routes";
+import { adminRoutes, publicRoutes } from "@/utils/routes";
 import { useAppContext } from "@/context";
 import { localstorageKeys } from "@/utils/constants";
 import FullScreenLoader from "@/components/shared/FullScreenLoader";
+import { toLowerCase } from "@/utils";
+import { loginValidationSchema } from "@/utils/validationSchemas/login-schema";
+import Link from "next/link";
 
 export default function LoginPage() {
   const t = useTranslations("AdminLogin");
@@ -27,25 +29,12 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
   const { setAuthData } = useAppContext();
   const [imageLoaded, setImageLoaded] = useState(false);
+  const validationSchema = loginValidationSchema(t)
 
   useEffect(() => {
     setImageLoaded(true);
   }, [imageLoaded]);
 
-  const validationSchema = Yup.object({
-    email: Yup.string()
-      .trim()
-      .email(t("validations.email.invalid"))
-      .required(t("validations.email.required")),
-    password: Yup.string()
-      .test(
-        "no-trimmed-spaces",
-        t("validations.password.incorrectpassword"),
-        (value) => value === value?.trim()
-      )
-      .min(6, t("validations.password.incorrectpassword"))
-      .required(t("validations.password.required")),
-  });
 
   const router = useRouter();
   const formik = useFormik({
@@ -58,7 +47,7 @@ export default function LoginPage() {
       setIsLoading(true);
       try {
         const { email, password } = values;
-        const data = await login(email, password, "admin");
+        const data = await login(toLowerCase(email), password, "admin");
         if (data.errors) {
           toast.error(data.errors[0]?.message);
           return;
@@ -102,15 +91,22 @@ export default function LoginPage() {
 
   return (
     <div className='flex min-h-screen items-center justify-center bg-[url("/images/auth-bg.svg")] bg-cover bg-center bg-no-repeat py-3'>
-      <div className="rounded-xl px-8 py-10 w-[calc(100%-30px)] max-w-[487px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
-        <div className="flex flex-col items-center mb-6">
-          <Image
-            src="/images/flahybase-logo.svg"
-            alt="Logo"
-            width={345}
-            height={48}
-          />
-        </div>
+      <div className="rounded-xl md:px-8 px-4 py-10 w-[calc(100%-30px)] max-w-[487px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
+        <Link
+          href={publicRoutes.baseRoute}
+          aria-label="Navigate to Home"
+          className="flex flex-col items-center mb-6"
+        >
+          <div className="text-2xl flex items-center gap-2 logo">
+            <Image
+              width={50}
+              height={47}
+              src="/images/flahybaseIcon.png"
+              alt="Logo"
+            />
+            <p ><b>FLAHY</b>RECOVERY™</p>
+          </div>
+        </Link>
 
         <h2 className="text-xl font-bold text-black display-style">
           {t("welcomeText1")}

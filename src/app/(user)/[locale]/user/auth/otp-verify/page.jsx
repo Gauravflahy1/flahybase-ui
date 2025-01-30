@@ -43,17 +43,39 @@ export default function OTPVerification() {
           values.otp,
           loginType.otp
         );
+        
+        const isNewUser = getCookieInClient("is_new_user") ?? false
+
         if (response?.errors) {
           toast.error(response.errors[0].message);
           return;
         }
+        if (response.show_password) {
+          // handle new user setpassword
+          if (isNewUser) {
+            setCookieInClient(localstorageKeys.loginUserId, loggedInUser?.contact || userId);
+            if (response?.token) {
+              setCookieInClient(localstorageKeys.token, response.token);
+            }
+            router.push(patientRoutes.setPassword);
+          } else {
+            // handle old user login
+            setCookieInClient("auth_token", response.token);
+            setCookieInClient("user", JSON.stringify(response.user));
+            setCookieInClient("user_type", "user");
+            if (response?.message) {
+              toast.success(response.message);
+            }
+            router.replace(patientRoutes.dashboard);
+          }
+        }
         // Handle success response
-        if (response?.token && response?.user) {
+        else if (response?.token && response?.user) {
           setCookieInClient("auth_token", response.token);
           setCookieInClient("user", JSON.stringify(response.user));
           setCookieInClient("user_type", "user");
           if (response?.message) {
-            toast.success(response.message);
+            toast.success(`${response.message} ${response?.otp  ?? ''}`);
           }
           router.replace(patientRoutes.dashboard);
         }
@@ -76,7 +98,7 @@ export default function OTPVerification() {
           toast.error(res.errors[0].message);
           return;
         }
-        toast.success(`${res?.message} `);
+        toast.success(`${res?.message} {${res?.otp}}`);
       });
     } catch (err) {
       console.log({ err });

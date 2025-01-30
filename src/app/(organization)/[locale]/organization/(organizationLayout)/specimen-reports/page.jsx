@@ -19,28 +19,30 @@ export default function PatientsPage() {
     const [pageIndex, setPageIndex] = useState(1);
     const [totalRecords, setTotalRecords] = useState(0);
     const t = useTranslations("LAB.LAB_SPECIMEN_REPORT");
+    const errorT= useTranslations("");
     const searchT = useTranslations("LAB.LAB_PATIENT");
     const dashboardT = useTranslations("LAB.LAB_DASHBOARD");
     const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
 
-    useEffect(() => {
-        fetchSpecimenReports();
-    }, [pageIndex, pageSize, debouncedSearchTerm]);
-
-    const fetchSpecimenReports = async () => {
+    const fetchSpecimenReports = useCallback(async () => {
         setLoading(true);
         try {
             const response = await fetchWrapper(
-                `/api/report/report-list?page=${pageIndex}&limit=${pageSize}&search=${searchSpecimens}`
+                `/api/report/report-list?page=${pageIndex}&limit=${pageSize}&search=${debouncedSearchTerm}`
             );
             setTotalRecords(response?.meta?.total ?? 0)
             setData(response?.data);
         } catch (error) {
-            console.error("Error during POST request:", error); // Handle any errors
+            console.error(`${errorT("error.catchError")}`, error); // Handle any errors
         } finally {
             setLoading(false)
         }
-    };
+    }, [pageIndex, pageSize, debouncedSearchTerm, errorT])
+    useEffect(() => {
+        fetchSpecimenReports();
+    }, [fetchSpecimenReports]);
+
+    
 
     const updateSearchTerm = useCallback(
         debounce((term) => {
@@ -117,7 +119,7 @@ export default function PatientsPage() {
                     <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
                         <Image
                             src="/images/search.svg"
-                            alt="search-icon"
+                            alt="Search Specimen"
                             width={16}
                             height={16}
                         />

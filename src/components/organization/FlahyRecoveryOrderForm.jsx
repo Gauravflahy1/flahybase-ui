@@ -15,6 +15,8 @@ import { usePathname, useRouter } from "next/navigation";
 import dayjs from "dayjs";
 import { labRoutes } from "@/utils/routes";
 import { isValidNumber, noSpacesRegex } from "@/utils/regex";
+import CloseModalButton from "../shared/CloseModal";
+import { adminApiRoutes } from "@/api/apiRoutes";
 
 export default function AddFlahyRecoveryOrder({ onClose }) {
   const [cancerTypes, setCancerTypes] = useState([]);
@@ -23,19 +25,25 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
   const [loading, setLoading] = useState();
   const [userID, setUserID] = useState();
   const t = useTranslations("LAB.ADD_FLAHY_RECOVERY_ORDER");
+  const responseT = useTranslations("responses.error");
   const uploadT = useTranslations("adminUploadReportForm");
-  const adminT = useTranslations("adminAddNewPartner");
+  const formT = useTranslations("adminAddNewPatient");
   const router = useRouter();
   const pathname = usePathname();
+
+  const translatedGenderOptions = gender.map((option) => ({
+    ...option,
+    label: formT(`form.genderOptions.${option.value}`),
+  }));
 
   // Fetch cancer types on component mount
   useEffect(() => {
     const fetchCancerTypes = async () => {
       try {
-        const data = await fetchWrapper(`/api/user/get-cancer-types`);
+        const data = await fetchWrapper(adminApiRoutes.getCancerType);
         setCancerTypes(data?.data || []); // Handle undefined `data`
       } catch (error) {
-        toast.error(error?.message || "Error in fetching cancer types");
+        toast.error(error?.message);
       }
     };
     fetchCancerTypes();
@@ -64,7 +72,6 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
       contact: Yup.string()
         .matches(/^\d{10}$/, `${uploadT("validation.contact.valid")}`)
         .required(`${uploadT("validation.contact.valid")}`),
-      dob: Yup.date().max(new Date(), adminT("adminAddNewPatient.validationMessages.invalid.dob")), // Ensure the date is not in the future
     }),
     onSubmit: async (values) => {
       try {
@@ -106,7 +113,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
       // Await the `fetchWrapper` response
       const response = await fetchWrapper(`/api/report/lookup/${flahyID}`);
       if (response?.errors) {
-        toast.error(response?.errors[0]?.message || "An error occurred!");
+        toast.error(response?.errors[0]?.message || `${responseT("tryAgain")}`);
         return;
       }
       // Ensure response exists and set state accordingly
@@ -148,36 +155,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
           <div>
             <div className="flex justify-between items-center">
               <h2 className="text-xl text-black font-medium">{t("heading")}</h2>
-              <button
-                onClick={onClose}
-                className="text-green-600 hover:bg-green-100 rounded-full p-1"
-              >
-                <svg
-                  width="29"
-                  height="29"
-                  viewBox="0 0 29 29"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <circle cx="14.5" cy="14.5" r="14.5" fill="#D8E8D4"></circle>
-                  <rect
-                    x="10.2363"
-                    y="9"
-                    width="15.0897"
-                    height="1.67664"
-                    transform="rotate(45.3023 10.2363 9)"
-                    fill="#3B8C27"
-                  ></rect>
-                  <rect
-                    x="20.9001"
-                    y="10.2417"
-                    width="15.0897"
-                    height="1.67663"
-                    transform="rotate(135.302 20.9001 10.2417)"
-                    fill="#3B8C27"
-                  ></rect>
-                </svg>
-              </button>
+              <CloseModalButton onClose={onClose} />
             </div>
             <p className="text-sm text-[#706E6E] mb-4">
               {t("subHeading")}
@@ -293,7 +271,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             <Select
               name="gender"
               label={t("gender")}
-              options={gender}
+              options={translatedGenderOptions}
               disabled={lookupFields}
               value={formik.values.gender}
               onChange={formik.handleChange}

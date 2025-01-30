@@ -1,18 +1,20 @@
 "use server";
 
 import fetchWrapper from "@/api/fetchWrapper";
-import { getServerCookie } from "./setEncryptedCookie";
+import { defaultLocale } from "@/utils/constants";
+import { labRoutes } from "@/api/apiRoutes";
+import { getLocale } from "next-intl/server";
 
 export async function login(email, password, userType = "admin") {
   const loginUrl = `/api/auth/${userType}/login`;
-  const deviceToken = (await getServerCookie("deviceToken")) || null;
+  const locale1 = await getLocale() || defaultLocale
   try {
     const response = await fetchWrapper(loginUrl, {
       method: "POST",
-      body: JSON.stringify({ email, password, userType }),
+      body: JSON.stringify({ email, password, user_type:userType }),
       headers: {
         "Content-Type": "application/json",
-        "device-token": deviceToken || "",
+        "Accept-Language":  locale1, 
       },
     });
     return response;
@@ -22,7 +24,7 @@ export async function login(email, password, userType = "admin") {
 }
 
 export async function twoFaSettings(isAuth) {
-  const loginUrl = `/api/user/update-two-fa`;
+  const loginUrl = labRoutes.updateTwoFA;
   try {
     const response = await fetchWrapper(loginUrl, {
       method: "POST",

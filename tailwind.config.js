@@ -25,11 +25,15 @@ module.exports = {
         textLight: "#717B87",
         inputBorder: "#E4E9F4",    
         textRed: "#FF1A27",   
-        
+        lightGreen: "#EAF7F7",
+        dark: "#525E6F",
+        dark2: "#2D394B",
+        textPrimary: "#2CAEA6",        
       },
       fontSize: {
         13: '13px',
         25: '25px',
+        35: '35px',
       },
       fontFamily: {
         montserrat: ["Montserrat", "sans-serif"],

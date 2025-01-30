@@ -1,7 +1,7 @@
 "use client";
 import { decryptData } from "@/utils/functions/encryption";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import ProfileMenu from "@/ui/miscelleneous/ProfileMenu";
@@ -12,6 +12,8 @@ import fetchWrapper from "@/api/fetchWrapper";
 import { notifications } from "@/api/apiRoutes";
 import Notification from "@/components/shared/Notification";
 import { localstorageKeys } from "@/utils/constants";
+import { publicRoutes } from "@/utils/routes";
+import Link from "next/link";
 
 export default function UserHeader() {
   const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
@@ -22,19 +24,18 @@ export default function UserHeader() {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
 
-  const getUserType = () => {
+  const getUserType = useCallback(() => {
     const userTypeCookie = getCookieInClient(localstorageKeys.userType);
     const decodedEncrypteduserType = decodeURIComponent(userTypeCookie);
     return decodedEncrypteduserType && applicationEnvironment === "production"
       ? decryptData(decodedEncrypteduserType)
       : userTypeCookie || null;
-  };
-
+  }, [applicationEnvironment]);
+  
   useEffect(() => {
     const type = getUserType();
     setUserType(type);
-  }, []);
-
+  }, [getUserType]);
   const handleAccountSettings = () => router.push(`/${userType}/my-account`);
 
   useEffect(() => {
@@ -58,34 +59,33 @@ export default function UserHeader() {
     fetchNotifications();
   }, []);
 
-  const handleRouting = () => {
-    router.push("/");
-  };
-
   return (
     <>
       <header className="flex justify-between items-center bg-white px-5 py-3">
-        <div onClick={handleRouting}>
-          <Image
-            src="/images/flahybase-logo.svg"
-            alt="FashyBase"
-            title="FashyBase"
-            width={215}
+        <Link href={publicRoutes.baseRoute}>
+         <div className="flex items-center logo gap-2">
+         <Image
+            src="/images/flahybaseIcon.png"
+            alt="flahyrecovery"
+            title="flahyrecovery"
+            width={50}
             height={30}
-            className="w-[115px] sm:w-[215px] hidden sm:block cursor-pointer"
-          />
+            className="w-[115px] sm:w-[60px] hidden sm:block cursor-pointer"
+          />  
+          <p className='hidden lg:block'><b>FLAHY</b>RECOVERY™</p>
+         </div>
           <Image
-            src="/images/logo-icon.svg"
-            alt="FashyBase"
-            title="FashyBase"
-            width={45}
-            height={45}
-            className="w-[45px] sm:hidden cursor-pointer"
+            src="/images/flahybaseIcon.png"
+            alt="flahyrecovery"
+            title="flahyrecovery"
+            width={50}
+            height={42}
+            className="w-[50px] sm:hidden cursor-pointer"
           />
-        </div>
+        </Link>
 
-        <div className="flex items-center gap-2 sm:gap-4 md:gap-8">
-          <LanguageSwitcher />
+        <div className="flex items-center gap-4">
+          {/* <LanguageSwitcher /> */}
 
           <Notification
             notificationData={notificationData || []}

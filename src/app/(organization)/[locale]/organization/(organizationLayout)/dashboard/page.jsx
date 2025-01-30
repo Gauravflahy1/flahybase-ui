@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
 import { formatDateToDDMMYYYY } from "@/utils/functions/dateFormat";
@@ -12,6 +12,7 @@ import { useTranslations } from "next-intl";
 
 export default function DashboardPage() {
   const t = useTranslations("LAB.LAB_DASHBOARD");
+  const responseT = useTranslations("responses.error");
   const latestReadyReportsT = useTranslations("LAB.LAB_DASHBOARD.LATEST_READY_REPORTS");
   const pendingReportsT = useTranslations("LAB.LAB_DASHBOARD.PENDING_REPORTS");
   const [loading, setLoading] = useState(false);
@@ -24,9 +25,31 @@ export default function DashboardPage() {
     totalPatients: 0,
   });
 
+  const fetchDashboard = useCallback(async () => {
+    setLoading(true);
+    try {
+      const response = await fetchWrapper(`/api/lab/dashboard`);
+      if (response?.errors) {
+        toast.error(response?.errors?.[0]?.message || error.message || `${responseT("tryAgain")}`);
+        return;
+      }
+      setDashboardData({
+        todaySample: response.todaySample || 0,
+        totalReports: response.totalReports || 0,
+        totalPatients: response.totalPatients || 0,
+      });
+      setReadyReportsData(response?.latestReports || []);
+      setPendingReportsData(response?.latestSample || []);
+    } catch (error) {
+      toast.error(error?.errors?.[0]?.message || error.message || `${responseT("tryAgain")}`);
+    } finally {
+      setLoading(false);
+    }
+  }, [responseT]);
+
   useEffect(() => {
     fetchDashboard();
-  }, []);
+  }, [fetchDashboard]);
 
   const latestReadyReportsColumns = [
     {
@@ -83,27 +106,6 @@ export default function DashboardPage() {
     },
   ];
 
-  const fetchDashboard = async () => {
-    setLoading(true);
-    try {
-      const response = await fetchWrapper(`/api/lab/dashboard`);
-      if (response?.errors) {
-        toast.error(response?.errors?.[0]?.message || error.message || "An error occurred!");
-        return;
-      }
-      setDashboardData({
-        todaySample: response.todaySample || 0,
-        totalReports: response.totalReports || 0,
-        totalPatients: response.totalPatients || 0,
-      })
-      setReadyReportsData(response?.latestReports || [])
-      setPendingReportsData(response?.latestSample || [])
-    } catch (error) {
-      toast.error(error?.errors?.[0]?.message || error.message || "An error occurred!");
-    } finally {
-      setLoading(false);
-    }
-  };
 
 
   const handleDownloadReport = async (path) => {
@@ -120,7 +122,7 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-77px] bg-gray-50">
+    <div className="min-h-[calc(100vh-77px] bg-gray h-[100%]">
       <div className="p-4 mx-auto">
         {/* Stats Section */}
         <div className="mb-4 p-4 bg-white rounded-lg">

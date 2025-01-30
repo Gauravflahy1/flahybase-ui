@@ -2,20 +2,19 @@
 import Modal from "@/ui/modals/Modal";
 import { decryptData } from "@/utils/functions/encryption";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import UploadTestReportForm from "../admin/UploadReportForm";
 import { useRouter } from "next/navigation";
 import AddFlahyRecoveryOrder from "../organization/FlahyRecoveryOrderForm";
 import Image from "next/image";
 import ProfileMenu from "@/ui/miscelleneous/ProfileMenu";
-import LanguageSwitcher from "./LanguageSwitch";
 import { useTranslations } from "next-intl";
 import Notification from "./Notification";
 import fetchWrapper from "@/api/fetchWrapper";
 import { notifications } from "@/api/apiRoutes";
 import { handleLogout } from "@/utils/functions/helperFunctions";
-import { adminRoutes } from "@/utils/routes";
-import { localstorageKeys, userTypes } from "@/utils/constants";
+import { adminRoutes, publicRoutes } from "@/utils/routes";
+import { localstorageKeys } from "@/utils/constants";
 
 const userTypeObj = {
   admin: "admin",
@@ -32,19 +31,19 @@ export default function Header() {
   const [userType, setUserType] = useState();
   const t = useTranslations("Header");
   const router = useRouter();
-  const getUserType = () => {
+
+  const getUserType = useCallback(() => {
     const userTypeCookie = getCookieInClient(localstorageKeys.userType);
     const decodedEncrypteduserType = decodeURIComponent(userTypeCookie);
     return decodedEncrypteduserType && applicationEnvironment === "production"
       ? decryptData(decodedEncrypteduserType)
       : userTypeCookie || null;
-  };
-
+  }, [applicationEnvironment]);
+  
   useEffect(() => {
     const type = getUserType();
     setUserType(type);
-  }, []);
-
+  }, [getUserType]);
   const getNotification = async () => {
     const response = await fetchWrapper(notifications.getNotification);
     setNotificationData(response?.data?.data ?? []);
@@ -88,24 +87,24 @@ export default function Header() {
           {userType === "user" ? (
             <div
               onClick={() => {
-                router.push("/");
+                router.push(publicRoutes.baseRoute);
               }}
             >
               <Image
-                src="/images/flahybase-logo.svg"
-                alt="FashyBase"
-                title="FashyBase"
-                width={215}
+                src="/images/flahybaseIcon.png"
+                alt="flahyrecovery"
+                title="flahyrecovery"
+                width={50}
                 height={30}
-                className="w-[115px] sm:w-[215px] hidden sm:block"
+                className="w-[115px] sm:w-[60px] hidden sm:block"
               />
               <Image
                 src="/images/logo-icon.svg"
-                alt="FashyBase"
-                title="FashyBase"
-                width={45}
-                height={45}
-                className="w-[45px] sm:hidden"
+                alt="flahyrecovery"
+                title="flahyrecovery"
+                width={50}
+                height={42}
+                className="w-[50px] sm:hidden"
               />
             </div>
           ) : null}
@@ -119,8 +118,8 @@ export default function Header() {
               >
                 <Image
                   src="/images/plus.svg"
-                  alt="FashyBase"
-                  title="FashyBase"
+                  alt="flahyrecovery"
+                  title="flahyrecovery"
                   width={13}
                   height={13}
                   className="w-[13px]"
@@ -134,7 +133,7 @@ export default function Header() {
             </div>
           )}
 
-          <LanguageSwitcher />
+          {/* <LanguageSwitcher /> */}
 
           <Notification
             notificationData={notificationData}

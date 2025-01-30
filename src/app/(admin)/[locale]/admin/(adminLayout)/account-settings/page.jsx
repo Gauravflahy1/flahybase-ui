@@ -1,7 +1,6 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import { profileValidationSchema } from "@/utils/validationSchemas/account-settings-schema";
 import fetchWrapper from "@/api/fetchWrapper";
@@ -19,7 +18,6 @@ import ChangePassword from "@/components/shared/ChangePassword";
 import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 import AccountSettingNavTabs from "@/components/shared/AccountSettingNavTabs";
 import {
-  deleteCookieInClient,
   getCookieInClient,
 } from "@/utils/functions/getCookieInClient";
 import { isValidNumber } from "@/utils/regex";
@@ -29,16 +27,11 @@ export default function AccountSettings() {
   const t = useTranslations("AdminAccountSettings");
   const responseT = useTranslations("responses");
   const [activeTab, setActiveTab] = useState(activeTabs.profile);
-  const router = useRouter();
   const [userData, setUserData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const userType = getCookieInClient(localstorageKeys.userType);
 
-  useEffect(() => {
-    activeTab === profileTab && fetchUserDetails();
-  }, [activeTab]);
-
-  const fetchUserDetails = async () => {
+  const fetchUserDetails = useCallback(async () => {
     try {
       const data = await fetchWrapper(adminApiRoutes.userProfile);
       if (data.errors) {
@@ -49,7 +42,13 @@ export default function AccountSettings() {
     } catch (error) {
       toast.error(error || `${responseT("error.catchError")}`);
     }
-  };
+  }, [responseT]);
+  
+  useEffect(() => {
+    if (activeTab === profileTab) {
+      fetchUserDetails();
+    }
+  }, [activeTab, fetchUserDetails]);
 
   const updateUserDetails = async (values) => {
     setIsLoading(true);
@@ -72,33 +71,9 @@ export default function AccountSettings() {
       setIsLoading(false);
     }
   };
-  const resetPassword = async (values) => {
-    setIsLoading(true);
-    try {
-      const response = await fetchWrapper(adminApiRoutes.resetPassword, {
-        method: "POST",
-        body: JSON.stringify(values),
-      });
-      if (response.errors) {
-        toast.error(response.errors[0]?.message);
-        return;
-      }
-      toast.success(response.message);
-      setTimeout(() => {
-        sessionStorage.clear();
-        deleteCookieInClient(localstorageKeys.userType);
-        deleteCookieInClient(localstorageKeys.token);
-        router.refresh();
-      }, 500);
-    } catch (error) {
-      toast.error(error || `${responseT("error.catchError")}`);
-    } finally {
-      setIsLoading(false);
-    }
-  };
 
   return (
-    <div className="min-h-[calc(100vh-77px)] bg-gray-100 flex-col p-4 flex justify-center items-center text-black">
+    <div className="min-h-[calc(100vh-77px)] bg-[#EDEEF1] flex-col p-4 flex justify-center items-center text-black">
       <div className="w-full">
         <HeaderWithBackButton heading={t("heading")} />
       </div>
@@ -197,7 +172,7 @@ export default function AccountSettings() {
                   <div className="md:col-span-2 flex justify-end">
                     <button
                       type="submit"
-                      className="bg-primary text-white font-semibold px-6 py-3 rounded-md hover:bg-darkGreen"
+                      className="bg-primary text-white font-semibold px-6 py-3 rounded-md hover:bg-[#868686]"
                       disabled={isLoading}
                     >
                       {isLoading ? (

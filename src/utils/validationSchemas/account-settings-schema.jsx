@@ -19,11 +19,13 @@ export const profileValidationSchema = (t) =>
   });
 
 // Password Validation Schema
-export const passwordValidationSchema = (t) =>
+export const passwordValidationSchema = (t, setPassword) =>
   Yup.object().shape({
-    currentPassword: Yup.string().required(
-      t("ChangePassword.form.currentPasswordRequired")
-    ),
+    currentPassword: setPassword
+      ? Yup.string().required(
+        t("ChangePassword.form.currentPasswordRequired")
+      )
+      : Yup.string(),
     newPassword: Yup.string()
       .min(6, t("ChangePassword.form.passwordLength"))
       .required(t("ChangePassword.form.newPasswordRequired")),

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
-import { activeFilterType, filterReport, getCurrentWeekDates, weekFilterData } from "@/utils/constants";
+import { activeFilterType, filterReport, getCurrentWeekDates, mimeTypes, weekFilterData } from "@/utils/constants";
 import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { toast } from "react-toastify";
@@ -27,7 +27,7 @@ export default function AllPatientsReport() {
   const reportColumnst = useTranslations("AdminDashboard.latestReportsColumns");
   const [searchTerm, setSearchTerm] = useState("");
   const initialFilter = JSON.stringify(getCurrentWeekDates());
-  const [selectedFilter, setSelectedFilter] = useState(initialFilter);
+  const [selectedFilter, setSelectedFilter] = useState("");
   const [reportFilter, setReportFilter] = useState("");
   const [isClient, setIsClient] = useState(false);
   const [data, setData] = useState([]);
@@ -55,10 +55,10 @@ export default function AllPatientsReport() {
 
   const fetchReports = useCallback(async () => {
     setLoading(true);
-    const { start, end } = JSON.parse(selectedFilter);
+    const { start, end } = selectedFilter ? JSON.parse(selectedFilter) : "";
     try {
       const response = await fetchWrapper(
-        `/api/report/report-list?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}${reportFilter.length > 0 ? `&filter=${reportFilter}` : ""}`
+        `/api/report/report-list?page=${pageIndex}&limit=${pageSize}${debouncedSearchTerm && `&search=${debouncedSearchTerm}`}${selectedFilter && `&from=${start}&to=${end}`}${reportFilter.length > 0 ? `&filter=${reportFilter}` : ""}`
       );
       const data = await response;
       setData(data?.data ?? []);
@@ -68,7 +68,7 @@ export default function AllPatientsReport() {
     } finally {
       setLoading(false);
     }
-  }, [pageIndex, pageSize, debouncedSearchTerm, selectedFilter, reportFilter]);
+  }, [pageIndex, pageSize, debouncedSearchTerm, selectedFilter, reportFilter, responseTranslation]);
 
   useEffect(() => {
     fetchReports();
@@ -84,9 +84,7 @@ export default function AllPatientsReport() {
       await fetchWrapper(`/api/report/${reportId}`, {
         method: "DELETE",
       });
-      toast.success(
-        `${responseTranslation("success.deleted", { name: "Report" })}`
-      );
+      toast.success(response.message);
       setReportId(null);
       if (data.length === 1 && pageIndex > 1) {
         setPageIndex((prev) => prev - 1);
@@ -195,15 +193,11 @@ export default function AllPatientsReport() {
 
   const handleShareReport = async (path) => {
     try {
-      const response = await downloadWrapper(
-        `${adminApiRoutes.downloadReport}/${path.id}`
-      );
-
+      const response = await downloadWrapper(`${adminApiRoutes.downloadReport}/${path.id}`);
       const blob = await response.blob();
-
-      // Step 2: Create a file from the Blob
-      const fileName = path.file_name; // Customize the file name as needed
-      const file = new File([blob], fileName, { type: blob.type });
+      const extension = path.file_name.split('.').pop().toLowerCase();
+      const fileType = mimeTypes[extension] || blob.type;
+      const file = new File([blob], path.file_name, { type: fileType });
 
       // Step 3: Check if Web Share API supports file sharing
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -248,7 +242,7 @@ export default function AllPatientsReport() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-77px)] bg-gray-100 p-4">
+    <div className="min-h-[calc(100vh-77px)] bg-[#EDEEF1] p-4">
       <div className="bg-white flex justify-between items-center mb-4 p-2 sm:p-8 rounded-lg">
         <h1 className="text-xl font-bold text-black">{t("heading")}</h1>
       </div>
@@ -283,6 +277,7 @@ export default function AllPatientsReport() {
                       src='/images/download-report-icon.svg'
                       width={20}
                       height={20}
+                      alt="Download Report"
                     />
                     <div>
                       {t('allPendingReport')}
@@ -293,7 +288,7 @@ export default function AllPatientsReport() {
               <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 pe-5 max-w-[280px] w-full">
                 <Image
                   src="/images/search.svg"
-                  alt="search-icon"
+                  alt="Search Report"
                   width={16}
                   height={16}
                 />
@@ -334,7 +329,8 @@ export default function AllPatientsReport() {
         <ConfirmDeleteModal
           onClose={() => setReportId(null)}
           onConfirm={handleDelete}
-          message="report"
+          message={selectT("common.names.file")}
+
         />
       </Modal>
     </div>

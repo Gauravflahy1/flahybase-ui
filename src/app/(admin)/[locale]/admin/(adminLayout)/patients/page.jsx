@@ -27,7 +27,7 @@ export default function PatientsList() {
   const [searchTerm, setSearchTerm] = useState("");
   const [data, setData] = useState([]);
   const initialFilter = JSON.stringify(getCurrentWeekDates());
-  const [selectedFilter, setSelectedFilter] = useState(initialFilter);
+  const [selectedFilter, setSelectedFilter] = useState("");
   const [isClient, setIsClient] = useState(false);
   const [loading, setLoading] = useState(false);
   const [pageSize, setPageSize] = useState(10);
@@ -51,10 +51,10 @@ export default function PatientsList() {
     setLoading(true);
     try {
       // Parse selectedFilter to get the start and end dates
-      const { start, end } = JSON.parse(selectedFilter);
+      const { start, end } =selectedFilter ?  JSON.parse(selectedFilter) : "";
 
       // Construct the API URL with the start and end dates as query parameters
-      const apiUrl = `${adminApiRoutes.allPatients}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}`;
+      const apiUrl = `${adminApiRoutes.allPatients}?page=${pageIndex}&limit=${pageSize}${debouncedSearchTerm && `&search=${debouncedSearchTerm}`}${selectedFilter && `&from=${start}&to=${end}`}`;
 
       const response = await fetchWrapper(apiUrl);
       const data = await response;
@@ -65,7 +65,7 @@ export default function PatientsList() {
     } finally {
       setLoading(false);
     }
-  }, [pageIndex, pageSize, debouncedSearchTerm, selectedFilter]);
+  }, [pageIndex, pageSize, debouncedSearchTerm, selectedFilter, responseTranslation]);
 
   useEffect(() => {
     fetchPatients();
@@ -88,9 +88,7 @@ export default function PatientsList() {
         toast.error(response.errors[0]?.message);
         return;
       }
-      toast.success(
-        `${responseTranslation("success.deleted", { name: "FR User" })}`
-      );
+      toast.success(response.message);
       setPatientId(null);
       if (data.length === 1 && pageIndex > 1) {
         setPageIndex((prev) => prev - 1);
@@ -146,6 +144,7 @@ export default function PatientsList() {
                       width={10}
                       height={10}
                       src="/images/deleteIcon.svg"
+                      alt="Delete user"
                     />
                     {selectT("patientModule.delete")}
                   </button>
@@ -161,17 +160,17 @@ export default function PatientsList() {
   const handleNewPatient = () => router.push(adminRoutes.addPatient);
 
   return (
-    <div className="min-h-[calc(100vh-233px)] bg-gray-100 p-4">
+    <div className="min-h-[calc(100vh-233px)] bg-[#EDEEF1] p-4">
       <div className="bg-white flex justify-between items-center mb-4 p-2 sm:p-8 rounded-lg">
         <h1 className="text-xl font-bold text-black">{t("heading")}</h1>
         <div>
           <button
-            className="bg-primary flex items-center justify-center gap-1 px-4 py-[10px] font-semibold whitespace-nowrap w-full text-sm text-white rounded-md hover:bg-darkGreen"
+            className="bg-primary flex items-center justify-center gap-1 px-4 py-[10px] font-semibold whitespace-nowrap w-full text-sm text-white rounded-md hover:bg-[#868686]"
             onClick={handleNewPatient}
           >
             <Image
-              alt="FashyBase"
-              title="FashyBase"
+              alt="flahyrecovery"
+              title="flahyrecovery"
               width="13"
               height="13"
               className="w-[13px]"
@@ -198,7 +197,7 @@ export default function PatientsList() {
             <div className="flex items-center gap-2 bg-[#F7F9FB] py-1 px-3 max-w-[280px] w-full">
               <Image
                 src="/images/search.svg"
-                alt="search-icon"
+                alt="Search User"
                 width={16}
                 height={16}
               />
@@ -235,7 +234,8 @@ export default function PatientsList() {
         <ConfirmDeleteModal
           onClose={() => setPatientId(null)}
           onConfirm={handleDelete}
-          message="patient"
+          message={selectT("common.names.user")}
+
         />
       </Modal>
     </div>

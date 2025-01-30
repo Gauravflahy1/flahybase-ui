@@ -43,9 +43,14 @@ export default function PatientDashboardLogin() {
       password: "",
     },
     validationSchema: Yup.object({
-      password: Yup.string().required(
-        t("AdminLogin.validations.password.required")
-      ),
+      password: Yup.string()
+      .test(
+        "no-trimmed-spaces",
+        t("AdminLogin.validations.password.incorrectpassword"),
+        (value) => value === value?.trim()
+      )
+      .min(6, t("AdminLogin.validations.password.incorrectpassword"))
+      .required(t("AdminLogin.validations.password.required")),
     }),
     onSubmit: async (values) => {
       setLoading(true);
@@ -55,7 +60,6 @@ export default function PatientDashboardLogin() {
           values.password,
           loginType.password
         );
-
         if (response) {
           // Show success message or redirect to dashboard
           if (response?.errors) {
@@ -93,7 +97,6 @@ export default function PatientDashboardLogin() {
       const sendOtpRequestResponse = await verifyNumber(
         loggedInUser?.contact || userId
       );
-
       if (sendOtpRequestResponse) {
         // Show success message or redirect to verify otp screen
         if (sendOtpRequestResponse?.errors) {
@@ -101,7 +104,7 @@ export default function PatientDashboardLogin() {
           return;
         }
         if (sendOtpRequestResponse?.message) {
-          toast.success(`${sendOtpRequestResponse?.message}`);
+          toast.success(`${sendOtpRequestResponse?.message} {${sendOtpRequestResponse?.otp}}`);
         }
         router.push(patientRoutes.verifyOtp);
       }

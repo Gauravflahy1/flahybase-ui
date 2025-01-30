@@ -1,9 +1,8 @@
 "use client";
-
 import fetchWrapper from "@/api/fetchWrapper";
 import Modal from "@/ui/modals/Modal";
 import TableComponent from "@/utils/Table";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import UploadTestReportForm from "@/components/admin/UploadReportForm";
@@ -14,6 +13,7 @@ import { downloadBlob } from "@/utils/functions/downloadFile";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import downloadWrapper from "@/api/downloadReport";
 import ActionMenu from "@/components/shared/ActionMenu";
+import { mimeTypes } from "@/utils/constants";
 
 export default function Dashboard() {
   const [showUploadReportModal, setShowUploadReportModal] = useState(false);
@@ -22,16 +22,13 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(false);
   const [specimen, setSpecimen] = useState("");
   const t = useTranslations("AdminDashboard");
+  const commonTranslations = useTranslations("");
   const actionT = useTranslations("common.actionButtons");
   const responseTranslation = useTranslations("responses");
   const specimenColumnsT = useTranslations("AdminDashboard.specimenColumns");
   const reportColumnsT = useTranslations("AdminDashboard.latestReportsColumns");
 
-  useEffect(() => {
-    fetchAdminDashboard();
-  }, []);
-
-  const fetchAdminDashboard = async () => {
+  const fetchAdminDashboard = useCallback(async () => {
     setLoading(true);
     try {
       const data = await fetchWrapper(adminApiRoutes.dashboard);
@@ -41,7 +38,11 @@ export default function Dashboard() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [responseTranslation]);
+
+  useEffect(() => {
+    fetchAdminDashboard();
+  }, [fetchAdminDashboard]);
 
   const specimenColumns = [
     {
@@ -80,8 +81,7 @@ export default function Dashboard() {
             width={12}
             height={12}
             src='/images/plus-green.svg'
-            alt='Add'
-            Title='Add'
+            alt='Add Report'
           />{" "}
           {t("reportText")}
         </div>
@@ -106,31 +106,25 @@ export default function Dashboard() {
 
   const handleShareReport = async (path) => {
     try {
-      const response = await downloadWrapper(
-        `${adminApiRoutes.downloadReport}/${path.id}`
-      );
+      const response = await downloadWrapper(`${adminApiRoutes.downloadReport}/${path.id}`);
       const blob = await response.blob();
+      const extension = path.file_name.split('.').pop().toLowerCase();
+      const fileType = mimeTypes[extension] || blob.type;
+      const file = new File([blob], path.file_name, { type: fileType });
 
-      // Step 2: Create a file from the Blob
-      const fileName = path.file_name; // Customize the file name as needed
-      const file = new File([blob], fileName, { type: blob.type });
-
-      // Step 3: Check if Web Share API supports file sharing
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({
-          title: "Download Report",
+          title: "Share Report",
           text: "Here's the report you requested.",
           files: [file],
         });
       } else {
-        // Fallback: Open the file in a new tab if sharing isn't supported
+        // Fallback: Open in a new tab
         const blobUrl = URL.createObjectURL(blob);
         window.open(blobUrl, "_blank");
       }
     } catch (error) {
-      toast.error(
-        error.message || `${responseTranslation("error.failedOpenReport")}`
-      );
+      toast.error(error.message || `${responseTranslation("error.failedOpenReport")}`);
     }
   };
 
@@ -224,9 +218,7 @@ export default function Dashboard() {
       await fetchWrapper(`/api/report/${reportId}`, {
         method: "DELETE",
       });
-      toast.success(
-        `${responseTranslation("success.deleted", { name: "Report" })}`
-      );
+      toast.success(response.message);
       setReportId(null);
       fetchAdminDashboard();
     } catch (error) {
@@ -237,7 +229,7 @@ export default function Dashboard() {
   };
 
   return (
-    <div className=' bg-gray-100 p-4 space-y-4 '>
+    <div className='bg-[#EDEEF1] p-4 space-y-4 '>
       {/* Stats Section */}
       <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-h-fit'>
         {[
@@ -288,9 +280,9 @@ export default function Dashboard() {
       </div>
 
       {/* Latest Specimens Section */}
-      <div className='rounded-lg  bg-white rounded-lg p-4'>
+      <div className='rounded-lg  bg-white p-4'>
         <div className='flex justify-between items-center mb-4'>
-          <h2 className='text-lg font-bold text-black font-semibold'>
+          <h2 className='text-lg text-black font-semibold'>
             {t("specimensTableheading")}
           </h2>
         </div>
@@ -303,9 +295,9 @@ export default function Dashboard() {
         />
       </div>
 
-      <div className='rounded-lg bg-white rounded-lg p-4 min-h-[calc(100vh-541px)]'>
+      <div className='rounded-lg bg-white p-4 min-h-[calc(100vh-541px)]'>
         <div className='flex justify-between items-center mb-4'>
-          <h2 className='text-lg font-bold text-black font-semibold'>
+          <h2 className='text-lg text-black font-semibold'>
             {t("reportsTableHeading")}
           </h2>
         </div>
@@ -332,7 +324,7 @@ export default function Dashboard() {
         <ConfirmDeleteModal
           onClose={() => setReportId(null)}
           onConfirm={handleDelete}
-          message='report'
+          message={commonTranslations("common.names.file")}
         />
       </Modal>
     </div>

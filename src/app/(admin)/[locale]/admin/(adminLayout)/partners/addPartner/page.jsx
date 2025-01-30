@@ -3,71 +3,46 @@
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { useFormik } from "formik";
-import * as Yup from "yup";
 import { useTranslations } from "next-intl";
 import fetchWrapper from "@/api/fetchWrapper";
 import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
-import Image from "next/image";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import { userTypes } from "@/utils/constants";
 import { adminRoutes } from "@/utils/routes";
 import { isValidNumber, noSpacesRegex } from "@/utils/regex";
 import InputField from "@/ui/form/InputField";
+import { toLowerCase } from "@/utils";
+import { addPartnerValidationSchema } from "@/utils/validationSchemas/add-partner-schema";
+import HeaderWithBackButton from "@/components/HeaderWithBackButton";
 const AddNewPartner = () => {
   const t = useTranslations("adminAddNewPartner");
   const responseT = useTranslations("responses");
   const router = useRouter();
   const [roles, setRoles] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
+  const validationSchema = addPartnerValidationSchema(t);
 
   useEffect(() => {
+    const getRoles = async () => {
+      try {
+        const response = await fetchWrapper(adminApiRoutes.getRoles);
+        const data = await response;
+        setRoles(data.data ?? []);
+      } catch (error) {
+        toast.error(error || `${responseT("error.catchError")}`);
+      }
+    };
+  
     getRoles();
-  }, []);
-
-  const getRoles = async () => {
-    try {
-      const response = await fetchWrapper(adminApiRoutes.getRoles);
-      const data = await response;
-      setRoles(data.data ?? []);
-    } catch (error) {
-      toast.error(error || `${responseT("error.catchError")}`);
-    }
-  };
-
-  const validationSchema = Yup.object({
-    name: Yup.string()
-      .max(50)
-      .matches(noSpacesRegex, t("validationMessages.invalid.name"))
-      .required(t("validationMessages.required.name")),
-    email: Yup.string()
-      .trim()
-      .email(t("validationMessages.invalid.email"))
-      .required(t("validationMessages.required.email")),
-    contact: Yup.string()
-      .matches(/^\d{10}$/, t("validationMessages.invalid.phone"))
-      .required(t("validationMessages.required.phone")),
-    address_line: Yup.string().required(
-      t("validationMessages.required.address_line")
-    ),
-    postal_code: Yup.string()
-      .matches(/^\d{6}$/, t("validationMessages.invalid.postal_code"))
-      .required(t("validationMessages.required.postal_code")),
-    state: Yup.string()
-      .max(50)
-      .required(t("validationMessages.required.state"))
-      .matches(noSpacesRegex, t("validationMessages.invalid.state")),
-    city: Yup.string().max(50).required(t("validationMessages.required.city"))
-      .matches(noSpacesRegex, t("validationMessages.invalid.city"))
-    ,
-  });
+  }, [responseT]);
 
   const createPartner = async (values) => {
     setIsLoading(true);
     const roleId = roles.filter((role) => {
       return role.name == userTypes.admin;
     })[0]?.id;
-    const payload = { ...values, role_id: roleId };
+    const payload = { ...values, role_id: roleId, email: toLowerCase(values.email) };
     try {
       const data = await fetchWrapper(adminApiRoutes.createPartner, {
         method: "POST",
@@ -106,18 +81,8 @@ const AddNewPartner = () => {
   });
 
   return (
-    <div className="min-h-[calc(100vh-77px)] mx-auto p-4 bg-gray-100 rounded-lg">
-      <div className="flex items-center gap-2 text-black bg-white mb-4 p-6 rounded">
-        <button onClick={() => router.back(-1)} >
-          <Image
-            src="/images/back-arrow.svg"
-            alt="back-arrow"
-            width={40}
-            height={40}
-          />
-        </button>
-        <div className="text-xl font-bold text-black">{t("title")}</div>
-      </div>
+    <div className="min-h-[calc(100vh-77px)] mx-auto p-4 bg-[#EDEEF1] rounded-lg">
+      <HeaderWithBackButton heading={t("title")}/>
       <form
         onSubmit={formik.handleSubmit}
         className="bg-white p-4 rounded min-h-[calc(100vh-213px)]"
@@ -298,7 +263,7 @@ const AddNewPartner = () => {
         <div className="mt-6 text-right">
           <button
             type="submit"
-            className="bg-primary text-white font-semibold px-6 py-3 rounded-md hover:bg-darkGreen"
+            className="bg-primary text-white font-semibold px-6 py-3 rounded-md hover:bg-[#868686]"
             disabled={isLoading}
           >
             {isLoading ? (

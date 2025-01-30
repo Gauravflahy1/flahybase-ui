@@ -1,9 +1,10 @@
+import { capitalizeWord } from "@/utils";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import React from "react";
 
 const Select = ({
-  label = "Select an option",
+  label,
   options = [],
   name = "",
   value = "",
@@ -16,9 +17,9 @@ const Select = ({
   const t = useTranslations('common')
   return (
     <div className="relative">
-      <label htmlFor={name} className="block text-sm font-medium text-lightBlack pb-2">
+      {label && <label htmlFor={name} className="block text-sm font-medium text-lightBlack pb-2">
         {label}
-      </label>
+      </label>}
       <select
         id={name}
         name={name}
@@ -29,7 +30,7 @@ const Select = ({
         className={`${disabled ? 'cursor-not-allowed' : 'cursor-pointer'} bg-white appearance-none font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none p-2.5`}
       >
         <option value="" disabled>
-          {`${t('selectText')} ${label}`}
+         {label ? `${t('selectText')} ${label}` :`${capitalizeWord(name)}` }
         </option>
         {options?.map((option, index) => (
           <option value={option.value} key={option.value}>
