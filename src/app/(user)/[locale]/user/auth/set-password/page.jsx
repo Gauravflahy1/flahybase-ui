@@ -12,6 +12,8 @@ import { useRouter } from "next/navigation";
 import { patientRoutes } from "@/utils/routes";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { useTranslations } from "next-intl";
+import { localstorageKeys, userTypes } from "@/utils/constants";
+import { setCookieInClient } from "@/utils/functions/getCookieInClient";
 
 export default function SetPassword() {
   const t = useTranslations("patientModule.setPassword");
@@ -150,6 +152,7 @@ export default function SetPassword() {
           <button
             onClick={(e) => {
               e.preventDefault();
+              setCookieInClient(localstorageKeys.userType, userTypes.user);
               router.push(patientRoutes.dashboard);
             }}
             className="w-full sm:min-w-[172px] h-[45.8px] bg-white whitespace-nowrap border border-primary text-primary text-base rounded-lg px-7 py-2 hover:text-white hover:bg-primary"
