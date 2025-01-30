@@ -156,8 +156,8 @@ export default function PatientsList() {
             onClick={handleNewPartner}
           >
             <Image
-              alt="FashyBase"
-              title="FashyBase"
+              alt="flahyrecovery"
+              title="flahyrecovery"
               width="13"
               height="13"
               src="/images/plus.svg"

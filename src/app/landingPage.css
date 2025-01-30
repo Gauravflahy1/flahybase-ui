@@ -477,7 +477,11 @@ input[type="date"] {
     transform: rotate(360deg);
   }
 }
-
+@media (min-width: 1500px){
+  .image-section{
+    right: 180px;
+  }
+}
 @media (min-width: 1025px) {
   .immune-state-cards div:nth-child(1) {
     top: 0;

@@ -13,6 +13,7 @@ import { downloadBlob } from "@/utils/functions/downloadFile";
 import { adminApiRoutes } from "@/api/apiRoutes";
 import downloadWrapper from "@/api/downloadReport";
 import ActionMenu from "@/components/shared/ActionMenu";
+import { mimeTypes } from "@/utils/constants";
 
 export default function Dashboard() {
   const [showUploadReportModal, setShowUploadReportModal] = useState(false);
@@ -105,31 +106,25 @@ export default function Dashboard() {
 
   const handleShareReport = async (path) => {
     try {
-      const response = await downloadWrapper(
-        `${adminApiRoutes.downloadReport}/${path.id}`
-      );
+      const response = await downloadWrapper(`${adminApiRoutes.downloadReport}/${path.id}`);
       const blob = await response.blob();
+      const extension = path.file_name.split('.').pop().toLowerCase();
+      const fileType = mimeTypes[extension] || blob.type;
+      const file = new File([blob], path.file_name, { type: fileType });
 
-      // Step 2: Create a file from the Blob
-      const fileName = path.file_name; // Customize the file name as needed
-      const file = new File([blob], fileName, { type: blob.type });
-
-      // Step 3: Check if Web Share API supports file sharing
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({
-          title: "Download Report",
+          title: "Share Report",
           text: "Here's the report you requested.",
           files: [file],
         });
       } else {
-        // Fallback: Open the file in a new tab if sharing isn't supported
+        // Fallback: Open in a new tab
         const blobUrl = URL.createObjectURL(blob);
         window.open(blobUrl, "_blank");
       }
     } catch (error) {
-      toast.error(
-        error.message || `${responseTranslation("error.failedOpenReport")}`
-      );
+      toast.error(error.message || `${responseTranslation("error.failedOpenReport")}`);
     }
   };
 

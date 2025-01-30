@@ -33,7 +33,6 @@ export default function MyData({ type = 'list', refresh, searchTerm, onUploadCom
   const [loading, setLoading] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
 
-
   const fetchMyData = useCallback(async () => {
     try {
       setLoading(true);

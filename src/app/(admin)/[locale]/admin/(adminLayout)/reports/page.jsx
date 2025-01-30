@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import TableComponent from "@/utils/Table";
 import fetchWrapper from "@/api/fetchWrapper";
 import { useTranslations } from "next-intl";
-import { activeFilterType, filterReport, getCurrentWeekDates, weekFilterData } from "@/utils/constants";
+import { activeFilterType, filterReport, getCurrentWeekDates, mimeTypes, weekFilterData } from "@/utils/constants";
 import Modal from "@/ui/modals/Modal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import { toast } from "react-toastify";
@@ -193,15 +193,11 @@ export default function AllPatientsReport() {
 
   const handleShareReport = async (path) => {
     try {
-      const response = await downloadWrapper(
-        `${adminApiRoutes.downloadReport}/${path.id}`
-      );
-
+      const response = await downloadWrapper(`${adminApiRoutes.downloadReport}/${path.id}`);
       const blob = await response.blob();
-
-      // Step 2: Create a file from the Blob
-      const fileName = path.file_name; // Customize the file name as needed
-      const file = new File([blob], fileName, { type: blob.type });
+      const extension = path.file_name.split('.').pop().toLowerCase();
+      const fileType = mimeTypes[extension] || blob.type;
+      const file = new File([blob], path.file_name, { type: fileType });
 
       // Step 3: Check if Web Share API supports file sharing
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
