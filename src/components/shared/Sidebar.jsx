@@ -28,7 +28,7 @@ export default function Sidebar({ menuOptions, className, setClassName }) {
     <aside
       className={`${className} admin-sidebar bg-[#fff] text-black p-6 min-h-screen`}
     >
-      <span className="nav-logo-outer">
+      <div className="nav-logo-outer">
         <Link href={publicRoutes.baseRoute}>
           <div className="text-1xl flex items-center gap-2 logo-full">
             <Image
@@ -48,7 +48,7 @@ export default function Sidebar({ menuOptions, className, setClassName }) {
             className="logo-icon min-w-[50px]"
           />
         </Link>
-      </span>
+      </d>
       <button
         onClick={() => handleClassName()}
         className="sidebar-collapse-btn"

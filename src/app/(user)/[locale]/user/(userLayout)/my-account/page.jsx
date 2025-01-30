@@ -94,7 +94,6 @@ export default function AccountSettings() {
     email: Yup.string().email(t("Profile.form.emailError")),
   });
 
-  console.log('userData', userData)
   const formikProfile = useFormik({
     initialValues: {
       name: userData?.first_name || "",
