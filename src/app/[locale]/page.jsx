@@ -57,7 +57,7 @@ const LandingPage = () => {
         <div className="landing-page">
             <header className="header">
                 <div className='container flex flex-nowrap justify-between items-center'>
-                    <div style={{ display: "flex", alignItems: "center" }} className="logo">
+                    <div className="logo flex align-items-center gap-2">
                         <img src="/images/flahybaseIcon.png" width={50} height={42} alt="FlahyRecovery" />
                         <p className='hidden lg:block'><b>FLAHY</b>RECOVERY™</p>
                     </div>

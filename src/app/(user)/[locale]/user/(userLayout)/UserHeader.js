@@ -63,7 +63,7 @@ export default function UserHeader() {
     <>
       <header className="flex justify-between items-center bg-white px-5 py-3">
         <Link href={publicRoutes.baseRoute}>
-         <div className="flex items-center logo">
+         <div className="flex items-center logo gap-2">
          <Image
             src="/images/flahybaseIcon.png"
             alt="flahyrecovery"
