@@ -468,7 +468,6 @@ input[type="date"] {
 .report-images img {
   max-width: 634px;
   width: 100%;
-  min-width: fit-content;
 }
 
 @keyframes animName {
