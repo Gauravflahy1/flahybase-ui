@@ -1,0 +1,281 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import React, { useEffect, useState } from "react";
+import { useFormik } from "formik";
+import { useTranslations } from "next-intl";
+import fetchWrapper from "@/api/fetchWrapper";
+import { toast } from "react-toastify";
+import CircularProgressLoader from "@/ui/loaders/CircularProgress";
+import { adminApiRoutes } from "@/api/apiRoutes";
+import { userTypes } from "@/utils/constants";
+import { adminRoutes } from "@/utils/routes";
+import { isValidNumber, noSpacesRegex } from "@/utils/regex";
+import InputField from "@/ui/form/InputField";
+import { toLowerCase } from "@/utils";
+import { addPartnerValidationSchema } from "@/utils/validationSchemas/add-partner-schema";
+import HeaderWithBackButton from "@/components/HeaderWithBackButton";
+const AddNewPartner = () => {
+  const t = useTranslations("adminAddNewPartner");
+  const responseT = useTranslations("responses");
+  const router = useRouter();
+  const [roles, setRoles] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const validationSchema = addPartnerValidationSchema(t);
+
+  useEffect(() => {
+    const getRoles = async () => {
+      try {
+        const response = await fetchWrapper(adminApiRoutes.getRoles);
+        const data = await response;
+        setRoles(data.data ?? []);
+      } catch (error) {
+        toast.error(error || `${responseT("error.catchError")}`);
+      }
+    };
+  
+    getRoles();
+  }, [responseT]);
+
+  const createPartner = async (values) => {
+    setIsLoading(true);
+    const roleId = roles.filter((role) => {
+      return role.name == userTypes.admin;
+    })[0]?.id;
+    const payload = { ...values, role_id: roleId, email: toLowerCase(values.email) };
+    try {
+      const data = await fetchWrapper(adminApiRoutes.createPartner, {
+        method: "POST",
+        body: JSON.stringify(payload),
+      });
+
+      if (data.errors) {
+        setIsLoading(false);
+        toast.error(data.errors[0]?.message);
+        return;
+      }
+
+      toast.success(data.message);
+      setTimeout(() => {
+        router.push(adminRoutes.partners);
+      }, 500);
+    } catch (error) {
+      toast.error(error || `${responseT("error.catchError")}`); // Handle any errors
+    }
+  };
+
+  const formik = useFormik({
+    initialValues: {
+      name: "",
+      email: "",
+      contact: "",
+      address_line: "",
+      postal_code: "",
+      state: "",
+      city: "",
+    },
+    validationSchema,
+    onSubmit: (values) => {
+      createPartner(values);
+    },
+  });
+
+  return (
+    <div className="min-h-[calc(100vh-77px)] mx-auto p-4 bg-[#EDEEF1] rounded-lg">
+      <HeaderWithBackButton heading={t("title")}/>
+      <form
+        onSubmit={formik.handleSubmit}
+        className="bg-white p-4 rounded min-h-[calc(100vh-213px)]"
+      >
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <InputField
+            name="name"
+            maxLength={50}
+            label={t("form.labels.name")}
+            type="text"
+            placeholder={t("form.placeholders.name")}
+            value={formik.values.name}
+            onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
+            error={formik.errors.name}
+            touched={formik.touched.name}
+            className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.name && formik.errors.name
+              ? "border-red-500"
+              : "border-gray-300"
+              } `}
+          />
+
+          <div>
+            <label
+              htmlFor="email"
+              className="block text-sm font-medium text-lightBlack pb-2"
+            >
+              {t("form.labels.email")}
+            </label>
+            <input
+              type="email"
+              id="email"
+              {...formik.getFieldProps("email")}
+              placeholder={t("form.placeholders.email")}
+              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.email && formik.errors.email
+                ? "border-red-500"
+                : "border-gray-300"
+                }`}
+            />
+            {formik.touched.email && formik.errors.email && (
+              <p className="text-red-500 text-xs font-medium mt-1">
+                {formik.errors.email}
+              </p>
+            )}
+          </div>
+          <div>
+            <label
+              htmlFor="contact"
+              className="block text-sm font-medium text-lightBlack pb-2"
+            >
+              {t("form.labels.phone")}
+            </label>
+            <input
+              type="tel"
+              id="contact"
+              {...formik.getFieldProps("contact")}
+              placeholder={t("form.placeholders.phone")}
+              maxLength={10}
+              onInput={(e) => {
+                e.target.value = e.target.value
+                  .replace(isValidNumber, "")
+                  .slice(0, 10);
+              }}
+              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.contact && formik.errors.contact
+                ? "border-red-500"
+                : "border-gray-300"
+                }`}
+            />
+            {formik.touched.contact && formik.errors.contact && (
+              <p className="text-red-500 text-xs font-medium mt-1">
+                {formik.errors.contact}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label
+              htmlFor="address_line"
+              className="block text-sm font-medium text-lightBlack pb-2"
+            >
+              {t("form.labels.address_line")}
+            </label>
+            <InputField
+              type="text"
+              id="address_line"
+              maxLength={250}
+              placeholder={t("form.placeholders.address_line")}
+              {...formik.getFieldProps("address_line")}
+              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.address_line && formik.errors.address_line
+                ? "border-red-500"
+                : "border-gray-300"
+                } `}
+            />
+            {formik.touched.address_line && formik.errors.address_line && (
+              <p className="text-red-500 text-xs font-medium mt-1">
+                {formik.errors.address_line}
+              </p>
+            )}
+          </div>
+          <div>
+            <label
+              htmlFor="postal_code"
+              className="block text-sm font-medium text-lightBlack pb-2"
+            >
+              {t("form.labels.postal_code")}
+            </label>
+            <InputField
+              type="text"
+              id="postal_code"
+              placeholder={t("form.placeholders.postal_code")}
+              {...formik.getFieldProps("postal_code")}
+              maxLength={6}
+              onInput={(e) => {
+                e.target.value = e.target.value
+                  .replace(isValidNumber, "")
+                  .slice(0, 6);
+              }}
+              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.postal_code && formik.errors.postal_code
+                ? "border-red-500"
+                : "border-gray-300"
+                } `}
+            />
+            {formik.touched.postal_code && formik.errors.postal_code && (
+              <p className="text-red-500 text-xs font-medium mt-1">
+                {formik.errors.postal_code}
+              </p>
+            )}
+          </div>
+          <div>
+            <label
+              htmlFor="state"
+              className="block text-sm font-medium text-lightBlack pb-2"
+            >
+              {t("form.labels.state")}
+            </label>
+            <InputField
+              type="text"
+              id="state"
+              maxLength={50}
+              placeholder={t("form.placeholders.state")}
+              {...formik.getFieldProps("state")}
+              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.state && formik.errors.state
+                ? "border-red-500"
+                : "border-gray-300"
+                } `}
+            />
+            {formik.touched.state && formik.errors.state && (
+              <p className="text-red-500 text-xs font-medium mt-1">
+                {formik.errors.state}
+              </p>
+            )}
+          </div>
+          <div>
+            <label
+              htmlFor="city"
+              className="block text-sm font-medium text-lightBlack pb-2"
+            >
+              {t("form.labels.city")}
+            </label>
+            <InputField
+              type="text"
+              id="city"
+              maxLength={50}
+              placeholder={t("form.placeholders.city")}
+              {...formik.getFieldProps("city")}
+              className={`font-medium text-sm border py-[10px] px-3 rounded w-full border-inputBorder text-lightBlack focus:outline-none ${formik.touched.city && formik.errors.city
+                ? "border-red-500"
+                : "border-gray-300"
+                } `}
+            />
+            {formik.touched.city && formik.errors.city && (
+              <p className="text-red-500 text-xs font-medium mt-1">
+                {formik.errors.city}
+              </p>
+            )}
+          </div>
+        </div>
+        <div className="mt-6 text-right">
+          <button
+            type="submit"
+            className="bg-primary text-white font-semibold px-6 py-3 rounded-md hover:bg-[#868686]"
+            disabled={isLoading}
+          >
+            {isLoading ? (
+              <CircularProgressLoader />
+            ) : (
+              `${t("form.submitButton")}`
+            )}
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+};
+
+export default AddNewPartner;

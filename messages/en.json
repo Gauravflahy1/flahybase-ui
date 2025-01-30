@@ -1,0 +1,1063 @@
+{
+  "landingPage": {
+    "header": {
+      "logoAlt": "FlahyRecovery™"
+    },
+    "content": {
+      "heading": "FlahyRecovery™",
+      "comingSoon": "Coming Soon..",
+      "precisionWithAI": "Enabling Precision with {highlight}",
+      "descriptionSpan": "FlahyRecovery™ is an AI-powered test that personalizes cancer treatment, leading to better health outcomes. ",
+      "description": "The report offers actionable insights into tumour behaviour, informing more effective clinical management. ",
+      "registerInterest": "Register Interest"
+    },
+    "restrictionForm": {
+      "message": "Apologies, we are unable to allow you access to our FlahyRecovery™ User Application, as we currently do not offer services in your jurisdiction. Please drop your email addresses here, and we will notify you as soon as we begin operations in your jurisdiction.",
+      "thankYou": "Thank You!",
+      "emailPlaceholder": "Enter Your Email", 
+      "emailError": "Invalid email format",
+      "emailRequired": "Email is required",
+      "submitButton": "Submit",
+      "submitting": "Submitting..."
+    },
+    "tabs": {
+      "overview": "Overview",
+      "clinicalUtility": "Clinical Utility",
+      "exploreReport": "Explore the Report",
+      "faq": "FAQ",
+      "filterTopic": "Filter by topic",
+      "orderTheTest": "Order the Test"
+    },
+    "footerLinks": {
+      "aboutUs": "About Us",
+      "privacyPolicy": "Privacy Policy",
+      "termsConditions": "Terms & Conditions",
+      "waiver": "Waiver",
+      "sitemap": "Sitemap"
+    },
+    "overview": {
+      "title": "Personalizing Clinical Management by ",
+      "capturing": "Capturing The TME.",
+      "description": "The FlahyRecovery™ test is built to address the difference in Tumour progression across individuals resulting from variations in their genetic profiles.",
+      "immuneStatesTitle": "Immune States of The TME",
+      "immuneStates": {
+        "elevated": {
+          "label": "Elevated Immunity",
+          "content1": "The EI Tumour is 'Hot' from the immunological standpoint.",
+          "content2": "The immune system has detected the Tumour and is in active state.",
+          "content3": "This is shown via high immune cell presence in the TME."
+        },
+        "moderate": {
+          "label": "Moderate Immunity",
+          "content1": "The MI Tumour is “Intermediate” from the immunological standpoint.",
+          "content2": "The Tumour is able mostly progress undetected by the immune system.",
+          "content3": "This is shown via reduced immune cell presence in the TME versus the EI Tumour."
+        },
+        "suppressed": {
+          "label": "Suppressed Immunity",
+          "content1": "The SI Tumour is 'Cold' from the immunological standpoint.",
+          "content2": "The Tumour has suppressed immune system activity within the TME.",
+          "content3": "This is illustrated via scarce immune cell presence in the TME and the presence of TAMs."
+        }
+      },
+      "tmeUnderstanding": "Understanding The Tumour Microenvironment (TME)",
+      "tmeDescription": "The Tumour Microenvironment is the biological environment surrounding cancer cells, and understanding its condition especially with regards to the immune system activity is key to detecting how the Tumour is progressing in the body, and how the immune system is reacting to it.",
+      "flahyRecoveryTitle": "FlahyRecovery's Innovative Tumour Assessment",
+      "flahyRecoveryDescription": "FlahyRecovery™ utilizes a statistical algorithm to assess the expression of a comprehensive gene panel of genes involved in immune system functioning and Tumour response. This results in an accurate assessment of whether the Tumour is hot, intermediate, or cold, from the immunological standpoint.",
+      "tumourCell": "Tumour Cell",
+      "tumorMacrophages": "Tumour-Associated Macrophages",
+      "naturalKiller": "Natural Killer (NK)",
+      "dendriticCell": "Dendritic Cell",
+      "tCell": "T-Cell",
+      "cancerCellAlt": "Add Report for Tumour Cell",
+      "tumorMacrophagesAlt": "Add Report for Tumour-Associated Macrophages",
+      "naturalKillerAlt": "Add Report for Natural Killer",
+      "dendriticCellAlt": "Add Report for Dendritic Cell",
+      "tCellAlt": "Add Report for T-Cell"
+    },
+    "ClinicalUtility": {
+      "leverageHeading": "Leverage the Power of Targeted RNA Sequencing To Digitize Relevant TME Biology & an AI Algorithm To Process It",
+      "specificity": "Mean Immune Subtype Sensitivity of ~78% across EI, MI, & SI Tumours.",
+      "sensitivity": "Mean Immune Subtype Specificity of ~88% across EI, MI, & SI Tumours.",
+      "header": "Leverage The Power of Targeted RNA Sequencing To Digitize Relevant TME Biology & an AI Algorithm To Process It",
+      "description1": "Focusing on the RNA is key to digitizing gene expression. RNA is the instruction set for protein synthesis.",
+      "description2": "Targeting specific RNA Transcripts linked to the FlahyRecovery™ Gene Panel improves digitization robustness and use of FFPE.",
+      "clickHere": "Click Here",
+      "description3": "The FlahyRecovery™ Gene Panel consists of 1275 genes associated to immune system functioning. {click} to view the panel.",
+      "description4": "A trained AI algorithm allows to comprehensible process the digitized biology.",
+      "summaryHeader": "Summary Descriptions on Clinical Utility of FlahyRecovery™ Subtype Results",
+      "immuneStates": {
+        "elevated": {
+          "label": "Elevated Immunity",
+          "content1": "The EI Tumour has elevated immune cell signaling and immune signal transduction.",
+          "content2": "The active immune system status gives these Tumours the best overall prognosis versus SI and MI Tumours.",
+          "content3": "Importantly the EI Tumour has a positive prognosis under immune checkpoint inhibitor administration. This is due to Immune Infiltration within the TME and increased expression of immune checkpoint, due to late stage activation or exhaustion of Immune-Cells. With checkpoint inhibition, the immune cells can effectively recognize the Tumour cells."
+        },
+        "moderate": {
+          "label": "Moderate Immunity",
+          "content1": "The MI Tumour has moderate immune cell signaling and signaling transduction. The immune cells are not activated and there is reduced checkpoint expression versus EI Tumours.",
+          "content2": "These Tumours have a better overall prognosis and survival than the SI Tumour.",
+          "content3": "Given the inactive status of the immune cells, combination treatment procedures that include activation of T-Cells, followed by checkpoint inhibition may improve treatment outcome."
+        },
+        "suppressed": {
+          "label": "Suppressed Immunity",
+          "content1": "The SI Tumour has suppressed immune cell signaling and signal transduction.",
+          "content2": "The SI Tumours have a worse overall prognosis versus EI & MI Tumours.",
+          "content3": "Given the suppressed nature of the TME, it is beneficial to assess these Tumours as frequently and thoroughly as possible, for accurate response assessment and in-time clinical management changes. Combination therapies that target the immunosuppressive cells are likely to improve treatment outcomes."
+        }
+      },
+      "actionableResultsHeader": "FlahyRecovery™ Provides Actionable Results on The Following Tumours.",
+      "testDescription": "Metrics of FlahyRecovery™",
+      "understandHowWorksHeader": "Understand How FlahyRecovery™ Works In Detail",
+      "assayPaperDescription": "The FlahyRecovery™ Immune Subtyping Assay Paper",
+      "comingSoon": "Coming Soon",
+      "instructionsForUse": "FlahyRecovery™ Instructions For Use",
+      "download": "Download",
+      "cancerTypes": {
+        "breastCancer": "Breast Cancer",
+        "nonSmallCellLungCancer": "Non Small Cell Lung Cancer",
+        "gastricCancer": "Gastric Cancer",
+        "headAndNeckCancer": "Head and Neck Cancer",
+        "skinCancer": "Skin Cancer",
+        "colonCancer": "Colon Cancer",
+        "kidneyCancer": "Kidney Cancer",
+        "pancreaticCancer": "Pancreatic Cancer",
+        "brainCancer": "Brain Cancer",
+        "esophagealCancer": "Esophageal Cancer",
+        "prostateCancer": "Prostate Cancer",
+        "bladderCancer": "Bladder Cancer"
+      }
+    },
+    "faq": {
+      "heading": "FlahyRecovery™ Frequently Asked Questions",
+      "general": {
+        "label": "GENERAL",
+        "heading1": "How does FlahyRecovery™ inform clinical management?",
+        "content1": "FlahyRecovery™ is an immune subtyping assay for solid tumours that assess the Tumour microenvironment from the immunological standpoint. The subtype results are informative of how the Tumour is progressing in the body and if the immune system is responding to it. This informs clinical management.",
+        "heading2": "What is needed for the FlahyRecovery™ test?",
+        "content2": "The tissue sample/specimen in FFPE form. These are also known as tissue blocks.",
+        "heading3": "How is FlahyRecovery™ different from a DNA sequencing based test?",
+        "content3": "FlahyRecovery™ utilizes targeted RNA sequencing versus DNA sequencing which looks at the DNA. As RNA is the instruction set for gene expression, focusing on it gives a clear picture of the Tumour microenvironment from an immunological standpoint.",
+        "heading4": "What is the turnaround time?",
+        "content4": "The turnaround time is 2-3 weeks and will be 2 weeks for most cases. We are working to reduce this to 1 week.",
+        "heading5": "When is the ideal time to order the FlahyRecovery™ test?",
+        "content5": "The ideal time is right after a cancer diagnosis, or right after the surgical removal of the Tumour tissue."
+      },
+      "reports": {
+        "label": "REPORTS",
+        "heading1": "How will I receive the FlahyRecovery™ Report?",
+        "content1": "The FlahyRecovery™ report will be delivered via the FlahyRecovery™ web application. Users will receive a notification on their mobile number/email once their report is ready. The report will show up on the user dashboard upon login. You can then share the report with your clinician/oncologist."
+      },
+      "ordering": {
+        "label": "ORDERING & LOGISTICS",
+        "heading1": "How to order FlahyRecovery™?",
+        "content1": "You can order FlahyRecovery™ by filling in the order form, a Flahy associate will then reach out to you and guide you on the simple process, which involves connecting you to our diagnostic lab partner that is nearest to your location.",
+        "heading2": "Will I have to ship the specimen?",
+        "content2": "There is no need for you to send the specimen to us. Flahy or our diagnostic lab partners will handle the logistics from and to the medical center, that is housing your specimen."
+      },
+      "billing": {
+        "label": "BILLING",
+        "heading1": "How to pay for FlahyRecovery™?",
+        "content1": "Flahy does not accept direct payments for FlahyRecovery™. You would pay directly to our lab partner that would be handling your FlahyRecovery™ order. A Flahy associate will guide you on that."
+      }
+    },
+    "exploreReport": {
+      "heading": "The FlahyRecovery™ Report And It's Sections"
+    },
+    "videoSteps": {
+      "title": "The FlahyRecovery™ Process Step By Step",
+      "steps1": {
+        "label": "Obtaining The Specimen",
+        "description": "The FlahyRecovery™ process begins with obtaining a very small sample of the preserved Tumour biopsy or surgically removed Tumour tissue."
+      },
+      "steps2": {
+        "label": "Digitizing TME Biology",
+        "description": "The relevant biological information is then digitised via a specialised machine in a process also known as Next Generation Sequencing."
+      },
+      "steps3": {
+        "label": "Processing The Biology",
+        "description": "This digitised biology is then fed to a trained algorithm that processes it to assess the status of the TME from the immunological standpoint."
+      },
+      "steps4": {
+        "label": "Reporting The Result",
+        "description": "The result is then put on a report with relevant supporting information and shared via the FlahyRecovery™ application."
+      }
+    },
+    "reachOut": {
+      "title": "Order / Know more about FlahyRecovery™",
+      "contactInfo": "Connect with us via submitting this form or call us at ",
+      "knowMore": "to know more.",
+      "reachOutButton": "Reach Out to Us",
+      "partnerButton": "Partner With Us",
+      "form": {
+        "submitButton": "Submit",
+        "firstName": {
+          "label": "First Name",
+          "validation": {
+            "required": "First Name is required",
+            "invalid": "Please enter a valid first name"
+          }
+        },
+        "lastName": {
+          "label": "Last Name",
+          "validation": {
+            "required": "Last Name is required",
+            "invalid": "Please enter a valid last name"
+          }
+        },
+        "email": {
+          "label": "Email Address",
+          "validation": {
+            "required": "Email Address is required",
+            "invalid": "Please enter a valid email address"
+          }
+        },
+        "contact": {
+          "label": "Phone",
+          "validation": {
+            "required": "Phone number is required",
+            "valid": "Please enter a valid phone number"
+          }
+        },
+        "zipCode": {
+          "label": "Zip Code",
+          "validation": {
+            "required": "Zip Code is required",
+            "invalid": "Please enter a valid zip code"
+          }
+        },
+        "country": {
+          "label": "Country",
+          "validation": {
+            "required": "Country is required",
+            "invalid": "Please enter a valid country"
+          }
+        },
+        "city": {
+          "label": "City",
+          "validation": {
+            "required": "City is required",
+            "invalid": "Please enter a valid City"
+          }
+        },
+        "company": {
+          "label": "Company",
+          "validation": {
+            "invalid": "Please enter a valid company name"
+          }
+        },
+        "comments": {
+          "label": "Comments",
+          "validation": {
+            "invalid": "Please enter a valid comments"
+          }
+        }
+      },
+      "privacyPolicyDescription": "Flahy would like to send you information about our products and services. You may unsubscribe from these communications at any time. By submitting your information you are agreeing to Flahy’s",
+      "and": "and",
+      "terms": "terms",
+      "privacyPolicy": "privacy policy"
+    },
+    "footer": {
+      "description": "Want to know more or get the FlahyRecovery™ test done? Please enter your email and our team will get in touch with details and updates.",
+      "emailPlaceholder": "Enter Your Email",
+      "submitButton": {
+        "default": "Submit",
+        "loading": "Submitting..."
+      },
+      "errorMessage": "Please enter a valid email address.",
+      "successMessage": "We will contact you soon!",
+      "copyRight": "{year} © Flahy. All Rights Reserved.",
+      "poweredBy": "Flahybase.com"
+    }
+  },
+  "termsAndConditionPage": {
+    "heading": "Terms and Conditions",
+    "lastUpdated": "Last Updated",
+    "description": "These terms and conditions (“Terms”) govern the use of FlahyRecovery Application, a software that is developed and offered by Flahy on FlahyRecovery's website {homePage} or can be downloaded as an application that can be used to (a) store existing digital data or digitise and store health or medical data, and (b) to receive FlahyRecovery reports (“Software”). FlahyRecovery is an in-vitro diagnostic developed and offered by Flahy. These Terms also include any other guidelines, additional terms, policies, or disclaimers made available or issued by FLH Technologies Private Limited (“Flahy”, “we”, “our”, or “us”) from time to time.",
+    "bindingContract": "These Terms constitute a binding and enforceable contract between Flahy and the user of the Software (“you”). You represent and warrant that you have full legal capacity and authority to agree and bind yourself to these Terms. If you are using the Software on behalf of another party (for example, a company or an organisation), you represent and warrant that you have the authority to enter into these Terms on behalf of such party and bind such party to these Terms. ",
+    "labPartners": "If you are a laboratory that we have partnered with in relation to the Software (“Lab Partner(s)”), these Terms will act as additional terms, requirements, and conditions based on which you will use the Software under the agreement executed between Flahy and you (“Agreement”). Notwithstanding anything mentioned in the Terms or the Agreement, if there is a conflict between the provisions of these Terms and the provisions of the Agreement, the provisions of the Agreement will prevail.",
+    "consentAgreement": "By using the Software, you agree that you have read, understood, and be bound by these Terms as amended from time to time, and that you comply with its requirements.",
+    "acceptTermsPrompt": "By using the Software, you agree that you have read, understood, and be bound by these Terms as amended from time to time, and that you comply with its requirements.",
+    "acceptButton": "Accept",
+    "theSoftware": {
+      "title": "THE SOFTWARE",
+      "description1": "The Software is an application that can be used to store existing digital data or digitise and store health or medical data (“Medical Data”). The Software also allows you to receive FlahyRecovery reports that will be generated based on the FlahyRecovery tests (“Reports”). ",
+      "description2": "To use the Software, you will have to complete the registration and the sign on process on FlahyRecovery’s website. Flahy reserves the right to offer its users with free trials and evaluation products. These Terms shall also apply for free trials or evaluation products.",
+      "description3": "You are responsible and liable for all activities that take place on or through the Software. Flahy is not liable for any unauthorised access to the Software, including but not limited to hacking and security breaches. Flahy reserves, at its sole discretion, the right to revoke your use of the Software if it is of the opinion that the Software is being used by an unauthorised party or in an unauthorised manner."
+    },
+    "reports": {
+      "title": "REPORTS",
+      "description1": "The Software allows you to receive Reports and you shall have sole ownership over the contents of the Reports generated through the Software.",
+      "description2": "The Report is intended solely for informational purposes and shall not be construed as a medical certificate, a medical laboratory report, or a diagnostic report. The Report is not a substitute for professional medical advice, and a qualified healthcare professional should be consulted for comprehensive evaluation.",
+      "description3": "You grant Flahy a non-exclusive, worldwide, perpetual, irrevocable, transferable, sublicensable, and royalty-free licence to (i) use, analyse, publish, display, store, host, communicate, distribute, make available, modify, adapt, translate, and create derivative works of the Medical Data for the purpose of providing Reports and other services as agreed between the parties from time to time; and (ii) use Medical Data for analytics, development, machine learning and other business purposes.",
+      "description4": "The Software allows you to download Reports only in formats specified by Flahy."
+    },
+    "yourResponsibility": {
+      "title": "YOUR RESPONSIBILITIES",
+      "introText": "If you are an individual, you represent and warrant that:",
+      "patientResponsibility1": "you have consented to processing your personal data;",
+      "patientResponsibility2": "you are solely responsible for all activities that occur on or through the Software; and ",
+      "patientResponsibility3": "you are solely responsible for the accuracy, correctness and completeness of the Medical Data that you provide to us.",
+      "labIntroText": "If you are a Lab Partner, you represent and warrant that:",
+      "labPartnerResponsibility1": "you own and have obtained all necessary permissions and consents under applicable laws, including data protection laws to provide and upload Medical Data on the Software and to grant the licences under these Terms;",
+      "labPartnerResponsibility2": "you are solely responsible for the accuracy, correctness and completeness of the Medical Data that you provide to us;",
+      "labPartnerResponsibility3": "you are solely responsible for all activities that occur on or through the Software;",
+      "labPartnerResponsibility4": "the Medical Data does not and shall not violate your obligations or responsibilities under other agreements;",
+      "labPartnerResponsibility5": "the Medical Data does not and shall not violate, or infringe any applicable laws; and",
+      "labPartnerResponsibility6": "the Medical Data shall not misappropriate or violate any third-party rights.",
+      "softwraeIntroText": "You shall not use the Software in any manner except as expressly permitted in these Terms. Without limiting the generality of the preceding sentence, you shall not:",
+      "softwareProhibitedUse1": "infringe any proprietary rights, including but not limited to copyrights, patents, trademarks, or trade secrets, belonging to us, or any third party;",
+      "softwareProhibitedUse2": "except as may be provided hereunder, access, use, distribute, modify, reverse engineer, create any derivative works, sell, rent, use artificial intelligence or other such tools, or license the Software or any portion thereof;",
+      "softwareProhibitedUse3": "use the Software to transmit any data or send or upload any material that contains viruses, Trojan horses, worms, time-bombs, cancelbots, keystroke loggers, spyware, adware, or any other harmful programmes or similar computer code designed to adversely affect the operation of any computer software or hardware;",
+      "softwareProhibitedUse4": "circumvent, disable or otherwise interfere with any security related features of the Software or jeopardise or prejudice the operation, quality or integrity of the Software;",
+      "softwareProhibitedUse5": "make any back-ups or archival copies of the Software or any part thereof; or",
+      "softwareProhibitedUse6": "violate applicable laws in any manner.",
+      "userObligation1": "You shall obtain and maintain at your own expense all the necessary computer hardware, software, modems, connections to the Internet, and other items required for the access to and use of the Software.",
+      "userObligation2": "You agree to upgrade your hardware and systems for smooth access of the Software as and when required in order to be compatible with the upgraded version of the Software, if any.",
+      "marketingCooperation": "You shall cooperate with Flahy in developing and sharing testimonials, anonymous case studies, marketing materials, return-on-investment calculations, and measurement criteria for the value, benefits, and cost savings derived from the Software. You agree to make available all such content to Flahy as mutually agreed between you and Flahy in writing.",
+      "feedbackRights": "Flahy may request you to submit suggestions and other feedback, including bug reports, relating to the Software from time to time (“Feedback”). You grant Flahy the right to freely use, copy, disclose, create derivative works on, publish, display, distribute, and exploit the Feedback without any payment of royalty, acknowledgement, prior consent, or any other form of restriction arising out of your intellectual property rights.",
+      "cooperationForBreach": "You shall extend full cooperation, at your cost, to Flahy in its defence of any proceedings that may be initiated against it due to a breach of your obligations or covenants under these Terms."
+    },
+    "intellectualProperty": {
+      "title": "INTELLECTUAL PROPERTY",
+      "content1": "All rights, title, and interest in and to the Software, including all intellectual property rights arising out of the Software, are owned by or otherwise licensed to Flahy. Subject to your compliance with these Terms, Flahy grants you a non-exclusive, non-transferable, non-sublicensable, royalty-free, revocable, and limited licence to use the Software in accordance with its features.",
+      "content2": "Except as stated in these Terms, nothing in these Terms should be construed as conferring any right in or license to Flahy’s or any third party’s intellectual property rights."
+    },
+    "consideration": {
+      "title": "CONSIDERATION",
+      "content": "If you are an individual, in consideration of accessing and using the Software, you acknowledge and consent to the processing of your personal data as part of this exchange."
+    },
+    "termAndTermination": {
+      "title": "TERM AND TERMINATION",
+      "content1": "These Terms shall remain in effect (i) unless terminated in accordance with the terms hereunder; or (ii) if you are a Lab Partner, until the expiry or the termination of the Agreement. ",
+      "content2": "Termination for Convenience: Flahy may terminate these Terms at any time by providing a prior written notice of 30 (Thirty) days to you.",
+      "content3": "Termination for Cause: Without prejudice to any of its rights or remedies, Flahy may at any time terminate these Terms with immediate effect by giving written notice to the other party if (i) you commit a breach of any provision of these Terms and (if such breach is remediable) fails to remedy that breach within 30 (Thirty) days after being notified in writing to do so; or (ii) you are dissolved, wound-up, surrenders its charter documents, files a petition for bankruptcy, makes a proposal to its creditors, or has a receiving order made against it.",
+      "content4": "Upon termination of these terms and conditions:",
+      "content5": "you shall not be permitted to use the Software, and you agree to provide reasonable assistance to Flahy and its personnel for disconnecting the Software from your company systems; and",
+      "content6": "these Terms shall terminate, except for those clauses that expressly or are intended to survive termination or expiry."
+    },
+    "disclaimersAndWarranties": {
+      "title": "DISCLAIMERS AND WARRANTIES",
+      "intro": "You agree that your use of the Software is at your sole risk.",
+      "content1": "You agree that your use of the Software is at your sole risk.",
+      "content2": "Flahy does not recommend, endorse, or make any representation about the efficacy, appropriateness or suitability of any Medical Data that is uploaded on the Software and disclaims all liabilities or warranties arising out of or in connection with any Medical Data.",
+      "content3": "The Software is provided on an “as is” and “as available” basis. Flahy does not warrant that the operation of the Software will be uninterrupted or error-free or that the functions contained in the Software will meet your requirements.",
+      "content4": "Flahy does not warrant or represent that the Software will be compatible with any third-party hardware or software. It shall be your responsibility to ensure compatibility of the Software prior to the use.",
+      "content5": "To the fullest extent permissible under applicable law, Flahy expressly disclaims all warranties of any kind, express or implied, arising out of the Software, including warranties of merchantability, fitness for a particular purpose, satisfactory quality, accuracy, title and non-infringement, compatibility, applicability, usability, appropriateness, and any warranty that may arise out of the course of performance, course of dealing, or usage of trade.",
+      "content6": "You hereby accept full responsibility for any consequences that may arise from your use of the Software, and expressly agree and acknowledge that Flahy shall have no liability with respect to the Software.",
+      "content7": "To the fullest extent permissible by law, Flahy disclaims all liability to you for any loss or damage arising out of or due to:",
+      "content8": "your use of, inability to use, or availability or unavailability of the Software or any part thereof;",
+      "content9": "the Software being infected with any malicious code or viruses; or",
+      "content10": "the failure of the Software to remain operational for any period of time."
+    },
+    "indemnity": {
+      "title": "INDEMNITY",
+      "content": "You shall, at your own expense, indemnify, defend, and hold harmless Flahy, its affiliates, and their respective members, personnel, directors, employees, customers, vendors, and sub-contractors against any and all claims, actions, liabilities, damages, losses, costs, or expenses (including but not limited to attorneys’ fees and costs) arising from or in connection with (a) a breach by you of any of your representations, warranties or obligations under these Terms; (b) any alleged or actual violation, misappropriation or infringement of intellectual property rights; or (c) any fraud, negligence or wilful misconduct."
+    },
+    "consent": {
+      "title": "CONSENT TO USE DATA",
+      "content": {
+        "analytics": "Flahy may in accordance with its Privacy Policy use information and data pertaining to the use of the Software for analytics, trends’ identification and other internal business purposes to further enhance the effectiveness and efficiency of the Software.",
+        "disclosure": "You hereby expressly authorise Flahy to disclose any and all information relating to you in Flahy’s possession to any law enforcement or other government officials, if Flahy believes it is necessary or appropriate in connection with the investigation or resolution of possible crimes, including but not limited to your identity, information provided by you, your banking information, and your correspondence details. You further understand that Flahy might be directed to disclose any such information if required by any judicial order, law, regulation or valid governmental request.",
+        "labPartner": "If you are a Lab Partner, you acknowledge and warrant that you have obtained all necessary, desirable, and adequate consents for us to process personal data in relation to individuals."
+      }
+    },
+    "serviceLevels": {
+      "title": "SERVICE LEVELS",
+      "scheduledMaintenance": "Scheduled Maintenance: Flahy reserves, solely at its discretion, the right to make the Software unavailable for access for scheduled maintenance.",
+      "reporting": "Reporting: You agree to report any unscheduled system downtime and any error, bug, or defect in the Software to {email} immediately upon becoming aware or receiving notice of such system downtime, error, bug, or defect.",
+      "exemptions": "The provisions of this clause shall not apply to any performance issues (i) caused by factors or circumstances outside of Flahy ’s reasonable control, including the conditions detailed in 13; (ii) that result from your equipment or third party equipment, or both; (iii) that result from cloud service providers, or their equipment or services; (iv) caused by the termination of your access to the Software pursuant to Flahy ’s rights under these Terms; or (v) caused by misuse of the Software, including use of the Software in breach of these Terms, or other than in accordance with instructions that Flahy may provide from time to time."
+    },
+    "modificationOfSoftware": {
+      "title": "MODIFICATION OF SOFTWARE",
+      "content": "Flahy reserves the right at any time to modify, suspend or discontinue, temporarily or permanently, the Software (or any part thereof) with or without notice or cause, and you agree to provide all reasonable assistance to Flahy in this regard. You agree and acknowledge that Flahy shall not be liable to you or to any third party for any such modification, suspension or discontinuation of the Software."
+    },
+    "updates": {
+      "title": "UPDATES",
+      "content": "Flahy reserves the right to make any minor modifications or enhancements, or temporary programme fixes or patches, if any, to the Software (“Updates”), and you agree to provide all reasonable assistance to Flahy for making such Updates. You agree that the addition of major functions or significant new features to the Software is not an Update. Flahy shall, in its sole discretion, have the right to determine what constitutes an Update."
+    },
+    "confidentiality": {
+      "title": "CONFIDENTIALITY",
+      "content": "You acknowledge that the Software contains Flahy and its licensors’ trade secrets and confidential information. You agree to hold and maintain the Software in confidence, and not to furnish any other person with a copy of the Software. You agree to use a reasonable degree of care to protect the confidentiality of the Software. You will not remove or alter any of Flahy ’s or its licensors’ proprietary notices. Your obligations under this clause shall continue even after these Terms have expired or been terminated. Without limiting the generality of the foregoing, you further agree not to publish or otherwise publicly distribute the results of any benchmark tests related to the Software that are made available to you by Flahy."
+    },
+    "forceMajeure": {
+      "title": "FORCE MAJEURE",
+      "content": "Flahy shall not be liable to you if it prevented from or delayed in performing its obligations or from carrying on its business, by acts, events, omissions or accidents beyond its reasonable control, including, without limitation, epidemics, pandemics, quarantines, curfews, lockdowns, strikes, lock-outs or other industrial disputes (whether involving Flahy ’s workforce or not), failure of a utility service or telecommunications network, act of God, fire, flood, earthquake, storm, war, riot, civil commotion, malicious damage, compliance with any law or governmental order, rule, regulation or direction, accident, breakdown of machinery, or default of suppliers or sub-contractors."
+    },
+    "governingLaws": {
+      "title": "GOVERNING LAW AND DISPUTE RESOLUTION",
+      "content": "These Terms shall be governed, interpreted, and construed in accordance with the laws of India. Subject to the dispute resolution provisions hereunder, the courts in New Delhi, India shall have exclusive jurisdiction in connection with any dispute arising out of these Terms.",
+      "paragraph": "Any disputes or differences arising out of these Terms shall be resolved by arbitration in accordance with the Arbitration and Conciliation Act, 1996, and rules made thereunder as amended from time to time and incorporated hereunder by reference. The arbitral tribunal shall consist of 1 (One) arbitrator mutually appointed by the parties. The seat and venue of arbitration shall be New Delhi, India. Each party shall bear its own costs in relation to any dispute."
+    },
+    "miscellaneous": {
+      "title": "MISCELLANEOUS",
+      "line1": "Modification: Flahy reserves the right at any time to modify these Terms and to add new or additional terms or conditions related to your use of the Software. Such modifications and additional terms and conditions will be communicated to you and, unless expressly rejected (in which case these Terms shall terminate), will be effective immediately and will be incorporated into these Terms. In the event, that you refuse to accept such changes, please do not use the website or the Software, or download Reports from the Software.",
+      "line2": "Relationship: Nothing contained in these Terms creates any agency, partnership, or other form of joint enterprise between Flahy and you.",
+      "line3": "Severability: If any clause of these Terms is determined by any court or other competent authority to be unlawful or unenforceable, the other clauses of these Terms will continue in effect. If any unlawful or unenforceable clause would become lawful or enforceable if part of it were deleted, that part will be deemed to be deleted, and the rest of the clause will continue in effect (unless that would contradict the clear intention of the clause, in which case the entirety of the relevant clause will be deemed to be deleted).",
+      "line4": "Assignment: You shall not assign your rights or obligations hereunder to your affiliates or any third party without Flahy’s prior written consent. Flahy may assign its rights or obligations to any third party without your consent or any prior notice to you.",
+      "line5": "Third Party Rights: No third party shall have any rights to enforce any terms contained herein."
+    },
+    "contactUs": {
+      "title": "CONTACT US",
+      "message": "You may contact us with any inquiry relating to these Terms or to our Software by writing to us at {email}. Any notice or other communication in connection with these Terms shall be in writing in the English language and shall be sufficiently given or served, if delivered or sent to us through email at {email} or through post at G03, Plot 3, Sector 26, Madhya Marg, Chandigarh, India, 160101."
+    }
+  },
+  "privacypolicyPage": {
+    "heading": "Privacy Policy",
+    "effectiveDate": "Last Updated",
+    "introduction": {
+      "introductionTitle": "INTRODUCTION",
+      "privacyPolicy": "This Privacy Policy (“Policy”) outlines FLH Technologies Private Limited’s (“Flahy”, “we”, “our”, or “us”) practices concerning the storage, use, processing, and disclosure of personal data that (i) has been shared with us by you to avail and access the Software; or (ii) has been shared with us by Lab Partners with whom you have shared your personal data authorising them to access and use the Software on your behalf.",
+      "capitalizedTerms": "Please note that unless specifically defined in this Policy, capitalised terms shall have the same meaning as ascribed to them in our Terms and Conditions that are available at {termsPage} (“Terms”). Please read this Policy in consonance with the Terms.",
+      "dataPrivacy": "At Flahy, we care about keeping your personal data safe and respecting your privacy. Please read this Policy carefully to understand how we handle personal data.",
+      "diagnosticTool": "The Software can be accessed on FlahyRecovery's website {homePage} or can be downloaded as an application that can be used to store existing digital data or digitise and store health or medical data and also allows you to receive FlahyRecovery reports. Where required under applicable laws, we only process your personal data based on the consent that you grant to us or Lab Partners (as the case may be). "
+    },
+    "dataWeCollect": {
+      "dataWeCollectTitle": "THE DATA WE COLLECT ABOUT YOU",
+      "patientTitle": "If you are an individual: We may process the following personal data about you:",
+      "patientIdentityData": "Identity Data: This includes data such as your first and last name, email, date of birth, gender, title, address and identification documents.",
+      "patientContactData": "Contact Data: This includes data such as your phone number, and email address.",
+      "patientHealthData": "Medical Data: This includes data such as your biological information, genetic information,  pathology reports and other test reports and treatment plans.",
+      "patientUsageData": "Usage Data: This includes the data relating to how the Software is being used, for how long it is used, and when it is used.",
+      "patientGovernmentIdentifiers": "Government Identifiers: This includes information such as Aadhaar numbers, PAN numbers, or other such government-issued identifiers that would help us provide our services.",
+      "partnerTitle": "If You are Staff of a Lab Partner: We may process the following personal data about you. ",
+      "partnerIdentityData": "Identity Data: This includes data such as your first and last name, email, date of birth, gender, title, address and identification documents.",
+      "partnerContactData": "Contact Data: This includes data such as your phone number, and email address.",
+      "partnerUsageData": "Usage Data: This includes the data relating to how the Software is being used, for how long it is used, and when it is used."
+    },
+    "howWeCollectData": {
+      "howWeCollectDataTitle": "HOW WE COLLECT DATA ABOUT YOU",
+      "title": "We use different methods to collect data from and about you including:",
+      "directInteractions": "Direct Interactions: We collect data directly from you if and when you provide it to us to access or avail our Software, or through any other interaction with our team.",
+      "informationThroughLabPartners": "Information through Lab Partners: We receive your data from Lab Partners with whom you share your data to avail or to access and use the Software.",
+      "automaticTechnologies": "Automatic Technologies or Interactions: As you use, interact with, and navigate the Software, we will automatically collect data about your usage patterns. We collect this data by using server logs and other similar technologies.",
+      "informationAboutDevice": "Information we collect about you and your device: Each time you access our Software, we automatically collect computer metadata through the use of cookies and other similar technologies to provide, improve, and maintain the Software."
+    },
+    "personalDataUse": {
+      "howWeUseYourPersonalDataTitle": "HOW WE USE YOUR PERSONAL DATA AND FOR WHAT PURPOSES",
+      "usePersonalDataDescription": "We will only use your personal data in accordance with applicable laws. Most commonly, we will use your personal data to provide you services in relation to the Software, to meet our contractual obligations with Lab Partners with whom you have shared your personal data, or where we need to comply with a legal obligation.",
+      "generalPurposeIntro": "In general, we will not use or disclose personal data except in accordance with the following purposes or activities to:",
+      "purpose1": "perform our obligations with you in relation to the Software;",
+      "purpose2": "perform our obligations that arise out of the arrangement we have entered into with Lab Partners in connection with you;",
+      "purpose3": "administer and protect our business and the Software, including troubleshooting, data analysis, system testing, and performing internal operations;",
+      "purpose4": "monitor trends so we can improve the Software;",
+      "purpose5": "get appropriate regulatory approvals, research and development, improve our business and delivery models;",
+      "purpose6": "enforce our Terms;",
+      "purpose7": "respond to court orders, establish or exercise our legal rights, or defend ourselves against legal claims and detect, respond to and recover from cybersecurity incidents;",
+      "purpose8": "investigate, prevent, and take action against illegal or suspected fraud and conduct forensic audits;",
+      "purpose9": "address your grievances, feedback, or inquiries; or",
+      "purpose10": "ensure compliance with applicable laws."
+    },
+    "softwareProcessing": {
+      "softwareProcessingTitle": "SOFTWARE PROCESSING",
+      "title": "Software Processing",
+      "patientProcessingDescription": "If you are an individual, we process the personal data that you or Lab Partners choose to provide us to (i) enable your access to the Software by registering your profile with the Software; (ii) enable the use of a Software feature or for reporting a problem with the Software; and (iii) provide you with the diagnostic reports.",
+      "labPartnerProcessingDescription": "If you are a staff of Lab Partner, we process your personal data to (i) enable your access to the Software by registering your profile with the Software; and (ii) enable the use of a Software feature or for reporting a problem with the Software.",
+      "websiteProcessingDescription": "If you visit our website: We automatically collect personal data including device and usage data through cookies and other similar technologies.",
+      "cookiesDescription": "Cookies are small data files that are stored on your device. We use cookies and other tracking technologies to distinguish you from other individuals and to remember your preferences. This helps us provide you with a good experience and also allows us to improve the Platform.",
+      "cookiesIdentificationDescription": "We identify you by way of using cookies. The cookies shall not provide access to data in your device such as email addresses or any other data that can be traced to you personally. The data collected by way of cookies will allow us to provide you with a tailored and user-friendly experience. The cookies shall enable access to certain features of the Platform in connection with you. Most devices can be set to notify you when you receive a cookie or prevent cookies from being sent. If you prevent cookies from being sent, it may limit the functionality that we can provide on the Platform in connection with you.",
+      "thirdPartyCookiesDescription": "Additionally, you may encounter cookies or other similar technologies on certain pages of the Platform that are placed by third parties. We do not control the use of cookies by such third parties."
+    },
+    "privacyCookie":{
+      "privacyCookieTitle": "COOKIES",
+      "privacyCookieDesc1": "We automatically collect personal data including device and usage data through cookies and other similar technologies Cookies are small data files that are stored on your device. We use cookies and other tracking technologies to distinguish you from other individuals and to remember your preferences. This helps us provide you with a good experience and also allows us to improve the Software.",
+      "privacyCookieDesc2": "We identify you by way of using cookies. The cookies shall not provide access to data in your device such as email addresses or any other data that can be traced to you personally. The data collected by way of cookies will allow us to provide you with a tailored and user-friendly experience. The cookies shall enable access to certain features of the Software in connection with you. Most devices can be set to notify you when you receive a cookie or prevent cookies from being sent. If you prevent cookies from being sent, it may limit the functionality that we can provide on the Software in connection with you.",
+      "privacyCookieDesc3": "Additionally, you may encounter cookies or other similar technologies on certain pages of the Software that are placed by third parties. We do not control the use of cookies by such third parties."
+    },
+    "howWeShareData": {
+      "howWeShareYourPersonalDataTitle": "HOW WE SHARE YOUR PERSONAL DATA",
+      "dataSharingDescription": "Your personal data may be shared by us with third parties including financial institutions, vendors, service providers, and business partners, for the purposes detailed in this Policy, or under your consent where required under applicable laws.",
+      "dataSharingLegalDisclosure": "We may share data where we are required by law, any court, government agency, or authority to disclose such personal data. Such disclosures are made in good faith and belief that it is reasonably necessary to do so for enforcing this Policy or the Terms, or in order to comply with any applicable laws and regulations."
+    },
+    "dataSecurity": {
+      "dataSecurityTitle": "DATA SECURITY",
+      "dataSecurityDescription": "We implement adequate security measures to protect your personal data from unauthorised access and such security measures are in compliance with the security practices and procedures as prescribed under applicable law. "
+    },
+    "dataRetention": {
+      "dataRetentionTitle": "DATA RETENTION AND DESTRUCTION",
+      "dataRetentionDescription1": "We will only retain your personal data for as long as reasonably necessary to fulfil the purposes we collected it for, including for the purposes of satisfying any legal, regulatory, or reporting requirements. We may retain your personal data for a longer period in the event of a complaint or if we reasonably believe there is a prospect of litigation with respect to our relationship with you.",
+      "dataRetentionDescription2": "Upon completion of the retention period for each category of personal data as described above, we shall delete or destroy, to the extent technically possible, personal data in our possession or control, or render the personal data into anonymised data, so that it no longer constitutes personal data, in which case we may use this information indefinitely without further notice to you."
+    },
+    "legalRights": {
+      "legalRightsTitle": "YOUR LEGAL RIGHTS",
+      "legalRightsDescription1": "Under certain circumstances and subject to applicable laws and the Terms, you may have certain rights in respect of your personal data such as the right to review and correct your personal data, or revoke or deny consent.",
+      "legalRightsDescription2": "If you wish to exercise any of the rights set out above, please write an email to the Grievance Officer, whose details are mentioned in Section 14 of this Policy."
+    },
+    "crossBorderTransfer": {
+      "crossBorderTransferTitle": "CROSS-BORDER TRANSFERS OF PERSONAL DATA",
+      "crossBorderTransferDescription": "The personal data that we process will be stored in India."
+    },
+    "businessTransitions": {
+      "businessTransitionsTitle": "BUSINESS TRANSITIONS",
+      "businessTransitionsDescription": "You agree and acknowledge that in the event we go through a business transition, such as a merger, acquisition by another organisation, or sale of all or a portion of our assets, your personal data may be among the assets transferred. "
+    },
+    "changePrivacyPolicy": {
+      "changePrivacyPolicyTitle": "CHANGE IN PRIVACY POLICY",
+      "changePrivacyPolicyDescription1": "We keep our Policy under regular review and may amend it from time to time, at our sole discretion.",
+      "changePrivacyPolicyDescription2": "The terms of this Policy may change and if they do, these changes will be posted on this page and, where required by applicable laws, notified to you."
+    },
+    "grevianceOfficer": {
+      "grievanceOfficerTitle": "GRIEVANCE OFFICER",
+      "grievanceOfficerDescription": "You may contact us at {contactEmail} with any enquiry relating to this Policy or an enquiry relating to your personal data (including reviewing or updating). You can also do so by writing to our Grievance Officer at the address provided below:",
+      "grievanceOfficerName": "Name: ",
+      "grievanceOfficerAddress": "Address: ",
+      "grievanceOfficerEmail": "Email Address: "
+    }
+  },
+  "Waiver": {
+    "heading": "LIMITATIONS AND DISCLAIMER",
+    "disclaimer1": "Please note that inconclusive results do not rule out the possibility of underlying health issues.",
+    "disclaimer2": "You understand that the interpretation of the results, including any potential inaccuracies, is not the responsibility of FLH Technologies Private Limited (hereinafter referred to as “Flahy”). The interpretation of this report is inherently subjective and may differ among healthcare providers, as each healthcare provider may take into consideration other relevant factors they may be aware of regarding the patient’s medical history and other relevant clinical information.",
+    "disclaimer3": "Flahy disclaims any liability for claims, demands, or liabilities related to treatment decisions, adverse effects arising from such treatments, or any actions taken based on this report.",
+    "disclaimer4": "You agree that measurements of immunity should be considered in the context of your medical history and in conjunction with other diagnostic procedures and comprehensive clinical evaluations. There is a possibility that, due to reasons such as errors during sample collection and labelling, storage, processing, quality or technical errors, this result may be inaccurate and you agree that Flahy shall not be liable for any claim, loss, or liability arising out of or in connection with the report in such situation, including but not limited to the partial or inaccurate result.",
+    "disclaimer5": "This report is generated within a specific timeframe known as the turnaround time (TAT). However, the actual TAT may differ based on the complexity of the analysis required and information provided along with the sample. We cannot be held liable for any delays that occur beyond the mentioned TAT.",
+    "disclaimer6": "This report is strictly not a medical diagnostic report and you acknowledge and accept that the report is intended solely for informational purposes and shall not be construed as a medical certificate, medical laboratory report, or diagnostic report. This report is not a substitute for professional medical advice, and you should consult a qualified healthcare professional for a comprehensive evaluation and interpretation of your result.",
+    "disclaimer7": "FlahyRecovery™ conducts its analysis based solely on the observations derived from the submitted sample.",
+    "disclaimer8": "The test is not intended for individuals under 18 years of age.",
+    "disclaimer9": "You confirm that you have read and fully understand this waiver."
+  },
+  "twoFactorAuth": {
+    "enable": "Enable Two-Factor Authentication",
+    "disable": "Disable Two-Factor Authentication",
+    "enabledMessage": "2FA is currently enabled for your account.",
+    "disabledMessage": "Protect your account with 2FA.",
+    "toggleAriaLabel": "Toggle two-factor authentication"
+  },
+  "common": {
+    "names": {
+      "report": "report",
+      "file": "file",
+      "partner": "partner",
+      "user": "FR User"
+    },
+    "deleteModal": {
+      "message": "Do you really want to delete this {name}? This action cannot be undone.",
+      "title": "Are you sure?",
+      "cancelButton": "Cancel",
+      "okButton": "OK"
+    },
+    "actionButtons": {
+      "delete": "Delete",
+      "share": "Share",
+      "download": "Download"
+    },
+    "selectText": "Select"
+  },
+  "notification": {
+    "title": "Notification"
+  },
+  "responses": {
+    "success": {
+      "loginSuccesful": "Verification successful",
+      "verifySuccesful": "Login Successful",
+      "reportDownload": "Report downloaded successfully!",
+      "reportUpload": "Report uploaded successfully!",
+      "reportOpen": "Report opened successfully!",
+      "deleted": "{name} deleted successfully!"
+    },
+    "error": {
+      "failedDownloadReport": "Failed to download report.",
+      "failedOpenReport": "Failed to open report.",
+      "failedDelete": "Failed to delete.",
+      "catchError": "Error during request:",
+      "formatNotSupported": "File format not supported.",
+      "fileSizeExceeds": "File size exceeds {imageMaxSize} MB. Please upload a smaller file.",
+      "tryAgain": "An error occurred. Please try again."
+    }
+  },
+  "LanguageSwitch": {
+    "name": "Language",
+    "title": "Select Language",
+    "proceed": "Proceed"
+  },
+  "Header": {
+    "orderText": "FlahyRecovery™ Order",
+    "reportText": "Upload Report",
+    "createFlahyAccount": "Create Flahy Account",
+    "createAccount": "Create  Account",
+    "accountSettings": "Account Settings",
+    "logout": "Logout",
+    "login": "Login",
+    "dashboard": "Dashboard"
+  },
+  "TableComponent": {
+    "show": "Show",
+    "entries": "entries",
+    "noDataFound": "No Data Found."
+  },
+  "AdminSidebarOptions": {
+    "dashboardTitle": "Dashboard",
+    "reportsTitle": "Reports",
+    "patientsTitle": "FR Users",
+    "partnersTitle": "Commercial Partners",
+    "specimenReportTitle": "Specimen Reports"
+  },
+  "AdminLogin": {
+    "welcomeText1": "Welcome to",
+    "welcomeText2": "the Admin Dashboard",
+    "heading": "Please enter your login details to access the admin panel.",
+    "emailLabel": "Email",
+    "passwordLabel": "Password",
+    "loginButtonText": "Login",
+    "validations": {
+      "email": {
+        "required": "Email is required",
+        "invalid": "Invalid email address",
+        "noTrimmedSpaces": "Email cannot have leading or trailing spaces"
+      },
+      "password": {
+        "required": "Password is required",
+        "minLength": "Password must be at least 6 characters",
+        "noTrimmedSpaces": "Password cannot have leading or trailing spaces",
+        "incorrectpassword": "Incorrect Password"
+      }
+    }
+  },
+  "AdminVerify2FA-QR": {
+    "heading": "Verify Two Factor Authentication",
+    "scanQRText": "Using an authenticator app like <googleAuthenticator>Google Authenticator</googleAuthenticator>, <microsoftAuthenticator>Microsoft Authenticator</microsoftAuthenticator>, <authyAuthenticator>Authy</authyAuthenticator> or <iPasswordAuthenticator>iPassword</iPasswordAuthenticator> scan this QR code, it will generate a 6 digit code for you to enter below.",
+    "codeLabel": "Enter the 6-digit code from authenticator.",
+    "placeholder": "Enter Code",
+    "buttonText": "Continue",
+    "scanNotWorking": "Scan not working?",
+    "copyAuthKey": "Copy this code key and enter it manually in your authentication app",
+    "copyCode": "Copy code",
+    "codeRequired": "Code is required."
+  },
+  "AdminDashboard": {
+    "patientsTitle": "FR Users",
+    "reportsTitle": "FlahyRecovery™ Reports",
+    "partnersTitle": "Commercial Partners",
+    "specimenTodayTitle": "Order Generated Today",
+    "specimensTableheading": "Latest Specimens",
+    "reportsTableHeading": "Latest Uploaded Test Reports",
+    "searchText": "Search",
+    "reportText": "Upload Report",
+    "specimenColumns": {
+      "name": "Name",
+      "phoneNumber": "Phone Number",
+      "date": "Date",
+      "customerFlahyID": "Customer/Flahy ID",
+      "specimenID": "Specimen ID",
+      "action": "Action"
+    },
+    "latestReportsColumns": {
+      "reports": "Reports",
+      "files": "Files",
+      "date": "Date",
+      "customerFlahyID": "Customer/Flahy ID",
+      "specimenID": "Specimen ID",
+      "reportId": "Report ID",
+      "action": "Action"
+    }
+  },
+  "AdminPatients": {
+    "heading": "All FR Users",
+    "addPatient": "Add FR User",
+    "searchPatientText": "Search Flahy ID",
+    "selectOptions": {
+      "currentWeek": "Current Week",
+      "previousWeek": "Previous Week",
+      "currentMonth": "Current Month",
+      "all": "All",
+      "completed": "Completed",
+      "pending": "Pending"
+    },
+    "AdminPatientsTableColumns": {
+      "name": "Name",
+      "joinedDate": "Joined Date",
+      "customerFlahyID": "Customer/Flahy ID",
+      "phone": "Phone No.",
+      "dob": "DOB",
+      "gender": "Gender",
+      "reports": "Reports",
+      "action": "Action"
+    }
+  },
+  "AdminReports": {
+    "heading": "All FR Users Report",
+    "download": "Download",
+    "selectOptions": {
+      "currentWeek": "Current Week",
+      "previousWeek": "Previous Week",
+      "currentMonth": "Current Month"
+    },
+    "allPendingReport": "All Pending Reports",
+    "searchReportText": "Search Specimen ID"
+  },
+  "AdminPartners": {
+    "heading": "All Commercial Partners",
+    "selectOptions": {
+      "currentWeek": "Current Week",
+      "previousWeek": "Previous Week",
+      "currentMonth": "Current Month"
+    },
+    "searchPartnersText": "Search Phone No",
+    "addNewpartnerButtonText": "Add New Partner",
+    "AdminPartnersTableColumns": {
+      "partner": "Partner",
+      "patients": "FR Users",
+      "phone": "Phone No.",
+      "email": "Email",
+      "location": "Location",
+      "action": "Action"
+    }
+  },
+  "AdminAccountSettings": {
+    "heading": "Account Settings",
+    "Profile": {
+      "heading": "Profile",
+      "namePlaceholder": "Enter Name",
+      "phonePlaceholder": "Enter Phone Number",
+      "emailPlaceholder": "Enter Email",
+      "saveButton": "Save",
+      "form": {
+        "name": "Name",
+        "nameError": "Name can't contain special characters or spaces",
+        "nameRequired": "Name is required",
+        "phone": "Phone No.",
+        "phoneError": "Phone must be a number",
+        "validPhone": "Phone number must be at least 10 digits",
+        "phoneRequired": "Phone is required",
+        "email": "Email",
+        "emailError": "Invalid email address",
+        "emailRequired": "Email is required",
+        "verifyEmailFirst": "Please verify your email before saving.",
+        "noChanges": "There are no changes to save"
+      }
+    },
+    "ChangePassword": {
+      "heading": "Change Password",
+      "twoFactorAuthText": "Two-factor Authentication",
+      "currentPasswordPlaceholder": "Current Password",
+      "confirmPasswordPlaceholder": "Confirm Password",
+      "newPasswordPlaceholder": "New Password",
+      "changePasswordButton": "Change Password",
+      "form": {
+        "currentPasswordRequired": "Current Password is required",
+        "currentPasswordNoSpaces": "Current Password can't contain spaces",
+        "passwordLength": "Password must be at least 6 characters",
+        "newPasswordRequired": "New Password is required",
+        "passwordMismatch": "Passwords must match",
+        "confirmPasswordRequired": "Confirm Password is required"
+      }
+    }
+  },
+  "adminUploadReportForm": {
+    "title": "Upload Test Report",
+    "specimenId": "Specimen ID",
+    "specimenIdPlaceholder": "Specimen ID",
+    "lookUp": "Look up",
+    "cancerType": "Cancer Type",
+    "email": "Email",
+    "phoneNo": "Phone No.",
+    "enterContact": "Phone Number",
+    "firstName": "First Name",
+    "middleName": "Middle Name {optional}",
+    "optional": "(Optional)",
+    "lastName": "Last Name",
+    "selectGender": "Gender",
+    "dob": "Date of Birth",
+    "commercialPartner": "Commercial Partner",
+    "fileUploadPrompt": "Drop your files here or browse",
+    "save": "Save",
+    "saveAndNotify": "Save & Notify",
+    "validation": {
+      "specimenId": "Specimen ID is required",
+      "firstName": "First name is required",
+      "lastName": "Last name is required",
+      "email": {
+        "invalid": "Invalid email address",
+        "required": "Email is required"
+      },
+      "gender": "Gender is required",
+      "cancerId": "Cancer Type is required",
+      "dob": {
+        "valid": "Please select a valid date",
+        "required": "Please select a valid date"
+      },
+      "contact": {
+        "valid": "Enter valid Phone No.",
+        "required": "Phone No. is required"
+      },
+      "files": {
+        "required": "File is required",
+        "min": "At least one file is required"
+      },
+      "invalid": {
+        "firstName": "First name is invalid",
+        "lastName": "Last name is invalid",
+        "middleName": "Middle name is invalid"
+      },
+      "lookUp": "Specimen ID is required for lookup."
+    }
+  },
+  "adminAddNewPatient": {
+    "welCome": " Welcome to Dashboard",
+    "title": "Add New FR User",
+    "backButton": "Back",
+    "form": {
+      "labels": {
+        "firstName": "First Name",
+        "middleName": "Middle Name {optional}",
+        "optional": "(Optional)",
+        "lastName": "Last Name",
+        "email": "Email",
+        "phone": "Phone No.",
+        "customerId": "Customer/Flahy ID",
+        "dob": "DOB",
+        "gender": "Gender",
+        "otp": "OTP"
+      },
+      "placeholders": {
+        "firstName": "Enter First Name",
+        "middleName": "Enter Middle Name",
+        "lastName": "Enter Last Name",
+        "email": "Enter Email",
+        "phone": "Enter Phone Number",
+        "otp": "Enter OTP ",
+        "customerId": "Enter Customer/Flahy ID"
+      },
+      "genderOptions": {
+        "default": "Select Gender",
+        "male": "Male",
+        "female": "Female",
+        "other": "Non-binary"
+      },
+      "submitButton": "Save"
+    },
+    "validationMessages": {
+      "required": {
+        "firstName": "First name is required",
+        "lastName": "Last name is required",
+        "email": "Email is required",
+        "phone": "Phone number is required",
+        "dob": "Date of birth is required",
+        "gender": "Gender is required",
+        "otp": "OTP is required"
+      },
+      "invalid": {
+        "firstName": "First name can't contain special characters or spaces",
+        "lastName": "Last name can't contain special characters or spaces",
+        "email": "Invalid email address",
+        "phone": "Phone number must be 10 digits",
+        "dob": "Date of birth can't be of future"
+      },
+      "max": {
+        "firstName": "First name can't be more than 50 characters",
+        "lastName": "Last name can't be more than 50 characters"
+      }
+    }
+  },
+  "adminAddNewPartner": {
+    "title": "Add New Partner",
+    "backButton": "Back",
+    "form": {
+      "labels": {
+        "name": "Name",
+        "email": "Email",
+        "phone": "Phone No.",
+        "address_line": "Address Line",
+        "postal_code": "Postal Code",
+        "state": "State",
+        "city": "City"
+      },
+      "placeholders": {
+        "name": "Enter Name",
+        "email": "Enter Email",
+        "phone": "Enter Phone Number",
+        "address_line": "Enter Address Line",
+        "postal_code": "Enter Postal Code",
+        "state": "Enter State",
+        "city": "Enter City"
+      },
+      "genderOptions": {
+        "default": "Select Gender",
+        "male": "Male",
+        "female": "Female",
+        "other": "Non-binary"
+      },
+      "submitButton": "Save"
+    },
+    "validationMessages": {
+      "required": {
+        "name": "Name is required",
+        "email": "Email is required",
+        "phone": "Phone number is required",
+        "address_line": "Address is required",
+        "postal_code": "Postal Code is required",
+        "state": "State is required",
+        "city": "City is required",
+        "dob": "Date of birth is required"
+      },
+      "invalid": {
+        "name": "Name can't contain special characters or spaces",
+        "email": "Invalid email address",
+        "postal_code": "Invalid postal code",
+        "phone": "Phone number must be 10 digits",
+        "state": "Invalid State",
+        "city": "Invalid City"
+      }
+    }
+  },
+  "DeleteModalText": {
+    "message": "Do you really want to delete this {name}? This action cannot be undone."
+  },
+  "patientModule": {
+    "welcome": "Welcome to Dashboard",
+    "downloadFlahyReport": "Download Flahyrecovery Report",
+    "camera": "Camera",
+    "searchPlaceholder": "Search",
+    "downloadReport": "Download Your Flahyrecovery Report",
+    "userData": "My Data",
+    "selectFileType": "Select File Type",
+    "continueProfile": "Continue Profile",
+    "createAccount": "Create Account",
+    "download": "Download",
+    "delete": "Delete",
+    "clickToCapture": "Click to Capture",
+    "upload": "Upload",
+    "checkCameraPermission": "check camera permission",
+    "somethingWentWrong": "something went wrong",
+    "openCameraToClick": "Open Camera to click <br/> and upload reports",
+    "noDataYet": "Click here to upload",
+    "dropFilesHere": " Drop your files<br /> here or browse",
+    "uploadReport": "Upload",
+    "AddNewReport": "Add New Report",
+    "reportDownloadedSuccessfully": "Report downloaded successfully!",
+    "fileDownloadedSuccessfully": "File downloaded successfully!",
+    "enterLoginDetails": "Please enter your login details to access the FR User panel.",
+    "continue": "Continue",
+    "reportId": "Report ID",
+    "phoneNumber": "Phone Number",
+    "enterReportId": "Enter Report ID / Phone Number",
+    "reportIdRequired": "Report ID or Phone Number is required",
+    "enterOtp": "Enter OTP",
+    "requiredOtp": "OTP is required",
+    "validOtp": "OTP must be a 6-digit number",
+    "enterPhoneNumber": "Please enter phone number.",
+    "enterValidNumber": "Please enter Valid Number. It must contain at least {number} digits.",
+    "checktermAndCondition": "Please check terms and condition to proceed.",
+    "myData": "Data",
+    "fileSizeExceeds": " File size exceeds {imageSize}MB. please upload a smaller file.",
+    "processingText": "Processing....",
+    "fileMaxSize": "File max limit is {imageSize}MB",
+    "fileSupported": "Supported file formats: DCM, PDF, PNG, JPEG, and JPG.",
+    "verify": "Verify",
+    "enterPassword": "Please enter your Password",
+    "loginWithOtp": "Login with OTP",
+    "or": "or",
+    "enterVerificationCode": "Please enter the verification code sent to your Phone Number",
+    "resendOtp": "Resend OTP",
+    "otpSent": "OTP sent to your registered number.",
+    "myAccount": "My Account",
+    "flahyRecovery": "Flahy recovery Reports",
+    "accountSettings": {
+      "name": "Name",
+      "middleName": "Middle Name {optional}",
+      "optional": "(Optional)",
+      "contact": "Phone Number",
+      "gender": "Gender",
+      "dateOfBirth": "Date of Birth"
+    },
+    "setPassword": {
+      "title": "Set Password",
+      "description": "Create a strong password to protect your account",
+      "newPasswordLabel": "New Password",
+      "newPasswordPlaceholder": "New Password",
+      "confirmPasswordLabel": "Confirm Password",
+      "confirmPasswordPlaceholder": "Confirm Password",
+      "passwordMismatch": "Passwords must match",
+      "newPasswordRequired": "New password is required",
+      "confirmPasswordRequired": "Confirm password is required",
+      "saveButton": "Save",
+      "skipButton": "Skip for Now"
+    },
+    "termsAndConditions": {
+      "acceptTerms": "I accept all the",
+      "termsAndConditions": "Terms & Conditions",
+      "privacyPolicy": "Privacy Policy",
+      "and": "and"
+    }
+  },
+  "LAB": {
+    "COMMON": {},
+    "LOGIN": {
+      "WELCOME": "Welcome",
+      "LOGIN_TO_LAB_TEXT": "Login to Commercial Partner Account"
+    },
+    "VERIFY_2FA": {
+      "HEADING": "Verify Two Factor Authentication",
+      "ENTER_2FA_CODE_TEXT": "Please enter the code",
+      "ENTER_CODE_PLACEHOLDER": "Enter Code",
+      "BUTTON_TEXT_CONTINUE": "Continue"
+    },
+    "LAB_DASHBOARD": {
+      "dashboard": "Dashboard",
+      "orderAddedToday": "Order Added Today",
+      "flahyRecoveryReports": "FlahyRecovery™ Reports",
+      "patients": "FR Users",
+      "latestReadyReports": "Latest Ready Reports",
+      "pendingReports": "Pending Reports",
+      "downloadReport": "Download Report",
+      "downloadingReport": "Downloading File..",
+      "LATEST_READY_REPORTS": {
+        "name": "Name",
+        "sourceID": "Source ID",
+        "specimenID": "Specimen ID",
+        "date": "Date",
+        "action": "Action"
+      },
+      "PENDING_REPORTS": {
+        "name": "Name",
+        "sourceID": "Source ID",
+        "specimenID": "Specimen ID",
+        "date": "Date",
+        "action": "Action"
+      }
+    },
+    "LAB_PATIENT": {
+      "patients": "FR Users",
+      "phoneNumber": "Phone Number",
+      "name": "Name",
+      "flahyID": "Customer/Flahy ID",
+      "customerID": "Customer ID",
+      "search": "Search phone no./flahy id",
+      "date": "Date",
+      "action": "Action"
+    },
+    "LAB_SPECIMEN_REPORT": {
+      "specimenReports": "Specimen Reports",
+      "fileName": "File Name",
+      "name": "Name",
+      "searchText": "Search",
+      "specimenID": "Specimen ID",
+      "date": "Date",
+      "action": "Action"
+    },
+    "ADD_FLAHY_RECOVERY_ORDER": {
+      "heading": "Add FlahyRecovery™ Order",
+      "patientPhoneOrFlahyID": "FR User Phone Number/Flahy ID",
+      "patientPhoneOrFlahyIDPlaceholder": "Enter FR User Phone No./Flahy ID to Search",
+      "lookUp": "Look up",
+      "sourceID": "Source ID (Optional)",
+      "cancerType": "Cancer Type",
+      "firstName": "First Name",
+      "middleName": "Middle Name {optional}",
+      "optional": "(Optional)",
+      "lastName": "Last Name",
+      "email": "Email",
+      "gender": "Gender",
+      "dateOfBirth": "Date of Birth",
+      "description": "Description",
+      "save": "Save",
+      "createNewOne": "Create a new one",
+      "subHeading": "Lookup an existing patient via Phone number/Flahy ID or create a new by filling in the details",
+      "flahyAddedSuccess": "FlahyRecovery™ order added successfully",
+      "flahyUserFetchSuccess": "Flahy User details fetched successfully",
+      "flahyIDError": "Flahy ID is required for lookup."
+    }
+  },
+  "contactInfo": "Connect with us via submitting this form or call us at <strong>{phone}</strong> to know more."
+}
