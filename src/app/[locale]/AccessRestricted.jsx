@@ -96,7 +96,7 @@ const RestrictionForm = ({ onClose }) => {
                                 disabled={isLoading}
                                 className={`submit-button ${isLoading ? "cursor-not-allowed" : "cursor-pointer"} w-52`}
                             >
-                                {isLoading ? <CircularProgressLoader color="green" /> : `${t("submitButton")}`}
+                                {isLoading ? <CircularProgressLoader color="white" /> : `${t("submitButton")}`}
                             </button>
                         </Form>
                     )}
