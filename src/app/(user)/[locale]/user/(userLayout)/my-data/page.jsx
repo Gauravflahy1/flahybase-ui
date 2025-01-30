@@ -39,18 +39,17 @@ export default function MyData({ type = 'list', refresh, searchTerm, onUploadCom
       const { start, end } = JSON.parse(selectedFilter || "");
 
       const response = await fetchWrapper(
-        `${patientApiRoutes.myData}?page=${pageIndex}&limit=${pageSize}&search=${searchTerm}&from=${start}&to=${end}`
+        `${patientApiRoutes.myData}?&search=${searchTerm}&from=${start}&to=${end}`
       );
-      const { data, message, meta } = await response;
+      const { data } = await response;
 
       setMyDataList(data || []);
-      setPageSize(meta?.total);
     } catch (e) {
       toast.error(e.message || `${t("error.catchError")}`)
     } finally {
       setLoading(false);
     }
-  }, [pageIndex, pageSize, searchTerm, selectedFilter, t]);
+  }, [searchTerm, selectedFilter, t]);
 
   useEffect(() => {
     const timeoutId = setTimeout(() => {
@@ -65,9 +64,9 @@ export default function MyData({ type = 'list', refresh, searchTerm, onUploadCom
   }, [refresh]); // Add refresh to dependencies
 
   // handle filtered data  serached by name
-  const filteredData = (myDataList ?? []).filter((item) =>
-    item?.file_name?.toLowerCase()?.includes(searchTerm.toLowerCase())
-  );
+  // const myDataList = (myDataList ?? []).filter((item) =>
+  //   item?.file_name?.toLowerCase()?.includes(searchTerm.toLowerCase())
+  // );
 
   // functions for download report
   const handleDownloadReport = async (path) => {
@@ -110,13 +109,13 @@ export default function MyData({ type = 'list', refresh, searchTerm, onUploadCom
           method: "DELETE",
         }
       );
-      const myDataClone = [...filteredData];
+      const myDataClone = [...myDataList];
       const findIndexToBeDeleted = myDataClone.findIndex(
         (report) => report.id === reportId
       );
       if (findIndexToBeDeleted > -1) {
         // only splice array when item is found
-        if (filteredData.length === 1 && pageIndex > 1) {
+        if (myDataList.length === 1 && pageIndex > 1) {
           setPageIndex((prev) => prev - 1);
         }
 
@@ -182,7 +181,7 @@ export default function MyData({ type = 'list', refresh, searchTerm, onUploadCom
                     <CircularProgressLoader color="green" />
                   </div> :
                     <>
-                      {filteredData.length > 0 ?
+                      {myDataList.length > 0 ?
                         <table className="min-w-full md:divide-y md:divide-[#E0E7ED]">
                           <thead className="bg-gray-50 t-head-mobile">
                             <tr>
@@ -208,7 +207,7 @@ export default function MyData({ type = 'list', refresh, searchTerm, onUploadCom
                           </thead>
                           <tbody className="bg-white divide-y divide-[#E0E7ED]">
                             <>
-                              {filteredData.map((file, index) => (
+                              {myDataList.map((file, index) => (
                                 <tr key={`report-table-${index}`}>
                                   <td className="max-w-[85%] px-6 py-5 text-lg font-medium text-black whitespace-nowrap overflow-hidden text-ellipsis">
                                     {file.file_name}
@@ -255,9 +254,9 @@ export default function MyData({ type = 'list', refresh, searchTerm, onUploadCom
                   </div> :
                     <table className="min-w-full md:divide-y md:divide-[#E0E7ED]">
                       <tbody className="bg-white divide-y divide-[#E0E7ED]">
-                        {filteredData.length > 0 ?
+                        {myDataList.length > 0 ?
                           <>
-                            {filteredData.map((file, index) => (
+                            {myDataList.map((file, index) => (
                               <tr key={`report-table-${index}`}>
                                 <td className="image-name-mobile px-2 py-5 text-lg font-medium text-black whitespace-nowrap overflow-hidden text-ellipsis">
                                   {file.file_name}
@@ -295,8 +294,8 @@ export default function MyData({ type = 'list', refresh, searchTerm, onUploadCom
             </>
             :
             <div>
-              {filteredData.length > 0 ? <div className='w-full grid lg:grid-cols-3 grid-cols-2 md:gap-x-5 gap-x-2 gap-y-5'>
-                {filteredData.map(item => (
+              {myDataList.length > 0 ? <div className='w-full grid lg:grid-cols-3 grid-cols-2 md:gap-x-5 gap-x-2 gap-y-5'>
+                {myDataList.map(item => (
                   <div key={item.id} className='flex flex-col rounded-lg font-medium bg-[#F9FAFC] md:h-[245px] h-[200px] p-2 grid-type-box'>
                     <div className='flex justify-between items-center'>
                       <div className="max-w-[88%] pl-3 md:text-sm text-[12px] whitespace-nowrap overflow-hidden text-ellipsis">

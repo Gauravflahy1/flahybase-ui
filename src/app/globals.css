@@ -15,7 +15,9 @@
     --foreground: #ededed;
   }
 }
-
+html{
+  background-color: #edeef1;
+}
 body {
   color: #000000;
   background-color: #edeef1;
