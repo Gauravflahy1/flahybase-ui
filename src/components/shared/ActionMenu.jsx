@@ -1,7 +1,7 @@
 import Image from "next/image";
 import React, { useState, useRef, useEffect } from "react";
 
-const ActionMenu = ({ children, menuTypeOf = 'admin' }) => {
+const ActionMenu = ({ children, menuTypeOf = "admin" }) => {
   const [isMenuVisible, setMenuVisible] = useState(false);
   const menuRef = useRef(null);
   const buttonRef = useRef(null);
@@ -18,7 +18,6 @@ const ActionMenu = ({ children, menuTypeOf = 'admin' }) => {
     };
 
     document.addEventListener("mousedown", handleClickOutside);
-
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
@@ -45,9 +44,8 @@ const ActionMenu = ({ children, menuTypeOf = 'admin' }) => {
           ref={menuRef}
           style={{
             position: "absolute",
-            top: "30px", // Positions the menu above the button
-            left:`${menuTypeOf == 'user' ? '-100px': "-10px"}`, // Aligns the menu horizontally with the button
-            marginBottom: "10px", // Adds spacing between the button and the dropdown
+            top: "30px",
+            left: `${menuTypeOf == "user" ? "-100px" : "-10px"}`,
             background: "white",
             border: "1px solid #ccc",
             borderRadius: "4px",
@@ -55,7 +53,7 @@ const ActionMenu = ({ children, menuTypeOf = 'admin' }) => {
             zIndex: 1000,
           }}
         >
-          {children}
+          {typeof children === "function" ? children(() => setMenuVisible(false)) : children}
         </div>
       )}
     </div>

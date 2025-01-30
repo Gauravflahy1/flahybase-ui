@@ -12,9 +12,9 @@
       "registerInterest": "Register Interest"
     },
     "restrictionForm": {
-      "message": "Apologies, we are unable to allow you access to our Flahy User Application, as we currently do not offer services in your jurisdiction. Please drop your email addresses here, and we will notify you as soon as we begin operations in your jurisdiction.",
+      "message": "Apologies, we are unable to allow you access to our FlahyRecovery™ User Application, as we currently do not offer services in your jurisdiction. Please drop your email addresses here, and we will notify you as soon as we begin operations in your jurisdiction.",
       "thankYou": "Thank You!",
-      "emailPlaceholder": "Enter Your Email",
+      "emailPlaceholder": "Enter Your Email", 
       "emailError": "Invalid email format",
       "emailRequired": "Email is required",
       "submitButton": "Submit",
@@ -103,7 +103,7 @@
           "label": "Suppressed Immunity",
           "content1": "The SI Tumour has suppressed immune cell signaling and signal transduction.",
           "content2": "The SI Tumours have a worse overall prognosis versus EI & MI Tumours.",
-          "content3": "Given the suppressed nature of the TME, it is beneficial to assess these Tumours as frequently and thoroughly as possible, for accurate response assessment and in-time clinical management changes. Combination therapies that target the Immunosuppressive cells are likely to improve treatment outcomes."
+          "content3": "Given the suppressed nature of the TME, it is beneficial to assess these Tumours as frequently and thoroughly as possible, for accurate response assessment and in-time clinical management changes. Combination therapies that target the immunosuppressive cells are likely to improve treatment outcomes."
         }
       },
       "actionableResultsHeader": "FlahyRecovery™ Provides Actionable Results on The Following Tumours.",
@@ -136,7 +136,7 @@
         "content1": "FlahyRecovery™ is an immune subtyping assay for solid tumours that assess the Tumour microenvironment from the immunological standpoint. The subtype results are informative of how the Tumour is progressing in the body and if the immune system is responding to it. This informs clinical management.",
         "heading2": "What is needed for the FlahyRecovery™ test?",
         "content2": "The tissue sample/specimen in FFPE form. These are also known as tissue blocks.",
-        "heading3": "How is FlahyRecovery™ different from a DNA sequencing-based test?",
+        "heading3": "How is FlahyRecovery™ different from a DNA sequencing based test?",
         "content3": "FlahyRecovery™ utilizes targeted RNA sequencing versus DNA sequencing which looks at the DNA. As RNA is the instruction set for gene expression, focusing on it gives a clear picture of the Tumour microenvironment from an immunological standpoint.",
         "heading4": "What is the turnaround time?",
         "content4": "The turnaround time is 2-3 weeks and will be 2 weeks for most cases. We are working to reduce this to 1 week.",
