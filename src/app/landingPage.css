@@ -459,11 +459,11 @@ input[type="date"] {
   height: 42px;
   background: #ffffff;
   width: 100%;
-  min-width: 100%;
   border: 1px solid #e4e9f4;
   padding: 10px 12px;
   border-radius: 0.25rem;
   text-align: left;
+  min-width: calc(100% - 15px) !important;
 }
 .report-images img {
   max-width: 634px;
@@ -658,16 +658,6 @@ input[type="date"] {
 }
 }
 @media all and (max-width: 991px) {
-  input, input[type="date"] {
-    width: 100%;
-    border: 1px solid #e4e9f4;
-    padding: 10px 12px;
-    border-radius: 0.25rem;
-    min-width: 100%;
-    background-color: #fff;
-    max-width: 455px !important;
-    text-align: left !important;
-  }
   .report-images img {
     max-width: 399px;
     width: 100%;
