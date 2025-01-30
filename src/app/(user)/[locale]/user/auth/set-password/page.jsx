@@ -150,7 +150,7 @@ export default function SetPassword() {
           <button
             onClick={(e) => {
               e.preventDefault();
-              router.push(patientRoutes.login);
+              router.push(patientRoutes.dashboard);
             }}
             className="w-full sm:min-w-[172px] h-[45.8px] bg-white whitespace-nowrap border border-primary text-primary text-base rounded-lg px-7 py-2 hover:text-white hover:bg-primary"
           >
