@@ -10,7 +10,7 @@ const ExploreReport = () => {
                 <h2 className='text-dark2 lg:text-35 text-25 font-medium leading-10 lg:text-center text-left pb-8'>
                     {t("exploreReport.heading")}
                 </h2>
-                <div className="grid lg:grid-cols-2 grid-cols-1 lg:gap-y-8 gap-y-6">
+                <div className="grid lg:grid-cols-2 grid-cols-1 lg:gap-y-8 gap-y-6 report-images">
                     <div>
                         <Image
                             width={676}
@@ -31,7 +31,7 @@ const ExploreReport = () => {
                             height={100}
                             alt='flayrecovery tm report'
                             className='w-full lg:block hidden'
-                            src="/images/flayrecovery-report-2.png" />
+                            src="/images/test-result-2.png" />
 
                         <Image
                             width={384}
@@ -86,7 +86,7 @@ const ExploreReport = () => {
                             height={502}
                             alt='flayrecovery tm report'
                             className='w-full lg:hidden block'
-                            src="/images/flayrecovery-report-mob-5.webp" />
+                            src="/images/illustration-1.webp" />
                     </div>
                     <div
                         className=""
@@ -102,7 +102,7 @@ const ExploreReport = () => {
                             height={502}
                             alt='flayrecovery tm report'
                             className='w-full lg:hidden block'
-                            src="/images/flayrecovery-report-mob-6.webp" />
+                            src="/images/illustrations-2.webp" />
                     </div>
                 </div>
             </div>

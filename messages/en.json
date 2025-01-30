@@ -956,6 +956,7 @@
     "accountSettings": {
       "name": "Name",
       "middleName": "Middle Name {optional}",
+      "lastName": "Last Name",
       "optional": "(Optional)",
       "contact": "Phone Number",
       "gender": "Gender",

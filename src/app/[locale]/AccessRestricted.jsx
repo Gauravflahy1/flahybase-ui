@@ -77,27 +77,29 @@ const RestrictionForm = ({ onClose }) => {
                     onSubmit={handleSubmit}
                 >
                     {({ isSubmitting }) => (
-                        <Form className="email-section pb-6">
-                            <div className="relative w-full">
-                                <Field
-                                    type="email"
-                                    name="email"
-                                    placeholder={t("emailPlaceholder")}
-                                    className="email-input"
-                                />
-                                <ErrorMessage
-                                    name="email"
-                                    component="div"
-                                    className="absolute text-sm text-red-500 mt-1"
-                                />
+                        <Form className="">
+                            <div className="email-section pb-6">
+                                <div className="relative w-full">
+                                    <Field
+                                        type="email"
+                                        name="email"
+                                        placeholder={t("emailPlaceholder")}
+                                        className="email-input"
+                                    />
+                                </div>
+                                <button
+                                    type="submit"
+                                    disabled={isLoading}
+                                    className={`submit-button ${isLoading ? "cursor-not-allowed" : "cursor-pointer"} w-52`}
+                                >
+                                    {isLoading ? <CircularProgressLoader color="white" /> : `${t("submitButton")}`}
+                                </button>
                             </div>
-                            <button
-                                type="submit"
-                                disabled={isLoading}
-                                className={`submit-button ${isLoading ? "cursor-not-allowed" : "cursor-pointer"} w-52`}
-                            >
-                                {isLoading ? <CircularProgressLoader color="white" /> : `${t("submitButton")}`}
-                            </button>
+                            <ErrorMessage
+                                name="email"
+                                component="div"
+                                className="flex items-start text-sm text-red-500 mt-1"
+                            />
                         </Form>
                     )}
                 </Formik>

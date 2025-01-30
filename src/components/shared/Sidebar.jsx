@@ -28,15 +28,18 @@ export default function Sidebar({ menuOptions, className, setClassName }) {
     <aside
       className={`${className} admin-sidebar bg-[#fff] text-black p-6 min-h-screen`}
     >
-      <span className="nav-logo-outer"> 
+      <div className="nav-logo-outer">
         <Link href={publicRoutes.baseRoute}>
-          <Image
-            src="/images/flahybaseIcon.png"
-            alt="Logo"
-            width={50}
-            height={31}
-            className="logo-full"
-          />
+          <div className="text-1xl flex items-center gap-2 logo-full">
+            <Image
+              src="/images/flahybaseIcon.png"
+              alt="Logo"
+              width={50}
+              height={31}
+              className="logo-full"
+            />
+            <p ><b>FLAHY</b>RECOVERY™</p>
+          </div>
           <Image
             src="/images/logo-icon.svg"
             alt="Logo"
@@ -45,7 +48,7 @@ export default function Sidebar({ menuOptions, className, setClassName }) {
             className="logo-icon min-w-[50px]"
           />
         </Link>
-      </span>
+      </div>
       <button
         onClick={() => handleClassName()}
         className="sidebar-collapse-btn"
@@ -63,14 +66,12 @@ export default function Sidebar({ menuOptions, className, setClassName }) {
             key={item.title + index}
             href={item.path}
             className={`menuItem flex items-center p-2 mb-4 rounded transition-colors duration-200 
-              ${
-                currentPath === item.path
-                  ? "bg-white text-gray-800"
-                  : "hover:bg-[#D8E8D4] hover:text-primary"
+              ${currentPath === item.path
+                ? "bg-white text-gray-800"
+                : "hover:bg-[#D8E8D4] hover:text-primary"
               }
-              ${
-                currentPath.includes(item.path) &&
-                "bg-[#D8E8D4] hover:text-primary active-tab"
+              ${currentPath.includes(item.path) &&
+              "bg-[#D8E8D4] hover:text-primary active-tab"
               }
               
               `}

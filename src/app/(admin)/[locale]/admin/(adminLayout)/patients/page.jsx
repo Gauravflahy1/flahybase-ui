@@ -27,7 +27,7 @@ export default function PatientsList() {
   const [searchTerm, setSearchTerm] = useState("");
   const [data, setData] = useState([]);
   const initialFilter = JSON.stringify(getCurrentWeekDates());
-  const [selectedFilter, setSelectedFilter] = useState(initialFilter);
+  const [selectedFilter, setSelectedFilter] = useState("");
   const [isClient, setIsClient] = useState(false);
   const [loading, setLoading] = useState(false);
   const [pageSize, setPageSize] = useState(10);
@@ -51,10 +51,10 @@ export default function PatientsList() {
     setLoading(true);
     try {
       // Parse selectedFilter to get the start and end dates
-      const { start, end } = JSON.parse(selectedFilter);
+      const { start, end } =selectedFilter ?  JSON.parse(selectedFilter) : "";
 
       // Construct the API URL with the start and end dates as query parameters
-      const apiUrl = `${adminApiRoutes.allPatients}?page=${pageIndex}&limit=${pageSize}&search=${debouncedSearchTerm}&from=${start}&to=${end}`;
+      const apiUrl = `${adminApiRoutes.allPatients}?page=${pageIndex}&limit=${pageSize}${debouncedSearchTerm && `&search=${debouncedSearchTerm}`}${selectedFilter && `&from=${start}&to=${end}`}`;
 
       const response = await fetchWrapper(apiUrl);
       const data = await response;

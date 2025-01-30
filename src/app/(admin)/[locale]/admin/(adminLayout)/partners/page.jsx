@@ -28,7 +28,7 @@ export default function PatientsList() {
   );
   const [searchTerm, setSearchTerm] = useState("");
   const initialFilter = JSON.stringify(getCurrentWeekDates());
-  const [selectedFilter, setSelectedFilter] = useState(initialFilter);
+  const [selectedFilter, setSelectedFilter] = useState("");
   const [isClient, setIsClient] = useState(false);
   const [data, setData] = useState([]);
   const [pageSize, setPageSize] = useState(10);
@@ -52,10 +52,10 @@ export default function PatientsList() {
 
   const fetchPartners = useCallback(async () => {
     setLoading(true);
-    const { start, end } = JSON.parse(selectedFilter);
+    const { start, end } =selectedFilter ?  JSON.parse(selectedFilter) : "";
     try {
       const response = await fetchWrapper(
-        `${adminApiRoutes.allPartners}?page=${pageIndex}&limit=${pageSize}&search=${debouncedSearchTerm}&from=${start}&to=${end}`
+        `${adminApiRoutes.allPartners}?page=${pageIndex}&limit=${pageSize}${debouncedSearchTerm && `&search=${debouncedSearchTerm}`}${selectedFilter && `&from=${start}&to=${end}`}`
       );
       const data = await response;
       setData(data?.data ?? []);
