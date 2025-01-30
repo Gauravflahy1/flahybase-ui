@@ -169,8 +169,8 @@ export default function PatientsList() {
             onClick={handleNewPatient}
           >
             <Image
-              alt="FashyBase"
-              title="FashyBase"
+              alt="flahyrecovery"
+              title="flahyrecovery"
               width="13"
               height="13"
               className="w-[13px]"

@@ -29,8 +29,8 @@ const HeaderWithBackButton = ({ heading, displayAddReport = false }) => {
             className="bg-primary  flex items-center justify-center gap-1 px-4 py-[10px] font-semibold whitespace-nowrap w-full text-sm text-white rounded-md hover:bg-[#868686]"
           >
             <Image
-              alt="FashyBase"
-              title="FashyBase"
+              alt="flahyrecovery"
+              title="flahyrecovery"
               className="w-[13px]"
               loading="lazy"
               width={13}

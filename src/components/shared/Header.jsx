@@ -92,16 +92,16 @@ export default function Header() {
             >
               <Image
                 src="/images/flahybaseIcon.png"
-                alt="FashyBase"
-                title="FashyBase"
+                alt="flahyrecovery"
+                title="flahyrecovery"
                 width={50}
                 height={30}
                 className="w-[115px] sm:w-[60px] hidden sm:block"
               />
               <Image
                 src="/images/logo-icon.svg"
-                alt="FashyBase"
-                title="FashyBase"
+                alt="flahyrecovery"
+                title="flahyrecovery"
                 width={50}
                 height={42}
                 className="w-[50px] sm:hidden"
@@ -118,8 +118,8 @@ export default function Header() {
               >
                 <Image
                   src="/images/plus.svg"
-                  alt="FashyBase"
-                  title="FashyBase"
+                  alt="flahyrecovery"
+                  title="flahyrecovery"
                   width={13}
                   height={13}
                   className="w-[13px]"

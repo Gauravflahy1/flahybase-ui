@@ -66,18 +66,19 @@ export default function UserHeader() {
     <>
       <header className="flex justify-between items-center bg-white px-5 py-3">
         <div onClick={handleRouting}>
+          
           <Image
             src="/images/flahybaseIcon.png"
-            alt="FashyBase"
-            title="FashyBase"
+            alt="flahyrecovery"
+            title="flahyrecovery"
             width={50}
             height={30}
             className="w-[115px] sm:w-[60px] hidden sm:block cursor-pointer"
-          />
+          />  
           <Image
             src="/images/flahybaseIcon.png"
-            alt="FashyBase"
-            title="FashyBase"
+            alt="flahyrecovery"
+            title="flahyrecovery"
             width={50}
             height={42}
             className="w-[50px] sm:hidden cursor-pointer"

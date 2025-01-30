@@ -119,7 +119,7 @@ const UserDashboard = () => {
                     </h2>
                     <div className="flex gap-2 max-w-[373px]">
                         <select
-                            className="bg-[#F7F9FB] w-full max-w-[171px] py-2 md:px-3 rounded-lg text-gray-700"
+                            className="bg-[#F7F9FB] w-full max-w-[171px] py-2 md:px-3 rounded-lg text-gray-700 cursor-pointer"
                             onChange={(e) => setSearchTerm(e.target.value)}
                         >
                             <option value="">{t("patientModule.selectFileType")}</option>

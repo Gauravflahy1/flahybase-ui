@@ -20,8 +20,6 @@ const TermsLayout = ({ children }) => {
     const t = useTranslations("landingPage");
     const currentYear = new Date().getFullYear();
 
-
-
     const footerItem = footerItems(t)
 
     return (
