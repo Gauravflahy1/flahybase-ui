@@ -317,7 +317,7 @@ export default function Signup() {
                 error={formik.errors.phoneNumber}
                 touched={formik.touched.phoneNumber}
                 disabled={loggedInUser?.contact ? true : false}
-                className="h-[42px] text-lightBlack border border-inputBorder rounded  py-[10px] px-3 w-full focus:outline-none text-sm font-medium pr-20"
+                className="h-[42px] text-lightBlack border border-inputBorder rounded  py-[10px] px-3 w-full focus:outline-none text-sm font-medium"
               />
             </div>
             {formik.touched.phoneNumber && formik.errors.phoneNumber ? (

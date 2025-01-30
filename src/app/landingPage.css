@@ -93,7 +93,6 @@ body {
 }
 
 .logo p {
-  margin-left: 20px;
   font-weight: 400;
   font-size: 22px;
   line-height: 28px;
@@ -106,7 +105,6 @@ body {
   align-items: center;
   justify-content: space-around;
   padding: 20px;
-  /* min-height: 770px; */
   height: calc(100vh - 200px);
 }
 
@@ -467,6 +465,11 @@ input[type="date"] {
   border-radius: 0.25rem;
   text-align: left;
 }
+.report-images img {
+  max-width: 634px;
+  width: 100%;
+  min-width: fit-content;
+}
 
 @keyframes animName {
   0% {
@@ -648,8 +651,29 @@ input[type="date"] {
     padding-right: 30px;
   }
 }
-
+@media all and (min-width: 992px) {
+  .report-images div {
+    display: flex;
+    align-items: flex-start;
+}
+}
 @media all and (max-width: 991px) {
+  input, input[type="date"] {
+    width: 100%;
+    border: 1px solid #e4e9f4;
+    padding: 10px 12px;
+    border-radius: 0.25rem;
+    max-width: 455px !important;
+    text-align: left !important;
+  }
+  .report-images img {
+    max-width: 399px;
+    width: 100%;
+    min-width: 320px;
+    object-fit: contain;
+    height: auto;
+    margin: 0 auto;
+}
   .text-section{
     padding-bottom: 20px !important;
   }
@@ -659,7 +683,7 @@ input[type="date"] {
 
   .header .container {
     flex-direction: row;
-    align-items: flex-start;
+    align-items: center;
   }
 
   .text-section {

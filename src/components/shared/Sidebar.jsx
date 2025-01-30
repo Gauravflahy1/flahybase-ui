@@ -57,6 +57,7 @@ export default function Sidebar({ menuOptions, className, setClassName }) {
           src="/images/collapse-arrow.svg"
           alt="Logo"
           width={21}
+          
           height={21}
         />
       </button>
