@@ -167,7 +167,7 @@ export default function TableComponent({
             <button
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 0}
-              className={`next-prev bg-gray rounded-md h-10 w-10 flex justify-center items-center ${currentPage === 0 ? "" : "cursor-pointer hover:bg-primary"}`}
+              className={`next-prev bg-gray rounded-md h-6 w-6 md:h-10 md:w-10 flex justify-center items-center ${currentPage === 0 ? "" : "cursor-pointer hover:bg-primary"}`}
             >
               <Image
                 className="invert grayscale hover:filter-none cursor-pointer"
@@ -178,28 +178,62 @@ export default function TableComponent({
               />
             </button>
             {/* Numeric Pagination Buttons */}
-            {/* className="flex gap-2 h-10" */}
             <div className="flex gap-3">
-              {pageNumbers.map((pageNumber) => {
-                return (
+              {totalPages > 5 ? (
+                <>
+                  {/* First Page */}
+                  <button
+                    onClick={() => handlePageChange(0)}
+                    className={`rounded-md h-6 w-6 md:h-10 md:w-10 flex justify-center items-center cursor-pointer hover:bg-primary hover:text-white font-medium ${currentPage === 0 ? "bg-primary text-white" : "bg-gray text-gray-700"}`}
+                  >
+                    1
+                  </button>
+
+                  {/* Left Ellipsis */}
+                  {currentPage > 2 && <span className="h-6 w-6 md:h-10 md:w-10 flex justify-center items-center">...</span>}
+
+                  {/* Pages around the current page */}
+                  {Array.from({ length: 3 })
+                    .map((_, i) => currentPage - 1 + i)
+                    .filter((p) => p > 0 && p < totalPages - 1)
+                    .map((pageNumber) => (
+                      <button
+                        key={`pagenumber-${pageNumber}`}
+                        onClick={() => handlePageChange(pageNumber)}
+                        className={`rounded-md h-6 w-6 md:h-10 md:w-10 flex justify-center items-center cursor-pointer hover:bg-primary hover:text-white font-medium ${currentPage === pageNumber ? "bg-primary text-white" : "bg-gray text-gray-700"}`}
+                      >
+                        {pageNumber + 1}
+                      </button>
+                    ))}
+
+                  {/* Right Ellipsis */}
+                  {currentPage < totalPages - 1 && <span className="h-6 w-6 md:h-10 md:w-10 flex justify-center items-center">...</span>}
+
+                  {/* Last Page */}
+                  <button
+                    onClick={() => handlePageChange(totalPages - 1)}
+                    className={`rounded-md h-6 w-6 md:h-10 md:w-10 flex justify-center items-center cursor-pointer hover:bg-primary hover:text-white font-medium ${currentPage === totalPages - 1 ? "bg-primary text-white" : "bg-gray text-gray-700"}`}
+                  >
+                    {totalPages}
+                  </button>
+                </>
+              ) : (
+                pageNumbers.map((pageNumber) => (
                   <button
                     key={`pagenumber-${pageNumber}`}
                     onClick={() => handlePageChange(pageNumber)}
-                    className={`rounded-md h-10 w-10 flex justify-center items-center cursor-pointer hover:bg-primary hover:text-white font-medium ${currentPage === pageNumber
-                        ? "bg-primary text-white"
-                        : "bg-gray text:gray-700"
-                      }`}
+                    className={`rounded-md h-6 w-6 md:h-10 md:w-10 flex justify-center items-center cursor-pointer hover:bg-primary hover:text-white font-medium ${currentPage === pageNumber ? "bg-primary text-white" : "bg-gray text-gray-700"}`}
                   >
                     {pageNumber + 1}
                   </button>
-                );
-              })}
+                ))
+              )}
             </div>
             {/* Next Page Button */}
             <button
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === totalPages - 1}
-              className={`next-prev bg-gray rounded-md h-10 w-10 flex justify-center items-center ${currentPage === totalPages - 1 ? "" :'cursor-pointer hover:bg-primary'}`}
+              className={`next-prev bg-gray rounded-md h-6 w-6 md:h-10 md:w-10 flex justify-center items-center ${currentPage === totalPages - 1 ? "" : 'cursor-pointer hover:bg-primary'}`}
             >
               <Image
                 className="invert grayscale hover:filter-none cursor-pointer"
