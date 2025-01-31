@@ -103,6 +103,6 @@ export const config = {
     "/terms-condition",
     "/privacy-policy",
     "/waiver",
-    "/sitemap",    
+    "/sitemap",
   ],
 };

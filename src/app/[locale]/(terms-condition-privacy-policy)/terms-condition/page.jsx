@@ -51,7 +51,7 @@ const TermsAndConditions = ({ setIsTermsCondition }) => {
         <div className="flex flex-col gap-5">
           <p>
             {t.rich("description", {
-              homePage: <Link className="text-primary" href={publicRoutes.baseRoute}>
+              homePage: <Link key="description" className="text-primary" href={publicRoutes.baseRoute}>
                 ({appUrl})
               </Link>,
             })}
@@ -64,170 +64,167 @@ const TermsAndConditions = ({ setIsTermsCondition }) => {
 
         <div className="mt-5">
           <h3 className="mb-5 font-bold text-lg"><span className="mr-3">1.</span> {t('theSoftware.title')}</h3>
-          <ol class="list-[lower-alpha] lg:pl-12">
-            <li className="mb-5">{t('theSoftware.description1')} </li>
-            <li className="mb-5">{t('theSoftware.description2')} </li>
-            <li className="mb-5">{t('theSoftware.description3')} </li>
+          <ol class="list-none lg:pl-8">
+            <li className="flex flex-start gap-1 mb-5"><span>(a)</span>{t('theSoftware.description1')} </li>
+            <li className="flex flex-start gap-1 mb-5"><span>(b)</span>{t('theSoftware.description2')} </li>
+            <li className="flex flex-start gap-1 mb-5"><span>(c)</span>{t('theSoftware.description3')} </li>
           </ol>
         </div>
         <div className="mt-5">
           <h3 className="mb-5 font-bold text-lg"><span className="mr-3">2.</span> {t('reports.title')}</h3>
-          <ol class="list-[lower-alpha] lg:pl-12">
-            <li className="mb-5">{t('reports.description1')} </li>
-            <li className="mb-5">{t('reports.description2')} </li>
-            <li className="mb-5">{t('reports.description3')} </li>
-            <li className="mb-5">{t('reports.description4')} </li>
+          <ol class="list-none lg:pl-8">
+            <li className="flex flex-start gap-1 mb-5"><span>(a)</span>{t('reports.description1')} </li>
+            <li className="flex flex-start gap-1 mb-5"><span>(b)</span>{t('reports.description2')} </li>
+            <li className="flex flex-start gap-1 mb-5"><span>(c)</span>{t('reports.description3')} </li>
+            <li className="flex flex-start gap-1 mb-5"><span>(d)</span>{t('reports.description4')} </li>
           </ol>
         </div>
 
         <div className="mt-5">
           <h3 className="mb-5 font-bold text-lg"><span className="mr-3">3.</span> {t('yourResponsibility.title')}</h3>
-          <ol class="list-[lower-alpha] lg:pl-12">
-            <li className="mb-5">{t('yourResponsibility.introText')}</li>
-            <ol class="list-[lower-roman] lg:pl-8">
-
-              <li className="mb-5">{t('yourResponsibility.patientResponsibility1')}</li>
-              <li className="mb-5">{t('yourResponsibility.patientResponsibility2')}</li>
-              <li className="mb-5">{t('yourResponsibility.patientResponsibility3')}</li>
-
+          <ol class="list-none lg:pl-8">
+            <li className="flex flex-start gap-1 mb-5"><span>(a)</span>{t('yourResponsibility.introText')}</li>
+            <ol class="list-none lg:pl-8">
+              <li className="flex flex-start gap-1 mb-5"><span>(i)</span>{t('yourResponsibility.patientResponsibility1')}</li>
+              <li className="flex flex-start gap-1 mb-5"><span>(ii)</span>{t('yourResponsibility.patientResponsibility2')}</li>
+              <li className="flex flex-start gap-1 mb-5"><span>(iii)</span>{t('yourResponsibility.patientResponsibility3')}</li>
             </ol>
-            <li className="mb-5">{t('yourResponsibility.labIntroText')}</li>
-            <ol class="list-[lower-roman] lg:pl-8">
-              <li className="mb-5">{t('yourResponsibility.labPartnerResponsibility1')}</li>
-              <li className="mb-5">{t('yourResponsibility.labPartnerResponsibility2')}</li>
-              <li className="mb-5">{t('yourResponsibility.labPartnerResponsibility3')}</li>
-              <li className="mb-5">{t('yourResponsibility.labPartnerResponsibility4')}</li>
-              <li className="mb-5">{t('yourResponsibility.labPartnerResponsibility5')}</li>
-              <li className="mb-5">{t('yourResponsibility.labPartnerResponsibility6')}</li>
+            <li className="flex flex-start gap-1 mb-5"><span>(b)</span>{t('yourResponsibility.labIntroText')}</li>
+            <ol class="list-none lg:pl-8">
+              <li className="flex flex-start gap-1 mb-5"><span>(i)</span>{t('yourResponsibility.labPartnerResponsibility1')}</li>
+              <li className="flex flex-start gap-1 mb-5"><span>(ii)</span>{t('yourResponsibility.labPartnerResponsibility2')}</li>
+              <li className="flex flex-start gap-1 mb-5"><span>(iii)</span>{t('yourResponsibility.labPartnerResponsibility3')}</li>
+              <li className="flex flex-start gap-1 mb-5"><span>(iv)</span>{t('yourResponsibility.labPartnerResponsibility4')}</li>
+              <li className="flex flex-start gap-1 mb-5"><span>(v)</span>{t('yourResponsibility.labPartnerResponsibility5')}</li>
+              <li className="flex flex-start gap-1 mb-5"><span>(vi)</span>{t('yourResponsibility.labPartnerResponsibility6')}</li>
             </ol>
-            <li className="mb-5">{t("yourResponsibility.softwraeIntroText")}</li>
-            <ol class="list-[lower-roman] lg:pl-8">
-              <li className="mb-5">{t('yourResponsibility.softwareProhibitedUse1')}</li>
-              <li className="mb-5">{t('yourResponsibility.softwareProhibitedUse2')}</li>
-              <li className="mb-5">{t('yourResponsibility.softwareProhibitedUse3')}</li>
-              <li className="mb-5">{t('yourResponsibility.softwareProhibitedUse4')}</li>
-              <li className="mb-5">{t('yourResponsibility.softwareProhibitedUse5')}</li>
-              <li className="mb-5">{t('yourResponsibility.softwareProhibitedUse6')}</li>
+            <li className="flex flex-start gap-1 mb-5"><span>(c)</span>{t("yourResponsibility.softwraeIntroText")}</li>
+            <ol class="list-none lg:pl-8">
+              <li className="flex flex-start gap-1 mb-5"><span>(i)</span>{t('yourResponsibility.softwareProhibitedUse1')}</li>
+              <li className="flex flex-start gap-1 mb-5"><span>(ii)</span>{t('yourResponsibility.softwareProhibitedUse2')}</li>
+              <li className="flex flex-start gap-1 mb-5"><span>(iii)</span>{t('yourResponsibility.softwareProhibitedUse3')}</li>
+              <li className="flex flex-start gap-1 mb-5"><span>(iv)</span>{t('yourResponsibility.softwareProhibitedUse4')}</li>
+              <li className="flex flex-start gap-1 mb-5"><span>(v)</span>{t('yourResponsibility.softwareProhibitedUse5')}</li>
+              <li className="flex flex-start gap-1 mb-5"><span>(vi)</span>{t('yourResponsibility.softwareProhibitedUse6')}</li>
             </ol>
-            <li className="mb-5">{t("yourResponsibility.userObligation1")}</li>
-            <li className="mb-5">{t("yourResponsibility.userObligation2")}</li>
-            <li className="mb-5">{t("yourResponsibility.marketingCooperation")}</li>
-            <li className="mb-5">{t("yourResponsibility.feedbackRights")}</li>
-            <li className="mb-5">{t("yourResponsibility.cooperationForBreach")}</li>
+            <li className="flex flex-start gap-1 mb-5"><span>(d)</span>{t("yourResponsibility.userObligation1")}</li>
+            <li className="flex flex-start gap-1 mb-5"><span>(e)</span>{t("yourResponsibility.userObligation2")}</li>
+            <li className="flex flex-start gap-1 mb-5"><span>(f)</span>{t("yourResponsibility.marketingCooperation")}</li>
+            <li className="flex flex-start gap-1 mb-5"><span>(g)</span>{t("yourResponsibility.feedbackRights")}</li>
+            <li className="flex flex-start gap-1 mb-5"><span>(h)</span>{t("yourResponsibility.cooperationForBreach")}</li>
           </ol>
         </div>
 
         <div className="mt-5">
           <h3 className="mb-5 font-bold text-lg"><span className="mr-3">4.</span> {t('intellectualProperty.title')}</h3>
-          <ol class="list-[lower-alpha] lg:pl-12">
-            <li className="mb-5">{t("intellectualProperty.content1")}</li>
-            <li className="mb-5">{t("intellectualProperty.content2")}</li>
+          <ol class="list-none lg:pl-8">
+            <li className="flex flex-start gap-1 mb-5"><span>(a)</span>{t("intellectualProperty.content1")}</li>
+            <li className="flex flex-start gap-1 mb-5"><span>(b)</span>{t("intellectualProperty.content2")}</li>
           </ol>
         </div>
 
         <div className="mt-5">
 
           <h3 className="mb-5 font-bold text-lg"><span className="mr-3">5.</span> {t('termAndTermination.title')}</h3>
-          <ol class="list-[lower-alpha] lg:pl-12">
-            <li className="mb-5">{t('termAndTermination.content1')}</li>
-            <li className="mb-5">{t('termAndTermination.content2')}</li>
-            <li className="mb-5">{t('termAndTermination.content3')}</li>
-            <li className="mb-5">{t('termAndTermination.content4')}</li>
+          <ol class="list-none lg:pl-8">
+           <li className="flex flex-start gap-1 mb-5"><span>(a)</span>{t('termAndTermination.content1')}</li>
+           <li className="flex flex-start gap-1 mb-5"><span>(b)</span>{t('termAndTermination.content2')}</li>
+           <li className="flex flex-start gap-1 mb-5"><span>(c)</span>{t('termAndTermination.content3')}</li>
+           <li className="flex flex-start gap-1 mb-5"><span>(d)</span>{t('termAndTermination.content4')}</li>
 
-            <ol class="list-[lower-roman] lg:pl-8">
-              <li className="mb-5">{t('termAndTermination.content5')}</li>
-              <li className="mb-5">{t('termAndTermination.content6')}</li>
+            <ol class="list-none lg:pl-8">
+              <li className="flex flex-start gap-1 mb-5"><span>(i)</span>{t('termAndTermination.content5')}</li>
+              <li className="flex flex-start gap-1 mb-5"><span>(ii)</span>{t('termAndTermination.content6')}</li>
             </ol>
           </ol>
         </div>
         <div className="mt-5">
           <h3 className="mb-5 font-bold text-lg"><span className="mr-3">6.</span> {t('disclaimersAndWarranties.title')}</h3>
-          <ol class="list-[lower-alpha] lg:pl-12">
-            <li className="mb-5">{t('disclaimersAndWarranties.content1')} </li>
-            <li className="mb-5">{t('disclaimersAndWarranties.content2')} </li>
-            <li className="mb-5">{t('disclaimersAndWarranties.content3')} </li>
-            <li className="mb-5">{t('disclaimersAndWarranties.content4')} </li>
-            <li className="mb-5">{t('disclaimersAndWarranties.content5')} </li>
-            <li className="mb-5">{t('disclaimersAndWarranties.content6')} </li>
-            <li className="mb-5">{t('disclaimersAndWarranties.content7')} </li>
+          <ol class="list-none lg:pl-8">
+            <li className="flex flex-start gap-1 mb-5"><span>(a)</span>{t('disclaimersAndWarranties.content1')} </li>
+            <li className="flex flex-start gap-1 mb-5"><span>(b)</span>{t('disclaimersAndWarranties.content2')} </li>
+            <li className="flex flex-start gap-1 mb-5"><span>(c)</span>{t('disclaimersAndWarranties.content3')} </li>
+            <li className="flex flex-start gap-1 mb-5"><span>(d)</span>{t('disclaimersAndWarranties.content4')} </li>
+            <li className="flex flex-start gap-1 mb-5"><span>(e)</span>{t('disclaimersAndWarranties.content5')} </li>
+            <li className="flex flex-start gap-1 mb-5"><span>(f)</span>{t('disclaimersAndWarranties.content6')} </li>
+            <li className="flex flex-start gap-1 mb-5"><span>(g)</span>{t('disclaimersAndWarranties.content7')} </li>
 
-            <ol class="list-[lower-roman] lg:pl-8">
+            <ol class="list-none lg:pl-8">
 
-              <li className="mb-5">{t('disclaimersAndWarranties.content8')} </li>
-              <li className="mb-5">{t('disclaimersAndWarranties.content9')} </li>
-              <li className="mb-5">{t('disclaimersAndWarranties.content10')} </li>
+              <li className="flex flex-start gap-1 mb-5"><span>(i)</span>{t('disclaimersAndWarranties.content8')} </li>
+              <li className="flex flex-start gap-1 mb-5"><span>(ii)</span>{t('disclaimersAndWarranties.content9')} </li>
+              <li className="flex flex-start gap-1 mb-5"><span>(iii)</span>{t('disclaimersAndWarranties.content10')} </li>
             </ol>
           </ol>
         </div>
 
         <div className="mt-5">
           <h3 className="mb-5 font-bold text-lg"><span className="mr-3">7.</span> {t('indemnity.title')}</h3>
-          <p>{t('indemnity.content')} </p>
+          <p className="lg:pl-8">{t('indemnity.content')} </p>
         </div>
 
         <div className="mt-5">
           <h3 className="mb-5 font-bold text-lg"><span className="mr-3">8.</span> {t('consent.title')} </h3>
-          <ol class="list-[lower-alpha] lg:pl-12">
-            <li className="mb-5">{t('consent.content.analytics')} </li>
-            <li className="mb-5">{t('consent.content.disclosure')} </li>
-            <li className="mb-5">{t('consent.content.labPartner')} </li>
+          <ol class="list-none lg:pl-8">
+            <li className="flex flex-start gap-1 mb-5"><span>(a)</span>{t('consent.content.analytics')} </li>
+            <li className="flex flex-start gap-1 mb-5"><span>(b)</span>{t('consent.content.disclosure')} </li>
+            <li className="flex flex-start gap-1 mb-5"><span>(c)</span>{t('consent.content.labPartner')} </li>
           </ol>
         </div>
 
         <div className="mt-5">
           <h3 className="mb-5 font-bold text-lg"><span className="mr-3">9.</span> {t("serviceLevels.title")}</h3>
-          <ol class="list-[lower-alpha] lg:pl-12">
-            <li className="mb-5">{t("serviceLevels.scheduledMaintenance")} </li>
-            <li className="mb-5">
+          <ol class="list-none lg:pl-8">
+            <li className="flex flex-start gap-1 mb-5"><span>(a)</span>{t("serviceLevels.scheduledMaintenance")} </li>
+            <li className="mb-5"><span>(b)</span>
             {t.rich("serviceLevels.reporting", {
-              email: <a href={`mailto:${contactEmail}`}>
+              email: <a key="email" href={`mailto:${contactEmail}`}>
                 <strong className="text-primary">{" "}{contactEmail}</strong>
               </a>,
             })}
             </li>
-            {/* <li className="mb-5">{t("serviceLevels.reporting")} </li> */}
-            <li className="mb-5">{t("serviceLevels.exemptions")} </li>
+            <li className="flex flex-start gap-1 mb-5"><span>(c)</span>{t("serviceLevels.exemptions")} </li>
           </ol>
         </div>
 
         <div className="mt-5">
           <h3 className="mb-5 font-bold text-lg"><span className="mr-3">10.</span> {t("modificationOfSoftware.title")}</h3>
-          <p>{t("modificationOfSoftware.content")} </p>
+          <p className="lg:pl-8">{t("modificationOfSoftware.content")} </p>
         </div>
         <div className="mt-5">
           <h3 className="mb-5 font-bold text-lg"><span className="mr-3">11.</span> {t("updates.title")}</h3>
-          <p>{t("updates.content")} </p>
+          <p className="lg:pl-8">{t("updates.content")} </p>
         </div>
         <div className="mt-5">
           <h3 className="mb-5 font-bold text-lg"><span className="mr-3">12.</span> {t("confidentiality.title")}</h3>
-          <p>{t("confidentiality.content")} </p>
+          <p className="lg:pl-8">{t("confidentiality.content")} </p>
         </div>
         <div className="mt-5">
           <h3 className="mb-5 font-bold text-lg"><span className="mr-3">13.</span> {t("forceMajeure.title")}</h3>
-          <p>{t("forceMajeure.content")} </p>
+          <p className="lg:pl-8">{t("forceMajeure.content")} </p>
         </div>
         <div className="mt-5">
           <h3 className="mb-5 font-bold text-lg"><span className="mr-3">14.</span> {t("governingLaws.title")} </h3>
-          <ol class="list-[lower-alpha] lg:pl-12">
-            <li className="mb-5">{t('governingLaws.content')} </li>
-            <li className="mb-5">{t('governingLaws.paragraph')} </li>
+          <ol class="list-none lg:pl-8">
+           <li className="flex flex-start gap-1 mb-5"><span>(a)</span>{t('governingLaws.content')} </li>
+           <li className="flex flex-start gap-1 mb-5"><span>(b)</span>{t('governingLaws.paragraph')} </li>
           </ol>
         </div>
 
         <div className="mt-5">
           <h3 className="mb-5 font-bold text-lg"><span className="mr-3">15.</span> {t("miscellaneous.title")} </h3>
-          <ol class="list-[lower-alpha] lg:pl-12">
-            <li className="mb-5">{t('miscellaneous.line1')} </li>
-            <li className="mb-5">{t('miscellaneous.line2')} </li>
-            <li className="mb-5">{t('miscellaneous.line3')} </li>
-            <li className="mb-5">{t('miscellaneous.line4')} </li>
-            <li className="mb-5">{t('miscellaneous.line5')} </li>
+          <ol class="list-none lg:pl-8">
+           <li className="flex flex-start gap-1 mb-5"><span>(a)</span>{t('miscellaneous.line1')} </li>
+           <li className="flex flex-start gap-1 mb-5"><span>(b)</span>{t('miscellaneous.line2')} </li>
+           <li className="flex flex-start gap-1 mb-5"><span>(c)</span>{t('miscellaneous.line3')} </li>
+           <li className="flex flex-start gap-1 mb-5"><span>(d)</span>{t('miscellaneous.line4')} </li>
+           <li className="flex flex-start gap-1 mb-5"><span>(e)</span>{t('miscellaneous.line5')} </li>
           </ol>
         </div>
 
         <div className="mt-5">
           <h3 className="mb-5 font-bold text-lg"><span className="mr-3">16.</span> {t("contactUs.title")}</h3>
-          <p>
+          <p className="lg:pl-8">
 
             {t.rich("contactUs.message", {
               email: <a href={`mailto:${contactEmail}`}>

@@ -215,7 +215,7 @@ export default function Dashboard() {
 
   const handleDelete = async () => {
     try {
-      await fetchWrapper(`/api/report/${reportId}`, {
+      const response = await fetchWrapper(`/api/report/${reportId}`, {
         method: "DELETE",
       });
       toast.success(response.message);
