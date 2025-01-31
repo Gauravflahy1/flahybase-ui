@@ -66,11 +66,11 @@ const PrivacyPolicyPage = () => {
                   </span>
                   <p>{t('dataWeCollect.patientTitle')} </p>
                 </div>
-                <ol class="list-[lower-alpha] pl-12">
-                  <li className="mb-5">{t('dataWeCollect.patientIdentityData')} </li>
-                  <li className="mb-5">{t('dataWeCollect.patientContactData')} </li>
-                  <li className="mb-5">{t('dataWeCollect.patientHealthData')} </li>
-                  <li className="mb-5">{t('dataWeCollect.patientUsageData')} </li>
+                <ol class="list-none pl-8">
+                  <li className="flex flex-start gap-1 mb-5"><span>(a)</span>{t('dataWeCollect.patientIdentityData')} </li>
+                  <li className="flex flex-start gap-1 mb-5"><span>(b)</span>{t('dataWeCollect.patientContactData')} </li>
+                  <li className="flex flex-start gap-1 mb-5"><span>(c)</span>{t('dataWeCollect.patientHealthData')} </li>
+                  <li className="flex flex-start gap-1 mb-5"><span>(d)</span>{t('dataWeCollect.patientUsageData')} </li>
                 </ol>
                 <div className="mb-5 flex gap-4">
                   <span className="">
@@ -79,10 +79,10 @@ const PrivacyPolicyPage = () => {
                   <p>{t('dataWeCollect.partnerTitle')} </p>
                 </div>
               </div>
-              <ol class="list-[lower-alpha] pl-12">
-                <li className="mb-5">{t('dataWeCollect.partnerIdentityData')} </li>
-                <li className="mb-5">{t('dataWeCollect.partnerContactData')} </li>
-                <li className="mb-5">{t('dataWeCollect.partnerUsageData')} </li>
+              <ol class="list-none pl-8">
+                <li className="flex flex-start gap-1 mb-5"><span>(a)</span>{t('dataWeCollect.partnerIdentityData')} </li>
+                <li className="flex flex-start gap-1 mb-5"><span>(b)</span>{t('dataWeCollect.partnerContactData')} </li>
+                <li className="flex flex-start gap-1 mb-5"><span>(c)</span>{t('dataWeCollect.partnerUsageData')} </li>
               </ol>
             </div>
 
@@ -95,11 +95,11 @@ const PrivacyPolicyPage = () => {
                   </span>
                   <p>{t('howWeCollectData.title')} </p>
                 </div>
-                <ol class="list-[lower-alpha] pl-12">
-                  <li className="mb-5">{t('howWeCollectData.directInteractions')} </li>
-                  <li className="mb-5">{t('howWeCollectData.informationThroughLabPartners')} </li>
-                  <li className="mb-5">{t('howWeCollectData.automaticTechnologies')} </li>
-                  <li className="mb-5">{t('howWeCollectData.informationAboutDevice')} </li>
+                <ol class="list-none pl-8">
+                  <li className="flex flex-start gap-1 mb-5"><span>(a)</span>{t('howWeCollectData.directInteractions')} </li>
+                  <li className="flex flex-start gap-1 mb-5"><span>(b)</span>{t('howWeCollectData.informationThroughLabPartners')} </li>
+                  <li className="flex flex-start gap-1 mb-5"><span>(c)</span>{t('howWeCollectData.automaticTechnologies')} </li>
+                  <li className="flex flex-start gap-1 mb-5"><span>(d)</span>{t('howWeCollectData.informationAboutDevice')} </li>
                 </ol>
               </div>
 
@@ -122,17 +122,17 @@ const PrivacyPolicyPage = () => {
                   </span>
                   <p>{t('personalDataUse.generalPurposeIntro')} </p>
                 </div>
-                <ol class="list-[lower-alpha] pl-12">
-                  <li className="mb-5">{t('personalDataUse.purpose1')} </li>
-                  <li className="mb-5">{t('personalDataUse.purpose2')} </li>
-                  <li className="mb-5">{t('personalDataUse.purpose3')} </li>
-                  <li className="mb-5">{t('personalDataUse.purpose4')} </li>
-                  <li className="mb-5">{t('personalDataUse.purpose5')} </li>
-                  <li className="mb-5">{t('personalDataUse.purpose6')} </li>
-                  <li className="mb-5">{t('personalDataUse.purpose7')} </li>
-                  <li className="mb-5">{t('personalDataUse.purpose8')} </li>
-                  <li className="mb-5">{t('personalDataUse.purpose9')} </li>
-                  <li className="mb-5">{t('personalDataUse.purpose10')} </li>
+                <ol class="list-none pl-8">
+                  <li className="flex flex-start gap-1 mb-5"><span>(a)</span>{t('personalDataUse.purpose1')} </li> 
+                  <li className="flex flex-start gap-1 mb-5"><span>(b)</span>{t('personalDataUse.purpose2')} </li> 
+                  <li className="flex flex-start gap-1 mb-5"><span>(c)</span>{t('personalDataUse.purpose3')} </li> 
+                  <li className="flex flex-start gap-1 mb-5"><span>(d)</span>{t('personalDataUse.purpose4')} </li> 
+                  <li className="flex flex-start gap-1 mb-5"><span>(e)</span>{t('personalDataUse.purpose5')} </li> 
+                  <li className="flex flex-start gap-1 mb-5"><span>(f)</span>{t('personalDataUse.purpose6')} </li> 
+                  <li className="flex flex-start gap-1 mb-5"><span>(g)</span>{t('personalDataUse.purpose7')} </li> 
+                  <li className="flex flex-start gap-1 mb-5"><span>(h)</span>{t('personalDataUse.purpose8')} </li> 
+                  <li className="flex flex-start gap-1 mb-5"><span>(i)</span>{t('personalDataUse.purpose9')} </li> 
+                  <li className="flex flex-start gap-1 mb-5"><span>(j)</span>{t('personalDataUse.purpose10')} </li> 
                 </ol>
               </div>
 
