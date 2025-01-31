@@ -23,7 +23,7 @@ const ExploreReport = () => {
                             height={523}
                             alt='flayrecovery tm report'
                             className='w-full lg:hidden block'
-                            src="/images/report-mobile-cover1.png" />
+                            src="/images/report1.png" />
                     </div>
                     <div>
                         <Image
@@ -38,7 +38,7 @@ const ExploreReport = () => {
                             height={523}
                             alt='flayrecovery tm report'
                             className='w-full lg:hidden block'
-                            src="/images/report-mobile-cover2.png" />
+                            src="/images/report2.png" />
                     </div>
                     <div>
                         <Image
@@ -52,7 +52,7 @@ const ExploreReport = () => {
                             height={523}
                             alt='flayrecovery tm report'
                             className='w-full lg:hidden block'
-                            src="/images/report-mobile-cover3.png" />
+                            src="/images/report3.png" />
                     </div>
                     <div>
                         <Image
@@ -66,7 +66,7 @@ const ExploreReport = () => {
                             height={523}
                             alt='flayrecovery tm report'
                             className='w-full lg:hidden block'
-                            src="/images/report-mobile-cover4.png" />
+                            src="/images/report4.png" />
                     </div>
                     <div
                         className=""
@@ -82,7 +82,7 @@ const ExploreReport = () => {
                             height={523}
                             alt='flayrecovery tm report'
                             className='w-full lg:hidden block'
-                            src="/images/report-mobile-cover5.png" />
+                            src="/images/report5.png" />
                     </div>
                     <div>
                         <Image
@@ -96,7 +96,7 @@ const ExploreReport = () => {
                             height={523}
                             alt='flayrecovery tm report'
                             className='w-full lg:hidden block'
-                            src="/images/report-mobile-cover6.png" />
+                            src="/images/report6.png" />
                     </div>
                 </div>
             </div>

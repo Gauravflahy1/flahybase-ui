@@ -104,7 +104,7 @@ export default function PatientDashboardLogin() {
           return;
         }
         if (sendOtpRequestResponse?.message) {
-          toast.success(`${sendOtpRequestResponse?.message} {${sendOtpRequestResponse?.otp}}`);
+          toast.success(sendOtpRequestResponse?.message);
         }
         router.push(patientRoutes.verifyOtp);
       }
