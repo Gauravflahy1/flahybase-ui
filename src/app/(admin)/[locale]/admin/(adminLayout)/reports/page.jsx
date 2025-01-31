@@ -220,10 +220,10 @@ export default function AllPatientsReport() {
 
   const handleExportReport = async () => {
     setLoadingPendingReport(true)
-    const { start, end } = JSON.parse(selectedFilter);
+    const { start, end } =selectedFilter ?  JSON.parse(selectedFilter) : "";
     try {
       const response = await downloadWrapper(
-        `${adminApiRoutes.exportReports}?from=${start}&to=${end}`
+        `${adminApiRoutes.exportReports}?${selectedFilter && `&from=${start}&to=${end}`}`
       );
       if (!response.ok) {
         const data = await response.json()
