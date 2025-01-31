@@ -97,12 +97,15 @@ export default function LoginPage() {
           aria-label="Navigate to Home"
           className="flex flex-col items-center mb-6"
         >
-          <Image
-            src="/images/flahybase-logo.svg"
-            alt="Logo"
-            width={345}
-            height={48}
-          />
+          <div className="text-2xl flex items-center gap-2 logo">
+            <Image
+              width={50}
+              height={47}
+              src="/images/flahybaseIcon.png"
+              alt="Logo"
+            />
+            <p ><b>FLAHY</b>RECOVERY™</p>
+          </div>
         </Link>
 
         <h2 className="text-xl font-bold text-black display-style">

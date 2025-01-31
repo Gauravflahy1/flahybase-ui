@@ -14,13 +14,14 @@ import {
   setCookieInClient,
 } from "@/utils/functions/getCookieInClient";
 import { useRouter } from "next/navigation";
-import { labRoutes } from "@/utils/routes";
+import { labRoutes, publicRoutes } from "@/utils/routes";
 import { useTranslations } from "next-intl";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { useAppContext } from "@/context";
 import { localstorageKeys } from "@/utils/constants";
 import FullScreenLoader from "@/components/shared/FullScreenLoader";
 import { toLowerCase } from "@/utils";
+import Link from "next/link";
 
 export default function LoginPage() {
   const t = useTranslations("AdminLogin");
@@ -114,14 +115,15 @@ export default function LoginPage() {
       {/* Login Card */}
       <div className="rounded-xl md:px-8 px-4 py-10 w-[calc(100%-30px)] max-w-[487px] text-center bg-white/30 backdrop-blur-md bg-opacity-20">
         {/* Logo */}
-        <div className="flex flex-col items-center mb-6">
+        <Link href={publicRoutes.baseRoute} className="text-2xl w-[100%] flex gap-2 justify-center items-center mb-6">
           <Image
             src="/images/flahybaseIcon.png"
             alt="Logo"
             width={50}
             height={40}
           />
-        </div>
+          <p ><b>FLAHY</b>RECOVERY™</p>
+        </Link>
 
         {/* Welcome Header */}
         <h2 className="text-3xl font-semibold mb-2">

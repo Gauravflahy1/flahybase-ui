@@ -60,14 +60,14 @@ const RestrictionForm = ({ onClose }) => {
 
     return (
         <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
-            <div className="max-h-[660px] relative bg-white w-11/12 md:w-2/3 lg:w-1/2 p-8 rounded-lg shadow-lg flex flex-col items-center text-center max-w-[1023px]">
+            <div className="max-h-[80vh] overflow-y-auto relative bg-white w-11/12 md:w-2/3 lg:w-1/2 p-4 md:p-8 rounded-lg shadow-lg flex flex-col items-center text-center max-w-[1023px]">
                 <div className="w-full flex justify-end">
                     <CloseModalButton onClose={onClose} />
                 </div>
                 <div className="flex justify-center">
-                    <Image width={100} height={136} src="/images/location-icon.svg" alt="location icon" />
+                    <Image width={100} height={136} className="w-10 md:w-[100px]" src="/images/location-icon.svg" alt="location icon" />
                 </div>
-                <div className="font-medium text-[17px] leading-[30px] text-center text-gray-600 mt-8 max-w-[734px] mb-6">
+                <div className="font-medium text-sm md:text-[17px] md:leading-[30px] text-center text-gray-600 mt-8 max-w-[734px] mb-6">
                     <p>{t("message")}</p>
                     <p>{t("thankYou")}</p>
                 </div>
@@ -77,27 +77,29 @@ const RestrictionForm = ({ onClose }) => {
                     onSubmit={handleSubmit}
                 >
                     {({ isSubmitting }) => (
-                        <Form className="email-section pb-6">
-                            <div className="relative w-full">
-                                <Field
-                                    type="email"
-                                    name="email"
-                                    placeholder={t("emailPlaceholder")}
-                                    className="email-input"
-                                />
-                                <ErrorMessage
-                                    name="email"
-                                    component="div"
-                                    className="absolute text-sm text-red-500 mt-1"
-                                />
+                        <Form className="">
+                            <div className="email-section pb-6">
+                                <div className="relative w-full">
+                                    <Field
+                                        type="email"
+                                        name="email"
+                                        placeholder={t("emailPlaceholder")}
+                                        className="email-input"
+                                    />
+                                </div>
+                                <button
+                                    type="submit"
+                                    disabled={isLoading}
+                                    className={`submit-button ${isLoading ? "cursor-not-allowed" : "cursor-pointer"} w-52`}
+                                >
+                                    {isLoading ? <CircularProgressLoader color="white" /> : `${t("submitButton")}`}
+                                </button>
                             </div>
-                            <button
-                                type="submit"
-                                disabled={isLoading}
-                                className={`submit-button ${isLoading ? "cursor-not-allowed" : "cursor-pointer"} w-52`}
-                            >
-                                {isLoading ? <CircularProgressLoader color="white" /> : `${t("submitButton")}`}
-                            </button>
+                            <ErrorMessage
+                                name="email"
+                                component="div"
+                                className="flex items-start text-sm text-red-500 mt-1"
+                            />
                         </Form>
                     )}
                 </Formik>

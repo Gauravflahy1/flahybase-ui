@@ -24,6 +24,8 @@ const UserDashboard = () => {
 
     //local states
     const [dataList, setDataList] = useState([]);
+    const [filter, setFilter] = useState("");
+
 
     useEffect(() => {
         setCookieInClient('selectedTab', selectedTab);
@@ -71,7 +73,10 @@ const UserDashboard = () => {
                     placeholder={t("patientModule.searchPlaceholder")}
                     class="bg-transparent w-full px-4 py-2 text-gray-700 outline-none placeholder-gray-500"
                     value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
+                    onChange={(e) => {
+                        setFilter("")
+                        setSearchTerm(e.target.value)
+                    }}
                 />
             </div>
             <div className="flex lg:flex-row flex-col items-stretch justify-center gap-5 my-5">
@@ -119,8 +124,12 @@ const UserDashboard = () => {
                     </h2>
                     <div className="flex gap-2 max-w-[373px]">
                         <select
+                            value={filter}
                             className="bg-[#F7F9FB] w-full max-w-[171px] py-2 md:px-3 rounded-lg text-gray-700 cursor-pointer"
-                            onChange={(e) => setSearchTerm(e.target.value)}
+                            onChange={(e) => {
+                                setFilter(e.target.value)
+                                setSearchTerm(e.target.value)
+                            }}
                         >
                             <option value="">{t("patientModule.selectFileType")}</option>
                             {fileType.map((type) => {

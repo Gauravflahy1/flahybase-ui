@@ -68,6 +68,10 @@ export const localstorageKeys = {
 export const weekFilterData = (t) => {
   return [
     {
+      label: t("AdminPatients.selectOptions.all"),
+      value: "",
+    },
+    {
       label: t("AdminPatients.selectOptions.currentWeek"),
       value: JSON.stringify(getCurrentWeekDates()),
     },

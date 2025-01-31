@@ -10,99 +10,93 @@ const ExploreReport = () => {
                 <h2 className='text-dark2 lg:text-35 text-25 font-medium leading-10 lg:text-center text-left pb-8'>
                     {t("exploreReport.heading")}
                 </h2>
-                <div className="grid lg:grid-cols-2 grid-cols-1 lg:gap-y-8 gap-y-6">
+                <div className="grid lg:grid-cols-2 grid-cols-1 lg:gap-y-8 gap-y-6 report-images">
                     <div>
                         <Image
-                            width={676}
-                            height={100}
+                            width={654}
+                            height={753}
                             alt='flayrecovery tm report'
                             className='w-full lg:block hidden'
-                            src="/images/flayrecovery-report-1.png" />
+                            src="/images/fr-report1.png" />
                         <Image
-                            width={384}
-                            height={502}
+                            width={399}
+                            height={523}
                             alt='flayrecovery tm report'
                             className='w-full lg:hidden block'
-                            src="/images/flayrecovery-report-mob-1.webp" />
+                            src="/images/fr-report-mobile1.png" />
                     </div>
                     <div>
                         <Image
-                            width={676}
-                            height={100}
+                            width={654}
+                            height={753}
                             alt='flayrecovery tm report'
                             className='w-full lg:block hidden'
-                            src="/images/flayrecovery-report-2.png" />
+                            src="/images/fr-report2.png" />
 
                         <Image
-                            width={384}
-                            height={502}
+                            width={399}
+                            height={523}
                             alt='flayrecovery tm report'
                             className='w-full lg:hidden block'
-                            src="/images/flayrecovery-report-mob-2.webp" />
+                            src="/images/fr-report-mobile2.png" />
+                    </div>
+                    <div>
+                        <Image
+                            width={654}
+                            height={753}
+                            alt='flayrecovery tm report'
+                            className='w-full lg:block hidden'
+                            src="/images/fr-report3.png" />
+                        <Image
+                            width={399}
+                            height={523}
+                            alt='flayrecovery tm report'
+                            className='w-full lg:hidden block'
+                            src="/images/fr-report-mobile3.png" />
+                    </div>
+                    <div>
+                        <Image
+                            width={654}
+                            height={753}
+                            alt='flayrecovery tm report'
+                            className='w-full lg:block hidden'
+                            src="/images/fr-report4.png" />
+                        <Image
+                            width={399}
+                            height={523}
+                            alt='flayrecovery tm report'
+                            className='w-full lg:hidden block'
+                            src="/images/fr-report-mobile4.png" />
                     </div>
                     <div
                         className=""
                     >
                         <Image
-                            width={676}
-                            height={100}
+                            width={654}
+                            height={753}
                             alt='flayrecovery tm report'
                             className='w-full lg:block hidden'
-                            src="/images/flayrecovery-report-3.png" />
+                            src="/images/fr-report5.png" />
                         <Image
-                            width={384}
-                            height={502}
+                            width={399}
+                            height={523}
                             alt='flayrecovery tm report'
                             className='w-full lg:hidden block'
-                            src="/images/flayrecovery-report-mob-3.webp" />
+                            src="/images/fr-report-mobile5.png" />
                     </div>
-                    <div
-                        className=""
-                    >
+                    <div>
                         <Image
-                            width={676}
-                            height={100}
+                            width={654}
+                            height={753}
                             alt='flayrecovery tm report'
                             className='w-full lg:block hidden'
-                            src="/images/flayrecovery-report-4.png" />
+                            src="/images/fr-report6.png" />
                         <Image
-                            width={384}
-                            height={502}
+                            width={399}
+                            height={523}
                             alt='flayrecovery tm report'
                             className='w-full lg:hidden block'
-                            src="/images/flayrecovery-report-mob-4.webp" />
-                    </div>
-                    <div
-                        className=""
-                    >
-                        <Image
-                            width={676}
-                            height={100}
-                            alt='flayrecovery tm report'
-                            className='w-full lg:block hidden'
-                            src="/images/flayrecovery-report-5.png" />
-                        <Image
-                            width={384}
-                            height={502}
-                            alt='flayrecovery tm report'
-                            className='w-full lg:hidden block'
-                            src="/images/flayrecovery-report-mob-5.webp" />
-                    </div>
-                    <div
-                        className=""
-                    >
-                        <Image
-                            width={676}
-                            height={100}
-                            alt='flayrecovery tm report'
-                            className='w-full lg:block hidden'
-                            src="/images/flayrecovery-report-6.png" />
-                        <Image
-                            width={384}
-                            height={502}
-                            alt='flayrecovery tm report'
-                            className='w-full lg:hidden block'
-                            src="/images/flayrecovery-report-mob-6.webp" />
+                            src="/images/fr-report-mobile6.png" />
                     </div>
                 </div>
             </div>

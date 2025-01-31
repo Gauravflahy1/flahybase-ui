@@ -658,7 +658,7 @@ export default function UploadTestReportForm({
               {files.length > 0 ? (
                 <ul className="text-sm text-primary font-semibold">
                   {files.map((file, index) => (
-                    <li key={`file-${index}`} className="truncate max-w-[150px] text-ellipsis">
+                    <li key={`file-${index}`} className="truncate max-w-[150px] md:max-w-[500px] text-ellipsis">
                       {file.name}
                     </li>
                   ))}

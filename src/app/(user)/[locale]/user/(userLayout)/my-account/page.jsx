@@ -99,6 +99,7 @@ export default function AccountSettings() {
       name: userData?.first_name || "",
       phoneNumber: userData?.contact || "",
       middleName: userData?.middle_name || "",
+      lastName: userData?.last_name || "",
       customerId: "",
       dob: dayjs(userData?.date_of_birth).format("YYYY-MM-DD") || "",
       gender: userData?.gender || "",
@@ -117,6 +118,8 @@ export default function AccountSettings() {
       try {
         const updatedProfileData = {
           first_name: values.name,
+          last_name: values.lastName,
+          middle_name: values.middleName,
           contact: values.phoneNumber,
           location: values.location,
           gender: values.gender,
@@ -236,6 +239,16 @@ export default function AccountSettings() {
                 onBlur={formikProfile.handleBlur}
                 error={formikProfile.errors.middleName}
                 touched={formikProfile.touched.middleName}
+              />
+              <InputField
+                label={formT("accountSettings.lastName")}
+                name="lastName"
+                type="text"
+                value={formikProfile.values.lastName}
+                onChange={formikProfile.handleChange}
+                onBlur={formikProfile.handleBlur}
+                error={formikProfile.errors.lastName}
+                touched={formikProfile.touched.lastName}
               />
               <InputField
                 label={formT("accountSettings.contact")}

@@ -714,6 +714,7 @@
       "saveButton": "Save",
       "form": {
         "name": "Name",
+        "firstName": "Name",
         "nameError": "Name can't contain special characters or spaces",
         "nameRequired": "Name is required",
         "phone": "Phone No.",
@@ -954,8 +955,9 @@
     "myAccount": "My Account",
     "flahyRecovery": "Flahy recovery Reports",
     "accountSettings": {
-      "name": "Name",
+      "name": "First Name",
       "middleName": "Middle Name {optional}",
+      "lastName": "Last Name",
       "optional": "(Optional)",
       "contact": "Phone Number",
       "gender": "Gender",

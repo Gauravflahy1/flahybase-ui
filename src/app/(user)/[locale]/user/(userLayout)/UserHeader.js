@@ -13,6 +13,7 @@ import { notifications } from "@/api/apiRoutes";
 import Notification from "@/components/shared/Notification";
 import { localstorageKeys } from "@/utils/constants";
 import { publicRoutes } from "@/utils/routes";
+import Link from "next/link";
 
 export default function UserHeader() {
   const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
@@ -58,16 +59,11 @@ export default function UserHeader() {
     fetchNotifications();
   }, []);
 
-  const handleRouting = () => {
-    router.push(publicRoutes.baseRoute);
-  };
-
   return (
     <>
       <header className="flex justify-between items-center bg-white px-5 py-3">
-        <div onClick={handleRouting}>
-          
-         <div className="flex items-center logo">
+        <Link href={publicRoutes.baseRoute}>
+         <div className="flex items-center logo gap-2">
          <Image
             src="/images/flahybaseIcon.png"
             alt="flahyrecovery"
@@ -86,7 +82,7 @@ export default function UserHeader() {
             height={42}
             className="w-[50px] sm:hidden cursor-pointer"
           />
-        </div>
+        </Link>
 
         <div className="flex items-center gap-4">
           {/* <LanguageSwitcher /> */}
