@@ -77,7 +77,7 @@
     },
     "ClinicalUtility": {
       "leverageHeading": "Leverage the Power of Targeted RNA Sequencing To Digitize Relevant TME Biology & an AI Algorithm To Process It",
-      "specificity": "Mean Immune Subtype Sensitivity of ~78% across EI, MI, & SI Tumours.",
+      "specificity": "Mean Immune Subtype Sensitivity of ~80% across EI, MI, & SI Tumours.",
       "sensitivity": "Mean Immune Subtype Specificity of ~88% across EI, MI, & SI Tumours.",
       "header": "Leverage The Power of Targeted RNA Sequencing To Digitize Relevant TME Biology & an AI Algorithm To Process It",
       "description1": "Focusing on the RNA is key to digitizing gene expression. RNA is the instruction set for protein synthesis.",
@@ -1026,6 +1026,7 @@
       "flahyID": "Customer/Flahy ID",
       "customerID": "Customer ID",
       "search": "Search phone no./flahy id",
+      "searchBySpecimen": "Search Specimen ID",
       "date": "Date",
       "action": "Action"
     },

@@ -46,7 +46,6 @@ export default async function RootLayout({ children, params }) {
     userTypeCookie && applicationEnvironment === "production"
       ? decryptData(userTypeCookie)
       : userTypeCookie || null;
-  // const userType = userTypeCookie;
 
   return (
     <html lang={locale}>

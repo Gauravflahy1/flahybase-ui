@@ -125,7 +125,7 @@ export default function PatientsPage() {
                         />
                         <input
                             type='text'
-                            placeholder={searchT('search')}
+                            placeholder={searchT('searchBySpecimen')}
                             value={searchSpecimens}
                             onChange={handleSearchChange}
                             className='w-full text-base pr-3 py-1 border-none focus:outline-none bg-[#F7F9FB] text-black'
