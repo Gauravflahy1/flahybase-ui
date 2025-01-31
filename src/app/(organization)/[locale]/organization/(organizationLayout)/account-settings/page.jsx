@@ -94,7 +94,7 @@ export default function AccountSettings() {
     }
   };
   return (
-    <div className="bg-gray-100 p-4 flex flex-col justify-start">
+    <div className="bg-gray p-4 flex flex-col justify-start">
       <HeaderWithBackButton heading={t("heading")} />
       <div className="flex flex-col min-h-[calc(100vh-213px)] bg-white rounded-lg w-full pt-4">
         <AccountSettingNavTabs
