@@ -96,7 +96,6 @@ export default function OTPVerification() {
       const reSendOtpRequest = await verifyNumber(
         loggedInUser?.contact || userId
       ).then((res) => {
-        console.log('res', res)
         if (res.errors) {
           toast.error(res.errors[0].message);
           return;
