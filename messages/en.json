@@ -1026,6 +1026,7 @@
       "flahyID": "Customer/Flahy ID",
       "customerID": "Customer ID",
       "search": "Search phone no./flahy id",
+      "searchBySpecimen": "Search Specimen ID",
       "date": "Date",
       "action": "Action"
     },

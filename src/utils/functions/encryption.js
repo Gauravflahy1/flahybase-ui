@@ -1,5 +1,6 @@
 
 import CryptoJS from "crypto-js";
+import { handleLogout } from "./helperFunctions";
 
 const SECRET_KEY = process.env.NEXT_PUBLIC_CRYPTO_SECRET_KEY;
 
@@ -9,5 +10,9 @@ export function encryptData(data) {
 
 export function decryptData(encryptedData) {
     const bytes = CryptoJS.AES.decrypt(encryptedData, SECRET_KEY);
-    return bytes.toString(CryptoJS.enc.Utf8);
+    try {
+        return bytes.toString(CryptoJS.enc.Utf8);
+    } catch (error) {
+        handleLogout()
+    }
 }

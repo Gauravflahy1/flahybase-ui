@@ -27,7 +27,7 @@ const initialState = {
   },
   otpModalVisible: false,
   otp: "",
-  hideVerify: true,
+  hideVerify: false,
 };
 
 function reducer(state, action) {
@@ -56,6 +56,7 @@ export default function AccountSettings() {
   const patientT = useTranslations("adminAddNewPatient");
   const formT = useTranslations("patientModule");
   const [userData, setUserData] = useState({});
+  const [verifyEmail, setVerifyEmail] = useState({});
   const [activeTab, setActiveTab] = useState(activeTabs.profile);
   const [state, dispatch] = useReducer(reducer, initialState);
   const { loadingStates, otpModalVisible, otp, hideVerify } = state;
@@ -164,6 +165,7 @@ export default function AccountSettings() {
         toast.error(response.errors[0]?.message);
         return;
       }
+      dispatch({ type: "SET_LOADING", key: "sendOtp", value: true });
       toast.success(response.message);
     } catch (error) {
       toast.error("Failed to send OTP.");
@@ -174,7 +176,6 @@ export default function AccountSettings() {
 
   //for verifying OTP
   const handleVerifyOtp = async () => {
-    dispatch({ type: "SET_LOADING", key: "verifyOtp", value: true });
     try {
       const response = await fetchWrapper(patientApiRoutes.verifyEmailOtp, {
         method: "POST",

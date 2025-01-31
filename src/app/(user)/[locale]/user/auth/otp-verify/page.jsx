@@ -43,7 +43,7 @@ export default function OTPVerification() {
           values.otp,
           loginType.otp
         );
-        
+
         const isNewUser = getCookieInClient("is_new_user") ?? false
 
         if (response?.errors) {
@@ -56,8 +56,10 @@ export default function OTPVerification() {
             setCookieInClient(localstorageKeys.loginUserId, loggedInUser?.contact || userId);
             if (response?.token) {
               setCookieInClient(localstorageKeys.token, response.token);
+              setCookieInClient("user", JSON.stringify(response.user));
+              setCookieInClient("user_type", "user");
             }
-            router.push(patientRoutes.setPassword);
+            router.push(`${patientRoutes.setPassword}`);
           } else {
             // handle old user login
             setCookieInClient("auth_token", response.token);
