@@ -174,13 +174,6 @@ export default function ProfileMenuLandingPage({ onLogout }) {
           </div>
         )}
       </div>
-      {/* <Modal show={modalState.languageOpen}>
-        <LanguageSelector
-          onClose={() =>
-            setModalState((prev) => ({ ...prev, languageOpen: false }))
-          }
-        />
-      </Modal> */}
       <Modal show={modalState.restrictedOpen}>
         <RestrictionForm onClose={() => setModalState((prev) => ({ ...prev, restrictedOpen: false }))} />
       </Modal>

@@ -191,7 +191,7 @@ export default function Signup() {
         if (response.token) {
           setCookieInClient(localstorageKeys.token, response.token);
         }
-        toast.success(`${response.message} {${response.otp}}`);
+        toast.success(response.message);
         // Redirect to reset password page
         router.push(patientRoutes.verifyOtp);
         // router.push(patientRoutes.setPassword);
