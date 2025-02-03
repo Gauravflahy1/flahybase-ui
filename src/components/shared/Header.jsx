@@ -50,8 +50,8 @@ export default function Header() {
     const unreadMessages = response?.data?.data.filter(
       (message) => !message.isRead
     );
-    if (unreadMessages.length > 0) {
-      setUnreadCount(unreadMessages.length);
+    if (unreadMessages?.length > 0) {
+      setUnreadCount(unreadMessages?.length);
     }
   };
 

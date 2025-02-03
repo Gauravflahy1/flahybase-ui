@@ -1,10 +1,10 @@
 import Modal from "@/ui/modals/Modal";
 import { getFirstLetter } from "@/utils/constants";
 import { getCookieInClient, setCookieInClient } from "@/utils/functions/getCookieInClient";
-import { patientRoutes } from "@/utils/routes";
+import { patientRoutes, publicRoutes } from "@/utils/routes";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import React, { useState, useRef, useEffect } from "react";
 import RestrictionForm from "./AccessRestricted";
 // import LanguageSelector from "@/components/shared/components/LanguageSelect";
@@ -18,6 +18,8 @@ export default function ProfileMenuLandingPage({ onLogout }) {
   const t = useTranslations("Header");
   const menuRef = useRef(null);
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const restrictedUser = searchParams.get("restricted");
 
   const [modalState, setModalState] = useState({
     menuOpen: false,
@@ -174,8 +176,11 @@ export default function ProfileMenuLandingPage({ onLogout }) {
           </div>
         )}
       </div>
-      <Modal show={modalState.restrictedOpen}>
-        <RestrictionForm onClose={() => setModalState((prev) => ({ ...prev, restrictedOpen: false }))} />
+      <Modal show={modalState.restrictedOpen || restrictedUser}>
+        <RestrictionForm onClose={() => {
+          setModalState((prev) => ({ ...prev, restrictedOpen: false }))
+          router.push(publicRoutes.baseRoute)
+          }} />
       </Modal>
     </div>
   );
