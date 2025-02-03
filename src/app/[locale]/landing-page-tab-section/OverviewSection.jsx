@@ -97,7 +97,7 @@ const Overview = () => {
                         {t('immuneStatesTitle')}
                     </h2>
                     <div className='grid xl:grid-cols-2 grid-cols-1 relative'>
-                        <div className='flex flex-row justify-between  lg:max-w-[549px] bg-white rounded-lg lg:p-5 p-[10px] border-dashed border-2 gap-4 border-[#E6EDF2] mb-3 h-fit lg:min-w-[550px] w-[100%] immune-top-list'>
+                        <div className='flex flex-row justify-between  lg:max-w-[549px] break-words bg-white rounded-lg lg:p-5 p-[10px] border-dashed border-2 gap-4 border-[#E6EDF2] mb-3 h-fit lg:min-w-[550px] w-[100%] immune-top-list'>
                             <div className='md:w-[35%] saprator-line relative'>
                                 <div className='flex items-center lg:gap-3 gap-1 mb-3'>
                                     <Image

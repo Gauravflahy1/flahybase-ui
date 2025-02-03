@@ -182,16 +182,16 @@ const PartnerWithUsForm = () => {
                         />
                     </div>
                     <PrivacyAndTermsSection />
-                    {
-                        loading ?
-                            <CircularProgressLoader color='green' />
-                            : <button
-                                disabled={loading}
-                                type="submit"
-                                className="py-2 px-5 block border border-white text-[17px] bg-white text-[#2CAEA6] font-normal rounded-md hover:bg-transparent hover:text-white"
-                            >
-                                {formT("submitButton")}
-                            </button>}
+                    <button
+                        disabled={loading}
+                        type="submit"
+                        className={`min-w-[120px] py-2 px-5 block border border-white text-[17px] bg-white text-[#2CAEA6] font-normal rounded-md hover:bg-transparent ${loading ? '' : "hover:text-white"}`}
+                    >
+                        {
+                            loading ?
+                                <CircularProgressLoader color='white' />
+                                : `${formT("submitButton")}`}
+                    </button>
                 </Form>
             )}
         </Formik>
