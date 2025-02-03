@@ -7,12 +7,14 @@ importScripts(
 
 // Initialize the Firebase app in the service worker by passing in the config
 const firebaseConfig = {
-  apiKey: "AIzaSyB99_gjUCEo3GsIVWD_sA9E2flywk1x7XY",
-  authDomain: "flahybase-c0391.firebaseapp.com",
-  projectId: "flahybase-c0391",
-  storageBucket: "flahybase-c0391.firebasestorage.app",
-  messagingSenderId: "274986816718",
-  appId: "1:274986816718:web:b9a10f27d4d9b262c32c9f",
+  apiKey: process.env.NEXT_PUBLIC_APP_FIREBASE_APIKEY,
+  authDomain: process.env.NEXT_PUBLIC_APP_FIREBASE_AUTHDOMAIN,
+  databaseURL: process.env.NEXT_PUBLIC_APP_FIREBASE_DATABASEURL,
+  projectId: process.env.NEXT_PUBLIC_APP_FIREBASE_PROJECTID,
+  storageBucket: process.env.NEXT_PUBLIC_APP_FIREBASE_STORAGEBUCKET,
+  messagingSenderId: process.env.NEXT_PUBLIC_APP_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.NEXT_PUBLIC_APP_FIREBASE_APPID,
+  measurementId: process.env.NEXT_PUBLIC_APP_FIREBASE_MEASUREMENTID,
 };
 
 firebase.initializeApp(firebaseConfig);
