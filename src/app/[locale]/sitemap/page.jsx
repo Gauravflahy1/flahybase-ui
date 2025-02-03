@@ -1,18 +1,24 @@
 "use client";
-
 import React from 'react'
 import Link from 'next/link';
-import { publicRoutes } from '@/utils/routes';
+import { patientRoutes, publicRoutes } from '@/utils/routes';
 import { useTranslations } from 'next-intl';
 import TermsLayout from '../(terms-condition-privacy-policy)/termsLayout';
+import { appUrl, defaultLocale } from '@/utils/constants';
+import { getCookieInClient } from '@/utils/functions/getCookieInClient';
 
 const SiteMapPage = () => {
   const t = useTranslations("landingPage.footerLinks")
+  const locale = getCookieInClient('NEXT_LOCALE') || defaultLocale
+
+  const baseUrl = `${appUrl}/${locale}`
 
   const footerItems = [
-    { label: "Landing Page", link: publicRoutes.baseRoute, liveLink: "https://flahyrecovery.lusites.xyz/en" },
-    { label: "Privacy and Policy", link: publicRoutes.privacy, liveLink: "https://flahyrecovery.lusites.xyz/enprivacy-policy" },
-    { label: "Terms and Conditions", link: publicRoutes.terms, liveLink: "https://flahyrecovery.lusites.xyz/en/terms-condition" },
+    { label: "Landing Page", link: publicRoutes.baseRoute, liveLink: baseUrl },
+    { label: "Create Flahy Account", link: patientRoutes.setDetails, liveLink: `${baseUrl}${patientRoutes.setDetails}`},
+    { label: "Login", link: patientRoutes.login, liveLink: `${baseUrl}${patientRoutes.login}`},
+    { label: "Privacy and Policy", link: publicRoutes.privacy, liveLink: `${baseUrl}${publicRoutes.privacy}` },
+    { label: "Terms and Conditions", link: publicRoutes.terms, liveLink: `${baseUrl}${publicRoutes.terms}` },
   ];
 
   return (

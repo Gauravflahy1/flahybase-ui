@@ -49,7 +49,7 @@ export default function ProfileMenuLandingPage({ onLogout }) {
             })
             .catch(() => {
               setModalState((prev) => ({ ...prev, restrictedOpen: true }));
-            });
+            })
         });
       }
     });
