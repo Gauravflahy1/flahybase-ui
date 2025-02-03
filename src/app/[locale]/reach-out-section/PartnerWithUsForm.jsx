@@ -57,13 +57,13 @@ const PartnerWithUsForm = () => {
             });
 
             if (response.errors) {
-                toast.error(response.errors[0]?.message || `${errorT("error.catchError")}`);
+                toast.error(response.errors[0]?.message || `${errorT("responses.error.catchError")}`);
                 return;
             }
             resetForm()
             toast.success(response.message);
         } catch (error) {
-            toast.error(`${errorT("error.catchError")}`);
+            toast.error(`${errorT("responses.error.catchError")}`);
         } finally {
             setLoading(false)
         }
