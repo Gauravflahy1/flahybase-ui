@@ -48,7 +48,6 @@ export default function LoginPage() {
       try {
         const { email, password } = values;
         const data = await login(toLowerCase(email), password, "admin");
-        console.log('data', data)
         if (data.errors) {
           toast.error(data.errors[0]?.message);
           return;
