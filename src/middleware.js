@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { decryptData } from "./utils/functions/encryption";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
-import { defaultLocale } from "./utils/constants";
+import { defaultLocale, localstorageKeys } from "./utils/constants";
+import { patientRoutes } from "./utils/routes";
 
 export function middleware(req) {
   const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
@@ -18,6 +19,8 @@ export function middleware(req) {
 
   // Retrieve the token and user role from cookies
   const authTokenCookie = req.cookies.get("auth_token")?.value;
+  const loginId = req.cookies.get(localstorageKeys.loginUserId)?.value;
+
   const token =
     authTokenCookie && applicationEnvironment === "production"
       ? decryptData(authTokenCookie)
@@ -82,6 +85,16 @@ export function middleware(req) {
   // Handle internationalized paths using next-intl
   const intlMiddleware = createMiddleware(routing);
   const intlResponse = intlMiddleware(req);
+
+  // handle otp-verify screen if directly open
+  if (
+    pathname.includes(patientRoutes.verifyOtp) &&
+    !loginId
+  ) {
+    return NextResponse.redirect(
+      new URL(`/${locale}/user/auth/login`, req.url)
+    );
+  }
 
   if (intlResponse) {
     return intlResponse;
