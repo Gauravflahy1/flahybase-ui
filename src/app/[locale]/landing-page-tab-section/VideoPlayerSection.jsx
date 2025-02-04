@@ -22,7 +22,7 @@ const VideoStepPlayer = () => {
             videoRef.current.style.display = "none";
             setTimeout(() => {
                 videoRef.current.style.display = "block";
-            }, 100);
+            }, 500);
         }
     }, [currentStep]);
 
@@ -97,7 +97,7 @@ const VideoStepPlayer = () => {
                                 autoPlay
                                 muted
                                 playsInline
-                                onLoadedMetadata={() => (videoRef.current.playbackRate = 0.4)}
+                                onLoadedMetadata={() => (videoRef.current.playbackRate = 0.85)}
                                 onEnded={handleVideoEnd}
                                 className={`${currentStep === 3 ? "scale-150" : ""} h-full mx-auto`}
                             />

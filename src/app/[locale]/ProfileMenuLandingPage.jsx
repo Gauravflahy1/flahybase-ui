@@ -119,7 +119,7 @@ export default function ProfileMenuLandingPage({ onLogout }) {
                   alt='settings'
                   width={22}
                   height={22}
-                  className='w-[22px] h-[22px] rounded-lg overflow-hidden object-cover'
+                  className='min-w-[22px]'
                 />
               </div>
             </button>
@@ -180,7 +180,7 @@ export default function ProfileMenuLandingPage({ onLogout }) {
         <RestrictionForm onClose={() => {
           setModalState((prev) => ({ ...prev, restrictedOpen: false }))
           router.push(publicRoutes.baseRoute)
-          }} />
+        }} />
       </Modal>
     </div>
   );

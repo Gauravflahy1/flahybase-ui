@@ -247,9 +247,9 @@
           }
         },
         "comments": {
-          "label": "Comments",
+          "label": "Message",
           "validation": {
-            "invalid": "Please enter a valid comments"
+            "invalid": "Please enter a valid message"
           }
         }
       },
