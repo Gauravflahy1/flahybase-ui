@@ -77,7 +77,7 @@ export default function Header() {
               }}
             >
               <Image
-                src="/images/flahybaseIcon.png"
+                src="/images/flahybaseIcon.svg"
                 alt="flahyrecovery"
                 title="flahyrecovery"
                 width={50}

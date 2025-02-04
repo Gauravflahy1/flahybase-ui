@@ -51,7 +51,7 @@ export default function UserHeader() {
         <Link href={publicRoutes.baseRoute}>
          <div className="flex items-center logo gap-2">
          <Image
-            src="/images/flahybaseIcon.png"
+            src="/images/flahybaseIcon.svg"
             alt="flahyrecovery"
             title="flahyrecovery"
             width={50}
@@ -61,7 +61,7 @@ export default function UserHeader() {
           <p className='hidden lg:block'><b>FLAHY</b>RECOVERY™</p>
          </div>
           <Image
-            src="/images/flahybaseIcon.png"
+            src="/images/flahybaseIcon.svg"
             alt="flahyrecovery"
             title="flahyrecovery"
             width={50}
