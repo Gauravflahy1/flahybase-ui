@@ -31,9 +31,9 @@ const SiteMapPage = () => {
           <div className="text-base space-y-2">
             <ul className='flex flex-col'>
               {footerItems.map((item) => {
-                return <li className='grid lg:grid-cols-3 grid-cols-1 gap-4 mb-3' key={`footer-${item.label}`}>
-                  <div className='text-black font-medium '>{item.label} : </div>
-                  <Link href={item.link} className='font-medium underline text-blue-500'>{item.liveLink}</Link>
+                return <li className='md:flex flex-wrap md:flex-nowrap gap-0 lg:gap-4 mb-5 lg:mb-3' key={`footer-${item.label}`}>
+                  <div className='text-black font-medium min-w-[220px]'>{item.label} : </div>
+                  <Link href={item.link} className='font-medium underline text-blue-500 break-words'>{item.liveLink}</Link>
                 </li>
               })}
             </ul>
