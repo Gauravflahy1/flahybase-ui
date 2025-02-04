@@ -32,7 +32,7 @@ export default function Sidebar({ menuOptions, className, setClassName }) {
         <Link href={publicRoutes.baseRoute}>
           <div className="text-1xl flex items-center gap-2 logo-full">
             <Image
-              src="/images/flahybaseIcon.png"
+              src="/images/flahybaseIcon.svg"
               alt="Logo"
               width={50}
               height={31}

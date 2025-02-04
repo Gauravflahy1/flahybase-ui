@@ -1,8 +1,7 @@
 "use client";
 import Modal from "@/ui/modals/Modal";
-import { decryptData } from "@/utils/functions/encryption";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
-import { useCallback, useEffect, useState } from "react";
+import {  useEffect, useState } from "react";
 import UploadTestReportForm from "../admin/UploadReportForm";
 import { useRouter } from "next/navigation";
 import AddFlahyRecoveryOrder from "../organization/FlahyRecoveryOrderForm";
@@ -23,27 +22,14 @@ const userTypeObj = {
 };
 
 export default function Header() {
-  const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
   const [showUploadReportModal, setShowUploadReportModal] = useState(false);
   const [showFlahyRecoveryModal, setShowFlahyRecoveryModal] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
   const [notificationData, setNotificationData] = useState([]);
-  const [userType, setUserType] = useState();
+  const userTypeCookie = getCookieInClient(localstorageKeys.userType);
+  const [userType, setUserType] = useState(userTypeCookie ?? null);
   const t = useTranslations("Header");
   const router = useRouter();
-
-  const getUserType = useCallback(() => {
-    const userTypeCookie = getCookieInClient(localstorageKeys.userType);
-    const decodedEncrypteduserType = decodeURIComponent(userTypeCookie);
-    return decodedEncrypteduserType && applicationEnvironment === "production"
-      ? decryptData(decodedEncrypteduserType)
-      : userTypeCookie || null;
-  }, [applicationEnvironment]);
-  
-  useEffect(() => {
-    const type = getUserType();
-    setUserType(type);
-  }, [getUserType]);
   const getNotification = async () => {
     const response = await fetchWrapper(notifications.getNotification);
     setNotificationData(response?.data?.data ?? []);
@@ -91,7 +77,7 @@ export default function Header() {
               }}
             >
               <Image
-                src="/images/flahybaseIcon.png"
+                src="/images/flahybaseIcon.svg"
                 alt="flahyrecovery"
                 title="flahyrecovery"
                 width={50}

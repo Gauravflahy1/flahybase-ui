@@ -117,7 +117,7 @@ export default function LoginPage() {
         {/* Logo */}
         <Link href={publicRoutes.baseRoute} className="text-2xl w-[100%] flex gap-2 justify-center items-center mb-6">
           <Image
-            src="/images/flahybaseIcon.png"
+            src="/images/flahybaseIcon.svg"
             alt="Logo"
             width={50}
             height={40}

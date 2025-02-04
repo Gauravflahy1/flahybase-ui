@@ -1,12 +1,10 @@
 "use client";
-import { decryptData } from "@/utils/functions/encryption";
 import { getCookieInClient } from "@/utils/functions/getCookieInClient";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import ProfileMenu from "@/ui/miscelleneous/ProfileMenu";
 import { useTranslations } from "next-intl";
-import LanguageSwitcher from "@/components/shared/LanguageSwitch";
 import { handleLogout } from "@/utils/functions/helperFunctions";
 import fetchWrapper from "@/api/fetchWrapper";
 import { notifications } from "@/api/apiRoutes";
@@ -16,26 +14,14 @@ import { publicRoutes } from "@/utils/routes";
 import Link from "next/link";
 
 export default function UserHeader() {
-  const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT;
-  const [userType, setUserType] = useState(null);
+  const userTypeCookie = getCookieInClient(localstorageKeys.userType);
+  const [userType, setUserType] = useState(userTypeCookie ?? null);
   const [unreadCount, setUnreadCount] = useState(0);
-  const [notificationData, setNotificationData] = useState([]);
+  const [notificationData, setNotificationData] = useState([]); 
   const t = useTranslations("Header");
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
 
-  const getUserType = useCallback(() => {
-    const userTypeCookie = getCookieInClient(localstorageKeys.userType);
-    const decodedEncrypteduserType = decodeURIComponent(userTypeCookie);
-    return decodedEncrypteduserType && applicationEnvironment === "production"
-      ? decryptData(decodedEncrypteduserType)
-      : userTypeCookie || null;
-  }, [applicationEnvironment]);
-  
-  useEffect(() => {
-    const type = getUserType();
-    setUserType(type);
-  }, [getUserType]);
   const handleAccountSettings = () => router.push(`/${userType}/my-account`);
 
   useEffect(() => {
@@ -65,7 +51,7 @@ export default function UserHeader() {
         <Link href={publicRoutes.baseRoute}>
          <div className="flex items-center logo gap-2">
          <Image
-            src="/images/flahybaseIcon.png"
+            src="/images/flahybaseIcon.svg"
             alt="flahyrecovery"
             title="flahyrecovery"
             width={50}
@@ -75,7 +61,7 @@ export default function UserHeader() {
           <p className='hidden lg:block'><b>FLAHY</b>RECOVERY™</p>
          </div>
           <Image
-            src="/images/flahybaseIcon.png"
+            src="/images/flahybaseIcon.svg"
             alt="flahyrecovery"
             title="flahyrecovery"
             width={50}

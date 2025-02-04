@@ -18,7 +18,7 @@ export default function AuthLayout({ children }) {
             <Image
               width={50}
               height={47}
-              src="/images/flahybaseIcon.png"
+              src="/images/flahybaseIcon.svg"
               alt="Logo"
             />
             <p ><b>FLAHY</b>RECOVERY™</p>
