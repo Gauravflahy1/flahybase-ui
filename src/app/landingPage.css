@@ -893,7 +893,7 @@ input[type="date"] {
   }
 
   .saprator-line {
-    width: 46% !important;
+    /* width: 46% !important; */
   }
 
   .subtype-result>.grid:nth-child(2) img,

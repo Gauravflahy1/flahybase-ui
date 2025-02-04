@@ -11,9 +11,11 @@ import { getValidPayload } from '@/utils';
 import { toast } from 'react-toastify';
 import CircularProgressLoader from '@/ui/loaders/CircularProgress';
 import { countryList } from '@/utils/contries';
+import { useDeviceType } from '@/hooks/useDeviceType';
 
 const ReachOutForm = () => {
     const errorT = useTranslations("");
+    const [isSmallDevice] = useDeviceType();
     const [loading, setLoading] = useState(false)
     const t = useTranslations("landingPage.reachOut.form");
     const validationSchema = Yup.object({
@@ -161,7 +163,7 @@ const ReachOutForm = () => {
                             maxLength={250}
                             onInput={(e) => handleInputChange(e, 250)}
                             className="w-full text-white bg-transparent border-t-0 rounded-none border-l-0 border-r-0 px-0 py-2 !focus:shadow-none border-[rgba(255,255,255,0.7)] border border-gray-300 focus:ring-2 focus:ring-teal-600 focus:outline-none"
-                            rows="2"
+                            rows={isSmallDevice ? "1": "2" }
                         />
                     </div>
                     <PrivacyAndTermsSection />

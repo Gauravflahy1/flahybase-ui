@@ -1,7 +1,8 @@
-"use client"; // Make sure this is client-side only
+"use client"; // Ensure this runs on the client side
+
 import { useEffect, useState } from "react";
-import { getToken, getMessaging, onMessage } from "firebase/messaging";
-import { initializeApp } from "firebase/app";
+import { getToken, getMessaging, isSupported } from "firebase/messaging";
+import { initializeApp, getApps } from "firebase/app";
 import {
   deleteCookieInClient,
   getCookieInClient,
@@ -11,6 +12,7 @@ import fetchWrapper from "./api/fetchWrapper";
 import { deviceToken } from "./api/apiRoutes";
 import { localstorageKeys } from "./utils/constants";
 
+// Firebase Config
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_APP_FIREBASE_APIKEY,
   authDomain: process.env.NEXT_PUBLIC_APP_FIREBASE_AUTHDOMAIN,
@@ -22,40 +24,41 @@ const firebaseConfig = {
   measurementId: process.env.NEXT_PUBLIC_APP_FIREBASE_MEASUREMENTID,
 };
 
+// Initialize Firebase App (Only Once)
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+
 const FirebaseMessaging = () => {
-  const isdeviceTokenSaved = getCookieInClient("deviceToken");
-  const isLoggedIn = getCookieInClient("auth_token");
-  const Authorization =  `Bearer ${getCookieInClient(
-    localstorageKeys.token
-  )}`
-
-  //local states
   const [messagingInstance, setMessagingInstance] = useState(null);
+  const isDeviceTokenSaved = getCookieInClient("deviceToken");
+  const isLoggedIn = getCookieInClient("auth_token");
+  const Authorization = `Bearer ${getCookieInClient(localstorageKeys.token)}`;
 
+  // Initialize Firebase Messaging
   useEffect(() => {
-    // Initialize Firebase app and messaging
-    const initializeMessaging = async () => {
+    const setupMessaging = async () => {
       try {
-        const app = initializeApp(firebaseConfig);
-        const messaging = getMessaging(app);
-        setMessagingInstance(messaging);
-
-        console.log("Firebase messaging initialized:", messaging);
+        if (await isSupported()) {
+          const messaging = getMessaging(app);
+          setMessagingInstance(messaging);
+          console.log("Firebase Messaging Initialized");
+        } else {
+          console.warn("Firebase Messaging is not supported on this browser.");
+        }
       } catch (err) {
-        console.error("Error initializing Firebase messaging:", err);
+        console.error("Error initializing Firebase Messaging:", err);
       }
     };
+
     if (typeof window !== "undefined") {
-      initializeMessaging();
+      setupMessaging();
     }
+
+    // Register Service Worker
     if (typeof window !== "undefined" && "serviceWorker" in navigator) {
       navigator.serviceWorker
         .register("/firebase-messaging-sw.js")
         .then((registration) => {
-          console.log(
-            "Service Worker registered with scope:",
-            registration.scope
-          );
+          console.log("Service Worker registered:", registration.scope);
         })
         .catch((err) => {
           console.error("Service Worker registration failed:", err);
@@ -63,51 +66,54 @@ const FirebaseMessaging = () => {
     }
   }, []);
 
+  // Request Notification Permission and Retrieve Token
   const requestPermissionAndGetToken = async (registration) => {
-    if (!messagingInstance && !isLoggedIn) return;
+    if (!messagingInstance || !isLoggedIn) return;
+
     try {
+
       const permission = await Notification.requestPermission();
-      if (permission === "granted" && !isdeviceTokenSaved) {
-        await getToken(messagingInstance, {
+      if (permission === "granted" && !isDeviceTokenSaved) {
+        const token = await getToken(messagingInstance, {
           vapidKey: process.env.NEXT_PUBLIC_APP_FIREBASE_VAPID,
           serviceWorkerRegistration: registration,
-        })
-          .then(async (resolve) => {
-            if (resolve) {
-              setCookieInClient("deviceToken", resolve);
-              await fetchWrapper(`${deviceToken.save}`, {
-                method: "POST",
-                headers: {
-                  Authorization,
-                  "device-token": resolve || "",
-                },
-              });
-            }
-          })
-          .catch((err) => {
-            console.log({ err });
+        });
+
+        if (token) {
+          setCookieInClient("deviceToken", token);
+
+          await fetchWrapper(deviceToken.save, {
+            method: "POST",
+            headers: {
+              Authorization,
+              "device-token": token,
+            },
           });
-      }
-      if (!!isLoggedIn && permission === "denied") {
-        await fetchWrapper(`${deviceToken.delete}`, {
+        }
+      } else if (isLoggedIn && permission === "denied") {
+        await fetchWrapper(deviceToken.delete, {
           method: "DELETE",
           headers: {
             Authorization,
-            "device-token": isdeviceTokenSaved || "",
+            "device-token": isDeviceTokenSaved || "",
           },
         });
         deleteCookieInClient("deviceToken");
-        // toast.error("Notification permission denied.");
       }
     } catch (error) {
       console.error("Error retrieving token:", error);
     }
   };
-  if (typeof window != "undefined" && "serviceWorker" in navigator) {
-    navigator.serviceWorker.ready.then((res) => {
-      requestPermissionAndGetToken(res);
-    });
-  }
+
+  // Ensure Messaging Instance is Set Before Requesting Permission
+  useEffect(() => {
+    if (messagingInstance && typeof window !== "undefined" && "serviceWorker" in navigator) {
+      navigator.serviceWorker.ready.then((registration) => {
+        requestPermissionAndGetToken(registration);
+      });
+    }
+  }, [messagingInstance]); // Runs only when messagingInstance is set
+
   return null;
 };
 

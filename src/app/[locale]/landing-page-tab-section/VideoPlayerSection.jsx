@@ -16,8 +16,15 @@ const VideoStepPlayer = () => {
     const videoRef = useRef(null);
     const labelRefs = useRef([]);
     const [isVideoCompleted, setIsVideoCompleted] = useState(false);
-    const [currentTime, setCurrentTime] = useState(0);
-    const [duration, setDuration] = useState(0);
+
+    useEffect(() => {
+        if (videoRef.current) {
+            videoRef.current.style.display = "none";
+            setTimeout(() => {
+                videoRef.current.style.display = "block";
+            }, 100);
+        }
+    }, [currentStep]);
 
     const handleVideoEnd = () => {
         if (currentStep < steps.length - 1) {
@@ -28,23 +35,6 @@ const VideoStepPlayer = () => {
     };
 
     const handleLabelClick = (index) => setCurrentStep(index);
-
-    const handleVideoTimeUpdate = () => {
-        if (videoRef.current) {
-            setCurrentTime(videoRef.current.currentTime);
-            setDuration(videoRef.current.duration);
-        }
-    };
-
-    useEffect(() => {
-        const videoElement = videoRef.current;
-        if (videoElement) {
-            videoElement.addEventListener("timeupdate", handleVideoTimeUpdate);
-            return () => {
-                videoElement.removeEventListener("timeupdate", handleVideoTimeUpdate);
-            };
-        }
-    }, []);
 
     useEffect(() => {
         if (isSmallDevice && labelRefs.current[currentStep]) {
@@ -98,7 +88,6 @@ const VideoStepPlayer = () => {
                     <div className="mt-7 w-full relative bg-[#fff] rounded-xl xl:px-20 xl:py-10 py-[15px] px-[15px] h-[100%]">
                         <div
                             className="antialiased appearance-none mr-[30px] absolute h-1 bg-[#2CAEA6] rounded-t top-0 left-1 progress-bar"
-                            // style={{ width: `calc(${(currentTime / duration) * 100}% - 10px)` }}
                             style={{ width: `calc(100% - 10px)` }}
                         />
                         <div className="overflow-hidden w-full lg:h-[438px] h-[301px]">
