@@ -246,10 +246,10 @@
             "invalid": "Please enter a valid company name"
           }
         },
-        "comments": {
-          "label": "Comments",
+        "message": {
+          "label": "Message",
           "validation": {
-            "invalid": "Please enter a valid comments"
+            "invalid": "Please enter a valid message"
           }
         }
       },

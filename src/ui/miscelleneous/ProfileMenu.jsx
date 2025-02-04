@@ -77,7 +77,7 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
             alt="settings"
             width={22}
             height={22}
-            className="w-[22px] h-[22px] rounded-lg overflow-hidden object-cover"
+            className="min-w-[22px]"
           />
         </div>
       </button>
@@ -87,16 +87,6 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
           <ul className="py-2">
             {isLoggedInUser && (
               <div>
-                {/* {userType === userTypes.user ? (
-                  <li>
-                    <div className=" text-sm font-medium text-textLight pt-1">
-                      <span>{commonT("LAB.LAB_PATIENT.customerID")} : </span>
-                      <b className="text-primary  font-semibold">
-                        {user?.flahybase_id}
-                      </b>
-                    </div>
-                  </li>
-                ) : null} */}
                 <li className="border-b border-gray">
                   <button
                     onClick={() => {

@@ -5,7 +5,9 @@ import { handleLogout } from "./helperFunctions";
 const SECRET_KEY = process.env.NEXT_PUBLIC_CRYPTO_SECRET_KEY;
 
 export function encryptData(data) {
-    return CryptoJS.AES.encrypt(data, SECRET_KEY).toString();
+    const jsonString = typeof data === 'string' ? data : JSON.stringify(data);
+    
+    return CryptoJS.AES.encrypt(jsonString, SECRET_KEY).toString();
 }
 
 export function decryptData(encryptedData) {

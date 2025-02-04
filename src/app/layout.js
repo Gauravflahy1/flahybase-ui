@@ -6,7 +6,6 @@ import ToastProvider from "@/components/shared/ToastProvider";
 import { decryptData } from "@/utils/functions/encryption";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
-import FirebaseMessaging, { fetchToken } from "@/firebaseConfig";
 import { AppContextWrapper } from "@/context";
 import { defaultLocale } from "@/utils/constants";
 
@@ -70,7 +69,6 @@ export default async function RootLayout({ children, params }) {
         <AppContextWrapper>
           <NextIntlClientProvider messages={messages} locale={locale || defaultLocale}>
             <ToastProvider />
-            <FirebaseMessaging />
             {children}
           </NextIntlClientProvider>
         </AppContextWrapper>

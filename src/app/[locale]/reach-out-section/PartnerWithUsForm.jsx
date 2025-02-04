@@ -11,9 +11,11 @@ import { getValidPayload } from '@/utils';
 import { toast } from 'react-toastify';
 import CircularProgressLoader from '@/ui/loaders/CircularProgress';
 import { countryList } from '@/utils/contries';
+import { useDeviceType } from '@/hooks/useDeviceType';
 
 const PartnerWithUsForm = () => {
     const errorT = useTranslations("");
+    const [isSmallDevice] = useDeviceType();
     const [loading, setLoading] = useState(false)
     const formT = useTranslations("landingPage.reachOut.form");
 
@@ -32,7 +34,7 @@ const PartnerWithUsForm = () => {
         city: Yup.string().max(50, formT("city.validation.invalid")),
         country: Yup.string(),
         company: Yup.string(),
-        comments: Yup.string().max(250),
+        message: Yup.string().max(250),
     });
 
     const initialValues = {
@@ -43,7 +45,7 @@ const PartnerWithUsForm = () => {
         city: '',
         country: '',
         company: '',
-        comments: '',
+        message: '',
     };
 
 
@@ -57,13 +59,13 @@ const PartnerWithUsForm = () => {
             });
 
             if (response.errors) {
-                toast.error(response.errors[0]?.message || `${errorT("error.catchError")}`);
+                toast.error(response.errors[0]?.message || `${errorT("responses.error.catchError")}`);
                 return;
             }
             resetForm()
             toast.success(response.message);
         } catch (error) {
-            toast.error(`${errorT("error.catchError")}`);
+            toast.error(`${errorT("responses.error.catchError")}`);
         } finally {
             setLoading(false)
         }
@@ -171,27 +173,27 @@ const PartnerWithUsForm = () => {
                         </div>
                     </div>
                     <div className='text-left gap-4'>
-                        <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg mt-4'>{formT("comments.label")}</label>
+                        <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg mt-4'>{formT("message.label")}</label>
                         <Field
-                            name="comments"
+                            name="message"
                             as="textarea"
                             maxLength={250}
                             onInput={(e) => handleInputChange(e, 250)}
                             className="w-full text-white bg-transparent border-t-0 rounded-none border-l-0 border-r-0 px-0 py-2 !focus:shadow-none border-[rgba(255,255,255,0.7)] border border-gray-300 focus:ring-2 focus:ring-teal-600 focus:outline-none"
-                            rows="2"
+                            rows={isSmallDevice ? "1": "2" }
                         />
                     </div>
                     <PrivacyAndTermsSection />
-                    {
-                        loading ?
-                            <CircularProgressLoader color='green' />
-                            : <button
-                                disabled={loading}
-                                type="submit"
-                                className="py-2 px-5 block border border-white text-[17px] bg-white text-[#2CAEA6] font-normal rounded-md hover:bg-transparent hover:text-white"
-                            >
-                                {formT("submitButton")}
-                            </button>}
+                    <button
+                        disabled={loading}
+                        type="submit"
+                        className={`min-w-[120px] py-2 px-5 block border border-white text-[17px] bg-white text-[#2CAEA6] font-normal rounded-md hover:bg-transparent ${loading ? '' : "hover:text-white"}`}
+                    >
+                        {
+                            loading ?
+                                <CircularProgressLoader color='white' />
+                                : `${formT("submitButton")}`}
+                    </button>
                 </Form>
             )}
         </Formik>
