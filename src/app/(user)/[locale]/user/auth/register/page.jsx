@@ -46,11 +46,7 @@ export default function LoginPage({ setReportLogin }) {
           // setReportLogin(true);
         }
         if (data?.isMissingFields || !data?.isVerified) {
-          const urlToRedirect = `${
-            data?.isMissingFields
-              ? patientRoutes.setDetails
-              : patientRoutes.login
-          }`;
+          const urlToRedirect = `${patientRoutes.setDetails}`;
           router.push(urlToRedirect);
           return;
         }
