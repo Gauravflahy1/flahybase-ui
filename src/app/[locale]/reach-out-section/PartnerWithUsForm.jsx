@@ -34,7 +34,7 @@ const PartnerWithUsForm = () => {
         city: Yup.string().max(50, formT("city.validation.invalid")),
         country: Yup.string(),
         company: Yup.string(),
-        comments: Yup.string().max(250),
+        message: Yup.string().max(250),
     });
 
     const initialValues = {
@@ -45,7 +45,7 @@ const PartnerWithUsForm = () => {
         city: '',
         country: '',
         company: '',
-        comments: '',
+        message: '',
     };
 
 
@@ -173,9 +173,9 @@ const PartnerWithUsForm = () => {
                         </div>
                     </div>
                     <div className='text-left gap-4'>
-                        <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg mt-4'>{formT("comments.label")}</label>
+                        <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg mt-4'>{formT("message.label")}</label>
                         <Field
-                            name="comments"
+                            name="message"
                             as="textarea"
                             maxLength={250}
                             onInput={(e) => handleInputChange(e, 250)}

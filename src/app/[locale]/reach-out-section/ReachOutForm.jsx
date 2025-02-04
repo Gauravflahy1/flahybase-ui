@@ -33,7 +33,7 @@ const ReachOutForm = () => {
             .required(t("contact.validation.required")),
         city: Yup.string().max(50, t("city.validation.invalid")),
         country: Yup.string(),
-        comments: Yup.string().max(250),
+        message: Yup.string().max(250),
     });
 
     const handleSubmit = async (values, resetForm) => {
@@ -67,7 +67,7 @@ const ReachOutForm = () => {
                 contact: '',
                 city: '',
                 country: '',
-                comments: '',
+                message: '',
             }}
             validationSchema={validationSchema}
             onSubmit={(values, { resetForm }) => {
@@ -156,9 +156,9 @@ const ReachOutForm = () => {
                         </div>
                     </div>
                     <div className='text-left mb-4'>
-                        <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{t("comments.label")}</label>
+                        <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{t("message.label")}</label>
                         <Field
-                            name="comments"
+                            name="message"
                             as="textarea"
                             maxLength={250}
                             onInput={(e) => handleInputChange(e, 250)}

@@ -246,7 +246,7 @@
             "invalid": "Please enter a valid company name"
           }
         },
-        "comments": {
+        "message": {
           "label": "Message",
           "validation": {
             "invalid": "Please enter a valid message"
