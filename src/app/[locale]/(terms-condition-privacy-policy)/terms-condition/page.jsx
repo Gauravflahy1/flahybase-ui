@@ -63,7 +63,7 @@ const TermsAndConditions = ({ setIsTermsCondition }) => {
         </div>
 
         <div className="mt-5">
-          <h3 className="mb-5 font-bold text-lg"><span className="mr-3">1.</span> {t('theSoftware.title')}</h3>
+          <h3 className="mb-5 font-bold text-lg"><span className="mr-2">1.</span> {t('theSoftware.title')}</h3>
           <ol class="list-none lg:pl-8">
             <li className="flex flex-start gap-1 mb-5"><span>(a)</span>{t('theSoftware.description1')} </li>
             <li className="flex flex-start gap-1 mb-5"><span>(b)</span>{t('theSoftware.description2')} </li>
@@ -71,7 +71,7 @@ const TermsAndConditions = ({ setIsTermsCondition }) => {
           </ol>
         </div>
         <div className="mt-5">
-          <h3 className="mb-5 font-bold text-lg"><span className="mr-3">2.</span> {t('reports.title')}</h3>
+          <h3 className="mb-5 font-bold text-lg"><span className="mr-2">2.</span> {t('reports.title')}</h3>
           <ol class="list-none lg:pl-8">
             <li className="flex flex-start gap-1 mb-5"><span>(a)</span>{t('reports.description1')} </li>
             <li className="flex flex-start gap-1 mb-5"><span>(b)</span>{t('reports.description2')} </li>
@@ -81,7 +81,7 @@ const TermsAndConditions = ({ setIsTermsCondition }) => {
         </div>
 
         <div className="mt-5">
-          <h3 className="mb-5 font-bold text-lg"><span className="mr-3">3.</span> {t('yourResponsibility.title')}</h3>
+          <h3 className="mb-5 font-bold text-lg"><span className="mr-2">3.</span> {t('yourResponsibility.title')}</h3>
           <ol class="list-none lg:pl-8">
             <li className="flex flex-start gap-1 mb-5"><span>(a)</span>{t('yourResponsibility.introText')}</li>
             <ol class="list-none lg:pl-8">
@@ -116,7 +116,7 @@ const TermsAndConditions = ({ setIsTermsCondition }) => {
         </div>
 
         <div className="mt-5">
-          <h3 className="mb-5 font-bold text-lg"><span className="mr-3">4.</span> {t('intellectualProperty.title')}</h3>
+          <h3 className="mb-5 font-bold text-lg"><span className="mr-2">4.</span> {t('intellectualProperty.title')}</h3>
           <ol class="list-none lg:pl-8">
             <li className="flex flex-start gap-1 mb-5"><span>(a)</span>{t("intellectualProperty.content1")}</li>
             <li className="flex flex-start gap-1 mb-5"><span>(b)</span>{t("intellectualProperty.content2")}</li>
@@ -125,7 +125,7 @@ const TermsAndConditions = ({ setIsTermsCondition }) => {
 
         <div className="mt-5">
 
-          <h3 className="mb-5 font-bold text-lg"><span className="mr-3">5.</span> {t('termAndTermination.title')}</h3>
+          <h3 className="mb-5 font-bold text-lg"><span className="mr-2">5.</span> {t('termAndTermination.title')}</h3>
           <ol class="list-none lg:pl-8">
            <li className="flex flex-start gap-1 mb-5"><span>(a)</span>{t('termAndTermination.content1')}</li>
            <li className="flex flex-start gap-1 mb-5"><span>(b)</span>{t('termAndTermination.content2')}</li>
@@ -139,7 +139,7 @@ const TermsAndConditions = ({ setIsTermsCondition }) => {
           </ol>
         </div>
         <div className="mt-5">
-          <h3 className="mb-5 font-bold text-lg"><span className="mr-3">6.</span> {t('disclaimersAndWarranties.title')}</h3>
+          <h3 className="mb-5 font-bold text-lg"><span className="mr-2">6.</span> {t('disclaimersAndWarranties.title')}</h3>
           <ol class="list-none lg:pl-8">
             <li className="flex flex-start gap-1 mb-5"><span>(a)</span>{t('disclaimersAndWarranties.content1')} </li>
             <li className="flex flex-start gap-1 mb-5"><span>(b)</span>{t('disclaimersAndWarranties.content2')} </li>
@@ -159,12 +159,12 @@ const TermsAndConditions = ({ setIsTermsCondition }) => {
         </div>
 
         <div className="mt-5">
-          <h3 className="mb-5 font-bold text-lg"><span className="mr-3">7.</span> {t('indemnity.title')}</h3>
+          <h3 className="mb-5 font-bold text-lg"><span className="mr-2">7.</span> {t('indemnity.title')}</h3>
           <p className="lg:pl-8">{t('indemnity.content')} </p>
         </div>
 
         <div className="mt-5">
-          <h3 className="mb-5 font-bold text-lg"><span className="mr-3">8.</span> {t('consent.title')} </h3>
+          <h3 className="mb-5 font-bold text-lg"><span className="mr-2">8.</span> {t('consent.title')} </h3>
           <ol class="list-none lg:pl-8">
             <li className="flex flex-start gap-1 mb-5"><span>(a)</span>{t('consent.content.analytics')} </li>
             <li className="flex flex-start gap-1 mb-5"><span>(b)</span>{t('consent.content.disclosure')} </li>
@@ -173,10 +173,10 @@ const TermsAndConditions = ({ setIsTermsCondition }) => {
         </div>
 
         <div className="mt-5">
-          <h3 className="mb-5 font-bold text-lg"><span className="mr-3">9.</span> {t("serviceLevels.title")}</h3>
+          <h3 className="mb-5 font-bold text-lg"><span className="mr-2">9.</span> {t("serviceLevels.title")}</h3>
           <ol class="list-none lg:pl-8">
             <li className="flex flex-start gap-1 mb-5"><span>(a)</span>{t("serviceLevels.scheduledMaintenance")} </li>
-            <li className="mb-5"><span>(b)</span>
+            <li className="mb-5"><span>(b) </span>
             {t.rich("serviceLevels.reporting", {
               email: <a key="email" href={`mailto:${contactEmail}`}>
                 <strong className="text-primary">{" "}{contactEmail}</strong>
@@ -188,23 +188,23 @@ const TermsAndConditions = ({ setIsTermsCondition }) => {
         </div>
 
         <div className="mt-5">
-          <h3 className="mb-5 font-bold text-lg"><span className="mr-3">10.</span> {t("modificationOfSoftware.title")}</h3>
+          <h3 className="mb-5 font-bold text-lg"><span className="mr-2">10.</span>{t("modificationOfSoftware.title")}</h3>
           <p className="lg:pl-8">{t("modificationOfSoftware.content")} </p>
         </div>
         <div className="mt-5">
-          <h3 className="mb-5 font-bold text-lg"><span className="mr-3">11.</span> {t("updates.title")}</h3>
+          <h3 className="mb-5 font-bold text-lg"><span className="mr-2">11.</span>{t("updates.title")}</h3>
           <p className="lg:pl-8">{t("updates.content")} </p>
         </div>
         <div className="mt-5">
-          <h3 className="mb-5 font-bold text-lg"><span className="mr-3">12.</span> {t("confidentiality.title")}</h3>
+          <h3 className="mb-5 font-bold text-lg"><span className="mr-2">12.</span>{t("confidentiality.title")}</h3>
           <p className="lg:pl-8">{t("confidentiality.content")} </p>
         </div>
         <div className="mt-5">
-          <h3 className="mb-5 font-bold text-lg"><span className="mr-3">13.</span> {t("forceMajeure.title")}</h3>
+          <h3 className="mb-5 font-bold text-lg"><span className="mr-2">13.</span>{t("forceMajeure.title")}</h3>
           <p className="lg:pl-8">{t("forceMajeure.content")} </p>
         </div>
         <div className="mt-5">
-          <h3 className="mb-5 font-bold text-lg"><span className="mr-3">14.</span> {t("governingLaws.title")} </h3>
+          <h3 className="mb-5 font-bold text-lg"><span className="mr-2">14.</span>{t("governingLaws.title")} </h3>
           <ol class="list-none lg:pl-8">
            <li className="flex flex-start gap-1 mb-5"><span>(a)</span>{t('governingLaws.content')} </li>
            <li className="flex flex-start gap-1 mb-5"><span>(b)</span>{t('governingLaws.paragraph')} </li>
@@ -212,7 +212,7 @@ const TermsAndConditions = ({ setIsTermsCondition }) => {
         </div>
 
         <div className="mt-5">
-          <h3 className="mb-5 font-bold text-lg"><span className="mr-3">15.</span> {t("miscellaneous.title")} </h3>
+          <h3 className="mb-5 font-bold text-lg"><span className="mr-2">15.</span>{t("miscellaneous.title")} </h3>
           <ol class="list-none lg:pl-8">
            <li className="flex flex-start gap-1 mb-5"><span>(a)</span>{t('miscellaneous.line1')} </li>
            <li className="flex flex-start gap-1 mb-5"><span>(b)</span>{t('miscellaneous.line2')} </li>
@@ -223,7 +223,7 @@ const TermsAndConditions = ({ setIsTermsCondition }) => {
         </div>
 
         <div className="mt-5">
-          <h3 className="mb-5 font-bold text-lg"><span className="mr-3">16.</span> {t("contactUs.title")}</h3>
+          <h3 className="mb-5 font-bold text-lg"><span className="mr-2">16.</span>{t("contactUs.title")}</h3>
           <p className="lg:pl-8">
 
             {t.rich("contactUs.message", {

@@ -149,7 +149,7 @@ export default function AccountSettings() {
       }
     },
   });
-  const checkIsEmailVerified = formikProfile?.values?.email && formikProfile?.values?.email?.length !== userData?.email?.length && formikProfile?.values?.email !== userData?.email 
+  const checkIsEmailVerified = formikProfile?.values?.email && formikProfile?.values?.email?.length !== userData?.email?.length && formikProfile?.values?.email !== userData?.email
 
   //for getting OTP to verify email
   const handleSendOtp = async () => {
@@ -189,6 +189,7 @@ export default function AccountSettings() {
 
       toast.success(response.message);
       dispatch({ type: "SET_FIELD", key: "otpModalVisible", value: false });
+      dispatch({ type: "SET_FIELD", key: "hideVerify", value: true });
       dispatch({ type: "SET_FIELD", key: "hideVerify", value: true });
     } catch (error) {
       toast.error("Failed to verify OTP.");
@@ -283,11 +284,13 @@ export default function AccountSettings() {
                 error={formikProfile.errors.email}
                 touched={formikProfile.touched.email}
                 renderProps={() => (
-                  (checkIsEmailVerified) && <div className="absolute right-0 top-5 transform -translate-y-1/2 px-2 py-2 mt-[2px] text-primary text-sm rounded-md cursor-pointer">
-                    <PrimaryButton onClick={handleVerify} disabled={loadingStates.sendOtp} bgColour="white">
-                      {loadingStates.sendOtp ? <CircularProgressLoader color="green" /> : formT("verify")}
-                    </PrimaryButton>
-                  </div>
+                  checkIsEmailVerified && !hideVerify && (
+                    <div className="absolute right-0 top-5 transform -translate-y-1/2 px-2 py-2 mt-[2px] text-primary text-sm rounded-md cursor-pointer">
+                      <PrimaryButton onClick={handleVerify} disabled={loadingStates.sendOtp} bgColour="white">
+                        {loadingStates.sendOtp ? <CircularProgressLoader color="green" /> : formT("verify")}
+                      </PrimaryButton>
+                    </div>
+                  )
                 )}
               />
               <div>

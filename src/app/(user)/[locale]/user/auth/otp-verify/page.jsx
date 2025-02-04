@@ -25,6 +25,7 @@ export default function OTPVerification() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const router = useRouter();
+
   const formik = useFormik({
     initialValues: {
       otp: "",

@@ -28,10 +28,11 @@ export default function Signup() {
   const t = useTranslations();
   const optionsT = useTranslations("adminAddNewPatient");
   //Local states
-  const [loading, setLoading] = useState();
+  const [loading, setLoading] = useState(false);
   const [otpSentStatus, setOtpSentStatus] = useState("");
   const [acceptTerms, setAcceptTerms] = useState("");
   const loggedInUser = JSON.parse(getCookieInClient(localstorageKeys.user));
+  const [isLocationSupported, setIsLocationSupported] = useState(true);
   const translatedGenderOptions = gender.map((option) => ({
     ...option,
     label: optionsT(`form.genderOptions.${option.value}`),
@@ -89,6 +90,34 @@ export default function Signup() {
       handleFormSubmit(values);
     },
   });
+  useEffect(() => {
+    checkLocationSupport();
+  }, []);
+
+  const checkLocationSupport = () => {
+    setIsLocationSupported(true);
+
+    fetch("https://ipinfo.io/json").then((response) => {
+      if (response.ok) {
+        response.json().then((data) => {
+          const checkLocationUrl = `/get-location/${data.ip}`;
+          fetchWrapper(checkLocationUrl)
+            .then((response) => {
+              if (response.status == 404) {
+                setIsLocationSupported(false)
+                router.push(`${publicRoutes.baseRoute}?restricted=true`)
+                return
+              }
+            })
+            .catch(() => {
+              setIsLocationSupported(false)
+            }).finally(() => {
+              setIsLocationSupported(false)
+            });
+        });
+      }
+    });
+  };
 
   const isNewUser = getCookieInClient("is_new_user") ?? false
 
@@ -107,55 +136,6 @@ export default function Signup() {
     }
   }, []);
 
-  // function for send otp and verify number
-  // const handleVerifyNumber = async () => {
-  //   if (!formik.values.phoneNumber) {
-  //     setError(t("patientModule.enterPhoneNumber"));
-  //     return false;
-  //   }
-
-  //   if (
-  //     formik?.values.phoneNumber &&
-  //     isValidPhoneNumber(formik.values.phoneNumber)
-  //   ) {
-  //     try {
-  //       if (!!loggedInUser?.contact) {
-  //         await fetchWrapper(patientApiRoutes.sendOtp, {
-  //           method: "POST",
-  //           body: JSON.stringify({ contact: formik.values.phoneNumber }),
-  //         }).then((res) => {
-  //           if (res.errors) {
-  //             toast.error(res.errors[0].message);
-  //             setError(res.errors[0].message);
-  //             return;
-  //           }
-
-  //           setOtpSentStatus(res.message);
-  //           setOtp(true);
-  //         });
-  //         return;
-  //       }
-  //       await fetchWrapper(patientApiRoutes.verifyContact, {
-  //         method: "POST",
-  //         body: JSON.stringify(getValidPayload
-  //           ({
-  //             contact: formik.values.phoneNumber,
-  //             report_id: reportId,
-  //           })),
-  //       }).then((res) => {
-  //         if (res.errors) {
-  //           toast.error(res.errors[0].message);
-  //           setError(res.errors[0].message);
-  //           return;
-  //         }
-  //         setOtpSentStatus(res.message);
-  //         setOtp(true);
-  //       });
-  //     } catch (err) {
-  //       console.log({ err });
-  //     }
-  //   }
-  // };
 
   const handleChangeTerms = () => setAcceptTerms((prev) => !prev);
 
@@ -204,6 +184,12 @@ export default function Signup() {
   };
 
   const handleTermsAndConditions = (link) => window.open(link, '_blank');
+
+  if (isLocationSupported) {
+    return <div className="h-full justify-center items-center">
+      <CircularProgressLoader color="green" />
+    </div>
+  }
 
   return (
     <div>
@@ -390,7 +376,7 @@ export default function Signup() {
         <PrimaryButton type={"submit"}>
           {loading ? <CircularProgressLoader /> : `${isNewUser ? `${t("patientModule.createAccount")}` : `${t("patientModule.continueProfile")}`}`}
         </PrimaryButton>
-      </form>{" "}
+      </form>
     </div>
   );
 }
