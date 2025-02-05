@@ -469,7 +469,16 @@ input[type="date"] {
   max-width: 654px;
   width: 100%;
 }
-
+.video-player video{
+  animation: none !important;
+  transition: none !important;
+  contain: strict !important;
+  backface-visibility: hidden !important;
+  object-position: center !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 @keyframes animName {
   0% {
     transform: rotate(0deg);
@@ -951,6 +960,10 @@ input[type="date"] {
 
   .image-name-mobile {
     max-width: 250px;
+  }
+
+  .video-player video{
+    transform: scale(1.5);
   }
 
 }

@@ -81,7 +81,7 @@ const VideoStepPlayer = () => {
                             className="antialiased appearance-none mr-[30px] absolute h-1 bg-[#2CAEA6] rounded-t top-0 left-1 progress-bar"
                             style={{ width: `calc(100% - 10px)` }}
                         />
-                        <div className="overflow-hidden w-full lg:h-[438px] h-[301px]">
+                        <div className="overflow-hidden w-full lg:h-[438px] h-[301px] flex items-center justify-center relative video-player">
                             <video
                                 ref={videoRef}
                                 src={steps[currentStep].video}
