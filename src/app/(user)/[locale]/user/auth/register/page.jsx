@@ -45,12 +45,8 @@ export default function LoginPage({ setReportLogin }) {
           setCookieInClient(localstorageKeys.user, JSON.stringify(data?.user));
           // setReportLogin(true);
         }
-        if (data?.isMissingFields) {
-          const urlToRedirect = `${
-            data?.isMissingFields
-              ? patientRoutes.setDetails
-              : patientRoutes.login
-          }`;
+        if (data?.isMissingFields || !data?.isVerified) {
+          const urlToRedirect = `${patientRoutes.setDetails}`;
           router.push(urlToRedirect);
           return;
         }
