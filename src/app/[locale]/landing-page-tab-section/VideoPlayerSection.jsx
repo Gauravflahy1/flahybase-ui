@@ -17,15 +17,6 @@ const VideoStepPlayer = () => {
     const labelRefs = useRef([]);
     const [isVideoCompleted, setIsVideoCompleted] = useState(false);
 
-    useEffect(() => {
-        if (videoRef.current) {
-            videoRef.current.style.display = "none";
-            setTimeout(() => {
-                videoRef.current.style.display = "block";
-            }, 500);
-        }
-    }, [currentStep]);
-
     const handleVideoEnd = () => {
         if (currentStep < steps.length - 1) {
             setCurrentStep((prevStep) => prevStep + 1);

@@ -32,7 +32,6 @@ export const adminApiRoutes = {
   userUpdate: "/api/user",
   resetPassword: "/api/user/reset-password",
   userProfile: "/api/user/profile",
-  reportFilter: "/api/report/filter",
   createReport: "/api/admin/create-user-sample-report",
   uploadReport: "/api/admin/upload-report-file",
   delete: "/api/user/",
