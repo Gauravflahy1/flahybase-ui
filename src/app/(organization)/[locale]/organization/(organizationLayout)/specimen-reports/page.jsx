@@ -106,7 +106,6 @@ export default function PatientsPage() {
 
     return (
         <div className='min-h-[calc(100vh-77px)] bg-lightGray p-4'>
-            {/* <div className='mx-auto'> */}
             {/* Header Section */}
             <div className='bg-white flex justify-between items-center mb-4 p-2 sm:p-8 rounded-lg'>
                 <h1 className='text-xl font-bold text-black'>{t("specimenReports")}</h1>
@@ -146,7 +145,6 @@ export default function PatientsPage() {
                     pageSizeIndex={pageIndex}
                 />
             </div>
-            {/* </div> */}
         </div >
     );
 }
