@@ -45,12 +45,7 @@ export default function LoginPage({ setReportLogin }) {
           setCookieInClient(localstorageKeys.user, JSON.stringify(data?.user));
           // setReportLogin(true);
         }
-        if (data?.isMissingFields || !data?.isVerified) {
-          const urlToRedirect = `${patientRoutes.setDetails}`;
-          router.push(urlToRedirect);
-          return;
-        }
-
+        
         if (data?.loginType) {
           if (data.loginType == loginType.otp) {
             toast.success(`${t("patientModule.otpSent")}`);
@@ -60,6 +55,13 @@ export default function LoginPage({ setReportLogin }) {
           setReportLogin(true);
           return;
         }
+
+        if (data?.isMissingFields || !data?.isVerified) {
+          const urlToRedirect = `${patientRoutes.setDetails}`;
+          router.push(urlToRedirect);
+          return;
+        }
+        
       } catch (err) {
         toast.error(err.message);
       } finally {
