@@ -111,7 +111,7 @@ export default function UploadTestReportForm({
       }
     };
     specimen && fetchSpecimen();
-  }, [specimen,responseT]);
+  }, [specimen, responseT]);
 
   // Fetch cancer types on component mount
   useEffect(() => {
@@ -684,21 +684,6 @@ export default function UploadTestReportForm({
           )}
           {/* Buttons */}
           <div className="w-full flex justify-end gap-5 mt-6 pt-3 flex-wrap sm:flex-nowrap">
-            <button
-              name="save"
-              disabled={lookupFields || loadingNotify || loading}
-              onClick={(e) => {
-                e.preventDefault();
-                setPushNotification(false);
-                personalInfoFormik.handleSubmit();
-              }}
-              className={`bg-primary text-white font-semibold px-3 py-3 rounded-md hover:bg-[#868686] w-full sm:w-[160px] border-2 border-primary hover:border-darkGreen ${lookupFields || loadingNotify || loading
-                ? "opacity-50 cursor-not-allowed"
-                : ""
-                }`}
-            >
-              {loading ? <CircularProgressLoader /> : t("save")}
-            </button>
             <button
               name="saveNotify"
               disabled={lookupFields || loadingSave || loading}
