@@ -907,10 +907,10 @@
   },
   "patientModule": {
     "welcome": "Welcome to Dashboard",
-    "downloadFlahyReport": "Download Flahyrecovery Report",
+    "downloadFlahyReport": "Download FlahyRecovery™ Report",
     "camera": "Camera",
     "searchPlaceholder": "Search",
-    "downloadReport": "Download Your Flahyrecovery Report",
+    "downloadReport": "Download Your FlahyRecovery™ Report",
     "userData": "My Data",
     "selectFileType": "Select File Type",
     "continueProfile": "Continue Profile",
