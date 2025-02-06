@@ -33,7 +33,7 @@ const PartnerWithUsForm = () => {
             .required(formT("contact.validation.required")),
         city: Yup.string().max(50, formT("city.validation.invalid")),
         country: Yup.string(),
-        company: Yup.string(),
+        company_name: Yup.string(),
         message: Yup.string().max(250),
     });
 
@@ -44,7 +44,7 @@ const PartnerWithUsForm = () => {
         contact: '',
         city: '',
         country: '',
-        company: '',
+        company_name: '',
         message: '',
     };
 
@@ -164,7 +164,7 @@ const PartnerWithUsForm = () => {
                             <label htmlFor="" className='text-[rgba(255,255,255,0.7)] font-normal text-lg'>{formT("company.label")}</label>
                             <Field
                                 type="text"
-                                name="company"
+                                name="company_name"
                                 maxLength={50}
                                 onInput={(e) => handleInputChange(e, 50)}
                                 className={`w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 px-0 text-white !focus:shadow-none py-2 border-[rgba(255,255,255,0.7)] border 'border-gray-300'
