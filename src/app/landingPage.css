@@ -962,9 +962,11 @@ input[type="date"] {
   .image-name-mobile {
     max-width: 250px;
   }
-  .video-player video{
-    transform: scale(1.5);
-    transform-origin: center center;
+  @supports (-webkit-touch-callout: none){
+    .video-player video{
+      transform: scale(1.5);
+      transform-origin: center center;
+    }
   }
 }
 
