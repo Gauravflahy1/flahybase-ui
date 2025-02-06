@@ -469,15 +469,19 @@ input[type="date"] {
   max-width: 654px;
   width: 100%;
 }
+.video-player{
+  padding: 0;
+  margin: 0;
+}
 .video-player video{
+  object-fit: contain !important;
+  object-position: center !important;
+  width: 100% !important;
+  height: 100% !important;
   animation: none !important;
   transition: none !important;
-  contain: strict !important;
   backface-visibility: hidden !important;
-  object-position: center !important;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  contain: strict !important;
 }
 @keyframes animName {
   0% {
@@ -901,9 +905,6 @@ input[type="date"] {
     line-height: 30px;
   }
 
-  .saprator-line {
-    /* width: 46% !important; */
-  }
 
   .subtype-result>.grid:nth-child(2) img,
   .subtype-result>.grid:nth-child(3) img {
@@ -961,11 +962,10 @@ input[type="date"] {
   .image-name-mobile {
     max-width: 250px;
   }
-
   .video-player video{
     transform: scale(1.5);
+    transform-origin: center center;
   }
-
 }
 
 @media (max-width: 480px) {
