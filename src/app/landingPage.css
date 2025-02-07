@@ -469,20 +469,7 @@ input[type="date"] {
   max-width: 654px;
   width: 100%;
 }
-.video-player{
-  padding: 0;
-  margin: 0;
-}
-.video-player video{
-  object-fit: contain !important;
-  object-position: center !important;
-  width: 100% !important;
-  height: 100% !important;
-  animation: none !important;
-  transition: none !important;
-  backface-visibility: hidden !important;
-  contain: strict !important;
-}
+
 @keyframes animName {
   0% {
     transform: rotate(0deg);
@@ -961,12 +948,6 @@ input[type="date"] {
 
   .image-name-mobile {
     max-width: 250px;
-  }
-  @supports (-webkit-touch-callout: none){
-    .video-player video{
-      transform: scale(1.5);
-      transform-origin: center center;
-    }
   }
 }
 
