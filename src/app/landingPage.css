@@ -77,7 +77,7 @@ body {
 .circle-bg {
   position: absolute;
   width: 1200px;
-  z-index: 800;
+  z-index: 50;
   left: 0;
   top: 0;
   opacity: .85;
@@ -484,7 +484,7 @@ input[type="date"] {
     right: 180px;
   }
 }
-@media (min-width: 1025px) {
+@media (min-width: 1280px) {
   .immune-state-cards div:nth-child(1) {
     top: 0;
     right: 0;
@@ -543,7 +543,7 @@ input[type="date"] {
 
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1279px) {
   .immune-cards {
     position: static;
     width: 100%;
@@ -892,9 +892,6 @@ input[type="date"] {
     line-height: 30px;
   }
 
-  .saprator-line {
-    /* width: 46% !important; */
-  }
 
   .subtype-result>.grid:nth-child(2) img,
   .subtype-result>.grid:nth-child(3) img {
@@ -952,7 +949,6 @@ input[type="date"] {
   .image-name-mobile {
     max-width: 250px;
   }
-
 }
 
 @media (max-width: 480px) {
