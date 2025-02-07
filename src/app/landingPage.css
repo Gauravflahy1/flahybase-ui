@@ -484,7 +484,7 @@ input[type="date"] {
     right: 180px;
   }
 }
-@media (min-width: 1279px) {
+@media (min-width: 1280px) {
   .immune-state-cards div:nth-child(1) {
     top: 0;
     right: 0;
