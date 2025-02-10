@@ -12,7 +12,7 @@
       "registerInterest": "Register Interest"
     },
     "restrictionForm": {
-      "message": "Apologies, we are yet to begin open access to the FlahyRecovery™ Web Application in your jurisdiction. To create a FlahyRecovery™ Web Application account, please fill out and submit the “Reach Out to Us” form at the bottom of the FlahyRecovery™ Overview section. Alternatively, you may share your email address here, and we will notify you as soon as we begin open access to the FlahyRecovery™ Web Application in your jurisdiction",
+      "message": "Apologies, we are yet to begin open access to the FlahyRecovery™ Web Application in your jurisdiction. To create a FlahyRecovery™ Web Application account, please fill out and submit the “Reach Out to Us” form at the bottom of the FlahyRecovery™ Overview section. Alternatively, you may share your email address here, and we will notify you as soon as we begin open access to the FlahyRecovery™ Web Application in your jurisdiction.",
       "thankYou": "Thank You!",
       "emailPlaceholder": "Enter Your Email", 
       "emailError": "Invalid email format",
