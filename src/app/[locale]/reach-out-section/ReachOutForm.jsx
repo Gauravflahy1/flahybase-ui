@@ -13,7 +13,7 @@ import CircularProgressLoader from '@/ui/loaders/CircularProgress';
 import { countryList } from '@/utils/contries';
 import { useDeviceType } from '@/hooks/useDeviceType';
 
-const ReachOutForm = () => {
+const ReachOutForm = ({ onClose }) => {
     const errorT = useTranslations("");
     const [isSmallDevice] = useDeviceType();
     const [loading, setLoading] = useState(false)
@@ -51,6 +51,7 @@ const ReachOutForm = () => {
             }
             resetForm()
             toast.success(response.message);
+            onClose && onClose()
         } catch (error) {
             toast.error(`${errorT("responses.error.catchError")}`);
         } finally {
@@ -144,7 +145,7 @@ const ReachOutForm = () => {
                             <Field
                                 name="country"
                                 as="select"
-                                className={`antialiased appearance-none w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 px-0 text-white !focus:shadow-none pt-[9px] pb-[7px] border-[rgba(255,255,255,0.7)] border ${errors.country && touched.country ? 'border-red-500' : 'border-gray-300'
+                                className={`antialiased appearance-none w-full bg-transparent border-t-0 rounded-none border-l-0 border-r-0 px-0 max-h-[41px] text-white !focus:shadow-none pt-[9px] pb-[7px] border-[rgba(255,255,255,0.7)] border ${errors.country && touched.country ? 'border-red-500' : 'border-gray-300'
                                     } rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none`}
                             >
                                 {countryList.map((country) => {
@@ -163,7 +164,7 @@ const ReachOutForm = () => {
                             maxLength={250}
                             onInput={(e) => handleInputChange(e, 250)}
                             className="w-full text-white bg-transparent border-t-0 rounded-none border-l-0 border-r-0 px-0 py-2 !focus:shadow-none border-[rgba(255,255,255,0.7)] border border-gray-300 focus:ring-2 focus:ring-teal-600 focus:outline-none"
-                            rows={isSmallDevice ? "1": "2" }
+                            rows={isSmallDevice ? "1" : "2"}
                         />
                     </div>
                     <PrivacyAndTermsSection />

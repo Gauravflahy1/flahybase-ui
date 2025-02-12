@@ -5,13 +5,16 @@ import HomeEffect from './HomeEffect';
 import { handleLogout } from "@/utils/functions/helperFunctions";
 import ProfileMenuLandingPage from "./ProfileMenuLandingPage";
 import { useTranslations } from "next-intl";
-import ReachOutForm from "./reach-out-section/ReachOutSection";
 import Image from 'next/image';
 import Link from 'next/link';
 import Tabs from '@/components/shared/components/Tabs';
 import { footerItems, landingPageTabs } from './landing-page-tab-section/data';
 import { publicRoutes } from '@/utils/routes';
 import CircularProgressLoader from '@/ui/loaders/CircularProgress';
+import Modal from '@/ui/modals/Modal';
+import ReachOutTabSection from './reach-out-section/ReachOutSection';
+import ReachOutForm from './reach-out-section/ReachOutForm';
+import CloseModalButton from '@/components/shared/CloseModal';
 
 const LandingPage = () => {
     const [isClient, setIsClient] = useState(false)
@@ -29,6 +32,8 @@ const LandingPage = () => {
     useEffect(() => {
         window.scrollTo(0, 0);
     }, []);
+    const [reachModal, setReachModal] = useState(false)
+    const toggleReachoutModal = () => setReachModal(!reachModal)
 
     // this function will scroll to reach out form if clicked on order the test button
     const scrollToReachOutForm = () => {
@@ -55,6 +60,19 @@ const LandingPage = () => {
 
     return (
         <div className="landing-page">
+            <Modal show={reachModal} background='teal-600' isRegisterModal={reachModal}>
+            <div className="p-2 bg-teal-600 rounded-lg max-h-[520px] sm:max-h-[630px] overflow-auto">
+                    <div className='w-full flex justify-end'>
+                        <div className='flex items-center w-full justify-between mb-5'>
+                            <h2 className='text-white text-2xl font-semibold'>
+                                {t("content.registerInterest")}
+                            </h2>
+                            <CloseModalButton onClose={toggleReachoutModal} />
+                        </div>
+                    </div>
+                    <ReachOutForm onClose={toggleReachoutModal} />
+                </div>
+            </Modal>
             <header className="header">
                 <div className='container flex flex-nowrap justify-between items-center'>
                     <div className="logo flex align-items-center gap-2">
@@ -89,7 +107,7 @@ const LandingPage = () => {
                                 </span>{" "}
                                 {t("content.description")}
                             </p>
-                            <button onClick={scrollToReachOutForm} className="register-button">{t("content.registerInterest")}</button>
+                            <button onClick={toggleReachoutModal} className="register-button">{t("content.registerInterest")}</button>
                         </div>
 
                         <div className="image-section">
@@ -106,7 +124,7 @@ const LandingPage = () => {
                     <Tabs tabs={landingPageTab} isOrderText={true} scrollTo={scrollToReachOutForm} scrollToTab={scrollToTab} />
                 </div>
                 <div ref={reachOutFormRef}>
-                    <ReachOutForm />
+                    <ReachOutTabSection />
                 </div>
 
                 <footer className="footer !bg-[#2C3F4D] !py-0">
