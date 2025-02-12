@@ -11,10 +11,8 @@ import Tabs from '@/components/shared/components/Tabs';
 import { footerItems, landingPageTabs } from './landing-page-tab-section/data';
 import { publicRoutes } from '@/utils/routes';
 import CircularProgressLoader from '@/ui/loaders/CircularProgress';
-import Modal from '@/ui/modals/Modal';
 import ReachOutTabSection from './reach-out-section/ReachOutSection';
-import ReachOutForm from './reach-out-section/ReachOutForm';
-import CloseModalButton from '@/components/shared/CloseModal';
+import RegisterInterestModal from '@/components/shared/RegisterInterestModal';
 
 const LandingPage = () => {
     const [isClient, setIsClient] = useState(false)
@@ -60,19 +58,7 @@ const LandingPage = () => {
 
     return (
         <div className="landing-page">
-            <Modal show={reachModal} background='teal-600' isRegisterModal={reachModal}>
-            <div className="p-2 bg-teal-600 rounded-lg max-h-[520px] sm:max-h-[630px] overflow-auto">
-                    <div className='w-full flex justify-end'>
-                        <div className='flex items-center w-full justify-between mb-5'>
-                            <h2 className='text-white text-2xl font-semibold'>
-                                {t("content.registerInterest")}
-                            </h2>
-                            <CloseModalButton onClose={toggleReachoutModal} />
-                        </div>
-                    </div>
-                    <ReachOutForm onClose={toggleReachoutModal} />
-                </div>
-            </Modal>
+            <RegisterInterestModal reachModal={reachModal} toggleReachoutModal={toggleReachoutModal} t={t} />
             <header className="header">
                 <div className='container flex flex-nowrap justify-between items-center'>
                     <div className="logo flex align-items-center gap-2">
