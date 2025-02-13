@@ -160,7 +160,7 @@ const ClinicalUtility = () => {
                         <h2 className='text-dark2 lg:text-35 text-25 font-medium'>
                             {t('understandHowWorksHeader')}
                         </h2>
-                        <div className='flex lg:flex-nowrap flex-wrap lg:gap-24 gap-[25px] lg:mt-[25px] mt-[18px] lg:mb-[20px] items-stretch'>
+                        <div className='flex xl:flex-nowrap flex-wrap xl:gap-24 gap-[25px] lg:mt-[25px] mt-[18px] lg:mb-[20px] items-stretch'>
                             {[t('instructionsForUse'), t('assayPaperDescription')].map((item, index) => {
                                 return <div key={`instructions-${index}`} className='text-left text-lg flex flex-col justify-between'>
                                     <p className='lg:whitespace-nowrap  mb-4'>
