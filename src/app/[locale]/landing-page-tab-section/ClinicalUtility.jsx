@@ -166,7 +166,8 @@ const ClinicalUtility = () => {
                                     <p className='lg:whitespace-nowrap  mb-4'>
                                         {item}
                                     </p>
-                                    <button onClick={() => openPdf("FlahyRecovery™InstructionsForUse.pdf")} className="register-button flex gap-[10px] w-fit !mt-0">
+                                    <button
+                                     onClick={() => openPdf("FlahyRecovery™InstructionsForUse.pdf")} className="register-button flex items-center gap-[10px] w-fit !mt-0">
                                         <Image src="/images/download-icon-new.svg"
                                         height={15}
                                         width={15}
