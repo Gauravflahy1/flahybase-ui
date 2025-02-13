@@ -160,22 +160,34 @@ const ClinicalUtility = () => {
                         <h2 className='text-dark2 lg:text-35 text-25 font-medium'>
                             {t('understandHowWorksHeader')}
                         </h2>
-                        <div className='flex xl:flex-nowrap flex-wrap xl:gap-24 gap-[25px] lg:mt-[25px] mt-[18px] lg:mb-[20px] items-stretch'>
-                            {[t('instructionsForUse'), t('assayPaperDescription')].map((item, index) => {
-                                return <div key={`instructions-${index}`} className='text-left text-lg flex flex-col justify-between'>
-                                    <p className='lg:whitespace-nowrap  mb-4'>
-                                        {item}
-                                    </p>
+                        <div className='flex xl:flex-nowrap flex-wrap xl:gap-24 gap-[25px] lg:mt-[25px] mt-[18px] lg:mb-[20px] lg:items-stretch justify-center items-center'>
+                            <div className='text-left text-lg flex flex-col justify-between items-center'>
+                                <p className='lg:whitespace-nowrap  mb-4'>
+                                    {t('instructionsForUse')}
+                                </p>
+                                <div>
                                     <button
-                                     onClick={() => openPdf("FlahyRecovery™InstructionsForUse.pdf")} className="register-button flex items-center gap-[10px] w-fit !mt-0">
+                                        onClick={() => openPdf("FlahyRecovery™InstructionsForUse.pdf")} className="register-button flex items-center gap-[10px] w-fit !mt-0">
                                         <Image src="/images/download-icon-new.svg"
-                                        height={15}
-                                        width={15}
+                                            height={15}
+                                            width={15}
                                         />
+                                        {t('download')}
+                                    </button>
+                                </div>
+                            </div>
+                            <div className='text-left text-lg flex flex-col justify-between items-center'>
+                                <p className='lg:whitespace-nowrap  mb-4'>
+                                    {t('assayPaperDescription')}
+                                </p>
+                                <div>
+                                    <button
+                                        className="register-button flex items-center gap-[10px] w-fit !mt-0">
+
                                         {t('comingSoon')}
                                     </button>
                                 </div>
-                            })}
+                            </div>
                         </div>
                     </div>
                 </div>
