@@ -11,7 +11,8 @@ const ClinicalUtility = () => {
         t('specificity'),
         t('sensitivity')
     ];
-    const openPdf = () => window.open("/pdf/FlahyRecovery™1275GenePanel.pdf", "_blank");
+
+    const openPdf = (fileName) => window.open(`/pdf/${fileName}`, "_blank");
 
     const cancerTypes = [
         { name: t('cancerTypes.breastCancer'), src: "/images/breast-cancer.svg" },
@@ -27,6 +28,7 @@ const ClinicalUtility = () => {
         { name: t('cancerTypes.prostateCancer'), src: "/images/prostate-cancer.svg" },
         { name: t('cancerTypes.bladderCancer'), src: "/images/bladder-cancer.svg" }
     ];
+
 
     return (
         <div>
@@ -65,7 +67,7 @@ const ClinicalUtility = () => {
                             <div className='flex flex-col justify-between md:gap-20 gap-5'>
                                 <p className='text-left lg:text-lg text-sm  text-[#425563]'>
                                     {t.rich("description3", {
-                                        click: <span onClick={openPdf} key="description3" className="cursor-pointer text:sm color black font-bold">{t("clickHere")}</span>,
+                                        click: <span onClick={() => openPdf("FlahyRecovery™1275GenePanel.pdf")} key="description3" className="cursor-pointer text:sm color black font-bold">{t("clickHere")}</span>,
                                     })}
                                 </p>
                                 <p className='text-left lg:text-lg text-sm text-[#425563]'>{t("description4")}</p>
@@ -159,23 +161,20 @@ const ClinicalUtility = () => {
                             {t('understandHowWorksHeader')}
                         </h2>
                         <div className='flex lg:flex-nowrap flex-wrap lg:gap-24 gap-[25px] lg:mt-[25px] mt-[18px] lg:mb-[20px] items-stretch'>
-                            
-                            <div className='text-left text-lg flex flex-col justify-between'>
-                                <p className='lg:whitespace-nowrap  mb-4'>
-                                    {t('instructionsForUse')}
-                                </p>
-                                <button className="register-button flex gap-[10px] w-fit !mt-0">
-                                    {t('comingSoon')}
-                                </button>
-                            </div>
-                            <div className='text-left text-lg flex flex-col justify-between'>
-                                <p className=' mb-4'>
-                                    {t('assayPaperDescription')}
-                                </p>
-                                <button className="register-button flex gap-[10px] w-fit !mt-0">
-                                    {t('comingSoon')}
-                                </button>
-                            </div>
+                            {[t('instructionsForUse'), t('assayPaperDescription')].map((item, index) => {
+                                return <div key={`instructions-${index}`} className='text-left text-lg flex flex-col justify-between'>
+                                    <p className='lg:whitespace-nowrap  mb-4'>
+                                        {item}
+                                    </p>
+                                    <button onClick={() => openPdf("FlahyRecovery™InstructionsForUse.pdf")} className="register-button flex gap-[10px] w-fit !mt-0">
+                                        <Image src="/images/download-icon-new.svg"
+                                        height={15}
+                                        width={15}
+                                        />
+                                        {t('comingSoon')}
+                                    </button>
+                                </div>
+                            })}
                         </div>
                     </div>
                 </div>
