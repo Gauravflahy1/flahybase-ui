@@ -172,7 +172,7 @@ const ClinicalUtility = () => {
                         </h2>
                         <div className='flex xl:flex-nowrap flex-wrap xl:gap-24 gap-[25px] lg:mt-[25px] mt-[18px] lg:mb-[20px] lg:items-stretch justify-center items-center'>
                             {instructionsForUse.map((item, index) => {
-                                    return <div className='text-left text-lg flex flex-col justify-between items-center'>
+                                    return <div key={`instructions-${index}`} className='text-left text-lg flex flex-col justify-between items-center'>
                                         <p className='lg:whitespace-nowrap  mb-4'>
                                             {item.name}
                                         </p>
