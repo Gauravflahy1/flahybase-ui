@@ -16,7 +16,7 @@ const RegisterInterestModal = ({ reachModal, toggleReachoutModal, t }) => {
                         <CloseModalButton onClose={toggleReachoutModal} />
                     </div>
                 </div>
-                <ReachOutForm onClose={toggleReachoutModal} />
+                <ReachOutForm onClose={toggleReachoutModal} reachModal={reachModal} />
             </div>
         </Modal>
     )

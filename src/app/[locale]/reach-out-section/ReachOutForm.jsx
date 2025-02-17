@@ -13,7 +13,7 @@ import CircularProgressLoader from '@/ui/loaders/CircularProgress';
 import { countryList } from '@/utils/contries';
 import { useDeviceType } from '@/hooks/useDeviceType';
 
-const ReachOutForm = ({ onClose }) => {
+const ReachOutForm = ({ onClose, reachModal }) => {
     const errorT = useTranslations("");
     const [isSmallDevice] = useDeviceType();
     const [loading, setLoading] = useState(false)
@@ -40,7 +40,7 @@ const ReachOutForm = ({ onClose }) => {
         setLoading(true)
         const payload = getValidPayload(values)
         try {
-            const response = await fetchWrapper(landingPageRoutes.userReachOut, {
+            const response = await fetchWrapper(reachModal ? landingPageRoutes.registerInterest : landingPageRoutes.userReachOut, {
                 method: "POST",
                 body: JSON.stringify(payload),
             });
