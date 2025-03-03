@@ -32,11 +32,11 @@ const ClinicalUtility = () => {
     const instructionsForUse = [
         {
             name: t('instructionsForUse'),
-            pdfPath: "FlahyRecovery™InstructionsForUse.pdf"
+            pdfPath: "FlahyRecovery™ Instructions For Use.pdf"
         },
         {
             name: t('assayPaperDescription'),
-            pdfPath: "FlahyRecovery™ImmuneSubtypingAssayPaper.pdf"
+            pdfPath: "FlahyRecovery™ Immune Subtyping Assay Paper.pdf"
         },
     ]
 
