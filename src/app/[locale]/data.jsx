@@ -64,7 +64,6 @@ export const clinicalUtilityStates=(t) => [
     content: [
       `${t('immuneStates.moderate.content1')}`,
       `${t('immuneStates.moderate.content2')}`,
-      `${t('immuneStates.moderate.content3')}`,
     ],
     color: "#754C29",
     bgColor: "#DCD4CA",

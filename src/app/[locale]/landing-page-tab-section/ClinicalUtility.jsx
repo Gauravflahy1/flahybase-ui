@@ -26,7 +26,9 @@ const ClinicalUtility = () => {
         { name: t('cancerTypes.brainCancer'), src: "/images/brain-cancer.svg" },
         { name: t('cancerTypes.esophagealCancer'), src: "/images/esophageal-cancer.svg" },
         { name: t('cancerTypes.prostateCancer'), src: "/images/prostate-cancer.svg" },
-        { name: t('cancerTypes.bladderCancer'), src: "/images/bladder-cancer.svg" }
+        { name: t('cancerTypes.bladderCancer'), src: "/images/bladder-cancer.svg" },
+        { name: t('cancerTypes.cervicalCancer'), src: "/images/cervical-cancer.svg" },
+        { name: t('cancerTypes.liverCancer'), src: "/images/liver-cancer.svg" }
     ];
 
     const instructionsForUse = [
@@ -117,7 +119,7 @@ const ClinicalUtility = () => {
                     <h2 className='text-dark2 lg:text-35 text-25 font-medium pb-2 lg:px-20 px-0'>
                         {t('actionableResultsHeader')}
                     </h2>
-                    <div className='grid xl:grid-cols-6 lg:grid-cols-4 md:grid-cols-3 grid-cols-2 lg:gap-y-7 gap-y-4 lg:mt-8 mt-4 items-start'>
+                    <div className='flex flex-wrap justify-center md:gap-[45px] gap-[20px] lg:mt-8 mt-4 items-start'>
                         {cancerTypes.map((cancerType, index) => {
                             return <div key={`${cancerType}-${index}`} className='flex flex-col justify-center items-center gap-3'>
                                 <div className='bg-white border-2 border-[#2CAEA6] flex justify-center items-center md:w-[170px] w-[150px] md:h-[170px] h-[150px] rounded-full cancer-image-section hover:bg-[#f5f5f5] ease-in duration-300 overflow-hidden solid-Tumour-box'>
@@ -129,7 +131,7 @@ const ClinicalUtility = () => {
                                         className=''
                                     />
                                 </div>
-                                <p className='text-[#2D394B] font-medium'>
+                                <p className='text-[#2D394B] font-medium w-[150px]'>
                                     {cancerType.name}
                                 </p>
                             </div>
