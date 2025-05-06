@@ -12,8 +12,8 @@
       "registerInterest": "Register Interest"
     },
     "restrictionForm": {
-      "message": "Apologies, we are yet to begin open access to the FlahyRecovery™ Web Application in your jurisdiction. To create a FlahyRecovery™ Web Application account, please fill out and submit the “Reach Out to Us” form at the bottom of the FlahyRecovery™ Overview section. Alternatively, you may share your email address here, and we will notify you as soon as we begin open access to the FlahyRecovery™ Web Application in your jurisdiction.",
-      "thankYou": "Thank You!", 
+      "message": "Apologies, we are unable to allow you access to our FlahyRecovery™ User Application, as we currently do not offer services in your jurisdiction. Please drop your email addresses here, and we will notify you as soon as we begin operations in your jurisdiction.",
+      "thankYou": "Thank You!",
       "emailPlaceholder": "Enter Your Email", 
       "emailError": "Invalid email format",
       "emailRequired": "Email is required",
@@ -81,35 +81,34 @@
       "sensitivity": "Mean Immune Subtype Specificity of ~88% across EI, MI, & SI Tumours.",
       "header": "Leverage The Power of Targeted RNA Sequencing To Digitize Relevant TME Biology & an AI Algorithm To Process It",
       "description1": "Focusing on the RNA is key to digitizing gene expression. RNA is the instruction set for protein synthesis.",
-      "description2": "Targeting specific RNA Transcripts linked to the FlahyRecovery™ Gene Panel improves digitization robustness and use of FFPE Tissue.",
+      "description2": "Targeting specific RNA Transcripts linked to the FlahyRecovery™ Gene Panel improves digitization robustness and use of FFPE.",
       "clickHere": "Click Here",
       "description3": "The FlahyRecovery™ Gene Panel consists of 1275 genes associated to immune system functioning. {click} to view the panel.",
-      "description4": "A trained AI algorithm allows to process the digitized biology.",
+      "description4": "A trained AI algorithm allows to comprehensible process the digitized biology.",
       "summaryHeader": "Summary Descriptions on Clinical Utility of FlahyRecovery™ Subtype Results",
       "immuneStates": {
         "elevated": {
           "label": "Elevated Immunity",
-          "content1": "The EI Tumour has elevated immune cell signaling and immune signal transduction.",
-          "content2": "The active immune system status gives these Tumours the best overall prognosis versus SI and MI Tumours.",
-          "content3": "Importantly the EI Tumour has a positive prognosis under immune checkpoint inhibitor administration. This is due to Immune Infiltration within the TME and increased expression of immune checkpoint, due to late stage activation or exhaustion of Immune-Cells. With checkpoint inhibition, the immune cells can effectively recognize the Tumour cells."
+          "content1": "The EI Tumor has elevated immune cell signaling and  signal transduction.",
+          "content2": "The active immune system status gives these tumors the best prognosis & overall survival under immunotherapy administration when compared to SI and MI tumors.",
+          "content3": "The significantly better immunotherapy response rate of EI Tumors is due to Immune Infiltration within the TME and increased expression of immune checkpoint, due to late stage activation or exhaustion of Immune-Cells. With checkpoint inhibition, the immune cells can effectively recognize the tumour cells."
         },
         "moderate": {
           "label": "Moderate Immunity",
-          "content1": "The MI Tumour has moderate immune cell signaling and signaling transduction. The immune cells are not activated and there is reduced checkpoint expression versus EI Tumours.",
-          "content2": "These Tumours have a better overall prognosis and survival than the SI Tumour.",
-          "content3": "Given the inactive status of the immune cells, combination treatment procedures that include activation of T-Cells, followed by checkpoint inhibition may improve treatment outcome."
+          "content1": "The MI tumor has moderate immune cell signaling and signal transduction. The immune cells are not activated, and there is reduced checkpoint expression versus EI tumors.",
+          "content2": "Given the inactive status of the immune cells, combination treatment procedures that include activation of T-Cells, followed by checkpoint inhibition may improve treatment outcome."
         },
         "suppressed": {
           "label": "Suppressed Immunity",
-          "content1": "The SI Tumour has suppressed immune cell signaling and signal transduction.",
-          "content2": "The SI Tumours have a worse overall prognosis versus EI & MI Tumours.",
-          "content3": "Given the suppressed nature of the TME, it is beneficial to assess these Tumours as frequently and thoroughly as possible, for accurate response assessment and in-time clinical management changes. Combination therapies that target the immunosuppressive cells are likely to improve treatment outcomes."
+          "content1": "The SI tumour has suppressed immune cell signalling and signal transduction.",
+          "content2": "SI tumors are associated with the lowest overall prognosis and survival across breast, non-small cell lung, head and neck, gastric, skin, colon, bladder, esophageal, pancreatic, liver, and cervical cancers.",
+          "content3": "Given the suppressed nature of the TME, it is beneficial to assess these tumours as frequently and thoroughly as possible, for accurate response assessment and in-time clinical management changes. Combination therapies that targeted the immune-suppressive cells are likely to improve treatment outcomes."
         }
       },
       "actionableResultsHeader": "FlahyRecovery™ Provides Actionable Results on The Following Tumours.",
       "testDescription": "Metrics of FlahyRecovery™",
-      "understandHowWorksHeader": "FlahyRecovery™ Instructions For Use",
-      "assayPaperDescription": "FlahyRecovery™ Immune Subtyping Assay Paper",
+      "understandHowWorksHeader": "Understand How FlahyRecovery™ Works In Detail",
+      "assayPaperDescription": "The FlahyRecovery™ Immune Subtyping Assay Paper",
       "comingSoon": "Coming Soon",
       "instructionsForUse": "FlahyRecovery™ Instructions For Use",
       "download": "Download",
@@ -125,7 +124,9 @@
         "brainCancer": "Brain Cancer",
         "esophagealCancer": "Esophageal Cancer",
         "prostateCancer": "Prostate Cancer",
-        "bladderCancer": "Bladder Cancer"
+        "bladderCancer": "Bladder Cancer",
+        "cervicalCancer": "Cervical Cancer",
+        "liverCancer": "Liver Cancer"
       }
     },
     "faq": {
@@ -246,10 +247,10 @@
             "invalid": "Please enter a valid company name"
           }
         },
-        "message": {
-          "label": "Message",
+        "comments": {
+          "label": "Comments",
           "validation": {
-            "invalid": "Please enter a valid message"
+            "invalid": "Please enter a valid comments"
           }
         }
       },
@@ -907,10 +908,10 @@
   },
   "patientModule": {
     "welcome": "Welcome to Dashboard",
-    "downloadFlahyReport": "Download FlahyRecovery™ Report",
+    "downloadFlahyReport": "Download Flahyrecovery Report",
     "camera": "Camera",
     "searchPlaceholder": "Search",
-    "downloadReport": "Download Your FlahyRecovery™ Report",
+    "downloadReport": "Download Your Flahyrecovery Report",
     "userData": "My Data",
     "selectFileType": "Select File Type",
     "continueProfile": "Continue Profile",
