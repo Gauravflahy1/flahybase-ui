@@ -81,10 +81,10 @@
       "sensitivity": "Mean Immune Subtype Specificity of ~88% across EI, MI, & SI Tumours.",
       "header": "Leverage The Power of Targeted RNA Sequencing To Digitize Relevant TME Biology & an AI Algorithm To Process It",
       "description1": "Focusing on the RNA is key to digitizing gene expression. RNA is the instruction set for protein synthesis.",
-      "description2": "Targeting specific RNA Transcripts linked to the FlahyRecovery™ Gene Panel improves digitization robustness and use of FFPE.",
+      "description2": "Targeting specific RNA Transcripts linked to the FlahyRecovery™ Gene Panel improves digitization robustness and use of FFPE Tissue.",
       "clickHere": "Click Here",
       "description3": "The FlahyRecovery™ Gene Panel consists of 1275 genes associated to immune system functioning. {click} to view the panel.",
-      "description4": "A trained AI algorithm allows to comprehensible process the digitized biology.",
+      "description4": "A trained AI algorithm allows to process the digitized biology.",
       "summaryHeader": "Summary Descriptions on Clinical Utility of FlahyRecovery™ Subtype Results",
       "immuneStates": {
         "elevated": {
