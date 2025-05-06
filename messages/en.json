@@ -89,18 +89,18 @@
       "immuneStates": {
         "elevated": {
           "label": "Elevated Immunity",
-          "content1": "The EI Tumor has elevated immune cell signaling and  signal transduction.",
+          "content1": "The EI Tumour has elevated immune cell signaling and  signal transduction.",
           "content2": "The active immune system status gives these tumors the best prognosis & overall survival under immunotherapy administration when compared to SI and MI tumors.",
           "content3": "The significantly better immunotherapy response rate of EI Tumors is due to Immune Infiltration within the TME and increased expression of immune checkpoint, due to late stage activation or exhaustion of Immune-Cells. With checkpoint inhibition, the immune cells can effectively recognize the tumour cells."
         },
         "moderate": {
           "label": "Moderate Immunity",
-          "content1": "The MI tumor has moderate immune cell signaling and signal transduction. The immune cells are not activated, and there is reduced checkpoint expression versus EI tumors.",
+          "content1": "The MI Tumour has moderate immune cell signaling and signal transduction. The immune cells are not activated, and there is reduced checkpoint expression versus EI tumors.",
           "content2": "Given the inactive status of the immune cells, combination treatment procedures that include activation of T-Cells, followed by checkpoint inhibition may improve treatment outcome."
         },
         "suppressed": {
           "label": "Suppressed Immunity",
-          "content1": "The SI tumour has suppressed immune cell signalling and signal transduction.",
+          "content1": "The SI Tumour has suppressed immune cell signaling and signal transduction.",
           "content2": "SI tumors are associated with the lowest overall prognosis and survival across breast, non-small cell lung, head and neck, gastric, skin, colon, bladder, esophageal, pancreatic, liver, and cervical cancers.",
           "content3": "Given the suppressed nature of the TME, it is beneficial to assess these tumours as frequently and thoroughly as possible, for accurate response assessment and in-time clinical management changes. Combination therapies that targeted the immune-suppressive cells are likely to improve treatment outcomes."
         }
