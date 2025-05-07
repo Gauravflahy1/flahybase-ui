@@ -96,7 +96,7 @@
         "moderate": {
           "label": "Moderate Immunity",
           "content1": "The MI Tumour has moderate immune cell signaling and signal transduction. The immune cells are not activated, and there is reduced checkpoint expression versus EI Tumours.",
-          "content2": "Given the inactive status of the immune cells, combination treatment procedures that include activation of T-Cells, followed by checkpoint inhibition may improve treatment outcome."
+          "content2": "Given the inactive status of the immune cells, combination treatment procedures that include activation of T-Cells, followed by checkpoint inhibition may improve treatment outcomes."
         },
         "suppressed": {
           "label": "Suppressed Immunity",
@@ -114,7 +114,7 @@
       "download": "Download",
       "cancerTypes": {
         "breastCancer": "Breast Cancer",
-        "nonSmallCellLungCancer": "Non Small Cell Lung Cancer",
+        "nonSmallCellLungCancer": "Non-Small Cell Lung Cancer",
         "gastricCancer": "Gastric Cancer",
         "headAndNeckCancer": "Head and Neck Cancer",
         "skinCancer": "Skin Cancer",
@@ -191,6 +191,7 @@
       "reachOutButton": "Reach Out to Us",
       "partnerButton": "Partner With Us",
       "form": {
+        "message": {"label": "Message"},
         "submitButton": "Submit",
         "firstName": {
           "label": "First Name",
