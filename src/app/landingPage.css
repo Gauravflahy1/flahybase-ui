@@ -468,6 +468,7 @@ input[type="date"] {
 .report-images img {
   max-width: 654px;
   width: 100%;
+  height: 100%;
 }
 
 @keyframes animName {
@@ -555,6 +556,9 @@ input[type="date"] {
   .image-section {
     margin-left: -220px;
     z-index: 700;
+  }
+  .newscreen-report{
+    max-width: 578px !important;
   }
 }
 
