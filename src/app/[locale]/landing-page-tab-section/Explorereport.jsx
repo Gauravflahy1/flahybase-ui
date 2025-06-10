@@ -12,12 +12,12 @@ const ExploreReport = () => {
                 </h2>
                 <div className="grid lg:grid-cols-2 grid-cols-1 lg:gap-y-8 gap-y-6 report-images">
                     <div>
-                        <Image
-                            width={654}
-                            height={753}
-                            alt='flayrecovery tm report'
-                            className='w-full lg:block hidden'
-                            src="/images/flahy-report-1.png" />
+                        <img
+                           width="630"
+                           height="753"
+                           alt='flayrecovery tm report'
+                           className='lg:block hidden'
+                           src="/images/flahy-new1.png" />
                         <Image
                             width={399}
                             height={523}
@@ -26,12 +26,11 @@ const ExploreReport = () => {
                             src="/images/flahy-report-mob1.png" />
                     </div>
                     <div>
-                        <Image
-                        style={{height: "100%"}}
-                            width={654}
-                            height={753}
+                        <img
+                            width="630"
+                            height="753"
                             alt='flayrecovery tm report'
-                            className='w-full lg:block hidden'
+                            className='lg:block hidden'
                             src="/images/flahy-report-2.png" />
 
                         <Image
@@ -42,11 +41,11 @@ const ExploreReport = () => {
                             src="/images/flahy-report-mob2.png" />
                     </div>
                     <div>
-                        <Image
-                            width={654}
-                            height={753}
+                        <img
+                           width="630"
+                            height="753"
                             alt='flayrecovery tm report'
-                            className='w-full lg:block hidden'
+                            className=' lg:block hidden'
                             src="/images/flahy-report-3.png" />
                         <Image
                             width={399}
@@ -56,12 +55,11 @@ const ExploreReport = () => {
                             src="/images/flahy-report-mob3.png" />
                     </div>
                     <div>
-                        <Image
-                          style={{height: "100%"}}
-                            width={654}
-                            height={753}
+                        <img
+                             width="630"
+                            height="753"
                             alt='flayrecovery tm report'
-                            className='w-full lg:block hidden'
+                            className='lg:block hidden'
                             src="/images/flahy-report-4.png" />
                         <Image
                             width={399}
@@ -70,14 +68,12 @@ const ExploreReport = () => {
                             className='w-full lg:hidden block'
                             src="/images/flahy-report-mob4.png" />
                     </div>
-                    <div
-                        className=""
-                    >
-                        <Image
-                            width={654}
-                            height={753}
+                    <div>
+                        <img
+                            width="630"
+                            height="753"
                             alt='flayrecovery tm report'
-                            className='w-full lg:block hidden'
+                            className=' lg:block hidden'
                             src="/images/flahy-report-5.png" />
                         <Image
                             width={399}
@@ -87,10 +83,9 @@ const ExploreReport = () => {
                             src="/images/flahy-report-mob5.png" />
                     </div>
                     <div>
-                        <Image
-                        style={{height: "100%"}}
-                            width={654}
-                            height={753}
+                        <img
+                            width="630"
+                            height="753"
                             alt='flayrecovery tm report'
                             className='w-full lg:block hidden'
                             src="/images/flahy-report-6.png" />
@@ -102,12 +97,11 @@ const ExploreReport = () => {
                             src="/images/flahy-report-mob6.png" />
                     </div>
                     <div>
-                        <Image
-                        
-                            width={654}
-                            height={753}
+                        <img
+                             width="630"
+                            height="753"
                             alt='flayrecovery tm report'
-                            className='w-full lg:block hidden'
+                            className='lg:block hidden'
                             src="/images/flahy-report-7.png" />
                         <Image
                             width={399}
@@ -117,12 +111,11 @@ const ExploreReport = () => {
                             src="/images/flahy-report-mob7.png" />
                     </div>
                     <div>
-                        <Image
-                        style={{height: '769px', maxWidth: "640px"}}
-                            width={644}
-                            height={753}
+                        <img
+                            width="537"
+                            height="753"
                             alt='flayrecovery tm report'
-                            className='w-full lg:block hidden newscreen-report'
+                            className=' lg:block hidden newscreen-report1'
                             src="/images/flahy-report-8.png" />
                         <Image
                             width={399}
@@ -132,11 +125,11 @@ const ExploreReport = () => {
                             src="/images/flahy-report-mob8.png" />
                     </div>
                     <div>
-                        <Image
-                            width={654}
-                            height={753}
+                        <img
+                            width="630"
+                            height="753"
                             alt='flayrecovery tm report'
-                            className='w-full lg:block hidden '
+                            className='lg:block hidden '
                             src="/images/flahy-report-9.png" />
                         <Image
                             width={399}
@@ -146,13 +139,12 @@ const ExploreReport = () => {
                             src="/images/flahy-report-mob9.png" />
                     </div>
                     <div>
-    
-                        <Image
-                        style={{maxWidth: "643px"}}
-                            width={654}
-                            height={753}
+
+                        <img
+                             width="642"
+                            height="753"
                             alt='flayrecovery tm report'
-                            className='w-full lg:block hidden newscreen-report'
+                            className='lg:block hidden'
                             src="/images/flahy-report-10.png" />
                         <Image
                             width={399}
