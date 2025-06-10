@@ -466,9 +466,12 @@ input[type="date"] {
   min-width: calc(100% - 15px) !important;
 }
 .report-images img {
-  max-width: 654px;
-  width: 100%;
-  height: 100%;
+  width: 630px;
+  height: 753px;
+}
+.newscreen-report1{
+  width: 528px !important;
+  height: 753px ;
 }
 
 @keyframes animName {
