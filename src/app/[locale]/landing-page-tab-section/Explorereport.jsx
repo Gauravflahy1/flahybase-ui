@@ -122,7 +122,7 @@ const ExploreReport = () => {
                             height={523}
                             alt='flayrecovery tm report'
                             className='w-full lg:hidden block'
-                            src="/images/flahy-report-mob8.png" />
+                            src="/images/flahy-report-mob-eight.png" />
                     </div>
                     <div>
                         <img
