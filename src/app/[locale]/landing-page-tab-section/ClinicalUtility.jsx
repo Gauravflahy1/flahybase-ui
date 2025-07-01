@@ -147,6 +147,7 @@ const ClinicalUtility = () => {
                             width={177}
                             height={141}
                             src="/images/the-FlahyRecovery-test.svg"
+                            alt="Flahy Recovery Test"
                         />
                         <div>
                             <p className='text-left text-[#2D394B] lg:text-35 text-25 mb-5 font-medium'>
@@ -184,6 +185,7 @@ const ClinicalUtility = () => {
                                                 <Image src="/images/download-icon-new.svg"
                                                     height={15}
                                                     width={15}
+                                                    alt="Flahy Recovery Download icon"
                                                 />
                                                 {t('download')}
                                             </button>
