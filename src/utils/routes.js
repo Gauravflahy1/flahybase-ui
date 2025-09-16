@@ -38,3 +38,6 @@ export const publicRoutes = {
   wavier: "/waiver",
   sitemap: "/sitemap",
 };
+
+
+export const currentYear = new Date().getFullYear();
