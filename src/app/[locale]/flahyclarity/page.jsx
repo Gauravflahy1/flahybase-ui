@@ -1,5 +1,3 @@
-'use client'
-
 import React from 'react'
 import LandingPage from '../landingPage'
 import ConditionTest from '@/components/clarity/ConditionsWeTest'
@@ -15,13 +13,12 @@ import Image from 'next/image'
 import ProductList from '@/components/clarity/ClarityPayment'
 import ClarityTestProcessMobile from '@/components/clarity/ClarityTestProcessMobile'
 import ProfileMenuLandingPage from '../ProfileMenuLandingPage'
-import { handleLogout } from '@/utils/functions/helperFunctions'
 import Link from 'next/link'
 import { currentYear, publicRoutes } from '@/utils/routes'
 import { useTranslations } from 'next-intl'
 import { footerItems } from '../landing-page-tab-section/data'
 
-const OncologyPage = () => {
+const FlahyClatrityPage = () => {
   const t = useTranslations("landingPage");
 
   const footerItem = footerItems(t)
@@ -40,7 +37,7 @@ const OncologyPage = () => {
             </svg>
             <p className='hidden lg:block'><b>FLAHY</b>RECOVERY™</p>
           </div>
-          <ProfileMenuLandingPage onLogout={handleLogout} />
+          <ProfileMenuLandingPage />
         </div>
       </header>
       <div className=" lg:bg-[url('/clarity/hero-banner.png')] bg-[#FEFAE5] bg-no-repeat bg-cover bg-center lg:py-[60px] py-[30px] ">
@@ -105,4 +102,4 @@ const OncologyPage = () => {
   )
 }
 
-export default OncologyPage
+export default FlahyClatrityPage
