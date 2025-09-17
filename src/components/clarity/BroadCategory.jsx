@@ -62,7 +62,7 @@ const BroadCategory = () => {
       </div>
 
       {/* Two Column Layout */}
-      <div className="container mx-auto px-4 !mt-[50px] grid lg:grid-cols-2 gap-6 ">
+      <div className="container mx-auto px-4 !mt-[50px] grid lg:grid-cols-2 lg:gap-6 gap-[50px]">
         {/* Left Column: Depression */}
         <div className="lg:col-span-1">
           <div className="bg-[#FFFADE4D] border border-[#80808033] rounded-[35px] md:py-[50px] py-[34px] md:px-[32px] px-5 h-full relative">

@@ -39,7 +39,7 @@ const ClarityTestProcess = () => {
           FlahyClarity Test Process
         </h2>
         <div className="relative">
-          <div className="grid md:grid-cols-2 gap-10 items-center bg-[#FFFFFFB2] border border-[#80808033] py-[31px] rounded-[30px] lg:max-w-[85%] ml-auto px-[90px]">
+          <div className="grid md:grid-cols-2 gap-10 items-center bg-[#FFFFFFB2] border border-[#80808033] py-[px] rounded-[30px] lg:max-w-[85%] ml-auto px-[90px] lg:h-[640px]">
             {/* Left Steps */}
             <div className="lg:space-y-[32px] absolute left-0">
               {steps.map((step) => (
@@ -79,6 +79,8 @@ const ClarityTestProcess = () => {
                 <video
                   src={"/videos/flahy-step3.mp4"}
                   autoPlay
+                  width={412}
+                  height={412}
                   muted
                   playsInline
                   className="w-full rounded-lg"

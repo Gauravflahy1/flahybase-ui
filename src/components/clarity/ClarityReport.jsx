@@ -39,9 +39,9 @@ const ClarityReport = () => {
         >
           {/* Text */}
           <div className="order-2 lg:order-1 lg:px-0 sm:px-[80px] px-[50px]">
-            <h2 className="md:text-[25px] text-[15px] font-bold leading-[120%] text-black mb-[10px]">Your Unique Metabolic Profile</h2>
+            <h2 className="md:text-[25px] text-[15px] font-bold leading-[120%] text-black mb-[10px]">Your Pharmacogenetics</h2>
             <p className="text-normal md:text-lg text-[13px] md:leading-[155%]">
-              This will be a radar plot of your metabolic enzyme activity profile. Each axis represents a liver enzyme (mainly from the CYP450 family) that processes medications. The shaded regions (Slow → Normal → Fast) show how your unique genetic profile affects drug metabolism.
+              The table below will list drugs in sections based on your genetic profile may affect their response to the medicine. It is organized by the type of action that might be needed. Drugs under the dosage adjustment section may need an increased or decreased dosage for optimal treatment results.
             </p>
           </div>
           {/* Image */}
@@ -61,9 +61,9 @@ const ClarityReport = () => {
           </div>
           {/* Text */}
           <div className="order-2 lg:order-2 lg:px-0 sm:px-[80px] px-[50px]">
-            <h2 className="md:text-[25px] text-[15px] font-bold leading-[120%] text-black mb-[10px]">Your Unique Metabolic Profile</h2>
+            <h2 className="md:text-[25px] text-[15px] font-bold leading-[120%] text-black mb-[10px]">Personalized Guidelines In Detail</h2>
             <p className="text-normal md:text-lg text-[13px] md:leading-[155%]">
-              This will be a radar plot of your metabolic enzyme activity profile. Each axis represents a liver enzyme (mainly from the CYP450 family) that processes medications. The shaded regions (Slow → Normal → Fast) show how your unique genetic profile affects drug metabolism.
+              This section presents a detailed, drug-category–wise overview of moderate and serious drug interactions and their potential dosage implications, along with corresponding guideline accession IDs for reference.
             </p>
           </div>
         </div>
@@ -75,9 +75,9 @@ const ClarityReport = () => {
         >
           {/* Text */}
           <div className="order-2 lg:order-1 lg:px-0 sm:px-[80px] px-[50px]">
-            <h2 className="md:text-[25px] text-[15px] font-bold leading-[120%] text-black mb-[10px]">Your Unique Metabolic Profile</h2>
+            <h2 className="md:text-[25px] text-[15px] font-bold leading-[120%] text-black mb-[10px]">Emerging Biomarkers</h2>
             <p className="text-normal md:text-lg text-[13px] md:leading-[155%]">
-              This will be a radar plot of your metabolic enzyme activity profile. Each axis represents a liver enzyme (mainly from the CYP450 family) that processes medications. The shaded regions (Slow → Normal → Fast) show how your unique genetic profile affects drug metabolism.
+              This section highlights genetic variants for which associations to mental health conditions are supported by emerging evidence. Knowing about them can help you make lifestyle changes to strengthen your mental health.
             </p>
           </div>
           {/* Image */}
@@ -94,9 +94,9 @@ const ClarityReport = () => {
           </div>
           {/* Text */}
           <div className="order-2 lg:order-2 lg:px-0 sm:px-[80px] px-[50px]">
-            <h2 className="md:text-[25px] text-[15px] font-bold leading-[120%] text-black mb-[10px]">Your Unique Metabolic Profile</h2>
+            <h2 className="md:text-[25px] text-[15px] font-bold leading-[120%] text-black mb-[10px]">Immunological Interactions</h2>
             <p className="text-normal md:text-lg text-[13px] md:leading-[155%]">
-              This will be a radar plot of your metabolic enzyme activity profile. Each axis represents a liver enzyme (mainly from the CYP450 family) that processes medications. The shaded regions (Slow → Normal → Fast) show how your unique genetic profile affects drug metabolism.
+              This section will outline detected biomarkers associated with immune-mediated drug responses, highlighting potential risks for hypersensitivity reactions and corresponding clinical recommendations, along with corresponding guideline accession IDs for reference.
             </p>
           </div>
         </div>

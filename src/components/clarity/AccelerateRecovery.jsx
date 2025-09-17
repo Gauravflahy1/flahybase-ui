@@ -39,26 +39,32 @@ const AccelerateRecovery = () => {
                     How FlahyClarity’s Non-Invasive Pharmacogenetic <span className="block">Assessment Will Accelerate Your Recovery</span>
                 </h2>
 
-                <div className="grid lg:grid-cols-5 md:grid-cols-3 grid-cols-2 gap-6 ">
-                    {benefits.map((item, i) => (
-                        <div
-                            key={i}
-                            className="text-center "
-                        >
-                            {/* Circle Icon */}
-                            <div
-                                className="flex justify-center items-center sm:w-[152px] sm:h-[152px] w-[107px] h-[107px] rounded-full mx-auto bg-[#FFFFFFE5] condition-icon"
-                            >
-                                {item.icon}
-                            </div>
+                <div className="flex flex-wrap justify-center gap-6">
+  {benefits.map((item, i) => (
+    <div
+      key={i}
+      className="
+        flex flex-col items-center text-center
+        [flex:1_1_calc(50%-1.5rem)]       /* 2 per row on mobile */
+        md:[flex:1_1_calc(33.333%-1.5rem)] /* 3 per row on md */
+        lg:[flex:1_1_calc(20%-1.5rem)]    /* 5 per row on lg */
+      "
+    >
+      {/* Circle Icon */}
+      <div className="flex justify-center items-center sm:w-[152px] sm:h-[152px] w-[107px] h-[107px] rounded-full mx-auto bg-[#FFFFFFE5] condition-icon">
+        {item.icon}
+      </div>
 
-                            {/* Title + Description */}
-                            <h3 className="font-semibold md:text-lg text-[15px] md:mb-[10px] mb-1 md:mt-[18px] mt-[10px] md:px-[22px]">
-                                {item.title}
-                            </h3>
-                        </div>
-                    ))}
-                </div>
+      {/* Title */}
+      <h3 className="font-semibold md:text-lg text-[15px] md:mb-[10px] mb-1 md:mt-[18px] mt-[10px] md:px-[22px]">
+        {item.title}
+      </h3>
+    </div>
+  ))}
+</div>
+
+
+
             </div>
         </div>
     );
