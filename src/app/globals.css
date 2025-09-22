@@ -252,6 +252,11 @@ nav {
 .grid-type-box .three-dots-image {
   height: 19px !important;
 }
+.content-gradient{
+  background: linear-gradient(138.2deg, rgba(255,246,202,0.7) 3.43%, rgba(238,232,189,0.7) 48.88%, rgba(97,188,183,0.56) 88.89%),
+              linear-gradient(0deg, rgba(255,255,255,0.4), rgba(255,255,255,0.4));
+}
+
 
 @media (max-width: 1023px) {
   ::-webkit-scrollbar {
@@ -295,6 +300,13 @@ nav {
 
   .grid-type-box .three-dots-image {
     height: 14px !important;
+  }
+  .condition-icon svg{
+    width: 70px;
+    height: 70px;
+  }
+  .genetics-content{
+    border-top: 0;
   }
 }
 

@@ -1,3 +1,4 @@
+'use client'
 import Accordion from '@/components/shared/components/Accordian';
 import { useTranslations } from 'next-intl';
 import React, { useState } from 'react'

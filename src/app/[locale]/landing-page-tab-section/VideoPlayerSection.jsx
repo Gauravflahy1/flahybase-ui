@@ -1,3 +1,4 @@
+'use client';
 import { useDeviceType } from "@/hooks/useDeviceType";
 import { useTranslations } from "next-intl";
 import React, { useState, useRef, useEffect } from "react";
