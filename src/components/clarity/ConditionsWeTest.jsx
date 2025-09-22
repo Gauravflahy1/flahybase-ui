@@ -10,7 +10,6 @@ import InsomniaIcon from "./icons/InsomniaIcon";
 import EatingDisorderIcon from "./icons/EatingDisorderIcon";
 import MoodDisorderIcon from "./icons/MoodDisorderIcon";
 import HallucinationIcon from "./icons/HallucinationIcon";
-import PtsdIcon from "./icons/PtsdIcon";
 import OcdIcon from "./icons/OCDIcon";
 
 const conditions = [
@@ -42,7 +41,7 @@ const conditions = [
     title: "PTSD",
     description:
       "Distress or heightened alertness after a traumatic event.",
-    icon: <PtsdIcon />,
+    icon: <PTSDIcon />,
   },
   {
     title: "Substance Use Disorder",
