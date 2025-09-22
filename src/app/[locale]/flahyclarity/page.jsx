@@ -30,7 +30,7 @@ const FlahyClatrityPage = () => {
               <Image src={"/clarity/clarity-banner-2.png"} width={100} height={100} quality={100} />
               <Image src={"/clarity/clarity-banner-3.png"} width={100} height={100} quality={100} />
             </div>
-            <Image src={"/clarity/clarity-banner-img.png"} width={515.8} height={500.45} alt='flahy-clarity' quality={100} />
+            <Image src={"/clarity/clarity-banner-img.webp"} width={515.8} height={500.45} alt='flahy-clarity' quality={100} />
           </div>
           <div className='lg:w-[40%] w-full'>
             <ProductList />

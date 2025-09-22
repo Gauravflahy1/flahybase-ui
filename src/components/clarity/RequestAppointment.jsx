@@ -22,25 +22,25 @@ const leftContents = [
 
 
 const RequestAppointment = () => {
-    // Validation schema with Yup
-    const validationSchema = Yup.object({
-      fullName: Yup.string()
-        .required("Full Name is required")
-        .min(3, "Full Name must be at least 3 characters"),
-      phoneNumber: Yup.string()
-        .required("Phone Number is required")
-        .matches(/^\+?\d{10,15}$/, "Phone Number is not valid"),
-      email: Yup.string()
-        .email("Invalid email address")
-        .required("Email Address is required"),
-      pincode: Yup.string()
-        .required("Pincode is required")
-        .matches(/^\d{6}$/, "Pincode must be exactly 6 digits"),
-      briefNote: Yup.string()
-        .max(500, "Brief Note cannot exceed 500 characters"),
-    });
-    const formik = useFormik({
-        initialValues: {
+  // Validation schema with Yup
+  const validationSchema = Yup.object({
+    fullName: Yup.string()
+      .required("Full Name is required")
+      .min(3, "Full Name must be at least 3 characters"),
+    phoneNumber: Yup.string()
+      .required("Phone Number is required")
+      .matches(/^\+?\d{10,15}$/, "Phone Number is not valid"),
+    email: Yup.string()
+      .email("Invalid email address")
+      .required("Email Address is required"),
+    pincode: Yup.string()
+      .required("Pincode is required")
+      .matches(/^\d{6}$/, "Pincode must be exactly 6 digits"),
+    briefNote: Yup.string()
+      .max(500, "Brief Note cannot exceed 500 characters"),
+  });
+  const formik = useFormik({
+    initialValues: {
       fullName: "",
       phoneNumber: "",
       email: "",
@@ -85,89 +85,90 @@ const RequestAppointment = () => {
           </h3>
           <form onSubmit={formik.handleSubmit}>
             <div className="grid grid-cols-1 md:grid-cols-2 md:gap-4 gap-2">
-              <input
-                name="fullName"
-                type="text"
-                placeholder="Full Name"
-                className={`py-[14px] md:px-[23px] px-4 border rounded-[5px] md:col-span-2 md:h-[50px] h-[40px] ${
-                  formik.touched.fullName && formik.errors.fullName
-                    ? "border-red-500"
-                    : "border-[#80808080]"
-                }`}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                value={formik.values.fullName}
-              />
-              {formik.touched.fullName && formik.errors.fullName && (
-                <p className="text-red-500 text-sm md:col-span-2">{formik.errors.fullName}</p>
-              )}
-
-              <input
-                name="phoneNumber"
-                type="text"
-                placeholder="Phone Number"
-                className={`py-[14px] md:px-[23px] px-4 border rounded-[5px] md:h-[50px] h-[40px] ${
-                  formik.touched.phoneNumber && formik.errors.phoneNumber
-                    ? "border-red-500"
-                    : "border-[#80808080]"
-                }`}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                value={formik.values.phoneNumber}
-              />
-              {formik.touched.phoneNumber && formik.errors.phoneNumber && (
-                <p className="text-red-500 text-sm">{formik.errors.phoneNumber}</p>
-              )}
-
-              <input
-                name="email"
-                type="email"
-                placeholder="Email Address"
-                className={`py-[14px] md:px-[23px] px-4 border rounded-[5px] md:h-[50px] h-[40px] ${
-                  formik.touched.email && formik.errors.email
-                    ? "border-red-500"
-                    : "border-[#80808080]"
-                }`}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                value={formik.values.email}
-              />
-              {formik.touched.email && formik.errors.email && (
-                <p className="text-red-500 text-sm">{formik.errors.email}</p>
-              )}
-
-              <input
-                name="pincode"
-                type="text"
-                placeholder="Pincode"
-                className={`py-[14px] md:px-[23px] px-4 border rounded-[5px] md:h-[50px] h-[40px] ${
-                  formik.touched.pincode && formik.errors.pincode
-                    ? "border-red-500"
-                    : "border-[#80808080]"
-                }`}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                value={formik.values.pincode}
-              />
-              {formik.touched.pincode && formik.errors.pincode && (
-                <p className="text-red-500 text-sm">{formik.errors.pincode}</p>
-              )}
-
-              <textarea
-                name="briefNote"
-                placeholder="Brief Note"
-                className={`py-[14px] md:px-[23px] px-4 border rounded-[5px] md:h-[50px] h-[40px] overflow-hidden ${
-                  formik.touched.briefNote && formik.errors.briefNote
-                    ? "border-red-500"
-                    : "border-[#80808080]"
-                }`}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                value={formik.values.briefNote}
-              ></textarea>
-              {formik.touched.briefNote && formik.errors.briefNote && (
-                <p className="text-red-500 text-sm md:col-span-2">{formik.errors.briefNote}</p>
-              )}
+              <div className="md:col-span-2">
+                <input
+                  name="fullName"
+                  type="text"
+                  placeholder="Full Name"
+                  className={`py-[14px] md:px-[23px] px-4 border rounded-[5px]  md:h-[50px] h-[40px] w-full ${formik.touched.fullName && formik.errors.fullName
+                      ? "border-red-500"
+                      : "border-[#80808080]"
+                    }`}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  value={formik.values.fullName}
+                />
+                {formik.touched.fullName && formik.errors.fullName && (
+                  <p className="text-red-500 text-sm md:col-span-2">{formik.errors.fullName}</p>
+                )}
+              </div>
+              <div>
+                <input
+                  name="phoneNumber"
+                  type="text"
+                  placeholder="Phone Number"
+                  className={`py-[14px] md:px-[23px] px-4 border rounded-[5px] md:h-[50px] h-[40px] w-full ${formik.touched.phoneNumber && formik.errors.phoneNumber
+                      ? "border-red-500"
+                      : "border-[#80808080]"
+                    }`}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  value={formik.values.phoneNumber}
+                />
+                {formik.touched.phoneNumber && formik.errors.phoneNumber && (
+                  <p className="text-red-500 text-sm">{formik.errors.phoneNumber}</p>
+                )}
+              </div>
+              <div>
+                <input
+                  name="email"
+                  type="email"
+                  placeholder="Email Address"
+                  className={`py-[14px] md:px-[23px] px-4 border rounded-[5px] md:h-[50px] h-[40px] w-full ${formik.touched.email && formik.errors.email
+                      ? "border-red-500"
+                      : "border-[#80808080]"
+                    }`}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  value={formik.values.email}
+                />
+                {formik.touched.email && formik.errors.email && (
+                  <p className="text-red-500 text-sm">{formik.errors.email}</p>
+                )}
+              </div>
+              <div>
+                <input
+                  name="pincode"
+                  type="text"
+                  placeholder="Pincode"
+                  className={`py-[14px] md:px-[23px] px-4 border rounded-[5px] md:h-[50px] h-[40px] w-full ${formik.touched.pincode && formik.errors.pincode
+                      ? "border-red-500"
+                      : "border-[#80808080]"
+                    }`}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  value={formik.values.pincode}
+                />
+                {formik.touched.pincode && formik.errors.pincode && (
+                  <p className="text-red-500 text-sm">{formik.errors.pincode}</p>
+                )}
+              </div>
+              <div>
+                <textarea
+                  name="briefNote"
+                  placeholder="Brief Note"
+                  className={`py-[14px] md:px-[23px] px-4 border rounded-[5px] md:h-[50px] h-[40px] overflow-hidden w-full ${formik.touched.briefNote && formik.errors.briefNote
+                      ? "border-red-500"
+                      : "border-[#80808080]"
+                    }`}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  value={formik.values.briefNote}
+                ></textarea>
+                {formik.touched.briefNote && formik.errors.briefNote && (
+                  <p className="text-red-500 text-sm md:col-span-2">{formik.errors.briefNote}</p>
+                )}
+              </div>
             </div>
             <div className="md:mt-[30px] mt-4 text-center">
               <button

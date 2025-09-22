@@ -42,9 +42,12 @@ const ClarityRequestModal = ({ setClarityRequest }) => {
                 </h2>
 
                 {/* Form */}
-                <form onSubmit={formik.handleSubmit} className="space-y-4">
+                <form onSubmit={formik.handleSubmit} className="space-y-5">
                     {/* Name */}
                     <div>
+                        <label htmlFor="country" className="text-black font-normal text-5 leading-[27px] mb-2 block">
+                            Name
+                        </label>
                         <input
                             type="text"
                             name="name"
@@ -64,7 +67,7 @@ const ClarityRequestModal = ({ setClarityRequest }) => {
 
                     {/* Country (Select) */}
                     <div className="text-left">
-                        <label htmlFor="country" className="text-gray-700 font-medium mb-1 block">
+                        <label htmlFor="country" className="text-black font-normal text-5 leading-[27px] mb-2 block">
                             Country
                         </label>
                         <select
@@ -74,7 +77,7 @@ const ClarityRequestModal = ({ setClarityRequest }) => {
                             onBlur={formik.handleBlur}
                             className={`w-full bg-white text-black border px-3 py-2 rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none ${formik.touched.country && formik.errors.country
                                     ? "border-red-500"
-                                    : "border-gray-300"
+                                    : "border-[#80808080]"
                                 }`}
                         >
                             <option value="" disabled>
@@ -93,6 +96,9 @@ const ClarityRequestModal = ({ setClarityRequest }) => {
 
                     {/* Phone */}
                     <div>
+                        <label htmlFor="country" className="text-black font-normal text-5 leading-[27px] mb-2 block">
+                            Phone Number
+                        </label>
                         <input
                             type="tel"
                             name="phone"
@@ -112,7 +118,7 @@ const ClarityRequestModal = ({ setClarityRequest }) => {
 
                     {/* Preferred Time */}
                     <div className="text-left">
-                        <label htmlFor="time" className="text-gray-700 font-medium mb-1 block">
+                        <label htmlFor="time" className="text-black font-normal text-5 leading-[27px] mb-2 block">
                             Preferred Time
                         </label>
                         <select
@@ -120,7 +126,7 @@ const ClarityRequestModal = ({ setClarityRequest }) => {
                             value={formik.values.time}
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
-                            className={`w-full bg-white text-black border px-3 py-2 rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none ${formik.touched.time && formik.errors.time ? "border-red-500" : "border-gray-300"
+                            className={`w-full bg-white text-black border px-3 py-2 rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none ${formik.touched.time && formik.errors.time ? "border-red-500" : "border-[#80808080]"
                                 }`}
                         >
                             <option value="" disabled>Select a time slot</option>
