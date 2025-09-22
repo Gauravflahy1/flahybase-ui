@@ -116,7 +116,11 @@ export default function Signup() {
             });
         });
       }
-    });
+    }).catch(() => {
+      setIsLocationSupported(false)
+    }).finally(() => {
+      setIsLocationSupported(false)
+    })
   };
 
   const isNewUser = getCookieInClient("is_new_user") ?? false

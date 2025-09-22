@@ -56,7 +56,12 @@ export default function ProfileMenuLandingPage({ onLogout }) {
             })
         });
       }
-    });
+    }).catch(() => {
+      setModalState((prev) => ({ ...prev, restrictedOpen: true }));
+      handleCreateAccount();
+    }).finally(() => {
+      setLoading(false)
+    })
   };
 
   const handleCreateAccount = () => {
@@ -96,7 +101,7 @@ export default function ProfileMenuLandingPage({ onLogout }) {
 
   const handleLogin = () => {
     document.cookie = "is_new_user=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
-    router.replace(patientRoutes.login);
+    router.push(patientRoutes.login);
   }
 
   return (
