@@ -69,3 +69,9 @@ export const landingPageRoutes = {
   partnerReachOut: "/partner-lead-interest"
 }
   
+
+export const FlahyClarityRoutes = {
+  requestAppointment:"/api/request-appointment",
+  requestCallback:"/api/request-callback"
+}
+
