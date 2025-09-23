@@ -1,7 +1,13 @@
 'use client'
-import React from "react";
+import React, { useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import fetchWrapper from "@/api/fetchWrapper";
+import { FlahyClarityRoutes } from "@/api/apiRoutes";
+import { toast } from "react-toastify";
+import CircularProgressLoader from "@/ui/loaders/CircularProgress";
+
+const contactNumber = process.env.NEXT_PUBLIC_APP_OFFICE_NUMBER || 6284486429;
 
 const leftContents = [
   {
@@ -12,7 +18,7 @@ const leftContents = [
   {
     description: (
       <>
-        You can also call us at <span className="font-bold">+91 6284486429</span>
+        You can also call us at <span className="font-bold">+91 {contactNumber}</span>
         <br />
         Alternatively, you can also view tele-health providers here!
       </>
@@ -20,14 +26,15 @@ const leftContents = [
   },
 ];
 
-
 const RequestAppointment = () => {
+  const [isLoading, setIsLoading] = useState(false);
+
   // Validation schema with Yup
   const validationSchema = Yup.object({
-    fullName: Yup.string()
+    name: Yup.string()
       .required("Full Name is required")
       .min(3, "Full Name must be at least 3 characters"),
-    phoneNumber: Yup.string()
+    contact: Yup.string()
       .required("Phone Number is required")
       .matches(/^\+?\d{10,15}$/, "Phone Number is not valid"),
     email: Yup.string()
@@ -36,24 +43,44 @@ const RequestAppointment = () => {
     pincode: Yup.string()
       .required("Pincode is required")
       .matches(/^\d{6}$/, "Pincode must be exactly 6 digits"),
-    briefNote: Yup.string()
+    message: Yup.string()
       .max(500, "Brief Note cannot exceed 500 characters"),
   });
   const formik = useFormik({
     initialValues: {
-      fullName: "",
-      phoneNumber: "",
+      name: "",
+      contact: "",
       email: "",
       pincode: "",
-      briefNote: "",
+      message: "",
     },
     validationSchema,
     onSubmit: (values, { resetForm }) => {
-      alert(JSON.stringify(values, null, 2));
+      handleRequestAppointment(values);
       resetForm();
     },
   });
 
+  const handleRequestAppointment = async (values) => {
+    setIsLoading(true);
+    try {
+      const data = await fetchWrapper(FlahyClarityRoutes.requestAppointment, {
+        method: "POST",
+        body: JSON.stringify(values),
+      });
+  
+      if (data.status >= 400) {
+        toast.error(data.message || "An Error occurred!");
+      } else {
+        toast.success(data.message || "Request sent successfully!");
+      }
+    } catch (error) {
+      toast.error(error?.message || "An Error occurred!");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+  
   return (
     <div className="bg-[#E4F7F6] lg:py-[60px] py-[24px]">
       <div className="container mx-auto px-4 grid lg:grid-cols-2 lg:gap-[50px] sm:gap-[30px] gap-[24px] items-center">
@@ -87,36 +114,36 @@ const RequestAppointment = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 md:gap-4 gap-2">
               <div className="md:col-span-2">
                 <input
-                  name="fullName"
+                  name="name"
                   type="text"
                   placeholder="Full Name"
-                  className={`py-[14px] md:px-[23px] px-4 border rounded-[5px]  md:h-[50px] h-[40px] w-full ${formik.touched.fullName && formik.errors.fullName
+                  className={`py-[14px] md:px-[23px] px-4 border rounded-[5px]  md:h-[50px] h-[40px] w-full ${formik.touched.name && formik.errors.name
                       ? "border-red-500"
                       : "border-[#80808080]"
                     }`}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
-                  value={formik.values.fullName}
+                  value={formik.values.name}
                 />
-                {formik.touched.fullName && formik.errors.fullName && (
-                  <p className="text-red-500 text-sm md:col-span-2">{formik.errors.fullName}</p>
+                {formik.touched.name && formik.errors.name && (
+                  <p className="text-red-500 text-sm md:col-span-2">{formik.errors.name}</p>
                 )}
               </div>
               <div>
                 <input
-                  name="phoneNumber"
+                  name="contact"
                   type="text"
                   placeholder="Phone Number"
-                  className={`py-[14px] md:px-[23px] px-4 border rounded-[5px] md:h-[50px] h-[40px] w-full ${formik.touched.phoneNumber && formik.errors.phoneNumber
+                  className={`py-[14px] md:px-[23px] px-4 border rounded-[5px] md:h-[50px] h-[40px] w-full ${formik.touched.contact && formik.errors.contact
                       ? "border-red-500"
                       : "border-[#80808080]"
                     }`}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
-                  value={formik.values.phoneNumber}
+                  value={formik.values.contact}
                 />
-                {formik.touched.phoneNumber && formik.errors.phoneNumber && (
-                  <p className="text-red-500 text-sm">{formik.errors.phoneNumber}</p>
+                {formik.touched.contact && formik.errors.contact && (
+                  <p className="text-red-500 text-sm">{formik.errors.contact}</p>
                 )}
               </div>
               <div>
@@ -155,27 +182,28 @@ const RequestAppointment = () => {
               </div>
               <div>
                 <textarea
-                  name="briefNote"
+                  name="message"
                   placeholder="Brief Note"
-                  className={`py-[14px] md:px-[23px] px-4 border rounded-[5px] md:h-[50px] h-[40px] overflow-hidden w-full ${formik.touched.briefNote && formik.errors.briefNote
+                  className={`py-[14px] md:px-[23px] px-4 border rounded-[5px] md:h-[50px] h-[40px] overflow-hidden w-full ${formik.touched.message && formik.errors.message
                       ? "border-red-500"
                       : "border-[#80808080]"
                     }`}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
-                  value={formik.values.briefNote}
+                  value={formik.values.message}
                 ></textarea>
-                {formik.touched.briefNote && formik.errors.briefNote && (
-                  <p className="text-red-500 text-sm md:col-span-2">{formik.errors.briefNote}</p>
+                {formik.touched.message && formik.errors.message && (
+                  <p className="text-red-500 text-sm md:col-span-2">{formik.errors.message}</p>
                 )}
               </div>
             </div>
             <div className="md:mt-[30px] mt-4 text-center">
               <button
                 type="submit"
+                disabled={isLoading}
                 className="text-lg font-semibold bg-[#2BAEA6] text-white py-2 rounded-[8px] hover:bg-teal-700 transition md:w-[289px] w-full"
               >
-                Submit
+                 {isLoading ? <CircularProgressLoader /> : "Submit"}
               </button>
             </div>
           </form>
