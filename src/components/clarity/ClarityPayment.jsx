@@ -30,7 +30,6 @@ const cardsIcons = [
     { id: 7, src: "/clarity/bank.png", alt: "bank" },
 ];
 const ProductCard = ({ product }) => {
-    const [qty, setQty] = useState(1);
     const [clarityRequestModal, setClarityRequest] = useState(false);
 
     return (
@@ -81,8 +80,6 @@ const ProductCard = ({ product }) => {
                     </li>
                 ))}
             </ul>
-
-
 
             {/* Callback Button */}
             <div className="lg:pr-[30px]">

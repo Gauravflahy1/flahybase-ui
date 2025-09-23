@@ -1,29 +1,55 @@
-import React from "react";
-import { useFormik, Field, Form, ErrorMessage } from "formik";
+import React, { useState } from "react";
+import { useFormik } from "formik";
 import * as Yup from "yup";
 import { countryList, timeSlots } from "@/utils/contries";
+import fetchWrapper from "@/api/fetchWrapper";
+import { FlahyClarityRoutes } from "@/api/apiRoutes";
+import { toast } from "react-toastify";
+import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 
 const ClarityRequestModal = ({ setClarityRequest }) => {
+  const [isLoading, setIsLoading] = useState(false);
+
     const formik = useFormik({
         initialValues: {
             name: "",
             country: "",
-            phone: "",
-            time: "",
+            contact: "",
+            preferred_time: "",
         },
         validationSchema: Yup.object({
             name: Yup.string().required("Name is required"),
             country: Yup.string().required("Country is required"),
-            phone: Yup.string()
+            contact: Yup.string()
                 .required("Phone number is required")
-                .matches(/^[+\d]?(?:[\d-.\s()]*)$/, "Invalid phone number"),
-            time: Yup.string().required("Preferred time is required"),
+                .matches(/^[+\d]?(?:[\d-.\s()]*)$/, "Invalid contact number"),
+            preferred_time: Yup.string().required("Preferred time is required"),
         }),
         onSubmit: (values) => {
-            console.log("Form submitted:", values);
-            setClarityRequest(false);
+            handleRequestCallback(values);
         },
     });
+
+    const handleRequestCallback = async (values) => {
+        setIsLoading(true);
+        try {
+            const data = await fetchWrapper(FlahyClarityRoutes.requestCallback, {
+                method: "POST",
+                body: JSON.stringify(values),
+            });
+
+            if (data.status >= 400) {
+                toast.error(data.message);
+                return;
+            }
+            toast(data.message || "Request sent successfully!");
+            setClarityRequest(false);
+        } catch (error) {
+            toast.error(error || `${responseT("error.catchError")}`);
+        } finally {
+            setIsLoading(false);
+        }
+    }
 
     return (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
@@ -53,8 +79,8 @@ const ClarityRequestModal = ({ setClarityRequest }) => {
                             name="name"
                             placeholder="John Doe"
                             className={`w-full px-4 py-2 border rounded-[5px] h-[47px] outline-none focus:ring-2 focus:ring-teal-500 ${formik.touched.name && formik.errors.name
-                                    ? "border-red-500"
-                                    : "border-[#80808080]"
+                                ? "border-red-500"
+                                : "border-[#80808080]"
                                 }`}
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
@@ -76,8 +102,8 @@ const ClarityRequestModal = ({ setClarityRequest }) => {
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
                             className={`w-full bg-white text-black border px-3 py-2 rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none ${formik.touched.country && formik.errors.country
-                                    ? "border-red-500"
-                                    : "border-[#80808080]"
+                                ? "border-red-500"
+                                : "border-[#80808080]"
                                 }`}
                         >
                             <option value="" disabled>
@@ -101,43 +127,43 @@ const ClarityRequestModal = ({ setClarityRequest }) => {
                         </label>
                         <input
                             type="tel"
-                            name="phone"
+                            name="contact"
                             placeholder="+91 9876543210"
-                            className={`w-full px-4 py-2 border rounded-[5px] h-[47px] outline-none focus:ring-2 focus:ring-teal-500 ${formik.touched.phone && formik.errors.phone
-                                    ? "border-red-500"
-                                    : "border-[#80808080]"
+                            className={`w-full px-4 py-2 border rounded-[5px] h-[47px] outline-none focus:ring-2 focus:ring-teal-500 ${formik.touched.contact && formik.errors.contact
+                                ? "border-red-500"
+                                : "border-[#80808080]"
                                 }`}
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
-                            value={formik.values.phone}
+                            value={formik.values.contact}
                         />
-                        {formik.touched.phone && formik.errors.phone && (
-                            <p className="text-red-500 text-sm mt-1">{formik.errors.phone}</p>
+                        {formik.touched.contact && formik.errors.contact && (
+                            <p className="text-red-500 text-sm mt-1">{formik.errors.contact}</p>
                         )}
                     </div>
 
                     {/* Preferred Time */}
                     <div className="text-left">
-                        <label htmlFor="time" className="text-black font-normal text-5 leading-[27px] mb-2 block">
+                        <label htmlFor="preferred_time" className="text-black font-normal text-5 leading-[27px] mb-2 block">
                             Preferred Time
                         </label>
                         <select
-                            name="time"
-                            value={formik.values.time}
+                            name="preferred_time"
+                            value={formik.values.preferred_time}
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
-                            className={`w-full bg-white text-black border px-3 py-2 rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none ${formik.touched.time && formik.errors.time ? "border-red-500" : "border-[#80808080]"
+                            className={`w-full bg-white text-black border px-3 py-2 rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none ${formik.touched.preferred_time && formik.errors.preferred_time ? "border-red-500" : "border-[#80808080]"
                                 }`}
                         >
-                            <option value="" disabled>Select a time slot</option>
+                            <option value="" disabled>Select a preferred_time slot</option>
                             {timeSlots.map((slot, index) => (
                                 <option key={`slot-${index}`} value={slot}>
                                     {slot}
                                 </option>
                             ))}
                         </select>
-                        {formik.touched.time && formik.errors.time && (
-                            <p className="text-red-500 text-sm mt-1">{formik.errors.time}</p>
+                        {formik.touched.preferred_time && formik.errors.preferred_time && (
+                            <p className="text-red-500 text-sm mt-1">{formik.errors.preferred_time}</p>
                         )}
                     </div>
 
@@ -145,9 +171,10 @@ const ClarityRequestModal = ({ setClarityRequest }) => {
                     {/* Submit Button */}
                     <button
                         type="submit"
+                        disabled={isLoading}
                         className="w-full px-4 py-2 text-white font-semibold leading-none bg-[#2BAEA6] rounded-[5px] focus:ring-2 focus:ring-teal-500 outline-none h-[45px]"
                     >
-                        Request a Callback
+                         {isLoading ? <CircularProgressLoader /> : "Request a Callback"}
                     </button>
                 </form>
             </div>
