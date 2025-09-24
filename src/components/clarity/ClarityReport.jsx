@@ -21,7 +21,7 @@ const ClarityReport = () => {
         >
           {/* Image */}
           <div className="order-1 lg:order-1 bg-white rounded-[30px] border-2 border-[#8080804D] shadow-[0px_2px_6px_0px_#0000002E] flex justify-center items-center py-[15px] px-[30px] relative">
-            <Image src={"/clarity/metabolic-img.png"} width={407} height={368} />
+            <Image src={"/clarity/metabolic-img.png"} width={407} height={368} alt="flahy-metabolic" />
           </div>
           {/* Text */}
           <div className="order-2 lg:order-2 lg:px-0 sm:px-[80px] px-[50px]">
