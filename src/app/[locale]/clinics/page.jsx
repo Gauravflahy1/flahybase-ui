@@ -5,7 +5,6 @@ import Layout from "@/components/flahybase/Layout";
 const Clinics = () => (
 
     <Layout >
-      
       <div className="bg-white">
         <div className="bg-white w-full flex flex-col flex-grow justify-center items-center">
           <h1 className="font-ltc-bodoni-175 text-5xl pt-20 text-black text-center">
@@ -63,9 +62,6 @@ const Clinics = () => (
           </div>
         </div>
       </div>
-      <Footer className="p-0 bg-white">
-        <AppFooter />
-      </Footer>
     </Layout>
 );
 
