@@ -13,27 +13,39 @@ import Image from 'next/image'
 import ProductList from '@/components/clarity/ClarityPayment'
 import ClarityTestProcessMobile from '@/components/clarity/ClarityTestProcessMobile'
 import { useTranslations } from 'next-intl'
-import { footerItems } from '../landing-page-tab-section/data'
 
 const FlahyClatrityPage = () => {
   const t = useTranslations("landingPage");
+  const flahyClarityProductDetails =
+  {
+    id: 1,
+    title: "FlahyClarity",
+    subtitle: "For Precision Care in Mental Health",
+    priceINR: "18,000",
+    priceUSD: "210",
+    shipping: "Free India Shipping",
+    features: [
+      "Personalized Medication Recommendations & Your Personal AI.",
+      "Save Significant Time & Money by Skipping Hit-&-Trial.",
+      "Avoid Side Effects with Optimal Medication & Dosage.",
+    ],
+  }
+    ;
 
-  const footerItem = footerItems(t)
   return (
     <>
-      
       <div className=" lg:bg-[url('/clarity/hero-banner.png')] bg-[#FEFAE5] bg-no-repeat bg-cover bg-center lg:py-[60px] py-[30px] ">
         <div className='container flex lg:flex-row flex-col lg:gap-[100px] gap-[34px] items-center justify-between'>
           <div className='flex items-center lg:flex-row flex-col-reverse gap-[30px] lg:w-[59%] w-full'>
             <div className='flex lg:flex-col flex-row gap-[22px] '>
-              <Image src={"/clarity/clarity-banner-1.png"} width={100} height={100} quality={100}  alt="flahy-clarity" />
+              <Image src={"/clarity/clarity-banner-1.png"} width={100} height={100} quality={100} alt="flahy-clarity" />
               <Image src={"/clarity/clarity-banner-2.png"} width={100} height={100} quality={100} alt="flahy-clarity" />
               <Image src={"/clarity/clarity-banner-3.png"} width={100} height={100} quality={100} alt="flahy-clarity" />
             </div>
             <Image src={"/clarity/clarity-banner-img.webp"} width={515.8} height={500.45} alt='flahy-clarity' quality={100} />
           </div>
           <div className='lg:w-[40%] w-full'>
-            <ProductList />
+            <ProductList product={flahyClarityProductDetails} />
           </div>
         </div>
       </div>

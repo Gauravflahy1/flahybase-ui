@@ -4,22 +4,6 @@ import Image from "next/image";
 import React, { useState } from "react";
 import ClarityRequestModal from "./ClarityRequestModal";
 
-const products = [
-    {
-        id: 1,
-        title: "FlahyClarity",
-        subtitle: "For Precision Care in Mental Health",
-        priceINR: "18,000",
-        priceUSD: "210",
-        shipping: "Free India Shipping",
-        features: [
-            "Personalized Medication Recommendations & Your Personal AI.",
-            "Save Significant Time & Money by Skipping Hit-&-Trial.",
-            "Avoid Side Effects with Optimal Medication & Dosage.",
-        ],
-    },
-    // you can add more objects here for loop rendering
-];
 const cardsIcons = [
     { id: 1, src: "/clarity/visa-logo.png", alt: "visa" },
     { id: 2, src: "/clarity/Mastercard.png", alt: "Mastercard" },
@@ -94,12 +78,10 @@ const ProductCard = ({ product }) => {
     );
 };
 
-const ProductList = () => {
+const ProductList = ({product}) => {
     return (
-        <div className="">
-            {products.map((product) => (
+        <div className="">       
                 <ProductCard key={product.id} product={product} />
-            ))}
         </div>
     );
 };

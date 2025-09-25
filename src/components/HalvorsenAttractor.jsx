@@ -1,16 +1,13 @@
+'use client';
 import React, { memo, useEffect, useState } from 'react';
-import { ReactP5Wrapper } from 'react-p5-wrapper';
 import p5 from 'p5';
 import { useDeviceType } from '../hooks/useDeviceType';
-
+import ReactP5Wrapper from './P5Wrapper';
 const HalvorsenAttractorComponent = () => {
     const [isSmallDevice, isMediumDevice, isLargeDevice] = useDeviceType();
 
     const [isClient, setIsClient] = useState(false);
 
-    useEffect(() => {
-        setIsClient(true);
-    },[])
 
     useEffect(() => {
         if (typeof window !== 'undefined') {
@@ -18,6 +15,7 @@ const HalvorsenAttractorComponent = () => {
             // Import p5.easycam dynamically after p5 is set
             import('p5.easycam')
                 .then(() => {
+                    setIsClient(true);
                     console.log('EasyCam loaded successfully');
                 })
                 .catch(err => console.error('Error loading EasyCam:', err));

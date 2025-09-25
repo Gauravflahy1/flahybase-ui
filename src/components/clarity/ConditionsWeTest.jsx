@@ -3,7 +3,6 @@ import React from "react";
 import DepressionIcon from "./icons/DepressionIcon";
 import AnxietyIcon from "./icons/AnxietyIcon";
 import ADHDIcon from "./icons/ADHDIcon";
-import OCDIcon from "./icons/OCDIcon";
 import SubstanceIcon from "./icons/SubstanceIcon";
 import InsomniaIcon from "./icons/InsomniaIcon";
 import EatingDisorderIcon from "./icons/EatingDisorderIcon";
@@ -74,7 +73,6 @@ const conditions = [
     icon: <HallucinationIcon />,
   },
 ];
-
 
 const ConditionTest = () => {
   return (

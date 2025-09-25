@@ -21,8 +21,8 @@ const NavigationBar = () => {
 
   const menuItems = [
     { label: "Home", route: `/${locale}` },
-    { label: "Base", route: `/${locale}/base` },
-    { label: "Diagnostics", route: `/${locale}/oncology`, external: true },
+    { label: "Therapeutics", route: `/${locale}/base` },
+    { label: "Precision-Care", route: `/${locale}/oncology`, external: true },
     { label: "Team", route: `/${locale}/about` },
     { label: "Contact Us", route: `/${locale}/contactus` },
   ];
