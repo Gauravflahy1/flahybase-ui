@@ -1,16 +1,12 @@
-'use client';
+
 import React from "react";
-import NavigationBar from "@/components/mainNavigationBar";
-import { Layout } from "antd";
 import AppFooter from "@/components/Footer";
-const { Header, Content, Footer } = Layout;
+import Layout from "@/components/flahybase/Layout";
 const Clinics = () => (
 
-    <Layout className="flex flex-col font-futura min-h-screen bg-white">
-      <Header className="flex w-full p-0 bg-white">
-        <NavigationBar />
-      </Header>
-      <Content className="bg-white">
+    <Layout >
+      
+      <div className="bg-white">
         <div className="bg-white w-full flex flex-col flex-grow justify-center items-center">
           <h1 className="font-ltc-bodoni-175 text-5xl pt-20 text-black text-center">
             Relevant Research
@@ -66,7 +62,7 @@ const Clinics = () => (
             </div>
           </div>
         </div>
-      </Content>
+      </div>
       <Footer className="p-0 bg-white">
         <AppFooter />
       </Footer>
