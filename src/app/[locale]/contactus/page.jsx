@@ -1,3 +1,4 @@
+'use client';
 import React from "react";
 import { Layout } from "antd";
 import NavigationBar from "@/components/mainNavigationBar";
@@ -10,7 +11,7 @@ const ContactUs = () => (
       <Header className="flex w-full p-0 bg-white">
         <NavigationBar />
       </Header>
-      <Content className="bg-white ">
+      <Content className="bg-white border-b">
         <div className="bg-white w-full flex flex-col flex-grow justify-center items-center">
           <h1 className="font-proxima-nova text-5xl pt-20 text-black">
             Contact Us
