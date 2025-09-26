@@ -7,11 +7,11 @@ import Digitize from "@public/clarity/0003.gif"
 import Personalized from "@public/clarity/0005.gif"
 
 const steps = [
-    { id: 1, text: "Receive & Use Your Kit", desc: "Your kit arrives with clear instructions. Collect your sample at home, place it in the prepaid box, and schedule a pickup at your convenience.", img: RecieveKit },
-    { id: 2, text: "Schedule Pickup, Using Return Label", desc: "Easily schedule a pickup using the included prepaid return label. No hassle, no stress.", img: Schedule },
-    { id: 3, text: "Digitize Your Biology", desc: "We digitize your biology using advanced lab technology to ensure accuracy.", img: Digitize },
-    { id: 4, text: "We Analyze Your Biology", desc: "Our team of experts carefully analyzes your biology to extract meaningful insights.", img: "/videos/flahy-step3.mp4" },
-    { id: 5, text: "Get Your Personalized Report", desc: "You receive a clear, actionable personalized report tailored to your health journey.", img: Personalized },
+    { id: 1, text: "Receive & Use Your Kit", desc: "Your non-invasive at-home sample collection kit arrives with clear instructions.", img: RecieveKit },
+    { id: 2, text: "Schedule Pickup", desc: "Log in to your Flahy account to schedule pick-up at a convenient time.", img: Schedule },
+    { id: 3, text: "Your Biology Is Digitized", desc: "We digitize your genetic code so our software can process it.", img: Digitize },
+    { id: 4, text: "Your Biology Is Analyzed", desc: "Our software analyzes your genetic code and generates a personalized report.", img: "/videos/flahy-step3.mp4" },
+    { id: 5, text: "Get Your Personalized Report & AI ", desc: "You are notified when your report and AI are ready for you in your Flahy account.", img: Personalized },
 ];
 
 const ClarityTestProcessMobile = () => {

@@ -1,6 +1,5 @@
 "use client";
-import React from "react";
-import { useSyncExternalStore } from "use-sync-external-store/shim";
+import React, { useSyncExternalStore } from "react";
 
 export function useMediaQuery(query) {
   const subscribe = React.useCallback(
