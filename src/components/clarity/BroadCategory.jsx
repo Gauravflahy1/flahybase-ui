@@ -31,7 +31,7 @@ const categories = [
   },
   {
     title: "ADHD Stimulants & Non Stimulants",
-    groups: [{ drugs: ["Atomoxetine", "Modafinil Viloxazine", "Guanfacine"] }],
+    groups: [{ drugs: ["Atomoxetine", "Modafinil", "Guanfacine"] }],
   },
   {
     title: "Mood Disorders",
