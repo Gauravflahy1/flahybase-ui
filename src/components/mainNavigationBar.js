@@ -96,7 +96,7 @@ const NavigationBar = () => {
                   </Button>
                 </DropdownTrigger>
 
-                <DropdownMenu aria-label="Precision Care menu">
+                <DropdownMenu style={{background: "#fff", boxShadow: "0px 4px 4px rgba(0, 0, 0, 0.25)", border:"1px solid #2caea6"}} aria-label="Precision Care menu">
                   {items.map((sub) => (
                     <DropdownItem key={sub.route}>
                       {/* use a plain anchor so the click navigates; Next's Link can be used too */}
