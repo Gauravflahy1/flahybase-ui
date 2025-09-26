@@ -32,7 +32,7 @@ const NavigationBar = () => {
       label: "Precision-Care",
       isDropdown: true,
       items: [
-        { label: "FlahyRecovery", route: `/${locale}/flahyrecovery` },
+        { label: "FlahyRecovery", route: `/${locale}/oncology` },
         { label: "FlahyClarity", route: `/${locale}/flahyclarity` },
         { label: "FlahyNeuro", route: `/${locale}/flahyneuro` },
       ],
