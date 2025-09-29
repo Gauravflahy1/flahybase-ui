@@ -5,8 +5,8 @@ import { Card, Typography, Row, Col, Divider } from 'antd';
 const { Title, Text } = Typography;
 
 const OrderSummary = ({
+  product,
   totalAmount,
-  itemName = 'FlahyClarity',
   planName = 'Standard',
 }) => {
   const subtotal = +(totalAmount / 1.18).toFixed(2);
@@ -35,12 +35,12 @@ const OrderSummary = ({
         <Col span={20}>
           <Row justify="space-between">
             <Col>
-              <Text strong>{itemName}</Text>
+              <Text strong>{product?.name}</Text>
               <br />
               <Text type="secondary">{planName}</Text>
             </Col>
             <Col style={{ textAlign: 'right' }}>
-              <Text strong>INR {totalAmount.toLocaleString()}</Text>
+              <Text strong>INR {totalAmount?.toLocaleString()}</Text>
               <br />
             </Col>
           </Row>
@@ -62,7 +62,7 @@ const OrderSummary = ({
 
       <Row justify="space-between">
         <Title level={5}>Total</Title>
-        <Title level={5}>INR {totalAmount.toLocaleString()}</Title>
+        <Title level={5}>INR {totalAmount?.toLocaleString()}</Title>
       </Row>
     </Card>
   );

@@ -21,10 +21,6 @@ const FlahyClatrityPage = () => {
   const [popupImage, setPopupImage] = useState(null);
 
   const flahyClarityProductDetails = {
-    id: 1,
-    title: "FlahyClarity",
-    subtitle: "For Precision Care in Mental Health",
-    priceINR: "18,000",
     shipping: "Free India Shipping",
     features: [
       "Personalized Medication Recommendations & Your Personal AI.",

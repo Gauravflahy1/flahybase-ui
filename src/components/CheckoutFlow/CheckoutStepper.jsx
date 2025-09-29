@@ -7,6 +7,8 @@ import AccountDetails from './AccountDetails';
 import DeliveryAddress from './DeliveryAddress';
 import ShippingMethod from './ShippingMethod';
 import { useEffect } from 'react';
+import fetchWrapper from '@/api/fetchWrapper';
+import { initiateRazorpayPayment } from '@/api/fetchProductDetails';
 
 const { Step } = Steps;
 const { Option } = Select;
@@ -35,7 +37,7 @@ const accountValidation = Yup.object({
   email: Yup.string()
     .email('Please enter a valid email address')
     .required('Email is required'),
-    date_of_birth: Yup.date()
+  date_of_birth: Yup.date()
     .required('Date of Birth is required')
     .max(new Date(), 'Date of Birth cannot be in the future'),
 });
@@ -72,8 +74,8 @@ const initialValues = {
   pincode: '',
 };
 
-const StepperPage = () => {
-  
+const StepperPage = ({ product }) => {
+
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
@@ -96,7 +98,26 @@ const StepperPage = () => {
   const prev = () => setCurrent(current - 1);
 
   const submitForm = async (values) => {
-    console.log('Final Form Values:', values);
+    try {
+      const payload = {
+        ...values,
+        product_name: product?.slug,
+      }
+      const response = await fetchWrapper('/create-order', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      });
+
+      const data = await response;
+
+      initiateRazorpayPayment(data, payload, product?.amount, product?.slug);
+    }
+    catch (error) {
+      console.log(error);
+    }
+    finally {
+      console.log('first')
+    }
   };
 
   const CurrentStepComponent = steps[current].component;

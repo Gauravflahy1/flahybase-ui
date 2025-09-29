@@ -1,10 +1,11 @@
 "use client";
 import Modal from "@/ui/modals/Modal";
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import ClarityRequestModal from "./ClarityRequestModal";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { fetchProductDetails } from "@/api/fetchProductDetails";
 
 const cardsIcons = [
     { id: 1, src: "/clarity/visa-logo.png", alt: "visa" },
@@ -19,17 +20,26 @@ const cardsIcons = [
 const ProductCard = ({ product }) => {
     const [clarityRequestModal, setClarityRequest] = useState(false);
     const pathname = usePathname();
+    const [productDetails, setProduct] = useState(null);
+
+    useEffect(() => {
+        fetchProductDetails({
+            setProduct,
+        });
+    }, []);
 
     return (
         <div className="max-w-full">
             <h2 className="lg:text-[40px] text-[30px] lg:leading-[38px] lg:mb-[10px] font-bold text-blck">
-                {product.title}
+                {productDetails?.name}
             </h2>
             <p className="lg:text-[25px] font-medium leading-[30px] text-black lg:mb-[13px]">
-                {product.subtitle}
+                {productDetails?.description}
             </p>
             <p className="lg:text-[25px] leading-[38px] font-bold">
-                INR {product.priceINR}{" "}
+                INR  {" "}
+                {((productDetails?.amount/100) / 1.18).toFixed(2)}
+              
             </p>
             <p className="text-[20px] leading-[30px] font-medium text-black">
                 Free India Shipping
