@@ -1,5 +1,5 @@
 import React from 'react'
-import LandingPage from '../landingPage'
+import '../../landingPage.css'
 import ConditionTest from '@/components/clarity/ConditionsWeTest'
 import AccelerateRecovery from '@/components/clarity/AccelerateRecovery'
 import GeneticsAi from '@/components/clarity/GeneticsAi'

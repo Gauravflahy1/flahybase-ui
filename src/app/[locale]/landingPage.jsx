@@ -1,6 +1,6 @@
 "use client"
-import React, { useEffect, useRef, useState } from 'react'; // <-- Make sure to import useState here
-import "./landingPage.css";
+import React, { useEffect, useRef, useState } from 'react'; 
+import '../landingPage.css'
 import HomeEffect from './HomeEffect';
 import { handleLogout } from "@/utils/functions/helperFunctions";
 import ProfileMenuLandingPage from "./ProfileMenuLandingPage";
