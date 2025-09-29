@@ -4,7 +4,7 @@ import Image from "next/image";
 import React, { useState } from "react";
 import ClarityRequestModal from "./ClarityRequestModal";
 import Link from "next/link";
-import { usePathname } from "next/navigation"; 
+import { usePathname } from "next/navigation";
 
 const cardsIcons = [
     { id: 1, src: "/clarity/visa-logo.png", alt: "visa" },
@@ -37,7 +37,7 @@ const ProductCard = ({ product }) => {
 
             {/* Quantity + Order button */}
             <div className="flex items-center gap-3 mt-5">
-            <Link
+                <Link
                     href={`${pathname}/checkout`}
                     className="bg-[#2BAEA6] h-[45px] text-white font-semibold lg:text-lg px-4 py-2 rounded-[8px] md:w-[50%] w-full text-center"
                 >
