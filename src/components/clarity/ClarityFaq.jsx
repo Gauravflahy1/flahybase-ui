@@ -6,8 +6,25 @@ import PlusIcon from "./icons/PlusIcon";
 const faqData = [
   {
     question: "How long does it take for my reports to come?",
-    answer:
-      "The report will take about 3 weeks to come. You will receive a message that your report is ready to be viewed. In case there is any delay, you can email contact@flahyhealth.com at any time or call at +91 6284486429 "
+    answer: (
+      <>
+        The report will take about 3 weeks to come. You will receive a message that your report is ready to be viewed. 
+        In case there is any delay, you can email{" "}
+        <a
+          href="mailto:contact@flahyhealth.com"
+          className="font-semibold hover:underline"
+        >
+          contact@flahyhealth.com
+        </a>{" "}
+        at any time or call at{" "}
+        <a
+          href="tel:+916284486429"
+          className="font-semibold hover:underline"
+        >
+          +91&nbsp;6284486429
+        </a>.
+      </>
+    ),
   },
   {
     question: "How is this test different from a regular mental health assessment?",
@@ -25,6 +42,7 @@ const faqData = [
       "In that case, your clinician can use the report to make the relevant changes, for safer and better treatment."
   }
 ];
+
 
 const ClarityFaq = () => {
   // Open first FAQ by default
@@ -58,9 +76,9 @@ const ClarityFaq = () => {
                   {item.question}
                 </h3>
                 {isOpen ? (
-                  <MinusIcon className="w-5 h-5" />
+                  <MinusIcon className="w-5 h-5 " />
                 ) : (
-                  <PlusIcon className="w-5 h-5" />
+                  <PlusIcon className="w-5 h-5 " />
                 )}
               </div>
 
