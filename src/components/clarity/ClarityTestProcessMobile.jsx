@@ -69,7 +69,7 @@ const ClarityTestProcessMobile = () => {
                                 }
                             >
                                 <div
-                                    className={`flex items-center justify-center ml-[-40px] w-[35px] h-[35px] rounded-full text-white text-[20px] font-bold
+                                    className={`flex items-center justify-center ml-[-40px] w-[35px] h-[35px] shrink-0 rounded-full text-white text-[20px] font-bold
                     ${activeStep === step.id ? "bg-[#2BAEA6]" : "bg-[#8BD2CA]"}`}
                                 >
                                     {step.id}

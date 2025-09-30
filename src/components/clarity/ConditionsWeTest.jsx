@@ -86,7 +86,7 @@ const ConditionTest = () => {
           {conditions.map((item, index) => (
             <div
               key={index}
-              className="bg-white rounded-[10px] text-center border-[0.5px] md:py-[24px] py-4 border-[#80808080] sm:mt-[70px] mt-[60px]"
+              className="bg-white rounded-[10px] text-center sm:border-[0.5px] border md:py-[24px] py-4 border-[#80808080] sm:mt-[70px] mt-[60px]"
             >
               <div className="flex justify-center items-center sm:w-[152px] sm:h-[152px] w-[107px] h-[107px] rounded-full bg-[#FFFADE] mx-auto md:mt-[-80px] mt-[-70px] shadow-[0px_4px_10px_0px_#00000014] condition-icon">{item.icon}</div>
               <h3 className="font-semibold md:text-lg text-[15px] md:mb-[10px] mb-1 md:mt-[16px] mt-[10px] px-[7px]">{item.title}</h3>

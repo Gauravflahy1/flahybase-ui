@@ -50,7 +50,7 @@ const BroadCategory = () => {
   return (
     <div className="bg-[#fff] lg:py-[70px] py-[30px]">
       <div className="container mx-auto px-4 text-center">
-        <h2 className="lg:text-[36px] text-[26px] lg:leading-[43px] leading-[30px] font-bold md:px-0 px-[57px]">
+        <h2 className="lg:text-[36px] text-[26px] lg:leading-[43px] leading-[30px] font-bold sm:px-0 px-[40px]">
           Broad Categories of Drugs
         </h2>
         <h4 className="lg:text-[25px] text-lg lg:leading-[43px] leading-[30px] font-medium my-2">
@@ -89,7 +89,7 @@ const BroadCategory = () => {
         </div>
 
         {/* Right Column: Other Categories stacked vertically */}
-        <div className="lg:col-span-1 flex flex-col md:gap-[50px] gap-[50px]">
+        <div className="lg:col-span-1 flex flex-col md:gap-[50px] gap-[40px]">
           {otherCategories.map((cat, i) => (
             <div
               key={i}
