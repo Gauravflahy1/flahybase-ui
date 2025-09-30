@@ -1,5 +1,6 @@
 import { paymentSlugs } from "@/utils/constants";
 import fetchWrapper from "./fetchWrapper";
+import { paymentRoutes } from "@/utils/routes";
 
 export const fetchProductDetails = async ({ setProduct }) => {
     const matchedEntry = Object.values(paymentSlugs).find(entry =>
@@ -26,10 +27,7 @@ export const fetchProductDetails = async ({ setProduct }) => {
     }
 };
 
-export const initiateRazorpayPayment = async (product, userData, amount, name ) => {
-
-
-
+export const initiateRazorpayPayment = async (product, userData, amount, name) => {
     const loadRazorpayScript = () => {
         return new Promise((resolve) => {
             const script = document.createElement("script");
@@ -48,20 +46,24 @@ export const initiateRazorpayPayment = async (product, userData, amount, name ) 
 
     try {
         const options = {
-            key: process.env.NEXT_PUBLIC_RAZORPAY_KEY, 
+            key: process.env.NEXT_PUBLIC_RAZORPAY_KEY,
             amount,
             currency: "INR",
             name: name || "Flahy",
             description: "Transaction for flahy",
             order_id: product.id,
             handler: async function (response) {
-                const verifyRes = await fetchWrapper('/verify-payment', {
+                const verifyRes = await fetchWrapper(paymentRoutes.verifyPayment, {
                     method: 'POST',
                     body: JSON.stringify(response),
-                  });
+                });
                 const result = await verifyRes;
-
-                console.log('result', result)
+                if (result) {
+                const matchedEntry = Object.values(paymentSlugs).find(entry =>
+                    window.location.pathname.includes(entry.slug)
+                );
+                    window.location.href = `/en/${matchedEntry.slug}`;
+                }
             },
             prefill: {
                 name: userData?.first_name + " " + userData?.last_name,

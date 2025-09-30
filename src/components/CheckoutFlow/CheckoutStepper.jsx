@@ -9,22 +9,10 @@ import ShippingMethod from './ShippingMethod';
 import { useEffect } from 'react';
 import fetchWrapper from '@/api/fetchWrapper';
 import { initiateRazorpayPayment } from '@/api/fetchProductDetails';
+import { paymentRoutes } from '@/utils/routes';
 
 const { Step } = Steps;
 const { Option } = Select;
-export const countries = [
-  { label: "Select", value: "" },
-  { label: "India", value: "INDIA" },
-  { label: "United States", value: "USA" },
-  { label: "Canada", value: "CANADA" },
-];
-
-export const states = [
-  { label: "Select", value: "" },
-  { label: "India", value: "INDIA" },
-  { label: "United States", value: "USA" },
-  { label: "Canada", value: "CANADA" },
-];
 
 // ---------- Validation Schemas ---------- //
 const accountValidation = Yup.object({
@@ -77,12 +65,12 @@ const initialValues = {
 const StepperPage = ({ product }) => {
 
   const [isClient, setIsClient] = useState(false);
+  const [current, setCurrent] = useState(0);
+  const [loader, setLoader] = useState(false);
 
   useEffect(() => {
     setIsClient(true)
   }, [])
-
-  const [current, setCurrent] = useState(0);
 
   const next = async (values, actions) => {
     try {
@@ -98,25 +86,30 @@ const StepperPage = ({ product }) => {
   const prev = () => setCurrent(current - 1);
 
   const submitForm = async (values) => {
+    setLoader(true)
     try {
       const payload = {
         ...values,
         product_name: product?.slug,
       }
-      const response = await fetchWrapper('/create-order', {
+      const response = await fetchWrapper(paymentRoutes.createOrder, {
         method: 'POST',
         body: JSON.stringify(payload),
       });
-
+      
+      if(response.errors) {
+        toast.error(response.errors[0]?.message || 'Something went wrong');
+        return;
+      }
       const data = await response;
 
       initiateRazorpayPayment(data, payload, product?.amount, product?.slug);
     }
     catch (error) {
-      console.log(error);
+      console.error(error);
     }
     finally {
-      console.log('first')
+      setLoader(false)
     }
   };
 
@@ -148,7 +141,6 @@ const StepperPage = ({ product }) => {
         {(formik) => (
           <Form>
             <CurrentStepComponent formik={formik} />
-
             <div style={{ marginTop: 24 }}>
               {current > 0 && (
                 <Button onClick={prev} style={{ marginRight: 8 }}>
@@ -156,7 +148,7 @@ const StepperPage = ({ product }) => {
                 </Button>
               )}
               <Button type="primary" htmlType="submit">
-                {current === steps.length - 1 ? 'Submit' : 'Next'}
+                {current === steps.length - 1 ? 'Order Now' : 'Next'}
               </Button>
             </div>
           </Form>

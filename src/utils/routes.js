@@ -39,5 +39,10 @@ export const publicRoutes = {
   sitemap: "/sitemap",
 };
 
+export const paymentRoutes ={
+  verifyPayment: "/verify-payment",
+  createOrder : "/create-order"
+}
+
 
 export const currentYear = new Date().getFullYear();

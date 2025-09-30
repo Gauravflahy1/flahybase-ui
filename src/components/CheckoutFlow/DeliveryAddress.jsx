@@ -1,20 +1,7 @@
 'use client';
 import React from 'react';
 import { Input, Select } from 'antd';
-
-export const countries = [
-    { label: "Select", value: "" },
-    { label: "India", value: "INDIA" },
-    { label: "United States", value: "USA" },
-    { label: "Canada", value: "CANADA" },
-  ];
-  //TODO
-  export const states = [
-    { label: "Select", value: "" },
-    { label: "India", value: "INDIA" },
-    { label: "United States", value: "USA" },
-    { label: "Canada", value: "CANADA" },
-  ];
+import { paymentCountries } from '@/utils/constants';
 
 const { Option } = Select;
 
@@ -54,7 +41,7 @@ const DeliveryAddress = ({ formik }) => (
       value={formik.values.country}
       style={{ width: '100%', marginBottom: 16 }}
     >
-      {countries.map(country => (
+      {paymentCountries.map(country => (
         <Option key={country.value} value={country.value}>
           {country.label}
         </Option>
@@ -63,21 +50,15 @@ const DeliveryAddress = ({ formik }) => (
     {formik.touched.country && formik.errors.country && (
       <div style={{ color: 'red' }}>{formik.errors.country}</div>
     )}
-
-    <Select
+    
+    <Input
       placeholder="State"
       name="state"
-      onChange={value => formik.setFieldValue('state', value)}
+      onChange={formik.handleChange}
       onBlur={formik.handleBlur}
       value={formik.values.state}
-      style={{ width: '100%', marginBottom: 16 }}
-    >
-      {states.map(state => (
-        <Option key={state.value} value={state.value}>
-          {state.label}
-        </Option>
-      ))}
-    </Select>
+      style={{ marginBottom: 16 }}
+    />
     {formik.touched.state && formik.errors.state && (
       <div style={{ color: 'red' }}>{formik.errors.state}</div>
     )}
