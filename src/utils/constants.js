@@ -189,3 +189,16 @@ export const handleInputChange = (e, maxLength, regex = null) => {
   }
   e.target.value = value;
 };
+
+export const paymentSlugs = {
+  recovery: { name: "Flahy Recovery", slug: "oncology" },
+  clarity: { name: "Flahy Clarity", slug: "flahyclarity" },
+  neuro: { name: "Flahy Neuro", slug: "flahyneuro" },
+}
+
+export const paymentCountries = [
+  { label: "Select Country", value: "" },
+  { label: "India", value: "INDIA" },
+  { label: "United States", value: "USA" },
+  { label: "Canada", value: "CANADA" },
+];

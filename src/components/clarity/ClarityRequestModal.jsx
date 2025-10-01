@@ -6,6 +6,7 @@ import fetchWrapper from "@/api/fetchWrapper";
 import { FlahyClarityRoutes } from "@/api/apiRoutes";
 import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
+import { isValidNumber } from "@/utils/regex";
 
 const ClarityRequestModal = ({ setClarityRequest }) => {
   const [isLoading, setIsLoading] = useState(false);
@@ -128,11 +129,16 @@ const ClarityRequestModal = ({ setClarityRequest }) => {
                         <input
                             type="tel"
                             name="contact"
-                            placeholder="+91 9876543210"
+                            placeholder="9876543210"
                             className={`w-full px-4 py-2 border rounded-[5px] h-[47px] outline-none focus:ring-2 focus:ring-teal-500 ${formik.touched.contact && formik.errors.contact
                                 ? "border-red-500"
                                 : "border-[#80808080]"
                                 }`}
+                                onInput={(e) => {
+                                    e.target.value = e.target.value
+                                      .replace(isValidNumber, "")
+                                      .slice(0, 10);
+                                  }}
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
                             value={formik.values.contact}
@@ -155,7 +161,7 @@ const ClarityRequestModal = ({ setClarityRequest }) => {
                             className={`w-full bg-white text-black border px-3 py-2 rounded-md focus:ring-2 focus:ring-teal-600 focus:outline-none ${formik.touched.preferred_time && formik.errors.preferred_time ? "border-red-500" : "border-[#80808080]"
                                 }`}
                         >
-                            <option value="" disabled>Select a preferred_time slot</option>
+                            <option value="" disabled>Select a preferred time slot</option>
                             {timeSlots.map((slot, index) => (
                                 <option key={`slot-${index}`} value={slot}>
                                     {slot}

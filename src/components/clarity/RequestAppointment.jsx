@@ -6,6 +6,7 @@ import fetchWrapper from "@/api/fetchWrapper";
 import { FlahyClarityRoutes } from "@/api/apiRoutes";
 import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
+import { isValidNumber } from "@/utils/regex";
 
 const contactNumber = process.env.NEXT_PUBLIC_APP_OFFICE_NUMBER || 6284486429;
 
@@ -68,7 +69,7 @@ const RequestAppointment = () => {
         method: "POST",
         body: JSON.stringify(values),
       });
-  
+
       if (data.status >= 400) {
         toast.error(data.message || "An Error occurred!");
       } else {
@@ -80,7 +81,7 @@ const RequestAppointment = () => {
       setIsLoading(false);
     }
   };
-  
+
   return (
     <div className="bg-[#E4F7F6] lg:py-[60px] py-[24px]">
       <div className="container mx-auto px-4 grid lg:grid-cols-2 lg:gap-[50px] sm:gap-[30px] gap-[24px] items-center">
@@ -118,8 +119,8 @@ const RequestAppointment = () => {
                   type="text"
                   placeholder="Full Name"
                   className={`py-[14px] md:px-[23px] px-4 border rounded-[5px]  md:h-[50px] h-[40px] w-full ${formik.touched.name && formik.errors.name
-                      ? "border-red-500"
-                      : "border-[#80808080]"
+                    ? "border-red-500"
+                    : "border-[#80808080]"
                     }`}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
@@ -135,9 +136,14 @@ const RequestAppointment = () => {
                   type="text"
                   placeholder="Phone Number"
                   className={`py-[14px] md:px-[23px] px-4 border rounded-[5px] md:h-[50px] h-[40px] w-full ${formik.touched.contact && formik.errors.contact
-                      ? "border-red-500"
-                      : "border-[#80808080]"
+                    ? "border-red-500"
+                    : "border-[#80808080]"
                     }`}
+                  onInput={(e) => {
+                    e.target.value = e.target.value
+                      .replace(isValidNumber, "")
+                      .slice(0, 10);
+                  }}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.contact}
@@ -152,8 +158,8 @@ const RequestAppointment = () => {
                   type="email"
                   placeholder="Email Address"
                   className={`py-[14px] md:px-[23px] px-4 border rounded-[5px] md:h-[50px] h-[40px] w-full ${formik.touched.email && formik.errors.email
-                      ? "border-red-500"
-                      : "border-[#80808080]"
+                    ? "border-red-500"
+                    : "border-[#80808080]"
                     }`}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
@@ -169,9 +175,14 @@ const RequestAppointment = () => {
                   type="text"
                   placeholder="Pincode"
                   className={`py-[14px] md:px-[23px] px-4 border rounded-[5px] md:h-[50px] h-[40px] w-full ${formik.touched.pincode && formik.errors.pincode
-                      ? "border-red-500"
-                      : "border-[#80808080]"
+                    ? "border-red-500"
+                    : "border-[#80808080]"
                     }`}
+                    onInput={(e) => {
+                      e.target.value = e.target.value
+                        .replace(isValidNumber, "")
+                        .slice(0, 6);
+                    }}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.pincode}
@@ -203,7 +214,7 @@ const RequestAppointment = () => {
                 disabled={isLoading}
                 className="text-lg font-semibold bg-[#2BAEA6] text-white py-2 rounded-[8px] hover:bg-teal-700 transition md:w-[289px] w-full"
               >
-                 {isLoading ? <CircularProgressLoader /> : "Submit"}
+                {isLoading ? <CircularProgressLoader /> : "Submit"}
               </button>
             </div>
           </form>
