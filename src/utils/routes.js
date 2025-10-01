@@ -21,6 +21,7 @@ export const adminRoutes = {
   patients: "/admin/patients",
   uploadReport: "/api/admin/upload-report-file",
   accountSetting: "/account-settings",
+  orders:"/admin/orders",
 };
 
 export const labRoutes = {

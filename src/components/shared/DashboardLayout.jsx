@@ -30,6 +30,11 @@ export default function DashboardLayout({ userType, children }) {
         path: adminRoutes.partners,
         imagePath: "/images/partner-icon.svg",
       },
+      {
+        title: "Orders",
+        path: adminRoutes.orders,
+        imagePath: "/images/partner-icon.svg",
+      },
     ],
     user: [
       {
