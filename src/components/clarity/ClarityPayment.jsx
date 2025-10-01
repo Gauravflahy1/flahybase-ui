@@ -40,7 +40,7 @@ const ProductCard = ({ product }) => {
                 <p className="text-[25px] font-bold">INR {price}</p>
                 <p className="text-[20px] font-medium text-black">Free India Shipping</p>
 
-                <div className="flex gap-3 mt-5">
+                <div className="flex flex-col gap-3 mt-5">
                     <Link
                         href={`${pathname}/checkout`}
                         className="bg-[#2BAEA6] text-white px-4 py-2 rounded-[8px] text-center w-full md:w-[50%] font-semibold text-lg h-[45px]"
