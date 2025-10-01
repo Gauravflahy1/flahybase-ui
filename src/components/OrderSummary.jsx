@@ -13,7 +13,7 @@ const OrderSummary = ({
   const gstAmount = +(subtotal * 0.18).toFixed(2);
 
   return (
-    <Card title="Order Summary" variant='borderless' className='h-full'>
+    <Card title="Order Summary" variant='borderless' className='h-full rounded-none bg-[#FEFAE5]'>
       <Row align="middle" justify="space-between">
         <Col span={4}>
           <div

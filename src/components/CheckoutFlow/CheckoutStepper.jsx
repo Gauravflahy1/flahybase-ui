@@ -79,7 +79,9 @@ const StepperPage = ({ product }) => {
 
   const next = async (values, actions) => {
     try {
-      await steps[current].validation.validate(values, { abortEarly: false });
+      if (steps[current].validation) {
+        await steps[current].validation.validate(values, { abortEarly: false });
+      }
       setCurrent(current + 1);
     } catch (err) {
       const errors = {};
@@ -97,7 +99,6 @@ const StepperPage = ({ product }) => {
         ...values,
         product_name: product?.slug,
       };
-
       const response = await fetchWrapper(paymentRoutes.createOrder, {
         method: "POST",
         body: JSON.stringify(payload),
@@ -132,13 +133,43 @@ const StepperPage = ({ product }) => {
   if (!isClient) return null;
 
   return (
-    <div style={{ maxWidth: 600, margin: "auto" }}>
-      <Steps current={current} style={{ marginBottom: 24 }}>
-        {steps.map((item) => (
-          <Step key={item.title} title={item.title} />
+    <div className="pl-[200px] p-6">
+      {/* Stepper */}
+      <div className="flex justify-between items-center mb-8">
+        {steps.map((item, index) => (
+          <div key={item.title} className="flex-1 text-center relative">
+            <div
+              className={`w-8 h-8 mx-auto flex items-center justify-center rounded-full border-2 relative z-10 ${
+                current >= index
+                  ? 'bg-teal-500 border-teal-500 text-white'
+                  : 'bg-white border-gray-300 text-gray-400'
+              }`}
+            >
+              {index + 1}
+            </div>
+            <p
+              className={`mt-2 text-xs font-medium ${
+                current >= index ? 'text-teal-600' : 'text-gray-400'
+              }`}
+            >
+              {item.title}
+            </p>
+            {index < steps.length - 1 && (
+              <div
+                className={`absolute top-4 left-[55%] w-full h-[2px] ${
+                  'bg-black'
+                }`}
+              ></div>
+            )}
+          </div>
         ))}
-      </Steps>
+      </div>
 
+      <div className='py-2 border-b border-[#ACACAC] mb-4'>
+        <h2 className='text-[24px] leading-[28px] font-semibold'>Create Account</h2>
+      </div>
+
+      {/* Form */}
       <Formik
         initialValues={initialValues}
         validationSchema={steps[current].validation}
@@ -151,17 +182,29 @@ const StepperPage = ({ product }) => {
         }}
       >
         {(formik) => (
-          <Form>
-            <CurrentStepComponent formik={formik} />
-            <div style={{ marginTop: 24 }}>
-              {current > 0 && (
-                <Button onClick={prev} style={{ marginRight: 8 }}>
+          <Form className="space-y-4">
+            {CurrentStepComponent && <CurrentStepComponent formik={formik} />}
+
+            <div className="flex justify-between pt-4">
+              {current > 0 ? (
+                <button
+                  type="button"
+                  onClick={prev}
+                  className="px-6 py-2 rounded bg-gray-200 text-gray-700 hover:bg-gray-300"
+                >
                   Previous
-                </Button>
+                </button>
+              ) : (
+                <div />
               )}
-              <Button type="primary" htmlType="submit" loading={loader}>
-                {current === steps.length - 1 ? "Order Now" : "Next"}
-              </Button>
+
+              <button
+                type="submit"
+                disabled={loader}
+                className="px-6 py-2 rounded bg-teal-500 text-white font-medium hover:bg-teal-600"
+              >
+                {current === steps.length - 1 ? 'Order Now' : 'Continue to Next Step'}
+              </button>
             </div>
           </Form>
         )}
