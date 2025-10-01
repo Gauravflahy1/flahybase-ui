@@ -10,6 +10,7 @@ import { useEffect } from 'react';
 import fetchWrapper from '@/api/fetchWrapper';
 import { initiateRazorpayPayment } from '@/api/fetchProductDetails';
 import { paymentRoutes } from '@/utils/routes';
+import { toast } from 'react-toastify';
 
 const { Step } = Steps;
 const { Option } = Select;
@@ -96,9 +97,11 @@ const StepperPage = ({ product }) => {
         method: 'POST',
         body: JSON.stringify(payload),
       });
+
+      console.log({response})
       
-      if(response.errors) {
-        toast.error(response.errors[0]?.message || 'Something went wrong');
+      if(response.errors || response.error) {
+        toast.error( response.error || response.errors[0]?.message || 'Something went wrong');
         return;
       }
       const data = await response;

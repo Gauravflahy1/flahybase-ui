@@ -27,7 +27,7 @@ const jobPostings = [
       "Strong research & development experience in either an academic or an industrial setting.",
       "Credible publications are a plus.",
     ],
-    contactEmail: "contact@flahybase.com",
+    contactEmail: "contact@flahyhealth.com",
     emailSubject: "CBFHY",
   },
   {
@@ -51,7 +51,7 @@ const jobPostings = [
       "Research experience in mathematics, theoretical physics, or machine/statistical learning.",
       "Credible publications or preprints are a plus.",
     ],
-    contactEmail: "contact@flahybase.com",
+    contactEmail: "contact@flahyhealth.com",
     emailSubject: "MLFHY",
   },
 ];

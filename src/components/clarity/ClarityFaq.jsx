@@ -6,8 +6,25 @@ import PlusIcon from "./icons/PlusIcon";
 const faqData = [
   {
     question: "How long does it take for my reports to come?",
-    answer:
-      "The report will take about 3 weeks to come. You will receive a message that your report is ready to be viewed. In case there is any delay, you can email contact@flahyhealth.com at any time or call at +91 6284486429 "
+    answer: (
+      <>
+        The report will take about 3 weeks to come. You will receive a message that your report is ready to be viewed.
+        In case there is any delay, you can email{" "}
+        <a
+          href="mailto:contact@flahyhealth.com"
+          className="font-semibold hover:underline"
+        >
+          contact@flahyhealth.com
+        </a>{" "}
+        at any time or call at{" "}
+        <a
+          href="tel:+916284486429"
+          className="font-semibold hover:underline"
+        >
+          +91&nbsp;6284486429
+        </a>.
+      </>
+    ),
   },
   {
     question: "How is this test different from a regular mental health assessment?",
@@ -25,6 +42,7 @@ const faqData = [
       "In that case, your clinician can use the report to make the relevant changes, for safer and better treatment."
   }
 ];
+
 
 const ClarityFaq = () => {
   // Open first FAQ by default
@@ -48,13 +66,18 @@ const ClarityFaq = () => {
           return (
             <div
               key={index}
-              className={`border-b border-[#80808033] cursor-pointer transition-colors duration-300 ${
-                isOpen ? "bg-[#FFFADE4D] md:py-5 py-4 mb-[20px] border border-[#80808033] rounded-[25px] mt-5" : "md:py-5 py-4"
-              }`}
-              onClick={() => toggleFAQ(index)}
+              className={`border-b border-[#80808033] transition-colors duration-300 ${isOpen
+                  ? "bg-[#FFFADE4D] md:py-5 py-4 mb-[20px] border border-[#80808033] rounded-[25px] mt-5"
+                  : "md:py-5 py-4"
+                }`}
             >
-              <div className={`flex justify-between items-center text-left lg:px-[32px] px-5 ${isOpen ? "border-b border-[#80808033] pb-4" : ""}` }>
-                <h3 className="font-semibold  text-sm lg:text-[18px] md:leading-[155%] text">
+              {/* Question row (click only here) */}
+              <div
+                className={`flex justify-between items-center text-left lg:px-[32px] px-5 cursor-pointer ${isOpen ? "border-b border-[#80808033] pb-4" : ""
+                  }`}
+                onClick={() => toggleFAQ(index)}
+              >
+                <h3 className="font-semibold text-sm lg:text-[18px] md:leading-[155%]">
                   {item.question}
                 </h3>
                 {isOpen ? (
@@ -64,12 +87,14 @@ const ClarityFaq = () => {
                 )}
               </div>
 
+              {/* Answer (no click handler here) */}
               {isOpen && (
                 <p className="mt-3 text-black md:text-lg leading-relaxed lg:px-[32px] px-5">
                   {item.answer}
                 </p>
               )}
             </div>
+
           );
         })}
       </div>

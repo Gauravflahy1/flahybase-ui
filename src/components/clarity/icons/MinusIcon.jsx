@@ -3,6 +3,7 @@ import React from "react";
 
 const MinusIcon = () => (
   <svg
+  className="shrink-0"
     xmlns="http://www.w3.org/2000/svg"
     width="20"
     height="21"

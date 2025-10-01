@@ -19,7 +19,7 @@ const leftContents = [
   {
     description: (
       <>
-        You can also call us at <span className="font-bold">+91 {contactNumber}</span>
+        You can also call us at <a href={`tel:+91${contactNumber}`} className="font-bold cursor-pointer">+91 {contactNumber}</a>
         <br />
         Alternatively, you can also view tele-health providers here!
       </>
@@ -195,7 +195,7 @@ const RequestAppointment = () => {
                 <textarea
                   name="message"
                   placeholder="Brief Note"
-                  className={`py-[14px] md:px-[23px] px-4 border rounded-[5px] md:h-[50px] h-[40px] overflow-hidden w-full ${formik.touched.message && formik.errors.message
+                  className={`sm:pt-[13px] pb-[14px]  pt-[7px] md:px-[23px] px-4 border rounded-[5px] md:h-[50px] h-[40px] overflow-hidden w-full ${formik.touched.message && formik.errors.message
                     ? "border-red-500"
                     : "border-[#80808080]"
                     }`}

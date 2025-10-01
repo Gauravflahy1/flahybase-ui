@@ -1,6 +1,7 @@
 import { paymentSlugs } from "@/utils/constants";
 import fetchWrapper from "./fetchWrapper";
 import { paymentRoutes } from "@/utils/routes";
+import { toast } from "react-toastify";
 
 export const fetchProductDetails = async ({ setProduct }) => {
     const matchedEntry = Object.values(paymentSlugs).find(entry =>
@@ -53,12 +54,21 @@ export const initiateRazorpayPayment = async (product, userData, amount, name) =
             description: "Transaction for flahy",
             order_id: product.id,
             handler: async function (response) {
+
+                console.log('response', response)
                 const verifyRes = await fetchWrapper(paymentRoutes.verifyPayment, {
                     method: 'POST',
                     body: JSON.stringify(response),
                 });
+                console.log('verifyRes', verifyRes)
                 const result = await verifyRes;
-                if (result) {
+
+                if(!result.ok) {
+                    toast.error(result.message || "Payment failed. Try again.");
+                    return;
+                }
+
+                if (result.ok) {
                 const matchedEntry = Object.values(paymentSlugs).find(entry =>
                     window.location.pathname.includes(entry.slug)
                 );
