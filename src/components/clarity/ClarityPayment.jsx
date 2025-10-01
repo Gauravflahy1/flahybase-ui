@@ -1,110 +1,96 @@
 "use client";
-import Modal from "@/ui/modals/Modal";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import React, { useState, useEffect } from "react";
-import ClarityRequestModal from "./ClarityRequestModal";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Modal from "@/ui/modals/Modal";
+import ClarityRequestModal from "./ClarityRequestModal";
 import { fetchProductDetails } from "@/api/fetchProductDetails";
 
-const cardsIcons = [
-    { id: 1, src: "/clarity/visa-logo.png", alt: "visa" },
+const paymentIcons = [
+    { id: 1, src: "/clarity/visa-logo.png", alt: "Visa" },
     { id: 2, src: "/clarity/Mastercard.png", alt: "Mastercard" },
-    { id: 3, src: "/clarity/AMEX.png", alt: "AMEX" },
-    { id: 4, src: "/clarity/GooglePay.png", alt: "GooglePay" },
-    { id: 5, src: "/clarity/ApplePay.png", alt: "ApplePay" },
+    { id: 3, src: "/clarity/AMEX.png", alt: "AMEX", bg: "#1F72CD" },
+    { id: 4, src: "/clarity/GooglePay.png", alt: "Google Pay" },
+    { id: 5, src: "/clarity/ApplePay.png", alt: "Apple Pay" },
     { id: 6, src: "/clarity/upi.png", alt: "UPI" },
-    { id: 7, src: "/clarity/bank.png", alt: "bank" },
+    { id: 7, src: "/clarity/bank.png", alt: "Bank", size: 20 },
 ];
 
 const ProductCard = ({ product }) => {
-    const [clarityRequestModal, setClarityRequest] = useState(false);
+    const [showModal, setShowModal] = useState(false);
+    const [details, setDetails] = useState(null);
     const pathname = usePathname();
-    const [productDetails, setProduct] = useState(null);
 
     useEffect(() => {
-        fetchProductDetails({
-            setProduct,
-        });
+        fetchProductDetails({ setProduct: setDetails });
     }, []);
+
+    const price = details ? ((details?.amount / 100) / 1.18).toFixed(2) : 0;
 
     return (
         <div className="max-w-full">
-            <h2 className="lg:text-[40px] text-[30px] lg:leading-[38px] lg:mb-[10px] font-bold text-blck">
-                {productDetails?.name}
-            </h2>
-            <p className="lg:text-[25px] font-medium leading-[30px] text-black lg:mb-[13px]">
-                {productDetails?.description}
-            </p>
-            <p className="lg:text-[25px] leading-[38px] font-bold">
-                INR  {" "}
-                {((productDetails?.amount/100) / 1.18).toFixed(2)}
-              
-            </p>
-            <p className="text-[20px] leading-[30px] font-medium text-black">
-                Free India Shipping
-            </p>
+            {details && <div>
+                <h2 className="text-[30px] lg:text-[40px] font-bold text-blck mb-2">
+                    {details?.name}
+                </h2>
+                <p className="text-[25px] font-medium text-black mb-3">
+                    {details?.description}
+                </p>
+                <p className="text-[25px] font-bold">INR {price}</p>
+                <p className="text-[20px] font-medium text-black">Free India Shipping</p>
 
-            {/* Quantity + Order button */}
-            <div className="flex items-center gap-3 mt-5">
-                <Link
-                    href={`${pathname}/checkout`}
-                    className="bg-[#2BAEA6] h-[45px] text-white font-semibold lg:text-lg px-4 py-2 rounded-[8px] md:w-[50%] w-full text-center"
-                >
-                    Order Now
-                </Link>
-            </div>
-
-            {/* Payment icons */}
-            <div className="flex gap-[6px] mt-4 mb-5 justify-start">
-                {cardsIcons.map((icon) => (
-                    <div
-                        key={icon.id}
-                        className={`border-[1.3px] border-[#D9D9D9] rounded-[8px] flex items-center justify-center w-[56.33px] h-[38.63px] shadow-[0px_0px_20px_0px_#00000012]
-              ${icon.id === 3 ? "bg-[#1F72CD]" : "bg-white"}`}
+                <div className="flex gap-3 mt-5">
+                    <Link
+                        href={`${pathname}/checkout`}
+                        className="bg-[#2BAEA6] text-white px-4 py-2 rounded-[8px] text-center w-full md:w-[50%] font-semibold text-lg h-[45px]"
                     >
-                        <Image
-                            src={icon.src}
-                            alt={icon.alt}
-                            width={icon.id === 7 ? 20 : 40}
-                            height={icon.id === 7 ? 20 : 40}
-                            className="object-contain"
-                        />
+                        Order Now
+                    </Link>
+                    {/* Payment Icons */}
+                    <div className="flex gap-2 mt-4 mb-5">
+                        {paymentIcons.map(({ id, src, alt, bg, size = 40 }) => (
+                            <div
+                                key={id}
+                                className={`w-[56px] h-[39px] flex items-center justify-center border border-[#D9D9D9] rounded-[8px] shadow-[0_0_20px_0_#00000012] ${bg ? `bg-[${bg}]` : "bg-white"}`}
+                            >
+                                <Image src={src} alt={alt} width={size} height={size} className="object-contain" />
+                            </div>
+                        ))}
                     </div>
-                ))}
-            </div>
 
-            {/* Features */}
-            <ul className="mt-4 space-y-4 lg:text-lg text-base text-black font-medium lg:leading-[24px] leading-[21px] lg:pr-[50px]">
-                {product.features.map((feature, idx) => (
-                    <li
-                        key={idx}
-                        className="relative flex items-start gap-[10px] before:content-[''] before:w-[17px] before:h-[17px] before:rounded-full before:shrink-0 
-              before:bg-[linear-gradient(138.17deg,rgba(255,246,202,0.7)_-89.86%,rgba(238,232,189,0.7)_-4.94%,rgba(169,211,186,0.7)_5.55%,rgba(97,188,183,0.7)_69.81%),linear-gradient(0deg,rgba(255,255,255,0.4),rgba(255,255,255,0.4))] lg:before:mt-[5px] sm:before:mt-0  before:mt-[5px]"
-                    >
-                        {feature}
-                    </li>
-                ))}
-            </ul>
+                    {/* Features List */}
+                    <ul className="mt-4 space-y-4 text-base lg:text-lg font-medium text-black leading-[21px] lg:leading-[24px] pr-4 lg:pr-[50px]">
+                        {product.features.map((feature, idx) => (
+                            <li
+                                key={idx}
+                                className="flex items-start gap-2 relative before:content-[''] before:w-[17px] before:h-[17px] before:rounded-full before:bg-[linear-gradient(138.17deg,rgba(255,246,202,0.7)_-89.86%,rgba(238,232,189,0.7)_-4.94%,rgba(169,211,186,0.7)_5.55%,rgba(97,188,183,0.7)_69.81%),linear-gradient(0deg,rgba(255,255,255,0.4),rgba(255,255,255,0.4))] before:shrink-0 before:mt-[5px]"
+                            >
+                                {feature}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </div>}
+
 
             {/* Callback Button */}
-            <div className="lg:pr-[30px]">
+            <div className="mt-6 lg:pr-[30px]">
                 <button
-                    onClick={() => setClarityRequest(true)}
-                    className="mt-6 w-full bg-[#2BAEA6] text-white py-2 h-[45px] rounded-[8px] font-semibold lg:text-lg "
+                    onClick={() => setShowModal(true)}
+                    className="w-full bg-[#2BAEA6] text-white py-2 h-[45px] rounded-[8px] font-semibold lg:text-lg"
                 >
                     Request a Callback
                 </button>
             </div>
-            <Modal show={clarityRequestModal}>
-                <ClarityRequestModal setClarityRequest={setClarityRequest} />
+
+            <Modal show={showModal}>
+                <ClarityRequestModal setClarityRequest={setShowModal} />
             </Modal>
         </div>
     );
 };
 
-const ProductList = ({ product }) => {
-    return <ProductCard key={product.id} product={product} />;
-};
-
-export default ProductList;
+export default function ProductList({ product }) {
+    return <ProductCard product={product} />;
+}
