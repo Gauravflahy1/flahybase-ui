@@ -6,14 +6,15 @@ import moment from 'moment';
 
 const { Option } = Select;
 
+const labelStyle = { fontWeight: '500', display: 'block', marginBottom: 4 };
+
 const AccountDetails = ({ formik }) => (
-  <div>
-    <h2>Create Account</h2>
+  <div className='order-account-form'>
     <Row gutter={16}>
       <Col span={12}>
+        <label style={labelStyle}>First Name</label>
         <Input
           placeholder="First Name"
-          prefix={<UserOutlined />}
           name="first_name"
           onChange={formik.handleChange}
           onBlur={formik.handleBlur}
@@ -23,10 +24,11 @@ const AccountDetails = ({ formik }) => (
           <div style={{ color: 'red' }}>{formik.errors.first_name}</div>
         )}
       </Col>
+
       <Col span={12}>
+        <label style={labelStyle}>Last Name</label>
         <Input
           placeholder="Last Name"
-          prefix={<UserOutlined />}
           name="last_name"
           onChange={formik.handleChange}
           onBlur={formik.handleBlur}
@@ -37,47 +39,49 @@ const AccountDetails = ({ formik }) => (
         )}
       </Col>
     </Row>
+    <Row gutter={16}>
+      <Col span={12} style={{ marginTop: 16 }}>
+        <label style={labelStyle}>Phone Number</label>
+        <Input
+          placeholder="Phone"
+          name="contact"
+          onChange={(e) => {
+            const onlyNums = e.target.value.replace(/[^0-9]/g, '');
+            formik.setFieldValue('contact', onlyNums);
+          }}
+          onBlur={formik.handleBlur}
+          value={formik.values.contact}
+        />
+        {formik.touched.contact && formik.errors.contact && (
+          <div style={{ color: 'red' }}>{formik.errors.contact}</div>
+        )}
+      </Col>
+      <Col span={12} style={{ marginTop: 16 }}>
+        <label style={labelStyle}>Gender</label>
+        <Select
+          placeholder="Select Gender"
+          name="gender"
+          onChange={(value) => formik.setFieldValue('gender', value)}
+          value={formik.values.gender}
+          style={{ width: '100%' }}
+        >
+          <Option value="" disabled>Select Gender</Option>
+          <Option value="male">Male</Option>
+          <Option value="female">Female</Option>
+          <Option value="other">Other</Option>
+        </Select>
+        {formik.touched.gender && formik.errors.gender && (
+          <div style={{ color: 'red' }}>{formik.errors.gender}</div>
+        )}
+      </Col>
+
+    </Row>
+
 
     <div style={{ marginTop: 16 }}>
-      <Input
-        placeholder="Phone"
-        prefix={<PhoneOutlined />}
-        name="contact"
-        onChange={(e) => {
-          const onlyNums = e.target.value.replace(/[^0-9]/g, '');
-          formik.setFieldValue('contact', onlyNums);
-        }}
-        onBlur={formik.handleBlur}
-        value={formik.values.contact}
-      />
-      {formik.touched.contact && formik.errors.contact && (
-        <div style={{ color: 'red' }}>{formik.errors.contact}</div>
-      )}
-    </div>
-
-    <div style={{ marginTop: 16 }}>
-      <Select
-        placeholder="Select Gender"
-        name="gender"
-        onChange={(value) => formik.setFieldValue('gender', value)}
-        value={formik.values.gender}
-        style={{ width: '100%' }}
-      >
-
-        <Option value="" disabled>Select Gender</Option>
-        <Option value="male">Male</Option>
-        <Option value="female">Female</Option>
-        <Option value="other">Other</Option>
-      </Select>
-      {formik.touched.gender && formik.errors.gender && (
-        <div style={{ color: 'red' }}>{formik.errors.gender}</div>
-      )}
-    </div>
-
-    <div style={{ marginTop: 16 }}>
+      <label style={labelStyle}>Email Address</label>
       <Input
         placeholder="Email"
-        prefix={<MailOutlined />}
         name="email"
         onChange={formik.handleChange}
         onBlur={formik.handleBlur}
@@ -89,6 +93,7 @@ const AccountDetails = ({ formik }) => (
     </div>
 
     <div style={{ marginTop: 16 }}>
+      <label style={labelStyle}>Date of Birth</label>
       <DatePicker
         placeholder="Date of Birth"
         style={{ width: '100%' }}
