@@ -17,7 +17,7 @@ const ClarityLayout = ({ children }) => {
         <div className='container flex flex-nowrap justify-between items-center'>
           <div className="logo flex align-items-center gap-2">
             <Image src="/images/logo-icon.svg" width={50} height={42} alt="flahy-logo" />
-            <p className='hidden lg:block'><b>FLAHY</b>RECOVERY ™</p>
+            <p className='hidden lg:block'><b>FLAHY</b>CLARITY ™</p>
           </div>
           <ProfileMenuLandingPage />
         </div>
