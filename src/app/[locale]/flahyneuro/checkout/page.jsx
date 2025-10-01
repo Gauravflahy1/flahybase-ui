@@ -1,5 +1,5 @@
 'use client'
-import CheckoutLayout from '@/components/CheckoutFlow/CheckoutLayout'
+import CheckoutLayout from '@/components/CheckoutFlow/ProductCheckoutLayout'
 import StepperPage from '@/components/CheckoutFlow/CheckoutStepper'
 import React, { useEffect } from 'react'
 import '../../../landingPage.css'
