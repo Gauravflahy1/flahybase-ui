@@ -8,7 +8,7 @@ const faqData = [
     question: "How long does it take for my reports to come?",
     answer: (
       <>
-        The report will take about 3 weeks to come. You will receive a message that your report is ready to be viewed. 
+        The report will take about 3 weeks to come. You will receive a message that your report is ready to be viewed.
         In case there is any delay, you can email{" "}
         <a
           href="mailto:contact@flahyhealth.com"
@@ -66,28 +66,35 @@ const ClarityFaq = () => {
           return (
             <div
               key={index}
-              className={`border-b border-[#80808033] cursor-pointer transition-colors duration-300 ${
-                isOpen ? "bg-[#FFFADE4D] md:py-5 py-4 mb-[20px] border border-[#80808033] rounded-[25px] mt-5" : "md:py-5 py-4"
-              }`}
-              onClick={() => toggleFAQ(index)}
+              className={`border-b border-[#80808033] transition-colors duration-300 ${isOpen
+                  ? "bg-[#FFFADE4D] md:py-5 py-4 mb-[20px] border border-[#80808033] rounded-[25px] mt-5"
+                  : "md:py-5 py-4"
+                }`}
             >
-              <div className={`flex justify-between items-center text-left lg:px-[32px] px-5 ${isOpen ? "border-b border-[#80808033] pb-4" : ""}` }>
-                <h3 className="font-semibold  text-sm lg:text-[18px] md:leading-[155%] text">
+              {/* Question row (click only here) */}
+              <div
+                className={`flex justify-between items-center text-left lg:px-[32px] px-5 cursor-pointer ${isOpen ? "border-b border-[#80808033] pb-4" : ""
+                  }`}
+                onClick={() => toggleFAQ(index)}
+              >
+                <h3 className="font-semibold text-sm lg:text-[18px] md:leading-[155%]">
                   {item.question}
                 </h3>
                 {isOpen ? (
-                  <MinusIcon className="w-5 h-5 " />
+                  <MinusIcon className="w-5 h-5" />
                 ) : (
-                  <PlusIcon className="w-5 h-5 " />
+                  <PlusIcon className="w-5 h-5" />
                 )}
               </div>
 
+              {/* Answer (no click handler here) */}
               {isOpen && (
                 <p className="mt-3 text-black md:text-lg leading-relaxed lg:px-[32px] px-5">
                   {item.answer}
                 </p>
               )}
             </div>
+
           );
         })}
       </div>

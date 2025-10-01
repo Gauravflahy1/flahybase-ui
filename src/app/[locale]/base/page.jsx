@@ -6,6 +6,8 @@ import AppFooter from "@/components/Footer";
 import dynamic from "next/dynamic";
 const { Header, Content, Footer } = Layout;
 
+const email = process.env.NEXT_PUBLIC_APP_CONTACT_EMAIL || "contact@flahyhealth.com";
+
 const HalvorsenAttractorComponent = dynamic(
     () => import("../../../components/HalvorsenAttractor.jsx"),
     { ssr: false }
@@ -28,7 +30,7 @@ const Base = () => {
                                 Flahy is continuously refining and expanding FlahyBase, a digital biology platform that processes large-scale-omics and medical imaging data of individuals and populations in an interconnected manner, to generate insight that is relevant to target discovery, companion diagnostics, and precise clinical management.
                             </p>
                             <p>
-                                Flahy is interested in collaborations that leverage FlahyBase. For further discussion, please email <a href="mailto:contact@flahybase.com" className="text-white-600 font-bold">contact@flahybase.com</a> with the subject “Collaboration”.
+                                Flahy is interested in collaborations that leverage FlahyBase. For further discussion, please email <a href="mailto:contact@flahyhealth.com" className="text-white-600 font-bold">{email}</a> with the subject “Collaboration”.
                             </p>
                         </div>
                     </div>
