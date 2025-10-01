@@ -6,10 +6,10 @@ const { Title, Text } = Typography;
 
 const OrderSummary = ({
   product,
-  totalAmount,
   planName = 'Standard',
 }) => {
-  const subtotal = +(totalAmount / 1.18).toFixed(2);
+  const amountInInr = +(product.amount / 100).toFixed(2);
+  const subtotal = +(amountInInr / 1.18).toFixed(2);
   const gstAmount = +(subtotal * 0.18).toFixed(2);
 
   return (
@@ -40,7 +40,7 @@ const OrderSummary = ({
               <Text type="secondary">{planName}</Text>
             </Col>
             <Col style={{ textAlign: 'right' }}>
-              <Text strong>INR {totalAmount?.toLocaleString()}</Text>
+              <Text strong>INR {amountInInr?.toLocaleString()}</Text>
               <br />
             </Col>
           </Row>
@@ -62,7 +62,7 @@ const OrderSummary = ({
 
       <Row justify="space-between">
         <Title level={5}>Total</Title>
-        <Title level={5}>INR {totalAmount?.toLocaleString()}</Title>
+        <Title level={5}>INR {amountInInr?.toLocaleString()}</Title>
       </Row>
     </Card>
   );

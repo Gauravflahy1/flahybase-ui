@@ -17,11 +17,11 @@ export const fetchProductDetails = async ({ setProduct }) => {
                 setProduct(data);
             return data;
         } catch (error) {
-            console.error('Error fetching product details:', error);
+            toast.error('Error fetching product details');
             return null;
         }
     } else {
-        console.error('No matching slug found in URL');
+        toast.error('Error fetching product details');
         return null;
     }
 };
@@ -86,7 +86,6 @@ export const initiateRazorpayPayment = async (
       const rzp = new window.Razorpay(options);
       rzp.open();
     } catch (err) {
-      console.error("Payment error:", err);
       toast.error("Payment failed. Try again.");
     }
   };

@@ -1,5 +1,5 @@
 'use client'
-import CheckoutLayout from '@/components/CheckoutFlow/checkoutLayout'
+import CheckoutLayout from '@/components/CheckoutFlow/CheckoutLayout'
 import StepperPage from '@/components/CheckoutFlow/CheckoutStepper'
 import React, { useEffect, useState } from 'react'
 import '../../../landingPage.css'
@@ -18,7 +18,7 @@ const ClarityCheckout = () => {
   }, []);
   
   return (
-    <CheckoutLayout product={product} totalAmount={product && product?.amount / 100}>
+    <CheckoutLayout product={product}>
       <StepperPage product={product} />
     </CheckoutLayout>
   )

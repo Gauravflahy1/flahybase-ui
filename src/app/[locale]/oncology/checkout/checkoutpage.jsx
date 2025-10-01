@@ -1,7 +1,7 @@
 'use client'
 import React, { useEffect,useState } from 'react'
 import '../../../landingPage.css'
-import CheckoutLayout from '@/components/CheckoutFlow/checkoutLayout'
+import CheckoutLayout from '@/components/CheckoutFlow/CheckoutLayout'
 import StepperPage from '@/components/CheckoutFlow/CheckoutStepper'
 import { fetchProductDetails } from '@/api/fetchProductDetails'
 
@@ -16,7 +16,7 @@ const NeuroCheckout = () => {
   }, []);
 
   return (
-    <CheckoutLayout product={product} totalAmount={product && product?.amount / 100}>
+    <CheckoutLayout product={product}>
       <StepperPage product={product} />
     </CheckoutLayout>
   )

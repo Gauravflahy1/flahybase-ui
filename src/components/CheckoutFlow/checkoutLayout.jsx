@@ -2,7 +2,7 @@ import React from 'react';
 import OrderSummary from '../OrderSummary';
 import { ToastContainer } from 'react-toastify';
 
-const CheckoutLayout = ({ children, product, totalAmount }) => {
+const CheckoutLayout = ({ children, product }) => {
     return (
         <>
             <ToastContainer />
@@ -11,7 +11,7 @@ const CheckoutLayout = ({ children, product, totalAmount }) => {
                     {children}
                 </div>
                 <div className='md:order-2 order-1'>
-                    <OrderSummary product={product} totalAmount={totalAmount} />
+                    <OrderSummary product={product} />
                 </div>
             </div> : <div className='grid grid-cols-2 gap-4 p-4 h-[84vh]'></div>}
         </>

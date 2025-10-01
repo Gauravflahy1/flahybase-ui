@@ -122,7 +122,7 @@ const StepperPage = ({ product }) => {
         }
       );
     } catch (error) {
-      console.error(error);
+      toast.error("Something went wrong");
     } finally {
       setLoader(false);
     }
