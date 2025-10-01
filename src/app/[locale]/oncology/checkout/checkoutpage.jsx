@@ -1,7 +1,7 @@
 'use client'
 import React, { useEffect,useState } from 'react'
 import '../../../landingPage.css'
-import CheckoutLayout from '@/components/CheckoutFlow/CheckoutLayout'
+import CheckoutLayout from '@/components/CheckoutFlow/ProductCheckoutLayout'
 import StepperPage from '@/components/CheckoutFlow/CheckoutStepper'
 import { fetchProductDetails } from '@/api/fetchProductDetails'
 
