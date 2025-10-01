@@ -67,7 +67,6 @@ const initialValues = {
 };
 
 const StepperPage = ({ product }) => {
-  console.log("product",product)
   const [current, setCurrent] = useState(0);
   const [loader, setLoader] = useState(false);
   const [showModal, setShowModal] = useState(false);

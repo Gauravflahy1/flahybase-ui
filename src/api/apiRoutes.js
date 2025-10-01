@@ -42,7 +42,7 @@ export const adminApiRoutes = {
   uploadReport: "/api/admin/upload-report-file",
   delete: "/api/user/",
   exportReports: "/api/admin/download-pending-reports",
-  orders: "/api/admin/all-orders"
+  orders: "/api/admin/orders"
 };
 
 export const downloadApi = {
