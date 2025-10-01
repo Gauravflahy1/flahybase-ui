@@ -45,10 +45,11 @@ const addressValidation = Yup.object({
 
 // Steps
 const steps = [
-  { title: "Create Account", component: AccountDetails, validation: accountValidation },
-  { title: "Delivery Address", component: DeliveryAddress, validation: addressValidation },
-  { title: "Shipping Method", component: ShippingMethod },
+  { title: <>Create<br/>Account</>, component: AccountDetails, validation: accountValidation },
+  { title: <>Delivery<br/>Address</>, component: DeliveryAddress, validation: addressValidation },
+  { title: <>Shipping<br/>Method</>, component: ShippingMethod },
 ];
+
 
 // Initial form values
 const initialValues = {
@@ -133,39 +134,36 @@ const StepperPage = ({ product }) => {
   if (!isClient) return null;
 
   return (
-    <div className="pl-[200px] p-6">
+    <div className="xl:pr-[60px]">
       {/* Stepper */}
-      <div className="flex justify-between items-center mb-8">
+      <div className="flex justify-between items-center mb-[20px] relative">
+        <div
+                className={`absolute top-[10px] left-[40px] 2xl:w-[87%] xl:w-[85%] lg:w-[81%] md:w-[76%] sm:w-[77%] w-[79%] h-[1px] ${
+                  'bg-black'
+                }`}
+              ></div>
         {steps.map((item, index) => (
-          <div key={item.title} className="flex-1 text-center relative">
+          <div key={item.title} className="flex flex-col justify-center items-center text-center">
             <div
-              className={`w-8 h-8 mx-auto flex items-center justify-center rounded-full border-2 relative z-10 ${
+              className={`w-[22px] h-[22px] flex items-center justify-center text-xs font-bold leading-[32px] rounded-full border-2  z-10 ${
                 current >= index
-                  ? 'bg-teal-500 border-teal-500 text-white'
-                  : 'bg-white border-gray-300 text-gray-400'
+                  ? 'bg-[#2BAEA6] border-[#2BAEA6] text-white'
+                  : 'bg-[#8BD2CA] border-[#8BD2CA] text-white'
               }`}
             >
               {index + 1}
             </div>
             <p
-              className={`mt-2 text-xs font-medium ${
-                current >= index ? 'text-teal-600' : 'text-gray-400'
+              className={`md:mt-3 mt-1 md:text-lg text-[13px] font-semibold md:leading-[120%] leading-[15px] text-[#4F4F4F]
               }`}
             >
               {item.title}
             </p>
-            {index < steps.length - 1 && (
-              <div
-                className={`absolute top-4 left-[55%] w-full h-[2px] ${
-                  'bg-black'
-                }`}
-              ></div>
-            )}
           </div>
         ))}
       </div>
 
-      <div className='py-2 border-b border-[#ACACAC] mb-4'>
+      <div className='py-2 border-b border-[#ACACAC] mb-1'>
         <h2 className='text-[24px] leading-[28px] font-semibold'>Create Account</h2>
       </div>
 
@@ -185,12 +183,12 @@ const StepperPage = ({ product }) => {
           <Form className="space-y-4">
             {CurrentStepComponent && <CurrentStepComponent formik={formik} />}
 
-            <div className="flex justify-between pt-4">
+            <div className="flex justify-between pt-4 gap-2">
               {current > 0 ? (
                 <button
                   type="button"
                   onClick={prev}
-                  className="px-6 py-2 rounded bg-gray-200 text-gray-700 hover:bg-gray-300"
+                  className="px-6 py-2 w-full rounded bg-[#7f7f7f] text-white font-semibold hover:bg-gray-300"
                 >
                   Previous
                 </button>
@@ -201,7 +199,7 @@ const StepperPage = ({ product }) => {
               <button
                 type="submit"
                 disabled={loader}
-                className="px-6 py-2 rounded bg-teal-500 text-white font-medium hover:bg-teal-600"
+                className="px-6 py-2 w-full rounded bg-[#2BAEA6] text-white hover:[#2BAEA6] h-[45px] text-lg font-semibold leading-none"
               >
                 {current === steps.length - 1 ? 'Order Now' : 'Continue to Next Step'}
               </button>

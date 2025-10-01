@@ -266,6 +266,41 @@ nav {
   pointer-events: none;
 }
 
+.summary-section .ant-card-head{
+  padding: 0;
+}
+
+.summary-section .ant-card-body{
+  padding: 32px 0;
+}
+
+.summary-section .ant-card-head{
+  border-color: #ACACAC !important;
+}
+
+.order-account-form .ant-input-affix-wrapper, .order-account-form input, .order-account-form .ant-select-selector, .order-account-form .ant-picker{
+      height: 46px !important;
+    border: 1.5px solid #ACACAC !important;
+    border-radius: 4px !important;
+}
+.order-account-form .ant-picker input{
+  border: none !important;
+}
+.order-account-form label{
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 500;
+  margin-bottom: 14px !important;
+}
+.order-account-form input::placeholder, .order-account-form select::placeholder{
+  color: #ACACAC !important;
+}
+.order-account-form .ant-col{
+  margin-top: 21px !important;
+}
+.card-form-clarity .new-conatiner-form-layout{
+  max-width: 1355px !important;
+}
 @media (prefers-reduced-motion: no-preference) {
   .App-logo {
     animation: App-logo-spin infinite 20s linear;
@@ -371,6 +406,3 @@ nav {
   }
 }
 
-@media (max-width: 359px){
-   
-}
