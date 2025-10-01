@@ -14,9 +14,7 @@ export const fetchProductDetails = async ({ setProduct }) => {
         try {
             const response = await fetchWrapper(`/product/${productName}`);
             const data = await response;
-            if (setProduct) {
                 setProduct(data);
-            }
             return data;
         } catch (error) {
             console.error('Error fetching product details:', error);

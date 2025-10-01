@@ -18,7 +18,7 @@ const paymentIcons = [
 ];
 
 const ProductCard = ({ product }) => {
-    const [showModal, setShowModal] = useState(false);
+    const [clarityRequestModal, setClarityRequestModal] = useState(false);
     const [details, setDetails] = useState(null);
     const pathname = usePathname();
 
@@ -77,15 +77,15 @@ const ProductCard = ({ product }) => {
             {/* Callback Button */}
             <div className="mt-6 lg:pr-[30px]">
                 <button
-                    onClick={() => setShowModal(true)}
+                    onClick={() => setClarityRequestModal(true)}
                     className="w-full bg-[#2BAEA6] text-white py-2 h-[45px] rounded-[8px] font-semibold lg:text-lg"
                 >
                     Request a Callback
                 </button>
             </div>
 
-            <Modal show={showModal}>
-                <ClarityRequestModal setClarityRequest={setShowModal} />
+            <Modal show={clarityRequestModal}>
+                <ClarityRequestModal setClarityRequestModal={setClarityRequestModal} />
             </Modal>
         </div>
     );
