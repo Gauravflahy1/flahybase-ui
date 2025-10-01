@@ -9,8 +9,6 @@ const NeuroCheckout = () => {
 
   const [product, setProduct] = useState(null);
 
-  console.log(product,"product")
-
   useEffect(() => {
     fetchProductDetails({
       setProduct,

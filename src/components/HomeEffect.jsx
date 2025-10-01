@@ -4,7 +4,6 @@ import { loadSlim } from "tsparticles-slim"
 
 const HomeEffect = () => {
     const particlesInit = useCallback(async engine => {
-        console.log(engine);
         // you can initiate the tsParticles instance (engine) here, adding custom shapes or presets
         // this loads the tsparticles package bundle, it's the easiest method for getting everything ready
         await loadSlim(engine);   
