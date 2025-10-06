@@ -10,7 +10,7 @@ const CheckoutLayout = ({ children, product }) => {
                 <div className='lg:absolute bg-[#FEFAE5] w-[50%] top-0 right-0 h-full'></div>
                 <div className='mx-auto lg:container new-conatiner-form-layout'>
                     {product ? <div className='grid md:grid-cols-2 grid-cols-1 h-full'>
-                        <div className='pt-6 md:order-1 order-2 lg:min-h-[calc(100vh-234px)] max-h-full xl:px-0 px-[15px] pb-5'>
+                        <div className='pt-6 md:order-1 order-2 lg:min-h-[calc(100vh-234px)] max-h-full xl:px-0 px-[20px] pb-5'>
                             {children}
                         </div>
                         <div className='md:order-2 order-1 h-full lg:min-h-[calc(100vh-234px)] max-h-full'>

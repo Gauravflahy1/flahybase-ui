@@ -374,6 +374,15 @@ nav {
   .genetics-content{
     border-top: 0;
   }
+  .summary-section .ant-card-head{
+    border-color: #E5E2D1 !important;
+  }
+  .order-account-form label{
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 500;
+    margin-bottom: 4px !important;
+  }
 }
 
 @media (max-width: 400px) {

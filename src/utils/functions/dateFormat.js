@@ -10,5 +10,5 @@ export function formatDateToDDMMYYYY(dateString) {
   
 
 export const formatToCustomDate = (isoDate) => {
-  return dayjs(isoDate).format("MMMDD,YYYY");
+  return dayjs(isoDate).format("MMM DD,YYYY");
 };

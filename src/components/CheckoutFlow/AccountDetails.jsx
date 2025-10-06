@@ -11,7 +11,7 @@ const labelStyle = { fontWeight: '500', display: 'block', marginBottom: 4 };
 const AccountDetails = ({ formik }) => (
   <div className='order-account-form'>
     <Row gutter={16}>
-      <Col span={12}>
+      <Col xs={24} sm={12}>
         <label style={labelStyle}>First Name</label>
         <Input
           placeholder="First Name"
@@ -25,7 +25,7 @@ const AccountDetails = ({ formik }) => (
         )}
       </Col>
 
-      <Col span={12}>
+      <Col xs={24} sm={12}>
         <label style={labelStyle}>Last Name</label>
         <Input
           placeholder="Last Name"
@@ -39,8 +39,9 @@ const AccountDetails = ({ formik }) => (
         )}
       </Col>
     </Row>
+
     <Row gutter={16}>
-      <Col span={12} style={{ marginTop: 16 }}>
+      <Col xs={24} sm={12} style={{ marginTop: 16 }}>
         <label style={labelStyle}>Phone Number</label>
         <Input
           placeholder="Phone"
@@ -61,7 +62,8 @@ const AccountDetails = ({ formik }) => (
           <div style={{ color: 'red' }}>{formik.errors.contact}</div>
         )}
       </Col>
-      <Col span={12} style={{ marginTop: 16 }}>
+
+      <Col xs={24} sm={12} style={{ marginTop: 16 }}>
         <label style={labelStyle}>Gender</label>
         <Select
           placeholder="Select Gender"
@@ -82,7 +84,8 @@ const AccountDetails = ({ formik }) => (
     </Row>
 
 
-    <div style={{ marginTop: 16 }}>
+
+    <div className='sm:!mt-[16px] !mt-[35px]'>
       <label style={labelStyle}>Email Address</label>
       <Input
         placeholder="Email"
