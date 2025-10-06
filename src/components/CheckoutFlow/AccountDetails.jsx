@@ -1,8 +1,8 @@
 'use client';
 import React from 'react';
 import { Row, Col, Input, Select, DatePicker } from 'antd';
-import { UserOutlined, PhoneOutlined, MailOutlined } from '@ant-design/icons';
 import moment from 'moment';
+import { isValidNumber } from '@/utils/regex';
 
 const { Option } = Select;
 
@@ -45,6 +45,11 @@ const AccountDetails = ({ formik }) => (
         <Input
           placeholder="Phone"
           name="contact"
+          onInput={(e) => {
+            e.target.value = e.target.value
+              .replace(isValidNumber, "")
+              .slice(0, 10);
+          }}
           onChange={(e) => {
             const onlyNums = e.target.value.replace(/[^0-9]/g, '');
             formik.setFieldValue('contact', onlyNums);
@@ -74,7 +79,6 @@ const AccountDetails = ({ formik }) => (
           <div style={{ color: 'red' }}>{formik.errors.gender}</div>
         )}
       </Col>
-
     </Row>
 
 
@@ -94,12 +98,14 @@ const AccountDetails = ({ formik }) => (
 
     <div style={{ marginTop: 16 }}>
       <label style={labelStyle}>Date of Birth</label>
-      <DatePicker
-        placeholder="Date of Birth"
-        style={{ width: '100%' }}
-        format="DD-MM-YYYY"
-        value={formik.values.date_of_birth ? moment(formik.values.date_of_birth) : null}
-        onChange={(date) => formik.setFieldValue('date_of_birth', date)}
+      <input
+        type="date"
+        name="date_of_birth"
+        value={formik.values.date_of_birth}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        max={moment().format('YYYY-MM-DD')}
+        style={{ width: '100%', padding: '8px', borderRadius: '4px', border: '1px solid #d9d9d9' }}
       />
       {formik.touched.date_of_birth && formik.errors.date_of_birth && (
         <div style={{ color: 'red' }}>{formik.errors.date_of_birth}</div>

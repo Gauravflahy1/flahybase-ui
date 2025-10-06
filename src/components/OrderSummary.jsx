@@ -25,7 +25,7 @@ const OrderSummary = ({
         <Col>
           <div className="relative w-[70px] h-[70px] rounded bg-[#E6D2CE] mr-4 flex items-center justify-center">
             <img
-              src={product?.image}
+              src="/clarity/clarity-banner-1.webp"
               alt={product?.name}
               className="w-[70px] h-[70px] object-cover"
             />
@@ -45,7 +45,6 @@ const OrderSummary = ({
             </Col>
             <Col style={{ textAlign: 'right' }}>
               <Text className='text-lg text-[#0A0D13] font-semibold leading-[22px] ' strong>INR {amountInInr?.toLocaleString()}</Text>
-               <Text type="secondary" className="block text-[#595959] text-lg leading-[22px] font-medium mt-2">USD {(amountInInr / 85).toFixed(0)}</Text>
             </Col>
           </Row>
         </Col>
@@ -58,6 +57,10 @@ const OrderSummary = ({
         <Text className='text-[15px]  text-[#0A0D13] font-medium leading-[22px] font-montserrat'>Subtotal</Text>
         <Text className='text-[15px]  text-[#0A0D13] !font-bold leading-[22px]' strong>INR {subtotal.toLocaleString()}</Text>
       </Row>
+      <Row justify="space-between">
+        <Text className='text-[15px]  text-[#0A0D13] font-medium leading-[22px] font-montserrat'>GST (18%)</Text>
+        <Text className='text-[15px]  text-[#0A0D13] !font-bold leading-[22px]' strong>INR {gstAmount.toLocaleString()}</Text>
+      </Row>
 
       <Divider className='bg-[#ACACAC]'/>
 
@@ -65,9 +68,6 @@ const OrderSummary = ({
       <Row className='items-center' justify="space-between" align="bottom">
         <Col>
           <Title level={5} className='text-[15px]  text-[#0A0D13] font-medium leading-[22px] font-montserrat !mb-0'>Total</Title>
-          <Text type="secondary" className="text-sm text-[#595959] font-normal leading-[22px]">
-            Additional Taxes will be added at checkout
-          </Text>
         </Col>
         <Col>
           <Title level={4} className="text-[#0A0D13] !text-[30px] leading-[18px] font-semibold !m-0 ">
