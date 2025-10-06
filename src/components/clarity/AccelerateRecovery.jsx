@@ -41,13 +41,7 @@ const AccelerateRecovery = () => {
     <div className="bg-[#E4F7F6] lg:py-[50px] py-[30px]">
       <div className="container mx-auto px-4">
         <h2 className="lg:text-[36px] text-[26px] lg:leading-[43px] leading-[30px] md:px-0 px-4 font-bold text-center mb-10">
-          {heading.split(' ').map((part, i) =>
-            i === 0 ? (
-              <React.Fragment key={i}>{part} </React.Fragment>
-            ) : (
-              <span key={i} className="block">{part}</span>
-            )
-          )}
+          {heading}
         </h2>
 
         <div className="flex flex-wrap justify-center gap-6">
