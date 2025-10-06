@@ -1,6 +1,6 @@
 'use client';
 import React, { useEffect, useState } from 'react';
-import { Country, State, City } from 'country-state-city';
+import { State, City } from 'country-state-city';
 import { Row, Col, Input, Select } from 'antd';
 
 const { Option } = Select;
@@ -9,51 +9,32 @@ const labelStyle = { fontWeight: '500', display: 'block', marginBottom: 4 };
 
 const DeliveryAddress = ({ formik }) => {
   const [locationData, setLocationData] = useState({
-    countries: [],
     states: [],
     cities: [],
   });
 
-  // Load countries on mount
+  // Load states on mount (India only)
   useEffect(() => {
-    const allCountries = Country.getAllCountries();
-    setLocationData(prev => ({ ...prev, countries: allCountries }));
+    const allStates = State.getStatesOfCountry('IN');
+    setLocationData(prev => ({
+      ...prev,
+      states: allStates,
+      cities: [],
+    }));
   }, []);
-
-  // Load states when country changes
-  useEffect(() => {
-    if (formik.values.country) {
-      const selectedCountry = locationData.countries.find(
-        (c) => c.name === formik.values.country
-      );
-      if (selectedCountry) {
-        const allStates = State.getStatesOfCountry(selectedCountry.isoCode);
-        setLocationData(prev => ({
-          ...prev,
-          states: allStates,
-          cities: [],
-        }));
-        formik.setFieldValue('state', '');
-        formik.setFieldValue('city', '');
-      }
-    }
-  }, [formik.values.country]);
 
   // Load cities when state changes
   useEffect(() => {
-    if (formik.values.country && formik.values.state) {
-      const selectedCountry = locationData.countries.find(
-        (c) => c.name === formik.values.country
-      );
+    if (formik.values.state) {
       const selectedState = locationData.states.find(
         (s) => s.name === formik.values.state
       );
-      if (selectedCountry && selectedState) {
-        const allCities = City.getCitiesOfState(
-          selectedCountry.isoCode,
-          selectedState.isoCode
-        );
-        setLocationData(prev => ({ ...prev, cities: allCities }));
+      if (selectedState) {
+        const allCities = City.getCitiesOfState('IN', selectedState.isoCode);
+        setLocationData(prev => ({
+          ...prev,
+          cities: allCities,
+        }));
         formik.setFieldValue('city', '');
       }
     }
@@ -97,21 +78,13 @@ const DeliveryAddress = ({ formik }) => {
         <Col xs={24} sm={12}>
           <label style={labelStyle}>Country</label>
           <Select
-            placeholder="Select Country"
-            value={formik.values.country}
-            onChange={(value) => formik.setFieldValue('country', value)}
-            onBlur={formik.handleBlur}
+            placeholder="Country"
+            value="India"
+            disabled
             style={{ width: '100%' }}
           >
-            {locationData.countries.map((country) => (
-              <Option key={country.isoCode} value={country.name}>
-                {country.name}
-              </Option>
-            ))}
+            <Option value="India">India</Option>
           </Select>
-          {formik.touched.country && formik.errors.country && (
-            <div style={{ color: 'red' }}>{formik.errors.country}</div>
-          )}
         </Col>
 
         <Col xs={24} sm={12}>
@@ -122,7 +95,6 @@ const DeliveryAddress = ({ formik }) => {
             onChange={(value) => formik.setFieldValue('state', value)}
             onBlur={formik.handleBlur}
             style={{ width: '100%' }}
-            disabled={!locationData.states.length}
           >
             {locationData.states.map((state) => (
               <Option key={state.isoCode} value={state.name}>
@@ -131,7 +103,7 @@ const DeliveryAddress = ({ formik }) => {
             ))}
           </Select>
           {formik.touched.state && formik.errors.state && (
-            <div style={{ color: 'red' }}>{formik.errors.state}</div>
+            <div style={{ color: 'red',paddingTop: "15px" }}>{formik.errors.state}</div>
           )}
         </Col>
       </Row>
@@ -154,7 +126,7 @@ const DeliveryAddress = ({ formik }) => {
             ))}
           </Select>
           {formik.touched.city && formik.errors.city && (
-            <div style={{ color: 'red' }}>{formik.errors.city}</div>
+            <div style={{ color: 'red',paddingTop: "15px" }}>{formik.errors.city}</div>
           )}
         </Col>
 

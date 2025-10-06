@@ -78,7 +78,7 @@ const AccountDetails = ({ formik }) => (
           <Option value="other">Other</Option>
         </Select>
         {formik.touched.gender && formik.errors.gender && (
-          <div style={{ color: 'red' }}>{formik.errors.gender}</div>
+          <div style={{ color: 'red',paddingTop: "15px" }}>{formik.errors.gender}</div>
         )}
       </Col>
     </Row>

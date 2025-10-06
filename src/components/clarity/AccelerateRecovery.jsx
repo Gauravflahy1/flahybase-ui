@@ -8,11 +8,6 @@ import StrengthIcon from './icons/StrengthIcon';
 import SavingsIcon from './icons/SavingsIcon';
 import ComfortIcon from './icons/ComfortIcon';
 
-// Example extra icons for the neuro page
-import BrainIcon from './icons/BrainIcon';
-import FocusIcon from './icons/FocusIcon';
-import CalmIcon from './icons/CalmIcon';
-
 // Define separate benefit lists
 const clarityBenefits = [
   { title: "Personalized Prescription Best Possible Outcome", icon: <PrescriptionIcon /> },
@@ -23,9 +18,9 @@ const clarityBenefits = [
 ];
 
 const neuroBenefits = [
-  { title: "Enhance Cognitive Performance", icon: <BrainIcon /> },
-  { title: "Improve Mental Focus and Clarity", icon: <FocusIcon /> },
-  { title: "Support Emotional Balance", icon: <CalmIcon /> },
+  { title: "Enhance Cognitive Performance", icon: <DosageIcon /> },
+  { title: "Improve Mental Focus and Clarity", icon: <ComfortIcon /> },
+  { title: "Support Emotional Balance", icon: <SavingsIcon /> },
   { title: "Personalized Neurological Insights", icon: <PrescriptionIcon /> },
   { title: "Optimize Treatment Effectiveness", icon: <StrengthIcon /> },
 ];

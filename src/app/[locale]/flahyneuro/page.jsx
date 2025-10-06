@@ -1,4 +1,5 @@
-import React from 'react'
+'use client';
+import React, { useState, useEffect } from 'react'
 import '../../landingPage.css'
 import ConditionTest from '@/components/clarity/ConditionsWeTest'
 import AccelerateRecovery from '@/components/clarity/AccelerateRecovery'
@@ -13,9 +14,15 @@ import Image from 'next/image'
 import ProductList from '@/components/clarity/ClarityPayment'
 import ClarityTestProcessMobile from '@/components/clarity/ClarityTestProcessMobile'
 import { useTranslations } from 'next-intl'
+import { useRouter, useSearchParams } from 'next/navigation'
+import OrderConfirmationModal from '@/components/CheckoutFlow/OrderConfirmationModal'
 
 const FlahyNeuroPage = () => {
     const t = useTranslations("landingPage");
+    const router = useRouter();
+    const searchParams = useSearchParams();
+    const [showModal, setShowModal] = useState(false);
+
 
     const flahyNeuroProductDetails = {
         id: 1,
@@ -28,6 +35,24 @@ const FlahyNeuroPage = () => {
             "Additional emerging biomarker assessments further help with care personalization, nutrition, and lifestyle changes."
         ],
     }
+
+    useEffect(() => {
+        const confirmation = searchParams.get("orderConfirmation");
+        if (confirmation === "true") {
+            setShowModal(true);
+        }
+    }, [searchParams]);
+
+    const handleCloseModal = () => {
+        setShowModal(false);
+
+        const params = new URLSearchParams(Array.from(searchParams.entries()));
+        params.delete("orderConfirmation");
+        params.delete("order_id");
+
+        const newUrl = `${window.location.pathname}?${params.toString()}`;
+        router.replace(newUrl, { scroll: false });
+    };
 
     return (
         <>
@@ -60,6 +85,10 @@ const FlahyNeuroPage = () => {
             <IntendedClarity />
             <RequestAppointment />
             <ClarityFaq />
+            {showModal ? <OrderConfirmationModal
+                show={showModal}
+                onClose={handleCloseModal}
+            /> : null}
         </>
     )
 }

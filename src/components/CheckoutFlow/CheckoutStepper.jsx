@@ -7,7 +7,6 @@ import * as Yup from "yup";
 import AccountDetails from "./AccountDetails";
 import DeliveryAddress from "./DeliveryAddress";
 import ShippingMethod from "./ShippingMethod";
-import OrderConfirmationModal from "./OrderConfirmationModal";
 
 import fetchWrapper from "@/api/fetchWrapper";
 import { initiateRazorpayPayment } from "@/api/fetchProductDetails";
@@ -64,7 +63,7 @@ const initialValues = {
   date_of_birth: "",
   address_line_1: "",
   address_line_2: "",
-  country: "",
+  country: "India",
   state: "",
   city: "",
   pincode: "",
@@ -122,7 +121,7 @@ const StepperPage = ({ product }) => {
         product?.slug,
         (order_id) => {
           setOrderId(order_id);
-          setShowModal(true);
+          window.location.replace(`/en/${product?.slug}?order_id=${order_id}&orderConfirmation=true`);
         }
       );
     } catch (error) {
@@ -148,8 +147,8 @@ const StepperPage = ({ product }) => {
           <div key={item.title} className="flex flex-col justify-center items-center text-center">
             <div
               className={`w-[22px] h-[22px] flex items-center justify-center text-xs font-bold leading-[32px] rounded-full border-2  z-10 ${current >= index
-                  ? 'bg-[#2BAEA6] border-[#2BAEA6] text-white'
-                  : 'bg-[#8BD2CA] border-[#8BD2CA] text-white'
+                ? 'bg-[#2BAEA6] border-[#2BAEA6] text-white'
+                : 'bg-[#8BD2CA] border-[#8BD2CA] text-white'
                 }`}
             >
               {index + 1}
@@ -209,16 +208,6 @@ const StepperPage = ({ product }) => {
           </Form>
         )}
       </Formik>
-
-      {/* ✅ Confirmation Modal */}
-      <OrderConfirmationModal
-        show={showModal}
-        onClose={() => {
-          window.location.href = `/en/user/auth/login`;
-          setShowModal(false)
-        }}
-        orderId={orderId}
-      />
     </div>
   );
 };

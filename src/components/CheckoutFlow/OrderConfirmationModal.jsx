@@ -1,9 +1,12 @@
 "use client";
 import Modal from "@/ui/modals/Modal";
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import React from "react";
 
 const OrderConfirmationModal = ({ show, onClose }) => {
+  const searchParams = useSearchParams();
+  const orderId = searchParams.get("order_id");
   return (
     <Modal show={show} onClose={onClose}>
       <div>
@@ -29,6 +32,10 @@ const OrderConfirmationModal = ({ show, onClose }) => {
 
         <p className="text-xl font-semibold mb-6 text-center">
           Order Confirmed
+        </p>
+
+        <p className="text-lg font-semibold mb-4 text-center">
+          Order ID: #{orderId}
         </p>
 
         <button
