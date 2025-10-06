@@ -27,7 +27,7 @@ const OrderConfirmationModal = ({ show, onClose }) => {
           />
         </div>
 
-        <p className="text-xl font-semibold mb-6">
+        <p className="text-xl font-semibold mb-6 text-center">
           Order Confirmed
         </p>
 

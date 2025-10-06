@@ -2,6 +2,7 @@
 import React from 'react';
 import { paymentCountries } from '@/utils/constants';
 import { Row, Col, Input, Select } from 'antd';
+import { isValidNumber } from '@/utils/regex';
 
 const labelStyle = { fontWeight: '500', display: 'block', marginBottom: 4 };
 
@@ -99,6 +100,11 @@ const DeliveryAddress = ({ formik }) => (
         <Input
           placeholder="ZIP Code"
           name="pincode"
+          onInput={(e) => {
+            e.target.value = e.target.value
+              .replace(isValidNumber, "")
+              .slice(0, 6);
+          }}
           onChange={(e) => {
             const onlyNums = e.target.value.replace(/[^0-9]/g, '');
             formik.setFieldValue('pincode', onlyNums);

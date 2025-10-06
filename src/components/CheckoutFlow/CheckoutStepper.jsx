@@ -25,8 +25,11 @@ const accountValidation = Yup.object({
     .matches(/^[0-9]{10,15}$/, "Phone number must be 10 to 15 digits"),
   gender: Yup.string().required("Please select your gender"),
   email: Yup.string()
-    .email("Please enter a valid email address")
-    .required("Email is required"),
+    .required("Email is required")
+    .matches(
+      /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+      "Please enter a valid email address"
+    ),
   date_of_birth: Yup.date()
     .required("Date of Birth is required")
     .max(new Date(), "Date of Birth cannot be in the future"),
@@ -40,14 +43,14 @@ const addressValidation = Yup.object({
   city: Yup.string().required("City is required"),
   pincode: Yup.string()
     .required("ZIP Code is required")
-    .matches(/^[0-9]{4,10}$/, "ZIP Code must be 4 to 10 digits"),
+    .matches(/^[0-9]{6}$/, "ZIP Code must be 6 digits"),
 });
 
 // Steps
 const steps = [
-  { title: <>Create<br/>Account</>, component: AccountDetails, validation: accountValidation },
-  { title: <>Delivery<br/>Address</>, component: DeliveryAddress, validation: addressValidation },
-  { title: <>Shipping<br/>Method</>, component: ShippingMethod },
+  { title: <>Create<br />Account</>, component: AccountDetails, validation: accountValidation },
+  { title: <>Delivery<br />Address</>, component: DeliveryAddress, validation: addressValidation },
+  { title: <>Shipping<br />Method</>, component: ShippingMethod },
 ];
 
 
@@ -138,18 +141,16 @@ const StepperPage = ({ product }) => {
       {/* Stepper */}
       <div className="flex justify-between items-center mb-[20px] relative">
         <div
-                className={`absolute top-[10px] left-[40px] 2xl:w-[87%] xl:w-[85%] lg:w-[81%] md:w-[76%] sm:w-[77%] w-[79%] h-[1px] ${
-                  'bg-black'
-                }`}
-              ></div>
+          className={`absolute top-[10px] left-[40px] 2xl:w-[87%] xl:w-[85%] lg:w-[81%] md:w-[76%] sm:w-[77%] w-[79%] h-[1px] ${'bg-black'
+            }`}
+        ></div>
         {steps.map((item, index) => (
           <div key={item.title} className="flex flex-col justify-center items-center text-center">
             <div
-              className={`w-[22px] h-[22px] flex items-center justify-center text-xs font-bold leading-[32px] rounded-full border-2  z-10 ${
-                current >= index
+              className={`w-[22px] h-[22px] flex items-center justify-center text-xs font-bold leading-[32px] rounded-full border-2  z-10 ${current >= index
                   ? 'bg-[#2BAEA6] border-[#2BAEA6] text-white'
                   : 'bg-[#8BD2CA] border-[#8BD2CA] text-white'
-              }`}
+                }`}
             >
               {index + 1}
             </div>
@@ -188,6 +189,7 @@ const StepperPage = ({ product }) => {
                 <button
                   type="button"
                   onClick={prev}
+                  disabled={loader}
                   className="px-6 py-2 w-full rounded bg-[#7f7f7f] text-white font-semibold hover:bg-gray-300"
                 >
                   Previous
@@ -201,7 +203,7 @@ const StepperPage = ({ product }) => {
                 disabled={loader}
                 className="px-6 py-2 w-full rounded bg-[#2BAEA6] text-white hover:[#2BAEA6] h-[45px] text-lg font-semibold leading-none"
               >
-                {current === steps.length - 1 ? 'Order Now' : 'Continue to Next Step'}
+                {current === steps.length - 1 ? `${loader ? 'Please wait...' : 'Order Now'}` : 'Continue to Next Step'}
               </button>
             </div>
           </Form>
@@ -213,7 +215,8 @@ const StepperPage = ({ product }) => {
         show={showModal}
         onClose={() => {
           window.location.href = `/en/user/auth/login`;
-          setShowModal(false)}}
+          setShowModal(false)
+        }}
         orderId={orderId}
       />
     </div>
