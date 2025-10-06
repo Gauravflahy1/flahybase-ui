@@ -10,7 +10,7 @@ export const Assistant = () => {
   const runtime = useChatRuntime({
     api: "/api/chat",
   });
-// 
+
   return (
     <AssistantRuntimeProvider runtime={runtime}>
      <SidebarProvider>
