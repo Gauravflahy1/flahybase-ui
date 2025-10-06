@@ -52,7 +52,7 @@ const ProductCard = ({ product }) => {
                         {paymentIcons.map(({ id, src, alt, bg, size = 40 }) => (
                             <div
                                 key={id}
-                                className={`w-[56px] h-[39px] flex items-center justify-center border border-[#D9D9D9] rounded-[8px] shadow-[0_0_20px_0_#00000012] ${bg ? `bg-[${bg}]` : "bg-white"}`}
+                                className={`w-[56px] h-[39px] flex items-center justify-center border border-[#D9D9D9] rounded-[8px] shadow-[0_0_20px_0_#00000012] ${bg ? `bg-[#1F72CD]` : "bg-white"}`}
                             >
                                 <Image src={src} alt={alt} width={size} height={size} className="object-contain" />
                             </div>

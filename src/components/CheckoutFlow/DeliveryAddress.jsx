@@ -19,7 +19,7 @@ const DeliveryAddress = ({ formik }) => (
           onChange={formik.handleChange}
           onBlur={formik.handleBlur}
           value={formik.values.address_line_1}
-           
+
         />
         {formik.touched.address_line_1 && formik.errors.address_line_1 && (
           <div style={{ color: 'red' }}>{formik.errors.address_line_1}</div>
@@ -28,82 +28,80 @@ const DeliveryAddress = ({ formik }) => (
     </Row>
     <Row gutter={16}>
       <Col span={24}>
-          <label style={labelStyle}>Address Line 2</label>
-          <Input
-            placeholder="Address Line 2"
-            name="address_line_2"
-            onChange={formik.handleChange}
-            onBlur={formik.handleBlur}
-            value={formik.values.address_line_2}
-             
-          />
-          {formik.touched.address_line_2 && formik.errors.address_line_2 && (
-            <div style={{ color: 'red' }}>{formik.errors.address_line_2}</div>
-          )}
+        <label style={labelStyle}>Address Line 2</label>
+        <Input
+          placeholder="Address Line 2"
+          name="address_line_2"
+          onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          value={formik.values.address_line_2}
+
+        />
+        {formik.touched.address_line_2 && formik.errors.address_line_2 && (
+          <div style={{ color: 'red' }}>{formik.errors.address_line_2}</div>
+        )}
       </Col>
     </Row>
 
     <Row gutter={16}>
-      <Col span={12}>
-          <label style={labelStyle}>Country</label>
+      <Col xs={24} sm={12}>
+        <label style={labelStyle}>Country</label>
         <Select
           placeholder="Country"
           name="country"
-          onChange={value => formik.setFieldValue('country', value)}
+          onChange={(value) => formik.setFieldValue('country', value)}
           onBlur={formik.handleBlur}
           value={formik.values.country}
           style={{ width: '100%', marginBottom: 16 }}
         >
-          {paymentCountries.map(country => (
+          {paymentCountries.map((country) => (
             <Option key={country.value} value={country.value}>
               {country.label}
             </Option>
           ))}
-    </Select>
-    {formik.touched.country && formik.errors.country && (
-      <div style={{ color: 'red' }}>{formik.errors.country}</div>
-    )}
+        </Select>
+        {formik.touched.country && formik.errors.country && (
+          <div style={{ color: 'red' }}>{formik.errors.country}</div>
+        )}
       </Col>
-      <Col span={12}>
-      <label style={labelStyle}>State</label>
+
+      <Col xs={24} sm={12}>
+        <label style={labelStyle}>State</label>
         <Input
           placeholder="State"
           name="state"
           onChange={formik.handleChange}
           onBlur={formik.handleBlur}
           value={formik.values.state}
-           
         />
         {formik.touched.state && formik.errors.state && (
           <div style={{ color: 'red' }}>{formik.errors.state}</div>
         )}
       </Col>
     </Row>
-   
-    <Row gutter={16}>
-      <Col span={12}> 
-      <label style={labelStyle}>City</label>
-          <Input
-            placeholder="City"
-            name="city"
-            onChange={formik.handleChange}
-            onBlur={formik.handleBlur}
-            value={formik.values.city}
-             
-          />
-          {formik.touched.city && formik.errors.city && (
-            <div style={{ color: 'red' }}>{formik.errors.city}</div>
-          )}
+
+    <Row gutter={16} >
+      <Col xs={24} sm={12}>
+        <label style={labelStyle}>City</label>
+        <Input
+          placeholder="City"
+          name="city"
+          onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          value={formik.values.city}
+        />
+        {formik.touched.city && formik.errors.city && (
+          <div style={{ color: 'red' }}>{formik.errors.city}</div>
+        )}
       </Col>
-      <Col span={12}>
-      <label style={labelStyle}>Postal Code</label>
+
+      <Col xs={24} sm={12}>
+        <label style={labelStyle}>Postal Code</label>
         <Input
           placeholder="ZIP Code"
           name="pincode"
           onInput={(e) => {
-            e.target.value = e.target.value
-              .replace(isValidNumber, "")
-              .slice(0, 6);
+            e.target.value = e.target.value.replace(isValidNumber, '').slice(0, 6);
           }}
           onChange={(e) => {
             const onlyNums = e.target.value.replace(/[^0-9]/g, '');
@@ -117,6 +115,7 @@ const DeliveryAddress = ({ formik }) => (
         )}
       </Col>
     </Row>
+
 
 
   </div>
