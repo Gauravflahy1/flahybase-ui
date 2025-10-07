@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import LandingPage from '../landingPage';
 import ConditionTest from '@/components/clarity/ConditionsWeTest';
 import AccelerateRecovery from '@/components/clarity/AccelerateRecovery';
@@ -14,10 +14,14 @@ import ProductList from '@/components/clarity/ClarityPayment';
 import ClarityTestProcessMobile from '@/components/clarity/ClarityTestProcessMobile';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
+import OrderConfirmationModal from '@/components/CheckoutFlow/OrderConfirmationModal';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 const FlahyClatrityPage = () => {
   const t = useTranslations("landingPage");
-
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const [showModal, setShowModal] = useState(false);
   const [popupImage, setPopupImage] = useState(null);
 
   const flahyClarityProductDetails = {
@@ -31,9 +35,25 @@ const FlahyClatrityPage = () => {
 
   const images = [
     "/clarity/clarity-banner-1.webp",
-    // "/clarity/clarity-banner-2.png",
-    // "/clarity/clarity-banner-3.png",
   ];
+
+  useEffect(() => {
+    const confirmation = searchParams.get("orderConfirmation");
+    if (confirmation === "true") {
+      setShowModal(true);
+    }
+  }, [searchParams]);
+
+  const handleCloseModal = () => {
+    setShowModal(false);
+
+    const params = new URLSearchParams(Array.from(searchParams.entries()));
+    params.delete("orderConfirmation");
+    params.delete("order_id");
+
+    const newUrl = `${window.location.pathname}?${params.toString()}`;
+    router.replace(newUrl, { scroll: false });
+  };
 
   return (
     <>
@@ -99,7 +119,7 @@ const FlahyClatrityPage = () => {
               width={500}
               height={500}
               alt="popup-image"
-              // className="rounded-md"
+            // className="rounded-md"
             />
             <button
               className="absolute w-[25px] h-[25px] rounded-full bg-[#000] flex items-center justify-center top-2 right-2 text-white text-2xl font-normal"
@@ -111,6 +131,10 @@ const FlahyClatrityPage = () => {
         </div>
       )}
 
+      {showModal ? <OrderConfirmationModal
+        show={showModal}
+        onClose={handleCloseModal}
+      /> : null}
 
     </>
   );

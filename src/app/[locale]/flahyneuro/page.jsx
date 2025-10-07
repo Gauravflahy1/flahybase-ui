@@ -1,4 +1,5 @@
-import React from 'react'
+'use client';
+import React, { useState, useEffect } from 'react'
 import '../../landingPage.css'
 import ConditionTest from '@/components/clarity/ConditionsWeTest'
 import AccelerateRecovery from '@/components/clarity/AccelerateRecovery'
@@ -13,9 +14,15 @@ import Image from 'next/image'
 import ProductList from '@/components/clarity/ClarityPayment'
 import ClarityTestProcessMobile from '@/components/clarity/ClarityTestProcessMobile'
 import { useTranslations } from 'next-intl'
+import { useRouter, useSearchParams } from 'next/navigation'
+import OrderConfirmationModal from '@/components/CheckoutFlow/OrderConfirmationModal'
 
 const FlahyNeuroPage = () => {
     const t = useTranslations("landingPage");
+    const router = useRouter();
+    const searchParams = useSearchParams();
+    const [showModal, setShowModal] = useState(false);
+
 
     const flahyNeuroProductDetails = {
         id: 1,
@@ -29,13 +36,31 @@ const FlahyNeuroPage = () => {
         ],
     }
 
+    useEffect(() => {
+        const confirmation = searchParams.get("orderConfirmation");
+        if (confirmation === "true") {
+            setShowModal(true);
+        }
+    }, [searchParams]);
+
+    const handleCloseModal = () => {
+        setShowModal(false);
+
+        const params = new URLSearchParams(Array.from(searchParams.entries()));
+        params.delete("orderConfirmation");
+        params.delete("order_id");
+
+        const newUrl = `${window.location.pathname}?${params.toString()}`;
+        router.replace(newUrl, { scroll: false });
+    };
+
     return (
         <>
             <div className=" lg:bg-[url('/clarity/hero-banner.png')] bg-[#FEFAE5] bg-no-repeat bg-cover bg-center lg:py-[60px] py-[30px] ">
                 <div className='container flex lg:flex-row flex-col lg:gap-[100px] gap-[34px] items-center justify-between'>
                     <div className='flex items-center lg:flex-row flex-col-reverse gap-[30px] lg:w-[59%] w-full'>
-                        <div className='flex lg:flex-col flex-row gap-[22px] '>
-                            <Image src={"/clarity/clarity-banner-1.webp"} width={100} height={100} quality={100} alt="flahy-clarity" />
+                        <div className='flex lg:flex-col flex-row gap-[22px] rounded-full overflow-hidden'>
+                            <Image className='object-cover' src={"/clarity/clarity-banner-1.webp"} width={100} height={100} quality={100} alt="flahy-clarity" />
                         </div>
                         <Image src={"/clarity/clarity-banner-img.webp"} width={515.8} height={500.45} alt='flahy-clarity' quality={100} />
                     </div>
@@ -44,8 +69,8 @@ const FlahyNeuroPage = () => {
                     </div>
                 </div>
             </div>
-            <ConditionTest />
             <AccelerateRecovery />
+            <ConditionTest />
             <ClarityReport />
             <GeneticsAi />
             <div className="hidden lg:block">
@@ -60,6 +85,10 @@ const FlahyNeuroPage = () => {
             <IntendedClarity />
             <RequestAppointment />
             <ClarityFaq />
+            {showModal ? <OrderConfirmationModal
+                show={showModal}
+                onClose={handleCloseModal}
+            /> : null}
         </>
     )
 }
