@@ -88,7 +88,7 @@ const ThreadWelcome = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 10 }}
               className="aui-thread-welcome-message-motion-1 text-2xl font-semibold">
-              Hello there!
+              FlahyAI
             </m.div>
             <m.div
               initial={{ opacity: 0, y: 10 }}
@@ -96,7 +96,7 @@ const ThreadWelcome = () => {
               exit={{ opacity: 0, y: 10 }}
               transition={{ delay: 0.1 }}
               className="aui-thread-welcome-message-motion-2 text-2xl text-muted-foreground/65">
-              How can I help you today?
+              Your Personal Health AI
             </m.div>
           </div>
         </div>
@@ -162,9 +162,9 @@ const Composer = () => {
     <div
       className="aui-composer-wrapper sticky bottom-0 mx-auto flex w-full max-w-[var(--thread-max-width)] flex-col gap-4 overflow-visible rounded-t-3xl bg-background pb-4 md:pb-6">
       <ThreadScrollToBottom />
-      <ThreadPrimitive.Empty>
+      {/* <ThreadPrimitive.Empty>
         <ThreadWelcomeSuggestions />
-      </ThreadPrimitive.Empty>
+      </ThreadPrimitive.Empty> */}
       <ComposerPrimitive.Root
         className="aui-composer-root relative flex w-full flex-col rounded-3xl border border-border bg-muted px-1 pt-2 shadow-[0_9px_9px_0px_rgba(0,0,0,0.01),0_2px_5px_0px_rgba(0,0,0,0.06)] dark:border-muted-foreground/15">
         <ComposerAttachments />
@@ -183,8 +183,8 @@ const Composer = () => {
 const ComposerAction = () => {
   return (
     <div
-      className="aui-composer-action-wrapper relative mx-1 mt-2 mb-2 flex items-center justify-end">
-      {/* <ComposerAddAttachment /> */}
+      className="aui-composer-action-wrapper relative mx-1 mt-2 mb-2 flex items-center justify-between">
+      <ComposerAddAttachment />
       <ThreadPrimitive.If running={false}>
         <ComposerPrimitive.Send asChild>
           <TooltipIconButton
