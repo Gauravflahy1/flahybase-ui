@@ -9,8 +9,8 @@ const OrderSummary = ({
   planName = 'Standard',
 }) => {
   const amountInInr = +(product.amount / 100).toFixed(2);
-  const subtotal = +(amountInInr / 1.18).toFixed(2);
-  const gstAmount = +(subtotal * 0.18).toFixed(2);
+  const subtotal = +(product.product_amount / 100).toFixed(2);
+  const gstAmount = +(product.tax_amount / 100).toFixed(2);
 
   return (
     <Card
@@ -41,7 +41,7 @@ const OrderSummary = ({
             <Col>
               <Text strong className="block md:text-lg text-sm text-[#0A0D13] font-semibold leading-[22px] md:mb-[10px] font-montserrat">{product?.name}</Text>
               <Text type="secondary" className="block md:text-base text-xs text-[#ACACAC] font-medium leading-[12px] md:mb-1 font-montserrat">{planName}</Text>
-             
+
             </Col>
             <Col style={{ textAlign: 'right' }}>
               <Text className='text-lg text-[#0A0D13] font-semibold leading-[22px] ' strong>INR {amountInInr?.toLocaleString()}</Text>
@@ -50,7 +50,7 @@ const OrderSummary = ({
         </Col>
       </Row>
 
-      <Divider className='sm:bg-[#ACACAC] bg-[#E5E2D1] sm:my-6 my-[15px]'/>
+      <Divider className='sm:bg-[#ACACAC] bg-[#E5E2D1] sm:my-6 my-[15px]' />
 
       {/* Subtotal */}
       <Row justify="space-between" className='sm:px-0 px-[20px]'>
@@ -62,12 +62,12 @@ const OrderSummary = ({
         <Text className='text-[15px]  text-[#0A0D13] !font-bold leading-[22px]' strong>INR {gstAmount.toLocaleString()}</Text>
       </Row>
 
-      <Divider className='sm:bg-[#ACACAC] bg-[#E5E2D1] sm:my-6 my-[15px]'/>
+      <Divider className='sm:bg-[#ACACAC] bg-[#E5E2D1] sm:my-6 my-[15px]' />
 
       {/* Total Section */}
       <Row className='items-center sm:px-0 px-[20px]' justify="space-between" align="bottom">
         <Col>
-          <Title level={5} className='text-[15px]  text-[#0A0D13] font-medium leading-[22px] font-montserrat !mb-0'>Total</Title>
+          <Title level={5} className='!text-[15px] text-[#0A0D13] font-medium leading-[22px] font-montserrat !mb-0'>Total</Title>
         </Col>
         <Col>
           <Title level={4} className="text-[#0A0D13] md:!text-[30px] text-lg leading-[18px] font-semibold !m-0 font-montserrat">

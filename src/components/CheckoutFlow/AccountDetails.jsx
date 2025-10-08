@@ -9,7 +9,7 @@ const { Option } = Select;
 const labelStyle = { fontWeight: '500', display: 'block', marginBottom: 4 };
 
 const AccountDetails = ({ formik }) => (
-  <div className='order-account-form'>
+  <div className='order-account-form font-montserrat'>
     <Row gutter={16}>
       <Col xs={24} sm={12}>
         <label style={labelStyle}>First Name</label>
@@ -21,7 +21,7 @@ const AccountDetails = ({ formik }) => (
           value={formik.values.first_name}
         />
         {formik.touched.first_name && formik.errors.first_name && (
-          <div style={{ color: 'red' }}>{formik.errors.first_name}</div>
+          <div style={{ color: 'red', fontSize:"14px", fontWeight: 400, fontFamily:"montserrat" }}>{formik.errors.first_name}</div>
         )}
       </Col>
 
@@ -35,7 +35,7 @@ const AccountDetails = ({ formik }) => (
           value={formik.values.last_name}
         />
         {formik.touched.last_name && formik.errors.last_name && (
-          <div style={{ color: 'red' }}>{formik.errors.last_name}</div>
+          <div style={{ color: 'red', fontSize:"14px", fontWeight: 400, fontFamily:"montserrat" }}>{formik.errors.last_name}</div>
         )}
       </Col>
     </Row>
@@ -59,7 +59,7 @@ const AccountDetails = ({ formik }) => (
           value={formik.values.contact}
         />
         {formik.touched.contact && formik.errors.contact && (
-          <div style={{ color: 'red' }}>{formik.errors.contact}</div>
+          <div style={{ color: 'red', fontSize:"14px", fontWeight: 400, fontFamily:"montserrat" }}>{formik.errors.contact}</div>
         )}
       </Col>
 
@@ -78,7 +78,7 @@ const AccountDetails = ({ formik }) => (
           <Option value="other">Other</Option>
         </Select>
         {formik.touched.gender && formik.errors.gender && (
-          <div style={{ color: 'red',paddingTop: "15px" }}>{formik.errors.gender}</div>
+          <div style={{ color: 'red', fontSize:"14px", fontWeight: 400, fontFamily:"montserrat",paddingTop: "15px" }}>{formik.errors.gender}</div>
         )}
       </Col>
     </Row>
@@ -95,7 +95,7 @@ const AccountDetails = ({ formik }) => (
         value={formik.values.email}
       />
       {formik.touched.email && formik.errors.email && (
-        <div style={{ color: 'red' }}>{formik.errors.email}</div>
+        <div style={{ color: 'red', fontSize:"14px", fontWeight: 400, fontFamily:"montserrat" }}>{formik.errors.email}</div>
       )}
     </div>
 
@@ -111,7 +111,7 @@ const AccountDetails = ({ formik }) => (
         style={{ width: '100%', padding: '8px', borderRadius: '4px', border: '1px solid #d9d9d9' }}
       />
       {formik.touched.date_of_birth && formik.errors.date_of_birth && (
-        <div style={{ color: 'red' }}>{formik.errors.date_of_birth}</div>
+        <div style={{ color: 'red', fontSize:"14px", fontWeight: 400, fontFamily:"montserrat" }}>{formik.errors.date_of_birth}</div>
       )}
     </div>
   </div>

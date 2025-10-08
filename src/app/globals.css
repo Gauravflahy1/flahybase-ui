@@ -3,9 +3,11 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-html{
+
+html {
   background-color: #edeef1;
 }
+
 body {
   color: #000000;
   background-color: #edeef1;
@@ -20,6 +22,12 @@ video {
   width: 100%;
   height: auto;
 }
+
+.ant-select-show-search .ant-select-selector input {
+  border: none !important;
+  box-shadow: none !important;
+}
+
 
 .display-style {
   color: #1b2c3f;
@@ -210,9 +218,11 @@ nav .menuItem {
   margin-top: 13px;
   left: 12px;
 }
-.report-table{
+
+.report-table {
   left: 0 !important;
 }
+
 .menuItem.active-tab span {
   color: #3b8c27;
 }
@@ -240,9 +250,10 @@ nav {
 .grid-type-box .three-dots-image {
   height: 19px !important;
 }
-.content-gradient{
-  background: linear-gradient(138.2deg, rgba(255,246,202,0.7) 3.43%, rgba(238,232,189,0.7) 48.88%, rgba(97,188,183,0.56) 88.89%),
-              linear-gradient(0deg, rgba(255,255,255,0.4), rgba(255,255,255,0.4));
+
+.content-gradient {
+  background: linear-gradient(138.2deg, rgba(255, 246, 202, 0.7) 3.43%, rgba(238, 232, 189, 0.7) 48.88%, rgba(97, 188, 183, 0.56) 88.89%),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4));
 }
 
 .App {
@@ -254,41 +265,51 @@ nav {
   pointer-events: none;
 }
 
-.summary-section .ant-card-head{
+.summary-section .ant-card-head {
   padding: 0;
 }
 
-.summary-section .ant-card-body{
+.summary-section .ant-card-body {
   padding: 32px 0;
 }
 
-.summary-section .ant-card-head{
+.summary-section .ant-card-head {
   border-color: #ACACAC !important;
 }
 
-.order-account-form .ant-input-affix-wrapper, .order-account-form input, .order-account-form .ant-select-selector, .order-account-form .ant-picker{
-      height: 46px !important;
-    border: 1.5px solid #ACACAC !important;
-    border-radius: 4px !important;
+.order-account-form .ant-input-affix-wrapper,
+.order-account-form input,
+.order-account-form .ant-select-selector,
+.order-account-form .ant-picker {
+  height: 46px !important;
+  border: 1.5px solid #ACACAC !important;
+  border-radius: 4px !important;
 }
-.order-account-form .ant-picker input{
+
+.order-account-form .ant-picker input {
   border: none !important;
 }
-.order-account-form label{
+
+.order-account-form label {
   font-size: 18px;
   line-height: 22px;
   font-weight: 500;
   margin-bottom: 14px !important;
 }
-.order-account-form input::placeholder, .order-account-form select::placeholder{
+
+.order-account-form input::placeholder,
+.order-account-form select::placeholder {
   color: #ACACAC !important;
 }
-.order-account-form .ant-col{
+
+.order-account-form .ant-col {
   margin-top: 21px !important;
 }
-.card-form-clarity .new-conatiner-form-layout{
+
+.card-form-clarity .new-conatiner-form-layout {
   max-width: 1355px !important;
 }
+
 @media (prefers-reduced-motion: no-preference) {
   .App-logo {
     animation: App-logo-spin infinite 20s linear;
@@ -309,6 +330,7 @@ nav {
 .App-link {
   color: #61dafb;
 }
+
 .custom-font {
   font-family: "NeueMontrealRegular";
 }
@@ -317,6 +339,7 @@ nav {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -351,6 +374,7 @@ nav {
     right: -31px;
   }
 }
+
 @media (max-width: 768px) {
   body {
     background-color: #edeef1;
@@ -367,17 +391,21 @@ nav {
   .grid-type-box .three-dots-image {
     height: 14px !important;
   }
-  .condition-icon svg{
+
+  .condition-icon svg {
     width: 70px;
     height: 70px;
   }
-  .genetics-content{
+
+  .genetics-content {
     border-top: 0;
   }
-  .summary-section .ant-card-head{
+
+  .summary-section .ant-card-head {
     border-color: #E5E2D1 !important;
   }
-  .order-account-form label{
+
+  .order-account-form label {
     font-size: 15px;
     line-height: 22px;
     font-weight: 500;
@@ -431,6 +459,7 @@ nav {
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
   }
+
   .dark {
     --background: 0 0% 3.9%;
     --foreground: 0 0% 98%;
@@ -465,6 +494,7 @@ nav {
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-background text-foreground;
   }
