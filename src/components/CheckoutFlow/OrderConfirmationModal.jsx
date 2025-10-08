@@ -16,7 +16,7 @@ const OrderConfirmationModal = ({ show, onClose }) => {
         >
           ×
         </button>
-        <h2 className="text-lg lg:text-xl font-semibold mb-4">
+        <h2 className="text-lg lg:text-xl font-semibold mb-4 text-center">
           Thank You For Your Purchase!
         </h2>
 

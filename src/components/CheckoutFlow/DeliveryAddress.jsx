@@ -78,6 +78,7 @@ const DeliveryAddress = ({ formik }) => {
         <Col xs={24} sm={12}>
           <label style={labelStyle}>Country</label>
           <Select
+            showSearch
             placeholder="Country"
             value="India"
             disabled
@@ -90,12 +91,14 @@ const DeliveryAddress = ({ formik }) => {
         <Col xs={24} sm={12}>
           <label style={labelStyle}>State</label>
           <Select
+            showSearch
             placeholder="Select State"
             value={formik.values.state}
             onChange={(value) => formik.setFieldValue('state', value)}
             onBlur={formik.handleBlur}
             style={{ width: '100%' }}
           >
+            <Option value="" disabled>Select State</Option>
             {locationData.states.map((state) => (
               <Option key={state.isoCode} value={state.name}>
                 {state.name}
@@ -103,7 +106,7 @@ const DeliveryAddress = ({ formik }) => {
             ))}
           </Select>
           {formik.touched.state && formik.errors.state && (
-            <div style={{ color: 'red',paddingTop: "15px" }}>{formik.errors.state}</div>
+            <div style={{ color: 'red', paddingTop: "15px" }}>{formik.errors.state}</div>
           )}
         </Col>
       </Row>
@@ -112,6 +115,7 @@ const DeliveryAddress = ({ formik }) => {
         <Col xs={24} sm={12}>
           <label style={labelStyle}>City</label>
           <Select
+            showSearch
             placeholder="Select City"
             value={formik.values.city}
             onChange={(value) => formik.setFieldValue('city', value)}
@@ -119,6 +123,7 @@ const DeliveryAddress = ({ formik }) => {
             style={{ width: '100%' }}
             disabled={!locationData.cities.length}
           >
+            <Option value="" disabled>Select City</Option>
             {locationData.cities.map((city) => (
               <Option key={city.name} value={city.name}>
                 {city.name}
@@ -126,7 +131,7 @@ const DeliveryAddress = ({ formik }) => {
             ))}
           </Select>
           {formik.touched.city && formik.errors.city && (
-            <div style={{ color: 'red',paddingTop: "15px" }}>{formik.errors.city}</div>
+            <div style={{ color: 'red', paddingTop: "15px" }}>{formik.errors.city}</div>
           )}
         </Col>
 

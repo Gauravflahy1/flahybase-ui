@@ -67,7 +67,7 @@ const OrderSummary = ({
       {/* Total Section */}
       <Row className='items-center sm:px-0 px-[20px]' justify="space-between" align="bottom">
         <Col>
-          <Title level={5} className='text-[15px]  text-[#0A0D13] font-medium leading-[22px] font-montserrat !mb-0'>Total</Title>
+          <Title level={5} className='!text-[15px]  text-[#0A0D13] font-medium leading-[22px] font-montserrat !mb-0'>Total</Title>
         </Col>
         <Col>
           <Title level={4} className="text-[#0A0D13] md:!text-[30px] text-lg leading-[18px] font-semibold !m-0 font-montserrat">

@@ -8,7 +8,7 @@ import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { isValidNumber } from "@/utils/regex";
 
-const ClarityRequestModal = ({ setClarityRequest }) => {
+const ClarityRequestModal = ({ onClose }) => {
   const [isLoading, setIsLoading] = useState(false);
 
     const formik = useFormik({
@@ -44,7 +44,7 @@ const ClarityRequestModal = ({ setClarityRequest }) => {
                 return;
             }
             toast(data.message || "Request sent successfully!");
-            setClarityRequest(false);
+            onClose();
         } catch (error) {
             toast.error(error || `${responseT("error.catchError")}`);
         } finally {
@@ -57,7 +57,7 @@ const ClarityRequestModal = ({ setClarityRequest }) => {
             <div className="bg-[linear-gradient(134.94deg,rgba(255,246,202,0.7)_7.73%,rgba(238,232,189,0.7)_46.77%,rgba(97,188,183,0.56)_81.13%),linear-gradient(0deg,rgba(255,255,255,0.8),rgba(255,255,255,0.8))] w-[90%] max-w-md rounded-2xl shadow-xl lg:py-[36px] lg:px-[43px] p-5 relative">
                 {/* Close Button */}
                 <button
-                    onClick={() => setClarityRequest(false)}
+                    onClick={onClose}
                     className="absolute top-3 right-3 text-gray-500 hover:text-gray-800 text-xl"
                 >
                     ✕

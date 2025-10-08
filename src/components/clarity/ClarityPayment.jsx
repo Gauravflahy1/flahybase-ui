@@ -85,7 +85,7 @@ const ProductCard = ({ product }) => {
             </div>
 
             <Modal show={clarityRequestModal}>
-                <ClarityRequestModal setClarityRequestModal={setClarityRequestModal} />
+                <ClarityRequestModal onClose={()=>{setClarityRequestModal(false)}} />
             </Modal>
         </div>
     );
