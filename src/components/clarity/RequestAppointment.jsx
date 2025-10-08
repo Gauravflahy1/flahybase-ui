@@ -18,11 +18,11 @@ const leftContents = [
   },
   {
     description: (
-      <>
-        You can also call us at <a href={`tel:+91${contactNumber}`} className="font-bold cursor-pointer">+91 {contactNumber}</a>
+      <p>
+        You can also call us at <a href={`tel:+91${contactNumber}`} className="font-bold cursor-pointer whitespace-nowrap">+91 {contactNumber}</a>
         <br />
         Alternatively, you can also view tele-health providers here!
-      </>
+      </p>
     ),
   },
 ];
