@@ -80,6 +80,10 @@ const UserDashboard = () => {
                 />
             </div>
             <div className="flex lg:flex-row flex-col items-stretch justify-center gap-5 my-5">
+            {dataList.length > 0 && <div
+                    className="lg:w-[31%] w-[100%] p-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC] cursor-pointer"
+                    onClick={handleModalToggle}
+                >Flahy AI</div>}
                 {dataList.length > 0 && <div
                     className="lg:w-[31%] w-[100%] p-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC] cursor-pointer"
                     onClick={handleModalToggle}

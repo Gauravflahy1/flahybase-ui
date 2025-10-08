@@ -1,3 +1,4 @@
+
 import {
   ActionBarPrimitive,
   BranchPickerPrimitive,
@@ -5,6 +6,7 @@ import {
   ErrorPrimitive,
   MessagePrimitive,
   ThreadPrimitive,
+  useAssistantApi,
 } from "@assistant-ui/react";
 import {
   ArrowDownIcon,
@@ -30,8 +32,9 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
 import * as m from "motion/react-m";
+import { useEffect } from "react";
 
-export const Thread = () => {
+export const Thread = ({ data }) => {
   return (
     <LazyMotion features={domAnimation}>
       <MotionConfig reducedMotion="user">
@@ -53,7 +56,7 @@ export const Thread = () => {
             <ThreadPrimitive.If empty={false}>
               <div className="aui-thread-viewport-spacer min-h-8 grow" />
             </ThreadPrimitive.If>
-            <Composer />
+            <Composer data={data} />
           </ThreadPrimitive.Viewport>
         </ThreadPrimitive.Root>
       </MotionConfig>
@@ -157,7 +160,83 @@ const ThreadWelcomeSuggestions = () => {
   );
 };
 
-const Composer = () => {
+const Composer = ({ data }) => {
+  const api = useAssistantApi();
+  console.log('api.', api.composer().getState())
+
+  const attachments = api.composer().getState().attachments.length > 0;
+
+  console.log('attachments', attachments)
+  // useEffect(() => {
+  //   api.composer().addAttachment()
+  //   if (data) {
+  //     api.composer().setText(data);
+  //     api.composer().send();
+  //   }
+  // }, [data])
+
+  // useEffect(() => {
+  //   const pdfUrl = "/example.pdf";
+  
+  //   fetch(pdfUrl)
+  //     .then(res => res.blob())
+  //     .then(blob => {
+  //       const file = new File([blob], "example.pdf", { type: "application/pdf" });
+  
+  //       api.composer().addAttachment({
+  //         name: file.name,
+  //         type: file.type,
+  //         file,
+  //       });
+
+  //         api.composer().setText("Treat the attached file(s) as a source of truth.");
+  //         api.composer().send();
+  //     })
+  //     .catch(err => console.error("Failed to load PDF:", err));
+  // }, []);
+
+useEffect(() => {
+  const pdfUrl = "/example.pdf";
+
+  const sendAttachmentWithText = async () => {
+    try {
+      const res = await fetch("/public/example.pdf");
+      const blob = await res.blob();
+  
+      // ✅ Ensure correct type and filename
+      const pdfFile = new File([blob], "example.pdf", {
+        type: blob.type || "application/pdf",
+      });
+  
+      // ✅ Double-check type (fallback if the blob type is empty)
+      const fileType =
+        pdfFile.type === "" ? "application/pdf" : pdfFile.type;
+
+        console.log('fileType', fileType)
+  
+      // ✅ Add the attachment
+      await api.composer().addAttachment({
+        name: pdfFile.name,
+        type: fileType,
+        file: pdfFile,
+      });
+  
+      // ✅ Add text
+      api.composer().setText("Treat the attached file(s) as a source of truth.");
+  
+      // ✅ Ensure attachment is registered before sending
+      setTimeout(() => {
+       api.composer().send();
+      }, 2000);
+    } catch (err) {
+      console.error("Failed to load or send PDF:", err);
+    }
+  };
+  
+  sendAttachmentWithText();
+  
+}, []);
+
   return (
     <div
       className="aui-composer-wrapper sticky bottom-0 mx-auto flex w-full max-w-[var(--thread-max-width)] flex-col gap-4 overflow-visible rounded-t-3xl bg-background pb-4 md:pb-6">
@@ -174,7 +253,7 @@ const Composer = () => {
           rows={1}
           autoFocus
           aria-label="Message input" />
-        <ComposerAction />
+        <ComposerAction data={data} />
       </ComposerPrimitive.Root>
     </div>
   );

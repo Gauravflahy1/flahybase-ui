@@ -1,6 +1,6 @@
 "use client";
 
-import { AssistantRuntimeProvider } from "@assistant-ui/react";
+import { AssistantRuntimeProvider, useAssistantApi } from "@assistant-ui/react";
 import { useChatRuntime } from "@assistant-ui/react-ai-sdk";
 import { Thread } from "@/components/assistant-ui/thread";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
@@ -15,6 +15,10 @@ export const Assistant = () => {
 
   const [initialized, setInitialized] = useState(false);
 
+  const api = useAssistantApi()
+
+  const [data, setData] = useState(null);
+
   useEffect(() => {
     if (!initialized) {
       const startThread = async () => {
@@ -25,42 +29,45 @@ export const Assistant = () => {
             alert(data.error)
           }
 
-          console.log({ data });
-
           const content =
-            data?.summary?.choices?.[0]?.message?.content ?? "No content available";
+            data?.summary?.output_text ?? "No content available";
+            setData(content)
 
-            console.log('runtime', runtime)
+            // if(content){
+            //   api.composer.send(content)
+            // }
+
+            console.log('runtime',content, runtime)
 
           // Start a new thread (since loadThread doesn't exist)
-          if (typeof runtime.startThread === "function") {
-            await runtime.startThread();
-          } else {
-            console.warn("runtime.startThread() method not available");
-          }
+          // if (typeof runtime.startThread === "function") {
+          //   await runtime.startThread();
+          // } else {
+          //   console.warn("runtime.startThread() method not available");
+          // }
 
-          // Append the assistant's initial message if method exists
-          if (typeof runtime.appendMessage === "function") {
-            runtime.appendMessage({
-              role: "assistant",
-              content,
-            });
-          } else if (runtime.thread && Array.isArray(runtime.thread.messages)) {
-            // Fallback: patch the messages array and update state
-            runtime.thread.messages.push({
-              id: `init-${Date.now()}`,
-              role: "assistant",
-              content,
-              createdAt: new Date().toISOString(),
-            });
-            if (typeof runtime.setThread === "function") {
-              runtime.setThread({ ...runtime.thread });
-            }
-          } else {
-            console.warn(
-              "Cannot append initial assistant message: no appendMessage or thread access"
-            );
-          }
+          // // Append the assistant's initial message if method exists
+          // if (typeof runtime.appendMessage === "function") {
+          //   runtime.appendMessage({
+          //     role: "assistant",
+          //     content,
+          //   });
+          // } else if (runtime.thread && Array.isArray(runtime.thread.messages)) {
+          //   // Fallback: patch the messages array and update state
+          //   runtime.thread.messages.push({
+          //     id: `init-${Date.now()}`,
+          //     role: "assistant",
+          //     content,
+          //     createdAt: new Date().toISOString(),
+          //   });
+          //   if (typeof runtime.setThread === "function") {
+          //     runtime.setThread({ ...runtime.thread });
+          //   }
+          // } else {
+          //   console.warn(
+          //     "Cannot append initial assistant message: no appendMessage or thread access"
+          //   );
+          // }
         } catch (error) {
           console.error("Failed to start thread:", error);
         }
@@ -88,7 +95,7 @@ export const Assistant = () => {
             </header>
 
             <div className="flex-1 overflow-hidden">
-              <Thread />
+              <Thread data={data} />
             </div>
           </SidebarInset>
         </div>

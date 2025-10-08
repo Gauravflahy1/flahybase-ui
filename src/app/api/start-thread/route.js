@@ -61,45 +61,25 @@ export async function GET() {
     try {
         const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
-        const file = await openai.files.create({
-            file: fs.createReadStream("public/example.pdf"),
-            purpose: "user_data",
-        });
-
         const response = await openai.responses.create({
-            model: "gpt-4-1106-preview",
+            model: "gpt-4o-mini",
             input: [
                 {
                     role: "user",
                     content: [
                         {
                             type: "input_file",
-                            file_id: file.id,
+                            file_url: "https://sample-files.com/downloads/documents/pdf/fillable-form.pdf",
                         },
                         {
                             type: "input_text",
-                            text: "Take this pdf as a source of truth",
+                            text: "Take this pdf as a source of truth and elaborate it",
                         },
                     ],
                 },
             ],
         });
         console.log("console.log(response.output_text);", response);
-
-        // const filePath = path.join(process.cwd(), 'public', 'example.pdf');
-        // const pdfBuffer = fs.readFileSync(filePath);
-
-        // const rawText = pdfBuffer.toString('utf-8');
-
-
-        // const completion = await openai.chat.completions.create({
-        //     model: 'gpt-5',
-        //     messages: [
-        //         { role: 'system', content: 'You are a helpful assistant.' },
-        //         { role: 'user', content: `Please summarize about nuclear weapon` },
-        //     ],
-        // });
-        // console.log({ completion })
         return NextResponse.json({
             summary: response,
         });
