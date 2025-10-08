@@ -26,7 +26,7 @@ const ProductCard = ({ product }) => {
         fetchProductDetails({ setProduct: setDetails });
     }, []);
 
-    const price = details ? ((details?.amount / 100) / 1.18).toFixed(2) : 0;
+    const price = details ? ((details?.product_amount / 100)).toFixed(2) : 0;
 
     return (
         <div className="max-w-full">
@@ -85,7 +85,7 @@ const ProductCard = ({ product }) => {
             </div>
 
             <Modal show={clarityRequestModal}>
-                <ClarityRequestModal setClarityRequestModal={setClarityRequestModal} />
+                <ClarityRequestModal onClose={() => { setClarityRequestModal(false) }} />
             </Modal>
         </div>
     );

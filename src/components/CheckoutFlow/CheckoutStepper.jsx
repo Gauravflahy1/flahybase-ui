@@ -21,7 +21,7 @@ const accountValidation = Yup.object({
   last_name: Yup.string().required("Last Name is required"),
   contact: Yup.string()
     .required("Phone number is required")
-    .matches(/^[0-9]{10,15}$/, "Phone number must be 10 to 15 digits"),
+    .matches(/^[0-9]{10}$/, "Phone number must be exactly 10 digits"),
   gender: Yup.string().required("Please select your gender"),
   email: Yup.string()
     .required("Email is required")
@@ -47,9 +47,9 @@ const addressValidation = Yup.object({
 
 // Steps
 const steps = [
-  { title: <>Create<br />Account</>, component: AccountDetails, validation: accountValidation },
-  { title: <>Delivery<br />Address</>, component: DeliveryAddress, validation: addressValidation },
-  { title: <>Shipping<br />Method</>, component: ShippingMethod },
+  { title: <>Create<br />Account</>, component: AccountDetails, validation: accountValidation, heading: "Create Account" },
+  { title: <>Delivery<br />Address</>, component: DeliveryAddress, validation: addressValidation, heading: "Delivery Address" },
+  { title: <>Shipping<br />Method</>, component: ShippingMethod, heading: "Shipping Method" },
 ];
 
 
@@ -132,6 +132,7 @@ const StepperPage = ({ product }) => {
   };
 
   const CurrentStepComponent = steps[current].component;
+  const CurrentStepHeading = steps[current].heading;
 
   if (!isClient) return null;
 
@@ -164,7 +165,7 @@ const StepperPage = ({ product }) => {
       </div>
 
       <div className='py-2 border-b border-[#ACACAC] mb-1'>
-        <h2 className='text-[24px] leading-[28px] font-semibold'>Create Account</h2>
+        <h2 className='text-[24px] leading-[28px] font-semibold'>{CurrentStepHeading}</h2>
       </div>
 
       {/* Form */}
@@ -183,7 +184,7 @@ const StepperPage = ({ product }) => {
           <Form className="space-y-4">
             {CurrentStepComponent && <CurrentStepComponent formik={formik} />}
 
-            <div className="flex justify-between pt-4 gap-2">
+            <div className={`flex justify-between pt-4 gap-${current > 0 ? 2 : 0}`}>
               {current > 0 ? (
                 <button
                   type="button"

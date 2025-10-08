@@ -16,7 +16,7 @@ const OrderConfirmationModal = ({ show, onClose }) => {
         >
           ×
         </button>
-        <h2 className="text-lg lg:text-xl font-semibold mb-4">
+        <h2 className="text-lg lg:text-xl font-semibold mb-4 text-center">
           Thank You For Your Purchase!
         </h2>
 
@@ -40,7 +40,7 @@ const OrderConfirmationModal = ({ show, onClose }) => {
 
         <button
           onClick={() => {
-            window.location.href = "/en/user/auth/login";
+            window.location.replace("/en/user/auth/login");
           }}
           className="bg-[#2BAEA6] text-white font-semibold py-2 px-4 rounded w-full text-base"
         >
