@@ -38,7 +38,7 @@ const ClarityReport = () => {
     sm:before:bg-[url('/clarity/rectange-line-right.png')] before:bg-[url('/clarity/rectange-line-right-mob.png')] before:bg-no-repeat before:bg-center sm:before:bg-cover before:bg-contain lg:mb-[87px] sm:mb-[50px] mb-[30px]"
         >
           {/* Text */}
-          <div className="order-2 lg:order-1 lg:px-0 sm:pr-[80px] sm:pl-[80px] pr-[50px] pl-[30px]">
+          <div className="order-2 lg:order-1 lg:px-0 sm:pr-[80px] sm:pl-[80px] pr-[50px] pl-[30px] mb-4">
             <h2 className="md:text-[25px] text-[15px] font-bold leading-[120%] text-black mb-[10px]">Your Pharmacogenetics</h2>
             <p className="text-normal md:text-lg text-[13px] md:leading-[155%]">
               The table below will list drugs in sections based on your genetic profile may affect their response to the medicine. It is organized by the type of action that might be needed. Drugs under the dosage adjustment section may need an increased or decreased dosage for optimal treatment results.
