@@ -32,8 +32,10 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
 import * as m from "motion/react-m";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
+
+const initialPrompt = "Treat the attached file as a source of truth. Do not repond until i ask. I will be asking about my vitals and symptoms. I will be asking about my vitals and symptoms."
 
 export const Thread = () => {
   return (
@@ -163,46 +165,42 @@ const ThreadWelcomeSuggestions = () => {
 
 const Composer = () => {
   const api = useAssistantApi();
-  const attachments = api.composer().getState().attachments.length > 0;
+
+  const [isComposerRunning, setIsComposerRunning] = useState(false);
+
+  async function createFileFromUrl(url, filename) {
+    const response = await fetch(url);
+
+    // Ensure the request succeeded
+    if (!response.ok) {
+      throw new Error(`Failed to fetch file from ${url}`);
+    }
+
+    // Convert the response to a Blob
+    const blob = await response.blob();
+
+    // Create a File object
+    const file = new File([blob], filename, { type: blob.type });
+    return file;
+  }
 
   useEffect(() => {
-    const pdfUrl = "/example.pdf";
-
+    setIsComposerRunning(true);
     const sendAttachmentWithText = async () => {
       try {
-        const res = await fetch("/sample-1.pdf");
-        const blob = await res.blob();
+        const file = await createFileFromUrl("/test_file.pdf", "test_file.pdf");
+        await api.composer().addAttachment(file);
 
-        const pdfFile = new File([blob], "sample-1.pdf", {
-          type: blob.type || "application/pdf",
-        });
+        api.composer().setText(initialPrompt);
+        api.composer().send();
 
-        const fileType =
-          pdfFile.type === "" ? "application/pdf" : pdfFile.type;
-
-        const response = await api.composer().addAttachment({
-          name: pdfFile.name,
-          type: fileType,
-          file: pdfFile,
-        });
-
-        if (response) {
-          api.composer().setText("Treat the attached file(s) as a source of truth.");
-
-          setTimeout(() => {
-            api.composer().send();
-          }, 1000);
-        }
-        else{
-          toast.error("Failed to load or send PDF.");
-        }
       } catch (err) {
-        console.error("Failed to load or send PDF:", err);
+        toast.error("Failed to load");
+      } finally {
+        setIsComposerRunning(false);
       }
     };
-
     sendAttachmentWithText();
-
   }, []);
 
   return (
@@ -212,7 +210,7 @@ const Composer = () => {
       {/* <ThreadPrimitive.Empty>
         <ThreadWelcomeSuggestions />
       </ThreadPrimitive.Empty> */}
-      <ComposerPrimitive.Root
+      {isComposerRunning ? null : <ComposerPrimitive.Root
         className="aui-composer-root relative flex w-full flex-col rounded-3xl border border-border bg-muted px-1 pt-2 shadow-[0_9px_9px_0px_rgba(0,0,0,0.01),0_2px_5px_0px_rgba(0,0,0,0.06)] dark:border-muted-foreground/15">
         <ComposerAttachments />
         <ComposerPrimitive.Input
@@ -223,6 +221,7 @@ const Composer = () => {
           aria-label="Message input" />
         <ComposerAction />
       </ComposerPrimitive.Root>
+      }
     </div>
   );
 };
