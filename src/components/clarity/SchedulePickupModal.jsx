@@ -13,12 +13,12 @@ const SchedulePickupModal = ({ onClose }) => {
 
   const formik = useFormik({
     initialValues: {
-      day: "",
+      date: "",
       time: "",
       address: "",
     },
     validationSchema: Yup.object({
-      day: Yup.string().required("Day is required"),
+      date: Yup.string().required("Day is required"),
       time: Yup.string().required("Time is required"),
       address: Yup.string().required("Address is required"),
     }),
@@ -69,23 +69,23 @@ const SchedulePickupModal = ({ onClose }) => {
         <form onSubmit={formik.handleSubmit} className="space-y-5">
           {/* Day Picker */}
           <div>
-            <label htmlFor="day" className="block mb-2 text-black font-medium">
-              Day
+            <label htmlFor="date" className="block mb-2 text-black font-medium">
+              Date
             </label>
             <input
               type="date"
-              name="day"
+              name="date"
               className={`w-full px-4 py-2 border rounded-md outline-none focus:ring-2 focus:ring-teal-500 ${
-                formik.touched.day && formik.errors.day
+                formik.touched.date && formik.errors.date
                   ? "border-red-500"
                   : "border-gray-300"
               }`}
-              value={formik.values.day}
+              value={formik.values.date}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
             />
-            {formik.touched.day && formik.errors.day && (
-              <p className="text-red-500 text-sm mt-1">{formik.errors.day}</p>
+            {formik.touched.date && formik.errors.date && (
+              <p className="text-red-500 text-sm mt-1">{formik.errors.date}</p>
             )}
           </div>
 
