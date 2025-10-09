@@ -8,7 +8,7 @@ import { timeSlots } from "@/utils/contries";
 
 const APPOINTMENT_ENDPOINT = "/appointment-scheduling";
 
-const SchedulePickupModal = ({ onClose }) => {
+const SchedulePickupModal = ({ fetchUserDetails, onClose }) => {
   const [isLoading, setIsLoading] = useState(false);
 
   const formik = useFormik({
@@ -39,7 +39,7 @@ const SchedulePickupModal = ({ onClose }) => {
         toast.error(data.message || "Failed to schedule appointment");
         return;
       }
-
+      fetchUserDetails();
       toast.success(data.message || "Appointment scheduled successfully!");
       onClose();
     } catch (error) {
