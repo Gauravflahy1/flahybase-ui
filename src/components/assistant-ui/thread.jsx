@@ -35,7 +35,7 @@ import * as m from "motion/react-m";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 
-const initialPrompt = "Treat the attached file(s) as a source of truth. Do not repond until i ask. I will be asking about my vitals and symptoms. I will be asking about my vitals and symptoms."
+const initialPrompt = "Treat the attached file as a source of truth. Do not repond until i ask. I will be asking about my vitals and symptoms. I will be asking about my vitals and symptoms."
 
 export const Thread = () => {
   return (
