@@ -11,6 +11,9 @@ import { fileType } from '@/utils/constants';
 import { patientApiRoutes } from '@/api/apiRoutes';
 import fetchWrapper from '@/api/fetchWrapper';
 import { toast } from 'react-toastify';
+import { Button } from 'antd';
+import AntdAddressModal from '@/components/clarity/SchedulePickupModal';
+import SchedulePickupModal from '@/components/clarity/SchedulePickupModal';
 
 const UserDashboard = () => {
     const t = useTranslations();
@@ -25,6 +28,9 @@ const UserDashboard = () => {
     //local states
     const [dataList, setDataList] = useState([]);
     const [filter, setFilter] = useState("");
+
+    const [isOpenScheduleModal, setisOpenScheduleModal] = useState(false);
+
 
 
     useEffect(() => {
@@ -80,7 +86,7 @@ const UserDashboard = () => {
                 />
             </div>
             <div className="flex lg:flex-row flex-col items-stretch justify-center gap-5 my-5">
-            {dataList.length > 0 && <div
+                {dataList.length > 0 && <div
                     className="lg:w-[31%] w-[100%] p-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC] cursor-pointer"
                     onClick={handleModalToggle}
                 >Flahy AI</div>}
@@ -120,6 +126,12 @@ const UserDashboard = () => {
                 <div className='lg:w-[31%] w-[100%]  rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]'>
                     <CaptureShot setImage={setImage} image={image} onUploadComplete={handleUploadComplete} />
                 </div>
+            </div>
+            <div className="flex justify-end items-center w-full">
+                <Button type="primary" onClick={() => setisOpenScheduleModal(true)}>
+                    Schedule Pickup
+                </Button>
+                {isOpenScheduleModal ?<SchedulePickupModal onClose={() => setisOpenScheduleModal(false)} /> : null}
             </div>
             <div>
                 <div className="lg:py-6 lg:px-6 py-8 px-0 lg:pl-40 flex justify-between items-center dashboard-menu-mob">

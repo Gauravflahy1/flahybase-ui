@@ -63,8 +63,6 @@ function setup() {
   let canvas = createCanvas(windowWidth, windowHeight, WEBGL);
   setAttributes("antialias", true);
 
-  console.log(Dw.EasyCam.INFO);
-
   easycam = new Dw.EasyCam(this._renderer, { distance: 40 });
 
   // place initial samples
@@ -106,7 +104,6 @@ function initSketch() {
     p = attractor.generatePoint(p.x, p.y, p.z);
 
     if (isNaN(p.x) || isNaN(p.y) || isNaN(p.z)) {
-      console.log("Failed, retry");
       randomCurve();
       return;
     }

@@ -6,8 +6,6 @@ export async function POST(req) {
   const form = await req.formData();
   const file = form.get("file");
 
-  console.log('file', file)
-
   if (!file) {
     return new Response("No file provided", { status: 400 });
   }
