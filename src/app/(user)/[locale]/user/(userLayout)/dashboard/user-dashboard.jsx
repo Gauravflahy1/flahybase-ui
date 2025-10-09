@@ -8,11 +8,10 @@ import Modal from '@/ui/modals/Modal';
 import UserDownloadReport from './downloadModal';
 import { useTranslations } from 'next-intl';
 import { fileType } from '@/utils/constants';
-import { patientApiRoutes } from '@/api/apiRoutes';
+import { adminApiRoutes, patientApiRoutes } from '@/api/apiRoutes';
 import fetchWrapper from '@/api/fetchWrapper';
 import { toast } from 'react-toastify';
 import { Button } from 'antd';
-import AntdAddressModal from '@/components/clarity/SchedulePickupModal';
 import SchedulePickupModal from '@/components/clarity/SchedulePickupModal';
 
 const UserDashboard = () => {
@@ -30,14 +29,24 @@ const UserDashboard = () => {
     const [filter, setFilter] = useState("");
 
     const [isOpenScheduleModal, setisOpenScheduleModal] = useState(false);
+    const [userData, setUserData] = useState({ first_name: '?' });
 
+    const fetchUserDetails = async () => {
+        try {
+            const data = await fetchWrapper(adminApiRoutes.userProfile);
+            setUserData(data?.user);
+        } catch (error) {
+            toast.error(error || "An Error occurred!");
+        }
+    };
 
+    useEffect(() => {
+        fetchUserDetails();
+    }, []);
 
     useEffect(() => {
         setCookieInClient('selectedTab', selectedTab);
     }, [selectedTab]);
-
-
 
     useEffect(() => {
         const fetchMyData = async () => {
@@ -127,10 +136,10 @@ const UserDashboard = () => {
                 </div>
             </div>
             <div className="flex justify-end items-center w-full">
-                <Button type="primary" onClick={() => setisOpenScheduleModal(true)}>
+                {userData && userData.can_schedule_appointment ? <Button type="primary" onClick={() => setisOpenScheduleModal(true)}>
                     Schedule Pickup
-                </Button>
-                {isOpenScheduleModal ?<SchedulePickupModal onClose={() => setisOpenScheduleModal(false)} /> : null}
+                </Button> : null}
+                {isOpenScheduleModal ? <SchedulePickupModal fetchUserDetails={fetchUserDetails} onClose={() => setisOpenScheduleModal(false)} /> : null}
             </div>
             <div>
                 <div className="lg:py-6 lg:px-6 py-8 px-0 lg:pl-40 flex justify-between items-center dashboard-menu-mob">
