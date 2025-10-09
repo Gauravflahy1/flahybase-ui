@@ -11,7 +11,7 @@ export const ThreadList = () => {
   return (
     <ThreadListPrimitive.Root
       className="aui-root aui-thread-list-root flex flex-col items-stretch gap-1.5">
-      <ThreadListNew />
+      {/* <ThreadListNew /> */}
       <ThreadListItems />
     </ThreadListPrimitive.Root>
   );

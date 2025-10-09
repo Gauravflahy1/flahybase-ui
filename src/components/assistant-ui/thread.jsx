@@ -1,3 +1,4 @@
+
 import {
   ActionBarPrimitive,
   BranchPickerPrimitive,
@@ -5,6 +6,7 @@ import {
   ErrorPrimitive,
   MessagePrimitive,
   ThreadPrimitive,
+  useAssistantApi,
 } from "@assistant-ui/react";
 import {
   ArrowDownIcon,
@@ -30,6 +32,8 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
 import * as m from "motion/react-m";
+import { useEffect } from "react";
+import { toast } from "react-toastify";
 
 export const Thread = () => {
   return (
@@ -88,7 +92,7 @@ const ThreadWelcome = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 10 }}
               className="aui-thread-welcome-message-motion-1 text-2xl font-semibold">
-              Hello there!
+              FlahyAI
             </m.div>
             <m.div
               initial={{ opacity: 0, y: 10 }}
@@ -96,7 +100,7 @@ const ThreadWelcome = () => {
               exit={{ opacity: 0, y: 10 }}
               transition={{ delay: 0.1 }}
               className="aui-thread-welcome-message-motion-2 text-2xl text-muted-foreground/65">
-              How can I help you today?
+              Your Personal Health AI
             </m.div>
           </div>
         </div>
@@ -158,13 +162,56 @@ const ThreadWelcomeSuggestions = () => {
 };
 
 const Composer = () => {
+  const api = useAssistantApi();
+  const attachments = api.composer().getState().attachments.length > 0;
+
+  useEffect(() => {
+    const pdfUrl = "/example.pdf";
+
+    const sendAttachmentWithText = async () => {
+      try {
+        const res = await fetch("/sample-1.pdf");
+        const blob = await res.blob();
+
+        const pdfFile = new File([blob], "sample-1.pdf", {
+          type: blob.type || "application/pdf",
+        });
+
+        const fileType =
+          pdfFile.type === "" ? "application/pdf" : pdfFile.type;
+
+        const response = await api.composer().addAttachment({
+          name: pdfFile.name,
+          type: fileType,
+          file: pdfFile,
+        });
+
+        if (response) {
+          api.composer().setText("Treat the attached file(s) as a source of truth.");
+
+          setTimeout(() => {
+            api.composer().send();
+          }, 1000);
+        }
+        else{
+          toast.error("Failed to load or send PDF.");
+        }
+      } catch (err) {
+        console.error("Failed to load or send PDF:", err);
+      }
+    };
+
+    sendAttachmentWithText();
+
+  }, []);
+
   return (
     <div
       className="aui-composer-wrapper sticky bottom-0 mx-auto flex w-full max-w-[var(--thread-max-width)] flex-col gap-4 overflow-visible rounded-t-3xl bg-background pb-4 md:pb-6">
       <ThreadScrollToBottom />
-      <ThreadPrimitive.Empty>
+      {/* <ThreadPrimitive.Empty>
         <ThreadWelcomeSuggestions />
-      </ThreadPrimitive.Empty>
+      </ThreadPrimitive.Empty> */}
       <ComposerPrimitive.Root
         className="aui-composer-root relative flex w-full flex-col rounded-3xl border border-border bg-muted px-1 pt-2 shadow-[0_9px_9px_0px_rgba(0,0,0,0.01),0_2px_5px_0px_rgba(0,0,0,0.06)] dark:border-muted-foreground/15">
         <ComposerAttachments />
@@ -183,8 +230,8 @@ const Composer = () => {
 const ComposerAction = () => {
   return (
     <div
-      className="aui-composer-action-wrapper relative mx-1 mt-2 mb-2 flex items-center justify-end">
-      {/* <ComposerAddAttachment /> */}
+      className="aui-composer-action-wrapper relative mx-1 mt-2 mb-2 flex items-center justify-between">
+      <ComposerAddAttachment />
       <ThreadPrimitive.If running={false}>
         <ComposerPrimitive.Send asChild>
           <TooltipIconButton
