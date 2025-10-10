@@ -28,22 +28,27 @@ export default function Home() {
             </div>
           </div>
           <div className="flex flex-row justify-center items-center mt-10">
-            <p className=" capitalize font-proxima-nova font-thin text-white text-4xl text-center">
-              A Computational and Data-Driven Ecosystem For Precision Medicine  
+            <p className=" capitalize font-proxima-nova font-semibold text-black text-4xl text-center">
+              Care as Unique as You™  
             </p>
           </div>
           </div>
-          <div className="flex flex-col w-full bg-[#05081c]">
+          <div className="flex flex-col w-full text-black">
+            
             <TextMarquee
               velocity="15"
               direction="ltr"
+             color="#000"
               text="CCATTTCTTCCTATTACAATGCCAACAGCAAATCTTGGAATTGGGACATCTCGCGCCAAATGAGACCGTAGAATCGATGGGAATCTGTTGAGGCTTGTGAGG"
+              
             />
             <TextMarquee
               velocity="15"
               direction="rtl"
               text="CTGAAACTTCATCTCACCATGAGGCTCCACAGGATCCACAATCATTGTGAGCGGGTCTCGGCAGGCCTCCTCCGAAGGCTGGGCGGGGCACACTCCTGCCGG"
+              color="#000"
             />
+            
           </div>
         </Content>
         <Footer className="p-0 z-10">

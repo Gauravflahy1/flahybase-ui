@@ -35,6 +35,8 @@ const FlahyClatrityPage = () => {
 
   const images = [
     "/clarity/clarity-banner-1.webp",
+    "/clarity/clarity-banner-2.png",
+    "/clarity/clarity-banner-3.png",
   ];
 
   useEffect(() => {
@@ -119,7 +121,7 @@ const FlahyClatrityPage = () => {
               width={500}
               height={500}
               alt="popup-image"
-            // className="rounded-md"
+              className="rounded-full"
             />
             <button
               className="absolute w-[25px] h-[25px] rounded-full bg-[#000] flex items-center justify-center top-2 right-2 text-white text-2xl font-normal"
