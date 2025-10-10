@@ -70,10 +70,10 @@ const HalvorsenAttractorComponent = () => {
         };
 
         p.setup = async () => {
-            const existingCanvas = document.querySelector('canvas');
-            if (existingCanvas) {
-                existingCanvas.remove();
-            }
+            // const existingCanvas = document.querySelector('canvas');
+            // if (existingCanvas) {
+            //     existingCanvas.remove();
+            // }
 
             attractor = new HalvorsenAttractor(p);
             // p.pixelDensity(1);
