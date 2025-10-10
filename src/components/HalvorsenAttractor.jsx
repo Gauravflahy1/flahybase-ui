@@ -82,6 +82,10 @@ const HalvorsenAttractorComponent = () => {
             let canvas = p.createCanvas(canvasWidth, p.windowHeight, p.WEBGL);
             p.setAttributes('antialias', true);
 
+            p.windowResized = () => {
+p.resizeCanvas(p.windowWidth, p.windowHeight);
+};
+
             // Create EasyCam after ensuring it's loaded
             if (typeof p.createEasyCam === 'function') {
                 easycam = p.createEasyCam({ distance: isSmallDevice ? 30 : isMediumDevice ? 23 : isLargeDevice ? 17 : 14 });
