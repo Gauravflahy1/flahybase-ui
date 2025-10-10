@@ -166,13 +166,13 @@ const ThreadWelcomeSuggestions = () => {
 };
 
 const Composer = () => {
-  const api = useAssistantApi();
-  const url = new URL(window.location.href);
-  const reportId = url.searchParams.get('reportId');
-
+  
   const [isComposerRunning, setIsComposerRunning] = useState(false);
-
+  const api = useAssistantApi();
+  
   async function createFileFromUrl() {
+    const url = new URL(window.location.href);
+    const reportId = url.searchParams.get('reportId');
     const response = await downloadWrapper(
       `${downloadApi.downloadReport}/${reportId}`
     );
@@ -188,7 +188,7 @@ const Composer = () => {
     setIsComposerRunning(true);
     const sendAttachmentWithText = async () => {
       try {
-        const file = await createFileFromUrl("/test_file.pdf", "test_file.pdf");
+        const file = await createFileFromUrl();
         await api.composer().addAttachment(file);
 
         api.composer().setText(initialPrompt);
