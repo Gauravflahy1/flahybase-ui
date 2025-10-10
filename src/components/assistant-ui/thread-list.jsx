@@ -30,9 +30,33 @@ const ThreadListNew = () => {
   );
 };
 
+// const ThreadListItems = () => {
+//   return <ThreadListPrimitive.Items components={{ ThreadListItem }} />;
+// };
+
 const ThreadListItems = () => {
-  return <ThreadListPrimitive.Items components={{ ThreadListItem }} />;
+  return (
+    <ThreadListItemPrimitive.Root
+      className="aui-thread-list-item flex items-center gap-2 rounded-lg transition-all hover:bg-muted focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none data-active:bg-muted"
+    >
+      <ThreadListItemPrimitive.Trigger className="aui-thread-list-item-trigger flex-grow px-3 py-2 text-start">
+        <span className="aui-thread-list-item-title text-sm">
+          <ThreadListItemPrimitive.Title fallback="Chat" />
+        </span>
+      </ThreadListItemPrimitive.Trigger>
+
+      {/* <ThreadListItemPrimitive.Archive asChild>
+        <TooltipIconButton
+          className="aui-thread-list-item-archive mr-3 ml-auto size-4 p-0 text-foreground hover:text-primary"
+          variant="ghost"
+          tooltip="Archive thread">
+          <ArchiveIcon />
+        </TooltipIconButton>
+      </ThreadListItemPrimitive.Archive> */}
+    </ThreadListItemPrimitive.Root>
+  );
 };
+
 
 const ThreadListItem = () => {
   return (

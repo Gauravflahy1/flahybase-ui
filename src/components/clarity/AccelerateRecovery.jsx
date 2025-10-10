@@ -1,20 +1,23 @@
 'use client';
 import React from 'react';
 import { usePathname } from 'next/navigation';
-
+ import StrengthIcon from './icons/StrengthIcon';
+// import ComfortIcon from './icons/ComfortIcon';
 import PrescriptionIcon from './icons/PrescriptionIcon';
 import DosageIcon from './icons/DosageIcon';
-import StrengthIcon from './icons/StrengthIcon';
 import SavingsIcon from './icons/SavingsIcon';
 import ComfortIcon from './icons/ComfortIcon';
+import PersonIcon from '../neuro/icons/PersonIcon';
 
 // Define separate benefit lists
+
+
 const clarityBenefits = [
   { title: "Personalized Prescription Best Possible Outcome", icon: <PrescriptionIcon /> },
   { title: "Dosage Just the right amount for you", icon: <DosageIcon /> },
   { title: "Build Lasting Mental Health Strength", icon: <StrengthIcon /> },
   { title: "Save Money and Time on Your Recovery Journey", icon: <SavingsIcon /> },
-  { title: "Avoid Discomfort, Reduce Side Effects", icon: <ComfortIcon /> },
+  // { title: "Avoid Discomfort, Reduce Side Effects", icon: <ComfortIcon /> },
 ];
 
 const neuroBenefits = [
@@ -22,7 +25,7 @@ const neuroBenefits = [
   { title: "Improve Mental Focus and Clarity", icon: <ComfortIcon /> },
   { title: "Support Emotional Balance", icon: <SavingsIcon /> },
   { title: "Personalized Neurological Insights", icon: <PrescriptionIcon /> },
-  { title: "Optimize Treatment Effectiveness", icon: <StrengthIcon /> },
+  { title: "Optimize Treatment Effectiveness", icon: <PersonIcon /> },
 ];
 
 const AccelerateRecovery = () => {

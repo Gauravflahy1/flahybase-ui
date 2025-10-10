@@ -34,8 +34,10 @@ import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
 import * as m from "motion/react-m";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
+import { downloadApi } from "@/api/apiRoutes";
+import downloadWrapper from "@/api/downloadReport";
 
-const initialPrompt = "Treat the attached file as a source of truth. Do not repond until i ask. I will be asking about my vitals and symptoms. I will be asking about my vitals and symptoms."
+const initialPrompt = "Treat the attached file as a source of truth. Do not repond until i ask. I will be asking about my vitals and symptoms."
 
 export const Thread = () => {
   return (
@@ -165,22 +167,32 @@ const ThreadWelcomeSuggestions = () => {
 
 const Composer = () => {
   const api = useAssistantApi();
+  const url = new URL(window.location.href);
+  const reportId = url.searchParams.get('reportId');
 
   const [isComposerRunning, setIsComposerRunning] = useState(false);
 
-  async function createFileFromUrl(url, filename) {
-    const response = await fetch(url);
+  useEffect(() => {
+    if (!reportId) {
+      window.location.href = "/";
+    }
+  })
+
+  async function createFileFromUrl() {
+    const response = await downloadWrapper(
+      `${downloadApi.downloadReport}/${reportId}`
+    );
 
     // Ensure the request succeeded
     if (!response.ok) {
-      throw new Error(`Failed to fetch file from ${url}`);
+      toast.error(`Failed to fetch file from`);
     }
 
     // Convert the response to a Blob
     const blob = await response.blob();
 
     // Create a File object
-    const file = new File([blob], filename, { type: blob.type });
+    const file = new File([blob], `flahy-report${reportId}`, { type: blob.type });
     return file;
   }
 

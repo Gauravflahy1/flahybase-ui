@@ -13,6 +13,7 @@ import fetchWrapper from '@/api/fetchWrapper';
 import { toast } from 'react-toastify';
 import { Button } from 'antd';
 import SchedulePickupModal from '@/components/clarity/SchedulePickupModal';
+import Link from 'next/link';
 
 const UserDashboard = () => {
     const t = useTranslations();
@@ -95,9 +96,10 @@ const UserDashboard = () => {
                 />
             </div>
             <div className="flex lg:flex-row flex-col items-stretch justify-center gap-5 my-5">
-                {dataList.length > 0 && <div
+                {dataList.length > 0 && <Link href={`/en/flahy-ai?reportId=${dataList && dataList[0]?.id}`}
+                    onClick={() => setSelectedTab("list")}
                     className="lg:w-[31%] w-[100%] p-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC] cursor-pointer"
-                >Flahy AI</div>}
+                >Flahy AI</Link>}
                 {dataList.length > 0 && <div
                     className="lg:w-[31%] w-[100%] p-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC] cursor-pointer"
                     onClick={handleModalToggle}
