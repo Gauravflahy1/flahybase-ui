@@ -75,9 +75,34 @@ const UserDashboard = () => {
             <Modal show={isOpenModal}>
                 <UserDownloadReport onClose={handleModalToggle} />
             </Modal>
-            <h1 className="text-center lg:text-xl text-base pb-5 text-[#1B2C3F] font-medium">
-                {t("patientModule.welcome")}
-            </h1>
+            <div className='flex justify-between items-center pb-5 w-full'>
+                <div className='md:block hidden'></div>
+                <h1 className="text-center lg:text-xl text-base text-[#1B2C3F] font-medium">
+                    {t("patientModule.welcome")}
+                </h1>
+                <div className="flex justify-center items-cente">
+                    {userData && userData.can_schedule_appointment ? <Button style={{
+                        width: "150px",
+                        height: "33px",
+                        borderRadius: "200px",
+                        background: "#D6F5F0",
+                        color: "#2CAEA6"
+                    }} type="primary" onClick={() => setisOpenScheduleModal(true)}>
+                        <Image
+                            layout="fixed"
+                            width={10}
+                            height={10}
+                            src="/clock-pickup.svg"
+                            alt="Report Icon"
+                            className="min-w-[16px] h-[16px] sm:max-w-[16px] sm:max-h-[16px]"
+                        />
+
+                        Schedule Pickup
+                    </Button> : null}
+                    {isOpenScheduleModal ? <SchedulePickupModal fetchUserDetails={fetchUserDetails} onClose={() => setisOpenScheduleModal(false)} /> : null}
+                </div>
+            </div>
+
             <div class="mx-auto pl-6 flex items-center text-[#6C7074] bg-[#F7F9FB] p-2 w-full  max-w-[687px] max-h-[49px] shadow-sm rounded-3xl">
                 <Image
                     width={16}
@@ -96,10 +121,7 @@ const UserDashboard = () => {
                 />
             </div>
             <div className="flex lg:flex-row flex-col items-stretch justify-center gap-5 my-5">
-                {dataList.length > 0 && <Link href={`/en/flahy-ai?reportId=${dataList && dataList[0]?.id}`}
-                    onClick={() => setSelectedTab("list")}
-                    className="lg:w-[31%] w-[100%] p-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC] cursor-pointer"
-                >Flahy AI</Link>}
+
                 {dataList.length > 0 && <div
                     className="lg:w-[31%] w-[100%] p-6 rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC] cursor-pointer"
                     onClick={handleModalToggle}
@@ -130,18 +152,34 @@ const UserDashboard = () => {
                         />
                     </div>
                 </div>}
+
+                {dataList.length > 0 && <Link
+                    href={`/en/flahy-ai?reportId=${dataList[0].id}`}
+                    className="lg:w-[31%] w-[100%] p-6 rounded-lg flex justify-center gap-5 items-center hover:shadow-md bg-[#F9FAFC] cursor-pointer"
+                >
+                    <div className='flex items-center md:gap-5 gap-2'>
+                        <div className=" md:p-4 p-2 flex justify-center items-center">
+                            <Image
+                                layout="fixed"
+                                width={25}
+                                height={25}
+                                src="/flahy-ai.svg"
+                                alt="Report Icon"
+                                className="min-w-10 h-10 sm:max-w-[81px] sm:max-h-[81px]"
+                            />
+                        </div>
+                        <h4 className="mt-2 lg:text-lg text-base font-medium md:leading-7">
+                            Flahy AI
+                        </h4>
+                    </div>
+                </Link>}
+
                 <div className='lg:w-[31%]  w-[100%] rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]'>
                     <UploadReportDashboard onUploadComplete={handleUploadComplete} />
                 </div>
                 <div className='lg:w-[31%] w-[100%]  rounded-lg flex justify-between gap-5 items-center hover:shadow-md bg-[#F9FAFC]'>
                     <CaptureShot setImage={setImage} image={image} onUploadComplete={handleUploadComplete} />
                 </div>
-            </div>
-            <div className="flex justify-end items-center w-full">
-                {userData && userData.can_schedule_appointment ? <Button type="primary" onClick={() => setisOpenScheduleModal(true)}>
-                    Schedule Pickup
-                </Button> : null}
-                {isOpenScheduleModal ? <SchedulePickupModal fetchUserDetails={fetchUserDetails} onClose={() => setisOpenScheduleModal(false)} /> : null}
             </div>
             <div>
                 <div className="lg:py-6 lg:px-6 py-8 px-0 lg:pl-40 flex justify-between items-center dashboard-menu-mob">
