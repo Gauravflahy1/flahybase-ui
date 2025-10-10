@@ -70,10 +70,10 @@ const HalvorsenAttractorComponent = () => {
         };
 
         p.setup = async () => {
-            // const existingCanvas = document.querySelector('canvas');
-            // if (existingCanvas) {
-            //     existingCanvas.remove();
-            // }
+               const existingCanvas = document.querySelector('canvas');
+           if (existingCanvas) {
+                  existingCanvas.remove();
+             }
 
             attractor = new HalvorsenAttractor(p);
             // p.pixelDensity(1);
@@ -83,12 +83,13 @@ const HalvorsenAttractorComponent = () => {
             p.setAttributes('antialias', true);
 
             p.windowResized = () => {
-p.resizeCanvas(p.windowWidth, p.windowHeight);
-};
+                p.resizeCanvas(p.windowWidth, p.windowHeight);
+            };
 
             // Create EasyCam after ensuring it's loaded
             if (typeof p.createEasyCam === 'function') {
-                easycam = p.createEasyCam({ distance: isSmallDevice ? 30 : isMediumDevice ? 23 : isLargeDevice ? 17 : 14 });
+                easycam = p.createEasyCam({ distance: isSmallDevice ? 20 : isMediumDevice ? 15 : isLargeDevice ? 12 : 10 });
+                easycam.setDistance(isSmallDevice ? 20 : isMediumDevice ? 15 : isLargeDevice ? 12 : 10, 0);
             }
 
             // Initialize the sketch
@@ -106,15 +107,15 @@ p.resizeCanvas(p.windowWidth, p.windowHeight);
             p.perspective(60 * p.PI / 180, p.width / p.height, 1, 5000);
 
             // BG
-            // p.background(5, 8, 40);
-            p.translate(isSmallDevice ? 0 : -1.5, 0, -5);
+            //p.background(255, 255, 255);
+            p.translate(isSmallDevice ? 0 : -1, 0, -3);
             p.rotateX(-0.5);
             p.rotateY(p.PI / 2 + 0.7);
 
             p.beginShape(p.LINE_STRIP);
             for (let v of points) {
-                p.stroke(255, 255, 255);
-                p.strokeWeight(0.05);
+                p.stroke(0, 0, 0);
+                p.strokeWeight(0.8);
                 p.vertex(v.x, v.y, v.z);
             }
             p.endShape();
@@ -129,7 +130,7 @@ p.resizeCanvas(p.windowWidth, p.windowHeight);
                 for (let i = particles.length - 1; i >= 0; i -= 1) {
                     let p = particles[i];
                     p.update();
-                    p.display();
+                    //p.display();
                 }
             }
         };
@@ -220,7 +221,7 @@ p.resizeCanvas(p.windowWidth, p.windowHeight);
                 this.r = p.random(255);
                 this.g = p.random(200, 255);
                 this.b = p.random(200, 255);
-                // this.opacity = 255; // Full opacity
+                this.opacity = 255; // Full opacity
 
                 // Initialize smooth position
                 this.smoothX = this.x;
@@ -253,15 +254,16 @@ p.resizeCanvas(p.windowWidth, p.windowHeight);
                     p.rotateX(360);
                     p.rotateY(150);
                     p.rotateZ(15);
+
                 }
 
                 p.noStroke();
-                p.fill(255, 255, 255, this.opacity);
+                p.fill(0, 0, 0, this.opacity);
 
                 // Increase text size and ensure font is used
                 if (font) {
                     p.textFont(font);
-                    p.textSize(0.3); // Reduced text size
+                    p.textSize(3); // Reduced text size
                     p.textAlign(p.CENTER, p.CENTER);
                     p.text(this.text, 0, 0);
                 }
@@ -315,7 +317,7 @@ p.resizeCanvas(p.windowWidth, p.windowHeight);
                 );
             }
 
-            centerText = new CenterText(p, easycam, font, "TCGATGGGAATCTGTTGAGGCTTGT");
+            centerText = new CenterText(p, easycam, font, "TCGATGGGAATCTGTTG");
         }
 
         function randomCurve() {
@@ -333,7 +335,7 @@ p.resizeCanvas(p.windowWidth, p.windowHeight);
             this.y = -1.51;
             this.z = 2.04;
             this.h = 0.03;
-            this.scale = isSmallDevice ? 0.5 : isMediumDevice ? 0.4 : isLargeDevice ? 0.5 : 0.58;
+            this.scale = isSmallDevice ? 16 : isMediumDevice ? 16 : isLargeDevice ? 16 : 20;
         }
 
         generatePoint(x, y, z) {
@@ -366,7 +368,7 @@ p.resizeCanvas(p.windowWidth, p.windowHeight);
             this.centerY = 0;
             this.centerZ = 0;
             this.angle = 0.5;
-            this.radius = 1.2;
+            this.radius = 30;
             this.speed = 0.02;
             this.charSpacingAngle = 2; // Spacing between characters in degrees
 
@@ -384,19 +386,21 @@ p.resizeCanvas(p.windowWidth, p.windowHeight);
 
         display() {
             this.p.push();
+              const gl = this.p._renderer.GL;
+              gl.disable(gl.DEPTH_TEST); 
 
             // Set text properties
             if (this.font) {
                 this.p.textFont(this.font);
-                this.p.textSize(0.3);
+                this.p.textSize(8);
                 this.p.textAlign(this.p.CENTER, this.p.CENTER);
                 this.p.noStroke();
-                this.p.fill(0,0,0, this.opacity);
+                this.p.fill(0, 0, 0, this.opacity);
             }
 
             // Draw text along circular path
             const chars = this.text.split('');
-            const angleStep = this.p.PI / 12.5;
+            const angleStep = this.p.PI / 6;
 
             chars.forEach((char, i) => {
                 const charAngle = this.angle + i * angleStep;
@@ -411,7 +415,7 @@ p.resizeCanvas(p.windowWidth, p.windowHeight);
                 this.p.rotateZ(rotationAngle);
 
                 // Additional rotation to keep text readable
-                if (this.easycam) {
+               if (this.easycam) {
                     this.p.rotateX(-100);
                     this.p.rotateY(-160);
                 }
