@@ -27,7 +27,6 @@ const UserDashboard = () => {
 
     //local states
     const [dataList, setDataList] = useState([]);
-    console.log({dataList})
     const [filter, setFilter] = useState("");
 
     const [isOpenScheduleModal, setisOpenScheduleModal] = useState(false);
