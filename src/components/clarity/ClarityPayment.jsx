@@ -30,7 +30,8 @@ const ProductCard = ({ product }) => {
 
     return (
         <div className="max-w-full">
-            {details && <div>
+            {details && 
+            <div>
                 <h2 className="text-[30px] lg:text-[40px] font-bold text-blck mb-2">
                     {details?.name}
                 </h2>

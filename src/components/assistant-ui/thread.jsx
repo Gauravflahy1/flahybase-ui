@@ -172,22 +172,10 @@ const Composer = () => {
 
   const [isComposerRunning, setIsComposerRunning] = useState(false);
 
-  useEffect(() => {
-    if (!reportId) {
-      window.location.href = "/";
-    }
-  })
-
   async function createFileFromUrl() {
     const response = await downloadWrapper(
       `${downloadApi.downloadReport}/${reportId}`
     );
-
-    // Ensure the request succeeded
-    if (!response.ok) {
-      toast.error(`Failed to fetch file from`);
-    }
-
     // Convert the response to a Blob
     const blob = await response.blob();
 
