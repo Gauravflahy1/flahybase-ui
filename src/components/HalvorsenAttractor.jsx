@@ -102,7 +102,7 @@ const HalvorsenAttractorComponent = () => {
             p.perspective(60 * p.PI / 180, p.width / p.height, 1, 5000);
 
             // BG
-            p.background(5, 8, 40);
+            // p.background(5, 8, 40);
             p.translate(isSmallDevice ? 0 : -1.5, 0, -5);
             p.rotateX(-0.5);
             p.rotateY(p.PI / 2 + 0.7);
@@ -387,7 +387,7 @@ const HalvorsenAttractorComponent = () => {
                 this.p.textSize(0.3);
                 this.p.textAlign(this.p.CENTER, this.p.CENTER);
                 this.p.noStroke();
-                this.p.fill(255, 255, 255, this.opacity);
+                this.p.fill(0,0,0, this.opacity);
             }
 
             // Draw text along circular path
