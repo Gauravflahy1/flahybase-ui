@@ -167,21 +167,25 @@ const ThreadWelcomeSuggestions = () => {
 
 const Composer = () => {
   const api = useAssistantApi();
+  const url = new URL(window.location.href);
+  const reportId = url.searchParams.get('reportId');
 
   const [isComposerRunning, setIsComposerRunning] = useState(false);
 
+  useEffect(() => {
+    if (!reportId) {
+      window.location.href = "/";
+    }
+  })
+
   async function createFileFromUrl() {
-    const url = new URL(window.location.href);
-
-    const reportId = url.searchParams.get('reportId');
-
     const response = await downloadWrapper(
       `${downloadApi.downloadReport}/${reportId}`
     );
 
     // Ensure the request succeeded
     if (!response.ok) {
-      throw new Error(`Failed to fetch file from`);
+      toast.error(`Failed to fetch file from`);
     }
 
     // Convert the response to a Blob
