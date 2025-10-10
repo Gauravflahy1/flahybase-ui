@@ -27,16 +27,18 @@ const NavigationBar = () => {
 
   const menuItems = [
     { label: "Home", route: `/${locale}` },
-    { label: "Therapeutics", route: `/${locale}/base` },
     {
       label: "Precision-Care",
       isDropdown: true,
       items: [
-        { label: "FlahyRecovery", route: `/${locale}/oncology` },
-        { label: "FlahyClarity", route: `/${locale}/flahyclarity` },
-        { label: "FlahyNeuro", route: `/${locale}/flahyneuro` },
+        { label: "Mental Health", route: `/${locale}/flahyclarity` },
+        { label: "Neurology", route: `/${locale}/flahyneuro` },
+        { label: "Oncology", route: `/${locale}/oncology` },
+        { label: "Wellness (Coming Soon)", route: `/${locale}/flahyneuro` },
       ],
     },
+    { label: "Therapeutics", route: `/${locale}/base` },
+    
     { label: "Team", route: `/${locale}/about` },
     { label: "Contact Us", route: `/${locale}/contactus` },
   ];
