@@ -5,7 +5,7 @@ import PlusIcon from "./icons/PlusIcon";
 
 const faqData = [
   {
-    question: "How long does it take for my reports to come?",
+    question: "How long does it take for my FlahyLife report to come?",
     answer: (
       <>
         The report will take about 3 weeks to come. You will receive a message that your report is ready to be viewed.
@@ -27,19 +27,20 @@ const faqData = [
     ),
   },
   {
-    question: "How is this test different from a regular mental health assessment?",
+    question: "When will FlahyAI become active for me? ",
     answer:
-      "This test is powered by your genetics, which makes it truly personalized versus other questionnaire based mental health assessments."
+      " You should be able access FlahyAI through your Flahy account dashboard for use once the FlahyLife report is ready."
+  },
+   
+  {
+    question: "Do I need to see a clinician to interpret my drug passport?",
+    answer:
+      "The drug passport is designed to be very accessible so there is no need for such. Given that, we do recommend discussing your results with a clinician. They can interpret the findings in the context of your overall treatment design."
   },
   {
-    question: "Do I need to see a clinician to interpret the test report?",
+    question: "What if my drug passport suggests altering my current medication or dosage?",
     answer:
-      "The report is designed to be very accessible so there is no need for such. Given that, we do recommend discussing your results with a clinician. They can interpret the findings in the context of your overall treatment design."
-  },
-  {
-    question: "What if the report suggests altering my current medication or dosage?",
-    answer:
-      "In that case, your clinician can use the report to make the relevant changes, for safer and better treatment."
+      "In that case, your clinician can use your drug passport to make the relevant changes, for safer and better treatment."
   }
 ];
 

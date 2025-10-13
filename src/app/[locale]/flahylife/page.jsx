@@ -71,7 +71,7 @@ const FlahyLifePage = () => {
 
   return (
     <>
-      <div className="bg-[linear-gradient(to_right,_#61BCB7_,_#FFF6CA_37%)] bg-no-repeat bg-cover bg-center lg:py-[60px] py-[30px]">
+      <div className="bg-[linear-gradient(to_right,_#88CFCB_,_#F3EFD0_50%)] bg-no-repeat bg-cover bg-center lg:py-[60px] py-[30px]">
 
         <div className='container flex lg:flex-row flex-col lg:gap-[100px] gap-[34px] items-center justify-between'>
           <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:w-[59%] w-full">
@@ -117,7 +117,7 @@ const FlahyLifePage = () => {
 
       <PrecisionCare />
       <PreciselySusceptibility />
-      <div className='bg-[#FFE4C4]'>
+      <div className='bg-[#FFE6BE]'>
         <KnowYourAncestry />
       </div>
       
