@@ -21,7 +21,7 @@ const NeuroReport = () => {
         >
           {/* Image */}
           <div className="order-1 lg:order-1 rounded-[30px] flex justify-center items-center py-[15px] px-[10px] relative">
-            <Image src={"/neuro/UniqueMetabolic.svg"} width={483} height={400} alt="flahy-metabolic" />
+            <Image src={"/neuro/UniqueMetabolic.webp"} className="object-cover" width={484} height={396}  quality={100} alt="flahy-metabolic" />
           </div>
           {/* Text */}
           <div className="order-2 lg:order-2 lg:px-0 sm:pr-[80px] sm:pl-[80px] pr-[30px] pl-[50px]">
