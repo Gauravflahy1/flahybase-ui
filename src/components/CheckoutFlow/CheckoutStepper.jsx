@@ -118,7 +118,7 @@ const StepperPage = ({ product }) => {
         data,
         payload,
         product?.amount,
-        product?.slug,
+        `Flahy - Care as Unique as You™`,
         (order_id) => {
           setOrderId(order_id);
           

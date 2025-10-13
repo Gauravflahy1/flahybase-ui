@@ -22,7 +22,7 @@ const jobPostings = [
     jobTitle: "Computational Biologist",
     linkedinpostinglink: "https://www.linkedin.com/jobs/view/4102189254/",
     about:
-      "Flahy is a biotechnology company that develops artificial intelligence driven detection & diagnostics products for Precision Medicine and collaborates with institutions for the development of targeted therapies. Flahy has developed FlahyBase, a computational platform that leverages sophisticated statistical & computational capabilities to analyze -omics data across individuals and populations for prognosis, design of precise treatments, and target discovery. FlahyRecovery™, Flahy’s first precision diagnostic product built on top of FlahyBase will be released soon.",
+      "Flahy is a biotechnology company that develops artificial intelligence driven detection & diagnostics products for Precision Medicine and collaborates with institutions for the development of targeted therapies. Flahy has developed FlahyBase, a computational platform that leverages sophisticated statistical & computational capabilities to analyze -omics data across individuals and populations for prognosis, design of precise treatments, and target discovery. Flahy, Flahy’s first precision diagnostic product built on top of FlahyBase will be released soon.",
     positionDescription: "Work on precision diagnostic product line...",
     positionResponsibilities: [
       "Conducting product focused Research and Development. This would involve analysing clinical and research literature, existing products, and computing over -omics datasets to identify patterns that are of clinical relevance for tumour sub-typing, and subsequent treatment/therapeutic guidance.",
@@ -44,7 +44,7 @@ const jobPostings = [
     jobTitle: "Data Scientist: ML Engineer",
     linkedinpostinglink: "https://www.linkedin.com/jobs/view/4083817567/",
     about:
-      "Flahy is a biotechnology company that develops artificial intelligence driven detection & diagnostics products for Precision Medicine and collaborates with institutions for the development of targeted therapies. Flahy has developed FlahyBase, a computational platform that leverages sophisticated statistical & computational capabilities to analyze -omics data across individuals and populations for prognosis, design of precise treatments, and target discovery. FlahyRecovery™, Flahy’s first precision diagnostic product built on top of FlahyBase will be released soon.",
+      "Flahy is a biotechnology company that develops artificial intelligence driven detection & diagnostics products for Precision Medicine and collaborates with institutions for the development of targeted therapies. Flahy has developed FlahyBase, a computational platform that leverages sophisticated statistical & computational capabilities to analyze -omics data across individuals and populations for prognosis, design of precise treatments, and target discovery. Flahy, Flahy’s first precision diagnostic product built on top of FlahyBase will be released soon.",
     positionDescription:
       "Flahy is seeking a Data Scientist / Machine Learning engineer with a strong background in theocratical mathematics & statistics to collaborate with the team on development of its computational platform and proprietary scientific computing libraries.",
     positionResponsibilities: [
