@@ -72,7 +72,7 @@ export const initiateRazorpayPayment = async (
   
           if (result.ok) {
             // Open confirmation modal
-            if (onSuccess) onSuccess(response?.razorpay_order_id);
+            if (onSuccess) onSuccess(result?.data?.order_id);
           }
         },
         prefill: {
