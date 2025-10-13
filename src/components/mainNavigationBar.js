@@ -35,7 +35,7 @@ const NavigationBar = () => {
         { label: 'Mental Health', route: `/${locale}/flahyclarity` },
         { label: 'Neurology', route: `/${locale}/flahyneuro` },
         { label: 'Oncology', route: `/${locale}/oncology` },
-        { label: 'Wellness (Coming Soon)', route: `/${locale}/flahyneuro` },
+        { label: 'Wellness (Coming Soon)', route: `/${locale}/flahylife` },
       ],
     },
     { label: 'Therapeutics', route: `/${locale}/base` },

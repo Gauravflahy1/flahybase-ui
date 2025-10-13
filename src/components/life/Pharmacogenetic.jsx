@@ -7,7 +7,8 @@ const Pharmacogenetic = () => {
       <div className="bg-[url('/life/bg_pharma.png')] bg-center bg-cover flex flex-col items-center text-center px-6 md:px-32 py-16">
         {/* Heading */}
         <h1 className="text-2xl md:text-4xl font-bold mb-8">
-          How FlahyClarity's Non-Invasive Pharmacogenetic Assessment Accelerates Your Recovery
+        {`How FlahyClarity's Non-Invasive Pharmacogenetic Assessment Accelerates Your Recovery`}
+     
         </h1>
 
         {/* Image */}
