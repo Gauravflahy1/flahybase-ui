@@ -561,3 +561,12 @@ nav {
 
 
 }
+
+.homepage-box1{
+  border: 1px solid;
+  border-image-source: linear-gradient(180deg, rgba(153, 153, 153, 0) 0%, #FFFFFF 100%);
+  background: #FFFFFF33;
+  backdrop-filter: blur(10px)
+  
+
+}

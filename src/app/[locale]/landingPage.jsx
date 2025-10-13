@@ -118,13 +118,13 @@ const LandingPage = () => {
                     <img className="circle-bg" src="/bg-circle.png" alt="FlahyRecovery" />
                     <div className="container top-section justify-between !px-0">
                         {/* LEFT: Figma-like hero text */}
-                        <div className="text-section hero-left">
-                            <h1 className="hero-title">FlahyRecovery</h1>
+                        <div className="text-section ">
+                            <h1 className="hero-title !mt-[10px]">FlahyRecovery</h1>
                             <p className="hero-subtitle">For Precision Care in Oncology</p>
-                            <p className="hero-price">INR {price}</p>
+                            <p className="mt-[26px] text-[25px] font-bold leading-[38px] text-[#111]">INR {price}</p>
                             <div className="hero-meta">
 
-                                <div className="flex gap-2 mt-4 ">
+                                <div className="flex gap-2">
                                     {paymentIcons.map(({ id, src, alt, bg, size = 40 }) => (
                                         <div
                                             key={id}
@@ -158,9 +158,10 @@ const LandingPage = () => {
                                 </button>
                             </div>
                         </div>
-
-                        {/* RIGHT: Circular image + arc + product pack */}
-                        <img src="/herowomen.png" alt="" className='img' />
+                        <div className='z-10 relative'>
+                            {/* RIGHT: Circular image + arc + product pack */}
+                            <img src="/herowomen.png" alt="" className='img' />
+                        </div>
                     </div>
                 </div>
             </div>
