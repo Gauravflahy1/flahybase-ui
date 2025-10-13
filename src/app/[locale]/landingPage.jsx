@@ -13,17 +13,42 @@ import { publicRoutes } from '@/utils/routes';
 import CircularProgressLoader from '@/ui/loaders/CircularProgress';
 import ReachOutTabSection from './reach-out-section/ReachOutSection';
 import RegisterInterestModal from '@/components/shared/RegisterInterestModal';
+import fetchWrapper from '@/api/fetchWrapper';
+import { toast } from 'react-toastify';
+import Modal from "@/ui/modals/Modal";
+import ClarityRequestModal from '@/components/clarity/ClarityRequestModal';
 
 const LandingPage = () => {
     const [isClient, setIsClient] = useState(false);
+    const [clarityRequestModal, setClarityRequestModal] = useState(false);
+    const [details, setDetails] = useState(null);
+
     useEffect(() => {
         setIsClient(true);
     }, []);
+    useEffect(() => {
+        const fetchProduct = async () => {
+            try {
+                const response = await fetchWrapper(`/product/flahyrecovery`);
+                const data = await response;
+                setDetails(data);
+                return data;
+            } catch (error) {
+                toast.error('Error fetching product details');
+                return null;
+            }
+        }
+
+        fetchProduct();
+    }, []);
+
+
 
     const reachOutFormRef = useRef(null);
     const t = useTranslations("landingPage");
     const currentYear = new Date().getFullYear();
     const tabsRef = useRef(null);
+    const price = details ? ((details?.product_amount / 100)).toFixed(2) : 0;
 
     const paymentIcons = [
         { id: 1, src: "/clarity/visa-logo.png", alt: "Visa" },
@@ -96,7 +121,7 @@ const LandingPage = () => {
                         <div className="text-section hero-left">
                             <h1 className="hero-title">FlahyRecovery</h1>
                             <p className="hero-subtitle">For Precision Care in Oncology</p>
-                            <p className="hero-price">INR 62500</p>
+                            <p className="hero-price">INR {price}</p>
                             <div className="hero-meta">
 
                                 <div className="flex gap-2 mt-4 ">
@@ -125,20 +150,17 @@ const LandingPage = () => {
                             </ul>
 
                             <div className="hero-ctas">
-                                <button onClick={scrollToReachOutForm} className="btn-primary">
+                                <Link href={'/en/oncology/checkout'} className="btn-primary">
                                     Book The FlahyRecovery Test
-                                </button>
-                                <button onClick={toggleReachoutModal} className="btn-primary">
+                                </Link>
+                                <button onClick={()=> setClarityRequestModal(true)} className="btn-primary">
                                     Request Callback
                                 </button>
                             </div>
                         </div>
 
                         {/* RIGHT: Circular image + arc + product pack */}
-
                         <img src="/herowomen.png" alt="" className='img' />
-
-
                     </div>
                 </div>
             </div>
@@ -182,6 +204,9 @@ const LandingPage = () => {
                     </p>
                 </div>
             </div>
+            <Modal show={clarityRequestModal}>
+                <ClarityRequestModal onClose={() => { setClarityRequestModal(false) }} />
+            </Modal>
         </div>
     );
 };
