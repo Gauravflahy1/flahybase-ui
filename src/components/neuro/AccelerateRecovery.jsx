@@ -1,23 +1,18 @@
 'use client';
 import React from 'react';
 import { usePathname } from 'next/navigation';
-
 import PrescriptionIcon from './icons/PrescriptionIcon';
 import DosageIcon from './icons/DosageIcon';
 import StrengthIcon from './icons/StrengthIcon';
 import Dollar from './icons/Dollar';
-import PersonIcon from './icons/PersonIcon';
-
-
-// Define separate benefit lists
+import ComfortIcon from '../clarity/icons/ComfortIcon';
 
 const neuroBenefits = [
   { title: "Personalized Prescription Best Possible Outcome", icon: <PrescriptionIcon />},
   { title: "Dosage Just the right amount for you", icon: <DosageIcon /> },
   { title: "Better Control", icon: <StrengthIcon /> },
   { title: "Save Money and Time on Your Recovery Journey", icon: <Dollar /> },
-  { title: "Avoid Discomfort, Reduce Side Effects", icon: <PersonIcon /> },
-  
+  { title: "Avoid Discomfort, Reduce Side Effects", icon: <ComfortIcon /> }
 ];
 
 const AccelerateRecovery = () => {
