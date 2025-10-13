@@ -109,7 +109,7 @@ body {
 .text-section {
   z-index: 800;
   text-align: left;
-  background-image: url(../../public/shadowBg.png);
+  /* background-image: url(../../public/shadowBg.png); */
   padding: 45px 25px;
   border-radius: 10px;
   background-size: cover;
@@ -118,37 +118,9 @@ body {
   margin-top: 40px;
 }
 
-.text-section h1 {
-  font-size: 40px;
-  font-weight: 500;
-  line-height: 30px;
-  margin-bottom: 0px;
-}
-
-.text-section h2 {
-  font-size: 45px;
-  font-weight: 600;
-  margin-top: 22px;
-  margin-bottom: 0px;
-}
-
 .highlight {
   color: #2caea6;
   font-weight: 700;
-}
-
-.text-section p {
-  font-size: 18px;
-  line-height: 28px;
-  margin-top: 10px;
-  font-weight: 600;
-  color: #000000;
-  margin-bottom: 0px;
-  padding-right: 40px;
-}
-
-.text-section p span {
-  color: #566167;
 }
 
 .register-button,
@@ -726,7 +698,7 @@ input[type="date"] {
   text-align: left;
   width: 50%;
   padding: 30px 25px;
-  background-image: url(../../public/shadowBg.png);
+  /* background-image: url(../../public/shadowBg.png); */
   background-size: cover;
   background-repeat: no-repeat;
   border-radius: 10px;
@@ -741,7 +713,6 @@ input[type="date"] {
 }
 
 .hero-subtitle {
-  margin: 16px 0 10px 0;
   font-size: 20px;
   color: #344054;
   font-weight: 600;
@@ -751,15 +722,10 @@ input[type="date"] {
   display: flex;
   align-items: center;
   
-  margin: 8px 0 18px 0;
+  margin: 8px 0 40px 0;
   flex-wrap: wrap;
 }
 
-.hero-price {
-  font-size: 18px;
-  font-weight: 800;
-  color: #101828;
-}
 
 .hero-payments {
   display: flex;
@@ -779,34 +745,38 @@ input[type="date"] {
   color: #1f2937;
 }
 .hero-bullets {
-  list-style: none;          /* remove default bullets */
-  padding-left: 50px;        /* space for custom bullet */
+  list-style: 27px;          /* remove default bullets */
+  padding-left: 18px;        /* space for custom bullet */
   font-size: 18px;            /* text size */
-  color: #0b1a26;             /* text color */
-  font-weight: 600;
+  color: #000000;             /* text color */
+  font-weight: 500;
   position: relative;
 }
 
 .hero-bullets li {
-  position: relative;         /* for absolute bullet positioning */
-  margin-bottom: 12px;        /* spacing between bullets */
+  position: relative;
+  margin-bottom: 25px;
 }
 
 .hero-bullets li::before {
-  content: "•";               /* custom bullet */
+  content: ""; 
   position: absolute;
-  left: -3rem;
-  top: 30%;                   /* vertically center bullet */
-  transform: translateY(-50%);
-  color: #2caea6;             /* blue bullet */
-  font-size: 56px;            /* slightly bigger bullet */
-  font-weight: 800;
+  left: -38px !important;
+  top: 14px;
+  transform: translateY(-50%); 
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(138.17deg, rgba(255, 246, 202, 0.7) -89.86%, rgba(238, 232, 189, 0.7) -4.94%, rgba(169, 211, 186, 0.7) 5.55%, rgba(97, 188, 183, 0.7) 69.81%),
+linear-gradient(0deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4));
+border-radius: 50%;
+
 }
 .hero-ctas {
   display: flex;
   gap: 14px;
   flex-direction: column;
-  align-items: center; /* center the buttons horizontally */
+
+  align-items: flex-start; /* center the buttons horizontally */
 }
 
 .btn-primary {
@@ -820,6 +790,10 @@ input[type="date"] {
   cursor: pointer;
   width: 450px; /* fixed smaller width */
   text-align: center;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 
@@ -927,3 +901,4 @@ input[type="date"] {
   width:800px;
   height: 600px;
 }
+

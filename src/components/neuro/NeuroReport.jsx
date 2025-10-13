@@ -20,8 +20,8 @@ const NeuroReport = () => {
     sm:before:bg-[url('/clarity/rectange-line-left.png')] before:bg-[url('/clarity/rectange-line-left-mob.png')] before:bg-no-repeat before:bg-center before:bg-cover lg:mb-[87px] mb-[50px] "
         >
           {/* Image */}
-          <div className="order-1 lg:order-1 bg-white rounded-[30px] border-2 border-[#8080804D] shadow-[0px_2px_6px_0px_#0000002E] flex justify-center items-center py-[15px] px-[30px] relative">
-            <Image src={"/neuro/UniqueMetabolic.png"} width={407} height={368} alt="flahy-metabolic" />
+          <div className="order-1 lg:order-1 rounded-[30px] flex justify-center items-center py-[15px] px-[10px] relative">
+            <Image src={"/neuro/UniqueMetabolic.svg"} width={483} height={400} alt="flahy-metabolic" />
           </div>
           {/* Text */}
           <div className="order-2 lg:order-2 lg:px-0 sm:pr-[80px] sm:pl-[80px] pr-[30px] pl-[50px]">
@@ -46,10 +46,10 @@ const NeuroReport = () => {
           </div>
           {/* Image */}
           <div className="order-1 lg:order-2  relative sm:block hidden">
-            <img src={"/neuro/Pharmacogenetics.png"} className="xl:max-w-[570px] max-w-full rounded-3xl" />
+            <img src={"/neuro/Pharmacogenetics.svg"} className="xl:max-w-[550px] max-w-full rounded-3xl" />
           </div>
            <div className="order-1 lg:order-2  relative sm:hidden block">
-            <img src={"/clarity/report2-img-mob.webp"} className="xl:max-w-[570px] max-w-full rounded-3xl" />
+            <img src={"/neuro/report2-img-mob.svg"} className="xl:max-w-[570px] max-w-full rounded-3xl" />
           </div>
         </div>
 
@@ -60,7 +60,7 @@ const NeuroReport = () => {
         >
           {/* Image */}
           <div className="order-1 lg:order-1  relative">
-            <img src={"/neuro/report3.png"} className="xl:max-w-[570px] max-w-full" />
+            <img src={"/neuro/report3.svg"} className="xl:max-w-[570px] max-w-full" />
           </div>
           {/* Text */}
           <div className="order-2 lg:order-2 lg:px-0 sm:pr-[80px] sm:pl-[80px] pr-[30px] pl-[50px]">
@@ -85,7 +85,7 @@ const NeuroReport = () => {
           </div>
           {/* Image */}
           <div className="order-1 lg:order-2 relative">
-            <img src={"/neuro/report4.png"} className="xl:max-w-[570px] max-w-full" />
+            <img src={"/neuro/report4.svg"} className="xl:max-w-[570px] max-w-full" />
           </div>
         </div>
 
@@ -93,7 +93,7 @@ const NeuroReport = () => {
         <div className="grid lg:grid-cols-2 grid-cols-1 relative lg:gap-[60px] gap-[28px] items-center">
           {/* Image */}
           <div className="order-1 lg:order-1 relative">
-            <img src={"/clarity/report3-img.png"} className="xl:max-w-[570px] max-w-full" />
+            <img src={"/neuro/report5.svg"} className="xl:max-w-[570px] max-w-full" />
           </div>
           {/* Text */}
           <div className="order-2 lg:order-2 lg:px-0 sm:pr-[80px] sm:pl-[80px] pr-[50px] pl-[30px]">

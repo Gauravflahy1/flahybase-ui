@@ -4,27 +4,28 @@ import { paymentRoutes } from "@/utils/routes";
 import { toast } from "react-toastify";
 
 export const fetchProductDetails = async ({ setProduct }) => {
-    const matchedEntry = Object.values(paymentSlugs).find(entry =>
-        window.location.pathname.includes(entry.slug)
-    );
+  const matchedEntry = Object.values(paymentSlugs).find(entry =>
+      window.location.pathname.includes(entry.slug)
+  );
 
-    if (matchedEntry) {
-        const productName = matchedEntry.slug;
+  if (matchedEntry) {
+      const productName = matchedEntry.productId;
 
-        try {
-            const response = await fetchWrapper(`/product/${productName}`);
-            const data = await response;
-                setProduct(data);
-            return data;
-        } catch (error) {
-            toast.error('Error fetching product details');
-            return null;
-        }
-    } else {
-        toast.error('Error fetching product details');
-        return null;
-    }
+      try {
+          const response = await fetchWrapper(`/product/${productName}`);
+          const data = await response;
+          setProduct(data);
+          return data;
+      } catch (error) {
+          toast.error('Error fetching product details');
+          return null;
+      }
+  } else {
+      toast.error('Error fetching product details');
+      return null;
+  }
 };
+
 
 export const initiateRazorpayPayment = async (
     product,
