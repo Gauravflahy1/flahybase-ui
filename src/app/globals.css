@@ -499,3 +499,65 @@ nav {
     @apply bg-background text-foreground;
   }
 }
+
+
+
+
+.custom-select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.custom-ant-select .ant-select-selector {
+  display: flex !important;
+  align-items: center !important;
+  height: 46px !important;
+  border-radius: 6px !important;
+  border: 1.5px solid #ACACAC !important;
+  background-color: #fff !important;
+  padding-right: 36px !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  box-shadow: none !important;
+}
+
+/* Hide AntD default dropdown arrow */
+.custom-ant-select .ant-select-arrow {
+  display: none !important;
+}
+
+/* Custom icon positioning */
+.custom-dropdown-icon {
+  position: absolute;
+  right: 12px;
+  top: 70%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: #999;
+  pointer-events: none;
+}
+
+/* Center the search input vertically */
+  .custom-ant-select .ant-select-selection-search-input {
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    height: auto !important;
+    line-height: normal !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    width: 100% !important;
+  }
+
+/* iPhone Safari fix: vertically center input */
+@supports (-webkit-touch-callout: none) {
+  .custom-ant-select .ant-select-selector {
+    min-height: 46px !important; /* make same as desktop */
+    line-height: 46px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+
+}
