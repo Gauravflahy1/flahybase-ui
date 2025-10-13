@@ -194,7 +194,7 @@ export const paymentSlugs = {
   recovery: { name: "Flahy Recovery", slug: "oncology", productId: "flahyrecovery" },
   clarity: { name: "Flahy Clarity", slug: "flahyclarity", productId: "flahyclarity" },
   neuro: { name: "Flahy Neuro", slug: "flahyneuro", productId: "flahyneuro" },
-  neuro: { name: "Flahy Life", slug: "flahylife", productId: "flahylife" },
+  life: { name: "Flahy Life", slug: "flahylife", productId: "flahylife" },
 };
 
 
