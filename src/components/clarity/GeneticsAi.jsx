@@ -28,7 +28,7 @@ const GeneticsAi = () => {
           {/* Right Image */}
           <div className="lg:w-[40%] w-full flex justify-center ">
             <Image
-              src={"/clarity/phoneImg.png"}
+              src={"/clarity/GeneticsAi.png"}
               width={500}
               height={400}
               alt="flahyhealth"
