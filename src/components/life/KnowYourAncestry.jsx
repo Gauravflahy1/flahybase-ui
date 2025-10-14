@@ -2,7 +2,7 @@ import React from 'react'
 
 const KnowYourAncestry = () => {
   return (
-    <div className="bg-[url('/life/Maskgroup.png')] bg-cover bg-center bg-no-repeat sm:min-h-screen flex flex-col items-center justify-start">
+    <div className="bg-[url('/life/Maskgroup.png')] bg-cover bg-fit bg-no-repeat sm:min-h-screen flex flex-col items-center justify-start">
       {/* Heading */}
       <h1 className="text-center font-extrabold text-2xl sm:text-3xl md:text-4xl sm:py-36 md:py-10">
         Know Your Ancestry

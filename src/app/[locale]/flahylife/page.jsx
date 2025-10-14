@@ -4,9 +4,6 @@ import '../../landingPage.css'
 
 
 import ClarityTestProcess from '@/components/life/ClarityTestProcess'
-import BroadCategory from '@/components/neuro/BroadCategory'
-import IntendedNeuro from '@/components/neuro/IntendedNeuro'
-import RequestAppointment from '@/components/clarity/RequestAppointment'
 
 import Image from 'next/image'
 import ProductList from '@/components/clarity/ClarityPayment'
@@ -32,7 +29,7 @@ const FlahyLifePage = () => {
   const [popupImage, setPopupImage] = useState(null);
 
 
-  const flahyNeuroProductDetails = {
+  const flahyLifeProductDetails = {
     id: 1,
     title: "FlahyLife",
     subtitle: "Limitless Health, Personalized",
@@ -71,7 +68,7 @@ const FlahyLifePage = () => {
 
   return (
     <>
-      <div className="bg-[linear-gradient(to_right,_#88CFCB_,_#F3EFD0_50%)] bg-no-repeat bg-cover bg-center lg:py-[60px] py-[30px]">
+      <div className="bg-[linear-gradient(to_right,_#ABD3BA_,_#FFF6CA_50%)] bg-no-repeat bg-cover bg-center lg:py-[60px] py-[30px]">
 
         <div className='container flex lg:flex-row flex-col lg:gap-[100px] gap-[34px] items-center justify-between'>
           <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:w-[59%] w-full">
@@ -110,14 +107,14 @@ const FlahyLifePage = () => {
 
 
           <div className='lg:w-[40%] w-full'>
-            <ProductList product={flahyNeuroProductDetails} />
+            <ProductList product={flahyLifeProductDetails} />
           </div>
         </div>
       </div>
 
       <PrecisionCare />
       <PreciselySusceptibility />
-      <div className='bg-[#FFE6BE]'>
+      <div className='bg-[#F9F5E1]'>
         <KnowYourAncestry />
       </div>
       
