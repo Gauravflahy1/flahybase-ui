@@ -3,18 +3,18 @@ import React, { useState, useEffect } from 'react'
 import '../../landingPage.css'
 import AccelerateRecovery from '@/components/neuro/AccelerateRecovery'
 import GeneticsAi from '@/components/neuro/GeneticsAi'
-import ClarityTestProcess from '@/components/clarity/ClarityTestProcess'
 import BroadCategory from '@/components/neuro/BroadCategory'
 import IntendedNeuro from '@/components/neuro/IntendedNeuro'
 import RequestAppointment from '@/components/clarity/RequestAppointment'
 import NeuroReport from '@/components/neuro/NeuroReport'
 import Image from 'next/image'
 import ProductList from '@/components/clarity/ClarityPayment'
-import ClarityTestProcessMobile from '@/components/clarity/ClarityTestProcessMobile'
 import { useTranslations } from 'next-intl'
 import { useRouter, useSearchParams } from 'next/navigation'
 import OrderConfirmationModal from '@/components/CheckoutFlow/OrderConfirmationModal'
 import NeuroFaq from '@/components/neuro/NeuroFaq';
+import NeuroTestProcess from '@/components/neuro/NeuroTestProcess';
+import NeuroTestProcessMobile from '@/components/neuro/NeuroTestProcessMobile';
 
 const FlahyNeuroPage = () => {
     const t = useTranslations("landingPage");
@@ -91,12 +91,12 @@ const FlahyNeuroPage = () => {
             <NeuroReport />
             <GeneticsAi />
             <div className="hidden lg:block">
-                <ClarityTestProcess />
+                <NeuroTestProcess/>
             </div>
 
             {/* Mobile & Tablet (<1024px) */}
             <div className="lg:hidden">
-                <ClarityTestProcessMobile />
+                <NeuroTestProcessMobile/>
             </div>
             <BroadCategory />
             <IntendedNeuro />
