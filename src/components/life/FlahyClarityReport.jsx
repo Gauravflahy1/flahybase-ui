@@ -116,8 +116,8 @@ sm:before:bg-[url('/life/rectange-line-left.png')] before:bg-[url('/life/rectang
 
 
             </div>
-</div>
-            )
+        </div>
+    )
 }
 
-            export default FlahyClarityReport
+export default FlahyClarityReport
