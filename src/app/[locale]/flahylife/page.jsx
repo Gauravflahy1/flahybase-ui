@@ -1,9 +1,10 @@
 'use client';
 import React, { useState, useEffect } from 'react'
 import '../../landingPage.css'
-
-
 import ClarityTestProcess from '@/components/life/ClarityTestProcess'
+import BroadCategory from '@/components/neuro/BroadCategory'
+import IntendedNeuro from '@/components/neuro/IntendedNeuro'
+import RequestAppointment from '@/components/clarity/RequestAppointment'
 
 import Image from 'next/image'
 import ProductList from '@/components/clarity/ClarityPayment'

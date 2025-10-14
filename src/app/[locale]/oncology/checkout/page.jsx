@@ -5,7 +5,7 @@ import CheckoutLayout from '@/components/CheckoutFlow/ProductCheckoutLayout'
 import StepperPage from '@/components/CheckoutFlow/CheckoutStepper'
 import { fetchProductDetails } from '@/api/fetchProductDetails'
 
-const NeuroCheckout = () => {
+const FlahyRecoceryCheckout = () => {
 
   const [product, setProduct] = useState(null);
 
@@ -22,4 +22,4 @@ const NeuroCheckout = () => {
   )
 }
 
-export default NeuroCheckout
+export default FlahyRecoceryCheckout

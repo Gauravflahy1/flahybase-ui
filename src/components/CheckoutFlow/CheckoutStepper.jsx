@@ -118,12 +118,16 @@ const StepperPage = ({ product }) => {
         data,
         payload,
         product?.amount,
-        product?.slug,
+        `Flahy - Care as Unique as You™`,
         (order_id) => {
           setOrderId(order_id);
-          window.location.replace(`/en/${product?.slug}?order_id=${order_id}&orderConfirmation=true`);
+          
+          const redirectSlug = product?.slug === "flahyrecovery" ? "oncology" : product?.slug;
+      
+          window.location.replace(`/en/${redirectSlug}?order_id=${order_id}&orderConfirmation=true`);
         }
       );
+      
     } catch (error) {
       toast.error("Something went wrong");
     } finally {

@@ -13,25 +13,25 @@ export const Assistant = () => {
 
   return (
     <AssistantRuntimeProvider runtime={runtime}>
-     <SidebarProvider>
-      <div className="flex h-dvh w-full pr-0.5">
-        {/* Sidebar */}
-        <ThreadListSidebar />
+      <SidebarProvider>
+        <div className="flex h-dvh w-full pr-0.5">
+          {/* Sidebar */}
+          <ThreadListSidebar />
 
-        {/* Main content */}
-        <SidebarInset>
-          <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
-            <SidebarTrigger />
-            <Separator orientation="vertical" className="mr-2 h-4" />
-            {/* breadcrumbs could go here */}
-          </header>
+          {/* Main content */}
+          <SidebarInset>
+            <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
+              <SidebarTrigger />
+              <Separator orientation="vertical" className="mr-2 h-4" />
+              {/* breadcrumbs could go here */}
+            </header>
 
-          <div className="flex-1 overflow-hidden">
-            <Thread />
-          </div>
-        </SidebarInset>
-      </div>
-    </SidebarProvider>
+            <div className="flex-1 overflow-hidden">
+              <Thread/>
+            </div>
+          </SidebarInset>
+        </div>
+      </SidebarProvider>
     </AssistantRuntimeProvider>
   );
 };

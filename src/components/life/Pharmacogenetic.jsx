@@ -7,7 +7,9 @@ const Pharmacogenetic = () => {
       <div className="bg-[#E4F7F6] bg-center bg-cover flex flex-col items-center text-center px-6 md:px-32 py-16">
         {/* Heading */}
         <h1 className="text-2xl md:text-4xl font-bold mb-8">
+
           How FlahyLife's Non-Invasive Pharmacogenetic Assessment Accelerates Your Recovery
+
         </h1>
 
         {/* Image */}

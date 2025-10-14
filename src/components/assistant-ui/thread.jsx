@@ -1,3 +1,4 @@
+
 import {
   ActionBarPrimitive,
   BranchPickerPrimitive,
@@ -5,6 +6,7 @@ import {
   ErrorPrimitive,
   MessagePrimitive,
   ThreadPrimitive,
+  useAssistantApi,
 } from "@assistant-ui/react";
 import {
   ArrowDownIcon,
@@ -30,6 +32,12 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
 import * as m from "motion/react-m";
+import { useEffect, useState } from "react";
+import { toast } from "react-toastify";
+import { downloadApi } from "@/api/apiRoutes";
+import downloadWrapper from "@/api/downloadReport";
+
+const initialPrompt = "Treat the attached file as a source of truth. Do not repond until i ask. I will be asking about my vitals and symptoms."
 
 export const Thread = () => {
   return (
@@ -88,7 +96,7 @@ const ThreadWelcome = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 10 }}
               className="aui-thread-welcome-message-motion-1 text-2xl font-semibold">
-              Hello there!
+              FlahyAI
             </m.div>
             <m.div
               initial={{ opacity: 0, y: 10 }}
@@ -96,7 +104,7 @@ const ThreadWelcome = () => {
               exit={{ opacity: 0, y: 10 }}
               transition={{ delay: 0.1 }}
               className="aui-thread-welcome-message-motion-2 text-2xl text-muted-foreground/65">
-              How can I help you today?
+              Your Personal Health AI
             </m.div>
           </div>
         </div>
@@ -158,14 +166,51 @@ const ThreadWelcomeSuggestions = () => {
 };
 
 const Composer = () => {
+  
+  const [isComposerRunning, setIsComposerRunning] = useState(false);
+  const api = useAssistantApi();
+  
+  async function createFileFromUrl() {
+    const url = new URL(window.location.href);
+    const reportId = url.searchParams.get('reportId');
+    const response = await downloadWrapper(
+      `${downloadApi.downloadReport}/${reportId}`
+    );
+    // Convert the response to a Blob
+    const blob = await response.blob();
+
+    // Create a File object
+    const file = new File([blob], `flahy-report${reportId}`, { type: blob.type });
+    return file;
+  }
+
+  useEffect(() => {
+    setIsComposerRunning(true);
+    const sendAttachmentWithText = async () => {
+      try {
+        const file = await createFileFromUrl();
+        await api.composer().addAttachment(file);
+
+        api.composer().setText(initialPrompt);
+        api.composer().send();
+
+      } catch (err) {
+        toast.error("Failed to load");
+      } finally {
+        setIsComposerRunning(false);
+      }
+    };
+    sendAttachmentWithText();
+  }, []);
+
   return (
     <div
       className="aui-composer-wrapper sticky bottom-0 mx-auto flex w-full max-w-[var(--thread-max-width)] flex-col gap-4 overflow-visible rounded-t-3xl bg-background pb-4 md:pb-6">
       <ThreadScrollToBottom />
-      <ThreadPrimitive.Empty>
+      {/* <ThreadPrimitive.Empty>
         <ThreadWelcomeSuggestions />
-      </ThreadPrimitive.Empty>
-      <ComposerPrimitive.Root
+      </ThreadPrimitive.Empty> */}
+      {isComposerRunning ? null : <ComposerPrimitive.Root
         className="aui-composer-root relative flex w-full flex-col rounded-3xl border border-border bg-muted px-1 pt-2 shadow-[0_9px_9px_0px_rgba(0,0,0,0.01),0_2px_5px_0px_rgba(0,0,0,0.06)] dark:border-muted-foreground/15">
         <ComposerAttachments />
         <ComposerPrimitive.Input
@@ -176,6 +221,7 @@ const Composer = () => {
           aria-label="Message input" />
         <ComposerAction />
       </ComposerPrimitive.Root>
+      }
     </div>
   );
 };
@@ -183,8 +229,8 @@ const Composer = () => {
 const ComposerAction = () => {
   return (
     <div
-      className="aui-composer-action-wrapper relative mx-1 mt-2 mb-2 flex items-center justify-end">
-      {/* <ComposerAddAttachment /> */}
+      className="aui-composer-action-wrapper relative mx-1 mt-2 mb-2 flex items-center justify-between">
+      <ComposerAddAttachment />
       <ThreadPrimitive.If running={false}>
         <ComposerPrimitive.Send asChild>
           <TooltipIconButton

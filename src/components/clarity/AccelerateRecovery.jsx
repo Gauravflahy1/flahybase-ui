@@ -2,7 +2,6 @@
 import React from 'react';
 import { usePathname } from 'next/navigation';
  import StrengthIcon from './icons/StrengthIcon';
-// import ComfortIcon from './icons/ComfortIcon';
 import PrescriptionIcon from './icons/PrescriptionIcon';
 import DosageIcon from './icons/DosageIcon';
 import SavingsIcon from './icons/SavingsIcon';
@@ -17,7 +16,7 @@ const clarityBenefits = [
   { title: "Dosage Just the right amount for you", icon: <DosageIcon /> },
   { title: "Build Lasting Mental Health Strength", icon: <StrengthIcon /> },
   { title: "Save Money and Time on Your Recovery Journey", icon: <SavingsIcon /> },
-  // { title: "Avoid Discomfort, Reduce Side Effects", icon: <ComfortIcon /> },
+  { title: "Avoid Discomfort, Reduce Side Effects", icon: <PersonIcon /> },
 ];
 
 const neuroBenefits = [
@@ -25,7 +24,6 @@ const neuroBenefits = [
   { title: "Improve Mental Focus and Clarity", icon: <ComfortIcon /> },
   { title: "Support Emotional Balance", icon: <SavingsIcon /> },
   { title: "Personalized Neurological Insights", icon: <PrescriptionIcon /> },
-  { title: "Optimize Treatment Effectiveness", icon: <PersonIcon /> },
 ];
 
 const AccelerateRecovery = () => {

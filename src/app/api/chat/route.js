@@ -8,7 +8,9 @@ export async function POST(req) {
   const { messages, system, tools } = await req.json();
 
   const result = streamText({
-    model: openai("gpt-4o"),
+    // model: openai("gpt-5"),
+    model: openai("gpt-4o-mini"),
+
     messages: convertToModelMessages(messages),
     system,
     tools: {

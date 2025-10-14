@@ -191,10 +191,12 @@ export const handleInputChange = (e, maxLength, regex = null) => {
 };
 
 export const paymentSlugs = {
-  recovery: { name: "Flahy Recovery", slug: "oncology" },
-  clarity: { name: "Flahy Clarity", slug: "flahyclarity" },
-  neuro: { name: "Flahy Neuro", slug: "flahyneuro" },
-}
+  recovery: { name: "Flahy Recovery", slug: "oncology", productId: "flahyrecovery" },
+  clarity: { name: "Flahy Clarity", slug: "flahyclarity", productId: "flahyclarity" },
+  neuro: { name: "Flahy Neuro", slug: "flahyneuro", productId: "flahyneuro" },
+  life: { name: "Flahy Life", slug: "flahylife", productId: "flahylife" },
+};
+
 
 export const paymentCountries = [
   { label: "Select Country", value: "" },
