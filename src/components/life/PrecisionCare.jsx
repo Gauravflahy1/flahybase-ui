@@ -2,7 +2,16 @@ import React, { useState } from "react";
 import Image from "next/image";
 
 const PrecisionCare = () => {
-  const [selectedPopulation, setSelectedPopulation] = useState("[Select Population]");
+  const [selectedPopulation, setSelectedPopulation] = useState("Diabetes");
+
+  // Map of percentages for each condition
+  const likelihoodMap = {
+    Diabetes: "~11%",
+    Cancer: "~1.90%",
+    Cardiovascular: "~7.0%",
+    "Alzheimer's": "~0.43%",
+    "Chronic obstructive pulmonary disease": "~0.0303%",
+  };
 
   function handlePopulationChange(event) {
     setSelectedPopulation(event.target.value);
@@ -24,71 +33,88 @@ const PrecisionCare = () => {
 
       {/* Two images side by side */}
       <div className="flex flex-col md:flex-row md:items-start lg:items-start justify-center lg:ml-32 mb-16">
-  {/* First Image with labels */}
-  <div className="relative lg:w-[700px] lg:h-[600px]">
-    <Image
-      src="/life/Gif002.gif"
-      alt="Graph 1"
-      width={700}
-      height={480}
-      className="rounded-lg"
-    />
+        {/* First Image with labels */}
+        <div className="relative lg:w-[700px] lg:h-[600px]">
+          <Image
+            src="/life/Gif002.gif"
+            alt="Graph 1"
+            width={700}
+            height={480}
+            className="rounded-lg"
+          />
 
-    {/* Labels on top of GIF */}
-    <span className="absolute top-[15%] left-[73%] transform -translate-x-1/2 text-black font-bold">
-      Neurodegeneration
-    </span>
-    <span className="absolute top-[56%] left-[85%]  text-black font-bold">
-      Diabetes
-    </span>
-    <span className="absolute top-[100%] left-[60%] text-black font-bold">
-      Heart Attack
-    </span>
-    <span className="absolute top-[80%] left-[12%] text-black font-bold">
-      Cancer
-    </span>
-    <span className="absolute top-[30%] left-[7%] text-black font-bold">
-      Respiratory<br/> Conditions
-    </span>
-  </div>
+          {/* Labels on top of GIF */}
+          <span className="absolute top-[15%] left-[73%] transform -translate-x-1/2 text-black font-bold">
+            Neurodegeneration
+          </span>
+          <span className="absolute top-[56%] left-[85%]  text-black font-bold">
+            Diabetes
+          </span>
+          <span className="absolute top-[100%] left-[60%] text-black font-bold">
+            Heart Attack
+          </span>
+          <span className="absolute top-[80%] left-[12%] text-black font-bold">
+            Cancer
+          </span>
+          <span className="absolute top-[30%] left-[7%] text-black font-bold">
+            Respiratory<br /> Conditions
+          </span>
+        </div>
 
-  {/* Second Image */}
-  <div className="flex justify-center w-full md:w-auto mt-4 md:mt-0">
-    <Image
-      src="/life/marking.png"
-      alt="Graph 2"
-      width={200}
-      height={150}
-      className="rounded-lg"
-    />
-  </div>
-</div>
+        {/* Second Image */}
+        <div className="flex justify-center w-full md:w-auto mt-4 md:mt-0">
+          <Image
+            src="/life/marking.png"
+            alt="Graph 2"
+            width={200}
+            height={150}
+            className="rounded-lg"
+          />
+        </div>
+      </div>
 
-      {/* White content box */}
-      <div className="bg-white rounded-[25px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] max-w-[900px] mx-auto flex flex-col md:flex-row items-center justify-between p-10">
+      {/* Desktop White Box */}
+      <div className="hidden h-[300px] md:flex bg-white rounded-[25px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] max-w-[950px] mx-auto flex-col md:flex-row items-center justify-between p-10">
         {/* Text section */}
-        <div className="md:w-1/2 text-center md:text-left pl-8 mb-6 md:mb-0">
-          <p className="text-xl text-black">Your Likelihood</p>
-          <h1 className="lg:text-3xl text-blue-400 mb-4 font-bold">For Diabetes: 18%</h1>
-          <p className="lg:text-xl text-black">Typical Likelihood</p>
+        <div className="w-full md:w-1/2 px-8 sm:px-6 md:pl-0 mb-6 md:mb-0">
+          <p className="text-base sm:text-lg lg:text-xl text-black mb-2 text-center md:text-left">
+            Typical Likelihood
+          </p>
 
-          {/* Dropdown for Selected Population without arrow */}
-          <h1 className=" font-bold lg:text-3xl text-blue-400 flex items-center gap-2">
-            For{" "}
+          {/* Flex container for "For" + dropdown */}
+          <div className="flex justify-center md:justify-start items-center gap-2">
+            <div className="font-bold text-lg sm:text-xl lg:text-2xl text-blue-400 sm:ml-24 lg:ml-0">
+              For
+            </div>
+
             <select
               value={selectedPopulation}
               onChange={handlePopulationChange}
-              className="lg:text-3xl rounded  py-1 appearance-none"
+              className="text-base font-bold sm:text-xl lg:text-2xl rounded py-1 bg-transparent border-none focus:outline-none text-blue-400 appearance-none cursor-pointer"
             >
-              <option disabled className="lg:text-lg">[Select Population]</option>
-              <option className="lg:text-lg">Option 1</option>
-              <option className="lg:text-lg">Option 2</option>
-              <option className="lg:text-lg">Option 3</option>
-              <option className="lg:text-lg">Option 4</option>
-              <option className="lg:text-lg">Option 5</option>
+              <option value="Diabetes" className="lg:text-lg">
+                Diabetes
+              </option>
+              <option value="Cardiovascular" className="lg:text-lg">
+                Cardiovascular Disease
+              </option>
+              <option value="Cancer" className="lg:text-lg">Cancer</option>
+              <option value="Alzheimer's" className="lg:text-lg">
+                Alzheimer's
+              </option>
+              <option value="Chronic obstructive pulmonary disease" className="lg:text-lg">
+                Chronic Obstructive Pulmonary Disease
+              </option>
             </select>
-            
-          </h1>
+          </div>
+
+          {/* Likelihood text */}
+          <p className="text-base sm:text-lg lg:text-xl text-black mt-2 text-center md:text-left">
+            In
+          </p>
+          <div className="text-lg sm:text-xl lg:text-2xl text-blue-400 font-bold mt-1 text-center md:text-left">
+            The South Asian Population: {likelihoodMap[selectedPopulation]}
+          </div>
         </div>
 
         {/* Image section */}
@@ -96,11 +122,46 @@ const PrecisionCare = () => {
           <Image
             src="/life/dna.gif"
             alt="Precision Care Illustration"
-            width={300}
-            height={250}
+            width={350}
+            height={300}
             className="rounded-[20px]"
           />
         </div>
+      </div>
+
+      {/* Mobile White Box */}
+      <div className="flex md:hidden bg-white rounded-[25px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] max-w-[350px] mx-auto flex-col items-center justify-between p-6 gap-4">
+        <p className="text-xl text-black text-center">Typical Likelihood</p>
+
+        <div className="flex justify-center items-center gap-2">
+          <div className="font-bold text-xl text-blue-400 ml-72">For</div>
+          <select
+            value={selectedPopulation}
+            onChange={handlePopulationChange}
+            className="text-base font-bold rounded text-xl py-1 bg-transparent border-none focus:outline-none text-blue-400 appearance-none cursor-pointer"
+          >
+            <option value="Diabetes">Diabetes</option>
+            <option value="Cardiovascular">Cardiovascular Disease</option>
+            <option value="Cancer">Cancer</option>
+            <option value="Alzheimer's">Alzheimer's</option>
+            <option value="Chronic obstructive pulmonary disease">
+              Chronic Obstructive Pulmonary Disease
+            </option>
+          </select>
+        </div>
+
+        <p className="text-xl text-black text-center">In</p>
+        <div className="text-xl text-blue-400 font-bold text-center">
+          The South Asian Population: {likelihoodMap[selectedPopulation]}
+        </div>
+
+        <Image
+          src="/life/dna.gif"
+          alt="Precision Care Illustration"
+          width={250}
+          height={250}
+          className="rounded-[20px]"
+        />
       </div>
     </div>
   );
