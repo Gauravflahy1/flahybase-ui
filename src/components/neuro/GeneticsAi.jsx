@@ -11,7 +11,7 @@ const GeneticsAi = () => {
 
                 <div className="flex lg:flex-row flex-col-reverse items-center justify-center md:mt-12 mt-6 px-4 gap-0 max-w-[900px] mx-auto">
                     {/* Left Text Box */}
-                    <div className="bg-[#FFFADEB2] py-12 px-8 lg:rounded-tl-[25px] lg:rounded-bl-[25px] border border-[#80808033] lg:w-[60%] w-full flex items-center justify-center shadow-sm relative z-10">
+                    <div className="bg-[#FFFADEB2]  py-4 px-4 lg:py-12 lg:px-8 lg:rounded-tl-[25px] lg:rounded-bl-[25px] border border-[#80808033] lg:w-[60%] w-full flex items-center justify-center shadow-sm relative z-10">
                         <p className="md:text-base text-xl lg:text-lg font-normal text-black leading-[1.5] text-center">
                             Your genetics can shape your disposition toward conditions that cause distress and influence how your body responds to daily habits. Flahy’s Health AI agent translates these insights into practical lifestyle changes, providing clear, personalized recommendations on sleep routines, nutrition, stress management, and daily practices. Rooted in your unique biology, these suggestions will support and strengthen your mental wellbeing.
                         </p>
@@ -19,14 +19,14 @@ const GeneticsAi = () => {
 
                     {/* Right Image */}
                     <div className="lg:w-[35%] w-full flex justify-center relative z-20 lg:-ml-4 mb-[-0px] lg:mb-0">
-  <Image
-    src={"/neuro/PhoneImgNeuro.png"}
-    width={768}
-    height={1365}
-    alt="flahyhealth"
-    className="lg:w-full lg:h-[550px] rounded-[25px] object-fit shadow-md"
-  />
-</div>
+                        <Image
+                            src={"/neuro/PhoneImgNeuro.png"}
+                            width={768}
+                            height={1365}
+                            alt="flahyhealth"
+                            className="lg:w-full lg:h-[550px] rounded-[25px] object-fit shadow-md"
+                        />
+                    </div>
                 </div>
             </div>
         </div>
