@@ -37,7 +37,8 @@ const FlahyLifePage = () => {
       "Get your drug passport with drugs and dosages most likely to work for you.",
     ],
   };
-
+  
+  
   const images = [
     "/life/flahy-banner1.png",
     "/life/flahy-banner2.svg",
