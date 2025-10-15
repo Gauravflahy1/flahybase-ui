@@ -124,7 +124,7 @@ const LandingPage = () => {
                             <p className="mt-[26px] text-[25px] font-bold leading-[38px] text-[#111]">INR {price}</p>
                             <div className="hero-meta">
 
-                                <div className="flex flex-wrap gap-2">
+                                <div className="flex gap-2">
                                     {paymentIcons.map(({ id, src, alt, bg, size = 40 }) => (
                                         <div
                                             key={id}
@@ -150,10 +150,10 @@ const LandingPage = () => {
                             </ul>
 
                             <div className="hero-ctas">
-                                <Link href={'/en/oncology/checkout'} className="btn-primarys w-full">
+                                <Link href={'/en/oncology/checkout'} className="bg-[#2BAEA6] text-white px-4 py-2 rounded-[8px] text-center w-full md:w-[50%] font-semibold text-lg h-[45px]">
                                     Book The FlahyRecovery Test
                                 </Link>
-                                <button onClick={()=> setClarityRequestModal(true)} className="btn-primary w-full">
+                                <button onClick={()=> setClarityRequestModal(true)} className="btn-primary w-full md:w-[50%]">
                                     Request Callback
                                 </button>
                             </div>

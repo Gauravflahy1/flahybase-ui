@@ -56,7 +56,7 @@ const ProductCard = ({ product }) => {
     return (
       <div className="max-w-full">
         <div className="text-red-500 mb-4">{error}</div>
-        <ProductContent product={product} price={0} />
+        <ProductCard product={product} price={0} />
       </div>
     );
   }
