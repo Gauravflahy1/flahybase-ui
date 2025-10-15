@@ -100,7 +100,7 @@ const PrecisionCare = () => {
               </option>
               <option value="Cancer" className="lg:text-lg">Cancer</option>
               <option value="Alzheimer's" className="lg:text-lg">
-                Alzheimer's
+                {`Alzheimer's`}
               </option>
               <option value="Chronic obstructive pulmonary disease" className="lg:text-lg">
                 Chronic Obstructive Pulmonary Disease
@@ -143,7 +143,7 @@ const PrecisionCare = () => {
             <option value="Diabetes">Diabetes</option>
             <option value="Cardiovascular">Cardiovascular Disease</option>
             <option value="Cancer">Cancer</option>
-            <option value="Alzheimer's">Alzheimer's</option>
+            <option value="Alzheimer's">{`Alzheimer's`}</option>
             <option value="Chronic obstructive pulmonary disease">
               Chronic Obstructive Pulmonary Disease
             </option>
