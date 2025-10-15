@@ -1,5 +1,5 @@
 'use client'
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import fetchWrapper from "@/api/fetchWrapper";
@@ -30,10 +30,16 @@ const leftContents = [
 
 const RequestAppointment = () => {
   const [isLoading, setIsLoading] = useState(false);
+  const [matchedProduct, setMatchedProduct] = useState(null);
 
-  const matchedProduct = Object.values(paymentSlugs).find(entry =>
-    window.location.pathname.includes(entry.slug)
-  );
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const match = Object.values(paymentSlugs).find(entry =>
+        window.location.pathname.includes(entry.slug)
+      );
+      setMatchedProduct(match);
+    }
+  }, []);
 
   // Validation schema with Yup
   const validationSchema = Yup.object({
