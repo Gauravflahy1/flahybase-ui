@@ -71,7 +71,7 @@ const FlahyClatrityPage = () => {
                   height={100}
                   quality={100}
                   alt="flahy-clarity"
-                  className="cursor-pointer rounded-full"
+                  className="cursor-pointer rounded-full w-[60px] h-[60px] sm:w-[80px] sm:h-[80px] md:w-[100px] md:h-[100px]"
                   onClick={() => setPopupImage(src)}
                 />
               ))}
