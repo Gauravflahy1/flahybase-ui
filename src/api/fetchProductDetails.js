@@ -17,10 +17,12 @@ export const fetchProductDetails = async ({ setProduct }) => {
       setProduct(data);
       return data;
     } catch (error) {
+      console.error('Error fetching product details:', error, matchedEntry.productId);
       toast.error('Error fetching product details');
       return null;
     }
   } else {
+    toast.error('Product not found', matchedEntry.productId);
     toast.error('Error fetching product details');
     return null;
   }

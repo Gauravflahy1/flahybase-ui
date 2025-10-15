@@ -9,7 +9,7 @@ import ComfortIcon from '../clarity/icons/ComfortIcon';
 
 const neuroBenefits = [
   { title: "Personalized Prescription Best Possible Outcome", icon: <PrescriptionIcon />},
-  { title: "Dosage Just the right amount for you", icon: <DosageIcon /> },
+  { title: "Dosage Just The Right Amount For You", icon: <DosageIcon /> },
   { title: "Better Control", icon: <StrengthIcon /> },
   { title: "Save Money and Time on Your Recovery Journey", icon: <Dollar /> },
   { title: "Avoid Discomfort, Reduce Side Effects", icon: <ComfortIcon /> }
