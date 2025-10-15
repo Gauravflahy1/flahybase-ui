@@ -7,9 +7,13 @@ import { FlahyClarityRoutes } from "@/api/apiRoutes";
 import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { isValidNumber } from "@/utils/regex";
+import { paymentSlugs } from "@/utils/constants";
 
 const ClarityRequestModal = ({ onClose }) => {
   const [isLoading, setIsLoading] = useState(false);
+  const matchedProduct = Object.values(paymentSlugs).find(entry =>
+    window.location.pathname.includes(entry.slug)
+  );
 
     const formik = useFormik({
         initialValues: {
@@ -34,9 +38,13 @@ const ClarityRequestModal = ({ onClose }) => {
     const handleRequestCallback = async (values) => {
         setIsLoading(true);
         try {
+            const payload = {
+                ...values,
+                product_name: matchedProduct?.name ?? "Flahy",
+            }
             const data = await fetchWrapper(FlahyClarityRoutes.requestCallback, {
                 method: "POST",
-                body: JSON.stringify(values),
+                body: JSON.stringify(payload),
             });
 
             if (data.status >= 400) {
