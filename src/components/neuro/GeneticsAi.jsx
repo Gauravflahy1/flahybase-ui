@@ -18,7 +18,7 @@ const GeneticsAi = () => {
                     </div>
 
                     {/* Right Image */}
-                    <div className="lg:w-[35%] w-full flex justify-center relative z-20 lg:-ml-4 mb-[-0px] lg:mb-0">
+                    <div className="lg:w-[35%] w-full flex justify-center relative z-20 lg:-ml-4 mb-[10px] lg:mb-0">
                         <Image
                             src={"/neuro/PhoneImgNeuro.png"}
                             width={768}

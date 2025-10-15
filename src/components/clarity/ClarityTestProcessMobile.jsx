@@ -88,7 +88,7 @@ const ClarityTestProcessMobile = () => {
                                             playsInline
                                             autoPlay
                                             controls={false}
-                                            className="w-full rounded-lg"
+                                            className="w-full rounded-lg p-2"
                                         />
                                     ) : (
                                         <Image

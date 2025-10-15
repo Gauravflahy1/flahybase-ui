@@ -5,7 +5,7 @@ const FlahyClarityReport = () => {
         <div>
             <div className="sm:bg-[url('/life/bg-report-mob.png')] bg-[url('/life/bg-report.webp')] min-h-screen w-full bg-no-repeat bg-cover bg-top py-[30px] lg:py-[70px]">
                 <div className="px-20 text-center">
-                    <h2 className="lg:text-[36px] text-[26px] lg:leading-[43px] leading-[30px] font-bold sm:px-0 px-[50px] md:mb-[48px] mb-4">
+                    <h2 className="lg:text-[36px] text-[20px] lg:leading-[43px] leading-[30px] font-bold sm:px-0 px-[50px] md:mb-[48px] mb-4">
                         The FlahyLife Report
                     </h2>
                 </div>
