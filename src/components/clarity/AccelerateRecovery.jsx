@@ -13,7 +13,7 @@ import PersonIcon from '../neuro/icons/PersonIcon';
 
 const clarityBenefits = [
   { title: "Personalized Prescription Best Possible Outcome", icon: <PrescriptionIcon /> },
-  { title: "Dosage Just the right amount for you", icon: <DosageIcon /> },
+  { title: "Dosage Just The Right Amount For You", icon: <DosageIcon /> },
   { title: "Build Lasting Mental Health Strength", icon: <StrengthIcon /> },
   { title: "Save Money and Time on Your Recovery Journey", icon: <SavingsIcon /> },
   { title: "Avoid Discomfort, Reduce Side Effects", icon: <PersonIcon /> },
@@ -61,7 +61,7 @@ const AccelerateRecovery = () => {
               </div>
 
               <h3
-                className={`font-semibold md:text-lg text-[15px] md:mb-[10px] mb-1 md:mt-[18px] mt-[10px] ${
+                className={`text-capitalize font-semibold md:text-lg text-[15px] md:mb-[10px] mb-1 md:mt-[18px] mt-[10px] ${
                   i === benefits.length - 1 ? "sm:px-0 px-[80px]" : ""
                 }`}
               >
