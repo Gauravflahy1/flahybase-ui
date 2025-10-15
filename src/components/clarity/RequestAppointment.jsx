@@ -7,6 +7,7 @@ import { FlahyClarityRoutes } from "@/api/apiRoutes";
 import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { isValidNumber } from "@/utils/regex";
+import { paymentSlugs } from "@/utils/constants";
 
 const contactNumber = process.env.NEXT_PUBLIC_APP_OFFICE_NUMBER || 6284486429;
 
@@ -29,6 +30,10 @@ const leftContents = [
 
 const RequestAppointment = () => {
   const [isLoading, setIsLoading] = useState(false);
+
+  const matchedProduct = Object.values(paymentSlugs).find(entry =>
+    window.location.pathname.includes(entry.slug)
+  );
 
   // Validation schema with Yup
   const validationSchema = Yup.object({
@@ -64,10 +69,14 @@ const RequestAppointment = () => {
 
   const handleRequestAppointment = async (values) => {
     setIsLoading(true);
+    const payload = {
+      ...values,
+      product_name: matchedProduct?.name ?? "Flahy",
+  }
     try {
       const data = await fetchWrapper(FlahyClarityRoutes.requestAppointment, {
         method: "POST",
-        body: JSON.stringify(values),
+        body: JSON.stringify(payload),
       });
 
       if (data.status >= 400) {
