@@ -150,10 +150,10 @@ const LandingPage = () => {
                             </ul>
 
                             <div className="hero-ctas">
-                                <Link href={'/en/oncology/checkout'} className="bg-[#2BAEA6] text-white px-4 py-2 rounded-[8px] text-center w-full md:w-[50%] font-semibold text-lg h-[45px]">
+                                <Link href={'/en/oncology/checkout'} className="bg-[#2BAEA6] text-white px-4 py-2 rounded-[8px] text-center w-full max-w-[450px] font-semibold text-lg h-[54px]">
                                     Book The FlahyRecovery Test
                                 </Link>
-                                <button onClick={()=> setClarityRequestModal(true)} className="btn-primary w-full md:w-[50%]">
+                                <button onClick={()=> setClarityRequestModal(true)} className="btn-primary w-full">
                                     Request Callback
                                 </button>
                             </div>
