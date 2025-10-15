@@ -83,9 +83,11 @@ const ClarityTestProcessMobile = () => {
                                     {activeStep === 4 ? (
                                         <video
                                             ref={videoRef}
-                                            src={"/videos/flahy-step3.mp4"}
-                                            controls={false}
+                                            src="/videos/flahy-step3.mp4"
+                                            muted
+                                            playsInline
                                             autoPlay
+                                            controls={false}
                                             className="w-full rounded-lg"
                                         />
                                     ) : (
