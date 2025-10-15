@@ -109,7 +109,7 @@ const BroadCategory = () => {
                   {group.drugs.map((drug, k) => (
                     <span
                       key={k}
-                      className="py-[15px] md:text-[15px] md:leading-5 font-medium md:h-[50px] rounded-full text-sm content-gradient text-center"
+                      className="py-[15px] px-[1px] md:text-[15px] md:leading-5 font-medium md:h-[50px] rounded-full text-sm content-gradient text-center break-all"
                     >
                       {drug}
                     </span>

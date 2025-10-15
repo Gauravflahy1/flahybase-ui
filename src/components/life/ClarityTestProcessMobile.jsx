@@ -86,7 +86,7 @@ const ClarityTestProcessMobile = () => {
                                             src={"/videos/flahy-step3.mp4"}
                                             controls={false}
                                             autoPlay
-                                            className="w-full rounded-lg"
+                                            className="w-full rounded-lg p-2"
                                         />
                                     ) : (
                                         <Image

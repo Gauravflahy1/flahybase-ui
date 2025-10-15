@@ -4,7 +4,7 @@ import { Row, Col, Input, Select, DatePicker } from 'antd';
 import moment from 'moment';
 import { isValidNumber } from '@/utils/regex';
 import { DownOutlined } from "@ant-design/icons";
-
+import { gender } from '@/utils/constants';
 
 const { Option } = Select;
 
@@ -81,9 +81,11 @@ const AccountDetails = ({ formik }) => (
             <Option value="" disabled>
               Select Gender
             </Option>
-            <Option value="male">Male</Option>
-            <Option value="female">Female</Option>
-            <Option value="other">Other</Option>
+            {gender.map((item) => (
+              <Option key={item.value} value={item.value}>
+                {item.label}
+              </Option>
+            ))}
           </Select>
 
           {/* custom icon */}
