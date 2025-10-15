@@ -11,6 +11,9 @@ const APPOINTMENT_ENDPOINT = "/appointment-scheduling";
 const SchedulePickupModal = ({ fetchUserDetails, onClose }) => {
   const [isLoading, setIsLoading] = useState(false);
 
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
   const formik = useFormik({
     initialValues: {
       date: "",
@@ -18,7 +21,9 @@ const SchedulePickupModal = ({ fetchUserDetails, onClose }) => {
       address: "",
     },
     validationSchema: Yup.object({
-      date: Yup.string().required("Day is required"),
+      date: Yup.date()
+        .required("Date is required")
+        .min(today, "Past dates are not allowed"),
       time: Yup.string().required("Time is required"),
       address: Yup.string().required("Address is required"),
     }),
@@ -75,14 +80,14 @@ const SchedulePickupModal = ({ fetchUserDetails, onClose }) => {
             <input
               type="date"
               name="date"
-              className={`w-full px-4 py-2 border rounded-md outline-none focus:ring-2 focus:ring-teal-500 ${
-                formik.touched.date && formik.errors.date
+              className={`w-full px-4 py-2 border rounded-md outline-none focus:ring-2 focus:ring-teal-500 ${formik.touched.date && formik.errors.date
                   ? "border-red-500"
                   : "border-gray-300"
-              }`}
+                }`}
               value={formik.values.date}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
+              min={new Date().toISOString().split("T")[0]}
             />
             {formik.touched.date && formik.errors.date && (
               <p className="text-red-500 text-sm mt-1">{formik.errors.date}</p>
@@ -99,11 +104,10 @@ const SchedulePickupModal = ({ fetchUserDetails, onClose }) => {
               value={formik.values.time}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              className={`w-full px-4 py-2 border rounded-md outline-none focus:ring-2 focus:ring-teal-500 ${
-                formik.touched.time && formik.errors.time
+              className={`w-full px-4 py-2 border rounded-md outline-none focus:ring-2 focus:ring-teal-500 ${formik.touched.time && formik.errors.time
                   ? "border-red-500"
                   : "border-gray-300"
-              }`}
+                }`}
             >
               <option value="" disabled>
                 Select a time slot
@@ -128,17 +132,16 @@ const SchedulePickupModal = ({ fetchUserDetails, onClose }) => {
               name="address"
               rows="3"
               placeholder="Enter your address"
-              className={`w-full px-4 py-2 border rounded-md outline-none focus:ring-2 focus:ring-teal-500 ${
-                formik.touched.address && formik.errors.address
+              className={`w-full px-4 py-2 border rounded-md outline-none focus:ring-2 focus:ring-teal-500 ${formik.touched.address && formik.errors.address
                   ? "border-red-500"
                   : "border-gray-300"
-              }`}
+                }`}
               value={formik.values.address}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
             />
             {formik.touched.address && formik.errors.address && (
-              <p className="text-red-500 text-sm mt-1">
+              <p className="text-red-500 text-sm">
                 {formik.errors.address}
               </p>
             )}

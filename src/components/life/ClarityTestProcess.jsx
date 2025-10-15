@@ -36,7 +36,7 @@ const ClarityTestProcess = () => {
     <div className="bg-[#E4F7F6] lg:py-[55px] py-[30px]">
       <div className="container mx-auto px-4">
         <h2 className="lg:text-[36px] text-[26px] lg:leading-[43px] leading-[30px] md:px-0 px-4 font-bold text-center mb-10">
-          FlahyClarity Test Process
+          FlahyLife Test Process
         </h2>
         <div className="relative">
           <div className="grid md:grid-cols-2 gap-10 items-center bg-[#FFFFFFB2] border border-[#80808033] py-[px] rounded-[30px] lg:max-w-[85%] ml-auto px-[90px] lg:h-[640px]">

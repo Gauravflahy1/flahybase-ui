@@ -82,9 +82,9 @@ const BroadCategory = () => {
         <p className="text-[#4F4F4F] md:leading-[24px] leading-[18px] md:text-lg text-sm xl:px-[145px] text-center">
           There are many excellent treatment options available, but navigating
           them yourself would take considerable time. With all the potential
-          side effects and trial-and-error approaches, FlahyClarity is your best
+          side effects and trial-and-error approaches, FlahyLife is your best
           solution for finding the right medication quickly and safely. Below
-          are some of the medications covered by FlahyClarity for common mental
+          are some of the medications covered by FlahyLife for common mental
           health conditions.
         </p>
       </div>

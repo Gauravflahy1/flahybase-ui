@@ -50,7 +50,7 @@ const ClarityTestProcessMobile = () => {
         <div className="bg-[#E4F7F6] py-[30px] lg:hidden">
             <div className="container mx-auto px-4">
                 <h2 className="text-[26px] leading-[30px] font-bold text-center mb-10">
-                    FlahyClarity Test Process
+                    FlahyLife Test Process
                 </h2>
 
                 {/* Step Headers + Expand */}

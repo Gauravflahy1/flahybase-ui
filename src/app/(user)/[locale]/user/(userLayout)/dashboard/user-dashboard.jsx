@@ -75,12 +75,12 @@ const UserDashboard = () => {
             <Modal show={isOpenModal}>
                 <UserDownloadReport onClose={handleModalToggle} />
             </Modal>
-            <div className='flex justify-between items-center pb-5 w-full'>
+            <div className='flex sm:flex-row flex-col justify-between items-center pb-5 w-full'>
                 <div className='md:block hidden'></div>
                 <h1 className="text-center lg:text-xl text-base text-[#1B2C3F] font-medium">
                     {t("patientModule.welcome")}
                 </h1>
-                <div className="flex justify-center items-cente">
+                <div className="flex justify-center items-center">
                     {userData && userData.can_schedule_appointment ? <Button style={{
                         width: "150px",
                         height: "33px",
