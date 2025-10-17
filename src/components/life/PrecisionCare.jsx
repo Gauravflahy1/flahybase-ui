@@ -59,7 +59,7 @@ const PrecisionCare = () => {
       </div>
 
       {/* Desktop White Box */}
-      <div className="hidden h-[300px] md:flex bg-white rounded-[25px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] max-w-[950px] mx-auto flex-col md:flex-row items-center justify-between p-10">
+      <div className="hidden h-[300px] md:flex bg-white rounded-[25px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] max-w-[950px] mx-auto flex-row items-center justify-between p-10">
         {/* Text section */}
         <div className="w-full md:w-1/2 px-8 sm:px-6 md:pl-0 mb-6 md:mb-0">
           <p className="text-base sm:text-lg lg:text-xl text-black mb-2 text-center md:text-left">

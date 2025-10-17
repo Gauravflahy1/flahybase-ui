@@ -1,19 +1,14 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { Steps, Button } from "antd";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
-
 import AccountDetails from "./AccountDetails";
 import DeliveryAddress from "./DeliveryAddress";
 import ShippingMethod from "./ShippingMethod";
-
 import fetchWrapper from "@/api/fetchWrapper";
 import { initiateRazorpayPayment } from "@/api/fetchProductDetails";
 import { paymentRoutes } from "@/utils/routes";
 import { toast } from "react-toastify";
-
-const { Step } = Steps;
 
 // Validation schemas
 const accountValidation = Yup.object({
