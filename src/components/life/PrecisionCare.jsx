@@ -32,39 +32,24 @@ const PrecisionCare = () => {
       </p>
 
       {/* Two images side by side */}
-      <div className="flex flex-col md:flex-row md:items-start lg:items-start justify-center lg:ml-32 mb-16">
+      <div className="flex flex-col md:flex-row md:items-start lg:items-start justify-center lg:ml-40 mb-16">
         {/* First Image with labels */}
-        <div className="relative lg:w-[700px] lg:h-[600px]">
+        <div className="relative lg:w-[900px] lg:h-[900px] border-2 border-black">
           <Image
-            src="/life/Gif002.gif"
+            src="/life/gif.gif"
             alt="Graph 1"
-            width={700}
-            height={480}
+            width={900}
+            height={900}
             className="rounded-lg"
           />
 
-          {/* Labels on top of GIF */}
-          <span className="absolute top-[15%] left-[73%] transform -translate-x-1/2 text-black font-bold">
-            Neurodegeneration
-          </span>
-          <span className="absolute top-[56%] left-[85%]  text-black font-bold">
-            Diabetes
-          </span>
-          <span className="absolute top-[100%] left-[60%] text-black font-bold">
-            Heart Attack
-          </span>
-          <span className="absolute top-[80%] left-[12%] text-black font-bold">
-            Cancer
-          </span>
-          <span className="absolute top-[30%] left-[7%] text-black font-bold">
-            Respiratory<br /> Conditions
-          </span>
+          
         </div>
 
         {/* Second Image */}
         <div className="flex justify-center w-full md:w-auto mt-4 md:mt-0">
           <Image
-            src="/life/marking.png"
+            src="/life/marking.svg"
             alt="Graph 2"
             width={200}
             height={150}
@@ -74,7 +59,7 @@ const PrecisionCare = () => {
       </div>
 
       {/* Desktop White Box */}
-      <div className="hidden h-[300px] md:flex bg-white rounded-[25px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] max-w-[950px] mx-auto flex-col md:flex-row items-center justify-between p-10">
+      <div className="hidden h-[300px] md:flex bg-white rounded-[25px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] max-w-[950px] mx-auto flex-row items-center justify-between p-10">
         {/* Text section */}
         <div className="w-full md:w-1/2 px-8 sm:px-6 md:pl-0 mb-6 md:mb-0">
           <p className="text-base sm:text-lg lg:text-xl text-black mb-2 text-center md:text-left">

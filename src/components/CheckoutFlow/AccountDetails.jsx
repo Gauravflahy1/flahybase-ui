@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { Row, Col, Input, Select, DatePicker } from 'antd';
+import { Row, Col, Input, Select } from 'antd';
 import moment from 'moment';
 import { isValidNumber } from '@/utils/regex';
 import { DownOutlined } from "@ant-design/icons";
