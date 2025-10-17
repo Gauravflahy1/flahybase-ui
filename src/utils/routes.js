@@ -21,6 +21,7 @@ export const adminRoutes = {
   patients: "/admin/patients",
   uploadReport: "/api/admin/upload-report-file",
   accountSetting: "/account-settings",
+  orders:"/admin/orders",
 };
 
 export const labRoutes = {
@@ -38,3 +39,11 @@ export const publicRoutes = {
   wavier: "/waiver",
   sitemap: "/sitemap",
 };
+
+export const paymentRoutes ={
+  verifyPayment: "/verify-payment",
+  createOrder : "/create-order"
+}
+
+
+export const currentYear = new Date().getFullYear();

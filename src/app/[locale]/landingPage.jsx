@@ -1,6 +1,6 @@
 "use client"
-import React, { useEffect, useRef, useState } from 'react'; // <-- Make sure to import useState here
-import "../landingPage.css";
+import React, { useEffect, useRef, useState } from 'react';
+import '../landingPage.css';
 import HomeEffect from './HomeEffect';
 import { handleLogout } from "@/utils/functions/helperFunctions";
 import ProfileMenuLandingPage from "./ProfileMenuLandingPage";
@@ -13,53 +13,88 @@ import { publicRoutes } from '@/utils/routes';
 import CircularProgressLoader from '@/ui/loaders/CircularProgress';
 import ReachOutTabSection from './reach-out-section/ReachOutSection';
 import RegisterInterestModal from '@/components/shared/RegisterInterestModal';
+import fetchWrapper from '@/api/fetchWrapper';
+import { toast } from 'react-toastify';
+import Modal from "@/ui/modals/Modal";
+import ClarityRequestModal from '@/components/clarity/ClarityRequestModal';
 
 const LandingPage = () => {
-    const [isClient, setIsClient] = useState(false)
+    const [isClient, setIsClient] = useState(false);
+    const [clarityRequestModal, setClarityRequestModal] = useState(false);
+    const [details, setDetails] = useState(null);
 
     useEffect(() => {
-        setIsClient(true)
-    }, [])
+        setIsClient(true);
+    }, []);
+    useEffect(() => {
+        const fetchProduct = async () => {
+            try {
+                const response = await fetchWrapper(`/product/flahyrecovery`);
+                const data = await response;
+                setDetails(data);
+                return data;
+            } catch (error) {
+                toast.error('Error fetching product details');
+                return null;
+            }
+        }
+
+        fetchProduct();
+    }, []);
+
+
 
     const reachOutFormRef = useRef(null);
     const t = useTranslations("landingPage");
     const currentYear = new Date().getFullYear();
-
     const tabsRef = useRef(null);
+    const price = details ? ((details?.product_amount / 100)).toFixed(2) : 0;
+
+    const paymentIcons = [
+        { id: 1, src: "/clarity/visa-logo.png", alt: "Visa" },
+        { id: 2, src: "/clarity/Mastercard.png", alt: "Mastercard" },
+        { id: 3, src: "/clarity/AMEX.png", alt: "AMEX", bg: "#1F72CD" },
+        { id: 4, src: "/clarity/GooglePay.png", alt: "Google Pay" },
+        { id: 5, src: "/clarity/ApplePay.png", alt: "Apple Pay" },
+        { id: 6, src: "/clarity/upi.png", alt: "UPI" },
+        { id: 7, src: "/clarity/bank.png", alt: "Bank", size: 20 },
+    ];
 
     useEffect(() => {
         window.scrollTo(0, 0);
     }, []);
 
-    const [reachModal, setReachModal] = useState(false)
-    const toggleReachoutModal = () => setReachModal(!reachModal)
+    const [reachModal, setReachModal] = useState(false);
+    const toggleReachoutModal = () => setReachModal(!reachModal);
 
-    // this function will scroll to reach out form if clicked on order the test button
+    // scroll helpers
     const scrollToReachOutForm = () => {
         if (reachOutFormRef.current) {
             reachOutFormRef.current.scrollIntoView({ behavior: "smooth" });
         }
     };
-
     const scrollToTab = () => {
         if (tabsRef.current) {
             tabsRef.current.scrollIntoView({ behavior: "smooth" });
         }
     };
 
-    const landingPageTab = landingPageTabs(t)
-    const footerItem = footerItems(t)
-
+    const landingPageTab = landingPageTabs(t);
+    const footerItem = footerItems(t);
+    const features = ["Predict treatment sensitivity, especially to immunotherapy, with Flahy’s proprietary immunity biomarker.", "Receive Personalized Treatment Recommendations & Prognosis.", "Determine Tumour Mutational Burden, Microsatellite Instability, & Homologous Repair Deficiency."]
 
     if (!isClient) {
-        return <div className='w-full h-screen relative flex justify-center items-center'>
-            <CircularProgressLoader className='' color='green' />
-        </div>
+        return (
+            <div className='w-full h-screen relative flex justify-center items-center'>
+                <CircularProgressLoader className='' color='green' />
+            </div>
+        );
     }
 
     return (
         <div className="landing-page">
             <RegisterInterestModal reachModal={reachModal} toggleReachoutModal={toggleReachoutModal} t={t} />
+
             <header className="header">
                 <div className='container flex flex-nowrap justify-between items-center'>
                     <div className="logo flex align-items-center gap-2">
@@ -71,36 +106,71 @@ const LandingPage = () => {
                             <path d="M8.46622 39.4794C9.58637 39.1407 10.7065 38.8021 11.8267 38.4634C12.2695 38.3332 12.6863 38.1639 13.1292 38.0336C13.6111 37.8903 13.8455 37.5256 14.067 37.1349C14.588 36.2101 14.8745 35.1942 15.0048 34.1392C15.2653 32.1073 15.109 30.1014 14.5619 28.1216C14.0409 26.233 13.1292 24.5528 11.6704 23.2242C10.2637 21.9217 8.58345 21.1663 6.70785 20.8146C5.74401 20.6323 4.78016 20.5802 3.80329 20.6062C2.93062 20.6323 2.05794 20.7756 1.1983 20.8928C0.872673 20.9319 0.560074 20.9579 0.23445 20.997C0.143275 21.01 0.0390753 21.01 0.0390753 20.8667C0.0390753 20.489 0.013025 20.0983 0 19.7205C0 19.6294 0.0130252 19.5642 0.117225 19.5512C1.38065 19.4079 2.64407 19.2386 3.92051 19.1995C5.86123 19.1474 7.73683 19.447 9.53427 20.2025C11.7485 21.1272 13.4808 22.6381 14.7443 24.67C15.8253 26.4154 16.3984 28.33 16.5938 30.3749C16.8282 32.7064 16.4505 34.9467 15.669 37.1479C15.4215 37.8252 15.2262 38.5025 15.0048 39.1798C14.9657 39.3231 14.9006 39.3752 14.7443 39.3752C13.1943 39.4143 11.6443 39.4664 10.1074 39.5185C9.69057 39.5315 9.27377 39.5445 8.84395 39.5575C8.73975 39.5315 8.59647 39.6096 8.46622 39.4794Z" fill="#BB8785" />
                             <path d="M23.7315 1.35533C23.966 1.49861 24.2525 1.51163 24.487 1.65491C22.5853 5.54937 21.1005 9.58711 20.0845 13.8072C19.6287 15.7219 19.264 17.6626 19.0035 19.6163C18.8862 20.476 18.8211 21.3226 18.7169 22.1822C18.7039 22.2083 18.6909 22.2083 18.6778 22.1822C18.5736 20.0331 18.3652 17.897 18.0005 15.774C17.6228 13.5858 17.1148 11.4236 16.4636 9.28753C15.656 6.68254 14.6662 4.1557 13.4679 1.72003C13.3767 1.55071 13.4158 1.48558 13.5981 1.45953C13.7414 1.43348 13.8977 1.42046 14.0279 1.35533C14.2363 1.27718 14.3145 1.36836 14.3926 1.53768C15.617 3.90823 16.659 6.35692 17.5186 8.89678C18.0657 10.5119 18.5346 12.153 18.8993 13.8202C18.9123 13.8853 18.9383 13.9505 18.9904 14.0156C19.0425 13.8072 19.0946 13.5988 19.1467 13.3904C19.9934 9.78248 21.2177 6.31784 22.8328 2.98345C23.0672 2.4885 23.3147 2.00658 23.5622 1.52466C23.6273 1.47256 23.6403 1.38138 23.7315 1.35533Z" fill="#BB8785" />
                         </svg>
-                        <p className='hidden lg:block'><b>FLAHY</b>RECOVERY™</p>
+                        <p className='hidden lg:block'><b>FLAHY</b></p>
                     </div>
                     <ProfileMenuLandingPage onLogout={handleLogout} />
                 </div>
             </header>
+
             <div className='top-banner'>
                 <HomeEffect />
+
                 <div className="content">
                     <img className="circle-bg" src="/bg-circle.png" alt="FlahyRecovery" />
                     <div className="container top-section justify-between !px-0">
-                        <div className="text-section">
-                            <h1>{t("content.heading")}</h1>
-                            <h2>
-                                {t.rich("content.precisionWithAI", {
-                                    highlight: <span key={'precisionWithAI'} className="highlight">AI</span>,
-                                })}
-                            </h2>
-                            <p>
-                                <span>
-                                    {t("content.descriptionSpan")}
-                                </span>{" "}
-                                {t("content.description")}
-                            </p>
-                            <button onClick={toggleReachoutModal} className="register-button">{t("content.registerInterest")}</button>
-                        </div>
+                        {/* LEFT: Figma-like hero text */}
+                        <div className="text-section ">
+                            <h1 className="hero-title !mt-[10px]">FlahyRecovery</h1>
+                            <p className="hero-subtitle">For Precision Care in Oncology</p>
+                            <p className="mt-[26px] text-[25px] font-bold leading-[38px] text-[#111]">INR {price}</p>
+                            <div className="hero-meta">
 
-                        <div className="image-section">
-                            <div className="product-box">
-                                <img src="/productImage.png" alt="FlahyRecovery Product" />
+                                <div className="flex flex-wrap gap-2">
+                                    {paymentIcons.map(({ id, src, alt, bg, size = 40 }) => (
+                                        <div
+                                            key={id}
+                                            className={`w-[56px] h-[39px] flex items-center justify-center border border-[#D9D9D9] rounded-[8px] shadow-[0_0_20px_0_#00000012] ${bg ? `bg-[#1F72CD]` : "bg-white"
+                                                }`}
+                                        >
+                                            <Image
+                                                src={src}
+                                                alt={alt}
+                                                width={size || 40}
+                                                height={size || 40}
+                                                className="object-contain"
+                                            />
+                                        </div>
+                                    ))}
+                                </div>
                             </div>
+
+                            <ul className="mt-4 mb-4 space-y-4 text-base lg:text-lg font-medium text-black leading-[21px] lg:leading-[24px] pr-4 lg:pr-[50px]">
+                                {Array.isArray(features) && features.length > 0 ? (
+                                    features.map((feature, idx) => (
+                                        <li
+                                            key={idx}
+                                            className="flex items-start gap-2 relative before:content-[''] before:w-[17px] before:h-[17px] before:rounded-full before:bg-[linear-gradient(138.17deg,rgba(255,246,202,0.7)_-89.86%,rgba(238,232,189,0.7)_-4.94%,rgba(169,211,186,0.7)_5.55%,rgba(97,188,183,0.7)_69.81%),linear-gradient(0deg,rgba(255,255,255,0.4),rgba(255,255,255,0.4))] before:shrink-0 before:mt-[5px]"
+                                        >
+                                            {feature}
+                                        </li>
+                                    ))
+                                ) : (
+                                    <li>No features available.</li>
+                                )}
+                            </ul>
+
+                            <div className="flex flex-col gap-2">
+                                <Link href={'/en/oncology/checkout'} className="flex items-center justify-center bg-[#2BAEA6] text-white px-4 py-2 rounded-[8px] text-center w-full max-w-[450px] font-semibold sm:text-lg text-sm sm:h-[54px] h-[40px]">
+                                    Book The FlahyRecovery Test
+                                </Link>
+                                <button onClick={() => setClarityRequestModal(true)} className="bg-[#2BAEA6] text-white px-4 py-2 rounded-[8px] w-full max-w-[450px] font-semibold sm:text-lg text-sm sm:h-[54px] h-[40px] text-center">
+                                    Request Callback
+                                </button>
+                            </div>
+                        </div>
+                        <div className='z-10 relative'>
+                            {/* RIGHT: Circular image + arc + product pack */}
+                            <img src="/herowomen.png" alt="" className='img' />
                         </div>
                     </div>
                 </div>
@@ -108,8 +178,14 @@ const LandingPage = () => {
 
             <div className='inner-content'>
                 <div ref={tabsRef} className='tabs bg-lightGreen'>
-                    <Tabs tabs={landingPageTab} isOrderText={true} scrollTo={scrollToReachOutForm} scrollToTab={scrollToTab} />
+                    <Tabs
+                        tabs={landingPageTab}
+                        isOrderText={true}
+                        scrollTo={scrollToReachOutForm}
+                        scrollToTab={scrollToTab}
+                    />
                 </div>
+
                 <div ref={reachOutFormRef}>
                     <ReachOutTabSection />
                 </div>
@@ -117,33 +193,34 @@ const LandingPage = () => {
                 <footer className="footer !bg-[#2C3F4D] !py-0">
                     <div className="container flex justify-between items-center">
                         <Link href={publicRoutes.baseRoute} className='xl:block hidden'>
-                            <Image
-                                width={50}
-                                height={42}
-                                src='/images/logo-icon.svg'
-                                alt="flahyrecovery"
-                            />
+                            <Image width={50} height={42} src='/images/logo-icon.svg' alt="flahyrecovery" />
                         </Link>
+
                         <div className='footer-links'>
                             <ul className='flex items-center'>
-                                {footerItem.map((item) => {
-                                    return <li key={`footer-${item.label}`} className='py-7 px-8 border-r border-[#D8D8D8] border-solid'>
+                                {footerItem.map((item) => (
+                                    <li key={`footer-${item.label}`} className='py-7 px-8 border-r border-[#D8D8D8] border-solid'>
                                         <Link href={item.link} className='text-white font-medium'>{item.label}</Link>
                                     </li>
-                                })}
+                                ))}
                             </ul>
                         </div>
                         <div></div>
                     </div>
                 </footer>
+
                 <div className="footer-text">
                     <p className='text-[#425563] lg:text-base text-sm'>
                         {t("footer.copyRight", { year: currentYear })}
                     </p>
                 </div>
             </div>
+            <Modal show={clarityRequestModal}>
+                <ClarityRequestModal onClose={() => { setClarityRequestModal(false) }} />
+            </Modal>
         </div>
     );
 };
 
 export default LandingPage;
+

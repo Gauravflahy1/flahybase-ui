@@ -18,6 +18,8 @@ import { useTranslations } from "next-intl";
 import { isValidNumber, otpRegex } from "@/utils/regex";
 import InputField from "@/ui/form/InputField";
 
+const applicationEnvironment = process.env.NEXT_PUBLIC_APP_ENVIRONMENT || 'development';
+
 export default function OTPVerification() {
   const t = useTranslations();
   const loggedInUser = JSON.parse(getCookieInClient(localstorageKeys.user));
@@ -101,7 +103,7 @@ export default function OTPVerification() {
           toast.error(res.errors[0].message);
           return;
         }
-        toast.success(`${res?.message}`);
+        toast.success(`${res?.message}${applicationEnvironment != 'production' ? `: ${res.otp}` : ''}`);
       });
     } catch (err) {
       console.log({ err });

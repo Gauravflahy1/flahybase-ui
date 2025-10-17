@@ -42,6 +42,7 @@ export const adminApiRoutes = {
   uploadReport: "/api/admin/upload-report-file",
   delete: "/api/user/",
   exportReports: "/api/admin/download-pending-reports",
+  orders: "/api/admin/orders"
 };
 
 export const downloadApi = {
@@ -69,3 +70,8 @@ export const landingPageRoutes = {
   partnerReachOut: "/partner-lead-interest"
 }
   
+export const FlahyClarityRoutes = {
+  requestAppointment:"/request-appointment",
+  requestCallback:"/request-callback"
+}
+

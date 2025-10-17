@@ -1,3 +1,4 @@
+'use client';
 import Modal from "@/ui/modals/Modal";
 import { getFirstLetter } from "@/utils/constants";
 import { getCookieInClient, setCookieInClient } from "@/utils/functions/getCookieInClient";
@@ -10,6 +11,7 @@ import RestrictionForm from "./AccessRestricted";
 // import LanguageSelector from "@/components/shared/components/LanguageSelect";
 import fetchWrapper from "@/api/fetchWrapper";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
+import { handleLogout } from "@/utils/functions/helperFunctions";
 
 export default function ProfileMenuLandingPage({ onLogout }) {
   const [loading, setLoading] = useState(false);
@@ -54,7 +56,12 @@ export default function ProfileMenuLandingPage({ onLogout }) {
             })
         });
       }
-    });
+    }).catch(() => {
+      setModalState((prev) => ({ ...prev, restrictedOpen: true }));
+      handleCreateAccount();
+    }).finally(() => {
+      setLoading(false)
+    })
   };
 
   const handleCreateAccount = () => {
@@ -94,7 +101,7 @@ export default function ProfileMenuLandingPage({ onLogout }) {
 
   const handleLogin = () => {
     document.cookie = "is_new_user=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
-    router.replace(patientRoutes.login);
+    router.push(patientRoutes.login);
   }
 
   return (
@@ -160,7 +167,7 @@ export default function ProfileMenuLandingPage({ onLogout }) {
               </li>
               <li>
                 <button
-                  onClick={loggedInUser ? onLogout : handleLogin}
+                  onClick={loggedInUser ? onLogout ? onLogout : handleLogout : handleLogin}
                   className='flex items-center py-2 text-sm font-medium text-textLight hover:bg-gray-100 w-full text-left'>
                   <Image
                     src='/logout.svg'

@@ -189,3 +189,18 @@ export const handleInputChange = (e, maxLength, regex = null) => {
   }
   e.target.value = value;
 };
+
+export const paymentSlugs = {
+  recovery: { name: "Flahy Recovery", slug: "oncology", productId: "flahyrecovery" },
+  clarity: { name: "Flahy Clarity", slug: "flahyclarity", productId: "flahyclarity" },
+  neuro: { name: "Flahy Neuro", slug: "flahyneuro", productId: "flahyneuro" },
+  life: { name: "Flahy Life", slug: "flahylife", productId: "flahylife" },
+};
+
+
+export const paymentCountries = [
+  { label: "Select Country", value: "" },
+  { label: "India", value: "INDIA" },
+  { label: "United States", value: "USA" },
+  { label: "Canada", value: "CANADA" },
+];
