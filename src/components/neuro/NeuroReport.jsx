@@ -113,6 +113,7 @@ const NeuroReport = () => {
       </div>
 
     </div>
+    </div>
   );
 };
 
