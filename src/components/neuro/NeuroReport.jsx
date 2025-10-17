@@ -21,6 +21,8 @@ const NeuroReport = () => {
         >
           {/* Image */}
           <div className="order-1 lg:order-1 rounded-[30px] flex justify-center items-center py-[15px] px-[10px] relative">
+            <Image src={"/neuro/UniqueMetabolic.svg"} width={483} height={400} alt="flahy-metabolic" />
+          <div className="order-1 lg:order-1 rounded-[30px] flex justify-center items-center py-[15px] px-[10px] relative">
             <Image src={"/neuro/UniqueMetabolic.webp"} className="object-cover" width={484} height={396}  quality={100} alt="flahy-metabolic" />
           </div>
           {/* Text */}
@@ -47,8 +49,10 @@ const NeuroReport = () => {
           {/* Image */}
           <div className="order-1 lg:order-2  relative sm:block hidden">
             <img src={"/neuro/Pharmacogenetics.svg"} className="xl:max-w-[550px] max-w-full rounded-3xl" />
+            <img src={"/neuro/Pharmacogenetics.svg"} className="xl:max-w-[550px] max-w-full rounded-3xl" />
           </div>
            <div className="order-1 lg:order-2  relative sm:hidden block">
+            <img src={"/neuro/report2-img-mob.svg"} className="xl:max-w-[570px] max-w-full rounded-3xl" />
             <img src={"/neuro/report2-img-mob.svg"} className="xl:max-w-[570px] max-w-full rounded-3xl" />
           </div>
         </div>
@@ -60,6 +64,7 @@ const NeuroReport = () => {
         >
           {/* Image */}
           <div className="order-1 lg:order-1  relative">
+            <img src={"/neuro/report3.svg"} className="xl:max-w-[570px] max-w-full" />
             <img src={"/neuro/report3.svg"} className="xl:max-w-[570px] max-w-full" />
           </div>
           {/* Text */}
@@ -86,6 +91,7 @@ const NeuroReport = () => {
           {/* Image */}
           <div className="order-1 lg:order-2 relative">
             <img src={"/neuro/report4.svg"} className="xl:max-w-[570px] max-w-full" />
+            <img src={"/neuro/report4.svg"} className="xl:max-w-[570px] max-w-full" />
           </div>
         </div>
 
@@ -93,6 +99,7 @@ const NeuroReport = () => {
         <div className="grid lg:grid-cols-2 grid-cols-1 relative lg:gap-[60px] gap-[28px] items-center">
           {/* Image */}
           <div className="order-1 lg:order-1 relative">
+            <img src={"/neuro/report5.svg"} className="xl:max-w-[570px] max-w-full" />
             <img src={"/neuro/report5.svg"} className="xl:max-w-[570px] max-w-full" />
           </div>
           {/* Text */}
