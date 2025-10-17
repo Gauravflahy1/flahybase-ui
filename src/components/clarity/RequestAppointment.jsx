@@ -105,7 +105,7 @@ const RequestAppointment = () => {
           {leftContents.map((item, index) => (
             <div key={index} className="mb-4">
               {item.title && (
-                <h2 className="text-[26px] md:text-[30px] font-bold md:leading-[38px] leading-[30px] mb-2 md:text-left text-center md:px-0 px-[50px]">
+                <h2 className="text-[26px] md:text-[30px] font-bold md:leading-[38px] leading-[30px] mb-2 md:text-left text-center md:px-0 px-[20px]">
                   {item.title}
                 </h2>
               )}
