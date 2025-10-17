@@ -135,7 +135,11 @@ const AccountDetails = ({ formik }) => (
         onChange={formik.handleChange}
         onBlur={formik.handleBlur}
         max={moment().format('YYYY-MM-DD')}
-        style={{ width: '100%', padding: '8px', borderRadius: '4px', border: '1px solid #d9d9d9' }}
+        style={{
+          width: '100%', padding: '8px', borderRadius: '4px', border: '1px solid #d9d9d9', boxSizing: 'border-box',
+          appearance: 'none',
+          WebkitAppearance: 'none'
+        }}
       />
       {formik.touched.date_of_birth && formik.errors.date_of_birth && (
         <div style={{ color: 'red', fontSize: "14px", fontWeight: 400, fontFamily: "montserrat" }}>{formik.errors.date_of_birth}</div>
