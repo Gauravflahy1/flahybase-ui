@@ -32,39 +32,24 @@ const PrecisionCare = () => {
       </p>
 
       {/* Two images side by side */}
-      <div className="flex flex-col md:flex-row md:items-start lg:items-start justify-center lg:ml-32 mb-16">
+      <div className="flex flex-col md:flex-row md:items-start lg:items-start justify-center lg:ml-40 mb-16">
         {/* First Image with labels */}
-        <div className="relative lg:w-[700px] lg:h-[600px]">
+        <div className="relative lg:w-[900px] lg:h-[900px] border-2 border-black">
           <Image
-            src="/life/Gif002.gif"
+            src="/life/gif.gif"
             alt="Graph 1"
-            width={700}
-            height={480}
+            width={900}
+            height={900}
             className="rounded-lg"
           />
 
-          {/* Labels on top of GIF */}
-          <span className="absolute top-[15%] left-[73%] transform -translate-x-1/2 text-black font-bold">
-            Neurodegeneration
-          </span>
-          <span className="absolute top-[56%] left-[85%]  text-black font-bold">
-            Diabetes
-          </span>
-          <span className="absolute top-[100%] left-[60%] text-black font-bold">
-            Heart Attack
-          </span>
-          <span className="absolute top-[80%] left-[12%] text-black font-bold">
-            Cancer
-          </span>
-          <span className="absolute top-[30%] left-[7%] text-black font-bold">
-            Respiratory<br /> Conditions
-          </span>
+          
         </div>
 
         {/* Second Image */}
         <div className="flex justify-center w-full md:w-auto mt-4 md:mt-0">
           <Image
-            src="/life/marking.png"
+            src="/life/marking.svg"
             alt="Graph 2"
             width={200}
             height={150}

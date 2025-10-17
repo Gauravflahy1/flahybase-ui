@@ -19,7 +19,7 @@ const NeuroLayout = ({ children }) => {
             <Image src="/images/logo-icon.svg" width={50} height={42} alt="flahy-logo" />
             <p className='hidden lg:block tracking-widest font-bold text-black'>FLAHY</p>
           </div>
-          <ProfileMenuLandingPage />
+          <ProfileMenuLandingPage site="flahylife"/>
         </div>
       </header>
 

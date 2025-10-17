@@ -138,15 +138,16 @@ const FlahyLifePage = () => {
       </div>
 
       {/* Other Sections */}
-      <PrecisionCare />
-      <PreciselySusceptibility />
-      <div className='bg-[#F9F5E1]'>
-        <KnowYourAncestry />
-      </div>
-      <DrugPassport />
-      <Pharmacogenetic />
-      <DrugCategories />
-      <FlahyClarityReport />
+      <PrecisionCare id="personal-ai" />
+<PreciselySusceptibility id="susceptibility" />
+<div className='bg-[#F9F5E1]'>
+  <KnowYourAncestry id="know-your-ancestry" />
+</div>
+<DrugPassport id="drug-passport" />
+<Pharmacogenetic id="pharmacogenetic" />
+<DrugCategories id="drug-categories" />
+<FlahyClarityReport id="flahylife-report" />
+
       <div className="hidden lg:block">
         <ClarityTestProcess />
       </div>
