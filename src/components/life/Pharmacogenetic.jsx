@@ -8,7 +8,7 @@ const Pharmacogenetic = () => {
         {/* Heading */}
         <h1 className="text-2xl md:text-4xl font-bold mb-8">
 
-          How FlahyLife's Non-Invasive Pharmacogenetic Assessment Accelerates Your Recovery
+          {`How FlahyLife's Non-Invasive Pharmacogenetic Assessment Accelerates Your Recovery`}
 
         </h1>
 

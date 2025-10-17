@@ -76,7 +76,7 @@ const FlahyLifePage = () => {
               {images.map((src, idx) => (
                 <div
                   key={idx}
-                  className="w-[110px] h-[110px] rounded-full overflow-hidden shadow-md cursor-pointer hover:scale-105 transition-transform duration-300"
+                  className=" w-[70px] h-[70px] sm:w-[80px] sm:h-[80px] md:w-[110px] md:h-[110px] rounded-full overflow-hidden shadow-md cursor-pointer hover:scale-105 transition-transform duration-300"
                   onClick={() => setPopupImage(src)}
                 >
                   <Image
@@ -92,7 +92,7 @@ const FlahyLifePage = () => {
 
               {/* Video Thumbnail */}
               <div
-                className="relative w-[110px] h-[110px] rounded-full overflow-hidden shadow-md cursor-pointer hover:scale-105 transition-transform duration-300"
+                className="relative w-[70px] h-[70px] sm:w-[80px] sm:h-[80px] md:w-[110px] md:h-[110px] rounded-full overflow-hidden shadow-md cursor-pointer hover:scale-105 transition-transform duration-300"
                 onClick={() => setPopupImage("video")}
               >
                 <video

@@ -85,7 +85,7 @@ const PrecisionCare = () => {
               </option>
               <option value="Cancer" className="lg:text-lg">Cancer</option>
               <option value="Alzheimer's" className="lg:text-lg">
-                Alzheimer's
+                {`Alzheimer's`}
               </option>
               <option value="Chronic obstructive pulmonary disease" className="lg:text-lg">
                 Chronic Obstructive Pulmonary Disease
@@ -118,22 +118,26 @@ const PrecisionCare = () => {
       <div className="flex md:hidden bg-white rounded-[25px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] max-w-[350px] mx-auto flex-col items-center justify-between p-6 gap-4">
         <p className="text-xl text-black text-center">Typical Likelihood</p>
 
-        <div className="flex justify-center items-center gap-2">
-          <div className="font-bold text-xl text-blue-400 ml-72">For</div>
-          <select
-            value={selectedPopulation}
-            onChange={handlePopulationChange}
-            className="text-base font-bold rounded text-xl py-1 bg-transparent border-none focus:outline-none text-blue-400 appearance-none cursor-pointer"
-          >
-            <option value="Diabetes">Diabetes</option>
-            <option value="Cardiovascular">Cardiovascular Disease</option>
-            <option value="Cancer">Cancer</option>
-            <option value="Alzheimer's">Alzheimer's</option>
-            <option value="Chronic obstructive pulmonary disease">
-              Chronic Obstructive Pulmonary Disease
-            </option>
-          </select>
+        <div className="flex justify-center items-center gap-2 flex-wrap px-2">
+          <div className="font-bold text-xl text-blue-400 ml-0 md:ml-72">For</div>
+
+          <div className="flex-1 min-w-[200px] max-w-full">
+            <select
+              value={selectedPopulation}
+              onChange={handlePopulationChange}
+              className="w-full text-base font-bold rounded text-xl py-1 bg-transparent border-none focus:outline-none text-blue-400 appearance-none cursor-pointer truncate"
+            >
+              <option value="Diabetes">Diabetes</option>
+              <option value="Cardiovascular">Cardiovascular Disease</option>
+              <option value="Cancer">Cancer</option>
+              <option value="Alzheimer's">{`Alzheimer's`}</option>
+              <option value="Chronic obstructive pulmonary disease">
+                Chronic Obstructive Pulmonary Disease
+              </option>
+            </select>
+          </div>
         </div>
+
 
         <p className="text-xl text-black text-center">In</p>
         <div className="text-xl text-blue-400 font-bold text-center">

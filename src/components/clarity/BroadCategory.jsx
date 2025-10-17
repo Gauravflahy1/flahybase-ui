@@ -50,7 +50,7 @@ const BroadCategory = () => {
   return (
     <div className="bg-[#fff] lg:py-[70px] py-[30px]">
       <div className="container mx-auto px-4 text-center">
-        <h2 className="lg:text-[36px] text-[26px] lg:leading-[43px] leading-[30px] font-bold sm:px-0 px-[40px]">
+        <h2 className="lg:text-[36px] text-[26px] lg:leading-[43px] leading-[30px] font-bold sm:px-0 px-[20px]">
           Broad Categories of Drugs
         </h2>
         <h4 className="lg:text-[25px] text-lg lg:leading-[43px] leading-[30px] font-medium my-2">
@@ -62,7 +62,7 @@ const BroadCategory = () => {
       </div>
 
       {/* Two Column Layout */}
-      <div className="container mx-auto px-4 !mt-[50px] grid lg:grid-cols-2 lg:gap-6 gap-[50px]">
+      <div className="container mx-auto px-4 !mt-[50px] grid lg:grid-cols-2 lg:gap-6 gap-[38px]">
         {/* Left Column: Depression */}
         <div className="lg:col-span-1">
           <div className="bg-[#FFFADE4D] border border-[#80808033] rounded-[35px] md:py-[50px] py-[34px] md:px-[32px] px-5 h-full relative">
@@ -77,7 +77,7 @@ const BroadCategory = () => {
                   {group.drugs.map((drug, k) => (
                     <span
                       key={k}
-                      className="py-[15px] md:text-[15px] md:leading-5 font-medium md:h-[50px] rounded-full text-sm content-gradient text-center"
+                      className="py-[15px] px-[1px] md:text-[15px] md:leading-5 font-medium md:h-[50px] rounded-full text-sm content-gradient text-center break-all"
                     >
                       {drug}
                     </span>
@@ -108,7 +108,7 @@ const BroadCategory = () => {
                     {group.drugs.map((drug, k) => (
                       <span
                         key={k}
-                        className="py-[15px] md:text-[15px] md:leading-5 font-medium md:h-[50px] rounded-full text-sm content-gradient text-center"
+                        className="py-[15px] px-[1px] md:text-[15px] md:leading-5 font-medium md:h-[50px] rounded-full text-sm content-gradient text-center break-all"
                       >
                         {drug}
                       </span>

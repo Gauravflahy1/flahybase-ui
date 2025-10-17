@@ -134,9 +134,9 @@ const NavigationBar = () => {
       </NavbarContent>
 
       {/* Mobile Menu (shows when menu toggle is clicked) */}
-      <NavbarMenu className="bg-white px-4 py-2">
+      <NavbarMenu className="bg-white px-4 py-2 pt-[100px]">
         {menuItems.map(({ label, route, isDropdown, items }, idx) => (
-          <NavbarMenuItem key={idx}>
+          <NavbarMenuItem key={idx} className='mt-[40px'>
             {!isDropdown ? (
               <a
                 href={route}

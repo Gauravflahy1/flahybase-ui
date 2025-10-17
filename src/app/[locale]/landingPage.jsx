@@ -81,6 +81,7 @@ const LandingPage = () => {
 
     const landingPageTab = landingPageTabs(t);
     const footerItem = footerItems(t);
+    const features = ["Predict treatment sensitivity, especially to immunotherapy, with Flahy’s proprietary immunity biomarker.", "Receive Personalized Treatment Recommendations & Prognosis.", "Determine Tumour Mutational Burden, Microsatellite Instability, & Homologous Repair Deficiency."]
 
     if (!isClient) {
         return (
@@ -124,7 +125,7 @@ const LandingPage = () => {
                             <p className="mt-[26px] text-[25px] font-bold leading-[38px] text-[#111]">INR {price}</p>
                             <div className="hero-meta">
 
-                                <div className="flex gap-2">
+                                <div className="flex flex-wrap gap-2">
                                     {paymentIcons.map(({ id, src, alt, bg, size = 40 }) => (
                                         <div
                                             key={id}
@@ -134,8 +135,8 @@ const LandingPage = () => {
                                             <Image
                                                 src={src}
                                                 alt={alt}
-                                                width={size}
-                                                height={size}
+                                                width={size || 40}
+                                                height={size || 40}
                                                 className="object-contain"
                                             />
                                         </div>
@@ -143,17 +144,26 @@ const LandingPage = () => {
                                 </div>
                             </div>
 
-                            <ul className="hero-bullets">
-                                <li>Predict treatment sensitivity, especially to immunotherapy, with Flahy’s proprietary immunity biomarker.</li>
-                                <li>Receive Personalized Treatment Recommendations & Prognosis.</li>
-                                <li>Determine Tumour Mutational Burden, Microsatellite Instability, & Homologous Repair Deficiency.</li>
+                            <ul className="mt-4 mb-4 space-y-4 text-base lg:text-lg font-medium text-black leading-[21px] lg:leading-[24px] pr-4 lg:pr-[50px]">
+                                {Array.isArray(features) && features.length > 0 ? (
+                                    features.map((feature, idx) => (
+                                        <li
+                                            key={idx}
+                                            className="flex items-start gap-2 relative before:content-[''] before:w-[17px] before:h-[17px] before:rounded-full before:bg-[linear-gradient(138.17deg,rgba(255,246,202,0.7)_-89.86%,rgba(238,232,189,0.7)_-4.94%,rgba(169,211,186,0.7)_5.55%,rgba(97,188,183,0.7)_69.81%),linear-gradient(0deg,rgba(255,255,255,0.4),rgba(255,255,255,0.4))] before:shrink-0 before:mt-[5px]"
+                                        >
+                                            {feature}
+                                        </li>
+                                    ))
+                                ) : (
+                                    <li>No features available.</li>
+                                )}
                             </ul>
 
-                            <div className="hero-ctas">
-                                <Link href={'/en/oncology/checkout'} className="btn-primary">
+                            <div className="flex flex-col gap-2">
+                                <Link href={'/en/oncology/checkout'} className="flex items-center justify-center bg-[#2BAEA6] text-white px-4 py-2 rounded-[8px] text-center w-full max-w-[450px] font-semibold sm:text-lg text-sm sm:h-[54px] h-[40px]">
                                     Book The FlahyRecovery Test
                                 </Link>
-                                <button onClick={()=> setClarityRequestModal(true)} className="btn-primary">
+                                <button onClick={() => setClarityRequestModal(true)} className="bg-[#2BAEA6] text-white px-4 py-2 rounded-[8px] w-full max-w-[450px] font-semibold sm:text-lg text-sm sm:h-[54px] h-[40px] text-center">
                                     Request Callback
                                 </button>
                             </div>

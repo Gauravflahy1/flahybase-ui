@@ -1,5 +1,5 @@
 'use client'
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import fetchWrapper from "@/api/fetchWrapper";
@@ -7,6 +7,7 @@ import { FlahyClarityRoutes } from "@/api/apiRoutes";
 import { toast } from "react-toastify";
 import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 import { isValidNumber } from "@/utils/regex";
+import { paymentSlugs } from "@/utils/constants";
 
 const contactNumber = process.env.NEXT_PUBLIC_APP_OFFICE_NUMBER || 6284486429;
 
@@ -29,6 +30,16 @@ const leftContents = [
 
 const RequestAppointment = () => {
   const [isLoading, setIsLoading] = useState(false);
+  const [matchedProduct, setMatchedProduct] = useState(null);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const match = Object.values(paymentSlugs).find(entry =>
+        window.location.pathname.includes(entry.slug)
+      );
+      setMatchedProduct(match);
+    }
+  }, []);
 
   // Validation schema with Yup
   const validationSchema = Yup.object({
@@ -64,10 +75,14 @@ const RequestAppointment = () => {
 
   const handleRequestAppointment = async (values) => {
     setIsLoading(true);
+    const payload = {
+      ...values,
+      product_name: matchedProduct?.name ?? "Flahy",
+  }
     try {
       const data = await fetchWrapper(FlahyClarityRoutes.requestAppointment, {
         method: "POST",
-        body: JSON.stringify(values),
+        body: JSON.stringify(payload),
       });
 
       if (data.status >= 400) {
@@ -90,7 +105,7 @@ const RequestAppointment = () => {
           {leftContents.map((item, index) => (
             <div key={index} className="mb-4">
               {item.title && (
-                <h2 className="text-[26px] md:text-[30px] font-bold md:leading-[38px] leading-[30px] mb-2 md:text-left text-center md:px-0 px-[50px]">
+                <h2 className="text-[26px] md:text-[30px] font-bold md:leading-[38px] leading-[30px] mb-2 md:text-left text-center md:px-0 px-[20px]">
                   {item.title}
                 </h2>
               )}

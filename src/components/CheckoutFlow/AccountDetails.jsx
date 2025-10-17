@@ -4,7 +4,7 @@ import { Row, Col, Input, Select, DatePicker } from 'antd';
 import moment from 'moment';
 import { isValidNumber } from '@/utils/regex';
 import { DownOutlined } from "@ant-design/icons";
-
+import { gender } from '@/utils/constants';
 
 const { Option } = Select;
 
@@ -81,9 +81,11 @@ const AccountDetails = ({ formik }) => (
             <Option value="" disabled>
               Select Gender
             </Option>
-            <Option value="male">Male</Option>
-            <Option value="female">Female</Option>
-            <Option value="other">Other</Option>
+            {gender.map((item) => (
+              <Option key={item.value} value={item.value}>
+                {item.label}
+              </Option>
+            ))}
           </Select>
 
           {/* custom icon */}
@@ -133,7 +135,11 @@ const AccountDetails = ({ formik }) => (
         onChange={formik.handleChange}
         onBlur={formik.handleBlur}
         max={moment().format('YYYY-MM-DD')}
-        style={{ width: '100%', padding: '8px', borderRadius: '4px', border: '1px solid #d9d9d9' }}
+        style={{
+          width: '100%', padding: '8px', borderRadius: '4px', border: '1px solid #d9d9d9', boxSizing: 'border-box',
+          appearance: 'none',
+          WebkitAppearance: 'none'
+        }}
       />
       {formik.touched.date_of_birth && formik.errors.date_of_birth && (
         <div style={{ color: 'red', fontSize: "14px", fontWeight: 400, fontFamily: "montserrat" }}>{formik.errors.date_of_birth}</div>
