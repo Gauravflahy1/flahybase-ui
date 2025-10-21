@@ -34,7 +34,7 @@ const PrecisionCare = () => {
       {/* Two images side by side */}
       <div className="flex flex-col md:flex-row md:items-start lg:items-start justify-center lg:ml-40 mb-16">
         {/* First Image with labels */}
-        <div className="relative lg:w-[900px] lg:h-[900px] border-2 border-black">
+        <div className="relative lg:w-[900px] lg:h-[900px]">
           <Image
             src="/life/gif.gif"
             alt="Graph 1"
