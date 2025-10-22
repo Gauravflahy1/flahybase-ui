@@ -50,7 +50,7 @@ const ClarityTestProcessMobile = () => {
         <div className="bg-[#E4F7F6] py-[30px] lg:hidden">
             <div className="container mx-auto px-4">
                 <h2 className="text-[26px] leading-[30px] font-bold text-center mb-10">
-                    FlahyLife Test Process
+                    FlahyClarity Test Process
                 </h2>
 
                 {/* Step Headers + Expand */}
@@ -86,7 +86,7 @@ const ClarityTestProcessMobile = () => {
                                             src={"/videos/flahy-step3.mp4"}
                                             controls={false}
                                             autoPlay
-                                            className="w-full rounded-lg p-2"
+                                            className="w-full rounded-lg"
                                         />
                                     ) : (
                                         <Image

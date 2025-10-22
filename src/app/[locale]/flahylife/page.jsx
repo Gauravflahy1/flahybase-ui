@@ -37,8 +37,8 @@ const FlahyLifePage = () => {
       "Get your drug passport with drugs and dosages most likely to work for you.",
     ],
   };
-  
-  
+
+
   const images = [
     "/life/flahy-banner1.png",
     "/life/flahy-banner2.svg",
@@ -65,13 +65,13 @@ const FlahyLifePage = () => {
     <>
       <div className="bg-[linear-gradient(to_right,_#ABD3BA_,_#FFF6CA_50%)] bg-no-repeat bg-cover bg-center lg:py-[60px] py-[30px]">
         <div className='container flex lg:flex-row flex-col lg:gap-[100px] gap-[34px] items-center justify-between'>
-          
+
           {/* Left Section */}
           <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:w-[59%] w-full">
-            
+
             {/* Thumbnails */}
             <div className="order-2 lg:order-1 flex lg:flex-col flex-row items-center justify-center gap-4 mt-6 lg:mt-0">
-              
+
               {/* Two Image Thumbnails */}
               {images.map((src, idx) => (
                 <div
@@ -138,24 +138,44 @@ const FlahyLifePage = () => {
       </div>
 
       {/* Other Sections */}
-      <PrecisionCare id="personal-ai" />
-<PreciselySusceptibility id="susceptibility" />
-<div className='bg-[#F9F5E1]'>
-  <KnowYourAncestry id="know-your-ancestry" />
-</div>
-<DrugPassport id="drug-passport" />
-<Pharmacogenetic id="pharmacogenetic" />
-<DrugCategories id="drug-categories" />
-<FlahyClarityReport id="flahylife-report" />
+      <div id='susceptibility'>
+        <PrecisionCare />
+      </div>
+      <div id="personal-ai">
+        <PreciselySusceptibility />
+      </div>
+
+      <div className='bg-[#F9F5E1]' id="know-your-ancestry">
+        <KnowYourAncestry />
+      </div>
+      <div id="drug-passport">
+        <DrugPassport />
+      </div>
+      <div id="pharmacogenetic">
+        <Pharmacogenetic />
+      </div>
+      <div id="drug-categories">
+        <DrugCategories />
+      </div>
+      <div id="flahylife-report" >
+        <FlahyClarityReport />
+      </div>
+
+
+
+
 
       <div className="hidden lg:block">
         <ClarityTestProcess />
       </div>
-      <div className="lg:hidden">
+      <div className="lg:hidden" id='flahylife-test-process'>
         <ClarityTestProcessMobile />
       </div>
       <IntendedClarity />
-      <LifeFaq />
+      <div id='faq'>
+        <LifeFaq />
+      </div>
+      
 
       {/* Image / Video Modal Popup */}
       {popupImage && (

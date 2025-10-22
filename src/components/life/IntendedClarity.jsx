@@ -27,9 +27,11 @@ const IntendedClarity = () => {
     <div className="bg-[#FFFEFE] lg:py-[50px] py-[30px]">
       <div className="container mx-auto px-4">
         <h2 className="lg:text-[36px] text-[26px] leading-[30px] font-bold text-center mb-2">
+
           Intended Use of the FlahyLife Drug Passport
         </h2>
         <p className="text-[#4F4F4F] md:leading-[24px] leading-[18px] md:text-lg text-sm xl:px-[145px] text-center md:mb-[20px]">FlahyLife empowers your clinician with insight needed to personalize your treatment journey. <span className="block">FlahyLife is intended to for use in any of the following scenarios:</span>  </p>
+
 
         <div className="grid  md:grid-cols-3 grid-cols-1 md:gap-6 gap-2 xl:px-[50px]">
           {conditions.map((item, index) => (

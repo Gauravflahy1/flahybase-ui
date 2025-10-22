@@ -89,24 +89,40 @@ const FlahyClatrityPage = () => {
           </div>
         </div>
       </div>
-      <ConditionTest />
-      <AccelerateRecovery />
-      <ClarityReport />
-      <GeneticsAi />
+      <div id="conditions-we-test">
+        <ConditionTest />
+      </div>
+      <div id="how-this-test-helps">
+        <AccelerateRecovery />
+      </div>
+      <div id="clarity-report">
+        <ClarityReport />
+      </div>
+      <div id="personal-ai">
+        <GeneticsAi />
+      </div>
 
-      <div className="hidden lg:block">
+      <div id="test-process" className="hidden lg:block">
         <ClarityTestProcess />
       </div>
 
       {/* Mobile & Tablet (<1024px) */}
-      <div className="lg:hidden">
+      <div id="test-process-mobile" className="lg:hidden">
         <ClarityTestProcessMobile />
       </div>
 
-      <BroadCategory />
-      <IntendedClarity />
-      <RequestAppointment />
-      <ClarityFaq />
+      <div id="broad-categories">
+        <BroadCategory />
+      </div>
+      <div id="benefits">
+        <IntendedClarity />
+      </div>
+      <div id="request-appointment">
+        <RequestAppointment />
+      </div>
+      <div id="faq">
+        <ClarityFaq />
+      </div>
 
 
       {/*Images FClarity Modal Popup */}
