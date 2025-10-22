@@ -154,7 +154,7 @@ const UserDashboard = () => {
                 </div>}
 
                 {dataList.length > 0 && <Link
-                    href={`/en/flahy-ai?reportId=${dataList[0].id}`}
+                    href={`/flahy-ai?reportId=${dataList[0].id}`}
                     className="lg:w-[31%] w-[100%] p-6 rounded-lg flex justify-center gap-5 items-center hover:shadow-md bg-[#F9FAFC] cursor-pointer"
                 >
                     <div className='flex items-center md:gap-5 gap-2'>

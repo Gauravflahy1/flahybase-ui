@@ -160,7 +160,7 @@ const LandingPage = () => {
                             </ul>
 
                             <div className="flex flex-col gap-2">
-                                <Link href={'/en/oncology/checkout'} className="flex items-center justify-center bg-[#2BAEA6] text-white px-4 py-2 rounded-[8px] text-center w-full max-w-[450px] font-semibold sm:text-lg text-sm sm:h-[54px] h-[40px]">
+                                <Link href={'/oncology/checkout'} className="flex items-center justify-center bg-[#2BAEA6] text-white px-4 py-2 rounded-[8px] text-center w-full max-w-[450px] font-semibold sm:text-lg text-sm sm:h-[54px] h-[40px]">
                                     Book The FlahyRecovery Test
                                 </Link>
                                 <button onClick={() => setClarityRequestModal(true)} className="bg-[#2BAEA6] text-white px-4 py-2 rounded-[8px] w-full max-w-[450px] font-semibold sm:text-lg text-sm sm:h-[54px] h-[40px] text-center">

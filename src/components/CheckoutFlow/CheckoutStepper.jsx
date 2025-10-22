@@ -119,7 +119,7 @@ const StepperPage = ({ product }) => {
           
           const redirectSlug = product?.slug === "flahyrecovery" ? "oncology" : product?.slug;
       
-          window.location.replace(`/en/${redirectSlug}?order_id=${order_id}&orderConfirmation=true`);
+          window.location.replace(`/${redirectSlug}?order_id=${order_id}&orderConfirmation=true`);
         }
       );
       

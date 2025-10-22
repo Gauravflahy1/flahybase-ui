@@ -27,20 +27,20 @@ const NavigationBar = () => {
   const [isPrecisionOpen, setIsPrecisionOpen] = useState(false);
 
   const menuItems = [
-    { label: 'Home', route: `/${locale}` },
+    { label: 'Home', route: `/` },
     {
       label: 'Precision-Care',
       isDropdown: true,
       items: [
-        { label: 'Mental Health', route: `/${locale}/flahyclarity` },
-        { label: 'Neurology', route: `/${locale}/flahyneuro` },
-        { label: 'Oncology', route: `/${locale}/oncology` },
-        { label: 'Wellness (Coming Soon)', route: `/${locale}/flahylife` },
+        { label: 'Mental Health', route: `/flahyclarity` },
+        { label: 'Neurology', route: `/flahyneuro` },
+        { label: 'Oncology', route: `/oncology` },
+        { label: 'Wellness (Coming Soon)', route: `/flahylife` },
       ],
     },
-    { label: 'Therapeutics', route: `/${locale}/base` },
-    { label: 'Team', route: `/${locale}/about` },
-    { label: 'Contact Us', route: `/${locale}/contactus` },
+    { label: 'Therapeutics', route: `/base` },
+    { label: 'Team', route: `/about` },
+    { label: 'Contact US', route: `/contactus` },
   ];
 
   return (
@@ -50,14 +50,14 @@ const NavigationBar = () => {
       onMenuOpenChange={setIsMenuOpen} 
       isBordered
       maxWidth="full"
-      className="bg-white font-proxima-nova font-thin"
+      className="bg-white font-proxima-nova font-thin overflow-hidden"
     >
       {/* Mobile: Menu toggle and brand */}
-      <NavbarContent className="sm:hidden" justify="start">
+      <NavbarContent className="sm:hidden overflow-hidden" justify="start">
         <Menu size={24} strokeWidth={2} onClick={() => setIsMenuOpen(!isMenuOpen)} />
         <NavbarMenuToggle aria-label={isMenuOpen ? 'Close menu' : 'Open menu'} />
         <NavbarBrand>
-          <a href={`/${locale}`} className="flex items-center gap-4 text-black">
+          <a href={`/`} className="flex items-center gap-4 text-black">
             <CompanyLogo width="40" height="40" />
             <p className="tracking-widest custom-font text-lg uppercase">Flahy</p>
           </a>
@@ -67,7 +67,7 @@ const NavigationBar = () => {
       {/* Desktop: Brand and menu items */}
       <NavbarContent className="w-full hidden sm:flex gap-10 justify-between" justify="end">
         <NavbarBrand className="gap-4">
-          <a href={`/${locale}`} className="flex items-center gap-4 text-black">
+          <a href={`/`} className="flex items-center gap-4 text-black">
             <CompanyLogo width="40" height="40" />
             <p className="tracking-widest custom-font text-lg uppercase">Flahy</p>
           </a>
@@ -76,8 +76,8 @@ const NavigationBar = () => {
         {menuItems.map(({ label, route, isDropdown, items }) => (
           <NavbarItem key={label}>
             {!isDropdown ? (
-              label === 'Contact Us' ? (
-                <a href={route}>
+              label === 'Contact US' ? (
+                <a href={route} style={{background: "transparent"}}>
                   <Button
                     className="bg-[#2BAEA6] text-white font-medium text-sm px-4 py-2 rounded-md hover:opacity-90"
                     variant="solid"
@@ -88,10 +88,10 @@ const NavigationBar = () => {
               ) : (
                 <a
                   href={route}
-                  className={`font-[14px] text-black hover:text-black ${
+                  className={`font-semibold text-black hover:text-black font-montserrat ${
                     pathname === route
-                      ? 'border-[#2BAEA6] border-b pb-1 pt-1'
-                      : 'border-white border-b pb-1 pt-1'
+                      ? 'border-[#2BAEA6] border-b-2 pb-1 pt-1'
+                      : 'border-white border-b-2 pb-1 pt-1'
                   }`}
                 >
                   {label}
@@ -102,7 +102,7 @@ const NavigationBar = () => {
                 <DropdownTrigger>
                   <Button
                     variant="light"
-                    className="text-black font-normal tracking-wide"
+                    className="font-semibold text-black hover:text-black font-montserrat tracking-wide"
                     onPress={(e) => {
                       e.stopPropagation?.();
                       setIsPrecisionOpen((v) => !v);

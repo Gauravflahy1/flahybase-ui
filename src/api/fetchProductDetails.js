@@ -82,7 +82,7 @@ export const initiateRazorpayPayment = async (
         email: userData?.email,
         contact: userData?.contact,
       },
-      theme: { color: "#3399cc" },
+      // theme: { color: "#3399cc" },
 
       modal: {
         ondismiss: function () {
