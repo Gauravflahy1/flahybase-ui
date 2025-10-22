@@ -96,7 +96,7 @@ const FlahyLifePage = () => {
                 onClick={() => setPopupImage("video")}
               >
                 <video
-                  src="/videos/Post1.mp4"
+                  src="/videos/Post1_compressed.mp4"
                   muted
                   loop
                   playsInline
@@ -120,7 +120,7 @@ const FlahyLifePage = () => {
               <div className="absolute rounded-full border-[12px] lg:border-[25px] border-[#2CAEA6] w-[220px] h-[220px] sm:w-[280px] sm:h-[280px] lg:w-[500px] lg:h-[500px] left-0"></div>
 
               <video
-                src="/life/FlahyLifeWomen.mp4"
+                src="/life/FlahyLifeWomen_compressed.mp4"
                 autoPlay
                 loop
                 muted
@@ -166,7 +166,7 @@ const FlahyLifePage = () => {
           <div className="relative" onClick={(e) => e.stopPropagation()}>
             {popupImage === "video" ? (
               <video
-                src="/clarity/Post.mp4"
+                src="/clarity/Post_compressed.mp4"
                 autoPlay
                 controls
                 className="rounded-2xl w-[50vw] max-w-[300px] shadow-2xl"
