@@ -34,7 +34,7 @@ const faqData = [
     answer:
       " You should be able access FlahyAI through your Flahy account dashboard for use once the FlahyLife report is ready."
   },
-   
+
   {
     question: "Do I need to see a clinician to interpret my drug passport?",
     answer:
@@ -72,8 +72,8 @@ const ClarityFaq = () => {
             <div
               key={index}
               className={`border-b border-[#80808033] transition-colors duration-300 ${isOpen
-                  ? "bg-[#FFFADE4D] md:py-5 py-4 mb-[20px] border border-[#80808033] rounded-[25px] mt-5"
-                  : "md:py-5 py-4"
+                ? "bg-[#FFFADE4D] md:py-5 py-4 mb-[20px] border border-[#80808033] rounded-[25px] mt-5"
+                : "md:py-5 py-4"
                 }`}
             >
               {/* Question row (click only here) */}

@@ -175,7 +175,7 @@ const FlahyLifePage = () => {
       <div id='faq'>
         <LifeFaq />
       </div>
-      
+
 
       {/* Image / Video Modal Popup */}
       {popupImage && (
