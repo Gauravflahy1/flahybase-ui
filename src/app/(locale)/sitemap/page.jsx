@@ -11,7 +11,7 @@ const SiteMapPage = () => {
   const t = useTranslations("landingPage.footerLinks")
   const locale = getCookieInClient('NEXT_LOCALE') || defaultLocale
 
-  const baseUrl = `${appUrl}/${locale}`
+  const baseUrl = `${appUrl}`
 
   const footerItems = [
     { label: "Landing Page", link: publicRoutes.baseRoute, liveLink: baseUrl },

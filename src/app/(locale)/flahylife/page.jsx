@@ -63,7 +63,7 @@ const FlahyLifePage = () => {
 
   return (
     <>
-      <div className="bg-[linear-gradient(to_right,_#ABD3BA_,_#FFF6CA_50%)] bg-no-repeat bg-cover bg-center lg:py-[60px] py-[30px]">
+      <div className="lg:bg-[url('/life/background-flahylife.png')] bg-[#FEFAE5] bg-no-repeat bg-cover bg-center lg:py-[60px] py-[30px]">
         <div className='container flex lg:flex-row flex-col lg:gap-[100px] gap-[34px] items-center justify-between'>
 
           {/* Left Section */}

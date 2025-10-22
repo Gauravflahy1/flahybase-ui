@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import React, { useState, useRef, useEffect } from "react";
 import { toast } from "react-toastify";
 import Modal from "../modals/Modal";
-import TermsAndConditions from "@/app/[locale]/(terms-condition-privacy-policy)/terms-condition/page";
+import TermsAndConditions from "@/app/(locale)/(terms-condition-privacy-policy)/terms-condition/page";
 
 export default function ProfileMenu({ onLogout, onAccountSettings }) {
   const isLoggedInUser = getCookieInClient(localstorageKeys.token);
