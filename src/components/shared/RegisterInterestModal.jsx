@@ -2,7 +2,7 @@ import React from 'react'
 
 import CloseModalButton from '@/components/shared/CloseModal';
 import Modal from '@/ui/modals/Modal';
-import ReachOutForm from '@/app/[locale]/reach-out-section/ReachOutForm';
+import ReachOutForm from '@/app/(locale)/reach-out-section/ReachOutForm';
 
 const RegisterInterestModal = ({ reachModal, toggleReachoutModal, t }) => {
     return (

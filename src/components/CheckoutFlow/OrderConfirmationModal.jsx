@@ -40,7 +40,7 @@ const OrderConfirmationModal = ({ show, onClose }) => {
 
         <button
           onClick={() => {
-            window.location.replace("/en/user/auth/login");
+            window.location.replace("/user/auth/login");
           }}
           className="bg-[#2BAEA6] text-white font-semibold py-2 px-4 rounded w-full text-base"
         >

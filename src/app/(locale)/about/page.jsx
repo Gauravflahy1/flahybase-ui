@@ -168,7 +168,7 @@ const About = () => (
                 {job.about.slice(0, 100)}...
               </p>
               <div className="font-proxima-nova font-thin items-center justify-center self-center flex flex-col mb-6">
-                <Link className="text-blue-500 underline" href={`/en/job/${job.id}`}>
+                <Link className="text-blue-500 underline" href={`/job/${job.id}`}>
                   View More
                 </Link>
               </div>
