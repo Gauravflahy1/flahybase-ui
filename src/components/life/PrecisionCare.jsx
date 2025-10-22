@@ -2,8 +2,8 @@ import React, { useState } from "react";
 import Image from "next/image";
 
 const PrecisionCare = () => {
-  const [selectedPopulation, setSelectedPopulation] = useState("Diabetes");
 
+  
   // Map of percentages for each condition
   const likelihoodMap = {
     Diabetes: "~11%",
@@ -12,6 +12,9 @@ const PrecisionCare = () => {
     "Alzheimer's": "~0.43%",
     "Chronic obstructive pulmonary disease": "~0.0303%",
   };
+
+  const [selectedPopulation, setSelectedPopulation] = useState("[Select Population]");
+
 
   function handlePopulationChange(event) {
     setSelectedPopulation(event.target.value);
@@ -32,9 +35,10 @@ const PrecisionCare = () => {
       </p>
 
       {/* Two images side by side */}
+
       <div className="flex flex-col md:flex-row md:items-start lg:items-start justify-center lg:ml-40 mb-16">
         {/* First Image with labels */}
-        <div className="relative lg:w-[900px] lg:h-[900px] border-2 border-black">
+        <div className="relative lg:w-[900px] lg:h-[900px]">
           <Image
             src="/life/gif.gif"
             alt="Graph 1"
@@ -50,6 +54,7 @@ const PrecisionCare = () => {
         <div className="flex justify-center w-full md:w-auto mt-4 md:mt-0">
           <Image
             src="/life/marking.svg"
+
             alt="Graph 2"
             width={200}
             height={150}
@@ -57,6 +62,7 @@ const PrecisionCare = () => {
           />
         </div>
       </div>
+
 
       {/* Desktop White Box */}
       <div className="hidden h-[300px] md:flex bg-white rounded-[25px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] max-w-[950px] mx-auto flex-row items-center justify-between p-10">
@@ -100,19 +106,23 @@ const PrecisionCare = () => {
           <div className="text-lg sm:text-xl lg:text-2xl text-blue-400 font-bold mt-1 text-center md:text-left">
             The South Asian Population: {likelihoodMap[selectedPopulation]}
           </div>
+
         </div>
 
         {/* Image section */}
         <div className="md:w-1/2 flex justify-center">
           <Image
+
             src="/life/dna.gif"
             alt="Precision Care Illustration"
             width={350}
+
             height={300}
             className="rounded-[20px]"
           />
         </div>
       </div>
+
 
       {/* Mobile White Box */}
       <div className="flex md:hidden bg-white rounded-[25px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] max-w-[350px] mx-auto flex-col items-center justify-between p-6 gap-4">
@@ -152,6 +162,7 @@ const PrecisionCare = () => {
           className="rounded-[20px]"
         />
       </div>
+
     </div>
   );
 };

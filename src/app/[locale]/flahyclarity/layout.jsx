@@ -13,15 +13,19 @@ const ClarityLayout = ({ children }) => {
   return (
     <>
       {/* Header */}
-      <header className="header">
-        <div className='container flex flex-nowrap justify-between items-center'>
-          <Link href="/" className="logo flex items-center gap-2">
-            <Image src="/images/logo-icon.svg" width={50} height={42} alt="flahy-logo" />
-            <p className='hidden lg:block tracking-widest font-bold text-black'>FLAHY</p>
-          </Link>
-          <ProfileMenuLandingPage site="flahyclarity"/>
-        </div>
-      </header>
+      <header className="header bg-white shadow-sm">
+  <div className="container mx-auto flex justify-between items-center px-4 py-3">
+    {/* Logo on the left */}
+    <Link href="/" className="flex items-center gap-2">
+      <Image src="/images/logo-icon.svg" width={50} height={42} alt="flahy-logo" />
+      <p className="hidden lg:block tracking-widest font-bold text-black">FLAHY</p>
+    </Link>
+
+    {/* Profile menu on the right */}
+    <ProfileMenuLandingPage site="flahyclarity" />
+  </div>
+</header>
+
 
       {/* Main Content */}
       <main>{children}</main>
