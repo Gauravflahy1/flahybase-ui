@@ -2,8 +2,8 @@ import React, { useState } from "react";
 import Image from "next/image";
 
 const PrecisionCare = () => {
-  const [selectedPopulation, setSelectedPopulation] = useState("Diabetes");
 
+  
   // Map of percentages for each condition
   const likelihoodMap = {
     Diabetes: "~11%",
@@ -12,6 +12,9 @@ const PrecisionCare = () => {
     "Alzheimer's": "~0.43%",
     "Chronic obstructive pulmonary disease": "~0.0303%",
   };
+
+  const [selectedPopulation, setSelectedPopulation] = useState("[Select Population]");
+
 
   function handlePopulationChange(event) {
     setSelectedPopulation(event.target.value);
@@ -32,39 +35,26 @@ const PrecisionCare = () => {
       </p>
 
       {/* Two images side by side */}
-      <div className="flex flex-col md:flex-row md:items-start lg:items-start justify-center lg:ml-32 mb-16">
+
+      <div className="flex flex-col md:flex-row md:items-start lg:items-start justify-center lg:ml-40 mb-16">
         {/* First Image with labels */}
-        <div className="relative lg:w-[700px] lg:h-[600px]">
+        <div className="relative lg:w-[900px] lg:h-[900px]">
           <Image
-            src="/life/Gif002.gif"
+            src="/life/gif.gif"
             alt="Graph 1"
-            width={700}
-            height={480}
+            width={900}
+            height={900}
             className="rounded-lg"
           />
 
-          {/* Labels on top of GIF */}
-          <span className="absolute top-[15%] left-[73%] transform -translate-x-1/2 text-black font-bold">
-            Neurodegeneration
-          </span>
-          <span className="absolute top-[56%] left-[85%]  text-black font-bold">
-            Diabetes
-          </span>
-          <span className="absolute top-[100%] left-[60%] text-black font-bold">
-            Heart Attack
-          </span>
-          <span className="absolute top-[80%] left-[12%] text-black font-bold">
-            Cancer
-          </span>
-          <span className="absolute top-[30%] left-[7%] text-black font-bold">
-            Respiratory<br /> Conditions
-          </span>
+          
         </div>
 
         {/* Second Image */}
         <div className="flex justify-center w-full md:w-auto mt-4 md:mt-0">
           <Image
-            src="/life/marking.png"
+            src="/life/marking.svg"
+
             alt="Graph 2"
             width={200}
             height={150}
@@ -73,8 +63,9 @@ const PrecisionCare = () => {
         </div>
       </div>
 
+
       {/* Desktop White Box */}
-      <div className="hidden h-[300px] md:flex bg-white rounded-[25px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] max-w-[950px] mx-auto flex-col md:flex-row items-center justify-between p-10">
+      <div className="hidden h-[300px] md:flex bg-white rounded-[25px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] max-w-[950px] mx-auto flex-row items-center justify-between p-10">
         {/* Text section */}
         <div className="w-full md:w-1/2 px-8 sm:px-6 md:pl-0 mb-6 md:mb-0">
           <p className="text-base sm:text-lg lg:text-xl text-black mb-2 text-center md:text-left">
@@ -115,19 +106,23 @@ const PrecisionCare = () => {
           <div className="text-lg sm:text-xl lg:text-2xl text-blue-400 font-bold mt-1 text-center md:text-left">
             The South Asian Population: {likelihoodMap[selectedPopulation]}
           </div>
+
         </div>
 
         {/* Image section */}
         <div className="md:w-1/2 flex justify-center">
           <Image
+
             src="/life/dna.gif"
             alt="Precision Care Illustration"
             width={350}
+
             height={300}
             className="rounded-[20px]"
           />
         </div>
       </div>
+
 
       {/* Mobile White Box */}
       <div className="flex md:hidden bg-white rounded-[25px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] max-w-[350px] mx-auto flex-col items-center justify-between p-6 gap-4">
@@ -167,6 +162,7 @@ const PrecisionCare = () => {
           className="rounded-[20px]"
         />
       </div>
+
     </div>
   );
 };

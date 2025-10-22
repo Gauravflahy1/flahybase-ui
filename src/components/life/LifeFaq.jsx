@@ -5,7 +5,9 @@ import PlusIcon from "./icons/PlusIcon";
 
 const faqData = [
   {
+
     question: "How long does it take for my FlahyLife report to come?",
+
     answer: (
       <>
         The report will take about 3 weeks to come. You will receive a message that your report is ready to be viewed.
@@ -27,6 +29,7 @@ const faqData = [
     ),
   },
   {
+
     question: "When will FlahyAI become active for me? ",
     answer:
       " You should be able access FlahyAI through your Flahy account dashboard for use once the FlahyLife report is ready."
@@ -41,6 +44,7 @@ const faqData = [
     question: "What if my drug passport suggests altering my current medication or dosage?",
     answer:
       "In that case, your clinician can use your drug passport to make the relevant changes, for safer and better treatment."
+
   }
 ];
 

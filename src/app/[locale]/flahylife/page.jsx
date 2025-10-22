@@ -37,8 +37,8 @@ const FlahyLifePage = () => {
       "Get your drug passport with drugs and dosages most likely to work for you.",
     ],
   };
-  
-  
+
+
   const images = [
     "/life/flahy-banner1.png",
     "/life/flahy-banner2.svg",
@@ -65,13 +65,13 @@ const FlahyLifePage = () => {
     <>
       <div className="bg-[linear-gradient(to_right,_#ABD3BA_,_#FFF6CA_50%)] bg-no-repeat bg-cover bg-center lg:py-[60px] py-[30px]">
         <div className='container flex lg:flex-row flex-col lg:gap-[100px] gap-[34px] items-center justify-between'>
-          
+
           {/* Left Section */}
           <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:w-[59%] w-full">
-            
+
             {/* Thumbnails */}
             <div className="order-2 lg:order-1 flex lg:flex-col flex-row items-center justify-center gap-4 mt-6 lg:mt-0">
-              
+
               {/* Two Image Thumbnails */}
               {images.map((src, idx) => (
                 <div
@@ -96,7 +96,7 @@ const FlahyLifePage = () => {
                 onClick={() => setPopupImage("video")}
               >
                 <video
-                  src="/videos/Post1.mp4"
+                  src="/videos/Post1_compressed.mp4"
                   muted
                   loop
                   playsInline
@@ -120,7 +120,7 @@ const FlahyLifePage = () => {
               <div className="absolute rounded-full border-[12px] lg:border-[25px] border-[#2CAEA6] w-[220px] h-[220px] sm:w-[280px] sm:h-[280px] lg:w-[500px] lg:h-[500px] left-0"></div>
 
               <video
-                src="/life/FlahyLifeWomen.mp4"
+                src="/life/FlahyLifeWomen_compressed.mp4"
                 autoPlay
                 loop
                 muted
@@ -138,23 +138,44 @@ const FlahyLifePage = () => {
       </div>
 
       {/* Other Sections */}
-      <PrecisionCare />
-      <PreciselySusceptibility />
-      <div className='bg-[#F9F5E1]'>
+      <div id='susceptibility'>
+        <PrecisionCare />
+      </div>
+      <div id="personal-ai">
+        <PreciselySusceptibility />
+      </div>
+
+      <div className='bg-[#F9F5E1]' id="know-your-ancestry">
         <KnowYourAncestry />
       </div>
-      <DrugPassport />
-      <Pharmacogenetic />
-      <DrugCategories />
-      <FlahyClarityReport />
+      <div id="drug-passport">
+        <DrugPassport />
+      </div>
+      <div id="pharmacogenetic">
+        <Pharmacogenetic />
+      </div>
+      <div id="drug-categories">
+        <DrugCategories />
+      </div>
+      <div id="flahylife-report" >
+        <FlahyClarityReport />
+      </div>
+
+
+
+
+
       <div className="hidden lg:block">
         <ClarityTestProcess />
       </div>
-      <div className="lg:hidden">
+      <div className="lg:hidden" id='flahylife-test-process'>
         <ClarityTestProcessMobile />
       </div>
       <IntendedClarity />
-      <LifeFaq />
+      <div id='faq'>
+        <LifeFaq />
+      </div>
+      
 
       {/* Image / Video Modal Popup */}
       {popupImage && (
@@ -165,7 +186,7 @@ const FlahyLifePage = () => {
           <div className="relative" onClick={(e) => e.stopPropagation()}>
             {popupImage === "video" ? (
               <video
-                src="/clarity/Post.mp4"
+                src="/clarity/Post_compressed.mp4"
                 autoPlay
                 controls
                 className="rounded-2xl w-[50vw] max-w-[300px] shadow-2xl"
