@@ -86,22 +86,39 @@ const FlahyNeuroPage = () => {
                     </div>
                 </div>
             </div>
-            <AccelerateRecovery />
+            <div id="accelerateRecovery">
+                <AccelerateRecovery />
+            </div>
             
-            <NeuroReport />
-            <GeneticsAi />
+            <div id="neuro-report">
+                <NeuroReport />
+            </div>
+            <div id="personal-ai">
+                <GeneticsAi />
+            </div>
             <div className="hidden lg:block">
                 <NeuroTestProcess/>
             </div>
 
             {/* Mobile & Tablet (<1024px) */}
-            <div className="lg:hidden">
+            <div className="lg:hidden" id='test-process-mobile'>
                 <NeuroTestProcessMobile/>
             </div>
-            <BroadCategory />
-            <IntendedNeuro />
-            <RequestAppointment />
-            <NeuroFaq/>
+            <div id='broad-categories'>
+              <BroadCategory />
+            </div>
+            <div id='benefits'>
+              <IntendedNeuro />
+            </div>
+            <div id='request-appointment'>
+              <RequestAppointment />
+            </div>
+            
+            
+            
+            <div id="faq">
+                <NeuroFaq/>
+            </div>
 
             {/*Images FClarity Modal Popup */}
                   {popupImage && (
