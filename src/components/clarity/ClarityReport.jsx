@@ -60,7 +60,7 @@ const ClarityReport = () => {
         >
           {/* Image */}
           <div className="order-1 lg:order-1  relative">
-            <img src={"/clarity/report5-img.png"} className="xl:max-w-[570px] max-w-full" />
+            <img src={"/clarity/report5-img.svg"} className="xl:max-w-[570px] max-w-full" />
           </div>
           {/* Text */}
           <div className="order-2 lg:order-2 lg:px-0 sm:pr-[80px] sm:pl-[80px] pr-[30px] pl-[50px]">
