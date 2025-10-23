@@ -47,8 +47,8 @@ const NavigationBar = () => {
   return (
     <Navbar
       shouldHideOnScroll
-      isMenuOpen={isMenuOpen} 
-      onMenuOpenChange={setIsMenuOpen} 
+      isMenuOpen={isMenuOpen}
+      onMenuOpenChange={setIsMenuOpen}
       isBordered
       maxWidth="full"
       className="bg-white font-proxima font-thin overflow-hidden"
@@ -78,7 +78,7 @@ const NavigationBar = () => {
           <NavbarItem key={label}>
             {!isDropdown ? (
               label === 'Contact US' ? (
-                <a href={route} style={{background: "transparent"}}>
+                <a href={route} style={{ background: "transparent" }}>
                   <Button
                     className="bg-[#2BAEA6] text-white font-medium text-sm px-4 py-2 rounded-md hover:opacity-90"
                     variant="solid"
@@ -89,11 +89,10 @@ const NavigationBar = () => {
               ) : (
                 <a
                   href={route}
-                  className={`font-extralight text-base text-black hover:text-black font-proxima  ${
-                    pathname === route
+                  className={`font-extralight text-base text-black hover:text-black font-proxima  ${pathname === route
                       ? 'border-[#2BAEA6] border-b-2 pb-1 pt-1'
                       : 'border-white border-b-2 pb-1 pt-1'
-                  }`}
+                    }`}
                 >
                   {label}
                 </a>
@@ -141,9 +140,8 @@ const NavigationBar = () => {
             {!isDropdown ? (
               <a
                 href={route}
-                className={`text-black hover:text-black block py-2 ${
-                  pathname === route ? 'border-black border-b' : 'border-transparent'
-                }`}
+                className={`text-black hover:text-black block py-2 ${pathname === route ? 'border-black border-b' : 'border-transparent'
+                  }`}
               >
                 {label}
               </a>
@@ -154,11 +152,10 @@ const NavigationBar = () => {
                   <a
                     key={sub.route}
                     href={sub.route}
-                    className={`ml-2 px-2 py-1 rounded-md transition-colors text-black hover:bg-gray-100 ${
-                      pathname === sub.route
+                    className={`ml-2 px-2 py-1 rounded-md transition-colors text-black hover:bg-gray-100 ${pathname === sub.route
                         ? 'border-black border-b pb-1'
                         : 'border-transparent border-b pb-1'
-                    }`}
+                      }`}
                   >
                     {sub.label}
                   </a>
