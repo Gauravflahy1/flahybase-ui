@@ -15,10 +15,10 @@ const FlahyRecoveryLayout = ({ children }) => {
       {/* Header */}
       <header className="header">
         <div className='container flex flex-nowrap justify-between items-center'>
-          <div className="logo flex align-items-center gap-2">
+          <Link href={publicRoutes.baseRoute} className="logo flex align-items-center gap-2">
             <Image src="/images/logo-icon.svg" width={50} height={42} alt="flahy-logo" />
             <p className='hidden lg:block tracking-widest font-bold text-black'>FLAHY</p>
-          </div>
+          </Link>
           <ProfileMenuLandingPage />
         </div>
       </header>
