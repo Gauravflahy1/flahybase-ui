@@ -38,6 +38,12 @@ export const publicRoutes = {
   privacy: "/privacy-policy",
   wavier: "/waiver",
   sitemap: "/sitemap",
+  flahylife: "/flahylife",
+  flahyclarity: "/flahyclarity",
+  flahyneuro: "/flahyneuro",
+  oncology: "/oncology",
+  therapeutics: '/base',
+  contactus: "/contactus",
 };
 
 export const paymentRoutes ={

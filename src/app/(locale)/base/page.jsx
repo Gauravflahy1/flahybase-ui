@@ -21,9 +21,10 @@ const Base = () => {
             </Header>
             <Content className="z-20 mt-[-60px] h-screen justify-between">
                 <div className="flex flex-wrap sm:flex-nowrap bg-gradient-to-r from-[#FFECB9] via-[#FFECB9] to-[#2CAEA6] h-screen relative overflow-hidden">
-                    <div className="flex-grow z-10 pt-5">
-                        <HalvorsenAttractorComponent />
-                    </div>
+                    <div className="flex-grow z-10 -mt-10 sm:mt-0 lg:pt-5 sm:pt-0">
+    <HalvorsenAttractorComponent />
+</div>
+
                     <div className="absolute bg-transparent bottom-0 sm:top-0 sm:right-0 h-fit sm:h-full text-white flex justify-center items-center w-full sm:max-w-[30%]">
                         <div className="text-sm sm:text-xl bg-gray-300/5 h-fit sm:h-full backdrop-blur-sm p-5 px-7 shadow-3xl top-0 right-0 justify-center items-center text-black flex flex-col z-10 border-2 border-[#ffffff05] self-center bg-white/10 shadow-3xlbg-white/10">
                             <p className="mb-4">

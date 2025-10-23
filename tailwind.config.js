@@ -76,8 +76,9 @@ module.exports = {
   		fontFamily: {
   			montserrat: [
   				'Montserrat',
-  				'sans-serif'
-  			]
+  				'sans-serif',
+  			],
+			proxima: ["proxima-nova", "sans-serif"],
   		},
   		padding: {
   			p10: '10px',

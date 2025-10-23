@@ -20,7 +20,7 @@ const PreciselySusceptibility = () => {
         
         {/* Left Text Section */}
 
-        <div className="text-center md:text-left md:w-1/2 px-32 md:px-20 text-black">
+        <div className="text-center md:text-left md:w-1/2 px-4 md:px-20 text-black">
 
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 lg:text-4xl leading-tight lg:px-24">
             Flahy AI For Precisely Your Managing Susceptibility
