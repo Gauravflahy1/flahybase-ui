@@ -50,7 +50,7 @@ const NavigationBar = () => {
       onMenuOpenChange={setIsMenuOpen} 
       isBordered
       maxWidth="full"
-      className="bg-white font-proxima-nova font-thin overflow-hidden"
+      className="bg-white font-proxima font-thin overflow-hidden"
     >
       {/* Mobile: Menu toggle and brand */}
       <NavbarContent className="sm:hidden overflow-hidden" justify="start">
