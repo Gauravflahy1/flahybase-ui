@@ -7,6 +7,7 @@ import {
   MessagePrimitive,
   ThreadPrimitive,
   useAssistantApi,
+  useMessage,
 } from "@assistant-ui/react";
 import {
   ArrowDownIcon,
@@ -37,7 +38,18 @@ import { toast } from "react-toastify";
 import { downloadApi } from "@/api/apiRoutes";
 import downloadWrapper from "@/api/downloadReport";
 
-const initialPrompt = "Treat the attached file as a source of truth. Do not repond until i ask. I will be asking about my vitals and symptoms."
+const initialPrompt = `
+**Tone:** Professional Medical Representative
+
+**Instructions:**
+
+* Treat the attached file as the **authoritative source of truth**.
+* **Do not respond** until the user initiates a question about their **vitals or symptoms**.
+
+**Initial Response Template:**
+
+> "Please feel free to ask me any questions about your health."
+`
 
 export const Thread = () => {
   return (
@@ -166,10 +178,10 @@ const ThreadWelcomeSuggestions = () => {
 };
 
 const Composer = () => {
-  
+
   const [isComposerRunning, setIsComposerRunning] = useState(false);
   const api = useAssistantApi();
-  
+
   async function createFileFromUrl() {
     const url = new URL(window.location.href);
     const reportId = url.searchParams.get('reportId');
@@ -324,6 +336,12 @@ const AssistantActionBar = () => {
 };
 
 const UserMessage = () => {
+  const message = useMessage();
+  
+  if (message?.content[0]?.text === initialPrompt) {
+    return null;
+  }
+
   return (
     <MessagePrimitive.Root asChild>
       <div

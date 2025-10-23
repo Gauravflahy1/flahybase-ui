@@ -28,7 +28,7 @@ export default function Home() {
               </div>
             </div>
             <div className="flex flex-row justify-center items-center">
-              <p className="capitalize font-proxima font-semibold text-black text-4xl text-center">
+              <p className="capitalize font-proxima font-light text-black text-4xl text-center">
                 Care as Unique as You™
               </p>
             </div>

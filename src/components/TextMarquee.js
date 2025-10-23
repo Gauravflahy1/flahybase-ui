@@ -21,7 +21,7 @@ export const TextMarquee = ({ direction, text, color = "#ffffff85" }) => {
           {text.split("").map((char, index) => (
             <span
               key={index}
-              className="text-sm leading-[5px] flex whitespace-nowrap font-proxima-nova font-thin font-semibold"
+              className="text-sm leading-[5px] flex whitespace-nowrap font-proxima font-thin"
               style={{ color }}
             >
               {char}
