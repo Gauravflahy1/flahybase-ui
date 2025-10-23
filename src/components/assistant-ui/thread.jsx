@@ -337,7 +337,6 @@ const AssistantActionBar = () => {
 
 const UserMessage = () => {
   const message = useMessage();
-  console.log({message});
   
   if (message?.content[0]?.text === initialPrompt) {
     return null;
