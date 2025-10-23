@@ -50,7 +50,7 @@ const NavigationBar = () => {
       onMenuOpenChange={setIsMenuOpen} 
       isBordered
       maxWidth="full"
-      className="bg-white font-proxima-nova font-thin overflow-hidden"
+      className="bg-white font-proxima font-thin overflow-hidden"
     >
       {/* Mobile: Menu toggle and brand */}
       <NavbarContent className="sm:hidden overflow-hidden" justify="start">
@@ -88,7 +88,7 @@ const NavigationBar = () => {
               ) : (
                 <a
                   href={route}
-                  className={`font-semibold text-black hover:text-black font-montserrat ${
+                  className={`font-extralight text-base text-black hover:text-black font-proxima  ${
                     pathname === route
                       ? 'border-[#2BAEA6] border-b-2 pb-1 pt-1'
                       : 'border-white border-b-2 pb-1 pt-1'
@@ -102,7 +102,7 @@ const NavigationBar = () => {
                 <DropdownTrigger>
                   <Button
                     variant="light"
-                    className="font-semibold text-black hover:text-black font-montserrat tracking-wide"
+                    className="font-extralight text-base text-black hover:text-black font-proxima tracking-wide"
                     onPress={(e) => {
                       e.stopPropagation?.();
                       setIsPrecisionOpen((v) => !v);
