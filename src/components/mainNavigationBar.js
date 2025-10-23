@@ -102,7 +102,7 @@ const NavigationBar = () => {
                 <DropdownTrigger>
                   <Button
                     variant="light"
-                    className="font-extralight text-base text-black hover:text-black font-proxima tracking-wide"
+                    className="font-light text-base text-black hover:text-black font-proxima tracking-wide"
                     onPress={(e) => {
                       e.stopPropagation?.();
                       setIsPrecisionOpen((v) => !v);
