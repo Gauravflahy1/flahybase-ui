@@ -23,7 +23,7 @@ const PrecisionCare = () => {
   return (
     <div className="bg-[url('/life/bg_care.png')] bg-cover bg-center min-h-screen py-16 px-6 font-sans">
       {/* Heading */}
-      <h1 className="text-[36px] font-bold text-center mb-4">
+      <h1 className="text-[24px] md:text-[36px] font-bold text-center mb-4">
         Precision Care as per Your Susceptibility
       </h1>
 

@@ -6,7 +6,7 @@ const DrugPassport = () => {
         {/* 🌿 Drug Passport Section */}
             <div className="bg-[url('/life/drug-passport-bg.png')] bg-center bg-cover flex flex-col items-center text-center px-6 md:px-20 py-16">
                 {/* Heading */}
-                <h1 className="text-3xl md:text-5xl font-extrabold mb-6">
+                <h1 className="text-xl md:text-5xl font-extrabold mb-6">
                     Get Your Drug Passport
                 </h1>
 

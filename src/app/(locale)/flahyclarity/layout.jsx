@@ -16,7 +16,7 @@ const ClarityLayout = ({ children }) => {
       <header className="header bg-white shadow-sm">
   <div className="container mx-auto flex justify-between items-center px-4 py-3">
     {/* Logo on the left */}
-    <Link href="/" className="flex items-center gap-2">
+    <Link href={publicRoutes.baseRoute} className="flex items-center gap-2">
       <Image src="/images/logo-icon.svg" width={50} height={42} alt="flahy-logo" />
       <p className="hidden lg:block tracking-widest font-bold text-black">FLAHY</p>
     </Link>
