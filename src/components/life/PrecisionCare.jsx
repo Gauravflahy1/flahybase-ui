@@ -3,7 +3,6 @@ import Image from "next/image";
 
 const PrecisionCare = () => {
 
-  
   // Map of percentages for each condition
   const likelihoodMap = {
     Diabetes: "~11%",
@@ -21,7 +20,7 @@ const PrecisionCare = () => {
   }
 
   return (
-    <div className="bg-[url('/life/bg_care.png')] bg-cover bg-center min-h-screen py-16 px-6 font-sans">
+    <div className="bg-[url('/life/bg_care.webp')] bg-cover bg-center min-h-screen py-16 px-6 font-sans">
       {/* Heading */}
       <h1 className="text-[24px] md:text-[36px] font-bold text-center mb-4">
         Precision Care as per Your Susceptibility
@@ -125,10 +124,10 @@ const PrecisionCare = () => {
 
 
       {/* Mobile White Box */}
-      <div className="flex md:hidden bg-white rounded-[25px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] max-w-[350px] mx-auto flex-col items-center justify-between p-6 gap-4">
+      <div className="flex flex-col md:hidden bg-white rounded-[25px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] max-w-[350px] mx-auto items-start justify-between p-6 gap-4">
         <p className="text-xl text-black text-center">Typical Likelihood</p>
 
-        <div className="flex justify-center items-center gap-2 flex-wrap px-2">
+        <div className="flex justify-center items-center gap-2 flex-wrap">
           <div className="font-bold text-xl text-blue-400 ml-0 md:ml-72">For</div>
 
           <div className="flex-1 min-w-[200px] max-w-full">
