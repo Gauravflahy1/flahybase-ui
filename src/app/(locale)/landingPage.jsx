@@ -20,12 +20,14 @@ import ClarityRequestModal from '@/components/clarity/ClarityRequestModal';
 
 const LandingPage = () => {
     const [isClient, setIsClient] = useState(false);
+    const [loading, setLoading] = useState(false);
     const [clarityRequestModal, setClarityRequestModal] = useState(false);
     const [details, setDetails] = useState(null);
 
     useEffect(() => {
         setIsClient(true);
     }, []);
+
     useEffect(() => {
         const fetchProduct = async () => {
             try {
@@ -160,8 +162,8 @@ const LandingPage = () => {
                             </ul>
 
                             <div className="flex flex-col gap-2">
-                                <Link href={'/oncology/checkout'} className="flex items-center justify-center bg-[#2BAEA6] text-white px-4 py-2 rounded-[8px] text-center w-full max-w-[450px] font-semibold sm:text-lg text-sm sm:h-[54px] h-[40px]">
-                                    Book The FlahyRecovery Test
+                                <Link href={'/oncology/checkout'} onClick={() => setLoading(true)} className="flex items-center justify-center bg-[#2BAEA6] text-white px-4 py-2 rounded-[8px] text-center w-full max-w-[450px] font-semibold sm:text-lg text-sm sm:h-[54px] h-[40px]">
+                                    {loading ? <CircularProgressLoader color='#fff' /> : "Book The FlahyRecovery Test"}
                                 </Link>
                                 <button onClick={() => setClarityRequestModal(true)} className="bg-[#2BAEA6] text-white px-4 py-2 rounded-[8px] w-full max-w-[450px] font-semibold sm:text-lg text-sm sm:h-[54px] h-[40px] text-center">
                                     Request Callback

@@ -32,7 +32,7 @@ export default function Signup() {
   const [otpSentStatus, setOtpSentStatus] = useState("");
   const [acceptTerms, setAcceptTerms] = useState("");
   const loggedInUser = JSON.parse(getCookieInClient(localstorageKeys.user));
-  const [isLocationSupported, setIsLocationSupported] = useState(true);
+  const [isLocationSupported, setIsLocationSupported] = useState(false);
   const translatedGenderOptions = gender.map((option) => ({
     ...option,
     label: optionsT(`form.genderOptions.${option.value}`),
@@ -90,9 +90,9 @@ export default function Signup() {
       handleFormSubmit(values);
     },
   });
-  useEffect(() => {
-    checkLocationSupport();
-  }, []);
+  // useEffect(() => {
+  //   checkLocationSupport();
+  // }, []);
 
   const checkLocationSupport = () => {
     setIsLocationSupported(true);

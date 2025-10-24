@@ -164,7 +164,7 @@ export default function ProfileMenuLandingPage({ site = "flahylife" }) {
           <div className="flex gap-4 mb-4">
             <button
               className="bg-[#2CAEA6] text-white font-semibold p-2 rounded-md w-1/2 flex justify-center"
-              onClick={() => { checkLocationSupport(); setMenuOpen(false); }}
+              onClick={() => { handleCreateAccount(); setMenuOpen(false); }}
             >
               {loading ? <CircularProgressLoader color="white" /> : "Create Account"}
             </button>
@@ -182,7 +182,7 @@ export default function ProfileMenuLandingPage({ site = "flahylife" }) {
       <div className="hidden md:flex justify-end gap-4">
         <button
           className="bg-[#2CAEA6] text-white font-semibold p-2 rounded-md hover:bg-[#75BAD8]"
-          onClick={checkLocationSupport}
+          onClick={handleCreateAccount}
         >
           {loading ? <CircularProgressLoader color="white" /> : "Create Account"}
         </button>
