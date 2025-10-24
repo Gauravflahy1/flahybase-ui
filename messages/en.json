@@ -934,7 +934,7 @@
     "continue": "Continue",
     "reportId": "Report ID",
     "phoneNumber": "Phone Number",
-    "enterReportId": " Phone Number",
+    "enterReportId": "Phone Number",
     "reportIdRequired": "Phone Number is required",
     "enterOtp": "Enter OTP",
     "requiredOtp": "OTP is required",
