@@ -42,7 +42,7 @@ const steps = [
 
 const SampleKitPage = () => {
   return (
-    <div className="px-8 py-16 font-sans bg-gray-50 min-h-screen bg-[url('/Frame1707481164.png')] relative">
+    <div className="px-8 py-16 font-sans bg-gray-50 min-h-screen bg-[url('/Frame1707481164.webp')] relative">
       <h1 className="text-4xl font-bold text-center mb-16 text-gray-800">
         Instructions for Using the Flahy Sample Collection Kit
       </h1>
