@@ -78,6 +78,7 @@ module.exports = {
   				'Montserrat',
   				'sans-serif',
   			],
+			 inter: ["Inter", "sans-serif"],
 			proxima: ["proxima-nova", "sans-serif"],
   		},
   		padding: {

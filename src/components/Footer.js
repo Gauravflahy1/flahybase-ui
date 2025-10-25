@@ -10,6 +10,8 @@ export default function AppFooter() {
         <Link href="/privacy-policy">Privacy Policy</Link>
         <div>|</div>
         <Link href="/terms-condition">Terms and Conditions</Link>
+        <div>|</div>
+        <Link href="/opportunity">Opportunity</Link>
       </div>
     </div>
   );

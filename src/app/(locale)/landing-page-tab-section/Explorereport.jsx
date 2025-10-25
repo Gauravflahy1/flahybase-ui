@@ -10,151 +10,47 @@ const ExploreReport = () => {
                 <h2 className='text-dark2 lg:text-35 text-25 font-medium leading-10 lg:text-center text-left pb-8'>
                     {t("exploreReport.heading")}
                 </h2>
-                <div className="grid lg:grid-cols-2 grid-cols-1 lg:gap-y-8 gap-y-6 report-images">
-                    <div>
-                        <img
-                           width="630"
-                           height="753"
-                           alt='flayrecovery tm report'
-                           className='lg:block hidden'
-                           src="/images/flahy-new1.png" />
-                        <Image
-                            width={399}
-                            height={523}
-                            alt='flayrecovery tm report'
-                            className='w-full lg:hidden block'
-                            src="/images/flahy-report-mob-one.png" />
-                    </div>
-                    <div>
-                        <img
-                            width="630"
-                            height="753"
-                            alt='flayrecovery tm report'
-                            className='lg:block hidden'
-                            src="/images/flahy-report-2.png" />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {/* First image */}
+                    <Image
+                        width={630}
+                        height={753}
+                        alt="flayrecovery tm report"
+                        className="w-full"
+                        src="/images/JA2.svg"
+                    />
 
-                        <Image
-                            width={401}
-                            height={523}
-                            alt='flayrecovery tm report'
-                            className='w-full lg:hidden block'
-                            src="/images/flahy-report-mob-two.png" />
-                    </div>
-                    <div>
-                        <img
-                           width="630"
-                            height="753"
-                            alt='flayrecovery tm report'
-                            className=' lg:block hidden'
-                            src="/images/flahy-report-3.png" />
-                        <Image
-                            width={399}
-                            height={523}
-                            alt='flayrecovery tm report'
-                            className='w-full lg:hidden block'
-                            src="/images/flahy-report-mob3.png" />
-                    </div>
-                    <div>
-                        <img
-                             width="630"
-                            height="753"
-                            alt='flayrecovery tm report'
-                            className='lg:block hidden'
-                            src="/images/flahy-report-4.png" />
-                        <Image
-                            width={399}
-                            height={523}
-                            alt='flayrecovery tm report'
-                            className='w-full lg:hidden block'
-                            src="/images/flahy-report-mob4.png" />
-                    </div>
-                    <div>
-                        <img
-                            width="630"
-                            height="753"
-                            alt='flayrecovery tm report'
-                            className=' lg:block hidden'
-                            src="/images/flahy-report-5.png" />
-                        <Image
-                            width={399}
-                            height={523}
-                            alt='flayrecovery tm report'
-                            className='w-full lg:hidden block'
-                            src="/images/flahy-report-mob5.png" />
-                    </div>
-                    <div>
-                        <img
-                            width="630"
-                            height="753"
-                            alt='flayrecovery tm report'
-                            className='w-full lg:block hidden'
-                            src="/images/flahy-report-6.png" />
-                        <Image
-                            width={399}
-                            height={523}
-                            alt='flayrecovery tm report'
-                            className='w-full lg:hidden block'
-                            src="/images/flahy-report-mob-six.png" />
-                    </div>
-                    <div>
-                        <img
-                             width="630"
-                            height="753"
-                            alt='flayrecovery tm report'
-                            className='lg:block hidden'
-                            src="/images/flahy-report-7.png" />
-                        <Image
-                            width={399}
-                            height={523}
-                            alt='flayrecovery tm report'
-                            className='w-full lg:hidden block'
-                            src="/images/flahy-report-mob7.png" />
-                    </div>
-                    <div>
-                        <img
-                            width="537"
-                            height="753"
-                            alt='flayrecovery tm report'
-                            className=' lg:block hidden newscreen-report1'
-                            src="/images/flahy-report-8.png" />
-                        <Image
-                            width={399}
-                            height={523}
-                            alt='flayrecovery tm report'
-                            className='w-full lg:hidden block'
-                            src="/images/flahy-report-mob-eight.png" />
-                    </div>
-                    <div>
-                        <img
-                            width="630"
-                            height="753"
-                            alt='flayrecovery tm report'
-                            className='lg:block hidden '
-                            src="/images/flahy-report-9.png" />
-                        <Image
-                            width={399}
-                            height={523}
-                            alt='flayrecovery tm report'
-                            className='w-full lg:hidden block'
-                            src="/images/flahy-report-mob9.png" />
-                    </div>
-                    <div>
+                    {/* Second image */}
 
-                        <img
-                             width="642"
-                            height="753"
-                            alt='flayrecovery tm report'
-                            className='lg:block hidden'
-                            src="/images/flahy-report-10.png" />
-                        <Image
-                            width={399}
-                            height={523}
-                            alt='flayrecovery tm report'
-                            className='w-full lg:hidden block'
-                            src="/images/flahy-report-mob10.png" />
-                    </div>
+                    <Image
+                        width={630}
+                        height={753}
+                        alt="flayrecovery tm report"
+                        className="w-full"
+                        src="/images/JA2-1.svg"
+                    />
 
+
+                    {/* Third image */}
+                    <Image
+                        width={630}
+                        height={753}
+                        alt="flayrecovery tm report"
+                        className="w-full"
+                        src="/images/BE2.svg"
+                    />
+
+                    {/* Fourth image */}
+                    <Image
+                        width={630}
+                        height={753}
+                        alt="flayrecovery tm report"
+                        className="w-full"
+                        src="/images/BE2(1).svg"
+                    />
                 </div>
+
+
             </div>
         </section>
     )

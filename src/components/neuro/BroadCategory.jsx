@@ -13,7 +13,7 @@ const categories = [
     groups: [
       {
         drugs: [
-          "Modigliani",
+          "Modafinil",
           "Armodafinil",
           "Methylphenidate",
           "Dextroamphetamine",
@@ -23,15 +23,15 @@ const categories = [
     ],
   },
   {
-    title: "Neurodegeneration/Memory Aid",
+    title: "Seizure",
     groups: [
       {
         drugs: [
-          "Levetiracetam",
-          "Triangular",
-          "Triazolam",
-          "Alprazolam",
-          "Clorazepate",
+          "Lamotrigine",
+          "Clonazepam",
+          "Clobazam",
+          "Oxcarbazepine",
+          "Carbamazepine",
         ],
       },
     ],
@@ -41,11 +41,10 @@ const categories = [
     groups: [
       {
         drugs: [
-          "Lorazepam",
-          "Triazolam",
+          "Deutetrabenazine",
+          "Valbenazine",
           "Diazepam",
-          "Alprazolam",
-          "Clorazepate",
+          "Tetrabenazine",
         ],
       },
     ],
@@ -56,10 +55,10 @@ const categories = [
       {
         drugs: [
           "Levetiracetam",
-          "Lamotrigine",
-          "Valproate",
-          "Carbamazepine",
-          "Oxcarbazepine",
+          "Perampanel",
+          "Fosphenytoin",
+          "Phenytoin",
+          "Zonisamide",
         ],
       },
     ],
@@ -67,7 +66,7 @@ const categories = [
   {
     title: "Neurodevelopment",
     groups: [
-      { drugs: ["Aripiprazole", "Haloperidol", "Cannabidiol", "Aripiprazole"] },
+      { drugs: ["Aripiprazole", "Haloperidol", "Cannabidiol"] },
     ],
   },
 ];
@@ -83,12 +82,10 @@ const BroadCategory = () => {
           From Over 40+ Drugs
         </h4>
         <p className="text-[#4F4F4F] md:leading-[24px] leading-[18px] md:text-lg text-sm xl:px-[145px] text-center">
-          There are many excellent treatment options available, but navigating
-          them yourself would take considerable time. With all the potential
-          side effects and trial-and-error approaches, FlahyNeuro is your best
-          solution for finding the right medication quickly and safely. Below
-          are some of the medications covered by FlahyNeuro for common mental
-          health conditions.
+          There are many excellent treatment options available, but navigating them yourself would take 
+          considerable time. With all the potential side effects and trial-and-error approaches,
+          FlahyNeuro is your best solution for finding the right medication quickly and safely.
+           Below are some of the medications covered by FlahyNeuro for common neurological conditions.
         </p>
       </div>
 

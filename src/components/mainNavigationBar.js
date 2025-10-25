@@ -1,5 +1,7 @@
 'use client';
 import React, { useState } from 'react';
+import "@fontsource/inter/400.css"; 
+
 import {
   Navbar,
   NavbarBrand,
@@ -41,7 +43,7 @@ const NavigationBar = () => {
     { label: 'Therapeutics', route: publicRoutes.therapeutics },
     { label: 'Sign-Up', route: patientRoutes.setDetails },
     { label: 'Login', route: patientRoutes.login },
-    { label: 'Contact US', route: publicRoutes.contactus },
+    { label: 'Contact Us', route: publicRoutes.contactus },
   ];
 
   return (
@@ -60,7 +62,7 @@ const NavigationBar = () => {
         <NavbarBrand>
           <Link href={`/`} className="flex items-center gap-4 text-black">
             <CompanyLogo width="40" height="40" />
-            <p className="tracking-widest custom-font text-lg uppercase">Flahy</p>
+            <p className="tracking-widest text-lg uppercase font-inter">Flahy</p>
           </Link>
         </NavbarBrand>
       </NavbarContent>
@@ -77,10 +79,10 @@ const NavigationBar = () => {
         {menuItems.map(({ label, route, isDropdown, items }) => (
           <NavbarItem key={label}>
             {!isDropdown ? (
-              label === 'Contact US' ? (
+              label === 'Contact Us' ? (
                 <Link href={route} style={{ background: "transparent" }}>
                   <Button
-                    className="bg-[#2BAEA6] text-white font-medium text-sm px-4 py-2 rounded-md hover:opacity-90"
+                    className="bg-black text-white font-medium text-sm px-4 py-1 rounded-md hover:opacity-90"
                     variant="solid"
                   >
                     {label}

@@ -8,7 +8,7 @@ import MedicationSideEffectIcon from "./icons/MedicationSideEffectIcon";
 
 const conditions = [
   {
-    title: "You are considering taking medical for improving your mental health ",
+    title: "You are about to begin a Treatment with Medication.",
     icon: <MentalHealthIcon />,
   },
   {

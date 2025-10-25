@@ -12,7 +12,7 @@ const DrugPassport = () => {
 
                 {/* Paragraph */}
                 <p className="text-lg md:text-2xl max-w-4xl mb-12">
-                    As part of FlahyLife, Flahy conducts a pharmacogenetic assessment to list suitable drugs most likely to work for you across:
+                    As part of FlahyLife, Flahy conducts a pharmacogenetic assessment, to list suitable drugs most likely to work for you across:
                 </p>
 
                 {/* Image Row */}
