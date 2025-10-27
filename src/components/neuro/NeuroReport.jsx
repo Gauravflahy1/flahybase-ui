@@ -80,7 +80,7 @@ const NeuroReport = () => {
           <div className="order-2 lg:order-1 lg:px-0 sm:pr-[80px] sm:pl-[80px] pr-[50px] pl-[30px]">
             <h2 className="md:text-[25px] text-[15px] font-bold leading-[120%] text-black mb-[10px]">Emerging Biomarkers</h2>
             <p className="text-normal md:text-lg text-[13px] md:leading-[155%]">
-              This section highlights genetic variants for which associations to mental health conditions are supported by emerging evidence. Knowing about them can help you make lifestyle changes to strengthen your neurological health.
+              This section highlights genetic variants for which associations to neurological conditions are supported by emerging evidence. Knowing about them can help you make lifestyle and nutrition changes to strengthen your neurological health.
             </p>
           </div>
           {/* Image */}

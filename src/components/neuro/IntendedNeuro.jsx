@@ -11,7 +11,7 @@ const conditions = [
     icon: <Neurology />,
   },
   {
-    title: " Your current medication is causing side effect  ",
+    title: "Your current medication is not effective. ",
     icon: <Medication />,
   },
   {

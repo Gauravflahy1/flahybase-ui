@@ -4,14 +4,14 @@ import React, { useEffect, useState } from "react";
 import RecieveKit from "/public/life/0001.gif";
 import Schedule from "/public/life/0002.gif";
 import Digitize from "/public/life/0003.gif";
-import Personalized from "/public/life/0005.gif";
+import Personalized from "/public/life/0005_optimized.gif";
 
 const steps = [
   { id: 1, text: "Receive & Use Your Kit", desc: "Your non-invasive at-home sample collection kit arrives with clear instructions.", img: RecieveKit, duration: 10000 }, // duration in ms
   { id: 2, text: "Schedule Pickup", desc: "Log in to your Flahy account to schedule pick-up at a convenient time.", img: Schedule, duration: 10000 },
   { id: 3, text: "Your Biology Is Digitized", desc: "We digitize your genetic code so our software can process it.", img: Digitize, duration: 10000 },
   { id: 4, text: "Your Biology Is Analyzed", desc: "Our software analyzes your genetic code and generates a personalized report.", img: "/videos/flahy-step3.mp4" }, // video, no duration needed
-  { id: 5, text: "Get Your Personalized Report & AI ", desc: "You are notified when your report and AI are ready for you in your Flahy account.", img: Personalized, duration: 10000 },
+  { id: 5, text: "Get Your Report & Personalized AI", desc: "You are notified when your report and AI are ready for you in your Flahy account.", img: Personalized, duration: 10000 },
 ];
 
 const ClarityTestProcess = () => {
@@ -36,7 +36,7 @@ const ClarityTestProcess = () => {
     <div className="bg-[#E4F7F6] lg:py-[55px] py-[30px]">
       <div className="container mx-auto px-4">
         <h2 className="lg:text-[36px] text-[26px] lg:leading-[43px] leading-[30px] md:px-0 px-4 font-bold text-center mb-10">
-          FlahyClarity Test Process
+          FlahyLife Test Process
         </h2>
         <div className="relative">
           <div className="grid md:grid-cols-2 gap-10 items-center bg-[#FFFFFFB2] border border-[#80808033] py-[px] rounded-[30px] lg:max-w-[85%] ml-auto px-[90px] lg:h-[640px]">

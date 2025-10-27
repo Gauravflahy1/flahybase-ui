@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import Image from "next/image";
 
 const PrecisionCare = () => {
@@ -7,30 +7,41 @@ const PrecisionCare = () => {
   const likelihoodMap = {
     Diabetes: "~11%",
     Cancer: "~1.90%",
-    Cardiovascular: "~7.0%",
+    "Cardiovascular Disease": "~7.0%",
     "Alzheimer's": "~0.43%",
-    "Chronic obstructive pulmonary disease": "~0.0303%",
+    "Chronic Obstructive Pulmonary Disease": "~0.034%",
   };
 
-  const [selectedPopulation, setSelectedPopulation] = useState("[Select Population]");
+ const [open, setOpen] = useState(false);
+
+  const [selectedPopulation, setSelectedPopulation] = useState("");
 
 
   function handlePopulationChange(event) {
     setSelectedPopulation(event.target.value);
   }
 
+  useEffect(() => {
+  const handleClickOutside = (e) => {
+    if (!e.target.closest(".relative")) {
+      setOpen(false);
+    }
+  };
+  document.addEventListener("click", handleClickOutside);
+  return () => document.removeEventListener("click", handleClickOutside);
+}, []);
+
   return (
     <div className="bg-[url('/life/bg_care.webp')] bg-cover bg-center min-h-screen py-16 px-6 font-sans">
       {/* Heading */}
       <h1 className="text-[24px] md:text-[36px] font-bold text-center mb-4">
-        Precision Care as per Your Susceptibility
+        Know What to Focus On for a Healthier, Longer Life
       </h1>
 
       {/* Paragraph */}
       <p className="text-center max-w-[800px] mx-auto text-lg text-gray-700 mb-12">
-        We all have certain predispositions — you can know your disposition to
-        prevalent conditions and manage any susceptibility to prevent onset and
-        enhance longevity.
+        By revealing your unique susceptibilities, FlahyLife shows you where your body needs attention most. Your personal AI then helps you take smart, preventive steps — from nutrition to lifestyle and exercise routine.
+ 
       </p>
 
       {/* Two images side by side */}
@@ -39,7 +50,7 @@ const PrecisionCare = () => {
         {/* First Image with labels */}
         <div className="relative lg:w-[900px] lg:h-[900px]">
           <Image
-            src="/life/gif.gif"
+            src="/life/new.gif"
             alt="Graph 1"
             width={900}
             height={900}
@@ -64,7 +75,7 @@ const PrecisionCare = () => {
 
 
       {/* Desktop White Box */}
-      <div className="hidden h-[300px] md:flex bg-white rounded-[25px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] max-w-[950px] mx-auto flex-row items-center justify-between p-10">
+      <div className="hidden h-[300px] md:flex bg-white rounded-[25px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] max-w-[1000px] mx-auto flex-row items-center justify-between p-10">
         {/* Text section */}
         <div className="w-full md:w-1/2 px-8 sm:px-6 md:pl-0 mb-6 md:mb-0">
           <p className="text-base sm:text-lg lg:text-xl text-black mb-2 text-center md:text-left">
@@ -77,25 +88,32 @@ const PrecisionCare = () => {
               For
             </div>
 
-            <select
-              value={selectedPopulation}
-              onChange={handlePopulationChange}
-              className="text-base font-bold sm:text-xl lg:text-2xl rounded py-1 bg-transparent border-none focus:outline-none text-blue-400 appearance-none cursor-pointer"
-            >
-              <option value="Diabetes" className="lg:text-lg">
-                Diabetes
-              </option>
-              <option value="Cardiovascular" className="lg:text-lg">
-                Cardiovascular Disease
-              </option>
-              <option value="Cancer" className="lg:text-lg">Cancer</option>
-              <option value="Alzheimer's" className="lg:text-lg">
-                {`Alzheimer's`}
-              </option>
-              <option value="Chronic obstructive pulmonary disease" className="lg:text-lg">
-                Chronic Obstructive Pulmonary Disease
-              </option>
-            </select>
+            <div className="relative inline-block text-blue-400 font-bold text-lg sm:text-xl lg:text-2xl">
+              <div
+                className="flex items-center gap-1 cursor-pointer  border-none whitespace-nowrap"
+                onClick={() => setOpen(!open)}
+              >
+                {selectedPopulation || "Select Condition"}
+                {/* Soft, small arrow */}
+                <span className="ml-1 inline-block w-6 h-4">
+                  <svg viewBox="0 0 20 12" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 2 L10 10 L18 2" fill="#3B82F6" stroke="#3B82F6" strokeWidth="1" strokeLinejoin="round" />
+                  </svg>
+                </span>
+
+              </div>
+
+
+              {open && (
+                <div className="absolute bg-white border rounded mt-1 w-max z-10">
+                  <div onClick={() => { setSelectedPopulation("Diabetes"); setOpen(false); }} className="px-2 py-1 cursor-pointer hover:bg-gray-100 font-semibold">Diabetes</div>
+                  <div onClick={() => { setSelectedPopulation("Cardiovascular Disease"); setOpen(false); }} className="px-2 py-1 cursor-pointer hover:bg-gray-100 font-semibold">Cardiovascular Disease</div>
+                  <div onClick={() => { setSelectedPopulation("Cancer"); setOpen(false); }} className="px-2 py-1 cursor-pointer hover:bg-gray-100 font-semibold">Cancer</div>
+                  <div onClick={() => { setSelectedPopulation("Alzheimer's"); setOpen(false); }} className="px-2 py-1 cursor-pointer hover:bg-gray-100 font-semibold">Alzheimer's</div>
+                  <div onClick={() => { setSelectedPopulation("Chronic Obstructive Pulmonary Disease"); setOpen(false); }} className="px-2 py-1 cursor-pointer hover:bg-gray-100 font-semibold">Chronic Obstructive Pulmonary Disease</div>
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Likelihood text */}
@@ -124,43 +142,69 @@ const PrecisionCare = () => {
 
 
       {/* Mobile White Box */}
-      <div className="flex flex-col md:hidden bg-white rounded-[25px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] max-w-[350px] mx-auto items-start justify-between p-6 gap-4">
-        <p className="text-xl text-black text-center">Typical Likelihood</p>
+<div className="flex flex-col md:hidden bg-white rounded-[25px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] max-w-[350px] mx-auto items-start p-6 gap-4 relative">
 
-        <div className="flex justify-center items-center gap-2 flex-wrap">
-          <div className="font-bold text-xl text-blue-400 ml-0 md:ml-72">For</div>
+  <p className="text-xl text-black text-left">Typical Likelihood</p>
 
-          <div className="flex-1 min-w-[200px] max-w-full">
-            <select
-              value={selectedPopulation}
-              onChange={handlePopulationChange}
-              className="w-full text-base font-bold rounded text-xl py-1 bg-transparent border-none focus:outline-none text-blue-400 appearance-none cursor-pointer truncate"
-            >
-              <option value="Diabetes">Diabetes</option>
-              <option value="Cardiovascular">Cardiovascular Disease</option>
-              <option value="Cancer">Cancer</option>
-              <option value="Alzheimer's">{`Alzheimer's`}</option>
-              <option value="Chronic obstructive pulmonary disease">
-                Chronic Obstructive Pulmonary Disease
-              </option>
-            </select>
-          </div>
-        </div>
+  {/* For + dropdown */}
+  <div className="flex items-center gap-2 w-full">
+    <div className="font-bold text-xl text-blue-400">For</div>
 
-
-        <p className="text-xl text-black text-center">In</p>
-        <div className="text-xl text-blue-400 font-bold text-center">
-          The South Asian Population: {likelihoodMap[selectedPopulation]}
-        </div>
-
-        <Image
-          src="/life/dna.gif"
-          alt="Precision Care Illustration"
-          width={250}
-          height={250}
-          className="rounded-[20px]"
-        />
+    <div className="relative inline-block text-blue-400 font-bold text-xl">
+      <div
+        className="flex items-center gap-1 cursor-pointer"
+        onClick={() => setOpen(!open)}
+      >
+        {selectedPopulation || "Select Condition"}
+        <span className="ml-1 inline-block w-6 h-4">
+          <svg viewBox="0 0 20 12" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 2 L10 10 L18 2" fill="#3B82F6" stroke="#3B82F6" strokeWidth="1" strokeLinejoin="round" />
+          </svg>
+        </span>
       </div>
+
+      {open && (
+  <div
+    className="absolute bg-white border rounded mt-1 z-20 max-w-[520px] p-1"
+  >
+    {[
+      "Diabetes",
+      "Cardiovascular Disease",
+      "Cancer",
+      "Alzheimer's",
+      "Chronic Obstructive Pulmonary Disease"
+    ].map(item => (
+      <div
+        key={item}
+        onClick={() => {
+          setSelectedPopulation(item);
+          setOpen(false);
+        }}
+        className="px-2 py-1 cursor-pointer hover:bg-gray-100 font-semibold break-words"
+      >
+        {item}
+      </div>
+    ))}
+  </div>
+)}
+
+    </div>
+  </div>
+
+  <p className="text-xl text-black text-left">In</p>
+  <div className="text-xl text-blue-400 font-bold text-left">
+    The South Asian Population: {likelihoodMap[selectedPopulation]}
+  </div>
+
+  <Image
+    src="/life/dna.gif"
+    alt="Precision Care Illustration"
+    width={250}
+    height={250}
+    className="rounded-[20px]"
+  />
+</div>
+
 
     </div>
   );

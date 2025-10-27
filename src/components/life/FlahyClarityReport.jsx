@@ -48,7 +48,7 @@ sm:before:bg-[url('/life/rectange-line-right.png')] before:bg-[url('/life/rectan
                         </div>
                         {/* Image */}
                         <div className="order-1 lg:order-2 relative">
-                            <img src={"/life/clarity2.png"} className="xl:max-w-[570px] max-w-full" />
+                            <img src={"/life/clarity2.svg"} className="xl:max-w-[570px] max-w-full" />
                         </div>
                     </div>
 
@@ -81,7 +81,7 @@ sm:before:bg-[url('/life/rectange-line-right.png')] before:bg-[url('/life/rectan
                             <h2 className="md:text-[25px] text-[15px] font-bold leading-[120%] text-black mb-[10px]">Section 2: Metabolic Profile Plot</h2>
 
                             <p className="text-normal md:text-lg text-[13px] md:leading-[155%]">
-                                This metabolic enzyme activity profile shows how your unique genetic profile affects drug metabolism. Each axis represents a liver enzyme (mainly from the CYP450 family) that processes medications.
+                                This metabolic enzyme activity profile. Each axis represents a liver enzyme (mainly from the CYP450 family) that processes medications. The shaded regions (Slow → Normal → Fast) show how your unique genetic profile affects drug metabolism.
                             </p>
                         </div>
                         {/* Image */}
