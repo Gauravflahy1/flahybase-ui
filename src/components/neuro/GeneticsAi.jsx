@@ -16,11 +16,10 @@ const GeneticsAi = () => {
                             Your genetics can shape your disposition toward conditions that cause distress and influence how your body responds to daily habits. Flahy’s Health AI agent translates these insights into practical lifestyle changes, providing clear, personalized recommendations on sleep routines, nutrition, stress management, and daily practices. Rooted in your unique biology, these suggestions will support and strengthen your mental wellbeing.
                         </p>
                     </div>
-
                     {/* Right Image */}
                     <div className="lg:w-[35%] w-full flex justify-center relative z-20 lg:-ml-4 mb-[10px] lg:mb-0">
                         <Image
-                            src={"/neuro/PhoneImgNeuro.png"}
+                            src={"/neuro/PhoneImgNeuroMobileAI.png"}
                             width={768}
                             height={1365}
                             alt="flahyhealth"
