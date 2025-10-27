@@ -23,7 +23,7 @@
     "tabs": {
       "overview": "Overview",
       "clinicalUtility": "Clinical Utility",
-      "exploreReport": "Explore the Report",
+      "exploreReport": "Report Summary",
       "faq": "FAQ",
       "filterTopic": "Filter by topic",
       "orderTheTest": "Order the Test"
@@ -163,7 +163,7 @@
       }
     },
     "exploreReport": {
-      "heading": "The FlahyRecovery™ Report And It's Sections"
+      "heading": "Example Summary Pages of the FlahyRecovery™ Report"
     },
     "videoSteps": {
       "title": "The FlahyRecovery™ Process Step By Step",
@@ -257,7 +257,7 @@
       },
       "privacyPolicyDescription": "Flahy would like to send you information about our products and services. You may unsubscribe from these communications at any time. By submitting your information you are agreeing to Flahy’s",
       "and": "and",
-      "terms": "terms",
+      "terms": "terms of use",
       "privacyPolicy": "privacy policy"
     },
     "footer": {

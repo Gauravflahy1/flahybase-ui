@@ -5,7 +5,7 @@ import AccelerateRecovery from '@/components/neuro/AccelerateRecovery'
 import GeneticsAi from '@/components/neuro/GeneticsAi'
 import BroadCategory from '@/components/neuro/BroadCategory'
 import IntendedNeuro from '@/components/neuro/IntendedNeuro'
-import RequestAppointment from '@/components/clarity/RequestAppointment'
+import RequestAppointment from '@/components/neuro/RequestAppointment'
 import NeuroReport from '@/components/neuro/NeuroReport'
 import Image from 'next/image'
 import ProductList from '@/components/clarity/ClarityPayment'
@@ -28,7 +28,7 @@ const FlahyNeuroPage = () => {
         id: 1,
         title: "FlahyNeuro",
         subtitle: "For Precision Care in Neurology",
-        priceINR: "18,000",
+        priceINR: "16,000 (Incl. of taxes)",
         shipping: "Free India Shipping",
         features: [
             "FlahyNeuro’s pharmacogenetic assessment enables quick identification of the optimal treatment in conditions across Migraine, Epilepsy, Acute Pain, Neurodegeneration, Neurodevelopment , and more.",

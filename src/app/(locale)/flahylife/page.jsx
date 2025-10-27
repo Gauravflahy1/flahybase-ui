@@ -28,13 +28,13 @@ const FlahyLifePage = () => {
   const flahyLifeProductDetails = {
     id: 1,
     title: "FlahyLife",
-    subtitle: "Limitless Health, Personalized",
-    priceINR: "15,200",
+    subtitle: "Health Decisions, Made Precise ",
+    priceINR: "15,500 (Incl. of taxes)",
     shipping: "Free India Shipping",
     features: [
-      "Know your ancestry & susceptibility to prevalent conditions like diabetes.",
-      "Get your Personal AI to manage your susceptibility for preventing onset and enhancing longevity.",
-      "Get your drug passport with drugs and dosages most likely to work for you.",
+      "Get personalized insights from your unique biology to stay ahead of conditions like diabetes — so you can live stronger, longer.",
+      "Your Personal AI integrates your genomics with lifestyle and nutrition insights for enhancing wellbeing and longevity.",
+      "Get your drug passport with drugs and dosages most likely to work for you - for effective care whenever you need it.",
     ],
   };
 
