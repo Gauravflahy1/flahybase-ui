@@ -10,7 +10,7 @@ const jobPostings = [
     jobTitle: "Computational Biologist",
     linkedinpostinglink: "https://www.linkedin.com/jobs/view/4083817567/",
     about:
-      "Flahy is a health technology firm that develops artificial intelligence driven precision medicine products and collaborates with institutions for the development of targeted therapies. Flahy has developed FlahyBase, a digital biology platform that leverages sophisticated statistical & computational capabilities to analyze -omics and medical imaging data across individuals and populations for prognosis, personalizing treatment, and target discovery. FlahyRecovery™ is Flahy’s first precision medicine product built on the FlahyBase platform.",
+      "Flahy is a health technology firm that develops artificial intelligence driven precision medicine products and collaborates with institutions for the development of targeted therapies. Flahy has developed FlahyBase, a digital biology platform that leverages sophisticated statistical & computational capabilities to analyze -omics and medical imaging data across individuals and populations for prognosis, personalizing treatment, and target discovery. FlahyRecovery™ is Flahy&apos; first precision medicine product built on the FlahyBase platform.",
     positionDescription: "Work on precision diagnostic product line...",
     positionResponsibilities: [
       "Conducting product focused Research and Development. This would involve analysing clinical and research literature, existing products, and computing over -omics datasets to identify patterns that are of clinical relevance for patient sub-typing, and subsequent treatment/therapeutic guidance.",
@@ -32,7 +32,7 @@ const jobPostings = [
     jobTitle: "Data Scientist: ML Engineer",
     linkedinpostinglink: "https://www.linkedin.com/jobs/view/4102189254/",
     about:
-      "Flahy is a health technology firm that develops artificial intelligence driven precision medicine products and collaborates with institutions for the development of targeted therapies. Flahy has developed FlahyBase, a digital biology platform that leverages sophisticated statistical & computational capabilities to analyze -omics and medical imaging data across individuals and populations for prognosis, personalizing treatment, and target discovery. FlahyRecovery™ is Flahy’s first precision medicine product built on the FlahyBase platform.",
+      "Flahy is a health technology firm that develops artificial intelligence driven precision medicine products and collaborates with institutions for the development of targeted therapies. Flahy has developed FlahyBase, a digital biology platform that leverages sophisticated statistical & computational capabilities to analyze -omics and medical imaging data across individuals and populations for prognosis, personalizing treatment, and target discovery. FlahyRecovery™ is Flahy&apos; first precision medicine product built on the FlahyBase platform.",
     positionDescription:
       "Flahy is seeking a Data Scientist / Machine Learning engineer with a strong background in theocratical mathematics & statistics to collaborate with the team on development of its computational platform and proprietary scientific computing libraries.",
     positionResponsibilities: [
@@ -55,9 +55,9 @@ const jobPostings = [
     id: "Software Engineer (Full-Stack)",
     jobTitle: "Software Engineer (Full-Stack)",
     about:
-      "Flahy is a health technology firm that develops artificial intelligence driven precision medicine products and collaborates with institutions for the development of targeted therapies. Flahy has developed FlahyBase, a digital biology platform that leverages sophisticated statistical & computational capabilities to analyze -omics and medical imaging data across individuals and populations for prognosis, personalizing treatment, and target discovery. FlahyRecovery™ is Flahy’s first precision medicine product built on the FlahyBase platform.",
+      "Flahy is a health technology firm that develops artificial intelligence driven precision medicine products and collaborates with institutions for the development of targeted therapies. Flahy has developed FlahyBase, a digital biology platform that leverages sophisticated statistical & computational capabilities to analyze -omics and medical imaging data across individuals and populations for prognosis, personalizing treatment, and target discovery. FlahyRecovery™ is Flahy&apos; first precision medicine product built on the FlahyBase platform.",
     positionDescription:
-      "We're looking for a Software Engineer (Full-stack) with a passion for building software for large biomedical data analysis and development/management of multi-interface applications for our precision medicine product line. In this role, you will have the opportunity to work on complex problems, and  interface closely with the R&D Team to build proprietary software toolkits, scientific computing packages, and scalable computational pipelines.",
+      "We&apos;re looking for a Software Engineer (Full-stack) with a passion for building software for large biomedical data analysis and development/management of multi-interface applications for our precision medicine product line. In this role, you will have the opportunity to work on complex problems, and  interface closely with the R&D Team to build proprietary software toolkits, scientific computing packages, and scalable computational pipelines.",
     positionResponsibilities: [
       "Full-Stack Development: Design, build, and maintain features for our web interfaces (Patients, Clinicians, Labs, Administration).",
       "Scalable Architecture: Implement backend services that handle large volumes of biomedical data while ensuring performance, reliability, and security.",
@@ -78,7 +78,7 @@ const jobPostings = [
     id: "sales relationship manager",
     jobTitle: "Sales Relationship Manager",
     about:
-      "Flahy is a health technology firm that develops artificial intelligence driven precision medicine products and collaborates with institutions for the development of targeted therapies. Flahy has developed FlahyBase, a digital biology platform that leverages sophisticated statistical & computational capabilities to analyze -omics and medical imaging data across individuals and populations for prognosis, personalizing treatment, and target discovery. FlahyRecovery™ is Flahy’s first precision medicine product built on the FlahyBase platform.",
+      "Flahy is a health technology firm that develops artificial intelligence driven precision medicine products and collaborates with institutions for the development of targeted therapies. Flahy has developed FlahyBase, a digital biology platform that leverages sophisticated statistical & computational capabilities to analyze -omics and medical imaging data across individuals and populations for prognosis, personalizing treatment, and target discovery. FlahyRecovery™ is Flahy&apos;s first precision medicine product built on the FlahyBase platform.",
     positionDescription:
       "We are seeking a Relationship Manager (Sales) to drive our growth and forge strong partnerships in the diagnostics space beginning oncology diagnostics. In this role, you will nurture existing relationships while aggressively acquiring new business. You will work closely with diagnostic laboratories marketing our flagship FlahyRecovery™ precision medicine product and work with medical providers who use FlahyRecovery™, and with whom we have Research & Development relations. Your goal is to increase FlahyRecovery™ usage, build strategic partnerships.",
     positionResponsibilities: [
@@ -179,7 +179,7 @@ export default function Opportunity() {
               >
                 {selectedJob.contactEmail}
               </a>{" "}
-              with subject "{selectedJob.emailSubject}".
+              {`with subject "${selectedJob.emailSubject}".`}
             </p>
           </div>
         </div>

@@ -109,7 +109,7 @@ const PrecisionCare = () => {
                   <div onClick={() => { setSelectedPopulation("Diabetes"); setOpen(false); }} className="px-2 py-1 cursor-pointer hover:bg-gray-100 font-semibold">Diabetes</div>
                   <div onClick={() => { setSelectedPopulation("Cardiovascular Disease"); setOpen(false); }} className="px-2 py-1 cursor-pointer hover:bg-gray-100 font-semibold">Cardiovascular Disease</div>
                   <div onClick={() => { setSelectedPopulation("Cancer"); setOpen(false); }} className="px-2 py-1 cursor-pointer hover:bg-gray-100 font-semibold">Cancer</div>
-                  <div onClick={() => { setSelectedPopulation("Alzheimer's"); setOpen(false); }} className="px-2 py-1 cursor-pointer hover:bg-gray-100 font-semibold">Alzheimer's</div>
+                  <div onClick={() => { setSelectedPopulation("Alzheimer's"); setOpen(false); }} className="px-2 py-1 cursor-pointer hover:bg-gray-100 font-semibold">Alzheimer&apos;s</div>
                   <div onClick={() => { setSelectedPopulation("Chronic Obstructive Pulmonary Disease"); setOpen(false); }} className="px-2 py-1 cursor-pointer hover:bg-gray-100 font-semibold">Chronic Obstructive Pulmonary Disease</div>
                 </div>
               )}
