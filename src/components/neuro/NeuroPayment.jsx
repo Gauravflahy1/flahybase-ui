@@ -27,7 +27,7 @@ const ProductCard = ({ product }) => {
         <p className="text-[25px] font-medium text-black mb-3">
           {product.subtitle}
         </p>
-        <p className="text-[25px] ">INR {product.priceINR}220USD</p>
+        <p className="text-[25px] ">INR {product.priceINR}</p>
         <p className="text-[20px] font-medium text-black">{product.shipping}</p>
 
         <div className="flex flex-col gap-3 mt-5">

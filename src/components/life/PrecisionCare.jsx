@@ -35,14 +35,13 @@ const PrecisionCare = () => {
     <div className="bg-[url('/life/bg_care.webp')] bg-cover bg-center min-h-screen py-16 px-6 font-sans">
       {/* Heading */}
       <h1 className="text-[24px] md:text-[36px] font-bold text-center mb-4">
-        Precision Care as per Your Susceptibility
+        Know What to Focus On for a Healthier, Longer Life
       </h1>
 
       {/* Paragraph */}
       <p className="text-center max-w-[800px] mx-auto text-lg text-gray-700 mb-12">
-        We all have certain pre-dispositions — you can know your disposition to
-        prevalent conditions and manage any susceptibility to prevent onset and
-        enhance longevity.
+        By revealing your unique susceptibilities, FlahyLife shows you where your body needs attention most. Your personal AI then helps you take smart, preventive steps — from nutrition to lifestyle and exercise routine.
+ 
       </p>
 
       {/* Two images side by side */}
