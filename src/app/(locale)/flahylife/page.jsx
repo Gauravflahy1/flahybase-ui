@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import '../../landingPage.css';
 import ClarityTestProcess from '@/components/life/ClarityTestProcess';
 import Image from 'next/image';
-import ProductList from '@/components/life/LifePayment';
+import ProductList from '@/components/clarity/ClarityPayment';
 import ClarityTestProcessMobile from '@/components/life/ClarityTestProcessMobile';
 import { useTranslations } from 'next-intl';
 import { useRouter, useSearchParams } from 'next/navigation';
