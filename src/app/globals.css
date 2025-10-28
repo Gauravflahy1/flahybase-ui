@@ -570,3 +570,9 @@ nav {
   
 
 }
+
+.drug-section-bg{
+  background: linear-gradient(159.14deg, rgba(255, 246, 202, 0.5) -56.61%, rgba(238, 232, 189, 0.5) 14.99%, rgba(97, 188, 183, 0.4) 90.89%),
+linear-gradient(0deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4));
+
+}

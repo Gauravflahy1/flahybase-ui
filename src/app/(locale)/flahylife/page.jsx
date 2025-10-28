@@ -24,6 +24,17 @@ const FlahyLifePage = () => {
   const searchParams = useSearchParams();
   const [showModal, setShowModal] = useState(false);
   const [popupImage, setPopupImage] = useState(null);
+  useEffect(() => {
+    
+    document.body.style.background = "#fff";
+    document.body.style.backgroundColor = "#fff";
+    return () => {
+
+      document.body.style.background = "";
+      document.body.style.backgroundColor = "";
+
+    };
+  }, []);
 
   const flahyLifeProductDetails = {
     id: 1,
