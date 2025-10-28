@@ -22,7 +22,7 @@ export default function LoginPage({ setReportLogin }) {
   const [isLoading, setIsLoading] = useState(false);
 
   const validationSchema = Yup.object({
-    reportIdOrPhone: Yup.string().required(t("patientModule.reportIdRequired")),
+    reportIdOrPhone: Yup.string().required("Email or Phone number is required"),
   });
 
   // function
@@ -78,13 +78,11 @@ export default function LoginPage({ setReportLogin }) {
       <form onSubmit={formik.handleSubmit} className="space-y-4">
         <div className="text-left mb-3">
           <label className="text-13 font-semibold text-lightBlack">
-            {`${t("patientModule.reportId")}/ ${t(
-              "patientModule.phoneNumber"
-            )}`}
+           Email / Phone Number
           </label>
           <input
             type="text"
-            placeholder={t("patientModule.enterReportId")}
+            placeholder={"Email / Phone Number"}
             className="border border-textGray rounded-md px-4 py-[10px] w-full mt-1 focus:outline-none text-sm text-lightBlack font-medium"
             {...formik.getFieldProps("reportIdOrPhone")}
           />
