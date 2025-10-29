@@ -13,18 +13,18 @@ const ClarityLayout = ({ children }) => {
   return (
     <>
       {/* Header */}
-      <header className="header bg-white shadow-sm">
-  <div className="container mx-auto flex justify-between items-center px-4 py-3">
-    {/* Logo on the left */}
-    <Link href={publicRoutes.baseRoute} className="flex items-center gap-2">
-      <Image src="/images/logo-icon.svg" width={50} height={42} alt="flahy-logo" />
-      <p className="hidden lg:block tracking-widest font-bold text-black">FLAHY</p>
-    </Link>
+      <header className="header">
+        <div className="container mx-auto flex justify-between items-center ">
+          {/* Logo on the left */}
+          <Link href={publicRoutes.baseRoute} className="flex items-center gap-2">
+            <Image src="/flahybaseLogo.png" width={50} height={42} alt="flahy-logo" />
+            <p className="lg:block tracking-widest text-black">FLAHY</p>
+          </Link>
 
-    {/* Profile menu on the right */}
-    <ProfileMenuLandingPage site="flahyclarity" />
-  </div>
-</header>
+          {/* Profile menu on the right */}
+          <ProfileMenuLandingPage site="flahyclarity" />
+        </div>
+      </header>
 
 
       {/* Main Content */}
