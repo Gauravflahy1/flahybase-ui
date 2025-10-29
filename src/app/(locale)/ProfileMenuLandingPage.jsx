@@ -112,7 +112,7 @@ export default function ProfileMenuLandingPage({ site = "FlahyLife" }) {
   return (
     <div>
       {/* MOBILE HEADER */}
-      <div className="flex md:hidden justify-end items-center px-4 py-3 ">
+      <div className="flex md:hidden justify-end items-center px-4">
         <button onClick={() => setMenuOpen(true)}>
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" strokeWidth={2} stroke="black" className=" mt-6 w-7 h-7">
             <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 5.75h16.5M3.75 12h16.5m-16.5 6.25h16.5" />

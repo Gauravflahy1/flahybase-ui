@@ -74,6 +74,7 @@ module.exports = {
   			'35': '35px'
   		},
   		fontFamily: {
+			 inter: ["var(--font-inter)", "sans-serif"],
   			montserrat: [
   				'Montserrat',
   				'sans-serif',
