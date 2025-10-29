@@ -35,12 +35,12 @@ const PrecisionCare = () => {
     <div className="bg-[url('/life/bg_care.webp')] bg-cover bg-center min-h-screen py-16 px-6 font-sans">
       {/* Heading */}
       <h1 className="text-[24px] md:text-[36px] font-bold text-center mb-4">
-        Know What to Focus On for a Healthier, Longer Life
+        Know Where to Begin & Focus On for a Healthier, Longer Life
       </h1>
 
       {/* Paragraph */}
       <p className="text-center max-w-[800px] mx-auto text-lg text-gray-700 mb-12">
-        By revealing your unique susceptibilities, FlahyLife shows you where your body needs attention most. Your personal AI then helps you take smart, preventive steps — from nutrition to lifestyle and exercise routine.
+        By revealing your unique susceptibilities, FlahyLife shows you where your body needs attention most - and what next. Your personal AI then helps you take smart, preventive steps — from nutrition to lifestyle and exercise routine.
  
       </p>
 
@@ -50,7 +50,7 @@ const PrecisionCare = () => {
         {/* First Image with labels */}
         <div className="relative lg:w-[900px] lg:h-[900px]">
           <Image
-            src="/life/new.gif"
+            src="/life/new1.gif"
             alt="Graph 1"
             width={900}
             height={900}
@@ -84,11 +84,11 @@ const PrecisionCare = () => {
 
           {/* Flex container for "For" + dropdown */}
           <div className="flex justify-center md:justify-start items-center gap-2">
-            <div className="font-bold text-lg sm:text-xl lg:text-2xl text-blue-400 sm:ml-24 lg:ml-0">
+            <div className=" text-lg sm:text-xl lg:text-xl text-blue-400 sm:ml-24 lg:ml-0">
               For
             </div>
 
-            <div className="relative inline-block text-blue-400 font-bold text-lg sm:text-xl lg:text-2xl">
+            <div className="relative inline-block text-blue-400 text-lg sm:text-xl lg:text-xl">
               <div
                 className="flex items-center gap-1 cursor-pointer  border-none whitespace-nowrap"
                 onClick={() => setOpen(!open)}
@@ -120,7 +120,7 @@ const PrecisionCare = () => {
           <p className="text-base sm:text-lg lg:text-xl text-black mt-2 text-center md:text-left">
             In
           </p>
-          <div className="text-lg sm:text-xl lg:text-2xl text-blue-400 font-bold mt-1 text-center md:text-left">
+          <div className="text-lg sm:text-xl lg:text-xl text-blue-400 mt-1 text-center md:text-left">
             The South Asian Population: {likelihoodMap[selectedPopulation]}
           </div>
 
@@ -142,15 +142,19 @@ const PrecisionCare = () => {
 
 
       {/* Mobile White Box */}
-<div className="flex flex-col md:hidden bg-white rounded-[25px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] max-w-[350px] mx-auto items-start p-6 gap-4 relative">
+<div className="flex flex-col md:hidden bg-white rounded-[25px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] max-w-[350px] mx-auto items-center pt-6 px-6 relative text-center">
 
-  <p className="text-xl text-black text-left">Typical Likelihood</p>
+  <p className="text-xl text-black mb-2">Typical Likelihood</p>
 
   {/* For + dropdown */}
-  <div className="flex items-center gap-2 w-full">
-    <div className="font-bold text-xl text-blue-400">For</div>
+  <div className="flex flex-col items-center w-full mb-2">
+  <div className="flex items-center gap-2">
 
-    <div className="relative inline-block text-blue-400 font-bold text-xl">
+    <div className=" text-xl text-blue-400">
+      For
+    </div>
+
+    <div className="relative inline-block text-blue-400 text-xl">
       <div
         className="flex items-center gap-1 cursor-pointer"
         onClick={() => setOpen(!open)}
@@ -164,43 +168,43 @@ const PrecisionCare = () => {
       </div>
 
       {open && (
-  <div
-    className="absolute bg-white border rounded mt-1 z-20 max-w-[520px] p-1"
-  >
-    {[
-      "Diabetes",
-      "Cardiovascular Disease",
-      "Cancer",
-      "Alzheimer's",
-      "Chronic Obstructive Pulmonary Disease"
-    ].map(item => (
-      <div
-        key={item}
-        onClick={() => {
-          setSelectedPopulation(item);
-          setOpen(false);
-        }}
-        className="px-2 py-1 cursor-pointer hover:bg-gray-100 font-semibold break-words"
-      >
-        {item}
-      </div>
-    ))}
-  </div>
-)}
-
+        <div className="absolute bg-white border rounded mt-1 z-20 max-w-[520px] p-1 left-1/2 -translate-x-1/2 text-center">
+          {[
+            "Diabetes",
+            "Cardiovascular Disease",
+            "Cancer",
+            "Alzheimer's",
+            "Chronic Obstructive Pulmonary Disease"
+          ].map(item => (
+            <div
+              key={item}
+              onClick={() => {
+                setSelectedPopulation(item);
+                setOpen(false);
+              }}
+              className="py-1 cursor-pointer hover:bg-gray-100 font-semibold break-words"
+            >
+              {item}
+            </div>
+          ))}
+        </div>
+      )}
     </div>
-  </div>
 
-  <p className="text-xl text-black text-left">In</p>
-  <div className="text-xl text-blue-400 font-bold text-left">
+  </div>
+</div>
+
+
+  <p className="text-xl text-black mb-2">In</p>
+  <div className="text-xl text-blue-400 ">
     The South Asian Population: {likelihoodMap[selectedPopulation]}
   </div>
 
   <Image
-    src="/life/dna.gif"
+    src="/life/dna_crop.gif"
     alt="Precision Care Illustration"
-    width={250}
-    height={250}
+    width={300}
+    height={300}
     className="rounded-[20px]"
   />
 </div>

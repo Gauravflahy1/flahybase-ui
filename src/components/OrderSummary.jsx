@@ -44,7 +44,7 @@ const OrderSummary = ({
 
             </Col>
             <Col style={{ textAlign: 'right' }}>
-              <Text className='text-lg text-[#0A0D13] font-semibold leading-[22px] ' strong>INR {amountInInr?.toLocaleString()}</Text>
+              <Text className='text-lg text-[#0A0D13] font-semibold leading-[22px] ' strong>INR {amountInInr.toLocaleString("en-IN", { maximumFractionDigits: 0 })}</Text>
             </Col>
           </Row>
         </Col>
@@ -55,11 +55,11 @@ const OrderSummary = ({
       {/* Subtotal */}
       <Row justify="space-between" className='sm:px-0 px-[20px]'>
         <Text className='text-[15px]  text-[#0A0D13] font-medium leading-[22px] font-montserrat'>Subtotal</Text>
-        <Text className='text-[15px]  text-[#0A0D13] !font-bold leading-[22px] font-montserrat'>INR {subtotal.toLocaleString()}</Text>
+        <Text className='text-[15px]  text-[#0A0D13] !font-bold leading-[22px] font-montserrat'>INR {subtotal.toLocaleString("en-IN", { maximumFractionDigits: 0 })}</Text>
       </Row>
       <Row justify="space-between" className='sm:px-0 px-[20px]'>
         <Text className='text-[15px]  text-[#0A0D13] font-medium leading-[22px] font-montserrat'>GST (18%)</Text>
-        <Text className='text-[15px]  text-[#0A0D13] !font-bold leading-[22px]' strong>INR {gstAmount.toLocaleString()}</Text>
+        <Text className='text-[15px]  text-[#0A0D13] !font-bold leading-[22px]' strong>INR {gstAmount.toLocaleString("en-IN", { maximumFractionDigits: 0 })}</Text>
       </Row>
 
       <Divider className='sm:bg-[#ACACAC] bg-[#E5E2D1] sm:my-6 my-[15px]' />
@@ -71,7 +71,7 @@ const OrderSummary = ({
         </Col>
         <Col>
           <Title level={4} className="text-[#0A0D13] md:!text-[30px] text-lg leading-[18px] font-semibold !m-0 font-montserrat">
-            INR {amountInInr?.toLocaleString()}
+            INR {amountInInr?.toLocaleString("en-IN", { maximumFractionDigits: 0 })}
           </Title>
         </Col>
       </Row>

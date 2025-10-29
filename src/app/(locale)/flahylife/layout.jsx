@@ -16,8 +16,8 @@ const NeuroLayout = ({ children }) => {
       <header className="header">
         <div className='container flex flex-nowrap justify-between items-center'>
           <Link href={publicRoutes.baseRoute} className="logo flex align-items-center gap-2">
-            <Image src="/images/logo-icon.svg" width={50} height={42} alt="flahy-logo" />
-            <p className='hidden lg:block tracking-widest font-bold text-black'>FLAHY</p>
+            <Image src="/flahybaseLogo.png" width={50} height={42} alt="flahy-logo" />
+            <p className='lg:block tracking-widest font-bold text-black'>FLAHY</p>
           </Link>
           <ProfileMenuLandingPage />
         </div>

@@ -42,7 +42,12 @@ const ProductCard = ({ product }) => {
     loadProductDetails();
   }, [pathname]);
 
-  const price = details ? (details?.product_amount / 100).toFixed(2) : "0.00";
+  const price = details
+  ? (details?.product_amount / 100).toLocaleString("en-IN", {
+      maximumFractionDigits: 0,
+    })
+  : "0";
+
 
   if (loading) {
     return (

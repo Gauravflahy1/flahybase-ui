@@ -23,11 +23,11 @@ const PreciselySusceptibility = () => {
         <div className="text-center md:text-left md:w-1/2 px-4 md:px-20 text-black">
 
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 lg:text-4xl leading-tight lg:px-24">
-            Flahy AI For Precisely Your Managing Susceptibility
+            FlahyAI For Personalizing Health Decisions
           </h2>
 
           <p className=" lg:px-24 text-base sm:text-lg md:text-xl text-[#444] leading-relaxed max-w-md mx-auto md:mx-0">
-            FlahyAI is your personal healthAI for wellness and longevity.
+            FlahyAI is your personal health AI for wellness and longevity.
           </p>
         </div>
 
@@ -44,7 +44,7 @@ const PreciselySusceptibility = () => {
 
           {/* Play Button Overlay */}
           {!isPlaying && (
-            <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30">
+            <div className="absolute inset-0 flex items-center justify-center ">
               {/* Custom Play SVG */}
               <svg
                 className="h-16 w-16 text-white"

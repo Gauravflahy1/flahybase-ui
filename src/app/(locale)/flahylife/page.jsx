@@ -24,6 +24,17 @@ const FlahyLifePage = () => {
   const searchParams = useSearchParams();
   const [showModal, setShowModal] = useState(false);
   const [popupImage, setPopupImage] = useState(null);
+  useEffect(() => {
+    
+    document.body.style.background = "#fff";
+    document.body.style.backgroundColor = "#fff";
+    return () => {
+
+      document.body.style.background = "";
+      document.body.style.backgroundColor = "";
+
+    };
+  }, []);
 
   const flahyLifeProductDetails = {
     id: 1,
@@ -63,7 +74,7 @@ const FlahyLifePage = () => {
 
   return (
     <>
-      <div className="lg:bg-[url('/life/background-flahylife.webp')] bg-[#FEFAE5] bg-no-repeat bg-cover bg-center lg:py-[60px] py-[30px]">
+      <div className="lg:bg-[url('/life/background-flahylife.webp')] bg-[#FEFAE5] bg-no-repeat bg-cover bg-center lg:py-[60px] py-[20px]">
         <div className='container flex lg:flex-row flex-col lg:gap-[100px] gap-[34px] items-center justify-between'>
 
           {/* Left Section */}
@@ -76,7 +87,7 @@ const FlahyLifePage = () => {
               {images.map((src, idx) => (
                 <div
                   key={idx}
-                  className=" w-[70px] h-[70px] sm:w-[80px] sm:h-[80px] md:w-[110px] md:h-[110px] rounded-full overflow-hidden shadow-md cursor-pointer hover:scale-105 transition-transform duration-300"
+                  className=" w-[87px] h-[87px] sm:w-[90px] sm:h-[90px] md:w-[110px] md:h-[110px] rounded-full overflow-hidden shadow-md cursor-pointer hover:scale-105 transition-transform duration-300"
                   onClick={() => setPopupImage(src)}
                 >
                   <Image
@@ -92,7 +103,7 @@ const FlahyLifePage = () => {
 
               {/* Video Thumbnail */}
               <div
-                className="relative w-[70px] h-[70px] sm:w-[80px] sm:h-[80px] md:w-[110px] md:h-[110px] rounded-full overflow-hidden shadow-md cursor-pointer hover:scale-105 transition-transform duration-300"
+                className="relative w-[87px] h-[87px] sm:w-[80px] sm:h-[80px] md:w-[110px] md:h-[110px] rounded-full overflow-hidden shadow-md cursor-pointer hover:scale-105 transition-transform duration-300"
                 onClick={() => setPopupImage("video")}
               >
                 <video
@@ -117,7 +128,7 @@ const FlahyLifePage = () => {
 
             {/* Main Video with Blue Circle */}
             <div className="order-1 lg:order-2 relative flex items-center justify-center">
-              <div className="absolute rounded-full border-[12px] lg:border-[25px] border-[#2CAEA6] w-[220px] h-[220px] sm:w-[280px] sm:h-[280px] lg:w-[500px] lg:h-[500px] left-0"></div>
+              <div className="absolute rounded-full border-[12px] lg:border-[25px] border-[#2CAEA6] w-[250px] h-[250px] sm:w-[280px] sm:h-[280px] lg:w-[500px] lg:h-[500px] left-0"></div>
 
               <video
                 src="/life/FlahyLifeWomen_compressed.mp4"
@@ -125,7 +136,7 @@ const FlahyLifePage = () => {
                 loop
                 muted
                 playsInline
-                className="rounded-full object-cover shadow-xl relative left-[10px] sm:left-[15px] lg:left-[20px] w-[220px] h-[220px] sm:w-[280px] sm:h-[280px] lg:w-[500px] lg:h-[500px]"
+                className="rounded-full object-cover shadow-xl relative left-[10px] sm:left-[15px] lg:left-[20px] w-[250px] h-[250px] sm:w-[280px] sm:h-[280px] lg:w-[500px] lg:h-[500px]"
               />
             </div>
           </div>
