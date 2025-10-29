@@ -66,7 +66,7 @@ body {
 
 /* Header */
 .header {
-  padding: 18px;
+ padding: 10px;
   background-color: #fff !important;
   position: relative !important;
   z-index: 850;
@@ -614,6 +614,7 @@ input[type="date"] {
   .header {
     background-color: transparent !important;
     background-image: linear-gradient(#fff, #00000000);
+    padding: 0;
   }
   .container { padding-left: 0; padding-right: 0; }
   .circle-bg { display: none; }

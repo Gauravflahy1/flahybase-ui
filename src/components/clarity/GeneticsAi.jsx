@@ -43,13 +43,13 @@ const GeneticsAi = () => {
           >
             <video
               ref={videoRef}
-              src="/clarity/Post.mp4"
+              src="/clarity/Post_compressed.mp4"
               className="block lg:w-full w-[90%] rounded-[25px] object-cover shadow-none"
             />
 
             {/* Play Button Overlay */}
             {!isPlaying && (
-              <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30">
+              <div className="absolute inset-0 flex items-center justify-center ">
                 <svg
                   className="h-16 w-16 text-white"
                   style={{

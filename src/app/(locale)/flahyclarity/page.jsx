@@ -36,7 +36,7 @@ const FlahyClatrityPage = () => {
   const images = [
     "/clarity/clarity-banner-1.webp",
     "/clarity/clarity-banner-2.png",
-    "/clarity/clarity-banner-3.png",
+
   ];
 
   useEffect(() => {
@@ -71,11 +71,36 @@ const FlahyClatrityPage = () => {
                   height={100}
                   quality={100}
                   alt="flahy-clarity"
-                  className="cursor-pointer rounded-full w-[60px] h-[60px] sm:w-[80px] sm:h-[80px] md:w-[100px] md:h-[100px]"
+                  className="cursor-pointer rounded-full w-[87px] h-[87px] sm:w-[80px] sm:h-[80px] md:w-[100px] md:h-[100px]"
                   onClick={() => setPopupImage(src)}
                 />
               ))}
+
+              {/* Video Thumbnail */}
+              <div
+                className="relative cursor-pointer rounded-full w-[87px] h-[87px] sm:w-[80px] sm:h-[80px] md:w-[100px] md:h-[100px] overflow-hidden shadow-md"
+                onClick={() => setPopupImage("video")}
+              >
+                <video
+                  src="/clarity/Post_compressed.mp4"
+                  muted
+                  loop
+                  playsInline
+                  className="object-cover w-full h-full rounded-full"
+                />
+                <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="white"
+                    viewBox="0 0 24 24"
+                    className="w-8 h-8"
+                  >
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </div>
+              </div>
             </div>
+
             <Image
               src={"/clarity/clarity-banner-img.webp"}
               width={516}
@@ -129,18 +154,27 @@ const FlahyClatrityPage = () => {
       {popupImage && (
         <div
           className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50"
-          onClick={() => setPopupImage(null)} // Close modal on background click
+          onClick={() => setPopupImage(null)}
         >
           <div className="relative" onClick={(e) => e.stopPropagation()}>
-            <Image
-              src={popupImage}
-              width={500}
-              height={500}
-              alt="popup-image"
-              className="rounded-full"
-            />
+            {popupImage === "video" ? (
+              <video
+                src="/clarity/Post_compressed.mp4"
+                autoPlay
+                controls
+                className="rounded-2xl w-[50vw] max-w-[300px] shadow-2xl"
+              />
+            ) : (
+              <Image
+                src={popupImage}
+                width={500}
+                height={500}
+                alt="popup-image"
+                className="rounded-full"
+              />
+            )}
             <button
-              className="absolute w-[25px] h-[25px] rounded-full bg-[#000] flex items-center justify-center top-2 right-2 text-white text-2xl font-normal"
+              className="absolute w-[35px] h-[35px] rounded-full bg-[#000] flex items-center justify-center top-2 right-2 text-white text-2xl font-normal"
               onClick={() => setPopupImage(null)}
             >
               &times;

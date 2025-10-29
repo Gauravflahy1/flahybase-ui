@@ -15,7 +15,7 @@ const categories = [
         drugs: [
           "Flurbiprofen",
           "Lornoxicam",
-          "Meloxicam",
+          "Piroxicam",
           "Methoxyflurane",
         ],
       },

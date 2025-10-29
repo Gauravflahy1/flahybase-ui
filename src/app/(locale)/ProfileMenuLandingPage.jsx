@@ -24,37 +24,37 @@ const menuConfig = {
     { label: "Drug Passport Benefits", anchor: "pharmacogenetic" },
     { label: "Drugs Covered", anchor: "drug-categories" },
     { label: "The FlahyLife Report", anchor: "flahylife-report" },
-    { label: "The FlahyLife Test Process", anchor: "flahylife-test-process" },
-    { label: "FAQ's", anchor: "faq" },
+    { label: "The FlahyLife Process", anchor: "flahylife-test-process" },
+    { label: "FAQs", anchor: "faq" },
     { label: "Home", path: "/" },
   ],
   flahyclarity: [
     { label: "Conditions We Test For", anchor: "conditions-we-test" },
-    { label: "How this Test will Help You", anchor: "how-this-test-helps" },
+    { label: "FlahyClarity Benifits", anchor: "how-this-test-helps" },
     { label: "The Flahy Clarity Report", anchor: "clarity-report" },
     { label: "Your Personal AI", anchor: "personal-ai" },
-    { label: "Test Process", anchor: "test-process-mobile" },
+    { label: "The FlahyClarity Process", anchor: "test-process-mobile" },
     { label: "Broad Categories of Drugs", anchor: "broad-categories" },
-    { label: "Benefits of FlahyClarity", anchor: "benefits" },
+    { label: "Intended Use", anchor: "benefits" },
     { label: "Request Appointment", anchor: "request-appointment" },
-    { label: "FAQ's", anchor: "faq" },
+    { label: "FAQs", anchor: "faq" },
     { label: "Home", path: "/" },
   ],
   flahyneuro: [
     
-    { label: "AccelerateRecovery", anchor: "accelerateRecovery" },
+    { label: "FlahyNeuro Benifits", anchor: "accelerateRecovery" },
     { label: "The Flahy Neuro Report", anchor: "neuro-report" },
     { label: "Your Personal AI", anchor: "personal-ai" },
-    { label: "Test Process", anchor: "test-process-mobile" },
+    { label: "The FlahyNeuro Process", anchor: "test-process-mobile" },
     { label: "Broad Categories of Drugs", anchor: "broad-categories" },
-    { label: "Benefits of FlahyNeuro", anchor: "benefits" },
+    { label: "Intended Use", anchor: "benefits" },
     { label: "Request Appointment", anchor: "request-appointment" },
-    { label: "FAQ's", anchor: "faq" },
+    { label: "FAQs", anchor: "faq" },
     { label: "Home", path: "/" },
   ],
 };
 
-export default function ProfileMenuLandingPage({ site = "flahylife" }) {
+export default function ProfileMenuLandingPage({ site = "FlahyLife" }) {
   const [loading, setLoading] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeComponent, setActiveComponent] = useState(null);
@@ -112,9 +112,9 @@ export default function ProfileMenuLandingPage({ site = "flahylife" }) {
   return (
     <div>
       {/* MOBILE HEADER */}
-      <div className="flex md:hidden justify-end items-center px-4 py-3 bg-white shadow-sm">
+      <div className="flex md:hidden justify-end items-center px-4 py-3 ">
         <button onClick={() => setMenuOpen(true)}>
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="#2CAEA6" className="w-7 h-7">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" strokeWidth={2} stroke="black" className=" mt-6 w-7 h-7">
             <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 5.75h16.5M3.75 12h16.5m-16.5 6.25h16.5" />
           </svg>
         </button>
@@ -126,10 +126,10 @@ export default function ProfileMenuLandingPage({ site = "flahylife" }) {
           <div className="flex justify-between items-center mb-6">
             <div className="flex items-center gap-2">
               <Image src="/flahybaseLogo.png" alt="Flahy Logo" width={32} height={32} />
-              <span className="font-bold text-lg text-[#2CAEA6]">{site}</span>
+              
             </div>
             <button onClick={() => setMenuOpen(false)}>
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="#2CAEA6" className="w-7 h-7">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="black" className="w-7 h-7">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
