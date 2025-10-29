@@ -62,7 +62,7 @@ const NavigationBar = () => {
         <NavbarBrand>
           <Link href={`/`} className="flex items-center gap-4 text-black">
             <CompanyLogo width="40" height="40" />
-            <p className="tracking-widest text-lg uppercase font-inter">Flahy</p>
+            <p className="tracking-widest text-lg uppercase font-inter ">Flahy</p>
           </Link>
         </NavbarBrand>
       </NavbarContent>
@@ -72,7 +72,7 @@ const NavigationBar = () => {
         <NavbarBrand className="gap-4">
           <Link href={`/`} className="flex items-center gap-4 text-black">
             <CompanyLogo width="40" height="40" />
-            <p className="tracking-widest custom-font text-lg uppercase">Flahy</p>
+            <p className="tracking-widest text-lg uppercase font-inter">Flahy</p>
           </Link>
         </NavbarBrand>
 
@@ -117,12 +117,13 @@ const NavigationBar = () => {
                   style={{
                     background: '#fff',
                     boxShadow: '0px 4px 4px rgba(0, 0, 0, 0.25)',
-                    border: '1px solid #2caea6',
+                    width:'150px',
+                    borderRadius:'10px',
                   }}
                   aria-label="Precision Care menu"
                 >
                   {items.map((sub) => (
-                    <DropdownItem key={sub.route}>
+                    <DropdownItem key={sub.route} className='rounded'>
                       <Link href={sub.route} className="block w-full text-left">
                         {sub.label}
                       </Link>

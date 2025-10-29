@@ -49,7 +49,7 @@ const NeuroReport = () => {
             <img src={"/neuro/Pharmacogenetics.svg"} className="xl:max-w-[550px] max-w-full rounded-3xl" />
           </div>
            <div className="order-1 lg:order-2  relative sm:hidden block">
-            <img src={"/neuro/report2-img-mob.svg"} className="xl:max-w-[570px] max-w-full rounded-3xl" />
+            <img src={"/neuro/report2-img-mob.svg"} className="w-[95vw] max-w-full rounded-3xl" />
           </div>
         </div>
 
