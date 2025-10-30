@@ -20,7 +20,7 @@ before:content-[''] before:absolute lg:before:top-[53%] sm:before:top-[50%] befo
 sm:before:bg-[url('/life/rectange-line-left.png')] before:bg-[url('/life/rectange-line-left-mob.png')] before:bg-no-repeat before:bg-center before:bg-cover lg:mb-[87px] mb-[50px] ">
                         {/* Image */}
                         <div className="order-1 lg:order-1 bg-white rounded-[30px] border-2 border-[#8080804D] shadow-[0px_2px_6px_0px_#0000002E] flex justify-center items-center py-[15px] px-[40px] relative">
-                            <img src={"/life/clarity1.svg"} className="xl:max-w-[370px] max-w-full" />
+                            <img src={"/life/clarity1.png"} className="xl:max-w-[370px] max-w-full" />
                         </div>
                         {/* Text */}
                         <div className="order-2 lg:order-2 lg:px-0 sm:pr-[80px] sm:pl-[80px] pr-[30px] pl-[50px]">
@@ -85,8 +85,8 @@ sm:before:bg-[url('/life/rectange-line-right.png')] before:bg-[url('/life/rectan
                             </p>
                         </div>
                         {/* Image */}
-                        <div className="order-1 lg:order-2 relative">
-                            <img src={"/life/clarity4.svg"} className="xl:max-w-[570px] max-w-full" />
+                        <div className="order-1 lg:order-2 bg-white rounded-[30px] border-2 border-[#8080804D] shadow-[0px_2px_6px_0px_#0000002E] flex justify-center items-center py-[15px] px-[40px] relative">
+                            <img src={"/life/clarity4.png"} className="xl:max-w-[510px]" />
                         </div>
                     </div>
 
@@ -96,7 +96,7 @@ before:content-[''] before:absolute lg:before:top-[53%] sm:before:top-[50%] befo
 sm:before:bg-[url('/life/rectange-line-left.png')] before:bg-[url('/life/rectange-line-left-mob.png')] before:bg-no-repeat before:bg-center before:bg-cover lg:mb-[87px] mb-[50px]">
                         {/* Image */}
                         <div className="order-1 lg:order-1 relative">
-                            <img src={"/life/clarity5.svg"} className="xl:max-w-[570px] max-w-full" />
+                            <img src={"/life/clarity5.png"} className="xl:max-w-[570px] max-w-full" />
                         </div>
                         {/* Text */}
                         <div className="order-2 lg:order-2 lg:px-0 sm:pr-[80px] sm:pl-[80px] pr-[30px] pl-[50px]">
