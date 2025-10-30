@@ -35,7 +35,7 @@ const FlahyClatrityPage = () => {
 
   const images = [
     "/clarity/clarity-banner-1.webp",
-    "/clarity/clarity-banner-2.png",
+    "/clarity/clarity_banner2.png",
 
   ];
 
@@ -64,17 +64,21 @@ const FlahyClatrityPage = () => {
           <div className="flex items-center lg:flex-row flex-col-reverse gap-[30px] lg:w-[59%] w-full">
             <div className="flex lg:flex-col flex-row gap-[22px]">
               {images.map((src, idx) => (
-                <Image
-                  key={idx}
-                  src={src}
-                  width={100}
-                  height={100}
-                  quality={100}
-                  alt="flahy-clarity"
-                  className="cursor-pointer rounded-full w-[87px] h-[87px] sm:w-[80px] sm:h-[80px] md:w-[100px] md:h-[100px]"
-                  onClick={() => setPopupImage(src)}
-                />
-              ))}
+                              <div
+                                key={idx}
+                                className="w-[87px] h-[87px] sm:w-[90px] sm:h-[90px] md:w-[110px] md:h-[110px] rounded-full overflow-hidden shadow-md cursor-pointer hover:scale-105 transition-transform duration-300"
+                                onClick={() => setPopupImage(src)}
+                              >
+                                <Image
+                                  src={idx === 1 ? "/life/flahy-banner2.svg" : src} // 👈 Use thumbnail only for 2nd image
+                                  alt={`flahy-life-${idx}`}
+                                  width={110}
+                                  height={110}
+                                  quality={100}
+                                  className="object-cover w-full h-full"
+                                />
+                              </div>
+                            ))}
 
               {/* Video Thumbnail */}
               <div

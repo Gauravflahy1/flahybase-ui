@@ -44,15 +44,14 @@ const FlahyLifePage = () => {
     shipping: "Free India Shipping",
     features: [
       "Get personalized insights from your unique biology to stay ahead of conditions like diabetes — so you can live stronger, longer.",
-      "Your Personal AI integrates your genomics with lifestyle and nutrition insights for enhancing wellbeing and longevity.",
+      "Your personal AI integrates your DNA with lifestyle and nutrition insights for enhancing wellbeing and longevity.",
       "Get your drug passport with drugs and dosages most likely to work for you - for effective care whenever you need it.",
     ],
   };
 
-
   const images = [
     "/life/flahy-banner1.png",
-    "/life/flahy-banner2.png",
+    "/life/flahy-banner22.png",
   ];
 
   useEffect(() => {
