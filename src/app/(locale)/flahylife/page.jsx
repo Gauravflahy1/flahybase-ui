@@ -52,7 +52,7 @@ const FlahyLifePage = () => {
 
   const images = [
     "/life/flahy-banner1.png",
-    "/life/flahy-banner2.png",
+    "/life/flahy-banner22.png",
   ];
 
   useEffect(() => {
