@@ -124,7 +124,7 @@ const LandingPage = () => {
                         <div className="text-section ">
                             <h1 className="hero-title !mt-[10px]">FlahyRecovery</h1>
                             <p className="hero-subtitle">For Precision Care in Oncology</p>
-                            <p className="mt-[26px] text-[25px] font-bold leading-[38px] text-[#111]">INR {price}</p>
+                            <p className="mt-[26px] text-[25px] text-black">INR {price}</p>
                             <div className="hero-meta">
 
                                 <div className="flex flex-wrap gap-2">
