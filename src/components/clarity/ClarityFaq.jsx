@@ -56,7 +56,7 @@ const ClarityFaq = () => {
     <div className="bg-[#fff] lg:py-[70px] py-[30px]">
       <div className="container mx-auto px-4 text-center">
         <h2 className="lg:text-[36px] text-[26px] lg:leading-[43px] leading-[30px] font-bold md:px-0 px-[57px]">
-          FAQ&apos;s
+          FAQs
         </h2>
       </div>
 

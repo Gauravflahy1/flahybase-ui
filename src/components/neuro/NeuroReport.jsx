@@ -6,7 +6,7 @@ import React, { useState } from "react";
 const NeuroReport = () => {
 
   return (
-    <div className="sm:bg-[url('/clarity/bg-report.webp')] bg-[url('/clarity/bg-report-mob.webp')]  bg-no-repeat bg-cover bg-center lg:py-[70px] py-[30px]">
+    <div className="sm:bg-[url('/clarity/bg-report.webp')] bg-[url('/clarity/bg-report-mob.png')]  bg-no-repeat bg-cover bg-center lg:py-[70px] py-[30px]">
       <div className="container mx-auto px-4 text-center">
         <h2 className="lg:text-[36px] text-[20px] lg:leading-[43px] leading-[30px] font-bold sm:px-0 px-[50px] md:mb-[48px] mb-4">
           The FlahyNeuro Report
@@ -49,7 +49,7 @@ const NeuroReport = () => {
             <img src={"/neuro/Pharmacogenetics.svg"} className="xl:max-w-[550px] max-w-full rounded-3xl" />
           </div>
            <div className="order-1 lg:order-2  relative sm:hidden block">
-            <img src={"/neuro/report2-img-mob.svg"} className="xl:max-w-[570px] max-w-full rounded-3xl" />
+            <img src={"/neuro/report2-img-mob.svg"} className="w-[95vw] max-w-full rounded-3xl" />
           </div>
         </div>
 

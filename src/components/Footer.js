@@ -11,7 +11,7 @@ export default function AppFooter() {
         <div>|</div>
         <Link href="/terms-condition">Terms and Conditions</Link>
         <div>|</div>
-        <Link href="/opportunity">Opportunity</Link>
+        <Link href="/opportunity">Opportunities</Link>
       </div>
     </div>
   );

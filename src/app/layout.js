@@ -8,7 +8,12 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import { AppContextWrapper } from "@/context";
 import { defaultLocale } from "@/utils/constants";
+import { Inter } from "next/font/google";
 
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
   variable: "--font-geist-sans",
@@ -19,6 +24,7 @@ const geistMono = localFont({
   variable: "--font-geist-mono",
   weight: "100 900",
 });
+
 
 export const metadata = {
   title: "Flahy",
@@ -47,7 +53,7 @@ export default async function RootLayout({ children, params }) {
       : userTypeCookie || null;
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className={inter.variable}>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-NTYD0H3E0C"></script>

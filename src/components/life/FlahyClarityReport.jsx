@@ -20,7 +20,7 @@ before:content-[''] before:absolute lg:before:top-[53%] sm:before:top-[50%] befo
 sm:before:bg-[url('/life/rectange-line-left.png')] before:bg-[url('/life/rectange-line-left-mob.png')] before:bg-no-repeat before:bg-center before:bg-cover lg:mb-[87px] mb-[50px] ">
                         {/* Image */}
                         <div className="order-1 lg:order-1 bg-white rounded-[30px] border-2 border-[#8080804D] shadow-[0px_2px_6px_0px_#0000002E] flex justify-center items-center py-[15px] px-[40px] relative">
-                            <img src={"/life/clarity1.svg"} className="xl:max-w-[370px] max-w-full" />
+                            <img src={"/life/clarity1.png"} className="xl:max-w-[370px] max-w-full" />
                         </div>
                         {/* Text */}
                         <div className="order-2 lg:order-2 lg:px-0 sm:pr-[80px] sm:pl-[80px] pr-[30px] pl-[50px]">
@@ -34,9 +34,9 @@ sm:before:bg-[url('/life/rectange-line-left.png')] before:bg-[url('/life/rectang
                     </div>
 
                     {/* Section 2 - Text Left, Image Right */}
-                    <div className="grid lg:grid-cols-2 grid-cols-1 relative lg:gap-[60px] sm:gap-[28px] gap-[10px] items-center 
+                    <div className="grid lg:grid-cols-2 grid-cols-1 relative lg:gap-[60px] gap-[28px] items-center 
 before:content-[''] before:absolute lg:before:top-[53%] sm:before:top-[48%]  before:top-[48%] lg:before:w-[50%] sm:before:w-[80%] before:w-[85%] before:left-[50%] before:translate-x-[-50%] before:h-full 
-sm:before:bg-[url('/life/rectange-line-right.png')] before:bg-[url('/life/rectange-line-right-mob.png')] before:bg-no-repeat before:bg-center sm:before:bg-cover before:bg-contain lg:mb-[87px] sm:mb-[50px] mb-[30px]">
+sm:before:bg-[url('/life/rectange-line-right.png')] before:bg-[url('/life/rectange-line-right-mob.png')] before:bg-no-repeat before:bg-center before:bg-cover lg:mb-[87px] mb-[50px]">
                         {/* Text */}
                         <div className="order-2 lg:order-1 lg:px-0 sm:pr-[80px] sm:pl-[80px] pr-[50px] pl-[30px]">
 
@@ -48,7 +48,7 @@ sm:before:bg-[url('/life/rectange-line-right.png')] before:bg-[url('/life/rectan
                         </div>
                         {/* Image */}
                         <div className="order-1 lg:order-2 relative">
-                            <img src={"/life/clarity2.svg"} className="xl:max-w-[570px] max-w-full" />
+                            <img src={"/life/clarity2.svg"} className="w-[550px]  max-w-full" />
                         </div>
                     </div>
 
@@ -85,8 +85,8 @@ sm:before:bg-[url('/life/rectange-line-right.png')] before:bg-[url('/life/rectan
                             </p>
                         </div>
                         {/* Image */}
-                        <div className="order-1 lg:order-2 relative">
-                            <img src={"/life/clarity4.svg"} className="xl:max-w-[570px] max-w-full" />
+                        <div className="order-1 lg:order-2 bg-white rounded-[30px] border-2 border-[#8080804D] shadow-[0px_2px_6px_0px_#0000002E] flex justify-center items-center py-[15px] px-[40px] relative">
+                            <img src={"/life/clarity4.png"} className="xl:max-w-[510px]" />
                         </div>
                     </div>
 
@@ -96,10 +96,10 @@ before:content-[''] before:absolute lg:before:top-[53%] sm:before:top-[50%] befo
 sm:before:bg-[url('/life/rectange-line-left.png')] before:bg-[url('/life/rectange-line-left-mob.png')] before:bg-no-repeat before:bg-center before:bg-cover lg:mb-[87px] mb-[50px]">
                         {/* Image */}
                         <div className="order-1 lg:order-1 relative">
-                            <img src={"/life/clarity5.svg"} className="xl:max-w-[570px] max-w-full" />
+                            <img src={"/life/clarity5.png"} className="xl:max-w-[570px] max-w-full" />
                         </div>
                         {/* Text */}
-                        <div className="order-2 lg:order-2 lg:px-0 sm:pr-[80px] sm:pl-[80px] pr-[50px] pl-[30px]">
+                        <div className="order-2 lg:order-2 lg:px-0 sm:pr-[80px] sm:pl-[80px] pr-[30px] pl-[50px]">
 
                             <h2 className="md:text-[25px] text-[15px] font-bold leading-[120%] text-black mb-[10px]">Section 2B: Focus Area Wise Breakdown</h2>
 

@@ -6,7 +6,7 @@ import React, { useState } from "react";
 const ClarityReport = () => {
 
   return (
-    <div className="sm:bg-[url('/clarity/bg-report.webp')] bg-[url('/clarity/bg-report-mob.webp')]  bg-no-repeat bg-cover bg-center lg:py-[70px] py-[30px]">
+    <div className="sm:bg-[url('/clarity/bg-report.webp')] bg-[url('/clarity/bg-report-mob.png')]  bg-no-repeat bg-cover bg-center lg:py-[70px] py-[30px]">
       <div className="container mx-auto px-4 text-center">
         <h2 className="lg:text-[36px] text-[20px] lg:leading-[43px] leading-[30px] font-bold sm:px-0 px-[20px] md:mb-[48px] mb-4">
           The FlahyClarity Report

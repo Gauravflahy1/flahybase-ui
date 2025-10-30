@@ -44,6 +44,7 @@ const GeneticsAi = () => {
             <video
               ref={videoRef}
               src="/clarity/Post_compressed.mp4"
+               poster="/videos/clip-poster2.jpg"
               className="block lg:w-full w-[90%] rounded-[25px] object-cover shadow-none"
             />
 
