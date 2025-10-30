@@ -86,6 +86,7 @@ const FlahyClatrityPage = () => {
                   muted
                   loop
                   playsInline
+                  poster="/videos/clip-poster2.jpg"
                   className="object-cover w-full h-full rounded-full"
                 />
                 <div className="absolute inset-0 bg-black/40 flex items-center justify-center">

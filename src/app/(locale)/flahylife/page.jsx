@@ -25,7 +25,7 @@ const FlahyLifePage = () => {
   const [showModal, setShowModal] = useState(false);
   const [popupImage, setPopupImage] = useState(null);
   useEffect(() => {
-    
+
     document.body.style.background = "#fff";
     document.body.style.backgroundColor = "#fff";
     return () => {
@@ -52,7 +52,7 @@ const FlahyLifePage = () => {
 
   const images = [
     "/life/flahy-banner1.png",
-    "/life/flahy-banner2.svg",
+    "/life/flahy-banner2.png",
   ];
 
   useEffect(() => {
@@ -83,15 +83,14 @@ const FlahyLifePage = () => {
             {/* Thumbnails */}
             <div className="order-2 lg:order-1 flex lg:flex-col flex-row items-center justify-center gap-4 mt-6 lg:mt-0">
 
-              {/* Two Image Thumbnails */}
               {images.map((src, idx) => (
                 <div
                   key={idx}
-                  className=" w-[87px] h-[87px] sm:w-[90px] sm:h-[90px] md:w-[110px] md:h-[110px] rounded-full overflow-hidden shadow-md cursor-pointer hover:scale-105 transition-transform duration-300"
+                  className="w-[87px] h-[87px] sm:w-[90px] sm:h-[90px] md:w-[110px] md:h-[110px] rounded-full overflow-hidden shadow-md cursor-pointer hover:scale-105 transition-transform duration-300"
                   onClick={() => setPopupImage(src)}
                 >
                   <Image
-                    src={src}
+                    src={idx === 1 ? "/life/flahy-banner2.svg" : src} // 👈 Use thumbnail only for 2nd image
                     alt={`flahy-life-${idx}`}
                     width={110}
                     height={110}
@@ -111,6 +110,7 @@ const FlahyLifePage = () => {
                   muted
                   loop
                   playsInline
+                  poster="/videos/clip-poster2.jpg"
                   className="object-cover w-full h-full rounded-full"
                 />
                 <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
