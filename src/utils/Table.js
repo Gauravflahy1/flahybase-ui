@@ -9,7 +9,7 @@ import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 export default function TableComponent({
   columns,
   data = [], //for default empty data
-  searchTerm,
+  searchTerm = "",
   pageSize = 5, // Default page size
   showPagination = true, // Prop to conditionally show pagination
   onPageSizeChange, // Handler to notify parent of page size change

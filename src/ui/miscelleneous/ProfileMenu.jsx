@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import React, { useState, useRef, useEffect } from "react";
 import { toast } from "react-toastify";
 import Modal from "../modals/Modal";
-import TermsAndConditions from "@/app/[locale]/(terms-condition-privacy-policy)/terms-condition/page";
+import TermsAndConditions from "@/app/(locale)/(terms-condition-privacy-policy)/terms-condition/page";
 
 export default function ProfileMenu({ onLogout, onAccountSettings }) {
   const isLoggedInUser = getCookieInClient(localstorageKeys.token);
@@ -20,7 +20,7 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
   const menuRef = useRef(null);
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
-  const [userData, setUserData] = useState({first_name:'?'});
+  const [userData, setUserData] = useState({ first_name: '?' });
   const [isTermsCondition, setIsTermsCondition] = useState(false);
 
   const toggleMenu = () => setIsOpen((prev) => !prev);
@@ -41,7 +41,6 @@ export default function ProfileMenu({ onLogout, onAccountSettings }) {
 
   const handleLogin = () => router.push(`${patientRoutes.login}`);
   const fetchUserDetails = async () => {
-
     try {
       const data = await fetchWrapper(adminApiRoutes.userProfile);
       if (data.status == 412) {

@@ -4,20 +4,10 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-html{
+html {
   background-color: #edeef1;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
 body {
   color: #000000;
   background-color: #edeef1;
@@ -32,6 +22,12 @@ video {
   width: 100%;
   height: auto;
 }
+
+.ant-select-show-search .ant-select-selector input {
+  border: none !important;
+  box-shadow: none !important;
+}
+
 
 .display-style {
   color: #1b2c3f;
@@ -222,9 +218,11 @@ nav .menuItem {
   margin-top: 13px;
   left: 12px;
 }
-.report-table{
+
+.report-table {
   left: 0 !important;
 }
+
 .menuItem.active-tab span {
   color: #3b8c27;
 }
@@ -253,6 +251,102 @@ nav {
   height: 19px !important;
 }
 
+.content-gradient {
+  background: linear-gradient(138.2deg, rgba(255, 246, 202, 0.7) 3.43%, rgba(238, 232, 189, 0.7) 48.88%, rgba(97, 188, 183, 0.56) 88.89%),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4));
+}
+
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+.summary-section .ant-card-head {
+  padding: 0;
+}
+
+.summary-section .ant-card-body {
+  padding: 32px 0;
+}
+
+.summary-section .ant-card-head {
+  border-color: #ACACAC !important;
+}
+
+.order-account-form .ant-input-affix-wrapper,
+.order-account-form input,
+.order-account-form .ant-select-selector,
+.order-account-form .ant-picker {
+  height: 46px !important;
+  border: 1.5px solid #ACACAC !important;
+  border-radius: 4px !important;
+}
+
+.order-account-form .ant-picker input {
+  border: none !important;
+}
+
+.order-account-form label {
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 500;
+  margin-bottom: 14px !important;
+}
+
+.order-account-form input::placeholder,
+.order-account-form select::placeholder {
+  color: #ACACAC !important;
+}
+
+.order-account-form .ant-col {
+  margin-top: 21px !important;
+}
+
+.card-form-clarity .new-conatiner-form-layout {
+  max-width: 1355px !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+.custom-font {
+  font-family: "NeueMontrealRegular";
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+
 @media (max-width: 1023px) {
   ::-webkit-scrollbar {
     width: 4px;
@@ -280,6 +374,7 @@ nav {
     right: -31px;
   }
 }
+
 @media (max-width: 768px) {
   body {
     background-color: #edeef1;
@@ -295,6 +390,26 @@ nav {
 
   .grid-type-box .three-dots-image {
     height: 14px !important;
+  }
+
+  .condition-icon svg {
+    width: 70px;
+    height: 70px;
+  }
+
+  .genetics-content {
+    border-top: 0;
+  }
+
+  .summary-section .ant-card-head {
+    border-color: #E5E2D1 !important;
+  }
+
+  .order-account-form label {
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 500;
+    margin-bottom: 4px !important;
   }
 }
 
@@ -314,4 +429,150 @@ nav {
   .dashboard-menu-mob button {
     width: 35px;
   }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+
+
+
+.custom-select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.custom-ant-select .ant-select-selector {
+  display: flex !important;
+  align-items: center !important;
+  height: 46px !important;
+  border-radius: 6px !important;
+  border: 1.5px solid #ACACAC !important;
+  background-color: #fff !important;
+  padding-right: 36px !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  box-shadow: none !important;
+}
+
+/* Hide AntD default dropdown arrow */
+.custom-ant-select .ant-select-arrow {
+  display: none !important;
+}
+
+/* Custom icon positioning */
+.custom-dropdown-icon {
+  position: absolute;
+  right: 12px;
+  top: 70%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: #999;
+  pointer-events: none;
+}
+
+/* Center the search input vertically */
+  .custom-ant-select .ant-select-selection-search-input {
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    height: auto !important;
+    line-height: normal !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    width: 100% !important;
+  }
+
+/* iPhone Safari fix: vertically center input */
+@supports (-webkit-touch-callout: none) {
+  .custom-ant-select .ant-select-selector {
+    min-height: 46px !important; /* make same as desktop */
+    line-height: 46px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+
+}
+
+.homepage-box1{
+  border: 1px solid;
+  border-image-source: linear-gradient(180deg, rgba(153, 153, 153, 0) 0%, #FFFFFF 100%);
+  background: #FFFFFF33;
+  backdrop-filter: blur(10px)
+  
+
+}
+
+.drug-section-bg{
+  background: linear-gradient(159.14deg, rgba(255, 246, 202, 0.5) -56.61%, rgba(238, 232, 189, 0.5) 14.99%, rgba(97, 188, 183, 0.4) 90.89%),
+linear-gradient(0deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4));
+
 }

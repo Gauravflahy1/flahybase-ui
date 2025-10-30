@@ -21,6 +21,7 @@ export const adminRoutes = {
   patients: "/admin/patients",
   uploadReport: "/api/admin/upload-report-file",
   accountSetting: "/account-settings",
+  orders:"/admin/orders",
 };
 
 export const labRoutes = {
@@ -37,4 +38,18 @@ export const publicRoutes = {
   privacy: "/privacy-policy",
   wavier: "/waiver",
   sitemap: "/sitemap",
+  flahylife: "/flahylife",
+  flahyclarity: "/flahyclarity",
+  flahyneuro: "/flahyneuro",
+  oncology: "/oncology",
+  therapeutics: '/base',
+  contactus: "/contactus",
 };
+
+export const paymentRoutes ={
+  verifyPayment: "/verify-payment",
+  createOrder : "/create-order"
+}
+
+
+export const currentYear = new Date().getFullYear();

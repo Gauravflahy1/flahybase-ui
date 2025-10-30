@@ -1,7 +1,7 @@
 {
   "landingPage": {
     "header": {
-      "logoAlt": "FlahyRecovery™"
+      "logoAlt": "Flahy"
     },
     "content": {
       "heading": "FlahyRecovery™",
@@ -23,7 +23,7 @@
     "tabs": {
       "overview": "Overview",
       "clinicalUtility": "Clinical Utility",
-      "exploreReport": "Explore the Report",
+      "exploreReport": "Report Summary",
       "faq": "FAQ",
       "filterTopic": "Filter by topic",
       "orderTheTest": "Order the Test"
@@ -140,7 +140,7 @@
         "heading3": "How is FlahyRecovery™ different from a DNA sequencing based test?",
         "content3": "FlahyRecovery™ utilizes targeted RNA sequencing versus DNA sequencing which looks at the DNA. As RNA is the instruction set for gene expression, focusing on it gives a clear picture of the Tumour microenvironment from an immunological standpoint.",
         "heading4": "What is the turnaround time?",
-        "content4": "The turnaround time is 2-3 weeks and will be 2 weeks for most cases. We are working to reduce this to 1 week.",
+        "content4": "The turnaround time is 3-4 weeks . We are working to reduce this to 2 weeks.",
         "heading5": "When is the ideal time to order the FlahyRecovery™ test?",
         "content5": "The ideal time is right after a cancer diagnosis, or right after the surgical removal of the Tumour tissue."
       },
@@ -163,7 +163,7 @@
       }
     },
     "exploreReport": {
-      "heading": "The FlahyRecovery™ Report And It's Sections"
+      "heading": "Example Summary Pages of the FlahyRecovery™ Report"
     },
     "videoSteps": {
       "title": "The FlahyRecovery™ Process Step By Step",
@@ -257,7 +257,7 @@
       },
       "privacyPolicyDescription": "Flahy would like to send you information about our products and services. You may unsubscribe from these communications at any time. By submitting your information you are agreeing to Flahy’s",
       "and": "and",
-      "terms": "terms",
+      "terms": "terms of use",
       "privacyPolicy": "privacy policy"
     },
     "footer": {
@@ -934,8 +934,8 @@
     "continue": "Continue",
     "reportId": "Report ID",
     "phoneNumber": "Phone Number",
-    "enterReportId": "Enter Report ID / Phone Number",
-    "reportIdRequired": "Report ID or Phone Number is required",
+    "enterReportId": "Phone Number",
+    "reportIdRequired": "Phone Number is required",
     "enterOtp": "Enter OTP",
     "requiredOtp": "OTP is required",
     "validOtp": "OTP must be a 6-digit number",
