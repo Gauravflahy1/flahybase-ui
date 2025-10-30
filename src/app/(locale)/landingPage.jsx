@@ -170,7 +170,7 @@ const LandingPage = () => {
                                 </button>
                             </div>
                         </div>
-                        <div className='z-10 relative'>
+                        <div className='z-10 relative product'>
                             {/* RIGHT: Circular image + arc + product pack */}
                             <img src="/herowomen.png" alt="" className='img' />
                         </div>

@@ -22,7 +22,7 @@ const categories = [
     ],
   },
   {
-    title: "Cardiovascular Health",
+    title: "Cardiac Health",
     groups: [
       {
         drugs: [
