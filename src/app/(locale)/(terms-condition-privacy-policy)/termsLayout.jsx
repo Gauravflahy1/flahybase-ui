@@ -40,7 +40,7 @@ const TermsLayout = ({ children }) => {
                         </div>
                     </Link>
 
-                    <ProfileMenuLandingPage onLogout={handleLogout} />
+                    {/* <ProfileMenuLandingPage onLogout={handleLogout} /> */}
                 </div>
             </header>}
 
