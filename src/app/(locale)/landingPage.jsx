@@ -110,7 +110,7 @@ const LandingPage = () => {
                         </svg>
                         <p className='hidden lg:block'><b>FLAHY</b></p>
                     </Link>
-                    <ProfileMenuLandingPage onLogout={handleLogout} />
+                    {/* <ProfileMenuLandingPage onLogout={handleLogout} /> */}
                 </div>
             </header>
 
