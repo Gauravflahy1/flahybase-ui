@@ -40,7 +40,7 @@ const FlahyLifePage = () => {
     id: 1,
     title: "FlahyLife",
     subtitle: "Health Decisions, Made Precise ",
-    priceINR: "15,500 (Incl. of taxes)",
+    priceINR: "13,135 (Incl. of taxes)",
     shipping: "Free India Shipping",
     features: [
       "Get personalized insights from your unique biology to stay ahead of conditions like diabetes — so you can live stronger, longer.",
