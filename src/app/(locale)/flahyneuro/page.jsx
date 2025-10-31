@@ -31,7 +31,7 @@ const FlahyNeuroPage = () => {
         priceINR: "16,000 (Incl. of taxes)",
         shipping: "Free India Shipping",
         features: [
-            "FlahyNeuro’s pharmacogenetic assessment enables quick identification of the optimal treatment in conditions across Migraine, Epilepsy, Acute Pain, Neurodegeneration, Neurodevelopment , and more.",
+            "FlahyNeuro’s pharmacogenetic assessment enables quick identification of the optimal treatment in conditions across Migraine, Epilepsy, Acute Pain, Neurodegeneration, Neurodevelopment, and more.",
             "Additional emerging biomarker assessments further help with care personalization, nutrition, and lifestyle changes."
         ],
     }

@@ -42,7 +42,7 @@ export const publicRoutes = {
   flahyclarity: "/flahyclarity",
   flahyneuro: "/flahyneuro",
   oncology: "/oncology",
-  therapeutics: '/base',
+  therapeutics: '/therapeutics',
   contactus: "/contactus",
 };
 

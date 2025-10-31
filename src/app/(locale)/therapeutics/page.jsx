@@ -28,9 +28,9 @@ const Base = () => {
                     <div className="absolute bg-transparent bottom-0 sm:top-0 sm:right-0 h-fit sm:h-full text-white flex justify-center items-center w-full sm:max-w-[30%]">
                         <div className="text-sm sm:text-xl bg-gray-300/5 h-fit sm:h-full backdrop-blur-sm p-5 px-7 shadow-3xl top-0 right-0 justify-center items-center text-black flex flex-col z-10 border-2 border-[#ffffff05] self-center bg-white/10 shadow-3xlbg-white/10">
                             <p className="mb-4">
-                               Flahy is continuously refining and expanding FlahyBase, a digital biology platform that processes large-scale-omics and medical imaging data of individuals and populations in an interconnected manner to generate target insights for novel therapeutics.</p>
+                               Flahy is continuously refining and expanding FlahyBase — a digital biology platform designed to process large-scale omics and medical imaging data from individuals and populations in an integrated manner, for target discovery and precision medicine insights for novel therapeutics.</p>
                             <p>
-                                Flahy is interested in collaborations that leverage FlahyBase. For further discussion, please email <a href="mailto:contact@flahyhealth.com" className="text-white-600 font-bold">{email}</a> with the subject “Collaboration”.
+                               Flahy is open to collaborations that can leverage FlahyBase. To discuss potential partnerships, please email <a href="mailto:contact@flahyhealth.com" className="text-white-600 font-bold">{email}</a> .
                             </p>
                         </div>
                     </div>

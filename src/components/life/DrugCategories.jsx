@@ -5,7 +5,7 @@ const categories = [
   {
     title: "Pain",
     groups: [
-      { drugs: ["Ibuprofen", "Tramadol", "Meloxicam", "Celecoxib"] },
+      { drugs: ["Ibuprofen", "Tramadol","Methoxyflurane",  "Celecoxib"] },
     ],
   },
   {
@@ -16,7 +16,7 @@ const categories = [
           "Flurbiprofen",
           "Lornoxicam",
           "Piroxicam",
-          "Methoxyflurane",
+          "Meloxicam",
         ],
       },
     ],
