@@ -36,7 +36,11 @@ const IntendedNeuro = () => {
               key={index}
               className="bg-white rounded-[10px] text-center border-[0.5px] md:py-[24px] py-4 md:px-[30px] border-[#80808080] sm:mt-[70px] mt-[60px]"
             >
-              <div className="flex justify-center items-center sm:w-[152px] sm:h-[152px] w-[107px] h-[107px] rounded-full bg-[#FFFADE] mx-auto md:mt-[-100px] mt-[-70px] shadow-[0px_4px_10px_0px_#00000014] condition-icon">{item.icon}</div>
+              <div className="flex justify-center items-center sm:w-[152px] sm:h-[152px] w-[107px] h-[107px] rounded-full bg-[#FFFADE] mx-auto md:mt-[-100px] mt-[-70px] shadow-[0px_4px_10px_0px_#00000014] condition-icon">
+                <div className={index === 2 ? "-translate-y-2 md:-translate-y-3" : ""}>
+                  {item.icon}
+                </div>
+              </div>
               <h3 className="font-semibold md:text-lg text-[15px] md:mb-[10px] mb-1 md:mt-[16px] mt-[10px] px-[7px]">{item.title}</h3>
               <p className="md:text-base text-[13px] md:leading-[19px] leading-[15px] text-[#393939] md:px-[24px] px-3">{item.description}</p>
             </div>
