@@ -106,7 +106,7 @@ const FlahyLifePage = () => {
                 onClick={() => setPopupImage("video")}
               >
                 <video
-                  src="/videos/Post1_compressed.mp4"
+                  src="/life/life_video_optimized1.mp4"
                   muted
                   loop
                   playsInline
