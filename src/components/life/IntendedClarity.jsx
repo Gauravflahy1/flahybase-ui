@@ -16,7 +16,7 @@ const conditions = [
     icon: <MedicationEffect />,
   },
   {
-    title: " Your current medication is causing side effect.  ",
+    title: " Your current medication is causing side effects.  ",
     icon: <MedicationSideEffectIcon />,
   }
 ];
