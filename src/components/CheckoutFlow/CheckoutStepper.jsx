@@ -42,7 +42,7 @@ const addressValidation = Yup.object({
 
 // Steps
 const steps = [
-  { title: <>Create<br />Account</>, component: AccountDetails, validation: accountValidation, heading: "Create Account" },
+  { title: <>Personal<br />Details</>, component: AccountDetails, validation: accountValidation, heading: "Create Account / Add Details for Existing Account" },
   { title: <>Delivery<br />Address</>, component: DeliveryAddress, validation: addressValidation, heading: "Delivery Address" },
   { title: <>Shipping<br />Method</>, component: ShippingMethod, heading: "Shipping Method" },
 ];
