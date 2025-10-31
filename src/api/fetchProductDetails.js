@@ -95,6 +95,22 @@ export const initiateRazorpayPayment = async (
 
         },
       },
+      config: {
+        display: {
+          blocks: {
+            banks: {
+              name: "Netbanking",
+              instruments: [
+                { method: "netbanking" },
+              ],
+            },
+          },
+          sequence: ["block.highlighted", "upi", "netbanking", "card", "emi", "wallet", "paylater"], 
+          preferences: {
+            show_default_blocks: false,
+          },
+        },
+      },
     };
 
     const rzp = new window.Razorpay(options);
