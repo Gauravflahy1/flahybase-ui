@@ -50,7 +50,10 @@ const LandingPage = () => {
     const t = useTranslations("landingPage");
     const currentYear = new Date().getFullYear();
     const tabsRef = useRef(null);
-    const price = details ? ((details?.product_amount / 100)).toFixed(2) : 0;
+    const price = details 
+  ? (details.product_amount / 100).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })
+  : 0;
+
 
     const paymentIcons = [
         { id: 1, src: "/clarity/visa-logo.png", alt: "Visa" },
