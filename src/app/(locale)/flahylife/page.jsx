@@ -45,7 +45,7 @@ const FlahyLifePage = () => {
     features: [
       "Decode your DNA for wellness — Get personalized insights on nutrition, vitamins, and lifestyle choices tailored to your unique biology for optimal health.",
       "Flahy’s AI assess your body’s susceptibilities to prevalent conditions for ranking health priorities and delivering connected health suggestions for 360° wellness.",
-      "Know about 45+ drugs and optimal dosages most likely to work for you, spanning pain, inflammation, cardiac, respiratory, digestive, and stress/anxiety health.",
+      "Know about 45+ drugs and optimal dosages most likely to work for you, spanning pain, inflammation, cardiac, respiratory, digestive health, and stress/anxiety.",
     ],
   };
 
