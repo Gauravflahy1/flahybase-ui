@@ -43,9 +43,9 @@ const FlahyLifePage = () => {
     priceINR: "13,135 (Incl. of taxes)",
     shipping: "Free India Shipping",
     features: [
-      "Get personalized insights from your unique biology to stay ahead of conditions like diabetes — so you can live stronger, longer.",
-      "Your Personal AI integrates your DNA with lifestyle and nutrition insights for enhancing wellbeing and longevity.",
-      "Get your drug passport with drugs and dosages most likely to work for you - for effective care whenever you need it.",
+      "Decode your DNA for wellness — Get personalized insights on nutrition, vitamins, and lifestyle choices tailored to your unique biology for optimal health.",
+      "Flahy’s AI assess your body’s susceptibilities to prevalent conditions for ranking health priorities and delivering connected health suggestions for 360° wellness.",
+      "Know about 45+ drugs and optimal dosages most likely to work for you, spanning pain, inflammation, cardiac, respiratory, digestive, and stress/anxiety health.",
     ],
   };
 
