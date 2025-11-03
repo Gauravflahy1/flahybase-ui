@@ -7,11 +7,11 @@ import Digitize from "/public/life/0003.gif";
 import Personalized from "/public/life/0005_optimized.gif";
 
 const steps = [
-  { id: 1, text: "Receive & Use Your Kit", desc: "Your non-invasive at-home sample collection kit arrives with clear instructions.", img: RecieveKit, duration: 8000 }, // duration in ms
-  { id: 2, text: "Schedule Pickup", desc: "Log in to your Flahy account to schedule pick-up at a convenient time.", img: Schedule, duration: 8000 },
-  { id: 3, text: "Your Biology Is Digitized", desc: "We digitize your genetic code so our software can process it.", img: Digitize, duration: 10000 },
-  { id: 4, text: "Your Biology Is Analyzed", desc: "Our software analyzes your genetic code and generates a personalized report.", img: "/videos/flahy-step3.mp4" }, // video, no duration needed
-  { id: 5, text: "Get Your Report & Personalized AI", desc: "You are notified when your report and AI are ready for you in your Flahy account.", img: Personalized, duration: 10000 },
+    { id: 1, text: "Receive & Use Your Kit", desc: "Your non-invasive at-home sample collection kit arrives with clear instructions.", img: RecieveKit, duration: 8000 }, // duration in ms
+    { id: 2, text: "Schedule Pickup", desc: "Log in to your Flahy account to schedule pick-up at a convenient time.", img: Schedule, duration: 8000 },
+    { id: 3, text: "Your Biology Is Digitized", desc: "We digitize your genetic code so our software can process it.", img: Digitize, duration: 10000 },
+    { id: 4, text: "Your Biology Is Analyzed", desc: "Our software analyzes your genetic code and generates a personalized report.", img: "/videos/flahy-step3.mp4" }, // video, no duration needed
+    { id: 5, text: "Get Your Report & Personalized AI", desc: "You are notified when your report and AI are ready for you in your Flahy account.", img: Personalized, duration: 10000 },
 ];
 
 const ClarityTestProcessMobile = () => {
@@ -20,18 +20,34 @@ const ClarityTestProcessMobile = () => {
 
     useEffect(() => {
         if (activeStep === 4 && videoRef.current) {
+            const video = videoRef.current;
+
             const handleEnded = () => {
                 if (activeStep < steps.length) {
                     setActiveStep(activeStep + 1);
                 }
             };
-            videoRef.current.addEventListener("ended", handleEnded);
+
+            video.addEventListener("ended", handleEnded);
+
+            // Fallback: if video doesn't end, move on after 10 seconds
+            const fallbackTimer = setTimeout(() => {
+                if (activeStep === 4) setActiveStep(5);
+            }, 10000);
+
+            // Make sure it plays
+            video.play().catch(() => {
+                // autoplay may be blocked; fallback to next step
+                setTimeout(() => setActiveStep(5), 10000);
+            });
 
             return () => {
-                videoRef.current?.removeEventListener("ended", handleEnded);
+                video.removeEventListener("ended", handleEnded);
+                clearTimeout(fallbackTimer);
             };
         }
     }, [activeStep]);
+
 
     useEffect(() => {
         // Auto switch GIFs (step 1,2,3,5) after 4 seconds
@@ -84,10 +100,15 @@ const ClarityTestProcessMobile = () => {
                                         <video
                                             ref={videoRef}
                                             src={"/videos/flahy-step3.mp4"}
-                                            controls={false}
+                                            muted
+                                            playsInline
+                                            webkit-playsinline="true"
                                             autoPlay
-                                            className="w-full rounded-lg"
+                                            controls={false}
+                                            className="w-full h-auto rounded-lg object-contain"
+                                            preload="auto"
                                         />
+
                                     ) : (
                                         <Image
                                             src={
