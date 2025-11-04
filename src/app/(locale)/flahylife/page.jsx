@@ -43,8 +43,8 @@ const FlahyLifePage = () => {
     priceINR: "13,135 (Incl. of taxes)",
     shipping: "Free India Shipping",
     features: [
-      "Decode your DNA for wellness — Get personalized insights on nutrition, vitamins, and lifestyle choices tailored to your unique biology for optimal health.",
-      "Flahy’s AI assess your body’s susceptibilities to prevalent conditions for ranking health priorities and delivering connected health suggestions for 360° wellness.",
+      "Get personalized insights on nutrients, vitamins, and exercise choices tailored to your unique biology for optimal health.",
+      "Smart Susceptibility Analysis - Flahy’s AI assess your body’s unique susceptibilities to prevalent conditions for ranking health priorities and delivering connected health suggestions for 360° wellness.",
       "Know about 45+ drugs and optimal dosages most likely to work for you, spanning pain, inflammation, cardiac, respiratory, digestive health, and stress/anxiety.",
     ],
   };
