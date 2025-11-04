@@ -106,7 +106,7 @@ const FlahyLifePage = () => {
                 onClick={() => setPopupImage("video")}
               >
                 <video
-                  src="/life/life_video_optimized1.mp4"
+                  src="/life/flahy_life_compressed.mp4"
                   muted
                   loop
                   playsInline
@@ -197,7 +197,7 @@ const FlahyLifePage = () => {
           <div className="relative" onClick={(e) => e.stopPropagation()}>
             {popupImage === "video" ? (
               <video
-                src="/life/life_video_optimized1.mp4"
+                src="/life/flahy_life_compressed.mp4"
                 autoPlay
                 controls
                 className="rounded-2xl w-[50vw] max-w-[300px] shadow-2xl"
