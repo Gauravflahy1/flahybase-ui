@@ -8,6 +8,7 @@ export const patientRoutes = {
   myAccount: "/user/my-account",
   myData: "/user/my-data",
   flayhReports: "/user/flahy-reports",
+  allProducts:"/allproduct",
 };
 
 export const adminRoutes = {
