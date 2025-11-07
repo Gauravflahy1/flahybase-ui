@@ -19,7 +19,7 @@ const ContactUs = () => (
         United States - 548 Market St #32531, San Francisco, California, 94104
       </p>
       <p className="font-proxima-nova text-2xl font-normal mt-10 mx-20 text-center">
-        India - 4th Floor WL2, Godrej
+        India - 4th Floor W4G, Godrej
         Eternia, Wing A, Plot no. 70, Industrial Area Phase 1, Chandigarh, 160002
       </p>
     </div>
