@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from "react";
+import React, { useEffect, useState } from "react";
 import InputField from "@/ui/form/InputField";
 import SecondaryButton from "@/ui/buttons/SecondaryButton";
 import Select from "@/ui/form/Select";
@@ -46,6 +46,8 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
           fetchWrapper(adminApiRoutes.getCancerType),
           fetchWrapper("/products"),
         ]);
+
+        console.log('cancerData', cancerData)
         setCancerTypes(cancerData?.data || []);
         setProducts(productData || []);
       } catch (error) {
@@ -55,23 +57,7 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
     fetchData();
   }, []);
 
-  // Base schema generator
-  const getValidationSchema = (isFlahyRecovery) =>
-    Yup.object({
-      first_name: Yup.string()
-        .max(50)
-        .matches(noSpacesRegex, `${uploadT("validation.invalid.firstName")}`)
-        .required(`${uploadT("validation.firstName")}`),
-      cancer_id: isFlahyRecovery
-        ? Yup.string().required(`${uploadT("validation.cancerId")}`)
-        : Yup.string().notRequired(),
-      product_name: Yup.string().required("Product is required"),
-      contact: Yup.string()
-        .matches(/^\d{10}$/, `${uploadT("validation.contact.valid")}`)
-        .required(`${uploadT("validation.contact.valid")}`),
-    });
-
-  // Formik initialization
+  // Formik initialization with dynamic Yup.lazy validation
   const formik = useFormik({
     initialValues: {
       lab_sample_id: "",
@@ -87,7 +73,25 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
       date_of_birth: "",
       note: "",
     },
-    validationSchema: getValidationSchema(false),
+    validationSchema: Yup.lazy((values) => {
+      const isFlahyRecovery = values.product_name === "flahyrecovery";
+      return Yup.object({
+        first_name: Yup.string()
+          .max(50)
+          .matches(noSpacesRegex, `${uploadT("validation.invalid.firstName")}`)
+          .required(`${uploadT("validation.firstName")}`),
+
+        cancer_id: isFlahyRecovery
+          ? Yup.string().required(`${uploadT("validation.cancerId")}`)
+          : Yup.string().notRequired(),
+
+        product_name: Yup.string().required("Product is required"),
+
+        contact: Yup.string()
+          .matches(/^\d{10}$/, `${uploadT("validation.contact.valid")}`)
+          .required(`${uploadT("validation.contact.valid")}`),
+      });
+    }),
     validateOnChange: true,
     onSubmit: async (values) => {
       try {
@@ -117,14 +121,6 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
       }
     },
   });
-
-  // Dynamically update validation schema when product changes
-  useEffect(() => {
-    const isFlahyRecovery = formik.values.product_name === "flahyrecovery";
-    const dynamicSchema = getValidationSchema(isFlahyRecovery);
-    formik.validateForm(dynamicSchema);
-    // re-run validation automatically
-  }, [formik.values.product_name]);
 
   const handleLookup = async () => {
     try {
@@ -267,7 +263,6 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
               />
             )}
 
-            {/* Other Inputs */}
             <InputField
               name="first_name"
               placeholder={t("firstName")}
