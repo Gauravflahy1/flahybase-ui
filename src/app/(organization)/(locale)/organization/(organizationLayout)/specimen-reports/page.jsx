@@ -80,7 +80,7 @@ export default function PatientsPage() {
 
         },
         {
-            Header: t("specimenID"), accessor: "specimen_id",
+            Header: "Order ID", accessor: "order_id",
             Cell: ({ value }) => value || "--",
         },
         {
