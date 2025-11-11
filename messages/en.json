@@ -261,7 +261,7 @@
       "privacyPolicy": "privacy policy"
     },
     "footer": {
-      "description": "Want to know more or get the FlahyRecovery™ test done? Please enter your email and our team will get in touch with details and updates.",
+      "description": "Want to know more or get the Flahy test done? Please enter your email and our team will get in touch with details and updates.",
       "emailPlaceholder": "Enter Your Email",
       "submitButton": {
         "default": "Submit",
@@ -574,7 +574,7 @@
     "proceed": "Proceed"
   },
   "Header": {
-    "orderText": "FlahyRecovery™ Order",
+    "orderText": "Flahy Order",
     "reportText": "Upload Report",
     "createFlahyAccount": "Create Flahy Account",
     "createAccount": "Create  Account",
@@ -629,7 +629,7 @@
   },
   "AdminDashboard": {
     "patientsTitle": "FR Users",
-    "reportsTitle": "FlahyRecovery™ Reports",
+    "reportsTitle": "Flahy Reports",
     "partnersTitle": "Commercial Partners",
     "specimenTodayTitle": "Order Generated Today",
     "specimensTableheading": "Latest Specimens",
@@ -1000,7 +1000,7 @@
     "LAB_DASHBOARD": {
       "dashboard": "Dashboard",
       "orderAddedToday": "Order Added Today",
-      "flahyRecoveryReports": "FlahyRecovery™ Reports",
+      "flahyRecoveryReports": "Flahy Reports",
       "patients": "FR Users",
       "latestReadyReports": "Latest Ready Reports",
       "pendingReports": "Pending Reports",
@@ -1042,7 +1042,7 @@
       "action": "Action"
     },
     "ADD_FLAHY_RECOVERY_ORDER": {
-      "heading": "Add FlahyRecovery™ Order",
+      "heading": "Add Flahy Order",
       "patientPhoneOrFlahyID": "FR User Phone Number/Flahy ID",
       "patientPhoneOrFlahyIDPlaceholder": "Enter FR User Phone No./Flahy ID to Search",
       "lookUp": "Look up",
@@ -1058,8 +1058,8 @@
       "description": "Description",
       "save": "Save",
       "createNewOne": "Create a new one",
-      "subHeading": "Lookup an existing patient via Phone number/Flahy ID or create a new by filling in the details",
-      "flahyAddedSuccess": "FlahyRecovery™ order added successfully",
+      "subHeading": "Lookup an existing user via Phone number/Flahy ID or create a new by filling in the details",
+      "flahyAddedSuccess": "Flahy order added successfully",
       "flahyUserFetchSuccess": "Flahy User details fetched successfully",
       "flahyIDError": "Flahy ID is required for lookup."
     }

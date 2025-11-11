@@ -46,8 +46,6 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
           fetchWrapper(adminApiRoutes.getCancerType),
           fetchWrapper("/products"),
         ]);
-
-        console.log('cancerData', cancerData)
         setCancerTypes(cancerData?.data || []);
         setProducts(productData || []);
       } catch (error) {
@@ -240,7 +238,6 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
               type="text"
               error={formik.errors.order_id}
               touched={formik.touched.order_id}
-              disabled={lookupFields}
               value={formik.values.order_id}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
