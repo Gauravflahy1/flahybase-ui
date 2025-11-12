@@ -43,9 +43,9 @@ const FlahyLifePage = () => {
     priceINR: "13,135 (Incl. of taxes)",
     shipping: "Free India Shipping",
     features: [
-      "Get personalized insights from your unique biology to stay ahead of conditions like diabetes — so you can live stronger, longer.",
-      "Your personal AI integrates your DNA with lifestyle and nutrition insights for enhancing wellbeing and longevity.",
-      "Get your drug passport with drugs and dosages most likely to work for you - for effective care whenever you need it.",
+      "Get personalized insights on nutrients, vitamins, and exercise choices tailored to your unique biology for optimal health.",
+      "Smart Susceptibility Analysis - Flahy’s AI assesses your body’s unique susceptibilities to prevalent conditions for ranking health priorities and delivering connected health suggestions for 360° wellness.",
+      "Know about 45+ drugs and optimal dosages most likely to work for you, spanning pain, inflammation, cardiac, respiratory, digestive health, and stress/anxiety.",
     ],
   };
 
@@ -105,7 +105,7 @@ const FlahyLifePage = () => {
                 onClick={() => setPopupImage("video")}
               >
                 <video
-                  src="/videos/Post1_compressed.mp4"
+                  src="/life/flahy_life_compressed.mp4"
                   muted
                   loop
                   playsInline
@@ -196,7 +196,7 @@ const FlahyLifePage = () => {
           <div className="relative" onClick={(e) => e.stopPropagation()}>
             {popupImage === "video" ? (
               <video
-                src="/clarity/Post_compressed.mp4"
+                src="/life/flahy_life_compressed.mp4"
                 autoPlay
                 controls
                 className="rounded-2xl w-[50vw] max-w-[300px] shadow-2xl"

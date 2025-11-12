@@ -20,7 +20,7 @@ before:content-[''] before:absolute lg:before:top-[53%] sm:before:top-[50%] befo
 sm:before:bg-[url('/life/rectange-line-left.png')] before:bg-[url('/life/rectange-line-left-mob.png')] before:bg-no-repeat before:bg-center before:bg-cover lg:mb-[87px] mb-[50px] ">
                         {/* Image */}
                         <div className="order-1 lg:order-1 bg-white rounded-[30px] border-2 border-[#8080804D] shadow-[0px_2px_6px_0px_#0000002E] flex justify-center items-center py-[15px] px-[40px] relative">
-                            <img src={"/life/clarity1.png"} className="xl:max-w-[370px] max-w-full" />
+                            <img src={"/life/Disposition_Profile.svg"} className="xl:max-w-[370px] max-w-full" />
                         </div>
                         {/* Text */}
                         <div className="order-2 lg:order-2 lg:px-0 sm:pr-[80px] sm:pl-[80px] pr-[30px] pl-[50px]">
@@ -28,7 +28,7 @@ sm:before:bg-[url('/life/rectange-line-left.png')] before:bg-[url('/life/rectang
                             <h2 className="md:text-[25px] text-[15px] font-bold leading-[120%] text-black mb-[10px]">Section 1A: Disposition Profile</h2>
 
                             <p className="text-normal md:text-lg text-[13px] md:leading-[155%]">
-                                The disposition profile highlights your relative likelihood of developing prevalent conditions when compared to the average likelihood in your population. This visualization allows you to quickly see where your genetic risks may be elevated or reduced in comparison to others.
+                                The disposition profile highlights your relative susceptibility of developing prevalent conditions when compared to the average susceptibility your population. This visualization allows you to quickly rank health decisions in order of priority. 
                             </p>
                         </div>
                     </div>

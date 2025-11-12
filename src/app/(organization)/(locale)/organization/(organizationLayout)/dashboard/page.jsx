@@ -63,8 +63,8 @@ export default function DashboardPage() {
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: `${latestReadyReportsT("specimenID")}`,
-      accessor: "specimen_id",
+      Header: "Order ID",
+      accessor: "order_id",
       Cell: ({ value }) => value || "--",
     },
     {
@@ -95,8 +95,8 @@ export default function DashboardPage() {
       Cell: ({ value }) => value || "--",
     },
     {
-      Header: `${pendingReportsT("specimenID")}`,
-      accessor: "specimen_id",
+      Header: "Order ID",
+      accessor: "order_id",
       Cell: ({ value }) => value || "--",
     },
     {

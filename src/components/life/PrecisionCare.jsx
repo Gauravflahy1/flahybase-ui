@@ -79,7 +79,7 @@ const PrecisionCare = () => {
         {/* Text section */}
         <div className="w-full md:w-1/2 px-8 sm:px-6 md:pl-0 mb-6 md:mb-0">
           <p className="text-base sm:text-lg lg:text-xl text-black mb-2 text-center md:text-left">
-            Typical Likelihood
+            Typical Susceptibility
           </p>
 
           {/* Flex container for "For" + dropdown */}
@@ -144,7 +144,7 @@ const PrecisionCare = () => {
       {/* Mobile White Box */}
 <div className="flex flex-col md:hidden bg-white rounded-[25px] shadow-[0_4px_20px_rgba(0,0,0,0.1)] max-w-[350px] mx-auto items-center pt-6 px-6 relative text-center">
 
-  <p className="text-xl text-black mb-2">Typical Likelihood</p>
+  <p className="text-xl text-black mb-2">Typical Susceptibility</p>
 
   {/* For + dropdown */}
   <div className="flex flex-col items-center w-full mb-2">

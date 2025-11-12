@@ -38,7 +38,7 @@ const PreciselySusceptibility = () => {
         >
           <video
             ref={videoRef}
-            src="/videos/Post1_compressed.mp4"
+            src="/life/flahy_life_compressed.mp4"
              poster="/videos/clip-poster2.jpg"
             className="w-full h-full object-cover"
           />

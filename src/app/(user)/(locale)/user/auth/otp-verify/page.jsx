@@ -71,7 +71,7 @@ export default function OTPVerification() {
             if (response?.message) {
               toast.success(response.message);
             }
-            router.replace(patientRoutes.dashboard);
+            router.replace(patientRoutes.allProducts);
           }
         }
         // Handle success response
@@ -82,7 +82,7 @@ export default function OTPVerification() {
           if (response?.message) {
             toast.success(response.message);
           }
-          router.replace(patientRoutes.dashboard);
+          router.replace(patientRoutes.allProducts);
         }
       } catch (error) {
         // Handle error response
