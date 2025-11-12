@@ -38,9 +38,18 @@ export default function LoginPage({ setReportLogin }) {
         const data = await checkLoginType(reportIdOrPhone);
         setCookieInClient(localstorageKeys.loginUserId, reportIdOrPhone);
         if (data?.errors) {
-          toast.error(data.errors[0]?.message);
-          return;
-        }
+  const errorMessage = data.errors[0]?.message?.toLowerCase();
+
+  if (errorMessage.includes("fr user not found") || errorMessage.includes("row not found") || errorMessage.includes("user not found")) {
+    toast.error("User not found");
+  } else {
+    toast.error(data.errors[0]?.message || "Something went wrong");
+  }
+
+  console.log(data.errors[0]?.message);
+  return;
+}
+
         if (data?.user) {
           setCookieInClient(localstorageKeys.user, JSON.stringify(data?.user));
           // setReportLogin(true);
@@ -63,7 +72,7 @@ export default function LoginPage({ setReportLogin }) {
         }
         
       } catch (err) {
-        toast.error(err.message);
+        toast.error(err.message);        
       } finally {
         setIsLoading(false);
       }

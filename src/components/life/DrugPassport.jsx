@@ -18,11 +18,13 @@ const DrugPassport = () => {
                 {/* Image Row */}
                 <div className="flex flex-wrap justify-center gap-6 md:gap-10">
                     <img src="/life/pain.png" alt="Drug category 1" className="w-32 h-32 md:w-32 md:h-32 object-contain" />
-                    <img src="/life/digestiveHealth.png" alt="Drug category 2" className="w-32 h-32 md:w-36 md:h-40 object-contain" />
-                    <img src="/life/cardiovascularHealth.png" alt="Drug category 3" className="w-32 h-32 md:w-32 md:h-36 object-contain" />
-                    <img src="/life/anxiety.png" alt="Drug category 4" className="w-32 h-32 md:w-32 md:h-40 object-contain" />
-                    <img src="/life/respiratoryHealth.png" alt="Drug category 5" className="w-32 h-32 md:w-32 md:h-36 object-contain" />
                     <img src="/life/inflammation.png" alt="Drug category 6" className="w-32 h-32 md:w-32 md:h-32 object-contain" />
+                    <img src="/life/cardiovascularHealth.png" alt="Drug category 3" className="w-32 h-36 md:w-32 md:h-36 object-contain" />
+                    <img src="/life/digestiveHealth.png" alt="Drug category 2" className="w-32 h-40 md:w-36 md:h-40 object-contain" />
+                    <img src="/life/respiratoryHealth.png" alt="Drug category 5" className="w-32 h-36 md:w-32 md:h-36 object-contain" />
+                    <img src="/life/anxiety.png" alt="Drug category 4" className="w-32 h-40 md:w-32 md:h-40 object-contain" />
+                    
+                    
                 </div>
             </div>
 

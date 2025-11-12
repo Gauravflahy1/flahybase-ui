@@ -41,7 +41,7 @@ const NavigationBar = () => {
       ],
     },
     { label: 'Therapeutics', route: publicRoutes.therapeutics },
-    // { label: 'Sign-Up', route: patientRoutes.setDetails },
+     { label: 'Sign-Up', route: patientRoutes.setDetails },
     { label: 'Login', route: patientRoutes.login },
     { label: 'Contact Us', route: publicRoutes.contactus },
   ];
