@@ -122,8 +122,8 @@ export default function AllPatientsReport() {
       Cell: ({ value }) => (value ? formatDate(value) : "--"),
     },
     {
-      Header: `${reportColumnst("specimenID")}`,
-      accessor: "specimen_id",
+      Header: "Order ID",
+      accessor: "order_id",
       Cell: ({ value }) => value || "--",
     },
     {

@@ -67,7 +67,7 @@ const jobPostings = [
     ],
     minimumRequirements: [
       "Education: Bachelor’s, Master’s, or a PhD. degree in Computer Science, Engineering, or a related field (or equivalent experience).",
-      "Programming Languages: Proficiency in modern languages (e.g., Python, C++, JavaScript/TypeScript) and familiarity with frameworks such Net.js",
+      "Programming Languages: Proficiency in modern languages (e.g., Python, C++, JavaScript/TypeScript) and familiarity with frameworks such Next.js",
       "Systems & HPC: Experience with multi-threaded programming, distributed systems, and HPC architectures (MPI, CUDA, or similar).",
       "Databases & Data Management: Knowledge of databases and file systems for large-scale data storage and retrieval.",
     ],

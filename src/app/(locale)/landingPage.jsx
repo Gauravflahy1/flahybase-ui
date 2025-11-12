@@ -50,7 +50,10 @@ const LandingPage = () => {
     const t = useTranslations("landingPage");
     const currentYear = new Date().getFullYear();
     const tabsRef = useRef(null);
-    const price = details ? ((details?.product_amount / 100)).toFixed(2) : 0;
+    const price = details 
+  ? (details.product_amount / 100).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })
+  : 0;
+
 
     const paymentIcons = [
         { id: 1, src: "/clarity/visa-logo.png", alt: "Visa" },
@@ -110,7 +113,7 @@ const LandingPage = () => {
                         </svg>
                         <p className='hidden lg:block'><b>FLAHY</b></p>
                     </Link>
-                    <ProfileMenuLandingPage onLogout={handleLogout} />
+                    {/* <ProfileMenuLandingPage onLogout={handleLogout} /> */}
                 </div>
             </header>
 
@@ -124,7 +127,7 @@ const LandingPage = () => {
                         <div className="text-section ">
                             <h1 className="hero-title !mt-[10px]">FlahyRecovery</h1>
                             <p className="hero-subtitle">For Precision Care in Oncology</p>
-                            <p className="mt-[26px] text-[25px] font-bold leading-[38px] text-[#111]">INR {price}</p>
+                            <p className="mt-[26px] text-[25px] text-black">INR {price}</p>
                             <div className="hero-meta">
 
                                 <div className="flex flex-wrap gap-2">

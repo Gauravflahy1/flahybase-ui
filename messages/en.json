@@ -261,7 +261,7 @@
       "privacyPolicy": "privacy policy"
     },
     "footer": {
-      "description": "Want to know more or get the FlahyRecovery™ test done? Please enter your email and our team will get in touch with details and updates.",
+      "description": "Want to know more or get the Flahy test done? Please enter your email and our team will get in touch with details and updates.",
       "emailPlaceholder": "Enter Your Email",
       "submitButton": {
         "default": "Submit",
@@ -276,7 +276,7 @@
   "termsAndConditionPage": {
     "heading": "Terms and Conditions",
     "lastUpdated": "Last Updated",
-    "description": "These terms and conditions (“Terms”) govern the use of Flahy's Application, a software that is developed and offered by Flahy on Flahy's website {homePage} or can be downloaded as an application that can be used to (a) store existing digital data or digitise and store health or medical data, and (b) to receive FlahyRecovery reports (“Software”). FlahyRecovery is an in-vitro diagnostic developed and offered by Flahy. These Terms also include any other guidelines, additional terms, policies, or disclaimers made available or issued by FLH Technologies Private Limited (“Flahy”, “we”, “our”, or “us”) from time to time.",
+    "description": "These terms and conditions (“Terms”) govern the use of Flahy's Application, a software that is developed and offered by Flahy on Flahy's website {homePage} or can be downloaded as an application that can be used to (a) store existing digital data or digitise and store health or medical data, and (b) to receive Flahy reports (“Software”). Flahy is an in-vitro diagnostic developed and offered by Flahy. These Terms also include any other guidelines, additional terms, policies, or disclaimers made available or issued by FLH Technologies Private Limited (“Flahy”, “we”, “our”, or “us”) from time to time.",
     "bindingContract": "These Terms constitute a binding and enforceable contract between Flahy and the user of the Software (“you”). You represent and warrant that you have full legal capacity and authority to agree and bind yourself to these Terms. If you are using the Software on behalf of another party (for example, a company or an organisation), you represent and warrant that you have the authority to enter into these Terms on behalf of such party and bind such party to these Terms. ",
     "labPartners": "If you are a laboratory that we have partnered with in relation to the Software (“Lab Partner(s)”), these Terms will act as additional terms, requirements, and conditions based on which you will use the Software under the agreement executed between Flahy and you (“Agreement”). Notwithstanding anything mentioned in the Terms or the Agreement, if there is a conflict between the provisions of these Terms and the provisions of the Agreement, the provisions of the Agreement will prevail.",
     "consentAgreement": "By using the Software, you agree that you have read, understood, and be bound by these Terms as amended from time to time, and that you comply with its requirements.",
@@ -574,7 +574,7 @@
     "proceed": "Proceed"
   },
   "Header": {
-    "orderText": "FlahyRecovery™ Order",
+    "orderText": "Flahy Order",
     "reportText": "Upload Report",
     "createFlahyAccount": "Create Flahy Account",
     "createAccount": "Create  Account",
@@ -629,7 +629,7 @@
   },
   "AdminDashboard": {
     "patientsTitle": "FR Users",
-    "reportsTitle": "FlahyRecovery™ Reports",
+    "reportsTitle": "Flahy Reports",
     "partnersTitle": "Commercial Partners",
     "specimenTodayTitle": "Order Generated Today",
     "specimensTableheading": "Latest Specimens",
@@ -1000,7 +1000,7 @@
     "LAB_DASHBOARD": {
       "dashboard": "Dashboard",
       "orderAddedToday": "Order Added Today",
-      "flahyRecoveryReports": "FlahyRecovery™ Reports",
+      "flahyRecoveryReports": "Flahy Reports",
       "patients": "FR Users",
       "latestReadyReports": "Latest Ready Reports",
       "pendingReports": "Pending Reports",
@@ -1042,7 +1042,7 @@
       "action": "Action"
     },
     "ADD_FLAHY_RECOVERY_ORDER": {
-      "heading": "Add FlahyRecovery™ Order",
+      "heading": "Add Flahy Order",
       "patientPhoneOrFlahyID": "FR User Phone Number/Flahy ID",
       "patientPhoneOrFlahyIDPlaceholder": "Enter FR User Phone No./Flahy ID to Search",
       "lookUp": "Look up",
@@ -1058,8 +1058,8 @@
       "description": "Description",
       "save": "Save",
       "createNewOne": "Create a new one",
-      "subHeading": "Lookup an existing patient via Phone number/Flahy ID or create a new by filling in the details",
-      "flahyAddedSuccess": "FlahyRecovery™ order added successfully",
+      "subHeading": "Lookup an existing user via Phone number/Flahy ID or create a new by filling in the details",
+      "flahyAddedSuccess": "Flahy order added successfully",
       "flahyUserFetchSuccess": "Flahy User details fetched successfully",
       "flahyIDError": "Flahy ID is required for lookup."
     }
