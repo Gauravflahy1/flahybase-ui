@@ -79,7 +79,7 @@ const ConditionTest = () => {
     <div className="bg-[#FFFEFE] lg:py-[50px] py-[30px]">
       <div className="container mx-auto px-4">
         <h2 className="lg:text-[36px] text-[26px] leading-[30px] font-bold text-center mb-10">
-          Conditions We Test For
+          Conditions Covered By FlahyClarity
         </h2>
 
         <div className="grid lg:grid-cols-5 md:grid-cols-3 grid-cols-2 md:gap-6 gap-2">

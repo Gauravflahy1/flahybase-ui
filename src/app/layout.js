@@ -28,7 +28,7 @@ const geistMono = localFont({
 
 export const metadata = {
   title: "Flahy",
-  description: "Enabling Precision with AI",
+  description: "Care as Unique as You™",
 };
 
 export default async function RootLayout({ children, params }) {
