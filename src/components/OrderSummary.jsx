@@ -1,14 +1,15 @@
 'use client'
 import React from 'react';
 import { Card, Typography, Row, Col, Divider } from 'antd';
+import Image from 'next/image';
 
 const { Title, Text } = Typography;
 
 const productImageMap = {
-  FlahyNeuro:"/neuro/neuro-banner1.png",
-  FlahyClarity:"/clarity/clarity-banner-1.webp",
-  FlahyLife:"/life/flahy-banner1.png",
-  FlahyRecovery:"/images/recovery_banner.png",
+  FlahyNeuro: "/neuro/neuro-banner1.png",
+  FlahyClarity: "/clarity/clarity-banner-1.webp",
+  FlahyLife: "/life/flahy-banner1.png",
+  FlahyRecovery: "/images/recovery_banner.png",
 };
 
 const OrderSummary = ({
@@ -39,7 +40,10 @@ const OrderSummary = ({
       <Row className="items-start sm:px-0 px-[20px]" align="middle" justify="space-between">
         <Col>
           <div className="relative w-[70px] h-[70px] rounded bg-[#E6D2CE] mr-4 flex items-center justify-center font-montserrat">
-            <img
+            <Image
+              height={70}
+              width={70}
+              unoptimized
               src={imageSrc}
               alt={product?.name}
               className="w-[70px] h-[70px] object-cover"

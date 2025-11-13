@@ -46,10 +46,10 @@ const ClarityReport = () => {
           </div>
           {/* Image */}
           <div className="order-1 lg:order-2  relative sm:block hidden">
-            <img src={"/clarity/report2-img.png"} className="xl:max-w-[570px] max-w-full" />
+            <Image alt='flahy' height={100} width={570} unoptimized src={"/clarity/report2-img.png"} className="xl:max-w-[570px] max-w-full" />
           </div>
            <div className="order-1 lg:order-2  relative sm:hidden block">
-            <img src={"/clarity/report2-img-mob.webp"} className="xl:max-w-[570px] max-w-full" />
+            <Image alt='flahy' height={100} width={570} unoptimized src={"/clarity/report2-img-mob.webp"} className="xl:max-w-[570px] max-w-full" />
           </div>
         </div>
 
@@ -60,7 +60,7 @@ const ClarityReport = () => {
         >
           {/* Image */}
           <div className="order-1 lg:order-1  relative">
-            <img src={"/clarity/report5-img.svg"} className="xl:max-w-[570px] max-w-full" />
+            <Image alt='flahy' height={100} width={570} unoptimized  src={"/clarity/report5-img.svg"} className="xl:max-w-[570px] max-w-full" />
           </div>
           {/* Text */}
           <div className="order-2 lg:order-2 lg:px-0 sm:pr-[80px] sm:pl-[80px] pr-[30px] pl-[50px]">
@@ -85,7 +85,7 @@ const ClarityReport = () => {
           </div>
           {/* Image */}
           <div className="order-1 lg:order-2 relative">
-            <img src={"/clarity/report4-img.png"} className="xl:max-w-[570px] max-w-full" />
+            <Image alt='flahy' height={100} width={570} unoptimized  src={"/clarity/report4-img.png"} className="xl:max-w-[570px] max-w-full" />
           </div>
         </div>
 
@@ -93,7 +93,7 @@ const ClarityReport = () => {
         <div className="grid lg:grid-cols-2 grid-cols-1 relative lg:gap-[60px] gap-[28px] items-center">
           {/* Image */}
           <div className="order-1 lg:order-1 relative">
-            <img src={"/clarity/report3-img.png"} className="xl:max-w-[570px] max-w-full" />
+            <Image alt='flahy' height={100} width={570} unoptimized  src={"/clarity/report3-img.png"} className="xl:max-w-[570px] max-w-full" />
           </div>
           {/* Text */}
           <div className="order-2 lg:order-2 lg:px-0 sm:pr-[80px] sm:pl-[80px] pr-[50px] pl-[30px]">

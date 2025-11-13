@@ -46,10 +46,10 @@ const NeuroReport = () => {
           </div>
           {/* Image */}
           <div className="order-1 lg:order-2  relative sm:block hidden">
-            <img src={"/neuro/Pharmacogenetics.svg"} className="xl:max-w-[550px] max-w-full rounded-3xl" />
+            <Image alt='flahy' height={100} width={550} unoptimized src={"/neuro/Pharmacogenetics.svg"} className="xl:max-w-[550px] max-w-full rounded-3xl" />
           </div>
            <div className="order-1 lg:order-2  relative sm:hidden block">
-            <img src={"/neuro/report2-img-mob.svg"} className="w-[95vw] max-w-full rounded-3xl" />
+            <Image alt='flahy' height={100} width={100} unoptimized src={"/neuro/report2-img-mob.svg"} className="w-[95vw] max-w-full rounded-3xl" />
           </div>
         </div>
 
@@ -60,7 +60,7 @@ const NeuroReport = () => {
         >
           {/* Image */}
           <div className="order-1 lg:order-1  relative">
-            <img src={"/neuro/report3.svg"} className="xl:max-w-[570px] max-w-full" />
+            <Image alt='flahy' height={100} width={570} unoptimized src={"/neuro/report3.svg"} className="xl:max-w-[570px] max-w-full" />
           </div>
           {/* Text */}
           <div className="order-2 lg:order-2 lg:px-0 sm:pr-[80px] sm:pl-[80px] pr-[30px] pl-[50px]">
@@ -85,7 +85,7 @@ const NeuroReport = () => {
           </div>
           {/* Image */}
           <div className="order-1 lg:order-2 relative">
-            <img src={"/neuro/report4.svg"} className="xl:max-w-[570px] max-w-full" />
+            <Image alt='flahy' height={100} width={570} unoptimized src={"/neuro/report4.svg"} className="xl:max-w-[570px] max-w-full" />
           </div>
         </div>
 
@@ -93,7 +93,7 @@ const NeuroReport = () => {
         <div className="grid lg:grid-cols-2 grid-cols-1 relative lg:gap-[60px] gap-[28px] items-center">
           {/* Image */}
           <div className="order-1 lg:order-1 relative">
-            <img src={"/neuro/report5.svg"} className="xl:max-w-[570px] max-w-full" />
+            <Image alt='flahy' height={100} width={570} unoptimized src={"/neuro/report5.svg"} className="xl:max-w-[570px] max-w-full" />
           </div>
           {/* Text */}
           <div className="order-2 lg:order-2 lg:px-0 sm:pr-[80px] sm:pl-[80px] pr-[50px] pl-[30px]">

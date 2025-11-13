@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import React from 'react'
 
 const Pharmacogenetic = () => {
@@ -17,11 +18,10 @@ const Pharmacogenetic = () => {
         {/* Image */}
         <div className="flex justify-center mt-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-5xl">
-            <img src="/life/Pharmacogenetic1.png" alt="Pharma 1" className="w-full object-contain rounded-lg" />
-            <img src="/life/Pharmacogenetic2.png" alt="Pharma 2" className="w-full object-contain rounded-lg" />
-            <img src="/life/Pharmacogenetic3.png" alt="Pharma 3" className="w-full object-contain rounded-lg" />
-            <img src="/life/Pharmacogenetic4.png" alt="Pharma 4" className="w-62 h-62 object-contain rounded-lg" />
-          </div>
+            <Image unoptimized width={100} height={100} src="/life/Pharmacogenetic1.png" alt="Pharma 1" className="w-full object-contain rounded-lg" />
+            <Image unoptimized width={100} height={100} src="/life/Pharmacogenetic2.png" alt="Pharma 2" className="w-full object-contain rounded-lg" />
+            <Image unoptimized width={100} height={100} src="/life/Pharmacogenetic3.png" alt="Pharma 3" className="w-full object-contain rounded-lg" />
+            <Image unoptimized width={100} height={100} src="/life/Pharmacogenetic4.png" alt="Pharma 4" className="w-72 h-72 object-contain rounded-lg" />          </div>
         </div>
       </div>
 
