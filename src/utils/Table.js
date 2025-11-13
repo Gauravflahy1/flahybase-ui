@@ -78,7 +78,8 @@ export default function TableComponent({
   return (
     <div>
       <div className="table-outer">
-        <div className="table-responsive">
+        <div  className="table-responsive"
+    style={{ overflowX: 'auto' }}>
           <table {...getTableProps()} className="w-full text-left border">
             <thead>
               {headerGroups.map((headerGroup, index) => (

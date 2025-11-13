@@ -86,7 +86,7 @@ export default function DashboardLayout({ userType, children }) {
       <main
         className={`${
           className == "sidebarOpen" ? "" : "sidebarMainClosed"
-        } flex-1`}
+        } overflow-x-auto flex-1`}
       >
         <Header />
         {children}
