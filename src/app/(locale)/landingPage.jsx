@@ -121,7 +121,7 @@ const LandingPage = () => {
                 <HomeEffect />
 
                 <div className="content">
-                    <img className="circle-bg" src="/bg-circle.png" alt="FlahyRecovery" />
+                    <Image width={100} height={100} unoptimized className="circle-bg" src="/bg-circle.png" alt="FlahyRecovery" />
                     <div className="container top-section justify-between !px-0">
                         {/* LEFT: Figma-like hero text */}
                         <div className="text-section ">

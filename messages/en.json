@@ -531,7 +531,7 @@
       "report": "report",
       "file": "file",
       "partner": "partner",
-      "user": "FR User"
+      "user": "FY User"
     },
     "deleteModal": {
       "message": "Do you really want to delete this {name}? This action cannot be undone.",
@@ -591,7 +591,7 @@
   "AdminSidebarOptions": {
     "dashboardTitle": "Dashboard",
     "reportsTitle": "Reports",
-    "patientsTitle": "FR Users",
+    "patientsTitle": "FY Users",
     "partnersTitle": "Commercial Partners",
     "specimenReportTitle": "Specimen Reports"
   },
@@ -628,7 +628,7 @@
     "codeRequired": "Code is required."
   },
   "AdminDashboard": {
-    "patientsTitle": "FR Users",
+    "patientsTitle": "FY Users",
     "reportsTitle": "Flahy Reports",
     "partnersTitle": "Commercial Partners",
     "specimenTodayTitle": "Order Generated Today",
@@ -641,7 +641,7 @@
       "phoneNumber": "Phone Number",
       "date": "Date",
       "customerFlahyID": "Customer/Flahy ID",
-      "specimenID": "Specimen ID",
+      "specimenID": "Order ID",
       "action": "Action"
     },
     "latestReportsColumns": {
@@ -649,14 +649,14 @@
       "files": "Files",
       "date": "Date",
       "customerFlahyID": "Customer/Flahy ID",
-      "specimenID": "Specimen ID",
+      "specimenID": "Order ID",
       "reportId": "Report ID",
       "action": "Action"
     }
   },
   "AdminPatients": {
-    "heading": "All FR Users",
-    "addPatient": "Add FR User",
+    "heading": "All FY Users",
+    "addPatient": "Add FY User",
     "searchPatientText": "Search Flahy ID",
     "selectOptions": {
       "currentWeek": "Current Week",
@@ -678,7 +678,7 @@
     }
   },
   "AdminReports": {
-    "heading": "All FR Users Report",
+    "heading": "All FY Users Report",
     "download": "Download",
     "selectOptions": {
       "currentWeek": "Current Week",
@@ -686,7 +686,7 @@
       "currentMonth": "Current Month"
     },
     "allPendingReport": "All Pending Reports",
-    "searchReportText": "Search Specimen ID"
+    "searchReportText": "Search Order ID"
   },
   "AdminPartners": {
     "heading": "All Commercial Partners",
@@ -699,7 +699,7 @@
     "addNewpartnerButtonText": "Add New Partner",
     "AdminPartnersTableColumns": {
       "partner": "Partner",
-      "patients": "FR Users",
+      "patients": "FY Users",
       "phone": "Phone No.",
       "email": "Email",
       "location": "Location",
@@ -798,7 +798,7 @@
   },
   "adminAddNewPatient": {
     "welCome": " Welcome to Dashboard",
-    "title": "Add New FR User",
+    "title": "Add New FY User",
     "backButton": "Back",
     "form": {
       "labels": {
@@ -930,7 +930,7 @@
     "AddNewReport": "Add New Report",
     "reportDownloadedSuccessfully": "Report downloaded successfully!",
     "fileDownloadedSuccessfully": "File downloaded successfully!",
-    "enterLoginDetails": "Please enter your login details to access the FR User panel.",
+    "enterLoginDetails": "Please enter your login details to access the FY User panel.",
     "continue": "Continue",
     "reportId": "Report ID",
     "phoneNumber": "Phone Number",
@@ -1001,7 +1001,7 @@
       "dashboard": "Dashboard",
       "orderAddedToday": "Order Added Today",
       "flahyRecoveryReports": "Flahy Reports",
-      "patients": "FR Users",
+      "patients": "FY Users",
       "latestReadyReports": "Latest Ready Reports",
       "pendingReports": "Pending Reports",
       "downloadReport": "Download Report",
@@ -1009,20 +1009,20 @@
       "LATEST_READY_REPORTS": {
         "name": "Name",
         "sourceID": "Source ID",
-        "specimenID": "Specimen ID",
+        "specimenID": "Order ID",
         "date": "Date",
         "action": "Action"
       },
       "PENDING_REPORTS": {
         "name": "Name",
         "sourceID": "Source ID",
-        "specimenID": "Specimen ID",
+        "specimenID": "Order ID",
         "date": "Date",
         "action": "Action"
       }
     },
     "LAB_PATIENT": {
-      "patients": "FR Users",
+      "patients": "FY Users",
       "phoneNumber": "Phone Number",
       "name": "Name",
       "flahyID": "Customer/Flahy ID",
@@ -1043,8 +1043,8 @@
     },
     "ADD_FLAHY_RECOVERY_ORDER": {
       "heading": "Add Flahy Order",
-      "patientPhoneOrFlahyID": "FR User Phone Number/Flahy ID",
-      "patientPhoneOrFlahyIDPlaceholder": "Enter FR User Phone No./Flahy ID to Search",
+      "patientPhoneOrFlahyID": "FY User Phone Number/Flahy ID",
+      "patientPhoneOrFlahyIDPlaceholder": "Enter FY User Phone No./Flahy ID to Search",
       "lookUp": "Look up",
       "sourceID": "Source ID (Optional)",
       "cancerType": "Cancer Type",

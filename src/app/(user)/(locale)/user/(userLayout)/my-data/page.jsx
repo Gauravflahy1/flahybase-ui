@@ -311,7 +311,7 @@ export default function MyData({ type = 'list', refresh, searchTerm, onUploadCom
                       />
                     </div>
                     <div className='flex-grow max-w-[295px] md:min-h-[154px] min-h-[110px]  bg-white m-2'>
-                      {item.report_url && <img className='w-full h-full object-cover object-top'
+                      {item.report_url && <Image height={100} width={100} className='w-full h-full object-cover object-top'
                         src={item.report_url.replace(/\s+/g, "")}
                         alt="report"
                       />}
