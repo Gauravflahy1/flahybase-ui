@@ -14,12 +14,17 @@ import { CheckIcon, CopyIcon } from "lucide-react";
 import { TooltipIconButton } from "@/components/assistant-ui/tooltip-icon-button";
 import { cn } from "@/lib/utils";
 
-const MarkdownTextImpl = () => {
+const MarkdownTextImpl = ({ text }) => {
+  if (!text || text.toLowerCase().includes("thanks for this patient metabolic profile")) return null;
+
   return (
     <MarkdownTextPrimitive
       remarkPlugins={[remarkGfm]}
       className="aui-md"
-      components={defaultComponents} />
+      components={defaultComponents}
+    >
+      {text}
+    </MarkdownTextPrimitive>
   );
 };
 
@@ -31,7 +36,7 @@ const CodeHeader = ({ language, code }) => {
     if (!code || isCopied) return;
     copyToClipboard(code);
   };
-
+console.log("code", code)
   return (
     <div
       className="aui-code-header-root mt-4 flex items-center justify-between gap-4 rounded-t-lg bg-muted-foreground/15 px-4 py-2 text-sm font-semibold text-foreground dark:bg-muted-foreground/20">
