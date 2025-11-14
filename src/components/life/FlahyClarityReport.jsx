@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import React from 'react'
 
 const FlahyClarityReport = () => {
@@ -20,15 +21,15 @@ before:content-[''] before:absolute lg:before:top-[53%] sm:before:top-[50%] befo
 sm:before:bg-[url('/life/rectange-line-left.png')] before:bg-[url('/life/rectange-line-left-mob.png')] before:bg-no-repeat before:bg-center before:bg-cover lg:mb-[87px] mb-[50px] ">
                         {/* Image */}
                         <div className="order-1 lg:order-1 bg-white rounded-[30px] border-2 border-[#8080804D] shadow-[0px_2px_6px_0px_#0000002E] flex justify-center items-center py-[15px] px-[40px] relative">
-                            <img src={"/life/Disposition_Profile.svg"} className="xl:max-w-[370px] max-w-full" />
+                            <Image alt='flahy' height={100} width={370} unoptimized  src={"/life/Disposition_Profile.svg"} className="xl:max-w-[370px] max-w-full" />
                         </div>
                         {/* Text */}
                         <div className="order-2 lg:order-2 lg:px-0 sm:pr-[80px] sm:pl-[80px] pr-[30px] pl-[50px]">
 
-                            <h2 className="md:text-[25px] text-[15px] font-bold leading-[120%] text-black mb-[10px]">Section 1A: Disposition Profile</h2>
+                            <h2 className="md:text-[25px] text-[15px] font-bold leading-[120%] text-black mb-[10px]">Section 1A: Susceptibility Profile</h2>
 
                             <p className="text-normal md:text-lg text-[13px] md:leading-[155%]">
-                                The disposition profile highlights your relative susceptibility of developing prevalent conditions when compared to the average susceptibility your population. This visualization allows you to quickly rank health decisions in order of priority. 
+                                The susceptibility profile highlights your relative susceptibility of developing prevalent conditions when compared to the average susceptibility your population. This visualization allows you to quickly rank health decisions in order of priority. 
                             </p>
                         </div>
                     </div>
@@ -48,7 +49,7 @@ sm:before:bg-[url('/life/rectange-line-right.png')] before:bg-[url('/life/rectan
                         </div>
                         {/* Image */}
                         <div className="order-1 lg:order-2 relative">
-                            <img src={"/life/clarity2.svg"} className="w-[550px]  max-w-full" />
+                            <Image alt='flahy' height={100} width={550} unoptimized  src={"/life/clarity2.svg"} className="w-[550px]  max-w-full" />
                         </div>
                     </div>
 
@@ -58,7 +59,7 @@ before:content-[''] before:absolute lg:before:top-[53%] sm:before:top-[50%] befo
 sm:before:bg-[url('/life/rectange-line-left.png')] before:bg-[url('/life/rectange-line-left-mob.png')] before:bg-no-repeat before:bg-center before:bg-cover lg:mb-[87px] mb-[50px]">
                         {/* Image */}
                         <div className="order-1 lg:order-1 relative">
-                            <img src={"/life/clarity3.png"} className="xl:max-w-[570px] max-w-full" />
+                            <Image alt='flahy' height={100} width={570} unoptimized src={"/life/clarity3.png"} className="xl:max-w-[570px] max-w-full" />
                         </div>
                         {/* Text */}
                         <div className="order-2 lg:order-2 lg:px-0 sm:pr-[80px] sm:pl-[80px] pr-[30px] pl-[50px]">
@@ -86,7 +87,7 @@ sm:before:bg-[url('/life/rectange-line-right.png')] before:bg-[url('/life/rectan
                         </div>
                         {/* Image */}
                         <div className="order-1 lg:order-2 bg-white rounded-[30px] border-2 border-[#8080804D] shadow-[0px_2px_6px_0px_#0000002E] flex justify-center items-center py-[15px] px-[40px] relative">
-                            <img src={"/life/clarity4.png"} className="xl:max-w-[510px]" />
+                            <Image alt='flahy' height={100} width={510} unoptimized  src={"/life/clarity4.png"} className="xl:max-w-[510px]" />
                         </div>
                     </div>
 
@@ -96,7 +97,7 @@ before:content-[''] before:absolute lg:before:top-[53%] sm:before:top-[50%] befo
 sm:before:bg-[url('/life/rectange-line-left.png')] before:bg-[url('/life/rectange-line-left-mob.png')] before:bg-no-repeat before:bg-center before:bg-cover lg:mb-[87px] mb-[50px]">
                         {/* Image */}
                         <div className="order-1 lg:order-1 relative">
-                            <img src={"/life/clarity5.png"} className="xl:max-w-[570px] max-w-full" />
+                            <Image alt='flahy' height={100} width={570} unoptimized  src={"/life/clarity5.png"} className="xl:max-w-[570px] max-w-full" />
                         </div>
                         {/* Text */}
                         <div className="order-2 lg:order-2 lg:px-0 sm:pr-[80px] sm:pl-[80px] pr-[30px] pl-[50px]">
@@ -122,7 +123,7 @@ sm:before:bg-[url('/life/rectange-line-left.png')] before:bg-[url('/life/rectang
                         </div>
                         {/* Image */}
                         <div className="order-1 lg:order-2 relative">
-                            <img src={"/life/clarity6.svg"} className="xl:max-w-[570px] max-w-full" />
+                            <Image alt='flahy' height={100} width={570} unoptimized src={"/life/clarity6.svg"} className="xl:max-w-[570px] max-w-full" />
                         </div>
                     </div>
 
