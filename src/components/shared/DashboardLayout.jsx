@@ -49,7 +49,7 @@ export default function DashboardLayout({ userType, children }) {
       },
       {
         title: `${adminT("patientsTitle")}`,
-        path: `/patients`,
+        path: `/users`,
         imagePath: "/images/dashboard-icon.svg",
       },
     ],
@@ -61,7 +61,7 @@ export default function DashboardLayout({ userType, children }) {
       },
       {
         title: `${adminT("patientsTitle")}`,
-        path: "/organization/patients",
+        path: "/organization/users",
         imagePath: "/images/patient-icon.svg",
       },
       {
