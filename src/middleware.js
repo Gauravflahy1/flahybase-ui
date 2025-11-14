@@ -45,25 +45,25 @@ export function middleware(req) {
   }
 
   // Redirect users with wrong roles
-  if (token && !authRoutes) {
-    if (userRole) {
-      const roleRoute = Object.keys(routeRoles).find((route) =>
-        pathname.includes(route)
-      );
-      const requiredRole = routeRoles[roleRoute];
+  // if (token && !authRoutes) {
+  //   if (userRole) {
+  //     const roleRoute = Object.keys(routeRoles).find((route) =>
+  //       pathname.includes(route)
+  //     );
+  //     const requiredRole = routeRoles[roleRoute];
 
-      if (roleRoute && userRole !== requiredRole) {
-        return NextResponse.redirect(
-          new URL(
-            roleRoute === "/user"
-              ? `/auth/login`
-              : `${roleRoute}/auth/login`,
-            req.url
-          )
-        );
-      }
-    }
-  }
+  //     if (roleRoute && userRole !== requiredRole) {
+  //       return NextResponse.redirect(
+  //         new URL(
+  //           roleRoute === "/user"
+  //             ? `/auth/login`
+  //             : `${roleRoute}/auth/login`,
+  //           req.url
+  //         )
+  //       );
+  //     }
+  //   }
+  // }
 
   // Prevent logged-in users from accessing login pages
   if (token && userRole && authRoutes) {

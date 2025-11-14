@@ -26,10 +26,10 @@ sm:before:bg-[url('/life/rectange-line-left.png')] before:bg-[url('/life/rectang
                         {/* Text */}
                         <div className="order-2 lg:order-2 lg:px-0 sm:pr-[80px] sm:pl-[80px] pr-[30px] pl-[50px]">
 
-                            <h2 className="md:text-[25px] text-[15px] font-bold leading-[120%] text-black mb-[10px]">Section 1A: Disposition Profile</h2>
+                            <h2 className="md:text-[25px] text-[15px] font-bold leading-[120%] text-black mb-[10px]">Section 1A: Susceptibility Profile</h2>
 
                             <p className="text-normal md:text-lg text-[13px] md:leading-[155%]">
-                                The disposition profile highlights your relative susceptibility of developing prevalent conditions when compared to the average susceptibility your population. This visualization allows you to quickly rank health decisions in order of priority. 
+                                The susceptibility profile highlights your relative susceptibility of developing prevalent conditions when compared to the average susceptibility your population. This visualization allows you to quickly rank health decisions in order of priority. 
                             </p>
                         </div>
                     </div>
