@@ -62,7 +62,7 @@ export default function Dashboard() {
     },
     {
       Header: `${specimenColumnsT("specimenID")}`,
-      accessor: "specimenId",
+      accessor: "order_id",
       Cell: ({ value }) => value || "--",
     },
     {
@@ -141,7 +141,7 @@ export default function Dashboard() {
     },
     {
       Header: `${reportColumnsT("specimenID")}`,
-      accessor: "specimen_id",
+      accessor: "order_id",
       Cell: ({ value }) => value || "--",
     },
     {

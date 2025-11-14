@@ -14,12 +14,17 @@ import { CheckIcon, CopyIcon } from "lucide-react";
 import { TooltipIconButton } from "@/components/assistant-ui/tooltip-icon-button";
 import { cn } from "@/lib/utils";
 
-const MarkdownTextImpl = () => {
+const MarkdownTextImpl = ({ text }) => {
+  if (!text || text.toLowerCase().includes("thanks for this patient metabolic profile")) return null;
+
   return (
     <MarkdownTextPrimitive
       remarkPlugins={[remarkGfm]}
       className="aui-md"
-      components={defaultComponents} />
+      components={defaultComponents}
+    >
+      {text}
+    </MarkdownTextPrimitive>
   );
 };
 
