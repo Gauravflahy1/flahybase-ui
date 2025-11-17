@@ -29,7 +29,7 @@ sm:before:bg-[url('/life/rectange-line-left.png')] before:bg-[url('/life/rectang
                             <h2 className="md:text-[25px] text-[15px] font-bold leading-[120%] text-black mb-[10px]">Section 1A: Susceptibility Profile</h2>
 
                             <p className="text-normal md:text-lg text-[13px] md:leading-[155%]">
-                                The susceptibility profile highlights your relative susceptibility of developing prevalent conditions when compared to the average susceptibility your population. This visualization allows you to quickly rank health decisions in order of priority. 
+                                The susceptibility profile highlights your relative susceptibility of developing prevalent conditions when compared to the average susceptibility of your population. This visualization allows you to quickly rank health decisions in order of priority. 
                             </p>
                         </div>
                     </div>
