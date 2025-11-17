@@ -1,8 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Modal from "@/ui/modals/Modal";
 import ClarityRequestModal from "./ClarityRequestModal";
 import { fetchProductDetails } from "@/api/fetchProductDetails";
@@ -23,7 +22,10 @@ const ProductCard = ({ product }) => {
   const [details, setDetails] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [buttonLoading, setButtonLoading] = useState(false);
+
   const pathname = usePathname();
+  const router = useRouter();
 
   useEffect(() => {
     const loadProductDetails = async () => {
@@ -43,11 +45,15 @@ const ProductCard = ({ product }) => {
   }, [pathname]);
 
   const price = details
-  ? (details?.product_amount / 100).toLocaleString("en-IN", {
-      maximumFractionDigits: 0,
-    })
-  : "0";
+    ? (details?.product_amount / 100).toLocaleString("en-IN", {
+        maximumFractionDigits: 0,
+      })
+    : "0";
 
+  const handleOrderNow = () => {
+    setButtonLoading(true);
+    router.push(`${pathname}/checkout`);
+  };
 
   if (loading) {
     return (
@@ -61,7 +67,7 @@ const ProductCard = ({ product }) => {
     return (
       <div className="max-w-full">
         <div className="text-red-500 mb-4">{error}</div>
-        <ProductCard product={product} price={0} />
+        <ProductCard product={product} />
       </div>
     );
   }
@@ -80,12 +86,14 @@ const ProductCard = ({ product }) => {
           <p className="text-[20px] font-medium text-black">Free India Shipping</p>
 
           <div className="flex flex-col gap-3 mt-5">
-            <Link
-              href={`${pathname}/checkout`}
-              className="bg-[#2BAEA6] text-white px-4 py-2 rounded-[8px] text-center w-full md:w-[50%] font-semibold text-lg h-[45px]"
+            <button
+              onClick={handleOrderNow}
+              className="bg-[#2BAEA6] text-white px-4 py-2 rounded-[8px] text-center w-full md:w-[50%] font-semibold text-lg h-[45px] flex items-center justify-center gap-2"
+              disabled={buttonLoading}
             >
-              Order Now
-            </Link>
+              {buttonLoading ? <CircularProgressLoader size={20} /> : "Order Now"}
+            </button>
+
             {/* Payment Icons */}
             <div className="flex gap-2 mt-4 mb-5">
               {paymentIcons.map(({ id, src, alt, bg, size = 40 }) => (
