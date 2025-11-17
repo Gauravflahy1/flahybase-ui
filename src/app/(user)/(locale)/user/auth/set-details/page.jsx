@@ -143,7 +143,7 @@ export default function Signup() {
 
   const handleChangeTerms = () => setAcceptTerms((prev) => !prev);
 
-  const handleFormSubmit = async (values) => {
+  const handleFormSubmit = (values) => {
     // API Call to save user details
     if (!acceptTerms) {
       toast.error(t("patientModule.checktermAndCondition"));
@@ -163,7 +163,7 @@ export default function Signup() {
         consent: acceptTerms,
         // otp: values.otp,
       };
-      await fetchWrapper(patientApiRoutes.newUser, {
+      fetchWrapper(patientApiRoutes.newUser, {
         method: "POST",
         body: JSON.stringify(requestedPayload),
       }).then((response) => {
