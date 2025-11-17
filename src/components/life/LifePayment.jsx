@@ -1,9 +1,10 @@
 "use client";
 import React, { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Modal from "@/ui/modals/Modal";
 import ClarityRequestModal from "./ClarityRequestModal";
+import CircularProgressLoader from "@/ui/loaders/CircularProgress";
 
 const paymentIcons = [
   { id: 1, src: "/clarity/visa-logo.png", alt: "Visa" },
@@ -17,11 +18,18 @@ const paymentIcons = [
 
 const ProductCard = ({ product }) => {
   const [clarityRequestModal, setClarityRequestModal] = useState(false);
+  const [orderLoading, setOrderLoading] = useState(false);
+  const router = useRouter();
+
+  const handleOrderNow = () => {
+    setOrderLoading(true);
+    router.push("/checkout");
+  };
 
   return (
     <div className="max-w-full">
       <div>
-        <h2 className="text-[30px] lg:text-[40px] font-bold text-black  ">
+        <h2 className="text-[30px] lg:text-[40px] font-bold text-black">
           {product.title}
         </h2>
         <p className="text-[25px] font-medium text-black mb-3">
@@ -31,12 +39,14 @@ const ProductCard = ({ product }) => {
         <p className="text-[20px] font-medium text-black">{product.shipping}</p>
 
         <div className="flex flex-col gap-3 mt-5">
-          <Link
-            href="/checkout"
-            className="bg-[#2BAEA6] text-white px-4 py-2 rounded-[8px] text-center w-full md:w-[50%] font-semibold text-lg h-[45px]"
+          {/* Order Now Button */}
+          <button
+            onClick={handleOrderNow}
+            disabled={orderLoading}
+            className="bg-[#2BAEA6] text-white px-4 py-2 rounded-[8px] text-center w-full md:w-[50%] font-semibold text-lg h-[45px] flex items-center justify-center gap-2"
           >
-            Order Now
-          </Link>
+            {orderLoading ? <CircularProgressLoader size={20} /> : "Order Now"}
+          </button>
 
           {/* Payment Icons */}
           <div className="flex gap-2 mt-4 mb-5">

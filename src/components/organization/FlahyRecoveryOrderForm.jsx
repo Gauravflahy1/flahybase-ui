@@ -220,10 +220,14 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             <Select
               name="product_name"
               label="Product"
-              options={(products || []).map((product) => ({
-                label: product.name,
-                value: product.slug,
-              }))}
+              options={
+                Array.isArray(products)
+                  ? products.map((product) => ({
+                      label: product.name,
+                      value: product.slug,
+                    }))
+                  : []
+              }
               value={formik.values.product_name}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}

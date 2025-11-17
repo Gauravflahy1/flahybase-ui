@@ -17,13 +17,14 @@ import {
   Button,
 } from '@nextui-org/react';
 import Link from 'next/link';
-
+import { useRouter } from "next/navigation";
 import { CompanyLogo } from './companyLogo';
 import { usePathname } from 'next/navigation';
 import { Menu } from 'lucide-react';
 import { patientRoutes, publicRoutes } from '@/utils/routes';
 
 const NavigationBar = () => {
+  const router = useRouter();
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isPrecisionOpen, setIsPrecisionOpen] = useState(false);
@@ -80,14 +81,15 @@ const NavigationBar = () => {
           <NavbarItem key={label}>
             {!isDropdown ? (
               label === 'Contact Us' ? (
-                <Link href={route} style={{ background: "transparent" }}>
+                
                   <Button
+                    as={Link}
+                    href={route}
                     className="bg-black text-white font-medium text-sm px-4 py-1 rounded-md hover:opacity-90"
                     variant="solid"
                   >
                     {label}
                   </Button>
-                </Link>
               ) : (
                 <Link
                   href={route}
@@ -101,36 +103,36 @@ const NavigationBar = () => {
               )
             ) : (
               <Dropdown isOpen={isPrecisionOpen} onOpenChange={setIsPrecisionOpen} placement="bottom">
-                <DropdownTrigger>
-                  <Button
-                    variant="light"
-                    className="font-light text-base text-black hover:text-black font-proxima tracking-wide"
-                    onPress={(e) => {
-                      e.stopPropagation?.();
-                      setIsPrecisionOpen((v) => !v);
-                    }}
-                  >
-                    {label}
-                  </Button>
-                </DropdownTrigger>
-                <DropdownMenu
-                  style={{
-                    background: '#fff',
-                    boxShadow: '0px 4px 4px rgba(0, 0, 0, 0.25)',
-                    width:'150px',
-                    borderRadius:'10px',
-                  }}
-                  aria-label="Precision Care menu"
-                >
-                  {items.map((sub) => (
-                    <DropdownItem key={sub.route} className='rounded'>
-                      <Link href={sub.route} className="block w-full text-left">
-                        {sub.label}
-                      </Link>
-                    </DropdownItem>
-                  ))}
-                </DropdownMenu>
-              </Dropdown>
+  <DropdownTrigger>
+    <Button
+      variant="light"
+      className="font-light text-base text-black hover:text-black font-proxima tracking-wide"
+      onPress={(e) => {
+        e.stopPropagation?.();
+        setIsPrecisionOpen((v) => !v);
+      }}
+    >
+      {label}
+    </Button>
+  </DropdownTrigger>
+
+  <DropdownMenu
+    onAction={(key) => router.push(key)}
+    style={{
+      background: '#fff',
+      boxShadow: '0px 4px 4px rgba(0, 0, 0, 0.25)',
+      width: '150px',
+      borderRadius: '10px',
+    }}
+  >
+    {items.map((sub) => (
+      <DropdownItem key={sub.route} className='rounded'>
+        {sub.label}
+      </DropdownItem>
+    ))}
+  </DropdownMenu>
+</Dropdown>
+
             )}
           </NavbarItem>
         ))}
