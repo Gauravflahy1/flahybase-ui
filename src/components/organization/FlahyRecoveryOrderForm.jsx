@@ -310,7 +310,9 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
               label={t("email")}
               disabled={lookupFields}
               value={formik.values.email}
-              onChange={formik.handleChange}
+              onChange={(e) => {
+                formik.setFieldValue("email", e.target.value.toLowerCase());
+              }}
               onBlur={formik.handleBlur}
             />
 
