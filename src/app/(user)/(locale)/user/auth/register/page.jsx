@@ -38,23 +38,21 @@ export default function LoginPage({ setReportLogin }) {
         const data = await checkLoginType(reportIdOrPhone);
         setCookieInClient(localstorageKeys.loginUserId, reportIdOrPhone);
         if (data?.errors) {
-  const errorMessage = data.errors[0]?.message?.toLowerCase();
+          const errorMessage = data.errors[0]?.message?.toLowerCase();
 
-  if (errorMessage.includes("fr user not found") || errorMessage.includes("row not found") || errorMessage.includes("user not found")) {
-    toast.error("User not found");
-  } else {
-    toast.error(data.errors[0]?.message || "Something went wrong");
-  }
-
-  console.log(data.errors[0]?.message);
-  return;
-}
+          if (errorMessage.includes("fr user not found") || errorMessage.includes("row not found") || errorMessage.includes("user not found")) {
+            toast.error("User not found");
+          } else {
+            toast.error(data.errors[0]?.message || "Something went wrong");
+          }
+          return;
+        }
 
         if (data?.user) {
           setCookieInClient(localstorageKeys.user, JSON.stringify(data?.user));
           // setReportLogin(true);
         }
-        
+
         if (data?.loginType) {
           if (data.loginType == loginType.otp) {
             toast.success(`${t("patientModule.otpSent")}`);
@@ -70,9 +68,9 @@ export default function LoginPage({ setReportLogin }) {
           router.push(urlToRedirect);
           return;
         }
-        
+
       } catch (err) {
-        toast.error(err.message);        
+        toast.error(err.message);
       } finally {
         setIsLoading(false);
       }
@@ -87,7 +85,7 @@ export default function LoginPage({ setReportLogin }) {
       <form onSubmit={formik.handleSubmit} className="space-y-4">
         <div className="text-left mb-3">
           <label className="text-13 font-semibold text-lightBlack">
-           Email / Phone Number
+            Email / Phone Number
           </label>
           <input
             type="text"

@@ -21,8 +21,8 @@ const NeuroReport = () => {
         >
           {/* Image */}
           <div className="order-1 lg:order-1 rounded-[30px] flex justify-center items-center py-[15px] px-[10px] relative">
-  <Image src={"/neuro/UniqueMetabolic.webp"} className="object-cover" width={484} height={396}  quality={100} alt="flahy-metabolic" />
-</div>
+            <Image src={"/neuro/UniqueMetabolic.webp"} className="object-cover" width={484} height={396} quality={100} alt="flahy-metabolic" />
+          </div>
           {/* Text */}
           <div className="order-2 lg:order-2 lg:px-0 sm:pr-[80px] sm:pl-[80px] pr-[30px] pl-[50px]">
             <h2 className="md:text-[25px] text-[15px] font-bold leading-[120%] text-black mb-[10px]">Your Unique Metabolic Profile</h2>
@@ -45,10 +45,17 @@ const NeuroReport = () => {
             </p>
           </div>
           {/* Image */}
-          <div className="order-1 lg:order-2  relative sm:block hidden">
-            <Image alt='flahy' height={100} width={550} unoptimized src={"/neuro/Pharmacogenetics.svg"} className="xl:max-w-[550px] max-w-full rounded-3xl" />
+          <div className="order-1 lg:order-2 relative sm:block hidden">
+            <Image
+              alt="flahy"
+              src="/neuro/Pharmacogenetics.png"
+              unoptimized
+              width={0}
+              height={0}
+              className="w-full max-w-[550px] h-auto rounded-3xl"
+            />
           </div>
-           <div className="order-1 lg:order-2  relative sm:hidden block">
+          <div className="order-1 lg:order-2  relative sm:hidden block">
             <Image alt='flahy' height={100} width={100} unoptimized src={"/neuro/report2-img-mob.svg"} className="w-[95vw] max-w-full rounded-3xl" />
           </div>
         </div>
