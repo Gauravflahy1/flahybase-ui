@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import { CompanyLogo } from "@/components/companyLogo";
 import HomeEffect from "@/components/HomeEffect";
 import NavigationBar from "@/components/mainNavigationBar";
@@ -12,6 +12,11 @@ const { Header, Content, Footer } = Layout;
 
 export default function Home() {
   const router = useRouter();
+  const [loading, setLoading] = useState(false);
+  const handleNavigate = (path) => {
+    setLoading(true);
+    router.push(path);
+  };
 
   return (
     <>
@@ -37,28 +42,40 @@ export default function Home() {
             </div>
           </div>
 
-         {/* ✅ three options (mobile only, centered & underlined) */}
-<div className="flex flex-col items-center p-4  gap-3  mx-auto h-auto w-full homepage-box1 rounded-[10px] md:hidden">
-  <p className="text-2xl text-black">Personalize Your Care For</p>
-  <p
-    onClick={() => router.push("/flahylife")}
-    className="text-2xl text-black underline cursor-pointer hover:text-gray-700 transition"
-  >
-    Wellness
-  </p>
-  <p
-    onClick={() => router.push("/flahyclarity")}
-    className="text-2xl text-black underline cursor-pointer hover:text-gray-700 transition"
-  >
-    Mental Health
-  </p>
-  <p
-    onClick={() => router.push("/flahyneuro")}
-    className="text-2xl text-black underline cursor-pointer hover:text-gray-700 transition"
-  >
-    Neurology
-  </p>
-</div>
+          {/* ✅ three options (mobile only, centered & underlined) */}
+          <div className="flex flex-col items-center p-4 gap-3 mx-auto h-auto w-full homepage-box1 rounded-[10px] md:hidden">
+            <p className="text-2xl text-black">Personalize Your Care For</p>
+
+            {/* If loading → show spinner */}
+            {loading ? (
+              <div className="flex items-center justify-center mt-4">
+                <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-black"></div>
+              </div>
+            ) : (
+              <>
+                <p
+                  onClick={() => handleNavigate("/flahylife")}
+                  className="text-2xl text-black underline cursor-pointer hover:text-gray-700 transition"
+                >
+                  Wellness
+                </p>
+
+                <p
+                  onClick={() => handleNavigate("/flahyclarity")}
+                  className="text-2xl text-black underline cursor-pointer hover:text-gray-700 transition"
+                >
+                  Mental Health
+                </p>
+
+                <p
+                  onClick={() => handleNavigate("/flahyneuro")}
+                  className="text-2xl text-black underline cursor-pointer hover:text-gray-700 transition"
+                >
+                  Neurology
+                </p>
+              </>
+            )}
+          </div>
 
 
 

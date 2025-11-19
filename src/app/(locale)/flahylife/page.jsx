@@ -127,17 +127,21 @@ const FlahyLifePage = () => {
 
             {/* Main Video with Blue Circle */}
             <div className="order-1 lg:order-2 relative flex items-center justify-center">
-              <div className="absolute rounded-full border-[12px] lg:border-[25px] border-[#2CAEA6] w-[250px] h-[250px] sm:w-[280px] sm:h-[280px] lg:w-[500px] lg:h-[500px] left-0"></div>
 
+              {/* Circle */}
+              <div className="absolute rounded-full border-[3vw] border-[#2CAEA6] w-[60vw] h-[60vw] max-w-[460px] max-h-[460px]"></div>
+
+              {/* Video */}
               <video
                 src="/life/FlahyLifeWomen_compressed.mp4"
                 autoPlay
                 loop
                 muted
                 playsInline
-                className="rounded-full object-cover shadow-xl relative left-[10px] sm:left-[15px] lg:left-[20px] w-[250px] h-[250px] sm:w-[280px] sm:h-[280px] lg:w-[500px] lg:h-[500px]"
+                className="rounded-full object-cover shadow-xl relative w-[62vw] h-[62vw] max-w-[470px] max-h-[470px] sm:left-[4vw] left-[3.5vw] md:left-[6vw] lg:left-[2vw]"
               />
             </div>
+
           </div>
 
           {/* Right Section (Product) */}
