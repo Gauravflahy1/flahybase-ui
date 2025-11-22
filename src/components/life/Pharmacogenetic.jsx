@@ -18,10 +18,10 @@ const Pharmacogenetic = () => {
         {/* Image */}
         <div className="flex justify-center mt-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-5xl">
-            <Image unoptimized width={100} height={100} src="/life/Pharmacogenetic1.png" alt="Pharma 1" className="w-full object-contain rounded-lg" />
-            <Image unoptimized width={100} height={100} src="/life/Pharmacogenetic2.png" alt="Pharma 2" className="w-full object-contain rounded-lg" />
-            <Image unoptimized width={100} height={100} src="/life/Pharmacogenetic3.png" alt="Pharma 3" className="w-full object-contain rounded-lg" />
-            <Image unoptimized width={100} height={100} src="/life/Pharmacogenetic4.png" alt="Pharma 4" className="w-72 h-72 object-contain rounded-lg" />          </div>
+            <Image unoptimized width={100} height={100} src="/life/Pharmacogenetic1.png" alt="Pharma 1" className="h-44 w-full lg:h-56 object-contain rounded-lg" />
+            <Image unoptimized width={100} height={100} src="/life/Pharmacogenetic2.png" alt="Pharma 2" className="h-44 w-full lg:h-56 object-contain rounded-lg" />
+            <Image unoptimized width={100} height={100} src="/life/Pharmacogenetic3.png" alt="Pharma 3" className="h-44 w-full lg:h-56 object-contain rounded-lg" />
+            <Image unoptimized width={100} height={100} src="/life/Pharmacogenetic4.png" alt="Pharma 4" className="h-44 w-full lg:h-56 object-contain rounded-lg" />          </div>
         </div>
       </div>
 

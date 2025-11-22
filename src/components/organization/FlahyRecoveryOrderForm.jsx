@@ -86,8 +86,14 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
         product_name: Yup.string().required("Product is required"),
 
         contact: Yup.string()
-          .matches(/^\d{10}$/, `${uploadT("validation.contact.valid")}`)
-          .required(`${uploadT("validation.contact.valid")}`),
+  .matches(
+    /^[0-9+\-() ]+$/,
+    uploadT("validation.contact.valid")
+  )
+  .min(7, uploadT("validation.contact.valid"))
+  .max(20, uploadT("validation.contact.valid"))
+  .required(uploadT("validation.contact.valid")),
+
       });
     }),
     validateOnChange: true,
@@ -327,23 +333,25 @@ export default function AddFlahyRecoveryOrder({ onClose }) {
             />
 
             <InputField
-              name="contact"
-              label={uploadT("enterContact")}
-              placeholder={uploadT("phoneNo")}
-              type="text"
-              maxLength={10}
-              onInput={(e) => {
-                e.target.value = e.target.value
-                  .replace(isValidNumber, "")
-                  .slice(0, 10);
-              }}
-              disabled={lookupFields}
-              value={formik.values.contact}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.errors.contact}
-              touched={formik.touched.contact}
-            />
+  name="contact"
+  label={uploadT("enterContact")}
+  placeholder={uploadT("phoneNo")}
+  type="text"
+  disabled={lookupFields}
+  value={formik.values.contact}
+  onChange={(e) => {
+    const val = e.target.value;
+
+    // Allow digits, +, -, (), spaces
+    if (/^[0-9+\-() ]*$/.test(val)) {
+      formik.setFieldValue("contact", val);
+    }
+  }}
+  onBlur={formik.handleBlur}
+  error={formik.errors.contact}
+  touched={formik.touched.contact}
+/>
+
 
             <InputField
               name="date_of_birth"
